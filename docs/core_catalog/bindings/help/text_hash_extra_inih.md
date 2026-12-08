@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_a7d97347b980a1f3"></a>
 ## `ini_parse`
 
@@ -13,7 +15,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const_char_ptr` | — |
+| `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 | `handler` | `ini_handler` | — |
 | `user` | `@` | — |
 
@@ -47,6 +49,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ini.c:279](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.c#L279) · [ini.h:69](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L69) · [ini.h:82](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L82)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: INI file](https://en.wikipedia.org/wiki/INI_file) · [Repository: inih: ini_parse](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L82)
+
 
 <a id="method-capi_9a260b6f922c351c"></a>
 ## `ini_parse_file`
@@ -55,7 +59,7 @@ Source: [ini.c:279](https://github.com/benhoyt/inih/blob/18d8e283993c752731d3117
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `@FILE` | — |
+| `file` | `@FILE` | C file stream used by the operation. † |
 | `handler` | `ini_handler` | — |
 | `user` | `@` | — |
 
@@ -80,6 +84,8 @@ document\config\inih\ini_parse_file(input_file input_handler input_user)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [ini.c:272](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.c#L272) · [ini.h:84](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L84) · [ini.h:86](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L86)
+
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: INI file](https://en.wikipedia.org/wiki/INI_file) · [Repository: inih: ini_parse_file](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L86)
 
 
 <a id="method-capi_40fc52218d9c1768"></a>
@@ -116,6 +122,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ini.c:94](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.c#L94) · [ini.h:88](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L88) · [ini.h:91](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L91)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: INI file](https://en.wikipedia.org/wiki/INI_file) · [Repository: inih: ini_parse_stream](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L91)
+
 
 <a id="method-capi_1117ef09b39579e4"></a>
 ## `ini_parse_string`
@@ -124,7 +132,7 @@ Source: [ini.c:94](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `string` | `const_char_ptr` | — |
+| `string` | `const_char_ptr` | Character data processed by this text operation. † |
 | `handler` | `ini_handler` | — |
 | `user` | `@` | — |
 
@@ -150,6 +158,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ini.c:320](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.c#L320) · [ini.h:94](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L94) · [ini.h:97](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L97)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: INI file](https://en.wikipedia.org/wiki/INI_file) · [Repository: inih: ini_parse_string](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L97)
+
 
 <a id="method-capi_9e33c6ee265ffd85"></a>
 ## `ini_parse_string_length`
@@ -158,7 +168,7 @@ Source: [ini.c:320](https://github.com/benhoyt/inih/blob/18d8e283993c752731d3117
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `string` | `const_char_ptr` | — |
+| `string` | `const_char_ptr` | Character data processed by this text operation. † |
 | `length` | `size_t` | — |
 | `handler` | `ini_handler` | — |
 | `user` | `@` | — |
@@ -184,3 +194,5 @@ document\config\inih\ini_parse_string_length(input_string input_length input_han
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [ini.c:325](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.c#L325) · [ini.h:99](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L99) · [ini.h:102](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L102)
+
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: INI file](https://en.wikipedia.org/wiki/INI_file) · [Repository: inih: ini_parse_string_length](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L102)

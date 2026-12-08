@@ -40,6 +40,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6f964c6f06adf350).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlNewTextWriter`](../../docs/core_catalog/bindings/document.lm2#L119120)
 
   Конструкторы и деструктор
@@ -57,6 +59,8 @@ Writer последовательно открывает и закрывает �
   Источник: [xmlwriter.c:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L157) · [xmlwriter.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L33)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a366f744942abbe8).
+
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlNewTextWriterDoc`](../../docs/core_catalog/bindings/document.lm2#L110558)
 
@@ -76,6 +80,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_322d9762552e0acb).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlNewTextWriterFilename`](../../docs/core_catalog/bindings/document.lm2#L108628)
 
   Создайте новую structure xmlTextWriter с `uri` в качестве вывода.
@@ -94,6 +100,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f300d6ea54c56519).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlNewTextWriterMemory`](../../docs/core_catalog/bindings/document.lm2#L110940)
 
   **Форма вызова [`xmlNewTextWriterMemory`](../../docs/core_catalog/bindings/document.lm2#L110940):**
@@ -108,6 +116,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f440a3c1dcc377db).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlNewTextWriterPushParser`](../../docs/core_catalog/bindings/document.lm2#L113769)
 
   **Форма вызова [`xmlNewTextWriterPushParser`](../../docs/core_catalog/bindings/document.lm2#L113769):**
@@ -121,6 +131,8 @@ Writer последовательно открывает и закрывает �
   Источник: [xmlwriter.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L43)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9e86eef5c6dd226d).
+
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlNewTextWriterTree`](../../docs/core_catalog/bindings/document.lm2#L112173)
 
@@ -140,6 +152,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_12b9cc3105653c08).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlTextWriterClose`](../../docs/core_catalog/bindings/document.lm2#L120287)
 
   Очищает и закрывает output buffer.
@@ -157,6 +171,8 @@ Writer последовательно открывает и закрывает �
   Источник: [xmlwriter.c:4089](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L4089) · [xmlwriter.h:481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L481)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_bf1b107c2a55d00c).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlTextWriterEndAttribute`](../../docs/core_catalog/bindings/document.lm2#L120294)
 
@@ -176,6 +192,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a7b219363f4f15c0).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlTextWriterEndCDATA`](../../docs/core_catalog/bindings/document.lm2#L120301)
 
   Завершите раздел xml CDATA.
@@ -193,6 +211,8 @@ Writer последовательно открывает и закрывает �
   Источник: [xmlwriter.c:2586](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L2586) · [xmlwriter.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L283)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_efff81943ea33e80).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlTextWriterEndComment`](../../docs/core_catalog/bindings/document.lm2#L120308)
 
@@ -212,6 +232,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4d72d942b01a0c37).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlTextWriterEndDocument`](../../docs/core_catalog/bindings/document.lm2#L120343)
 
   Завершить XML-документ. Все открытые элементы закрываются, а содержимое сбрасывается на выход.
@@ -229,6 +251,8 @@ Writer последовательно открывает и закрывает �
   Источник: [xmlwriter.c:597](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L597) · [xmlwriter.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L64)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c2aa374913e5915f).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlTextWriterEndElement`](../../docs/core_catalog/bindings/document.lm2#L120350)
 
@@ -248,6 +272,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_dbcd6bd04f5d285b).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlTextWriterEndPI`](../../docs/core_catalog/bindings/document.lm2#L120357)
 
   Завершите текущий XML PI.
@@ -265,6 +291,8 @@ Writer последовательно открывает и закрывает �
   Источник: [xmlwriter.c:2372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L2372) · [xmlwriter.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L254)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1c1cfc730847821d).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlTextWriterFlush`](../../docs/core_catalog/bindings/document.lm2#L120364)
 
@@ -284,6 +312,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4dd08a59b906a586).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlTextWriterFullEndElement`](../../docs/core_catalog/bindings/document.lm2#L120371)
 
   Завершите текущий элемент XML. Записывает закрывающий тег, даже если элемент пуст.
@@ -301,6 +331,8 @@ Writer последовательно открывает и закрывает �
   Источник: [xmlwriter.c:1156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L1156) · [xmlwriter.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L101)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_cf5620fb7538f0fd).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlTextWriterSetIndent`](../../docs/core_catalog/bindings/document.lm2#L115701)
 
@@ -320,6 +352,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_dba8415bb8a9a184).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlTextWriterSetIndentString`](../../docs/core_catalog/bindings/document.lm2#L115889)
 
   Установить отступ string.
@@ -337,6 +371,8 @@ Writer последовательно открывает и закрывает �
   Источник: [xmlwriter.c:4436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L4436) · [xmlwriter.h:470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L470)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e7400c859c4f0b15).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlTextWriterSetQuoteChar`](../../docs/core_catalog/bindings/document.lm2#L116232)
 
@@ -356,6 +392,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c76b122887941fe7).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlTextWriterStartAttribute`](../../docs/core_catalog/bindings/document.lm2#L115852)
 
   Атрибуты
@@ -373,6 +411,8 @@ Writer последовательно открывает и закрывает �
   Источник: [xmlwriter.c:1686](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L1686) · [xmlwriter.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L186)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c4c1b9751481adc7).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlTextWriterStartAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L116191)
 
@@ -392,6 +432,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_51d6c54f1f9dc74c).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlTextWriterStartCDATA`](../../docs/core_catalog/bindings/document.lm2#L120378)
 
   CDATA
@@ -409,6 +451,8 @@ Writer последовательно открывает и закрывает �
   Источник: [xmlwriter.c:2509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L2509) · [xmlwriter.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L279)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_445775d7c72902ae).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlTextWriterStartComment`](../../docs/core_catalog/bindings/document.lm2#L120385)
 
@@ -428,6 +472,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_42df5c5263484510).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlTextWriterStartDocument`](../../docs/core_catalog/bindings/document.lm2#L115614)
 
   Документ
@@ -445,6 +491,8 @@ Writer последовательно открывает и закрывает �
   Источник: [xmlwriter.c:477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L477) · [xmlwriter.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L56)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6f1ad92701837bd4).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlTextWriterStartElement`](../../docs/core_catalog/bindings/document.lm2#L115876)
 
@@ -464,6 +512,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d70c0ea22e04b775).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlTextWriterStartElementNS`](../../docs/core_catalog/bindings/document.lm2#L116201)
 
   Запустите элемент xml с поддержкой namespace.
@@ -481,6 +531,8 @@ Writer последовательно открывает и закрывает �
   Источник: [xmlwriter.c:999](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L999) · [xmlwriter.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L93)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8ec99a7302cd4bec).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlTextWriterStartPI`](../../docs/core_catalog/bindings/document.lm2#L115902)
 
@@ -500,6 +552,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_70f43218b35103d1).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlTextWriterWriteAttribute`](../../docs/core_catalog/bindings/document.lm2#L115999)
 
   Напишите атрибут xml.
@@ -518,6 +572,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_12394be7de5ff0c8).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlTextWriterWriteAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L116135)
 
   Напишите атрибут xml.
@@ -535,6 +591,8 @@ Writer последовательно открывает и закрывает �
   Источник: [xmlwriter.c:2044](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L2044) · [xmlwriter.h:237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L237)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_bd79abee99e49b98).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlTextWriterWriteBase64`](../../docs/core_catalog/bindings/document.lm2#L115634)
 
@@ -556,6 +614,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0409ee84414de91d).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlTextWriterWriteBinHex`](../../docs/core_catalog/bindings/document.lm2#L115644)
 
   Напишите XML-текст в кодировке BinHex.
@@ -573,6 +633,8 @@ Writer последовательно открывает и закрывает �
   Источник: [xmlwriter.c:1640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L1640) · [xmlwriter.h:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L182)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_60469bf6ec859a17).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlTextWriterWriteCDATA`](../../docs/core_catalog/bindings/document.lm2#L115815)
 
@@ -592,6 +654,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_08e95ffd135b1431).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlTextWriterWriteComment`](../../docs/core_catalog/bindings/document.lm2#L115823)
 
   Напишите комментарий в формате XML.
@@ -609,6 +673,8 @@ Writer последовательно открывает и закрывает �
   Источник: [xmlwriter.c:876](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L876) · [xmlwriter.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L82)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2f4f947d61970eda).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlTextWriterWriteElement`](../../docs/core_catalog/bindings/document.lm2#L116026)
 
@@ -628,6 +694,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2a47cbc874f0db43).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlTextWriterWriteElementNS`](../../docs/core_catalog/bindings/document.lm2#L116146)
 
   Напишите элемент xml с поддержкой namespace.
@@ -646,6 +714,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e5c0476d3b338007).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlTextWriterWriteFormatAttribute`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4209693626ab5d74)
 
   Атрибуты удобных function
@@ -656,6 +726,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4209693626ab5d74).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlTextWriterWriteFormatAttributeNS`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f4bb53c15b801076)
 
   **Форма вызова `xmlTextWriterWriteFormatAttributeNS`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
@@ -663,6 +735,8 @@ Writer последовательно открывает и закрывает �
   Источник: [xmlwriter.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L223) · [xmlwriter.c:1986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L1986)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f4bb53c15b801076).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlTextWriterWriteFormatCDATA`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f810a9ca559ef992)
 
@@ -674,6 +748,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f810a9ca559ef992).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlTextWriterWriteFormatComment`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c2766b5505befa70)
 
   **Форма вызова `xmlTextWriterWriteFormatComment`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
@@ -681,6 +757,8 @@ Writer последовательно открывает и закрывает �
   Источник: [xmlwriter.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L74) · [xmlwriter.c:826](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L826)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c2766b5505befa70).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlTextWriterWriteFormatElement`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d643f76b34902ffc)
 
@@ -692,6 +770,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d643f76b34902ffc).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlTextWriterWriteFormatElementNS`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b81ec6489c863e6f)
 
   **Форма вызова `xmlTextWriterWriteFormatElementNS`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
@@ -699,6 +779,8 @@ Writer последовательно открывает и закрывает �
   Источник: [xmlwriter.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L124) · [xmlwriter.c:2179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L2179)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b81ec6489c863e6f).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlTextWriterWriteFormatPI`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_081eaaf6ea14dce5)
 
@@ -710,6 +792,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_081eaaf6ea14dce5).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlTextWriterWriteFormatRaw`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2f85729d097a805b)
 
   Текст
@@ -720,6 +804,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2f85729d097a805b).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlTextWriterWriteFormatString`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d658fc9a698e6d2c)
 
   **Форма вызова `xmlTextWriterWriteFormatString`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
@@ -727,6 +813,8 @@ Writer последовательно открывает и закрывает �
   Источник: [xmlwriter.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L165) · [xmlwriter.c:1359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L1359)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d658fc9a698e6d2c).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlTextWriterWritePI`](../../docs/core_catalog/bindings/document.lm2#L116041)
 
@@ -746,6 +834,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ed5c3f84f146df1e).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlTextWriterWriteRaw`](../../docs/core_catalog/bindings/document.lm2#L115831)
 
   Напишите необработанный текст XML.
@@ -763,6 +853,8 @@ Writer последовательно открывает и закрывает �
   Источник: [xmlwriter.c:1342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L1342) · [xmlwriter.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L163)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_001db19dfc4ffded).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlTextWriterWriteRawLen`](../../docs/core_catalog/bindings/document.lm2#L115983)
 
@@ -782,6 +874,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_384f8b7fd1dd37dc).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlTextWriterWriteString`](../../docs/core_catalog/bindings/document.lm2#L115839)
 
   Напишите XML-текст.
@@ -799,6 +893,8 @@ Writer последовательно открывает и закрывает �
   Источник: [xmlwriter.c:1409](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L1409) · [xmlwriter.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L176)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_eb5942106a8fce7c).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlTextWriterWriteVFormatAttribute`](../../docs/core_catalog/bindings/document.lm2#L115920)
 
@@ -818,6 +914,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c0612086db41bb0d).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlTextWriterWriteVFormatAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L116084)
 
   Напишите отформатированный атрибут xml с поддержкой namespace.
@@ -835,6 +933,8 @@ Writer последовательно открывает и закрывает �
   Источник: [xmlwriter.c:2009](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L2009) · [xmlwriter.h:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L230)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_21c51a6288be8c15).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlTextWriterWriteVFormatCDATA`](../../docs/core_catalog/bindings/document.lm2#L115660)
 
@@ -854,6 +954,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_34ad78704ab11f1b).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlTextWriterWriteVFormatComment`](../../docs/core_catalog/bindings/document.lm2#L115669)
 
   Напишите комментарий в формате XML.
@@ -871,6 +973,8 @@ Writer последовательно открывает и закрывает �
   Источник: [xmlwriter.c:845](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L845) · [xmlwriter.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L78)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_154ae328099b0bc9).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlTextWriterWriteVFormatElement`](../../docs/core_catalog/bindings/document.lm2#L115950)
 
@@ -890,6 +994,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f1716460a78ed5bd).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlTextWriterWriteVFormatElementNS`](../../docs/core_catalog/bindings/document.lm2#L116096)
 
   Напишите отформатированный элемент XML с поддержкой namespace.
@@ -907,6 +1013,8 @@ Writer последовательно открывает и закрывает �
   Источник: [xmlwriter.c:2202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L2202) · [xmlwriter.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L131)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_85f6b6be13e9579e).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlTextWriterWriteVFormatPI`](../../docs/core_catalog/bindings/document.lm2#L115967)
 
@@ -926,6 +1034,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a417bac402a16d81).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlTextWriterWriteVFormatRaw`](../../docs/core_catalog/bindings/document.lm2#L115678)
 
   Напишите форматированный необработанный текст XML.
@@ -944,6 +1054,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4b35e4024f4f4262).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlTextWriterWriteVFormatString`](../../docs/core_catalog/bindings/document.lm2#L115687)
 
   Напишите форматированный текст XML.
@@ -961,6 +1073,8 @@ Writer последовательно открывает и закрывает �
   Источник: [xmlwriter.c:1381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L1381) · [xmlwriter.h:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L170)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_99312b0b5c0d0b41).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 ### Каноническое представление
 
@@ -987,6 +1101,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b99d2abfcb89f538).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Canonical XML (англ.)](https://en.wikipedia.org/wiki/Canonical_XML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlC14NDocSave`](../../docs/core_catalog/bindings/document.lm2#L112105)
 
   Сбрасывает канонизированное изображение данного документа XML в файл. Подробности см. в "Canonical XML" (http://www.w3.org/TR/xml-c14n)  или "Exclusive XML Canonicalization" (http://www.w3.org/TR/xml-exc-c14n).
@@ -1004,6 +1120,8 @@ Writer последовательно открывает и закрывает �
   Источник: [c14n.c:1995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/c14n.c#L1995) · [c14n.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/c14n.h#L77)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ef50975a63be125a).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Canonical XML (англ.)](https://en.wikipedia.org/wiki/Canonical_XML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlC14NDocSaveTo`](../../docs/core_catalog/bindings/document.lm2#L112157)
 
@@ -1023,6 +1141,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_dea37c9eaf9b2cb1).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Canonical XML (англ.)](https://en.wikipedia.org/wiki/Canonical_XML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlC14NExecute`](../../docs/core_catalog/bindings/document.lm2#L112414)
 
   Сбрасывает канонизированное изображение данного документа XML в предоставленный buffer. Подробности см. в "Canonical XML" (http://www.w3.org/TR/xml-c14n)  или "Exclusive XML Canonicalization" (http://www.w3.org/TR/xml-exc-c14n).
@@ -1040,6 +1160,8 @@ Writer последовательно открывает и закрывает �
   Источник: [c14n.c:1795](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/c14n.c#L1795) · [c14n.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/c14n.h#L102)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1298cc12afd044f4).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Canonical XML (англ.)](https://en.wikipedia.org/wiki/Canonical_XML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 ### Сохранение дерева и вывод узла
 
@@ -1066,6 +1188,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5a4ac688324c4399).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlBufferDump`](../../docs/core_catalog/bindings/document.lm2#L109184)
 
   Дамп buffer в `FILE`.
@@ -1084,6 +1208,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_569cdf7d61562147).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlDebugDumpAttr`](../../docs/core_catalog/bindings/document.lm2#L109162)
 
   Выводит отладочную информацию для атрибута.
@@ -1099,6 +1225,8 @@ Writer последовательно открывает и закрывает �
   Источник: [debugXML.c:1314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/debugXML.c#L1314) · [debugXML.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/debugXML.h#L35)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_62fe382e38060088).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlDebugDumpAttrList`](../../docs/core_catalog/bindings/document.lm2#L109170)
 
@@ -1116,6 +1244,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1281cf3974d1b511).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlDebugDumpDocument`](../../docs/core_catalog/bindings/document.lm2#L109237)
 
   Сбрасывает отладочную информацию для документа, она рекурсивная.
@@ -1131,6 +1261,8 @@ Writer последовательно открывает и закрывает �
   Источник: [debugXML.c:1454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/debugXML.c#L1454) · [debugXML.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/debugXML.h#L58)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5804733e2d982c49).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlDebugDumpDocumentHead`](../../docs/core_catalog/bindings/document.lm2#L109244)
 
@@ -1148,6 +1280,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8499191bfa6a5041).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlDebugDumpNode`](../../docs/core_catalog/bindings/document.lm2#L109307)
 
   Сбрасывает отладочную информацию для узла элемента, это рекурсивно.
@@ -1163,6 +1297,8 @@ Writer последовательно открывает и закрывает �
   Источник: [debugXML.c:1392](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/debugXML.c#L1392) · [debugXML.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/debugXML.h#L47)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0ca8cca5ccff6143).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlDebugDumpNodeList`](../../docs/core_catalog/bindings/document.lm2#L109315)
 
@@ -1180,6 +1316,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_10fd7f3a7f3b55bb).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlDebugDumpOneNode`](../../docs/core_catalog/bindings/document.lm2#L109323)
 
   Сбрасывает отладочную информацию для узла элемента, она не является рекурсивной.
@@ -1196,6 +1334,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d326aa55083b7c46).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlDebugDumpString`](../../docs/core_catalog/bindings/document.lm2#L109148)
 
   Стандартные процедуры дампа.
@@ -1211,6 +1351,8 @@ Writer последовательно открывает и закрывает �
   Источник: [debugXML.c:1285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/debugXML.c#L1285) · [debugXML.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/debugXML.h#L28)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9278adc48fe1e69e).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlDocDump`](../../docs/core_catalog/bindings/document.lm2#L109212)
 
@@ -1230,6 +1372,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_10457cc8f1ff0594).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlDocDumpFormatMemory`](../../docs/core_catalog/bindings/document.lm2#L111970)
 
   Экономия.
@@ -1245,6 +1389,8 @@ Writer последовательно открывает и закрывает �
   Источник: [xmlsave.c:2474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L2474) · [tree.h:1324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1324)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_55568629a1123f38).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlDocDumpFormatMemoryEnc`](../../docs/core_catalog/bindings/document.lm2#L111954)
 
@@ -1262,6 +1408,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b92e08624b4ddde3).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L111920)
 
   То же, что #xmlDocDumpFormatMemoryEnc, где для `encoding` установлено значение NULL, а для `format` установлено значение 0.
@@ -1278,6 +1426,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_222a2d00e72756f3).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlDocDumpMemoryEnc`](../../docs/core_catalog/bindings/document.lm2#L111936)
 
   То же, что #xmlDocDumpFormatMemoryEnc с `format`, установленным на 0.
@@ -1293,6 +1443,8 @@ Writer последовательно открывает и закрывает �
   Источник: [xmlsave.c:2488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L2488) · [tree.h:1337](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1337)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b5c48b4fa67bf984).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlDocFormatDump`](../../docs/core_catalog/bindings/document.lm2#L109267)
 
@@ -1312,6 +1464,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_aa5faef366f0e075).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlElemDump`](../../docs/core_catalog/bindings/document.lm2#L109281)
 
   Сериализуйте узел XML в узел `FILE`.
@@ -1328,6 +1482,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a9268995096e8c44).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlMemoryDump`](../../docs/core_catalog/bindings/document.lm2#L117035)
 
   **Форма вызова [`xmlMemoryDump`](../../docs/core_catalog/bindings/document.lm2#L117035):**
@@ -1341,6 +1497,8 @@ Writer последовательно открывает и закрывает �
   Источник: [xmlmemory.c:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlmemory.c#L338) · [xmlmemory.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmemory.h#L176)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d20656f54fc31940).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlNodeDump`](../../docs/core_catalog/bindings/document.lm2#L111087)
 
@@ -1360,6 +1518,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f1031107e374fdf2).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlNodeDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L113641)
 
   Сериализуйте узел XML в output buffer.
@@ -1375,6 +1535,8 @@ Writer последовательно открывает и закрывает �
   Источник: [xmlsave.c:2314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L2314) · [tree.h:1388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1388)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e0753e9d235098bf).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlSaveClose`](../../docs/core_catalog/bindings/document.lm2#L119825)
 
@@ -1394,6 +1556,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c841f1c4e5deccbd).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlSaveDoc`](../../docs/core_catalog/bindings/document.lm2#L115043)
 
   Сериализовать документ.
@@ -1411,6 +1575,8 @@ Writer последовательно открывает и закрывает �
   Источник: [xmlsave.c:1946](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L1946) · [xmlsave.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlsave.h#L115)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0860dfe99e9ce1f8).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlSaveFile`](../../docs/core_catalog/bindings/document.lm2#L108811)
 
@@ -1430,6 +1596,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e417947c678b84e7).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlSaveFileEnc`](../../docs/core_catalog/bindings/document.lm2#L108827)
 
   То же, что #xmlSaveFormatFileEnc с `format`, установленным на 0.
@@ -1447,6 +1615,8 @@ Writer последовательно открывает и закрывает �
   Источник: [xmlsave.c:2641](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L2641) · [tree.h:1402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1402)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1f7221852e4dbe1f).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlSaveFileTo`](../../docs/core_catalog/bindings/document.lm2#L113603)
 
@@ -1466,6 +1636,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b8fcfc7bcf1b268e).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlSaveFinish`](../../docs/core_catalog/bindings/document.lm2#L119844)
 
   Закройте context сохранения документа, т. е. убедитесь, что весь буферизованный ввод обработан, и освободите структуру context.
@@ -1483,6 +1655,8 @@ Writer последовательно открывает и закрывает �
   Источник: [xmlsave.c:2063](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L2063) · [xmlsave.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlsave.h#L126)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9cbd0f4e2ef75c21).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlSaveFlush`](../../docs/core_catalog/bindings/document.lm2#L119832)
 
@@ -1502,6 +1676,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2b2ad0aba5e8f3dd).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlSaveFormatFile`](../../docs/core_catalog/bindings/document.lm2#L108862)
 
   То же, что #xmlSaveFormatFileEnc с `encoding`, установленным на NULL.
@@ -1519,6 +1695,8 @@ Writer последовательно открывает и закрывает �
   Источник: [xmlsave.c:2654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L2654) · [tree.h:1362](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1362)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_bed783019d5354bf).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlSaveFormatFileEnc`](../../docs/core_catalog/bindings/document.lm2#L108846)
 
@@ -1538,6 +1716,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a8d941351233f38e).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlSaveFormatFileTo`](../../docs/core_catalog/bindings/document.lm2#L113621)
 
   Сериализуйте документ XML в output buffer.
@@ -1556,6 +1736,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f1e1acc8ab5f5dda).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlSaveSetAttrEscape`](../../docs/core_catalog/bindings/document.lm2#L115069)
 
   **Форма вызова [`xmlSaveSetAttrEscape`](../../docs/core_catalog/bindings/document.lm2#L115069):**
@@ -1569,6 +1751,8 @@ Writer последовательно открывает и закрывает �
   Источник: [xmlsave.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlsave.h#L136)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_415120cae7ab856c).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlSaveSetEscape`](../../docs/core_catalog/bindings/document.lm2#L115077)
 
@@ -1588,6 +1772,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_93d699c67bc6b0e0).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlSaveSetIndentString`](../../docs/core_catalog/bindings/document.lm2#L115029)
 
   Устанавливает string отступа.
@@ -1605,6 +1791,8 @@ Writer последовательно открывает и закрывает �
   Источник: [xmlsave.c:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L116) · [xmlsave.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlsave.h#L128)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_180810aff79fbe27).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlSaveToBuffer`](../../docs/core_catalog/bindings/document.lm2#L110928)
 
@@ -1624,6 +1812,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8b07baa831618539).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlSaveToFd`](../../docs/core_catalog/bindings/document.lm2#L109055)
 
   Создайте документ, сохраняя context, сериализуя его в file descriptor с заданной кодировкой и параметрами.
@@ -1641,6 +1831,8 @@ Writer последовательно открывает и закрывает �
   Источник: [xmlsave.c:1815](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L1815) · [xmlsave.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlsave.h#L94)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_52656886fb11136a).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlSaveToFilename`](../../docs/core_catalog/bindings/document.lm2#L108401)
 
@@ -1660,6 +1852,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a38d72ab1a75df72).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlSaveToIO`](../../docs/core_catalog/bindings/document.lm2#L116919)
 
   Создайте документ, сохраняющий context, сериализуемый в file descriptor с заданной кодировкой и параметрами.
@@ -1677,6 +1871,8 @@ Writer последовательно открывает и закрывает �
   Источник: [xmlsave.c:1911](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L1911) · [xmlsave.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlsave.h#L108)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_37b5b089d6a2777c).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlSaveTree`](../../docs/core_catalog/bindings/document.lm2#L115057)
 
@@ -1696,6 +1892,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_261239023c73e34b).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlSaveUri`](../../docs/core_catalog/bindings/document.lm2#L120406)
 
   Сохраните URI как экранированную string.
@@ -1713,6 +1911,8 @@ Writer последовательно открывает и закрывает �
   Источник: [uri.c:1088](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/uri.c#L1088) · [uri.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/uri.h#L80)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_cb287e5237da073a).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: URI](https://ru.wikipedia.org/wiki/URI) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 ### Выходные буферы и обработчики
 
@@ -1739,6 +1939,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_73b04a39def6ae26).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlCleanupOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L117250)
 
   Интерфейсы вывода
@@ -1754,6 +1956,8 @@ Writer последовательно открывает и закрывает �
   Источник: [xmlIO.c:2911](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L2911) · [xmlIO.h:250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L250)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f4e97c1d4329d480).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlOutputBufferClose`](../../docs/core_catalog/bindings/document.lm2#L119091)
 
@@ -1773,6 +1977,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_db934eeb98f96844).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlOutputBufferCreateBuffer`](../../docs/core_catalog/bindings/document.lm2#L111052)
 
   Создайте буферизованный вывод для постепенного сохранения в xmlBuffer.
@@ -1790,6 +1996,8 @@ Writer последовательно открывает и закрывает �
   Источник: [xmlIO.c:1795](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L1795) · [xmlIO.h:272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L272)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7f75335fb3259095).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlOutputBufferCreateFd`](../../docs/core_catalog/bindings/document.lm2#L109069)
 
@@ -1809,6 +2017,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fded63219b9b0f2c).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlOutputBufferCreateFile`](../../docs/core_catalog/bindings/document.lm2#L109198)
 
   Создайте буферизованный вывод для постепенного сохранения в буферизованный ввод-вывод C `FILE *`.
@@ -1827,6 +2037,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d854bcf78f18bcfe).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlOutputBufferCreateFilename`](../../docs/core_catalog/bindings/document.lm2#L108797)
 
   **Форма вызова [`xmlOutputBufferCreateFilename`](../../docs/core_catalog/bindings/document.lm2#L108797):**
@@ -1840,6 +2052,8 @@ Writer последовательно открывает и закрывает �
   Источник: [xmlIO.h:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L263)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_34743bbdecfaf56c).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlOutputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L121373)
 
@@ -1859,6 +2073,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4ea57ec8c5cc7171).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlOutputBufferCreateIO`](../../docs/core_catalog/bindings/document.lm2#L116937)
 
   Создайте буферизованный вывод для постепенного сохранения в обработчике ввода-вывода.
@@ -1876,6 +2092,8 @@ Writer последовательно открывает и закрывает �
   Источник: [xmlIO.c:2132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L2132) · [xmlIO.h:280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L280)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3ca4fc0a24c76870).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlOutputBufferFlush`](../../docs/core_catalog/bindings/document.lm2#L119098)
 
@@ -1895,6 +2113,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_13b82fdb17174b15).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlOutputBufferGetContent`](../../docs/core_catalog/bindings/document.lm2#L119109)
 
   Пара API для получения результатов, не копаясь в buffer
@@ -1912,6 +2132,8 @@ Writer последовательно открывает и закрывает �
   Источник: [xmlIO.c:1819](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L1819) · [xmlIO.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L285)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_36fa4478a7f839b4).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlOutputBufferGetSize`](../../docs/core_catalog/bindings/document.lm2#L119131)
 
@@ -1931,6 +2153,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b0acfb2bbc0c99d1).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlOutputBufferWrite`](../../docs/core_catalog/bindings/document.lm2#L113569)
 
   Запись содержимого array в выходной buffer ввода-вывода. Эта процедура обрабатывает перекодирование I18N из внутреннего UTF-8 . buffer работает без потерь, т. е. будет сохраняться в случае частичной или отложенной записи.
@@ -1948,6 +2172,8 @@ Writer последовательно открывает и закрывает �
   Источник: [xmlIO.c:2382](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L2382) · [xmlIO.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L292)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2f6d0793594d4e3a).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlOutputBufferWriteEscape`](../../docs/core_catalog/bindings/document.lm2#L113587)
 
@@ -1967,6 +2193,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d4fc24572133ff98).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlOutputBufferWriteString`](../../docs/core_catalog/bindings/document.lm2#L113552)
 
   Запись содержимого string в выходной buffer ввода-вывода. Эта процедура обрабатывает перекодирование I18N из внутреннего UTF-8 . buffer работает без потерь, т. е. будет сохраняться в случае частичной или отложенной записи.
@@ -1984,6 +2212,8 @@ Writer последовательно открывает и закрывает �
   Источник: [xmlIO.c:2560](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L2560) · [xmlIO.h:296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L296)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8817d99457424eef).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlPopOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L117109)
 
@@ -2003,6 +2233,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_597b58c48751e0e5).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlRegisterDefaultOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L117286)
 
   Регистрирует скомпилированные обработчики ввода-вывода по умолчанию.
@@ -2018,6 +2250,8 @@ Writer последовательно открывает и закрывает �
   Источник: [xmlIO.c:2884](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L2884) · [xmlIO.h:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L258)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5c6005aa2e9838ad).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlRegisterOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L116899)
 
@@ -2037,6 +2271,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d4f6ddc2648ac69f).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlThrDefIndentTreeOutput`](../../docs/core_catalog/bindings/document.lm2#L108234)
 
   Установите значение по умолчанию для каждого thread.
@@ -2054,6 +2290,8 @@ Writer последовательно открывает и закрывает �
   Источник: [globals.c:927](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/globals.c#L927) · [xmlsave.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlsave.h#L141)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0364f717beb39877).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlThrDefOutputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L121384)
 
@@ -2073,6 +2311,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c482a96539f60f02).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlThrDefSaveNoEmptyTags`](../../docs/core_catalog/bindings/document.lm2#L108267)
 
   Установите значение по умолчанию для каждого thread.
@@ -2091,6 +2331,8 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_618b0caaca492424).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlThrDefTreeIndentString`](../../docs/core_catalog/bindings/document.lm2#L108059)
 
   Установите значение по умолчанию для каждого thread.
@@ -2108,5 +2350,7 @@ Writer последовательно открывает и закрывает �
   Источник: [globals.c:945](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/globals.c#L945) · [xmlsave.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlsave.h#L144)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d5698732d6328ba6).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 [Все группы операторов](../operators.ru.md) · [Документы XML](document-xml.ru.md)

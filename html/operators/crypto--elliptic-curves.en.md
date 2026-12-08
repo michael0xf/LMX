@@ -42,6 +42,8 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_fa09f55e4f29a9af).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_core_ristretto255_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7551)
 
   **Call shape [`crypto_core_ristretto255_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7551):**
@@ -55,6 +57,8 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
   Source: [crypto_core_ristretto255.h:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ristretto255.h#L13)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_8d86b97837ee45d8).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_core_ristretto255_is_valid_point`](../../docs/core_catalog/bindings/crypto.lm2#L2326)
 
@@ -70,6 +74,8 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_a1428480f3d53039).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_core_ristretto255_nonreducedscalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7561)
 
   **Call shape [`crypto_core_ristretto255_nonreducedscalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7561):**
@@ -83,6 +89,8 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
   Source: [crypto_core_ristretto255.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ristretto255.h#L25)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_c4c9d6a27845016e).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_core_ristretto255_random`](../../docs/core_catalog/bindings/crypto.lm2#L8966)
 
@@ -98,6 +106,8 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_e6aa843818e6bbff).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographically secure pseudorandom number generator](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_core_ristretto255_scalar_add`](../../docs/core_catalog/bindings/crypto.lm2#L4527)
 
   **Call shape [`crypto_core_ristretto255_scalar_add`](../../docs/core_catalog/bindings/crypto.lm2#L4527):**
@@ -111,6 +121,8 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
   Source: [crypto_core_ristretto255.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ristretto255.h#L70)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_8aefb97de31e4e12).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_core_ristretto255_scalar_complement`](../../docs/core_catalog/bindings/crypto.lm2#L4183)
 
@@ -126,6 +138,8 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_34a1560d42fd138d).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_core_ristretto255_scalar_invert`](../../docs/core_catalog/bindings/crypto.lm2#L4315)
 
   **Call shape [`crypto_core_ristretto255_scalar_invert`](../../docs/core_catalog/bindings/crypto.lm2#L4315):**
@@ -139,6 +153,8 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
   Source: [crypto_core_ristretto255.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ristretto255.h#L55)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_cb9613ab41f1c34a).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_core_ristretto255_scalar_mul`](../../docs/core_catalog/bindings/crypto.lm2#L4534)
 
@@ -154,6 +170,8 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_99289ff30783b5cc).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_core_ristretto255_scalar_negate`](../../docs/core_catalog/bindings/crypto.lm2#L4221)
 
   **Call shape [`crypto_core_ristretto255_scalar_negate`](../../docs/core_catalog/bindings/crypto.lm2#L4221):**
@@ -168,6 +186,8 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_6575a66e45724680).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_core_ristretto255_scalar_random`](../../docs/core_catalog/bindings/crypto.lm2#L9033)
 
   **Call shape [`crypto_core_ristretto255_scalar_random`](../../docs/core_catalog/bindings/crypto.lm2#L9033):**
@@ -181,6 +201,8 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
   Source: [crypto_core_ristretto255.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ristretto255.h#L51)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_f18b096d42366ae8).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographically secure pseudorandom number generator](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_core_ristretto255_scalar_reduce`](../../docs/core_catalog/bindings/crypto.lm2#L4333)
 
@@ -198,6 +220,8 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_9d11dfc02f116f33).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_core_ristretto255_scalar_sub`](../../docs/core_catalog/bindings/crypto.lm2#L4541)
 
   **Call shape [`crypto_core_ristretto255_scalar_sub`](../../docs/core_catalog/bindings/crypto.lm2#L4541):**
@@ -211,6 +235,8 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
   Source: [crypto_core_ristretto255.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ristretto255.h#L76)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_35d8a7241f35facd).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_core_ristretto255_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7566)
 
@@ -226,6 +252,8 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_31dd8ac3e730cb23).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_core_ristretto255_sub`](../../docs/core_catalog/bindings/crypto.lm2#L4481)
 
   **Call shape [`crypto_core_ristretto255_sub`](../../docs/core_catalog/bindings/crypto.lm2#L4481):**
@@ -239,6 +267,8 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
   Source: [crypto_core_ristretto255.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ristretto255.h#L37)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_71473e681d50c944).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_core_ristretto255_from_hash`](../../docs/core_catalog/bindings/crypto.lm2#L4263)
 
@@ -254,6 +284,8 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_a4f00f67c2fa2cc5).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_core_ristretto255_hashbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7556)
 
   **Call shape [`crypto_core_ristretto255_hashbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7556):**
@@ -267,6 +299,8 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
   Source: [crypto_core_ristretto255.h:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ristretto255.h#L17)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_5934a33e30e39748).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 ### Curve groups, points and keys
 
@@ -299,6 +333,8 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_cce8dc061933a130).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Repository: monocypher: crypto_elligator_key_pair](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L314)
+
 - [`crypto\crypto_elligator_map`](../../docs/core_catalog/bindings/crypto.lm2#L27677)
 
   **Call shape [`crypto_elligator_map`](../../docs/core_catalog/bindings/crypto.lm2#L27677):**
@@ -313,6 +349,8 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_df3d146475a350d5).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Repository: monocypher: crypto_elligator_map](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L309)
+
 - [`crypto\crypto_elligator_rev`](../../docs/core_catalog/bindings/crypto.lm2#L27820)
 
   **Call shape [`crypto_elligator_rev`](../../docs/core_catalog/bindings/crypto.lm2#L27820):**
@@ -326,6 +364,8 @@ Load group parameters, prepare a point or key and use the matching representatio
   Source: [monocypher.h:310](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L310)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_96bd24b8a048b54f).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Repository: monocypher: crypto_elligator_rev](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L310)
 
 - [`crypto\mbedtls_ecc_group_from_psa`](../../docs/core_catalog/bindings/crypto.lm2#L14166)
 
@@ -349,6 +389,8 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2968f8571901bc92).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_ecc_group_to_psa`](../../docs/core_catalog/bindings/crypto.lm2#L13273)
 
   Convert an ECC curve identifier from the Mbed TLS encoding to PSA.
@@ -371,6 +413,8 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0c8a351199b1867c).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_ecp_check_budget`](../../docs/core_catalog/bindings/crypto.lm2#L14788)
 
   Internal; for restartable functions in other modules. Check and update basic ops budget.
@@ -389,6 +433,8 @@ Load group parameters, prepare a point or key and use the matching representatio
   Source: [ecp.c:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L245) · [ecp.h:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L380)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3c2c10cc5b99dad7).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_ecp_check_privkey`](../../docs/core_catalog/bindings/crypto.lm2#L14731)
 
@@ -411,6 +457,8 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d522dfc4c5e89843).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_ecp_check_pub_priv`](../../docs/core_catalog/bindings/crypto.lm2#L14874)
 
   This function checks that the keypair objects pub and `prv` have the same group and the same public point, and that the private key in prv is consistent with the public key.
@@ -431,6 +479,8 @@ Load group parameters, prepare a point or key and use the matching representatio
   Source: [ecp.h:1421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1421) · [ecp.h:1441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1441)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e63fcabf8a388777).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_ecp_check_pubkey`](../../docs/core_catalog/bindings/crypto.lm2#L14663)
 
@@ -453,6 +503,8 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_385c1d451f7a7063).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_ecp_copy`](../../docs/core_catalog/bindings/crypto.lm2#L18701)
 
   This function copies the contents of point `Q` into point `P.`
@@ -472,6 +524,8 @@ Load group parameters, prepare a point or key and use the matching representatio
   Source: [ecp.c:616](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L616) · [ecp.h:658](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L658)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ac5e65aff796b3b1).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_ecp_curve_info_from_grp_id`](../../docs/core_catalog/bindings/crypto.lm2#L12087)
 
@@ -512,6 +566,8 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d99abb5ae782f855).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_ecp_curve_info_from_name`](../../docs/core_catalog/bindings/crypto.lm2#L10930)
 
   This function retrieves curve information from a human-readable name.
@@ -530,6 +586,8 @@ Load group parameters, prepare a point or key and use the matching representatio
   Source: [ecp.c:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L463) · [ecp.h:578](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L578)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_153584442e40bbfc).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_ecp_curve_info_from_tls_id`](../../docs/core_catalog/bindings/crypto.lm2#L25559)
 
@@ -550,6 +608,8 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c7dea69156f7471b).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_ecp_curve_list`](../../docs/core_catalog/bindings/crypto.lm2#L23318)
 
   This function retrieves the information defined in mbedtls_ecp_curve_info() for all supported curves.
@@ -567,6 +627,8 @@ Load group parameters, prepare a point or key and use the matching representatio
   Source: [ecp.c:395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L395) · [ecp.h:526](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L526)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_55036666b1311c95).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_ecp_export`](../../docs/core_catalog/bindings/crypto.lm2#L14896)
 
@@ -610,6 +672,8 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_37548579c5b2134c).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_ecp_gen_key`](../../docs/core_catalog/bindings/crypto.lm2#L13257)
 
   This function generates an ECP key.
@@ -629,6 +693,8 @@ Load group parameters, prepare a point or key and use the matching representatio
   Source: [ecp.h:1235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1235) · [ecp.h:1248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1248)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ac231216d808079a).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_ecp_gen_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L18490)
 
@@ -650,6 +716,8 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6e586bb0570a4e82).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_ecp_gen_keypair_base`](../../docs/core_catalog/bindings/crypto.lm2#L18322)
 
   This function generates a keypair with a configurable base point.
@@ -669,6 +737,8 @@ Load group parameters, prepare a point or key and use the matching representatio
   Source: [ecp.h:1174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1174) · [ecp.h:1201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1201)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_eb58e547a7d25ae9).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_ecp_gen_privkey`](../../docs/core_catalog/bindings/crypto.lm2#L14807)
 
@@ -690,6 +760,8 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_54fa5b2f8a1c3cf8).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_ecp_get_type`](../../docs/core_catalog/bindings/crypto.lm2#L23988)
 
   Get the type of a curve
@@ -705,6 +777,8 @@ Load group parameters, prepare a point or key and use the matching representatio
   Source: [ecp.c:485](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L485) · [ecp.h:521](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L521)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a4237da61dd98f33).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_ecp_group_a_is_minus_3`](../../docs/core_catalog/bindings/crypto.lm2#L23978)
 
@@ -724,6 +798,8 @@ Load group parameters, prepare a point or key and use the matching representatio
   Source: [ecp.h:996](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L996) · [ecp.h:1011](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1011)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_311b81a8d51411cf).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_ecp_group_copy`](../../docs/core_catalog/bindings/crypto.lm2#L18297)
 
@@ -745,6 +821,8 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6a267afd41c910b4).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_ecp_group_free`](../../docs/core_catalog/bindings/crypto.lm2#L24760)
 
   This function frees the components of an ECP group.
@@ -761,6 +839,8 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c9b456eeb8f9d74c).
 
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_ecp_group_init`](../../docs/core_catalog/bindings/crypto.lm2#L24766)
 
   This function initializes an ECP group context without loading any domain parameters.
@@ -776,6 +856,8 @@ Load group parameters, prepare a point or key and use the matching representatio
   Source: [ecp.c:511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L511) · [ecp.h:596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L596)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_415c3aa9c7c2692f).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_ecp_group_load`](../../docs/core_catalog/bindings/crypto.lm2#L18282)
 
@@ -798,6 +880,8 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3f97e209b25d3559).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_ecp_grp_id_list`](../../docs/core_catalog/bindings/crypto.lm2#L23329)
 
   This function retrieves the list of internal group identifiers of all supported curves in the order of preference.
@@ -816,6 +900,8 @@ Load group parameters, prepare a point or key and use the matching representatio
   Source: [ecp.c:403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L403) · [ecp.h:540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L540)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e9b73a06cfe2548a).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_ecp_is_zero`](../../docs/core_catalog/bindings/crypto.lm2#L24795)
 
@@ -836,6 +922,8 @@ Load group parameters, prepare a point or key and use the matching representatio
   Source: [ecp.c:652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L652) · [ecp.h:696](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L696)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f9de9a19508f4f61).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_ecp_keypair_calc_public`](../../docs/core_catalog/bindings/crypto.lm2#L18644)
 
@@ -858,6 +946,8 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6fae71d450cc8bdd).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_ecp_keypair_free`](../../docs/core_catalog/bindings/crypto.lm2#L24777)
 
   This function frees the components of a key pair.
@@ -873,6 +963,8 @@ Load group parameters, prepare a point or key and use the matching representatio
   Source: [ecp.c:602](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L602) · [ecp.h:630](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L630)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ebb17a4c941fc86b).
+
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_ecp_keypair_get_group_id`](../../docs/core_catalog/bindings/crypto.lm2#L24001)
 
@@ -915,6 +1007,8 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_65d78ebfddb67f57).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_ecp_keypair_init`](../../docs/core_catalog/bindings/crypto.lm2#L24783)
 
   This function initializes a key pair as an invalid one.
@@ -930,6 +1024,8 @@ Load group parameters, prepare a point or key and use the matching representatio
   Source: [ecp.c:533](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L533) · [ecp.h:607](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L607)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_59452823e06fad5b).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_ecp_mul`](../../docs/core_catalog/bindings/crypto.lm2#L18403)
 
@@ -952,6 +1048,8 @@ Load group parameters, prepare a point or key and use the matching representatio
   Source: [ecp.h:927](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L927) · [ecp.h:956](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L956)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_68954d79a98955b0).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_ecp_mul_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L18351)
 
@@ -977,6 +1075,8 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_aa8bbc0fdb333eec).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_ecp_muladd`](../../docs/core_catalog/bindings/crypto.lm2#L18377)
 
   This function performs multiplication and addition of two points by integers: `R` = `m` * `P` + `n` * `Q`
@@ -1001,6 +1101,8 @@ Load group parameters, prepare a point or key and use the matching representatio
   Source: [ecp.c:2871](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L2871) · [ecp.h:1016](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1016)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c9782ed728d33098).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_ecp_muladd_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L18433)
 
@@ -1029,6 +1131,8 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_928b7f5ff8a5415c).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_ecp_point_cmp`](../../docs/core_catalog/bindings/crypto.lm2#L24015)
 
   This function compares two points.
@@ -1047,6 +1151,8 @@ Load group parameters, prepare a point or key and use the matching representatio
   Source: [ecp.c:660](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L660) · [ecp.h:707](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L707)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6f7c6a793af17ce2).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_ecp_point_free`](../../docs/core_catalog/bindings/crypto.lm2#L24812)
 
@@ -1084,6 +1190,8 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2946f2d8f35d5a62).
 
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_ecp_point_init`](../../docs/core_catalog/bindings/crypto.lm2#L24818)
 
   This function initializes a point as zero.
@@ -1120,6 +1228,8 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f888b1fdf3054141).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_ecp_point_read_binary`](../../docs/core_catalog/bindings/crypto.lm2#L14772)
 
   This function imports a point from unsigned binary data.
@@ -1142,6 +1252,8 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_779325a215395ebd).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_ecp_point_read_string`](../../docs/core_catalog/bindings/crypto.lm2#L18686)
 
   This function imports a non-zero point from two ASCII strings.
@@ -1160,6 +1272,8 @@ Load group parameters, prepare a point or key and use the matching representatio
   Source: [ecp.c:675](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L675) · [ecp.h:722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L722)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1163f5ae0dda74bf).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_ecp_point_write_binary`](../../docs/core_catalog/bindings/crypto.lm2#L14690)
 
@@ -1183,6 +1297,8 @@ Load group parameters, prepare a point or key and use the matching representatio
   Source: [ecp.c:690](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L690) · [ecp.h:737](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L737)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3d9174f5bcac12ac).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_ecp_read_key`](../../docs/core_catalog/bindings/crypto.lm2#L13216)
 
@@ -1208,6 +1324,8 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_036d0a4581c28da5).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_ecp_restart_free`](../../docs/core_catalog/bindings/crypto.lm2#L24829)
 
   Free the components of a restart context.
@@ -1224,6 +1342,8 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_4c9d31a9db018b8e).
 
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_ecp_restart_init`](../../docs/core_catalog/bindings/crypto.lm2#L24835)
 
   Initialize a restart context.
@@ -1239,6 +1359,8 @@ Load group parameters, prepare a point or key and use the matching representatio
   Source: [ecp.c:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L216) · [ecp.h:640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L640)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_cea12488874123f4).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_ecp_restart_is_enabled`](../../docs/core_catalog/bindings/crypto.lm2#L23195)
 
@@ -1259,6 +1381,8 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e2939d27bed53d53).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_ecp_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11576)
 
   The ECP checkup routine.
@@ -1278,6 +1402,8 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_09db9424730871e9).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_ecp_set_max_ops`](../../docs/core_catalog/bindings/crypto.lm2#L25547)
 
   Set the maximum number of basic operations done in a row.
@@ -1293,6 +1419,8 @@ Load group parameters, prepare a point or key and use the matching representatio
   Source: [ecp.c:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L107) · [ecp.h:447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L447)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_53b00dc6b21c7ae9).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_ecp_set_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L13238)
 
@@ -1338,6 +1466,8 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b09d0dae692de071).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_ecp_set_zero`](../../docs/core_catalog/bindings/crypto.lm2#L24803)
 
   This function sets a point to the point at infinity.
@@ -1357,6 +1487,8 @@ Load group parameters, prepare a point or key and use the matching representatio
   Source: [ecp.c:638](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L638) · [ecp.h:685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L685)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0a1bcd10ef50f846).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_ecp_tls_read_group`](../../docs/core_catalog/bindings/crypto.lm2#L18196)
 
@@ -1380,6 +1512,8 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_32f7543033ee379b).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_ecp_tls_read_group_id`](../../docs/core_catalog/bindings/crypto.lm2#L18267)
 
   This function extracts an elliptic curve group ID from a TLS ECParameters record as defined in RFC 4492, Section 5.4.
@@ -1402,6 +1536,8 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_80997a041782b4ac).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_ecp_tls_read_point`](../../docs/core_catalog/bindings/crypto.lm2#L14751)
 
   This function imports a point from a TLS ECPoint record.
@@ -1423,6 +1559,8 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2b183f04ff05328e).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_ecp_tls_write_group`](../../docs/core_catalog/bindings/crypto.lm2#L14827)
 
   This function exports an elliptic curve as a TLS ECParameters record as defined in RFC 4492, Section 5.4.
@@ -1443,6 +1581,8 @@ Load group parameters, prepare a point or key and use the matching representatio
   Source: [ecp.c:963](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L963) · [ecp.h:905](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L905)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d10d223c023c8899).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_ecp_tls_write_point`](../../docs/core_catalog/bindings/crypto.lm2#L14715)
 
@@ -1466,6 +1606,8 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_292970cac4b0d0d1).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_ecp_write_key`](../../docs/core_catalog/bindings/crypto.lm2#L18668)
 
   This function exports an elliptic curve private key.
@@ -1487,6 +1629,8 @@ Load group parameters, prepare a point or key and use the matching representatio
   Source: [ecp.c:3273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L3273) · [ecp.h:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1321)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3564a9b0b6f64d21).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_ecp_write_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L14917)
 
@@ -1510,6 +1654,8 @@ Load group parameters, prepare a point or key and use the matching representatio
   Source: [ecp.h:1369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1369) · [ecp.h:1388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1388)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_943c031142efc9fc).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_ecp_write_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L14851)
 
@@ -1553,5 +1699,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   Source: [ecp.c:3341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L3341) · [ecp.h:1391](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1391)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8eeaa04b189036c7).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 [All operator groups](../operators.en.md) · [Cryptography](crypto.en.md)

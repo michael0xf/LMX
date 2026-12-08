@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_dc9af2074fe5918f"></a>
 ## `gb_adler32`
 
@@ -38,6 +40,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1750](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1750) · [gb.h:1756](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1756)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_adler32](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1756)
+
 
 <a id="method-capi_2f9649307cb2c4d9"></a>
 ## `gb_affinity_destroy`
@@ -66,6 +70,8 @@ Source: [gb.h:1050](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_affinity_destroy](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1050)
+
 
 <a id="method-capi_1322e1ba75833e44"></a>
 ## `gb_affinity_init`
@@ -93,6 +99,8 @@ os\gb\affinity_init(input_a)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [gb.h:5081](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L5081) · [gb.h:1049](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1049)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_affinity_init](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1049)
 
 
 <a id="method-capi_d5eef3bb6c109d34"></a>
@@ -126,6 +134,8 @@ Source: [gb.h:1051](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_affinity_set](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1051)
+
 
 <a id="method-capi_3fc1e303bcbf1768"></a>
 ## `gb_affinity_thread_count_for_core`
@@ -157,6 +167,8 @@ Source: [gb.h:1052](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_affinity_thread_count_for_core](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1052)
+
 
 <a id="method-capi_8d481e00ef323b37"></a>
 ## `gb_align_forward`
@@ -166,7 +178,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ptr` | `@` | — |
-| `alignment` | `isize` | — |
+| `alignment` | `isize` | Required alignment of the allocated or accessed memory. † |
 
 **LMX result type:** `@`.
 
@@ -186,7 +198,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:801](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L801)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_align_forward](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L801)
 
 
 <a id="method-capi_640823b8a8b3840e"></a>
@@ -196,7 +208,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAllocator` | — |
+| `a` | `gbAllocator` | Memory allocator interface and its associated user state. † |
 | `size` | `isize` | — |
 
 **LMX result type:** `@`.
@@ -217,7 +229,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1118](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1118)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_alloc](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1118)
 
 
 <a id="method-capi_84885a0d3159e4fc"></a>
@@ -227,9 +239,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAllocator` | — |
+| `a` | `gbAllocator` | Memory allocator interface and its associated user state. † |
 | `size` | `isize` | — |
-| `alignment` | `isize` | — |
+| `alignment` | `isize` | Required alignment of the allocated or accessed memory. † |
 
 **LMX result type:** `@`.
 
@@ -251,6 +263,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1108](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1108) · [gb.h:1117](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1117)
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_alloc_align](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1117)
+
 
 <a id="method-capi_e7517c7da0606cd9"></a>
 ## `gb_alloc_copy`
@@ -259,8 +273,8 @@ Source: [gb.h:1108](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAllocator` | — |
-| `src` | `const_void_ptr` | — |
+| `a` | `gbAllocator` | Memory allocator interface and its associated user state. † |
+| `src` | `const_void_ptr` | Source data used by the operation. † |
 | `size` | `isize` | — |
 
 **LMX result type:** `@`.
@@ -283,6 +297,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1123](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1123) · [gb.h:1125](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1125)
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_alloc_copy](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1125)
+
 
 <a id="method-capi_8f86347cb8ce3ca7"></a>
 ## `gb_alloc_copy_align`
@@ -291,10 +307,10 @@ Source: [gb.h:1123](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAllocator` | — |
-| `src` | `const_void_ptr` | — |
+| `a` | `gbAllocator` | Memory allocator interface and its associated user state. † |
+| `src` | `const_void_ptr` | Source data used by the operation. † |
 | `size` | `isize` | — |
-| `alignment` | `isize` | — |
+| `alignment` | `isize` | Required alignment of the allocated or accessed memory. † |
 
 **LMX result type:** `@`.
 
@@ -314,7 +330,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1126](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1126)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_alloc_copy_align](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1126)
 
 
 <a id="method-capi_9d4908fbcd11540b"></a>
@@ -324,8 +340,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAllocator` | — |
-| `str` | `const_char_ptr` | — |
+| `a` | `gbAllocator` | Memory allocator interface and its associated user state. † |
+| `str` | `const_char_ptr` | Character data processed by this text operation. † |
 
 **LMX result type:** `@char`.
 
@@ -345,7 +361,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1127](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1127)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_alloc_str](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1127)
 
 
 <a id="method-capi_7b1f3afbd10e3cd9"></a>
@@ -355,8 +371,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAllocator` | — |
-| `str` | `const_char_ptr` | — |
+| `a` | `gbAllocator` | Memory allocator interface and its associated user state. † |
+| `str` | `const_char_ptr` | Character data processed by this text operation. † |
 | `len` | `isize` | — |
 
 **LMX result type:** `@char`.
@@ -377,7 +393,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1128](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1128)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_alloc_str_len](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1128)
 
 
 <a id="method-capi_547bf89fb8748a84"></a>
@@ -409,6 +425,8 @@ Source: [gb.h:1225](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_allocation_header](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1225)
+
 
 <a id="method-capi_3cf8fa56d67fb8fe"></a>
 ## `gb_allocation_header_fill`
@@ -439,6 +457,8 @@ Source: [gb.h:1226](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_allocation_header_fill](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1226)
+
 
 <a id="method-capi_7a5618cf5c23ab0d"></a>
 ## `gb_arena_alignment_of`
@@ -447,8 +467,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arena` | `@gbArena` | — |
-| `alignment` | `isize` | — |
+| `arena` | `@gbArena` | Memory arena used for grouped allocations. † |
+| `alignment` | `isize` | Required alignment of the allocated or accessed memory. † |
 
 **LMX result type:** `isize`.
 
@@ -468,7 +488,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1171](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1171)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_arena_alignment_of](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1171)
 
 
 <a id="method-capi_9cdd0166cb081bb6"></a>
@@ -478,7 +498,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arena` | `@gbArena` | — |
+| `arena` | `@gbArena` | Memory arena used for grouped allocations. † |
 
 **LMX result type:** `gbAllocator`.
 
@@ -500,6 +520,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1176](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1176) · [gb.h:1177](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1177)
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_arena_allocator](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1177)
+
 
 <a id="method-capi_75d91ff128c093e5"></a>
 ## `gb_arena_allocator_proc`
@@ -511,7 +533,7 @@ Source: [gb.h:1176](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 | `allocator_data` | `@` | — |
 | `type` | `gbAllocationType` | — |
 | `size` | `isize` | — |
-| `alignment` | `isize` | — |
+| `alignment` | `isize` | Required alignment of the allocated or accessed memory. † |
 | `old_memory` | `@` | — |
 | `old_size` | `isize` | — |
 | `flags` | `u64` | — |
@@ -534,7 +556,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1178](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1178)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_arena_allocator_proc](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1178)
 
 
 <a id="method-capi_e3651ac62f58b712"></a>
@@ -544,7 +566,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arena` | `@gbArena` | — |
+| `arena` | `@gbArena` | Memory arena used for grouped allocations. † |
 
 ```c
 GB_DEF void gb_arena_check ( gbArena * arena )
@@ -562,7 +584,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1173](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1173)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_arena_check](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1173)
 
 
 <a id="method-capi_47c0340f15a3bed5"></a>
@@ -572,7 +594,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arena` | `@gbArena` | — |
+| `arena` | `@gbArena` | Memory arena used for grouped allocations. † |
 
 ```c
 GB_DEF void gb_arena_free ( gbArena * arena )
@@ -590,7 +612,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1169](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1169)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_arena_free](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1169)
 
 
 <a id="method-capi_61a4f0cf7bb3aeeb"></a>
@@ -600,8 +622,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arena` | `@gbArena` | — |
-| `backing` | `gbAllocator` | — |
+| `arena` | `@gbArena` | Memory arena used for grouped allocations. † |
+| `backing` | `gbAllocator` | Memory allocator interface and its associated user state. † |
 | `size` | `isize` | — |
 
 ```c
@@ -620,7 +642,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1167](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1167)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_arena_init_from_allocator](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1167)
 
 
 <a id="method-capi_b72b7620e31681e0"></a>
@@ -630,7 +652,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arena` | `@gbArena` | — |
+| `arena` | `@gbArena` | Memory arena used for grouped allocations. † |
 | `start` | `@` | — |
 | `size` | `isize` | — |
 
@@ -650,7 +672,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1166](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1166)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_arena_init_from_memory](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1166)
 
 
 <a id="method-capi_e0f877d3ef0b5d67"></a>
@@ -660,8 +682,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arena` | `@gbArena` | — |
-| `parent_arena` | `@gbArena` | — |
+| `arena` | `@gbArena` | Memory arena used for grouped allocations. † |
+| `parent_arena` | `@gbArena` | Memory arena used for grouped allocations. † |
 | `size` | `isize` | — |
 
 ```c
@@ -680,7 +702,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1168](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1168)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_arena_init_sub](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1168)
 
 
 <a id="method-capi_7c620084fbf34473"></a>
@@ -690,8 +712,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arena` | `@gbArena` | — |
-| `alignment` | `isize` | — |
+| `arena` | `@gbArena` | Memory arena used for grouped allocations. † |
+| `alignment` | `isize` | Required alignment of the allocated or accessed memory. † |
 
 **LMX result type:** `isize`.
 
@@ -711,7 +733,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1172](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1172)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_arena_size_remaining](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1172)
 
 
 <a id="method-capi_a1413e0e84d174cd"></a>
@@ -726,7 +748,7 @@ The retained source has no individual prose comment for this declaration. The si
 | `file` | `const_char_ptr` | — |
 | `line` | `i32` | — |
 | `msg` | `const_char_ptr` | — |
-| `varargs` | `[]lmx` | — |
+| `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
@@ -740,7 +762,7 @@ GB_DEF void gb_assert_handler ( char const * prefix , char const * condition , c
 
 Source: [gb.h:788](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L788)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_assert_handler](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L788)
 
 
 <a id="method-capi_f54f4e32384c5fad"></a>
@@ -750,7 +772,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@gbAtomic32_volatile` | — |
+| `a` | `@gbAtomic32_volatile` | Atomic value accessed by the synchronization operation. † |
 | `expected` | `i32` | — |
 | `desired` | `i32` | — |
 
@@ -772,7 +794,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:879](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L879)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Linearizability](https://en.wikipedia.org/wiki/Linearizability) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_atomic32_compare_exchange](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L879)
 
 
 <a id="method-capi_e5d351c0454c9e63"></a>
@@ -782,7 +804,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@gbAtomic32_volatile` | — |
+| `a` | `@gbAtomic32_volatile` | Atomic value accessed by the synchronization operation. † |
 | `desired` | `i32` | — |
 
 **LMX result type:** `i32`.
@@ -803,7 +825,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:880](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L880)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Linearizability](https://en.wikipedia.org/wiki/Linearizability) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_atomic32_exchanged](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L880)
 
 
 <a id="method-capi_7f67492a8d992893"></a>
@@ -813,7 +835,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@gbAtomic32_volatile` | — |
+| `a` | `@gbAtomic32_volatile` | Atomic value accessed by the synchronization operation. † |
 | `operand` | `i32` | — |
 
 **LMX result type:** `i32`.
@@ -834,7 +856,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:881](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L881)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Linearizability](https://en.wikipedia.org/wiki/Linearizability) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_atomic32_fetch_add](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L881)
 
 
 <a id="method-capi_273997d76ed17613"></a>
@@ -844,7 +866,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@gbAtomic32_volatile` | — |
+| `a` | `@gbAtomic32_volatile` | Atomic value accessed by the synchronization operation. † |
 | `operand` | `i32` | — |
 
 **LMX result type:** `i32`.
@@ -865,7 +887,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:882](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L882)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Linearizability](https://en.wikipedia.org/wiki/Linearizability) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_atomic32_fetch_and](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L882)
 
 
 <a id="method-capi_b567a624e913d51d"></a>
@@ -875,7 +897,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@gbAtomic32_volatile` | — |
+| `a` | `@gbAtomic32_volatile` | Atomic value accessed by the synchronization operation. † |
 | `operand` | `i32` | — |
 
 **LMX result type:** `i32`.
@@ -896,7 +918,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:883](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L883)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Linearizability](https://en.wikipedia.org/wiki/Linearizability) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_atomic32_fetch_or](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L883)
 
 
 <a id="method-capi_25b286ffc58179e9"></a>
@@ -906,7 +928,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@gbAtomic32_const_volatile` | — |
+| `a` | `@gbAtomic32_const_volatile` | Atomic value accessed by the synchronization operation. † |
 
 **LMX result type:** `i32`.
 
@@ -926,7 +948,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:877](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L877)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Linearizability](https://en.wikipedia.org/wiki/Linearizability) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_atomic32_load](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L877)
 
 
 <a id="method-capi_9c1ce246a009413f"></a>
@@ -936,7 +958,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@gbAtomic32_volatile` | — |
+| `a` | `@gbAtomic32_volatile` | Atomic value accessed by the synchronization operation. † |
 | `time_out` | `isize` | — |
 
 **LMX result type:** `b32`.
@@ -957,7 +979,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:884](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L884)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Linearizability](https://en.wikipedia.org/wiki/Linearizability) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_atomic32_spin_lock](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L884)
 
 
 <a id="method-capi_cca08a858992820d"></a>
@@ -967,7 +989,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@gbAtomic32_volatile` | — |
+| `a` | `@gbAtomic32_volatile` | Atomic value accessed by the synchronization operation. † |
 
 ```c
 GB_DEF void gb_atomic32_spin_unlock ( gbAtomic32 volatile * a )
@@ -985,7 +1007,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:885](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L885)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Linearizability](https://en.wikipedia.org/wiki/Linearizability) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_atomic32_spin_unlock](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L885)
 
 
 <a id="method-capi_d4c1c8a57d9282ec"></a>
@@ -995,7 +1017,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@gbAtomic32_volatile` | — |
+| `a` | `@gbAtomic32_volatile` | Atomic value accessed by the synchronization operation. † |
 | `value` | `i32` | — |
 
 ```c
@@ -1014,7 +1036,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:878](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L878)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Linearizability](https://en.wikipedia.org/wiki/Linearizability) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_atomic32_store](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L878)
 
 
 <a id="method-capi_8314e52a83f37d04"></a>
@@ -1024,7 +1046,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@gbAtomic32_volatile` | — |
+| `a` | `@gbAtomic32_volatile` | Atomic value accessed by the synchronization operation. † |
 
 **LMX result type:** `b32`.
 
@@ -1044,7 +1066,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:886](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L886)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Linearizability](https://en.wikipedia.org/wiki/Linearizability) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_atomic32_try_acquire_lock](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L886)
 
 
 <a id="method-capi_9c6312391a5cbaac"></a>
@@ -1054,7 +1076,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@gbAtomic64_volatile` | — |
+| `a` | `@gbAtomic64_volatile` | Atomic value accessed by the synchronization operation. † |
 | `expected` | `i64` | — |
 | `desired` | `i64` | — |
 
@@ -1076,7 +1098,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:891](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L891)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Linearizability](https://en.wikipedia.org/wiki/Linearizability) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_atomic64_compare_exchange](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L891)
 
 
 <a id="method-capi_9bdbbb1686a1271b"></a>
@@ -1086,7 +1108,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@gbAtomic64_volatile` | — |
+| `a` | `@gbAtomic64_volatile` | Atomic value accessed by the synchronization operation. † |
 | `desired` | `i64` | — |
 
 **LMX result type:** `i64`.
@@ -1107,7 +1129,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:892](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L892)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Linearizability](https://en.wikipedia.org/wiki/Linearizability) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_atomic64_exchanged](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L892)
 
 
 <a id="method-capi_15bb78830ccc624b"></a>
@@ -1117,7 +1139,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@gbAtomic64_volatile` | — |
+| `a` | `@gbAtomic64_volatile` | Atomic value accessed by the synchronization operation. † |
 | `operand` | `i64` | — |
 
 **LMX result type:** `i64`.
@@ -1138,7 +1160,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:893](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L893)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Linearizability](https://en.wikipedia.org/wiki/Linearizability) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_atomic64_fetch_add](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L893)
 
 
 <a id="method-capi_d21104d9bec842c5"></a>
@@ -1148,7 +1170,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@gbAtomic64_volatile` | — |
+| `a` | `@gbAtomic64_volatile` | Atomic value accessed by the synchronization operation. † |
 | `operand` | `i64` | — |
 
 **LMX result type:** `i64`.
@@ -1169,7 +1191,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:894](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L894)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Linearizability](https://en.wikipedia.org/wiki/Linearizability) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_atomic64_fetch_and](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L894)
 
 
 <a id="method-capi_cd623e8bffdeb63b"></a>
@@ -1179,7 +1201,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@gbAtomic64_volatile` | — |
+| `a` | `@gbAtomic64_volatile` | Atomic value accessed by the synchronization operation. † |
 | `operand` | `i64` | — |
 
 **LMX result type:** `i64`.
@@ -1200,7 +1222,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:895](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L895)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Linearizability](https://en.wikipedia.org/wiki/Linearizability) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_atomic64_fetch_or](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L895)
 
 
 <a id="method-capi_9056b3ea06998072"></a>
@@ -1210,7 +1232,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@gbAtomic64_const_volatile` | — |
+| `a` | `@gbAtomic64_const_volatile` | Atomic value accessed by the synchronization operation. † |
 
 **LMX result type:** `i64`.
 
@@ -1230,7 +1252,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:889](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L889)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Linearizability](https://en.wikipedia.org/wiki/Linearizability) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_atomic64_load](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L889)
 
 
 <a id="method-capi_8beaceeb143944d7"></a>
@@ -1240,7 +1262,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@gbAtomic64_volatile` | — |
+| `a` | `@gbAtomic64_volatile` | Atomic value accessed by the synchronization operation. † |
 | `time_out` | `isize` | — |
 
 **LMX result type:** `b32`.
@@ -1261,7 +1283,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:896](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L896)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Linearizability](https://en.wikipedia.org/wiki/Linearizability) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_atomic64_spin_lock](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L896)
 
 
 <a id="method-capi_d4137e44e85e2ae6"></a>
@@ -1271,7 +1293,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@gbAtomic64_volatile` | — |
+| `a` | `@gbAtomic64_volatile` | Atomic value accessed by the synchronization operation. † |
 
 ```c
 GB_DEF void gb_atomic64_spin_unlock ( gbAtomic64 volatile * a )
@@ -1289,7 +1311,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:897](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L897)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Linearizability](https://en.wikipedia.org/wiki/Linearizability) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_atomic64_spin_unlock](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L897)
 
 
 <a id="method-capi_5aee15c9092c7c95"></a>
@@ -1299,7 +1321,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@gbAtomic64_volatile` | — |
+| `a` | `@gbAtomic64_volatile` | Atomic value accessed by the synchronization operation. † |
 | `value` | `i64` | — |
 
 ```c
@@ -1318,7 +1340,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:890](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L890)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Linearizability](https://en.wikipedia.org/wiki/Linearizability) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_atomic64_store](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L890)
 
 
 <a id="method-capi_2898191b2cc70826"></a>
@@ -1328,7 +1350,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@gbAtomic64_volatile` | — |
+| `a` | `@gbAtomic64_volatile` | Atomic value accessed by the synchronization operation. † |
 
 **LMX result type:** `b32`.
 
@@ -1348,7 +1370,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:898](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L898)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Linearizability](https://en.wikipedia.org/wiki/Linearizability) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_atomic64_try_acquire_lock](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L898)
 
 
 <a id="method-capi_d78092521ca9d8c8"></a>
@@ -1358,7 +1380,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@gbAtomicPtr_volatile` | — |
+| `a` | `@gbAtomicPtr_volatile` | Atomic value accessed by the synchronization operation. † |
 | `expected` | `@` | — |
 | `desired` | `@` | — |
 
@@ -1380,7 +1402,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:903](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L903)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Linearizability](https://en.wikipedia.org/wiki/Linearizability) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_atomic_ptr_compare_exchange](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L903)
 
 
 <a id="method-capi_48d13eb9b1d236d8"></a>
@@ -1390,7 +1412,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@gbAtomicPtr_volatile` | — |
+| `a` | `@gbAtomicPtr_volatile` | Atomic value accessed by the synchronization operation. † |
 | `desired` | `@` | — |
 
 **LMX result type:** `@`.
@@ -1411,7 +1433,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:904](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L904)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Linearizability](https://en.wikipedia.org/wiki/Linearizability) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_atomic_ptr_exchanged](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L904)
 
 
 <a id="method-capi_5df121df5b3b34af"></a>
@@ -1421,7 +1443,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@gbAtomicPtr_volatile` | — |
+| `a` | `@gbAtomicPtr_volatile` | Atomic value accessed by the synchronization operation. † |
 | `operand` | `@` | — |
 
 **LMX result type:** `@`.
@@ -1442,7 +1464,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:905](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L905)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Linearizability](https://en.wikipedia.org/wiki/Linearizability) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_atomic_ptr_fetch_add](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L905)
 
 
 <a id="method-capi_49f377f870e73f01"></a>
@@ -1452,7 +1474,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@gbAtomicPtr_volatile` | — |
+| `a` | `@gbAtomicPtr_volatile` | Atomic value accessed by the synchronization operation. † |
 | `operand` | `@` | — |
 
 **LMX result type:** `@`.
@@ -1473,7 +1495,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:906](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L906)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Linearizability](https://en.wikipedia.org/wiki/Linearizability) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_atomic_ptr_fetch_and](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L906)
 
 
 <a id="method-capi_954be83385c5ec5e"></a>
@@ -1483,7 +1505,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@gbAtomicPtr_volatile` | — |
+| `a` | `@gbAtomicPtr_volatile` | Atomic value accessed by the synchronization operation. † |
 | `operand` | `@` | — |
 
 **LMX result type:** `@`.
@@ -1504,7 +1526,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:907](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L907)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Linearizability](https://en.wikipedia.org/wiki/Linearizability) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_atomic_ptr_fetch_or](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L907)
 
 
 <a id="method-capi_d5a0368b58d59949"></a>
@@ -1514,7 +1536,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@gbAtomicPtr_const_volatile` | — |
+| `a` | `@gbAtomicPtr_const_volatile` | Atomic value accessed by the synchronization operation. † |
 
 **LMX result type:** `@`.
 
@@ -1534,7 +1556,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:901](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L901)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Linearizability](https://en.wikipedia.org/wiki/Linearizability) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_atomic_ptr_load](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L901)
 
 
 <a id="method-capi_96894ad2f3b9357d"></a>
@@ -1544,7 +1566,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@gbAtomicPtr_volatile` | — |
+| `a` | `@gbAtomicPtr_volatile` | Atomic value accessed by the synchronization operation. † |
 | `time_out` | `isize` | — |
 
 **LMX result type:** `b32`.
@@ -1565,7 +1587,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:908](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L908)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Linearizability](https://en.wikipedia.org/wiki/Linearizability) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_atomic_ptr_spin_lock](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L908)
 
 
 <a id="method-capi_3f97887e05c08afc"></a>
@@ -1575,7 +1597,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@gbAtomicPtr_volatile` | — |
+| `a` | `@gbAtomicPtr_volatile` | Atomic value accessed by the synchronization operation. † |
 
 ```c
 GB_DEF void gb_atomic_ptr_spin_unlock ( gbAtomicPtr volatile * a )
@@ -1593,7 +1615,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:909](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L909)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Linearizability](https://en.wikipedia.org/wiki/Linearizability) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_atomic_ptr_spin_unlock](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L909)
 
 
 <a id="method-capi_317b9eb67565626b"></a>
@@ -1603,7 +1625,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@gbAtomicPtr_volatile` | — |
+| `a` | `@gbAtomicPtr_volatile` | Atomic value accessed by the synchronization operation. † |
 | `value` | `@` | — |
 
 ```c
@@ -1622,7 +1644,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:902](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L902)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Linearizability](https://en.wikipedia.org/wiki/Linearizability) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_atomic_ptr_store](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L902)
 
 
 <a id="method-capi_2855f56f3e3b4fa7"></a>
@@ -1632,7 +1654,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@gbAtomicPtr_volatile` | — |
+| `a` | `@gbAtomicPtr_volatile` | Atomic value accessed by the synchronization operation. † |
 
 **LMX result type:** `b32`.
 
@@ -1652,7 +1674,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:910](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L910)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Linearizability](https://en.wikipedia.org/wiki/Linearizability) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_atomic_ptr_try_acquire_lock](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L910)
 
 
 <a id="method-capi_b1663dc2275477d1"></a>
@@ -1688,6 +1710,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1336](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1336) · [gb.h:1338](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1338)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_binary_search](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1338)
+
 
 <a id="method-capi_a4bd26179e4e6f15"></a>
 ## `gb_bprintf`
@@ -1696,8 +1720,8 @@ Source: [gb.h:1336](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fmt` | `const_char_ptr` | — |
-| `varargs` | `[]lmx` | — |
+| `fmt` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
+| `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
@@ -1713,7 +1737,7 @@ GB_DEF char * gb_bprintf ( char const * fmt , ... ) GB_PRINTF_ARGS ( 1 )
 
 Source: [gb.h:2093](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2093)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_bprintf](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2093)
 
 
 <a id="method-capi_184b8d38dc4d0146"></a>
@@ -1723,8 +1747,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fmt` | `const_char_ptr` | — |
-| `va` | `va_list` | — |
+| `fmt` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
+| `va` | `va_list` | Native variable-argument list used by this operation. † |
 
 **LMX result type:** `@char`.
 
@@ -1744,7 +1768,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2094](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2094)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_bprintf_va](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2094)
 
 
 <a id="method-capi_0a3ec27a5f0de4c9"></a>
@@ -1754,7 +1778,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const_char_ptr` | — |
+| `str` | `const_char_ptr` | Character data processed by this text operation. † |
 | `c` | `char` | — |
 
 **LMX result type:** `const_char_ptr`.
@@ -1775,7 +1799,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1381](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1381)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_char_first_occurence](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1381)
 
 
 <a id="method-capi_79d4dc89deacd6e8"></a>
@@ -1807,6 +1831,8 @@ Source: [gb.h:1357](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_char_is_alpha](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1357)
+
 
 <a id="method-capi_b9545684c2539ab4"></a>
 ## `gb_char_is_alphanumeric`
@@ -1836,6 +1862,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [gb.h:1358](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1358)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_char_is_alphanumeric](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1358)
 
 
 <a id="method-capi_90e1c678f2d290b2"></a>
@@ -1867,6 +1895,8 @@ Source: [gb.h:1355](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_char_is_digit](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1355)
+
 
 <a id="method-capi_8d0622a2860cb52c"></a>
 ## `gb_char_is_hex_digit`
@@ -1896,6 +1926,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [gb.h:1356](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1356)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_char_is_hex_digit](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1356)
 
 
 <a id="method-capi_753a3e0d92b56f2c"></a>
@@ -1927,6 +1959,8 @@ Source: [gb.h:1354](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_char_is_space](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1354)
+
 
 <a id="method-capi_fe1614ca8209e761"></a>
 ## `gb_char_last_occurence`
@@ -1935,7 +1969,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const_char_ptr` | — |
+| `str` | `const_char_ptr` | Character data processed by this text operation. † |
 | `c` | `char` | — |
 
 **LMX result type:** `const_char_ptr`.
@@ -1956,7 +1990,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1382](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1382)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_char_last_occurence](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1382)
 
 
 <a id="method-capi_c74dca6e262e96e0"></a>
@@ -1990,6 +2024,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1346](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1346) · [gb.h:1352](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1352)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_char_to_lower](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1352)
+
 
 <a id="method-capi_44b76cc98929ab3d"></a>
 ## `gb_char_to_upper`
@@ -2020,6 +2056,8 @@ Source: [gb.h:1353](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_char_to_upper](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1353)
+
 
 <a id="method-capi_4d253ce1e719ffe9"></a>
 ## `gb_count_set_bits`
@@ -2049,6 +2087,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [gb.h:2157](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2157)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_count_set_bits](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2157)
 
 
 <a id="method-capi_291ed1376352032b"></a>
@@ -2081,6 +2121,8 @@ Source: [gb.h:1758](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_crc32](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1758)
+
 
 <a id="method-capi_b4cb6090b5de4c12"></a>
 ## `gb_crc64`
@@ -2112,6 +2154,8 @@ Source: [gb.h:1759](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_crc64](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1759)
+
 
 <a id="method-capi_2c2bc6dfc6efea98"></a>
 ## `gb_default_resize_align`
@@ -2120,11 +2164,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAllocator` | — |
+| `a` | `gbAllocator` | Memory allocator interface and its associated user state. † |
 | `ptr` | `@` | — |
 | `old_size` | `isize` | — |
 | `new_size` | `isize` | — |
-| `alignment` | `isize` | — |
+| `alignment` | `isize` | Required alignment of the allocated or accessed memory. † |
 
 **LMX result type:** `@`.
 
@@ -2145,6 +2189,8 @@ os\gb\default_resize_align(input_a input_ptr input_old_size input_new_size input
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [gb.h:1137](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1137) · [gb.h:1138](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1138)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_default_resize_align](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1138)
 
 
 <a id="method-capi_897f8836c285c580"></a>
@@ -2175,6 +2221,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [gb.h:1359](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1359)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_digit_to_int](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1359)
 
 
 <a id="method-capi_d88fd549525bfec7"></a>
@@ -2208,6 +2256,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:8649](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L8649) · [gb.h:2107](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2107)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_dll_load](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2107)
+
 
 <a id="method-capi_b34e3a65d224ff34"></a>
 ## `gb_dll_proc_address`
@@ -2239,6 +2289,8 @@ Source: [gb.h:2109](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_dll_proc_address](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2109)
+
 
 <a id="method-capi_12a355d78bdb9ef9"></a>
 ## `gb_dll_unload`
@@ -2266,6 +2318,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [gb.h:2108](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2108)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_dll_unload](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2108)
 
 
 <a id="method-capi_8d61f29f29effb59"></a>
@@ -2297,6 +2351,8 @@ Source: [gb.h:2153](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_endian_swap16](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2153)
+
 
 <a id="method-capi_d8fdf168ab829d34"></a>
 ## `gb_endian_swap32`
@@ -2326,6 +2382,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [gb.h:2154](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2154)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_endian_swap32](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2154)
 
 
 <a id="method-capi_a8093d770ed9a73c"></a>
@@ -2357,6 +2415,8 @@ Source: [gb.h:2155](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_endian_swap64](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2155)
+
 
 <a id="method-capi_67bdb86ff98eddd6"></a>
 ## `gb_exit`
@@ -2385,6 +2445,8 @@ Source: [gb.h:2148](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_exit](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2148)
+
 
 <a id="method-capi_a8d2ef6134158117"></a>
 ## `gb_file_close`
@@ -2393,7 +2455,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `@gbFile` | — |
+| `file` | `@gbFile` | File object used for file-system I/O. † |
 
 **LMX result type:** `gbFileError`.
 
@@ -2413,7 +2475,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2034](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2034)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_file_close](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2034)
 
 
 <a id="method-capi_1559058ac8a22cb6"></a>
@@ -2447,6 +2509,8 @@ Source: [gb.h:2059](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_file_copy](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2059)
+
 
 <a id="method-capi_03e369028914cfcf"></a>
 ## `gb_file_create`
@@ -2455,8 +2519,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `@gbFile` | — |
-| `filename` | `const_char_ptr` | — |
+| `file` | `@gbFile` | File object used for file-system I/O. † |
+| `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 
 **LMX result type:** `gbFileError`.
 
@@ -2476,7 +2540,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2022](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2022)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_file_create](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2022)
 
 
 <a id="method-capi_3a32827dc94ed59b"></a>
@@ -2508,6 +2572,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2056](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2056) · [gb.h:2057](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2057)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_file_exists](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2057)
+
 
 <a id="method-capi_761b154322dc8fd6"></a>
 ## `gb_file_free_contents`
@@ -2535,6 +2601,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [gb.h:2053](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2053)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_file_free_contents](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2053)
 
 
 <a id="method-capi_a8680cfcf445858e"></a>
@@ -2566,6 +2634,8 @@ Source: [gb.h:2020](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_file_get_standard](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2020)
+
 
 <a id="method-capi_dee8d3e8285f6394"></a>
 ## `gb_file_has_changed`
@@ -2574,7 +2644,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `@gbFile` | — |
+| `file` | `@gbFile` | File object used for file-system I/O. † |
 
 **LMX result type:** `b32`.
 
@@ -2594,7 +2664,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2040](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2040)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_file_has_changed](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2040)
 
 
 <a id="method-capi_b14ce91ae27718ea"></a>
@@ -2625,6 +2695,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [gb.h:2058](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2058)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_file_last_write_time](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2058)
 
 
 <a id="method-capi_474004d76d4a09e4"></a>
@@ -2657,6 +2729,8 @@ Source: [gb.h:2060](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_file_move](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2060)
+
 
 <a id="method-capi_ec3d9848c7b259b0"></a>
 ## `gb_file_name`
@@ -2665,7 +2739,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `@gbFile` | — |
+| `file` | `@gbFile` | File object used for file-system I/O. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -2685,7 +2759,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2038](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2038)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_file_name](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2038)
 
 
 <a id="method-capi_c4b9bf1c4e91af21"></a>
@@ -2695,10 +2769,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `@gbFile` | — |
+| `file` | `@gbFile` | File object used for file-system I/O. † |
 | `fd` | `gbFileDescriptor` | — |
 | `ops` | `gbFileOperations` | — |
-| `filename` | `const_char_ptr` | — |
+| `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 
 **LMX result type:** `gbFileError`.
 
@@ -2718,7 +2792,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2025](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2025)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_file_new](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2025)
 
 
 <a id="method-capi_02cce8b6e229675f"></a>
@@ -2728,8 +2802,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `@gbFile` | — |
-| `filename` | `const_char_ptr` | — |
+| `file` | `@gbFile` | File object used for file-system I/O. † |
+| `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 
 **LMX result type:** `gbFileError`.
 
@@ -2749,7 +2823,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2023](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2023)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_file_open](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2023)
 
 
 <a id="method-capi_b59661983b80b74f"></a>
@@ -2759,9 +2833,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `@gbFile` | — |
+| `file` | `@gbFile` | File object used for file-system I/O. † |
 | `mode` | `gbFileMode` | — |
-| `filename` | `const_char_ptr` | — |
+| `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 
 **LMX result type:** `gbFileError`.
 
@@ -2781,7 +2855,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2024](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2024)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_file_open_mode](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2024)
 
 
 <a id="method-capi_144a5a6b55ac0d77"></a>
@@ -2791,7 +2865,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `@gbFile` | — |
+| `file` | `@gbFile` | File object used for file-system I/O. † |
 | `buffer` | `@` | — |
 | `size` | `isize` | — |
 
@@ -2813,7 +2887,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2035](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2035)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_file_read](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2035)
 
 
 <a id="method-capi_6df142cd4568c230"></a>
@@ -2823,7 +2897,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `@gbFile` | — |
+| `file` | `@gbFile` | File object used for file-system I/O. † |
 | `buffer` | `@` | — |
 | `size` | `isize` | — |
 | `offset` | `i64` | — |
@@ -2846,7 +2920,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2028](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2028)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_file_read_at](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2028)
 
 
 <a id="method-capi_4266d094b7a15631"></a>
@@ -2856,7 +2930,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `@gbFile` | — |
+| `file` | `@gbFile` | File object used for file-system I/O. † |
 | `buffer` | `@` | — |
 | `size` | `isize` | — |
 | `offset` | `i64` | — |
@@ -2880,7 +2954,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2026](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2026)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_file_read_at_check](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2026)
 
 
 <a id="method-capi_116d1014a0058092"></a>
@@ -2890,7 +2964,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAllocator` | — |
+| `a` | `gbAllocator` | Memory allocator interface and its associated user state. † |
 | `zero_terminate` | `b32` | — |
 | `filepath` | `const_char_ptr` | — |
 
@@ -2912,7 +2986,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2052](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2052)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_file_read_contents](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2052)
 
 
 <a id="method-capi_a60b72607ee02635"></a>
@@ -2922,7 +2996,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const_char_ptr` | — |
+| `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 
 **LMX result type:** `b32`.
 
@@ -2942,7 +3016,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2061](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2061)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_file_remove](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2061)
 
 
 <a id="method-capi_50077bcd4d58b0e3"></a>
@@ -2952,7 +3026,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `@gbFile` | — |
+| `file` | `@gbFile` | File object used for file-system I/O. † |
 | `offset` | `i64` | — |
 
 **LMX result type:** `i64`.
@@ -2973,7 +3047,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2030](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2030)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_file_seek](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2030)
 
 
 <a id="method-capi_0aaf7e7296ef4ae3"></a>
@@ -2983,7 +3057,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `@gbFile` | — |
+| `file` | `@gbFile` | File object used for file-system I/O. † |
 
 **LMX result type:** `i64`.
 
@@ -3003,7 +3077,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2031](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2031)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_file_seek_to_end](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2031)
 
 
 <a id="method-capi_a7fae2b54f384058"></a>
@@ -3013,7 +3087,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `@gbFile` | — |
+| `file` | `@gbFile` | File object used for file-system I/O. † |
 
 **LMX result type:** `i64`.
 
@@ -3033,7 +3107,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2037](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2037)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_file_size](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2037)
 
 
 <a id="method-capi_6e2ddd6689a36a24"></a>
@@ -3043,8 +3117,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `@gbFile` | — |
-| `bytes` | `i64` | — |
+| `file` | `@gbFile` | File object used for file-system I/O. † |
+| `bytes` | `i64` | Amount of data measured in bytes. † |
 
 **LMX result type:** `i64`.
 
@@ -3064,7 +3138,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2032](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2032)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_file_skip](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2032)
 
 
 <a id="method-capi_bc5e55abee7354fd"></a>
@@ -3074,7 +3148,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `@gbFile` | — |
+| `file` | `@gbFile` | File object used for file-system I/O. † |
 
 **LMX result type:** `i64`.
 
@@ -3094,7 +3168,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2033](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2033)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_file_tell](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2033)
 
 
 <a id="method-capi_7fa0e0d40894c993"></a>
@@ -3104,7 +3178,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `@gbFile` | — |
+| `file` | `@gbFile` | File object used for file-system I/O. † |
 | `size` | `i64` | — |
 
 **LMX result type:** `gbFileError`.
@@ -3125,7 +3199,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2039](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2039)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_file_truncate](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2039)
 
 
 <a id="method-capi_e49789aceb5d7098"></a>
@@ -3135,7 +3209,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `@gbFile` | — |
+| `file` | `@gbFile` | File object used for file-system I/O. † |
 | `buffer` | `const_void_ptr` | — |
 | `size` | `isize` | — |
 
@@ -3157,7 +3231,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2036](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2036)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_file_write](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2036)
 
 
 <a id="method-capi_96319c4b6766be36"></a>
@@ -3167,7 +3241,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `@gbFile` | — |
+| `file` | `@gbFile` | File object used for file-system I/O. † |
 | `buffer` | `const_void_ptr` | — |
 | `size` | `isize` | — |
 | `offset` | `i64` | — |
@@ -3190,7 +3264,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2029](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2029)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_file_write_at](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2029)
 
 
 <a id="method-capi_24ae88842ef7d9bb"></a>
@@ -3200,7 +3274,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `@gbFile` | — |
+| `file` | `@gbFile` | File object used for file-system I/O. † |
 | `buffer` | `const_void_ptr` | — |
 | `size` | `isize` | — |
 | `offset` | `i64` | — |
@@ -3224,7 +3298,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2027](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2027)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_file_write_at_check](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2027)
 
 
 <a id="method-capi_cd6818a6f3f6d087"></a>
@@ -3257,6 +3331,8 @@ Source: [gb.h:1761](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_fnv32](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1761)
+
 
 <a id="method-capi_93e8ba0de736fdd8"></a>
 ## `gb_fnv32a`
@@ -3287,6 +3363,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [gb.h:1763](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1763)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_fnv32a](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1763)
 
 
 <a id="method-capi_fe81db9404371a7f"></a>
@@ -3319,6 +3397,8 @@ Source: [gb.h:1762](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_fnv64](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1762)
+
 
 <a id="method-capi_d219db477de9dadc"></a>
 ## `gb_fnv64a`
@@ -3350,6 +3430,8 @@ Source: [gb.h:1764](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_fnv64a](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1764)
+
 
 <a id="method-capi_7948c4b2f5180726"></a>
 ## `gb_fprintf`
@@ -3358,9 +3440,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@gbFile` | — |
-| `fmt` | `const_char_ptr` | — |
-| `varargs` | `[]lmx` | — |
+| `f` | `@gbFile` | File object used for file-system I/O. † |
+| `fmt` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
+| `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
@@ -3376,7 +3458,7 @@ GB_DEF isize gb_fprintf ( gbFile * f , char const * fmt , ... ) GB_PRINTF_ARGS (
 
 Source: [gb.h:2090](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2090)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_fprintf](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2090)
 
 
 <a id="method-capi_a8e819d5b3dbe4a5"></a>
@@ -3386,9 +3468,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@gbFile` | — |
-| `fmt` | `const_char_ptr` | — |
-| `va` | `va_list` | — |
+| `f` | `@gbFile` | File object used for file-system I/O. † |
+| `fmt` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
+| `va` | `va_list` | Native variable-argument list used by this operation. † |
 
 **LMX result type:** `isize`.
 
@@ -3408,7 +3490,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2091](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2091)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_fprintf_va](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2091)
 
 
 <a id="method-capi_964286874dec6ba1"></a>
@@ -3418,7 +3500,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAllocator` | — |
+| `a` | `gbAllocator` | Memory allocator interface and its associated user state. † |
 | `ptr` | `@` | — |
 
 ```c
@@ -3437,7 +3519,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1119](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1119)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_free](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1119)
 
 
 <a id="method-capi_47cf9a5382d7c9db"></a>
@@ -3447,7 +3529,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAllocator` | — |
+| `a` | `gbAllocator` | Memory allocator interface and its associated user state. † |
 
 ```c
 GB_DEF void gb_free_all ( gbAllocator a )
@@ -3465,7 +3547,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1120](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1120)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_free_all](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1120)
 
 
 <a id="method-capi_aef628cdfdcea739"></a>
@@ -3497,6 +3579,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1266](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1266) · [gb.h:1267](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1267)
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_free_list_allocator](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1267)
+
 
 <a id="method-capi_ec3ad3398e47f62e"></a>
 ## `gb_free_list_allocator_proc`
@@ -3508,7 +3592,7 @@ Source: [gb.h:1266](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 | `allocator_data` | `@` | — |
 | `type` | `gbAllocationType` | — |
 | `size` | `isize` | — |
-| `alignment` | `isize` | — |
+| `alignment` | `isize` | Required alignment of the allocated or accessed memory. † |
 | `old_memory` | `@` | — |
 | `old_size` | `isize` | — |
 | `flags` | `u64` | — |
@@ -3531,7 +3615,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1268](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1268)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_free_list_allocator_proc](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1268)
 
 
 <a id="method-capi_ba7cb8f4fdd48743"></a>
@@ -3563,6 +3647,8 @@ Source: [gb.h:1263](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_free_list_init](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1263)
+
 
 <a id="method-capi_31e1d7e0b369b0af"></a>
 ## `gb_free_list_init_from_allocator`
@@ -3572,7 +3658,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `fl` | `@gbFreeList` | — |
-| `backing` | `gbAllocator` | — |
+| `backing` | `gbAllocator` | Memory allocator interface and its associated user state. † |
 | `size` | `isize` | — |
 
 ```c
@@ -3591,7 +3677,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1264](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1264)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_free_list_init_from_allocator](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1264)
 
 
 <a id="method-capi_37586b9166e0c1d4"></a>
@@ -3621,6 +3707,8 @@ This operation takes no arguments. Its native build profile and documented prere
 
 Source: [gb.h:1142](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1142) · [gb.h:1144](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1144)
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_heap_allocator](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1144)
+
 
 <a id="method-capi_a0db980c7b2d80e6"></a>
 ## `gb_heap_allocator_proc`
@@ -3632,7 +3720,7 @@ Source: [gb.h:1142](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 | `allocator_data` | `@` | — |
 | `type` | `gbAllocationType` | — |
 | `size` | `isize` | — |
-| `alignment` | `isize` | — |
+| `alignment` | `isize` | Required alignment of the allocated or accessed memory. † |
 | `old_memory` | `@` | — |
 | `old_size` | `isize` | — |
 | `flags` | `u64` | — |
@@ -3655,7 +3743,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1145](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1145)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_heap_allocator_proc](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1145)
 
 
 <a id="method-capi_be538fc6bd3a4758"></a>
@@ -3687,6 +3775,8 @@ Source: [gb.h:1360](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_hex_digit_to_int](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1360)
+
 
 <a id="method-capi_390abbf68a7bc06a"></a>
 ## `gb_i64_to_str`
@@ -3696,7 +3786,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `value` | `i64` | — |
-| `string` | `@char` | — |
+| `string` | `@char` | Output string receiving the integer's textual representation. † |
 | `base` | `i32` | — |
 
 ```c
@@ -3715,7 +3805,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1392](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1392)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_i64_to_str](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1392)
 
 
 <a id="method-capi_f7a5b65cecd0b080"></a>
@@ -3747,6 +3837,8 @@ Source: [gb_ini.h:245](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_ini_error_string](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb_ini.h#L245)
+
 
 <a id="method-capi_1c8fd6913e4e8f25"></a>
 ## `gb_ini_parse`
@@ -3755,7 +3847,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const_char_ptr` | — |
+| `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 | `handler_func` | `@gbIniHandler` | — |
 | `data` | `@` | — |
 
@@ -3777,7 +3869,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb_ini.h:242](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb_ini.h#L242)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_ini_parse](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb_ini.h#L242)
 
 
 <a id="method-capi_475832fbac434872"></a>
@@ -3787,7 +3879,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `@FILE` | — |
+| `file` | `@FILE` | C file stream used by the operation. † |
 | `handler_func` | `@gbIniHandler` | — |
 | `data` | `@` | — |
 
@@ -3809,7 +3901,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb_ini.h:243](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb_ini.h#L243)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_ini_parse_file](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb_ini.h#L243)
 
 
 <a id="method-capi_9969bf89bc7a0aef"></a>
@@ -3843,6 +3935,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:792](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L792) · [gb.h:799](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L799)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_is_power_of_two](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L799)
+
 
 <a id="method-capi_9b5564f03bb198ed"></a>
 ## `gb_key_state_update`
@@ -3872,6 +3966,8 @@ Source: [gb.h:2314](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_key_state_update](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2314)
+
 
 <a id="method-capi_acc12f29d47aa774"></a>
 ## `gb_lfence`
@@ -3897,6 +3993,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [gb.h:917](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L917)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_lfence](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L917)
 
 
 <a id="method-capi_4a1aef0335fe53ea"></a>
@@ -3930,6 +4028,8 @@ Source: [gb.h:821](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d508
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_memchr](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L821)
+
 
 <a id="method-capi_513c04371e168498"></a>
 ## `gb_memcompare`
@@ -3962,6 +4062,8 @@ Source: [gb.h:819](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d508
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_memcompare](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L819)
+
 
 <a id="method-capi_7b4269e649637d2f"></a>
 ## `gb_memcopy`
@@ -3970,8 +4072,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@` | — |
-| `source` | `const_void_ptr` | — |
+| `dest` | `@` | Destination storage for the operation result. † |
+| `source` | `const_void_ptr` | Source data used by the operation. † |
 | `size` | `isize` | — |
 
 **LMX result type:** `@`.
@@ -3992,7 +4094,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:816](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L816)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_memcopy](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L816)
 
 
 <a id="method-capi_0be80850377bfa5d"></a>
@@ -4002,8 +4104,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@` | — |
-| `source` | `const_void_ptr` | — |
+| `dest` | `@` | Destination storage for the operation result. † |
+| `source` | `const_void_ptr` | Source data used by the operation. † |
 | `size` | `isize` | — |
 
 **LMX result type:** `@`.
@@ -4024,7 +4126,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:817](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L817)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: memmove (related C operation)](https://devdocs.io/c/string/byte/memmove) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_memmove](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L817)
 
 
 <a id="method-capi_420b6e009dcbd52d"></a>
@@ -4058,6 +4160,8 @@ Source: [gb.h:822](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d508
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_memrchr](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L822)
+
 
 <a id="method-capi_e2f57d4c3a035723"></a>
 ## `gb_memset`
@@ -4090,6 +4194,8 @@ Source: [gb.h:818](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d508
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: memset (related C operation)](https://devdocs.io/c/string/byte/memset) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_memset](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L818)
+
 
 <a id="method-capi_e7b5a79f907259b0"></a>
 ## `gb_memswap`
@@ -4120,6 +4226,8 @@ Source: [gb.h:820](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d508
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_memswap](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L820)
+
 
 <a id="method-capi_5efe38b7599bceb1"></a>
 ## `gb_mfence`
@@ -4145,6 +4253,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [gb.h:915](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L915)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_mfence](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L915)
 
 
 <a id="method-capi_ea445baed02fcc86"></a>
@@ -4177,6 +4287,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1766](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1766) · [gb.h:1768](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1768)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_murmur32](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1768)
+
 
 <a id="method-capi_ffec062d3029a113"></a>
 ## `gb_murmur32_seed`
@@ -4187,7 +4299,7 @@ Source: [gb.h:1766](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 |---|---|---|
 | `data` | `const_void_ptr` | — |
 | `len` | `isize` | — |
-| `seed` | `u32` | — |
+| `seed` | `u32` | Seed mixed into the hash calculation. † |
 
 **LMX result type:** `u32`.
 
@@ -4207,7 +4319,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1771](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1771)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_murmur32_seed](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1771)
 
 
 <a id="method-capi_64d25dae16efa046"></a>
@@ -4240,6 +4352,8 @@ Source: [gb.h:1769](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_murmur64](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1769)
+
 
 <a id="method-capi_02a24b418363c8e0"></a>
 ## `gb_murmur64_seed`
@@ -4250,7 +4364,7 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `data` | `const_void_ptr` | — |
 | `len` | `isize` | — |
-| `seed` | `u64` | — |
+| `seed` | `u64` | Seed mixed into the hash calculation. † |
 
 **LMX result type:** `u64`.
 
@@ -4270,7 +4384,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1772](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1772)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_murmur64_seed](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1772)
 
 
 <a id="method-capi_3ebfe1d1ef728b9c"></a>
@@ -4280,7 +4394,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@gbMutex` | — |
+| `m` | `@gbMutex` | Mutual-exclusion synchronization object. † |
 
 ```c
 GB_DEF void gb_mutex_destroy ( gbMutex * m )
@@ -4298,7 +4412,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:948](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L948)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Mutual exclusion](https://en.wikipedia.org/wiki/Mutual_exclusion) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_mutex_destroy](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L948)
 
 
 <a id="method-capi_5991e23377880324"></a>
@@ -4308,7 +4422,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@gbMutex` | — |
+| `m` | `@gbMutex` | Mutual-exclusion synchronization object. † |
 
 ```c
 GB_DEF void gb_mutex_init ( gbMutex * m )
@@ -4326,7 +4440,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:947](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L947)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Mutual exclusion](https://en.wikipedia.org/wiki/Mutual_exclusion) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_mutex_init](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L947)
 
 
 <a id="method-capi_b1214a9dcd114a1c"></a>
@@ -4336,7 +4450,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@gbMutex` | — |
+| `m` | `@gbMutex` | Mutual-exclusion synchronization object. † |
 
 ```c
 GB_DEF void gb_mutex_lock ( gbMutex * m )
@@ -4354,7 +4468,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:949](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L949)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Mutual exclusion](https://en.wikipedia.org/wiki/Mutual_exclusion) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_mutex_lock](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L949)
 
 
 <a id="method-capi_14f7219be35e9d60"></a>
@@ -4364,7 +4478,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@gbMutex` | — |
+| `m` | `@gbMutex` | Mutual-exclusion synchronization object. † |
 
 **LMX result type:** `b32`.
 
@@ -4384,7 +4498,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:950](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L950)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Mutual exclusion](https://en.wikipedia.org/wiki/Mutual_exclusion) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_mutex_try_lock](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L950)
 
 
 <a id="method-capi_9bcd799f65461f24"></a>
@@ -4394,7 +4508,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@gbMutex` | — |
+| `m` | `@gbMutex` | Mutual-exclusion synchronization object. † |
 
 ```c
 GB_DEF void gb_mutex_unlock ( gbMutex * m )
@@ -4412,7 +4526,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:951](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L951)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Mutual exclusion](https://en.wikipedia.org/wiki/Mutual_exclusion) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_mutex_unlock](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L951)
 
 
 <a id="method-capi_cef96ba1ccdeae90"></a>
@@ -4422,7 +4536,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const_char_ptr` | — |
+| `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -4442,7 +4556,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2075](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2075)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_path_base_name](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2075)
 
 
 <a id="method-capi_59646a54d139ce76"></a>
@@ -4452,7 +4566,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const_char_ptr` | — |
+| `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -4472,7 +4586,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2076](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2076)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_path_extension](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2076)
 
 
 <a id="method-capi_cf6a39c5d0630973"></a>
@@ -4482,8 +4596,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAllocator` | — |
-| `path` | `const_char_ptr` | — |
+| `a` | `gbAllocator` | Memory allocator interface and its associated user state. † |
+| `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 
 **LMX result type:** `@char`.
 
@@ -4503,7 +4617,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2077](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2077)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_path_get_full_name](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2077)
 
 
 <a id="method-capi_c9b0aa026bb86e6c"></a>
@@ -4513,7 +4627,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const_char_ptr` | — |
+| `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 
 **LMX result type:** `b32`.
 
@@ -4533,7 +4647,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2072](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2072)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_path_is_absolute](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2072)
 
 
 <a id="method-capi_a69b55a5b09feb5f"></a>
@@ -4543,7 +4657,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const_char_ptr` | — |
+| `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 
 **LMX result type:** `b32`.
 
@@ -4563,7 +4677,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2073](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2073)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_path_is_relative](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2073)
 
 
 <a id="method-capi_250eecade7aaaa9f"></a>
@@ -4573,7 +4687,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const_char_ptr` | — |
+| `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 
 **LMX result type:** `b32`.
 
@@ -4593,7 +4707,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2074](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2074)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_path_is_root](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2074)
 
 
 <a id="method-capi_0d4a2f4786c8cdf0"></a>
@@ -4603,7 +4717,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@gbPlatform` | — |
+| `p` | `@gbPlatform` | Platform/window context containing window and input state. † |
 
 ```c
 GB_DEF void gb_platform_destroy ( gbPlatform * p )
@@ -4621,7 +4735,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2509](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2509)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_platform_destroy](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2509)
 
 
 <a id="method-capi_5adbdc155d45539d"></a>
@@ -4631,7 +4745,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@gbPlatform` | — |
+| `p` | `@gbPlatform` | Platform/window context containing window and input state. † |
 
 ```c
 GB_DEF void gb_platform_display ( gbPlatform * p )
@@ -4649,7 +4763,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2508](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2508)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_platform_display](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2508)
 
 
 <a id="method-capi_0dcd4905f95fa95e"></a>
@@ -4659,8 +4773,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@gbPlatform` | — |
-| `a` | `gbAllocator` | — |
+| `p` | `@gbPlatform` | Platform/window context containing window and input state. † |
+| `a` | `gbAllocator` | Memory allocator interface and its associated user state. † |
 
 **LMX result type:** `@char`.
 
@@ -4682,6 +4796,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:10014](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L10014) · [gb.h:2515](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2515)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_platform_get_clipboard_text](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2515)
+
 
 <a id="method-capi_ecee9bcf31fe155c"></a>
 ## `gb_platform_has_clipboard_text`
@@ -4690,7 +4806,7 @@ Source: [gb.h:10014](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@gbPlatform` | — |
+| `p` | `@gbPlatform` | Platform/window context containing window and input state. † |
 
 **LMX result type:** `b32`.
 
@@ -4710,7 +4826,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2513](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2513)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_platform_has_clipboard_text](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2513)
 
 
 <a id="method-capi_05c319c8dcc5b1b0"></a>
@@ -4720,7 +4836,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@gbPlatform` | — |
+| `p` | `@gbPlatform` | Platform/window context containing window and input state. † |
 
 ```c
 GB_DEF void gb_platform_hide_window ( gbPlatform * p )
@@ -4738,7 +4854,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2522](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2522)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_platform_hide_window](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2522)
 
 
 <a id="method-capi_e1e5e145624e3aff"></a>
@@ -4748,7 +4864,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@gbPlatform` | — |
+| `p` | `@gbPlatform` | Platform/window context containing window and input state. † |
 | `window_title` | `const_char_ptr` | — |
 | `width` | `i32` | — |
 | `height` | `i32` | — |
@@ -4778,6 +4894,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2505](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2505) · [gb.h:2506](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2506)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_platform_init_with_opengl](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2506)
+
 
 <a id="method-capi_299576d7081d5a85"></a>
 ## `gb_platform_init_with_software`
@@ -4786,7 +4904,7 @@ Source: [gb.h:2505](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@gbPlatform` | — |
+| `p` | `@gbPlatform` | Platform/window context containing window and input state. † |
 | `window_title` | `const_char_ptr` | — |
 | `width` | `i32` | — |
 | `height` | `i32` | — |
@@ -4812,6 +4930,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:10277](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L10277) · [gb.h:2504](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2504)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_platform_init_with_software](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2504)
+
 
 <a id="method-capi_3b97dd718d6d266b"></a>
 ## `gb_platform_make_opengl_context_current`
@@ -4820,7 +4940,7 @@ Source: [gb.h:10277](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@gbPlatform` | — |
+| `p` | `@gbPlatform` | Platform/window context containing window and input state. † |
 
 ```c
 GB_DEF void gb_platform_make_opengl_context_current ( gbPlatform * p )
@@ -4838,7 +4958,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2520](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2520)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_platform_make_opengl_context_current](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2520)
 
 
 <a id="method-capi_7b3588b522889912"></a>
@@ -4848,8 +4968,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@gbPlatform` | — |
-| `str` | `const_char_ptr` | — |
+| `p` | `@gbPlatform` | Platform/window context containing window and input state. † |
+| `str` | `const_char_ptr` | Character data processed by this text operation. † |
 
 ```c
 GB_DEF void gb_platform_set_clipboard_text ( gbPlatform * p , char const * str )
@@ -4869,6 +4989,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:9984](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L9984) · [gb.h:2514](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2514)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_platform_set_clipboard_text](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2514)
+
 
 <a id="method-capi_833929bf47192154"></a>
 ## `gb_platform_set_controller_vibration`
@@ -4877,7 +4999,7 @@ Source: [gb.h:9984](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@gbPlatform` | — |
+| `p` | `@gbPlatform` | Platform/window context containing window and input state. † |
 | `index` | `isize` | — |
 | `left_motor` | `f32` | — |
 | `right_motor` | `f32` | — |
@@ -4898,7 +5020,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2512](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2512)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_platform_set_controller_vibration](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2512)
 
 
 <a id="method-capi_13336cf50bb88b40"></a>
@@ -4908,7 +5030,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@gbPlatform` | — |
+| `p` | `@gbPlatform` | Platform/window context containing window and input state. † |
 | `x` | `i32` | — |
 | `y` | `i32` | — |
 
@@ -4928,7 +5050,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2511](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2511)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_platform_set_mouse_position](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2511)
 
 
 <a id="method-capi_007076a433fbd023"></a>
@@ -4938,7 +5060,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@gbPlatform` | — |
+| `p` | `@gbPlatform` | Platform/window context containing window and input state. † |
 | `x` | `i32` | — |
 | `y` | `i32` | — |
 
@@ -4958,7 +5080,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2516](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2516)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_platform_set_window_position](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2516)
 
 
 <a id="method-capi_29a693d83677efb4"></a>
@@ -4968,9 +5090,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@gbPlatform` | — |
-| `title` | `const_char_ptr` | — |
-| `varargs` | `[]lmx` | — |
+| `p` | `@gbPlatform` | Platform/window context containing window and input state. † |
+| `title` | `const_char_ptr` | Text displayed as the title of the UI element or window. † |
+| `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
@@ -4984,7 +5106,7 @@ GB_DEF void gb_platform_set_window_title ( gbPlatform * p , char const * title ,
 
 Source: [gb.h:2517](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2517)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_platform_set_window_title](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2517)
 
 
 <a id="method-capi_b67185914bb0e4df"></a>
@@ -4994,7 +5116,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@gbPlatform` | — |
+| `p` | `@gbPlatform` | Platform/window context containing window and input state. † |
 | `show` | `b32` | — |
 
 ```c
@@ -5013,7 +5135,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2510](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2510)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_platform_show_cursor](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2510)
 
 
 <a id="method-capi_fc741f192c32e0be"></a>
@@ -5023,7 +5145,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@gbPlatform` | — |
+| `p` | `@gbPlatform` | Platform/window context containing window and input state. † |
 
 ```c
 GB_DEF void gb_platform_show_window ( gbPlatform * p )
@@ -5041,7 +5163,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2521](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2521)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_platform_show_window](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2521)
 
 
 <a id="method-capi_bfb2f70c631f4e8f"></a>
@@ -5051,7 +5173,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@gbPlatform` | — |
+| `p` | `@gbPlatform` | Platform/window context containing window and input state. † |
 
 ```c
 GB_DEF void gb_platform_toggle_borderless ( gbPlatform * p )
@@ -5069,7 +5191,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2519](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2519)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_platform_toggle_borderless](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2519)
 
 
 <a id="method-capi_de498578b9c924c3"></a>
@@ -5079,7 +5201,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@gbPlatform` | — |
+| `p` | `@gbPlatform` | Platform/window context containing window and input state. † |
 | `fullscreen_desktop` | `b32` | — |
 
 ```c
@@ -5098,7 +5220,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2518](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2518)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_platform_toggle_fullscreen](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2518)
 
 
 <a id="method-capi_9c77a3832a86e40d"></a>
@@ -5108,7 +5230,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@gbPlatform` | — |
+| `p` | `@gbPlatform` | Platform/window context containing window and input state. † |
 
 ```c
 GB_DEF void gb_platform_update ( gbPlatform * p )
@@ -5126,7 +5248,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2507](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2507)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_platform_update](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2507)
 
 
 <a id="method-capi_7563bd2cbe8228e9"></a>
@@ -5137,7 +5259,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ptr` | `@` | — |
-| `bytes` | `isize` | — |
+| `bytes` | `isize` | Amount of data measured in bytes. † |
 
 **LMX result type:** `@`.
 
@@ -5157,7 +5279,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:803](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L803)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_pointer_add](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L803)
 
 
 <a id="method-capi_b47bbfd09d3e424e"></a>
@@ -5168,7 +5290,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ptr` | `const_void_ptr` | — |
-| `bytes` | `isize` | — |
+| `bytes` | `isize` | Amount of data measured in bytes. † |
 
 **LMX result type:** `const_void_ptr`.
 
@@ -5188,7 +5310,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:805](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L805)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_pointer_add_const](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L805)
 
 
 <a id="method-capi_af22a50486b74cda"></a>
@@ -5221,6 +5343,8 @@ Source: [gb.h:807](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d508
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_pointer_diff](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L807)
+
 
 <a id="method-capi_ea1650053f0e0ef6"></a>
 ## `gb_pointer_sub`
@@ -5230,7 +5354,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ptr` | `@` | — |
-| `bytes` | `isize` | — |
+| `bytes` | `isize` | Amount of data measured in bytes. † |
 
 **LMX result type:** `@`.
 
@@ -5250,7 +5374,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:804](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L804)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_pointer_sub](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L804)
 
 
 <a id="method-capi_4fdb629e8e8feb63"></a>
@@ -5261,7 +5385,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ptr` | `const_void_ptr` | — |
-| `bytes` | `isize` | — |
+| `bytes` | `isize` | Amount of data measured in bytes. † |
 
 **LMX result type:** `const_void_ptr`.
 
@@ -5281,7 +5405,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:806](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L806)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_pointer_sub_const](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L806)
 
 
 <a id="method-capi_2e7399b32ed5df54"></a>
@@ -5291,7 +5415,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `@gbPool` | — |
+| `pool` | `@gbPool` | Fixed-size allocation pool. † |
 
 **LMX result type:** `gbAllocator`.
 
@@ -5313,6 +5437,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1214](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1214) · [gb.h:1215](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1215)
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_pool_allocator](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1215)
+
 
 <a id="method-capi_d4c14a922abdba5b"></a>
 ## `gb_pool_allocator_proc`
@@ -5324,7 +5450,7 @@ Source: [gb.h:1214](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 | `allocator_data` | `@` | — |
 | `type` | `gbAllocationType` | — |
 | `size` | `isize` | — |
-| `alignment` | `isize` | — |
+| `alignment` | `isize` | Required alignment of the allocated or accessed memory. † |
 | `old_memory` | `@` | — |
 | `old_size` | `isize` | — |
 | `flags` | `u64` | — |
@@ -5347,7 +5473,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1216](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1216)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_pool_allocator_proc](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1216)
 
 
 <a id="method-capi_f411834760b53829"></a>
@@ -5357,7 +5483,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `@gbPool` | — |
+| `pool` | `@gbPool` | Fixed-size allocation pool. † |
 
 ```c
 GB_DEF void gb_pool_free ( gbPool * pool )
@@ -5375,7 +5501,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1212](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1212)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_pool_free](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1212)
 
 
 <a id="method-capi_34a2f3cb2f451f2c"></a>
@@ -5385,8 +5511,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `@gbPool` | — |
-| `backing` | `gbAllocator` | — |
+| `pool` | `@gbPool` | Fixed-size allocation pool. † |
+| `backing` | `gbAllocator` | Memory allocator interface and its associated user state. † |
 | `num_blocks` | `isize` | — |
 | `block_size` | `isize` | — |
 
@@ -5406,7 +5532,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1210](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1210)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_pool_init](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1210)
 
 
 <a id="method-capi_1a07ee3ae2b9eafa"></a>
@@ -5416,8 +5542,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `@gbPool` | — |
-| `backing` | `gbAllocator` | — |
+| `pool` | `@gbPool` | Fixed-size allocation pool. † |
+| `backing` | `gbAllocator` | Memory allocator interface and its associated user state. † |
 | `num_blocks` | `isize` | — |
 | `block_size` | `isize` | — |
 | `block_align` | `isize` | — |
@@ -5438,7 +5564,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1211](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1211)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_pool_init_align](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1211)
 
 
 <a id="method-capi_fe8b9f640540bb87"></a>
@@ -5448,8 +5574,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fmt` | `const_char_ptr` | — |
-| `varargs` | `[]lmx` | — |
+| `fmt` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
+| `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
@@ -5469,6 +5595,8 @@ Printing
 
 Source: [gb.h:2080](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2080) · [gb.h:2086](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2086)
 
+**Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_printf](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2086)
+
 
 <a id="method-capi_fb6e0e7cad74521d"></a>
 ## `gb_printf_err`
@@ -5477,8 +5605,8 @@ Source: [gb.h:2080](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fmt` | `const_char_ptr` | — |
-| `varargs` | `[]lmx` | — |
+| `fmt` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
+| `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
@@ -5494,7 +5622,7 @@ GB_DEF isize gb_printf_err ( char const * fmt , ... ) GB_PRINTF_ARGS ( 1 )
 
 Source: [gb.h:2088](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2088)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_printf_err](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2088)
 
 
 <a id="method-capi_e7b0847eb18b859d"></a>
@@ -5504,8 +5632,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fmt` | `const_char_ptr` | — |
-| `va` | `va_list` | — |
+| `fmt` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
+| `va` | `va_list` | Native variable-argument list used by this operation. † |
 
 **LMX result type:** `isize`.
 
@@ -5525,7 +5653,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2089](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2089)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_printf_err_va](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2089)
 
 
 <a id="method-capi_fead2e0709cc710a"></a>
@@ -5535,8 +5663,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fmt` | `const_char_ptr` | — |
-| `va` | `va_list` | — |
+| `fmt` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
+| `va` | `va_list` | Native variable-argument list used by this operation. † |
 
 **LMX result type:** `isize`.
 
@@ -5556,7 +5684,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2087](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2087)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_printf_va](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2087)
 
 
 <a id="method-capi_499c875eab45e1ac"></a>
@@ -5588,6 +5716,8 @@ Source: [gb.h:1331](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_radix_sort_u16](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1331)
+
 
 <a id="method-capi_607f282d424fad30"></a>
 ## `gb_radix_sort_u32`
@@ -5617,6 +5747,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [gb.h:1332](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1332)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_radix_sort_u32](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1332)
 
 
 <a id="method-capi_525271138957a106"></a>
@@ -5648,6 +5780,8 @@ Source: [gb.h:1333](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_radix_sort_u64](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1333)
+
 
 <a id="method-capi_8c185bfe8960a726"></a>
 ## `gb_radix_sort_u8`
@@ -5678,6 +5812,8 @@ Source: [gb.h:1330](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_radix_sort_u8](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1330)
+
 
 <a id="method-capi_bb1d9da401702747"></a>
 ## `gb_random_gen_isize`
@@ -5686,7 +5822,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@gbRandom` | — |
+| `r` | `@gbRandom` | Pseudorandom-number generator state. † |
 
 **LMX result type:** `isize`.
 
@@ -5706,7 +5842,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2140](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2140)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_random_gen_isize](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2140)
 
 
 <a id="method-capi_1540cbcf7135fecc"></a>
@@ -5716,7 +5852,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@gbRandom` | — |
+| `r` | `@gbRandom` | Pseudorandom-number generator state. † |
 
 **LMX result type:** `u32`.
 
@@ -5736,7 +5872,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2137](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2137)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_random_gen_u32](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2137)
 
 
 <a id="method-capi_dabe801b69efbeef"></a>
@@ -5746,7 +5882,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@gbRandom` | — |
+| `r` | `@gbRandom` | Pseudorandom-number generator state. † |
 
 **LMX result type:** `u32`.
 
@@ -5766,7 +5902,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2138](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2138)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_random_gen_u32_unique](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2138)
 
 
 <a id="method-capi_078870cb0b0e5d2a"></a>
@@ -5776,7 +5912,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@gbRandom` | — |
+| `r` | `@gbRandom` | Pseudorandom-number generator state. † |
 
 **LMX result type:** `u64`.
 
@@ -5796,7 +5932,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2139](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2139)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_random_gen_u64](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2139)
 
 
 <a id="method-capi_f6763c5bd52734f8"></a>
@@ -5806,7 +5942,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@gbRandom` | — |
+| `r` | `@gbRandom` | Pseudorandom-number generator state. † |
 
 ```c
 GB_DEF void gb_random_init ( gbRandom * r )
@@ -5826,6 +5962,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2135](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2135) · [gb.h:2136](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2136)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_random_init](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2136)
+
 
 <a id="method-capi_ccf0940d17054247"></a>
 ## `gb_random_range_f64`
@@ -5834,7 +5972,7 @@ Source: [gb.h:2135](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@gbRandom` | — |
+| `r` | `@gbRandom` | Pseudorandom-number generator state. † |
 | `lower_inc` | `f64` | — |
 | `higher_inc` | `f64` | — |
 
@@ -5856,7 +5994,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2143](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2143)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_random_range_f64](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2143)
 
 
 <a id="method-capi_278c8e3b0a9f02d2"></a>
@@ -5866,7 +6004,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@gbRandom` | — |
+| `r` | `@gbRandom` | Pseudorandom-number generator state. † |
 | `lower_inc` | `i64` | — |
 | `higher_inc` | `i64` | — |
 
@@ -5888,7 +6026,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2141](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2141)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_random_range_i64](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2141)
 
 
 <a id="method-capi_532176c5187f581a"></a>
@@ -5898,7 +6036,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@gbRandom` | — |
+| `r` | `@gbRandom` | Pseudorandom-number generator state. † |
 | `lower_inc` | `isize` | — |
 | `higher_inc` | `isize` | — |
 
@@ -5920,7 +6058,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2142](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2142)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_random_range_isize](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2142)
 
 
 <a id="method-capi_7dd6c36530deb284"></a>
@@ -5952,6 +6090,8 @@ This operation takes no arguments. Its native build profile and documented prere
 
 Source: [gb.h:2112](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2112) · [gb.h:2118](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2118)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_rdtsc](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2118)
+
 
 <a id="method-capi_3883ebcaccc40bf7"></a>
 ## `gb_resize`
@@ -5960,7 +6100,7 @@ Source: [gb.h:2112](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAllocator` | — |
+| `a` | `gbAllocator` | Memory allocator interface and its associated user state. † |
 | `ptr` | `@` | — |
 | `old_size` | `isize` | — |
 | `new_size` | `isize` | — |
@@ -5983,7 +6123,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1121](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1121)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_resize](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1121)
 
 
 <a id="method-capi_388e80a633a374b2"></a>
@@ -5993,11 +6133,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAllocator` | — |
+| `a` | `gbAllocator` | Memory allocator interface and its associated user state. † |
 | `ptr` | `@` | — |
 | `old_size` | `isize` | — |
 | `new_size` | `isize` | — |
-| `alignment` | `isize` | — |
+| `alignment` | `isize` | Required alignment of the allocated or accessed memory. † |
 
 **LMX result type:** `@`.
 
@@ -6017,7 +6157,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1122](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1122)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_resize_align](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1122)
 
 
 <a id="method-capi_9b13fd7ff7d20219"></a>
@@ -6049,6 +6189,8 @@ Source: [gb.h:1344](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_reverse](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1344)
+
 
 <a id="method-capi_9ae8f54c876bbf9a"></a>
 ## `gb_scratch_allocator`
@@ -6079,6 +6221,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1287](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1287) · [gb.h:1288](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1288)
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_scratch_allocator](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1288)
+
 
 <a id="method-capi_816fd9b4a53d7376"></a>
 ## `gb_scratch_allocator_proc`
@@ -6090,7 +6234,7 @@ Source: [gb.h:1287](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 | `allocator_data` | `@` | — |
 | `type` | `gbAllocationType` | — |
 | `size` | `isize` | — |
-| `alignment` | `isize` | — |
+| `alignment` | `isize` | Required alignment of the allocated or accessed memory. † |
 | `old_memory` | `@` | — |
 | `old_size` | `isize` | — |
 | `flags` | `u64` | — |
@@ -6113,7 +6257,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1289](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1289)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_scratch_allocator_proc](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1289)
 
 
 <a id="method-capi_383a53f98977704b"></a>
@@ -6144,6 +6288,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [gb.h:1283](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1283)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_scratch_memory_init](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1283)
 
 
 <a id="method-capi_32dfc451a0b98b17"></a>
@@ -6176,6 +6322,8 @@ Source: [gb.h:1284](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_scratch_memory_is_in_use](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1284)
+
 
 <a id="method-capi_6e4bce6607e93e86"></a>
 ## `gb_semaphore_destroy`
@@ -6184,7 +6332,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@gbSemaphore` | — |
+| `s` | `@gbSemaphore` | Semaphore synchronization object. † |
 
 ```c
 GB_DEF void gb_semaphore_destroy ( gbSemaphore * s )
@@ -6202,7 +6350,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:931](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L931)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Semaphore (programming)](https://en.wikipedia.org/wiki/Semaphore_%28programming%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_semaphore_destroy](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L931)
 
 
 <a id="method-capi_37afd6d717e2731f"></a>
@@ -6212,7 +6360,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@gbSemaphore` | — |
+| `s` | `@gbSemaphore` | Semaphore synchronization object. † |
 
 ```c
 GB_DEF void gb_semaphore_init ( gbSemaphore * s )
@@ -6230,7 +6378,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:930](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L930)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Semaphore (programming)](https://en.wikipedia.org/wiki/Semaphore_%28programming%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_semaphore_init](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L930)
 
 
 <a id="method-capi_dfc83f70788bb116"></a>
@@ -6240,7 +6388,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@gbSemaphore` | — |
+| `s` | `@gbSemaphore` | Semaphore synchronization object. † |
 | `count` | `i32` | — |
 
 ```c
@@ -6259,7 +6407,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:932](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L932)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Semaphore (programming)](https://en.wikipedia.org/wiki/Semaphore_%28programming%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_semaphore_post](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L932)
 
 
 <a id="method-capi_8dd71df9615edfa2"></a>
@@ -6269,7 +6417,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@gbSemaphore` | — |
+| `s` | `@gbSemaphore` | Semaphore synchronization object. † |
 
 ```c
 GB_DEF void gb_semaphore_release ( gbSemaphore * s )
@@ -6287,7 +6435,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:933](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L933)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Semaphore (programming)](https://en.wikipedia.org/wiki/Semaphore_%28programming%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_semaphore_release](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L933)
 
 
 <a id="method-capi_06de2943195fe284"></a>
@@ -6297,7 +6445,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@gbSemaphore` | — |
+| `s` | `@gbSemaphore` | Semaphore synchronization object. † |
 
 ```c
 GB_DEF void gb_semaphore_wait ( gbSemaphore * s )
@@ -6315,7 +6463,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:934](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L934)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Semaphore (programming)](https://en.wikipedia.org/wiki/Semaphore_%28programming%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_semaphore_wait](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L934)
 
 
 <a id="method-capi_f56591458d7bf7d7"></a>
@@ -6346,6 +6494,8 @@ Source: [gb.h:2150](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_set_env](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2150)
+
 
 <a id="method-capi_127fa273d07a6247"></a>
 ## `gb_sfence`
@@ -6371,6 +6521,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [gb.h:916](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L916)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_sfence](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L916)
 
 
 <a id="method-capi_faa3772da35ebc34"></a>
@@ -6402,6 +6554,8 @@ Source: [gb.h:1341](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_shuffle](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1341)
+
 
 <a id="method-capi_8e3e40488a5ab0b2"></a>
 ## `gb_sleep_ms`
@@ -6430,6 +6584,8 @@ Source: [gb.h:2121](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_sleep_ms](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2121)
+
 
 <a id="method-capi_74ffa131aa7d55ca"></a>
 ## `gb_snprintf`
@@ -6438,10 +6594,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `@char` | — |
+| `str` | `@char` | Character data processed by this text operation. † |
 | `n` | `isize` | — |
-| `fmt` | `const_char_ptr` | — |
-| `varargs` | `[]lmx` | — |
+| `fmt` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
+| `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
@@ -6457,7 +6613,7 @@ GB_DEF isize gb_snprintf ( char * str , isize n , char const * fmt , ... ) GB_PR
 
 Source: [gb.h:2095](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2095)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_snprintf](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2095)
 
 
 <a id="method-capi_dcc9df44a241286a"></a>
@@ -6467,10 +6623,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `@char` | — |
+| `str` | `@char` | Character data processed by this text operation. † |
 | `n` | `isize` | — |
-| `fmt` | `const_char_ptr` | — |
-| `va` | `va_list` | — |
+| `fmt` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
+| `va` | `va_list` | Native variable-argument list used by this operation. † |
 
 **LMX result type:** `isize`.
 
@@ -6490,7 +6646,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:2096](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2096)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_snprintf_va](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2096)
 
 
 <a id="method-capi_3010a1a4b04d877e"></a>
@@ -6523,6 +6679,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1321](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1321) · [gb.h:1324](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1324)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_sort](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1324)
+
 
 <a id="method-capi_767bad30d6031f5e"></a>
 ## `gb_str_concat`
@@ -6531,12 +6689,12 @@ Source: [gb.h:1321](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@char` | — |
-| `dest_len` | `isize` | — |
+| `dest` | `@char` | Destination storage for the operation result. † |
+| `dest_len` | `isize` | Length or extent of the data referenced by `dest`. † |
 | `src_a` | `const_char_ptr` | — |
-| `src_a_len` | `isize` | — |
+| `src_a_len` | `isize` | Length or extent of the data referenced by `src_a`. † |
 | `src_b` | `const_char_ptr` | — |
-| `src_b_len` | `isize` | — |
+| `src_b_len` | `isize` | Length or extent of the data referenced by `src_b`. † |
 
 ```c
 GB_DEF void gb_str_concat ( char * dest , isize dest_len , char const * src_a , isize src_a_len , char const * src_b , isize src_b_len )
@@ -6554,7 +6712,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1384](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1384)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_str_concat](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1384)
 
 
 <a id="method-capi_57ec3afb230fcc1a"></a>
@@ -6564,7 +6722,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const_char_ptr` | — |
+| `str` | `const_char_ptr` | Character data processed by this text operation. † |
 | `prefix` | `const_char_ptr` | — |
 
 **LMX result type:** `b32`.
@@ -6585,7 +6743,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1378](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1378)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_str_has_prefix](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1378)
 
 
 <a id="method-capi_8dba916a44c03beb"></a>
@@ -6595,7 +6753,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const_char_ptr` | — |
+| `str` | `const_char_ptr` | Character data processed by this text operation. † |
 | `suffix` | `const_char_ptr` | — |
 
 **LMX result type:** `b32`.
@@ -6616,7 +6774,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1379](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1379)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_str_has_suffix](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1379)
 
 
 <a id="method-capi_e0a79d9ca70bd0e9"></a>
@@ -6626,7 +6784,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const_char_ptr` | — |
+| `str` | `const_char_ptr` | Character data processed by this text operation. † |
 | `end_ptr` | `@@char` | — |
 
 **LMX result type:** `f32`.
@@ -6647,7 +6805,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1390](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1390)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_str_to_f32](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1390)
 
 
 <a id="method-capi_18c392bb3b23d5f9"></a>
@@ -6657,7 +6815,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const_char_ptr` | — |
+| `str` | `const_char_ptr` | Character data processed by this text operation. † |
 | `end_ptr` | `@@char` | — |
 
 **LMX result type:** `f64`.
@@ -6678,7 +6836,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1391](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1391)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_str_to_f64](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1391)
 
 
 <a id="method-capi_09c2eeffd17a9b50"></a>
@@ -6688,7 +6846,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const_char_ptr` | — |
+| `str` | `const_char_ptr` | Character data processed by this text operation. † |
 | `end_ptr` | `@@char` | — |
 | `base` | `i32` | — |
 
@@ -6710,7 +6868,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1389](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1389)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_str_to_i64](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1389)
 
 
 <a id="method-capi_ae75548ca9d4ef6b"></a>
@@ -6720,7 +6878,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `@char` | — |
+| `str` | `@char` | Character data processed by this text operation. † |
 
 ```c
 GB_DEF void gb_str_to_lower ( char * str )
@@ -6740,6 +6898,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1362](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1362) · [gb.h:1363](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1363)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_str_to_lower](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1363)
+
 
 <a id="method-capi_33bbfba2dc5ca20f"></a>
 ## `gb_str_to_u64`
@@ -6748,7 +6908,7 @@ Source: [gb.h:1362](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const_char_ptr` | — |
+| `str` | `const_char_ptr` | Character data processed by this text operation. † |
 | `end_ptr` | `@@char` | — |
 | `base` | `i32` | — |
 
@@ -6772,6 +6932,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:6361](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L6361) · [gb.h:1388](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1388)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_str_to_u64](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1388)
+
 
 <a id="method-capi_2aa812a11733b99e"></a>
 ## `gb_str_to_upper`
@@ -6780,7 +6942,7 @@ Source: [gb.h:6361](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `@char` | — |
+| `str` | `@char` | Character data processed by this text operation. † |
 
 ```c
 GB_DEF void gb_str_to_upper ( char * str )
@@ -6798,7 +6960,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1364](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1364)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_str_to_upper](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1364)
 
 
 <a id="method-capi_1d5586ee8f9f0df3"></a>
@@ -6831,6 +6993,8 @@ Source: [gb.h:1368](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: strcmp (related C operation)](https://devdocs.io/c/string/byte/strcmp) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_strcmp](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1368)
+
 
 <a id="method-capi_a552847d2b016ece"></a>
 ## `gb_strcpy`
@@ -6839,8 +7003,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@char` | — |
-| `source` | `const_char_ptr` | — |
+| `dest` | `@char` | Destination storage for the operation result. † |
+| `source` | `const_char_ptr` | Source data used by the operation. † |
 
 **LMX result type:** `@char`.
 
@@ -6860,7 +7024,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1370](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1370)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: strcpy (related C operation)](https://devdocs.io/c/string/byte/strcpy) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_strcpy](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1370)
 
 
 <a id="method-capi_7ee94d32bf1689aa"></a>
@@ -6870,7 +7034,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `gbString_const` | — |
+| `str` | `gbString_const` | Dynamically allocated string managed by the gb library. † |
 
 **LMX result type:** `isize`.
 
@@ -6890,7 +7054,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1540](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1540)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_string_allocation_size](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1540)
 
 
 <a id="method-capi_7e4aad9d53d1a70b"></a>
@@ -6900,8 +7064,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `gbString` | — |
-| `other` | `gbString_const` | — |
+| `str` | `gbString` | Dynamically allocated string managed by the gb library. † |
+| `other` | `gbString_const` | Dynamically allocated string managed by the gb library. † |
 
 **LMX result type:** `gbString`.
 
@@ -6921,7 +7085,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1533](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1533)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_string_append](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1533)
 
 
 <a id="method-capi_65b4a0d41341f720"></a>
@@ -6931,9 +7095,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `gbString` | — |
+| `str` | `gbString` | Dynamically allocated string managed by the gb library. † |
 | `fmt` | `const_char_ptr` | — |
-| `varargs` | `[]lmx` | — |
+| `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
@@ -6949,7 +7113,7 @@ GB_DEF gbString gb_string_append_fmt ( gbString str , char const * fmt , ... )
 
 Source: [gb.h:1537](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1537)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_string_append_fmt](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1537)
 
 
 <a id="method-capi_606c6d997b2cd81f"></a>
@@ -6959,9 +7123,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `gbString` | — |
+| `str` | `gbString` | Dynamically allocated string managed by the gb library. † |
 | `other` | `const_void_ptr` | — |
-| `num_bytes` | `isize` | — |
+| `num_bytes` | `isize` | Amount of data measured in bytes. † |
 
 **LMX result type:** `gbString`.
 
@@ -6981,7 +7145,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1534](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1534)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_string_append_length](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1534)
 
 
 <a id="method-capi_0b53356c53fb5f1f"></a>
@@ -6991,7 +7155,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `gbString` | — |
+| `str` | `gbString` | Dynamically allocated string managed by the gb library. † |
 | `r` | `Rune` | — |
 
 **LMX result type:** `gbString`.
@@ -7012,7 +7176,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1536](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1536)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_string_append_rune](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1536)
 
 
 <a id="method-capi_1a8916caeac40b05"></a>
@@ -7022,7 +7186,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `gbString` | — |
+| `str` | `gbString` | Dynamically allocated string managed by the gb library. † |
 | `other` | `const_char_ptr` | — |
 
 **LMX result type:** `gbString`.
@@ -7043,7 +7207,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1535](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1535)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_string_appendc](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1535)
 
 
 <a id="method-capi_8697b21451608327"></a>
@@ -7053,8 +7217,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lhs` | `gbString_const` | — |
-| `rhs` | `gbString_const` | — |
+| `lhs` | `gbString_const` | Dynamically allocated string managed by the gb library. † |
+| `rhs` | `gbString_const` | Dynamically allocated string managed by the gb library. † |
 
 **LMX result type:** `b32`.
 
@@ -7074,7 +7238,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1541](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1541)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_string_are_equal](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1541)
 
 
 <a id="method-capi_78e6105312da72fc"></a>
@@ -7084,7 +7248,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `gbString_const` | — |
+| `str` | `gbString_const` | Dynamically allocated string managed by the gb library. † |
 
 **LMX result type:** `isize`.
 
@@ -7104,7 +7268,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1531](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1531)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_string_available_space](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1531)
 
 
 <a id="method-capi_b8862383050ce3d6"></a>
@@ -7114,7 +7278,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `gbString_const` | — |
+| `str` | `gbString_const` | Dynamically allocated string managed by the gb library. † |
 
 **LMX result type:** `isize`.
 
@@ -7134,7 +7298,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1530](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1530)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_string_capacity](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1530)
 
 
 <a id="method-capi_e81e03c7f682a3b1"></a>
@@ -7144,7 +7308,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `gbString` | — |
+| `str` | `gbString` | Dynamically allocated string managed by the gb library. † |
 
 ```c
 GB_DEF void gb_string_clear ( gbString str )
@@ -7162,7 +7326,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1532](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1532)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_string_clear](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1532)
 
 
 <a id="method-capi_f0ec5dc28dff3e1d"></a>
@@ -7172,8 +7336,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAllocator` | — |
-| `str` | `gbString_const` | — |
+| `a` | `gbAllocator` | Memory allocator interface and its associated user state. † |
+| `str` | `gbString_const` | Dynamically allocated string managed by the gb library. † |
 
 **LMX result type:** `gbString`.
 
@@ -7193,7 +7357,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1528](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1528)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_string_duplicate](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1528)
 
 
 <a id="method-capi_c8e3e369da87deb5"></a>
@@ -7203,7 +7367,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `gbString` | — |
+| `str` | `gbString` | Dynamically allocated string managed by the gb library. † |
 
 ```c
 GB_DEF void gb_string_free ( gbString str )
@@ -7221,7 +7385,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1527](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1527)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_string_free](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1527)
 
 
 <a id="method-capi_cf1b3d794194c742"></a>
@@ -7231,7 +7395,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `gbString_const` | — |
+| `str` | `gbString_const` | Dynamically allocated string managed by the gb library. † |
 
 **LMX result type:** `isize`.
 
@@ -7251,7 +7415,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1529](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1529)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_string_length](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1529)
 
 
 <a id="method-capi_49cac947d39ce7ab"></a>
@@ -7261,8 +7425,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAllocator` | — |
-| `str` | `const_char_ptr` | — |
+| `a` | `gbAllocator` | Memory allocator interface and its associated user state. † |
+| `str` | `const_char_ptr` | Character data processed by this text operation. † |
 
 **LMX result type:** `gbString`.
 
@@ -7282,7 +7446,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1525](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1525)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_string_make](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1525)
 
 
 <a id="method-capi_d98125c1d20d1e5a"></a>
@@ -7292,9 +7456,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAllocator` | — |
+| `a` | `gbAllocator` | Memory allocator interface and its associated user state. † |
 | `str` | `const_void_ptr` | — |
-| `num_bytes` | `isize` | — |
+| `num_bytes` | `isize` | Amount of data measured in bytes. † |
 
 **LMX result type:** `gbString`.
 
@@ -7314,7 +7478,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1526](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1526)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_string_make_length](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1526)
 
 
 <a id="method-capi_a43dbb961e55faa3"></a>
@@ -7324,7 +7488,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `gbAllocator` | — |
+| `a` | `gbAllocator` | Memory allocator interface and its associated user state. † |
 | `capacity` | `isize` | — |
 
 **LMX result type:** `gbString`.
@@ -7345,7 +7509,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1524](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1524)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_string_make_reserve](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1524)
 
 
 <a id="method-capi_13fffaa52c3e8748"></a>
@@ -7355,7 +7519,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `gbString` | — |
+| `str` | `gbString` | Dynamically allocated string managed by the gb library. † |
 | `add_len` | `isize` | — |
 
 **LMX result type:** `gbString`.
@@ -7376,7 +7540,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1539](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1539)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_string_make_space_for](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1539)
 
 
 <a id="method-capi_d7619a4dec9efe60"></a>
@@ -7386,8 +7550,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `gbString` | — |
-| `cstr` | `const_char_ptr` | — |
+| `str` | `gbString` | Dynamically allocated string managed by the gb library. † |
+| `cstr` | `const_char_ptr` | Character data processed by this text operation. † |
 
 **LMX result type:** `gbString`.
 
@@ -7407,7 +7571,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1538](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1538)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_string_set](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1538)
 
 
 <a id="method-capi_12c22550d462ce20"></a>
@@ -7417,7 +7581,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `gbString` | — |
+| `str` | `gbString` | Dynamically allocated string managed by the gb library. † |
 | `cut_set` | `const_char_ptr` | — |
 
 **LMX result type:** `gbString`.
@@ -7438,7 +7602,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1542](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1542)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_string_trim](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1542)
 
 
 <a id="method-capi_40565e9e92a13e7c"></a>
@@ -7448,7 +7612,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `gbString` | — |
+| `str` | `gbString` | Dynamically allocated string managed by the gb library. † |
 
 **LMX result type:** `gbString`.
 
@@ -7468,7 +7632,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1543](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1543)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_string_trim_space](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1543)
 
 
 <a id="method-capi_0d1429514e532727"></a>
@@ -7478,8 +7642,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@char` | — |
-| `source` | `const_char_ptr` | — |
+| `dest` | `@char` | Destination storage for the operation result. † |
+| `source` | `const_char_ptr` | Source data used by the operation. † |
 | `len` | `isize` | — |
 
 **LMX result type:** `isize`.
@@ -7500,7 +7664,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1372](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1372)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_strlcpy](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1372)
 
 
 <a id="method-capi_a6600473b2590246"></a>
@@ -7510,7 +7674,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const_char_ptr` | — |
+| `str` | `const_char_ptr` | Character data processed by this text operation. † |
 
 **LMX result type:** `isize`.
 
@@ -7530,7 +7694,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1366](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1366)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: strlen (related C operation)](https://devdocs.io/c/string/byte/strlen) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_strlen](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1366)
 
 
 <a id="method-capi_608a47ff2673f4f5"></a>
@@ -7564,6 +7728,8 @@ Source: [gb.h:1369](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: strncmp (related C operation)](https://devdocs.io/c/string/byte/strncmp) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_strncmp](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1369)
+
 
 <a id="method-capi_6a7064eff66fc27a"></a>
 ## `gb_strncpy`
@@ -7572,8 +7738,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@char` | — |
-| `source` | `const_char_ptr` | — |
+| `dest` | `@char` | Destination storage for the operation result. † |
+| `source` | `const_char_ptr` | Source data used by the operation. † |
 | `len` | `isize` | — |
 
 **LMX result type:** `@char`.
@@ -7594,7 +7760,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1371](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1371)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: strncpy (related C operation)](https://devdocs.io/c/string/byte/strncpy) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_strncpy](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1371)
 
 
 <a id="method-capi_ffb6610e92d49c9f"></a>
@@ -7604,7 +7770,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const_char_ptr` | — |
+| `str` | `const_char_ptr` | Character data processed by this text operation. † |
 | `max_len` | `isize` | — |
 
 **LMX result type:** `isize`.
@@ -7625,7 +7791,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1367](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1367)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_strnlen](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1367)
 
 
 <a id="method-capi_ff9f806096e28d68"></a>
@@ -7635,7 +7801,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `@char` | — |
+| `str` | `@char` | Character data processed by this text operation. † |
 
 **LMX result type:** `@char`.
 
@@ -7655,7 +7821,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1373](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1373)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_strrev](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1373)
 
 
 <a id="method-capi_03c141618fd14d3b"></a>
@@ -7689,6 +7855,8 @@ Source: [gb.h:1376](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_strtok](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1376)
+
 
 <a id="method-capi_8068f30f748b3db7"></a>
 ## `gb_sync_destroy`
@@ -7717,6 +7885,8 @@ Source: [gb.h:1011](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_sync_destroy](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1011)
+
 
 <a id="method-capi_68cfc9028daf6365"></a>
 ## `gb_sync_init`
@@ -7744,6 +7914,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [gb.h:1010](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1010)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_sync_init](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1010)
 
 
 <a id="method-capi_d2e04f9d115524eb"></a>
@@ -7775,6 +7947,8 @@ Source: [gb.h:1014](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_sync_reach](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1014)
+
 
 <a id="method-capi_10442620d7714b1f"></a>
 ## `gb_sync_reach_and_wait`
@@ -7803,6 +7977,8 @@ Source: [gb.h:1015](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_sync_reach_and_wait](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1015)
+
 
 <a id="method-capi_e4758038f1c0727a"></a>
 ## `gb_sync_release`
@@ -7830,6 +8006,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [gb.h:1013](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1013)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_sync_release](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1013)
 
 
 <a id="method-capi_ce319e7fecf193c8"></a>
@@ -7860,6 +8038,8 @@ Source: [gb.h:1012](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_sync_set_target](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1012)
+
 
 <a id="method-capi_f14fc4a2feff298c"></a>
 ## `gb_temp_arena_memory_begin`
@@ -7868,7 +8048,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arena` | `@gbArena` | — |
+| `arena` | `@gbArena` | Memory arena used for grouped allocations. † |
 
 **LMX result type:** `gbTempArenaMemory`.
 
@@ -7888,7 +8068,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1187](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1187)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_temp_arena_memory_begin](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1187)
 
 
 <a id="method-capi_10f36c3774c9eb99"></a>
@@ -7918,6 +8098,8 @@ Source: [gb.h:1188](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_temp_arena_memory_end](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1188)
+
 
 <a id="method-capi_c4106ad4f180cac5"></a>
 ## `gb_thread_current_id`
@@ -7946,6 +8128,8 @@ Source: [gb.h:994](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d508
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_thread_current_id](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L994)
+
 
 <a id="method-capi_c451c028a1dffd84"></a>
 ## `gb_thread_destroy`
@@ -7954,7 +8138,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@gbThread` | — |
+| `t` | `@gbThread` | Thread object and its execution state. † |
 
 ```c
 GB_DEF void gb_thread_destroy ( gbThread * t )
@@ -7972,7 +8156,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:989](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L989)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_thread_destroy](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L989)
 
 
 <a id="method-capi_e129f5d1501a8684"></a>
@@ -7982,7 +8166,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@gbThread` | — |
+| `t` | `@gbThread` | Thread object and its execution state. † |
 
 ```c
 GB_DEF void gb_thread_init ( gbThread * t )
@@ -8000,7 +8184,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:988](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L988)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_thread_init](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L988)
 
 
 <a id="method-capi_56245a4511cc5950"></a>
@@ -8010,7 +8194,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@gbThread_const` | — |
+| `t` | `@gbThread_const` | Thread object and its execution state. † |
 
 **LMX result type:** `b32`.
 
@@ -8030,7 +8214,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:993](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L993)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_thread_is_running](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L993)
 
 
 <a id="method-capi_9d3e630736e28ebd"></a>
@@ -8040,7 +8224,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@gbThread` | — |
+| `t` | `@gbThread` | Thread object and its execution state. † |
 
 ```c
 GB_DEF void gb_thread_join ( gbThread * t )
@@ -8058,7 +8242,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:992](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L992)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_thread_join](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L992)
 
 
 <a id="method-capi_3382350793807fd4"></a>
@@ -8068,7 +8252,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@gbThread` | — |
+| `t` | `@gbThread` | Thread object and its execution state. † |
 | `name` | `const_char_ptr` | — |
 
 ```c
@@ -8087,7 +8271,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:995](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L995)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_thread_set_name](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L995)
 
 
 <a id="method-capi_00f653f7179684a1"></a>
@@ -8097,7 +8281,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@gbThread` | — |
+| `t` | `@gbThread` | Thread object and its execution state. † |
 | `proc` | `@gbThreadProc` | — |
 | `data` | `@` | — |
 
@@ -8117,7 +8301,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:990](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L990)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_thread_start](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L990)
 
 
 <a id="method-capi_f0d66d3c25dc4cd0"></a>
@@ -8127,7 +8311,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@gbThread` | — |
+| `t` | `@gbThread` | Thread object and its execution state. † |
 | `proc` | `@gbThreadProc` | — |
 | `data` | `@` | — |
 | `stack_size` | `isize` | — |
@@ -8148,7 +8332,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:991](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L991)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_thread_start_with_stack](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L991)
 
 
 <a id="method-capi_fe7bf01dad07fbb7"></a>
@@ -8178,6 +8362,8 @@ Source: [gb.h:2119](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_time_now](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2119)
+
 
 <a id="method-capi_fd31bd3085212627"></a>
 ## `gb_u64_to_str`
@@ -8187,7 +8373,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `value` | `u64` | — |
-| `string` | `@char` | — |
+| `string` | `@char` | Character data processed by this text operation. † |
 | `base` | `i32` | — |
 
 ```c
@@ -8206,7 +8392,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1393](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1393)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_u64_to_str](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1393)
 
 
 <a id="method-capi_e830254c2dc3628b"></a>
@@ -8240,6 +8426,8 @@ Source: [gb.h:1408](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_ucs2_to_utf8](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1408)
+
 
 <a id="method-capi_17c6a93c9c3793df"></a>
 ## `gb_ucs2_to_utf8_buf`
@@ -8270,6 +8458,8 @@ Source: [gb.h:1410](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_ucs2_to_utf8_buf](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1410)
+
 
 <a id="method-capi_2d35e76072c95fdd"></a>
 ## `gb_unset_env`
@@ -8297,6 +8487,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [gb.h:2151](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2151)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_unset_env](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2151)
 
 
 <a id="method-capi_21eb697661654123"></a>
@@ -8326,6 +8518,8 @@ Source: [gb.h:2120](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_utc_time_now](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2120)
+
 
 <a id="method-capi_b6b84074b4d9a383"></a>
 ## `gb_utf8_codepoint_size`
@@ -8335,7 +8529,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `str` | `@u8_const` | — |
-| `str_len` | `isize` | — |
+| `str_len` | `isize` | Length or extent of the data referenced by `str`. † |
 
 **LMX result type:** `isize`.
 
@@ -8355,7 +8549,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1414](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1414)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_utf8_codepoint_size](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1414)
 
 
 <a id="method-capi_9b8bf49592e22b60"></a>
@@ -8366,7 +8560,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `str` | `@u8_const` | — |
-| `str_len` | `isize` | — |
+| `str_len` | `isize` | Length or extent of the data referenced by `str`. † |
 | `codepoint` | `@Rune` | — |
 
 **LMX result type:** `isize`.
@@ -8387,7 +8581,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1413](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1413)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_utf8_decode](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1413)
 
 
 <a id="method-capi_8527b4eb59ec7881"></a>
@@ -8419,6 +8613,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [gb.h:1415](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1415)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_utf8_encode_rune](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1415)
 
 
 <a id="method-capi_842915c2c0b900ee"></a>
@@ -8454,6 +8650,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:1396](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1396) · [gb.h:1403](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1403)
 
+**Further reading:** [DevDocs: strlen (related C operation)](https://devdocs.io/c/string/byte/strlen) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_utf8_strlen](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1403)
+
 
 <a id="method-capi_9ca4fb80693dddb9"></a>
 ## `gb_utf8_strnlen`
@@ -8484,6 +8682,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [gb.h:1404](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1404)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_utf8_strnlen](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1404)
 
 
 <a id="method-capi_06ef0a0dbb1f479c"></a>
@@ -8519,6 +8719,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:6739](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L6739) · [gb.h:1407](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1407)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_utf8_to_ucs2](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1407)
+
 
 <a id="method-capi_e69b748cc1d51c04"></a>
 ## `gb_utf8_to_ucs2_buf`
@@ -8548,6 +8750,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [gb.h:1409](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1409)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_utf8_to_ucs2_buf](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1409)
 
 
 <a id="method-capi_d43d557636583d92"></a>
@@ -8581,6 +8785,8 @@ Source: [gb.h:2495](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_video_mode](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2495)
+
 
 <a id="method-capi_8279e7a9a52a15c4"></a>
 ## `gb_video_mode_get_desktop`
@@ -8608,6 +8814,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [gb.h:2497](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2497)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_video_mode_get_desktop](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2497)
 
 
 <a id="method-capi_977c0a6eaee9a684"></a>
@@ -8640,6 +8848,8 @@ Source: [gb.h:2498](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_video_mode_get_fullscreen_modes](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2498)
+
 
 <a id="method-capi_c9110a952cdb67a9"></a>
 ## `gb_video_mode_is_valid`
@@ -8669,6 +8879,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [gb.h:2496](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2496)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_video_mode_is_valid](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2496)
 
 
 <a id="method-capi_513f092ec8b81038"></a>
@@ -8703,6 +8915,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [gb.h:5175](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L5175) · [gb.h:1068](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1068)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_virtual_memory](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1068)
+
 
 <a id="method-capi_61547321e61465d4"></a>
 ## `gb_virtual_memory_page_size`
@@ -8732,6 +8946,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [gb.h:1073](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1073)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_virtual_memory_page_size](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1073)
 
 
 <a id="method-capi_afb4501447584fdf"></a>
@@ -8764,6 +8980,8 @@ Source: [gb.h:1069](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_vm_alloc](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1069)
+
 
 <a id="method-capi_f2960eb1fea78028"></a>
 ## `gb_vm_free`
@@ -8794,6 +9012,8 @@ Source: [gb.h:1070](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_vm_free](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1070)
+
 
 <a id="method-capi_0fcf26c63f7e15d9"></a>
 ## `gb_vm_purge`
@@ -8823,6 +9043,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [gb.h:1072](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1072)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_vm_purge](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1072)
 
 
 <a id="method-capi_ac87d128fbbf118d"></a>
@@ -8856,6 +9078,8 @@ Source: [gb.h:1071](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_vm_trim](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1071)
+
 
 <a id="method-capi_477df23ada38cdb7"></a>
 ## `gb_yield`
@@ -8882,6 +9106,8 @@ Source: [gb.h:2149](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_yield](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2149)
+
 
 <a id="method-capi_b8d5d5bcb3d52dc2"></a>
 ## `gb_yield_thread`
@@ -8907,6 +9133,8 @@ os\gb\yield_thread()
 This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 Source: [gb.h:913](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L913) · [gb.h:914](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L914)
+
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_yield_thread](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L914)
 
 
 <a id="method-capi_6fdf7cd6b4b47109"></a>
@@ -8936,3 +9164,5 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [gb.h:810](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L810)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_zero_size](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L810)

@@ -47,6 +47,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_2b44b6325e8a2c0d).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5Fclose`](../../docs/core_catalog/bindings/document.lm2#L42004)
 
   file_id) by flushing all data to storage.
@@ -67,6 +69,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_0179c80ef62e70c2).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5Fclose_async`](../../docs/core_catalog/bindings/document.lm2#L44859)
 
   ------------------------------------------------------------------------- Function: H5Fclose_async
@@ -86,6 +90,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5F.c:1047](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5F.c#L1047) · [H5Fpublic.h:658](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L658)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_5aa970d2990ba3d1).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5Fcreate`](../../docs/core_catalog/bindings/document.lm2#L45686)
 
@@ -111,6 +117,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f5e10402092aaacd).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5Fcreate_async`](../../docs/core_catalog/bindings/document.lm2#L43798)
 
   ------------------------------------------------------------------------- Function: H5Fcreate_async
@@ -130,6 +138,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5F.c:661](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5F.c#L661) · [H5Fpublic.h:391](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L391)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_90c3074b6fc58128).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5Fflush`](../../docs/core_catalog/bindings/document.lm2#L46225)
 
@@ -153,6 +163,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_bf28aff92288c49d).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5Fflush_async`](../../docs/core_catalog/bindings/document.lm2#L43824)
 
   ------------------------------------------------------------------------- Function: H5Fflush_async
@@ -174,6 +186,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_095c461150917489).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5Fformat_convert`](../../docs/core_catalog/bindings/document.lm2#L41954)
 
   Internal API routines
@@ -193,6 +207,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5F.c:2435](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5F.c#L2435) · [H5Fpublic.h:1875](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1875)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f21d069568a1b6fd).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5Fget_access_plist`](../../docs/core_catalog/bindings/document.lm2#L41966)
 
@@ -217,6 +233,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_54b1e1963ed19e3d).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5Fget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L41974)
 
   ------------------------------------------------------------------------- Function: H5Fget_create_plist
@@ -240,6 +258,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c4ac45640f56b4e6).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5Fget_dset_no_attrs_hint`](../../docs/core_catalog/bindings/document.lm2#L54252)
 
   H5Fget_dset_no_attrs_hint() retrieves the no dataset attributes hint setting for the file specified by the file identifier \p file_id. This setting is used to inform the library to create minimized dataset object headers when `true.`
@@ -257,6 +277,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5Fpublic.h:1728](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1728) · [H5Fpublic.h:1750](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1750)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_96dfa0f0d2d037a9).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5Fget_eoa`](../../docs/core_catalog/bindings/document.lm2#L53857)
 
@@ -276,6 +298,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a1ebf2a970d08f18).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5Fget_file_image`](../../docs/core_catalog/bindings/document.lm2#L53368)
 
   H5Fget_file_image() retrieves a copy of the image of an existing, open file. This routine can be used with files opened using the SEC2 (or POSIX), STDIO, and Core (or Memory) virtual file drivers (VFDs).
@@ -293,6 +317,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5Fpublic.h:1035](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1035) · [H5Fpublic.h:1084](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1084)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_eb92882fddcbd555).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5Fget_fileno`](../../docs/core_catalog/bindings/document.lm2#L55309)
 
@@ -312,6 +338,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_7b5991f02a95d264).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5Fget_filesize`](../../docs/core_catalog/bindings/document.lm2#L53971)
 
   H5Fget_filesize() returns the size of the HDF5 file specified by file_id.
@@ -329,6 +357,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5Fpublic.h:977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L977) · [H5Fpublic.h:998](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L998)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a1c158e948175af0).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5Fget_free_sections`](../../docs/core_catalog/bindings/document.lm2#L46209)
 
@@ -348,6 +378,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5Fpublic.h:1416](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1416) · [H5Fpublic.h:1463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1463)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_6d0414ea3de0a5f3).
+
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5Fget_freespace`](../../docs/core_catalog/bindings/document.lm2#L42060)
 
@@ -369,6 +401,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a7c1eedb96395364).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5Fget_info1`](../../docs/core_catalog/bindings/document.lm2#L52963)
 
   H5Fget_info1() returns global information for the file associated with the object identifier `obj_id` in the H5F_info1_t `struct` named `file_info.`
@@ -386,6 +420,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5Fpublic.h:1926](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1926) · [H5Fpublic.h:1967](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1967)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_978780a7ee6f913d).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5Fget_info2`](../../docs/core_catalog/bindings/document.lm2#L52979)
 
@@ -405,6 +441,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f31808ec218a2b06).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5Fget_intent`](../../docs/core_catalog/bindings/document.lm2#L54907)
 
   Given the identifier of an open file, `file_id`, H5Fget_intent() retrieves the intended access mode" flag passed with H5Fopen() when the file was opened.
@@ -422,6 +460,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5Fpublic.h:744](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L744) · [H5Fpublic.h:770](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L770)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_293099838c7f0f79).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5Fget_mdc_config`](../../docs/core_catalog/bindings/document.lm2#L52397)
 
@@ -441,6 +481,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_5b17ea7bb213051c).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5Fget_mdc_hit_rate`](../../docs/core_catalog/bindings/document.lm2#L53825)
 
   hit_rate_ptr is undefined if the API call fails H5Fget_mdc_hit_rate() queries the metadata cache of the target file to obtain its hit rate {(cache hits / (cache hits + cache misses))} since the last time hit rate statistics were reset. If the cache has not been accessed since the last time the hit rate stats were reset, the hit rate is defined to be 0.0.
@@ -458,6 +500,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5Fpublic.h:1132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1132) · [H5Fpublic.h:1157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1157)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_0732832a0de3447a).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5Fget_mdc_image_info`](../../docs/core_catalog/bindings/document.lm2#L53873)
 
@@ -477,6 +521,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a83e1f550ec89891).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5Fget_mdc_logging_status`](../../docs/core_catalog/bindings/document.lm2#L54443)
 
   The metadata cache is a central part of the HDF5 library through which all \Emph{file metadata} reads and writes take place. File metadata is normally invisible to the user and is used by the library for purposes such as locating and indexing data. File metadata should not be confused with user metadata, which consists of attributes created by users and attached to HDF5 objects such as datasets via H5A API calls.
@@ -494,6 +540,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5Fpublic.h:1609](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1609) · [H5Fpublic.h:1651](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1651)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_21a02e824fb35fe2).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5Fget_mdc_size`](../../docs/core_catalog/bindings/document.lm2#L54814)
 
@@ -513,6 +561,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b5561c4998af8dfa).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5Fget_metadata_read_retry_info`](../../docs/core_catalog/bindings/document.lm2#L53012)
 
   \Bold{Failure Modes:} When the input identifier is not a file identifier. When the pointer to the output structure is NULL. When the memory allocation for `retries` failed.
@@ -530,6 +580,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5Fpublic.h:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1298) · [H5Fpublic.h:1382](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1382)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_82c3c8e2c791a08d).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5Fget_mpi_atomicity`](../../docs/core_catalog/bindings/document.lm2#L54236)
 
@@ -549,6 +601,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d73e42eaccf71cb5).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5Fget_name`](../../docs/core_catalog/bindings/document.lm2#L53538)
 
   H5Fget_name() retrieves the name of the file to which the object \p obj_id belongs. The object can be a file, group, dataset, attribute, or named datatype.
@@ -567,6 +621,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5Fpublic.h:1222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1222) · [H5Fpublic.h:1252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1252)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_4ef7a37741466731).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5Fget_obj_count`](../../docs/core_catalog/bindings/document.lm2#L55965)
 
@@ -593,6 +649,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_548dcee9e495addc).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5Fget_obj_ids`](../../docs/core_catalog/bindings/document.lm2#L56562)
 
   ------------------------------------------------------------------------- obj_id_list Given the file identifier `file_id` and the type of objects to be identified, types, H5Fget_obj_ids() returns the list of identifiers for all open HDF5 objects fitting the specified criteria.
@@ -612,6 +670,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_7be5834c5b4abfc2).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5Fget_page_buffering_stats`](../../docs/core_catalog/bindings/document.lm2#L56303)
 
   H5Fget_page_buffering_stats() retrieves page buffering statistics such as the number of metadata and raw data accesses (`accesses`), hits (`hits`), misses (`misses`), evictions (`evictions`), and accesses that bypass the page buffer (`bypasses`).
@@ -630,6 +690,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_24277aa8f56d16e5).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5Fget_vfd_handle`](../../docs/core_catalog/bindings/document.lm2#L51482)
 
   Given the file identifier `file_id` and the file access property list `fapl_id`, H5Fget_vfd_handle() returns a pointer to the file handle from the low-level file driver currently being used by the HDF5 library for file I/O.
@@ -647,6 +709,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5Fpublic.h:873](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L873) · [H5Fpublic.h:898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L898)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_87c9fbbf74e7ac55).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5Fincrement_filesize`](../../docs/core_catalog/bindings/document.lm2#L51727)
 
@@ -669,6 +733,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5F.c:2636](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5F.c#L2636) · [H5Fpublic.h:1016](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1016)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_0edb165397e99a80).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5Fis_accessible`](../../docs/core_catalog/bindings/document.lm2#L45514)
 
@@ -693,6 +759,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_3a7da4f202853f2c).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5Fis_hdf5`](../../docs/core_catalog/bindings/document.lm2#L41350)
 
   H5Fis_hdf5() determines whether a file is in the HDF5 format.
@@ -715,6 +783,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b98dd3332971455f).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5Fmount`](../../docs/core_catalog/bindings/document.lm2#L49558)
 
   H5Fmount() mounts the file specified by `child` onto the object specified by `loc` and `name` using the mount properties `plist` If the object specified by `loc` is a dataset, named datatype or attribute, then the file will be mounted at the location where the attribute, dataset, or named datatype is attached.
@@ -736,6 +806,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5F.c:1172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5F.c#L1172) · [H5Fpublic.h:899](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L899)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ef3ff4d8979966b3).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5Fopen`](../../docs/core_catalog/bindings/document.lm2#L45645)
 
@@ -761,6 +833,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8e666fdf2acb650f).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5Fopen_async`](../../docs/core_catalog/bindings/document.lm2#L43768)
 
   ------------------------------------------------------------------------- Function: H5Fopen_async
@@ -781,6 +855,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5F.c:835](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5F.c#L835) · [H5Fpublic.h:507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L507)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c2aab4eb3725b1b4).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5Freopen`](../../docs/core_catalog/bindings/document.lm2#L41984)
 
@@ -806,6 +882,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_e8707c2b8d3af2ce).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5Freopen_async`](../../docs/core_catalog/bindings/document.lm2#L44882)
 
   ------------------------------------------------------------------------- Function: H5Freopen_async
@@ -827,6 +905,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_23c8460eff981adf).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5Freset_mdc_hit_rate_stats`](../../docs/core_catalog/bindings/document.lm2#L42013)
 
   H5Freset_mdc_hit_rate_stats() resets the hit rate statistics counters in the metadata cache associated with the specified file.
@@ -847,6 +927,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_32ea39a0d9208496).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5Freset_page_buffering_stats`](../../docs/core_catalog/bindings/document.lm2#L42022)
 
   ------------------------------------------------------------------------- Function: H5Freset_page_buffering_stats
@@ -866,6 +948,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5F.c:2475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5F.c#L2475) · [H5Fpublic.h:1652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1652)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9041e9f960c041f7).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5Fset_dset_no_attrs_hint`](../../docs/core_catalog/bindings/document.lm2#L52200)
 
@@ -889,6 +973,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_cda2da06944673d4).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5Fset_latest_format`](../../docs/core_catalog/bindings/document.lm2#L52182)
 
   ------------------------------------------------------------------------- Function: H5Fset_latest_format
@@ -910,6 +996,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5Fdeprec.c:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fdeprec.c#L173) · [H5Fpublic.h:1968](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1968)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1783cf5d672cd339).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5Fset_libver_bounds`](../../docs/core_catalog/bindings/document.lm2#L46169)
 
@@ -933,6 +1021,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_656ec2b81e9be546).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5Fset_mdc_config`](../../docs/core_catalog/bindings/document.lm2#L53587)
 
   H5AC-cache-config-t "here". H5Fset_mdc_config() attempts to configure the file's metadata cache according configuration supplied in `config_ptr.` H5ACpublic.h H5AC_cache_config_t_snip \click4more
@@ -954,6 +1044,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5F.c:1802](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5F.c#L1802) · [H5Fpublic.h:1111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1111)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a41738113054e937).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5Fset_mpi_atomicity`](../../docs/core_catalog/bindings/document.lm2#L52168)
 
@@ -978,6 +1070,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_6dcfc9f4334ee38d).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5Fstart_mdc_logging`](../../docs/core_catalog/bindings/document.lm2#L42030)
 
   ------------------------------------------------------------------------- Function: H5Fstart_mdc_logging
@@ -997,6 +1091,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5F.c:2281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5F.c#L2281) · [H5Fpublic.h:1514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1514)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_4391d80aec1cb003).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5Fstart_swmr_write`](../../docs/core_catalog/bindings/document.lm2#L42040)
 
@@ -1018,6 +1114,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_3c70323210d5de4d).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5Fstop_mdc_logging`](../../docs/core_catalog/bindings/document.lm2#L42048)
 
   ------------------------------------------------------------------------- Function: H5Fstop_mdc_logging
@@ -1037,6 +1135,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5F.c:2316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5F.c#L2316) · [H5Fpublic.h:1564](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1564)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b8fb12453a6f20c7).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5Funmount`](../../docs/core_catalog/bindings/document.lm2#L47395)
 
@@ -1060,6 +1160,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ac96a1295b377f36).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5free_memory`](../../docs/core_catalog/bindings/document.lm2#L58883)
 
   H5free_memory() frees the memory that has been allocated by the caller with H5allocate_memory() or by the HDF5 library on behalf of the caller.
@@ -1081,6 +1183,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5.c:1220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5.c#L1220) · [H5public.h:802](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5public.h#L802)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_056ad555201a3663).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 ### File drivers
 
@@ -1113,6 +1217,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8d72f55d46fa088f).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5FDclose`](../../docs/core_catalog/bindings/document.lm2#L58924)
 
   ------------------------------------------------------------------------- Function: H5FDclose
@@ -1132,6 +1238,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5FD.c:1009](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FD.c#L1009) · [H5FDdevelop.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDdevelop.h#L375)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_89439e4e14e4e91a).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5FDcmp`](../../docs/core_catalog/bindings/document.lm2#L58977)
 
@@ -1161,6 +1269,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_73579fbfae4b5cb4).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5FDctl`](../../docs/core_catalog/bindings/document.lm2#L57106)
 
   ------------------------------------------------------------------------- Function: H5FDctl
@@ -1180,6 +1290,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5FD.c:2703](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FD.c#L2703) · [H5FDdevelop.h:415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDdevelop.h#L415)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c4480abfd5fdf4fc).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5FDdelete`](../../docs/core_catalog/bindings/document.lm2#L45542)
 
@@ -1201,6 +1313,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_236b9e2e48942316).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5FDdriver_query`](../../docs/core_catalog/bindings/document.lm2#L55295)
 
   Queries a virtual file driver (VFD) for feature flags. Takes a VFD hid_t so it can be used before the file is opened. For example, this could be used to check if a VFD supports SWMR.
@@ -1218,6 +1332,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5FDpublic.h:424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDpublic.h#L424) · [H5FDpublic.h:444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDpublic.h#L444)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_22058ec1ade45192).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5FDflush`](../../docs/core_catalog/bindings/document.lm2#L57002)
 
@@ -1239,6 +1355,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_048870132a5527bd).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5FDfree`](../../docs/core_catalog/bindings/document.lm2#L56779)
 
   ------------------------------------------------------------------------- Function: H5FDfree
@@ -1258,6 +1376,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5FD.c:1311](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FD.c#L1311) · [H5FDdevelop.h:379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDdevelop.h#L379)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f85278d81a2f60b7).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5FDget_eoa`](../../docs/core_catalog/bindings/document.lm2#L56732)
 
@@ -1279,6 +1399,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5FD.c:1356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FD.c#L1356) · [H5FDdevelop.h:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDdevelop.h#L380)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ced0e1a0ed05cfe4).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5FDget_eof`](../../docs/core_catalog/bindings/document.lm2#L56741)
 
@@ -1302,6 +1424,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c6edc12effab3793).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5FDget_vfd_handle`](../../docs/core_catalog/bindings/document.lm2#L57026)
 
   **Call shape [`H5FDget_vfd_handle`](../../docs/core_catalog/bindings/document.lm2#L57026):**
@@ -1315,6 +1439,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5FDdevelop.h:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDdevelop.h#L383)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d9ae5c7b7af512ca).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5FDis_driver_registered_by_name`](../../docs/core_catalog/bindings/document.lm2#L41339)
 
@@ -1338,6 +1464,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8855a0a3fa85d7c4).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5FDis_driver_registered_by_value`](../../docs/core_catalog/bindings/document.lm2#L39806)
 
   ------------------------------------------------------------------------- Function: H5FDis_driver_registered_by_value
@@ -1360,6 +1488,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_43746ce6bc63729f).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5FDlock`](../../docs/core_catalog/bindings/document.lm2#L57085)
 
   ------------------------------------------------------------------------- Function: H5FDlock
@@ -1380,6 +1510,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_2bba198e8043c43f).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5FDonion_get_revision_count`](../../docs/core_catalog/bindings/document.lm2#L45596)
 
   -------------------------------------------------------------------------- H5FDonion_get_revision_count() returns the number of revisions for an onion file. It takes the file name and file access property list that is set for the onion VFD driver.
@@ -1397,6 +1529,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5FDonion.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDonion.h#L163) · [H5FDonion.h:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDonion.h#L182)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9c739aa2e1a64c96).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5FDopen`](../../docs/core_catalog/bindings/document.lm2#L45664)
 
@@ -1420,6 +1554,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_46ea8d48865d8beb).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5FDquery`](../../docs/core_catalog/bindings/document.lm2#L58466)
 
   **Call shape [`H5FDquery`](../../docs/core_catalog/bindings/document.lm2#L58466):**
@@ -1434,6 +1570,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_883daabd2fdc78ad).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5FDread`](../../docs/core_catalog/bindings/document.lm2#L56822)
 
   **Call shape [`H5FDread`](../../docs/core_catalog/bindings/document.lm2#L56822):**
@@ -1447,6 +1585,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5FDdevelop.h:384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDdevelop.h#L384)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_e78ecf989b7b253a).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5FDread_from_selection`](../../docs/core_catalog/bindings/document.lm2#L56947)
 
@@ -1474,6 +1614,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_592c8ef2157c1ea5).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5FDread_selection`](../../docs/core_catalog/bindings/document.lm2#L56972)
 
   **Call shape [`H5FDread_selection`](../../docs/core_catalog/bindings/document.lm2#L56972):**
@@ -1487,6 +1629,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5FDdevelop.h:392](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDdevelop.h#L392)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9acd78d64188d345).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5FDread_vector`](../../docs/core_catalog/bindings/document.lm2#L57048)
 
@@ -1502,6 +1646,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_910504f3e5520467).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5FDread_vector_from_selection`](../../docs/core_catalog/bindings/document.lm2#L56985)
 
   **Call shape [`H5FDread_vector_from_selection`](../../docs/core_catalog/bindings/document.lm2#L56985):**
@@ -1515,6 +1661,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5FDdevelop.h:398](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDdevelop.h#L398)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_6ab947ea5525b738).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5FDregister`](../../docs/core_catalog/bindings/document.lm2#L58960)
 
@@ -1540,6 +1688,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_db2f14d7e345ba5f).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5FDset_eoa`](../../docs/core_catalog/bindings/document.lm2#L56758)
 
   ------------------------------------------------------------------------- Function: H5FDset_eoa
@@ -1560,6 +1710,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5FD.c:1393](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FD.c#L1393) · [H5FDdevelop.h:381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDdevelop.h#L381)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b72f079d62fd78ef).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5FDsubfiling_get_file_mapping`](../../docs/core_catalog/bindings/document.lm2#L54551)
 
@@ -1590,6 +1742,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_326f1b882268d986).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5FDtruncate`](../../docs/core_catalog/bindings/document.lm2#L57012)
 
   ------------------------------------------------------------------------- Function: H5FDtruncate
@@ -1609,6 +1763,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5FD.c:2498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FD.c#L2498) · [H5FDdevelop.h:411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDdevelop.h#L411)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_057798cd6caf3c27).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5FDunlock`](../../docs/core_catalog/bindings/document.lm2#L58932)
 
@@ -1630,6 +1786,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a21d64def91eb1fc).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5FDunregister`](../../docs/core_catalog/bindings/document.lm2#L41726)
 
   ------------------------------------------------------------------------- Function: H5FDunregister
@@ -1650,6 +1808,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_e6173d185b0b6991).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5FDwrite`](../../docs/core_catalog/bindings/document.lm2#L56802)
 
   ------------------------------------------------------------------------- Function: H5FDwrite
@@ -1669,6 +1829,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5FD.c:1650](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FD.c#L1650) · [H5FDdevelop.h:386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDdevelop.h#L386)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_7f520bd8a62d2c30).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5FDwrite_from_selection`](../../docs/core_catalog/bindings/document.lm2#L56871)
 
@@ -1694,6 +1856,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_08ef8ad352e33f12).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5FDwrite_selection`](../../docs/core_catalog/bindings/document.lm2#L56899)
 
   ------------------------------------------------------------------------- Function: H5FDwrite_selection
@@ -1718,6 +1882,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a7cad08330af53f8).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5FDwrite_vector`](../../docs/core_catalog/bindings/document.lm2#L57070)
 
   **Call shape [`H5FDwrite_vector`](../../docs/core_catalog/bindings/document.lm2#L57070):**
@@ -1731,6 +1897,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5FDdevelop.h:390](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDdevelop.h#L390)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8e999d714d25a40b).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5FDwrite_vector_from_selection`](../../docs/core_catalog/bindings/document.lm2#L56916)
 
@@ -1756,6 +1924,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_e78c44f68bfae609).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5Fdelete`](../../docs/core_catalog/bindings/document.lm2#L45528)
 
   H5Fdelete() deletes an HDF5 file `filename` with a file access property list `fapl_id.` The `fapl_id` should be configured with the same VOL connector or VFD that was used to open the file.
@@ -1777,6 +1947,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5F.c:1107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5F.c#L1107) · [H5Fpublic.h:663](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L663)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d7164615be6ca19e).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 ### Forwarding data operations to connectors
 
@@ -1805,6 +1977,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_16f2938b032b2e8c).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLattr_create`](../../docs/core_catalog/bindings/document.lm2#L58114)
 
   Public wrappers for attribute callbacks
@@ -1821,6 +1995,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_80a4f9ff660220dd).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLattr_get`](../../docs/core_catalog/bindings/document.lm2#L57642)
 
   **Call shape [`H5VLattr_get`](../../docs/core_catalog/bindings/document.lm2#L57642):**
@@ -1834,6 +2010,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5VLconnector_passthru.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L161)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_2028bfb99efc3f68).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5VLattr_open`](../../docs/core_catalog/bindings/document.lm2#L58164)
 
@@ -1849,6 +2027,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_4d26d1dac746dfac).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLattr_optional`](../../docs/core_catalog/bindings/document.lm2#L57831)
 
   **Call shape [`H5VLattr_optional`](../../docs/core_catalog/bindings/document.lm2#L57831):**
@@ -1862,6 +2042,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5VLconnector_passthru.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L165)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_008c4943c8cc8156).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5VLattr_optional_op`](../../docs/core_catalog/bindings/document.lm2#L45244)
 
@@ -1884,6 +2066,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_988e3a5f46a37257).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLattr_read`](../../docs/core_catalog/bindings/document.lm2#L57548)
 
   **Call shape [`H5VLattr_read`](../../docs/core_catalog/bindings/document.lm2#L57548):**
@@ -1897,6 +2081,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5VLconnector_passthru.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L157)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8b5250a9003afb85).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5VLattr_specific`](../../docs/core_catalog/bindings/document.lm2#L58268)
 
@@ -1912,6 +2098,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9c89752ae5eb321d).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLattr_write`](../../docs/core_catalog/bindings/document.lm2#L57528)
 
   **Call shape [`H5VLattr_write`](../../docs/core_catalog/bindings/document.lm2#L57528):**
@@ -1926,6 +2114,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_5151426a08b28962).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLblob_get`](../../docs/core_catalog/bindings/document.lm2#L57444)
 
   **Call shape [`H5VLblob_get`](../../docs/core_catalog/bindings/document.lm2#L57444):**
@@ -1939,6 +2129,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5VLconnector_passthru.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L277)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a80559f02fda19df).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5VLblob_optional`](../../docs/core_catalog/bindings/document.lm2#L57944)
 
@@ -1960,6 +2152,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_dda2e41447b4a1c3).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLblob_put`](../../docs/core_catalog/bindings/document.lm2#L57466)
 
   Public wrappers for blob callbacks
@@ -1979,6 +2173,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5VLcallback.c:7460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLcallback.c#L7460) · [H5VLconnector_passthru.h:274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L274)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_703478808f3ca8eb).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5VLblob_specific`](../../docs/core_catalog/bindings/document.lm2#L57926)
 
@@ -2000,6 +2196,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_6beabd0d4531427a).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLdataset_close`](../../docs/core_catalog/bindings/document.lm2#L57579)
 
   **Call shape [`H5VLdataset_close`](../../docs/core_catalog/bindings/document.lm2#L57579):**
@@ -2013,6 +2211,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5VLconnector_passthru.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L187)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c11a254bdf6cddf9).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5VLdataset_create`](../../docs/core_catalog/bindings/document.lm2#L58058)
 
@@ -2030,6 +2230,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d049685aa3d907a2).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLdataset_get`](../../docs/core_catalog/bindings/document.lm2#L57660)
 
   **Call shape [`H5VLdataset_get`](../../docs/core_catalog/bindings/document.lm2#L57660):**
@@ -2043,6 +2245,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5VLconnector_passthru.h:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L181)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b312ac7a2a8152ff).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5VLdataset_open`](../../docs/core_catalog/bindings/document.lm2#L58185)
 
@@ -2058,6 +2262,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f4aadce73a8a414b).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLdataset_optional`](../../docs/core_catalog/bindings/document.lm2#L57840)
 
   **Call shape [`H5VLdataset_optional`](../../docs/core_catalog/bindings/document.lm2#L57840):**
@@ -2071,6 +2277,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5VLconnector_passthru.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L185)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_6ac77dfd80656afa).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5VLdataset_optional_op`](../../docs/core_catalog/bindings/document.lm2#L45268)
 
@@ -2093,6 +2301,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a6aa9e9744c9e12f).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLdataset_read`](../../docs/core_catalog/bindings/document.lm2#L58720)
 
   **Call shape [`H5VLdataset_read`](../../docs/core_catalog/bindings/document.lm2#L58720):**
@@ -2106,6 +2316,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5VLconnector_passthru.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L175)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_20fc279d7082dd23).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5VLdataset_specific`](../../docs/core_catalog/bindings/document.lm2#L57678)
 
@@ -2121,6 +2333,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8d1e72dc69b3c77e).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLdataset_write`](../../docs/core_catalog/bindings/document.lm2#L58694)
 
   **Call shape [`H5VLdataset_write`](../../docs/core_catalog/bindings/document.lm2#L58694):**
@@ -2135,6 +2349,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d8871261f657a035).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLdatatype_close`](../../docs/core_catalog/bindings/document.lm2#L57594)
 
   **Call shape [`H5VLdatatype_close`](../../docs/core_catalog/bindings/document.lm2#L57594):**
@@ -2148,6 +2364,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5VLconnector_passthru.h:201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L201)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_56a9532cd2c2d501).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5VLdatatype_commit`](../../docs/core_catalog/bindings/document.lm2#L58142)
 
@@ -2165,6 +2383,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_e90b8f7f0868318a).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLdatatype_get`](../../docs/core_catalog/bindings/document.lm2#L57696)
 
   **Call shape [`H5VLdatatype_get`](../../docs/core_catalog/bindings/document.lm2#L57696):**
@@ -2178,6 +2398,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5VLconnector_passthru.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L195)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b7634c69313d77f5).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5VLdatatype_open`](../../docs/core_catalog/bindings/document.lm2#L58227)
 
@@ -2193,6 +2415,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_45c8981a7d2d22b3).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLdatatype_optional`](../../docs/core_catalog/bindings/document.lm2#L57849)
 
   **Call shape [`H5VLdatatype_optional`](../../docs/core_catalog/bindings/document.lm2#L57849):**
@@ -2206,6 +2430,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5VLconnector_passthru.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L199)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9ad45cb88129047a).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5VLdatatype_optional_op`](../../docs/core_catalog/bindings/document.lm2#L45340)
 
@@ -2228,6 +2454,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8a225dce1d247a98).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLdatatype_specific`](../../docs/core_catalog/bindings/document.lm2#L57714)
 
   **Call shape [`H5VLdatatype_specific`](../../docs/core_catalog/bindings/document.lm2#L57714):**
@@ -2241,6 +2469,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5VLconnector_passthru.h:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L197)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_0ab1d67f260ea923).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 ### Forwarding file and tree operations
 
@@ -2266,6 +2496,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c6b444feb6cd4609).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLfile_create`](../../docs/core_catalog/bindings/document.lm2#L45707)
 
   Public wrappers for file callbacks
@@ -2282,6 +2514,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_bd0e7cc1d19e085e).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLfile_get`](../../docs/core_catalog/bindings/document.lm2#L57732)
 
   **Call shape [`H5VLfile_get`](../../docs/core_catalog/bindings/document.lm2#L57732):**
@@ -2295,6 +2529,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5VLconnector_passthru.h:207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L207)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_6e30359949e3d5c0).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5VLfile_open`](../../docs/core_catalog/bindings/document.lm2#L45725)
 
@@ -2310,6 +2546,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a5c8f0516319148f).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLfile_optional`](../../docs/core_catalog/bindings/document.lm2#L57858)
 
   **Call shape [`H5VLfile_optional`](../../docs/core_catalog/bindings/document.lm2#L57858):**
@@ -2323,6 +2561,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5VLconnector_passthru.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L211)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_e5a8633e8522b655).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5VLfile_optional_op`](../../docs/core_catalog/bindings/document.lm2#L45292)
 
@@ -2345,6 +2585,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c75d0431f650dcd6).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLfile_specific`](../../docs/core_catalog/bindings/document.lm2#L57750)
 
   **Call shape [`H5VLfile_specific`](../../docs/core_catalog/bindings/document.lm2#L57750):**
@@ -2359,6 +2601,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f6106258e6a5d91c).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLgroup_close`](../../docs/core_catalog/bindings/document.lm2#L57624)
 
   **Call shape [`H5VLgroup_close`](../../docs/core_catalog/bindings/document.lm2#L57624):**
@@ -2372,6 +2616,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5VLconnector_passthru.h:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L227)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d0d8a50fba89d752).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5VLgroup_create`](../../docs/core_catalog/bindings/document.lm2#L58085)
 
@@ -2389,6 +2635,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_00b8c9d9b071fa72).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLgroup_get`](../../docs/core_catalog/bindings/document.lm2#L57768)
 
   **Call shape [`H5VLgroup_get`](../../docs/core_catalog/bindings/document.lm2#L57768):**
@@ -2402,6 +2650,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5VLconnector_passthru.h:221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L221)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_33d8c79328ad73b5).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5VLgroup_open`](../../docs/core_catalog/bindings/document.lm2#L58206)
 
@@ -2417,6 +2667,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_04acf8f6a76e2a3b).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLgroup_optional`](../../docs/core_catalog/bindings/document.lm2#L57867)
 
   **Call shape [`H5VLgroup_optional`](../../docs/core_catalog/bindings/document.lm2#L57867):**
@@ -2430,6 +2682,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5VLconnector_passthru.h:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L225)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_55bd20f41a78305f).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5VLgroup_optional_op`](../../docs/core_catalog/bindings/document.lm2#L45316)
 
@@ -2452,6 +2706,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_321107113d5f9211).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLgroup_specific`](../../docs/core_catalog/bindings/document.lm2#L57786)
 
   **Call shape [`H5VLgroup_specific`](../../docs/core_catalog/bindings/document.lm2#L57786):**
@@ -2466,6 +2722,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_da6239835f488c0e).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLlink_copy`](../../docs/core_catalog/bindings/document.lm2#L58404)
 
   **Call shape [`H5VLlink_copy`](../../docs/core_catalog/bindings/document.lm2#L58404):**
@@ -2479,6 +2737,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5VLconnector_passthru.h:232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L232)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d53a895324236cd5).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5VLlink_create`](../../docs/core_catalog/bindings/document.lm2#L57218)
 
@@ -2496,6 +2756,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d871fff29ab39b01).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLlink_get`](../../docs/core_catalog/bindings/document.lm2#L58288)
 
   **Call shape [`H5VLlink_get`](../../docs/core_catalog/bindings/document.lm2#L58288):**
@@ -2509,6 +2771,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5VLconnector_passthru.h:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L238)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_53f909a00e432d00).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5VLlink_move`](../../docs/core_catalog/bindings/document.lm2#L58417)
 
@@ -2524,6 +2788,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_cf6529924ec851a8).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLlink_optional`](../../docs/core_catalog/bindings/document.lm2#L58368)
 
   **Call shape [`H5VLlink_optional`](../../docs/core_catalog/bindings/document.lm2#L58368):**
@@ -2537,6 +2803,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5VLconnector_passthru.h:242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L242)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_380c397aaaf9f143).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5VLlink_optional_op`](../../docs/core_catalog/bindings/document.lm2#L44262)
 
@@ -2559,6 +2827,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_e186570c77d33711).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLlink_specific`](../../docs/core_catalog/bindings/document.lm2#L58308)
 
   **Call shape [`H5VLlink_specific`](../../docs/core_catalog/bindings/document.lm2#L58308):**
@@ -2572,6 +2842,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5VLconnector_passthru.h:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L240)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_950952943543010c).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5VLobject`](../../docs/core_catalog/bindings/document.lm2#L42389)
 
@@ -2594,6 +2866,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d60bf58590b56047).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLobject_copy`](../../docs/core_catalog/bindings/document.lm2#L58027)
 
   **Call shape [`H5VLobject_copy`](../../docs/core_catalog/bindings/document.lm2#L58027):**
@@ -2608,6 +2882,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_3f4c1536116a69d4).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLobject_get`](../../docs/core_catalog/bindings/document.lm2#L58328)
 
   **Call shape [`H5VLobject_get`](../../docs/core_catalog/bindings/document.lm2#L58328):**
@@ -2621,6 +2897,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5VLconnector_passthru.h:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L251)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d2189270d026e88d).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5VLobject_is_native`](../../docs/core_catalog/bindings/document.lm2#L54266)
 
@@ -2644,6 +2922,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_4463cb4502488f4c).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLobject_open`](../../docs/core_catalog/bindings/document.lm2#L58248)
 
   Public wrappers for object callbacks
@@ -2660,6 +2940,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_3a433bfdf96f90b9).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLobject_optional`](../../docs/core_catalog/bindings/document.lm2#L58378)
 
   **Call shape [`H5VLobject_optional`](../../docs/core_catalog/bindings/document.lm2#L58378):**
@@ -2673,6 +2955,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5VLconnector_passthru.h:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L255)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_150506db8a612b6f).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5VLobject_optional_op`](../../docs/core_catalog/bindings/document.lm2#L44278)
 
@@ -2695,6 +2979,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9e85cccf1939f8b0).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLobject_specific`](../../docs/core_catalog/bindings/document.lm2#L58348)
 
   **Call shape [`H5VLobject_specific`](../../docs/core_catalog/bindings/document.lm2#L58348):**
@@ -2708,6 +2994,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5VLconnector_passthru.h:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L253)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_e492225cb80248a0).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 ### Connector registration, state and requests
 
@@ -2745,6 +3033,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_340b47b3322d3a91).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLclose_lib_context`](../../docs/core_catalog/bindings/document.lm2#L58871)
 
   Closes the internal state of the HDF5 library, undoing the effects of H5VLopen_lib_context(). This function must be called as a \em pair with H5VLopen_lib_context(). It can be invoked before, after, or independently of H5VLfree_lib_state().
@@ -2762,6 +3052,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5VLconnector_passthru.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L109) · [H5VLconnector_passthru.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L128)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_170a8f1cca9eec08).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5VLcmp_connector_cls`](../../docs/core_catalog/bindings/document.lm2#L58565)
 
@@ -2784,6 +3076,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5VL.c:501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VL.c#L501) · [H5VLconnector_passthru.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L57)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a89a5e23fff8f692).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5VLcmp_connector_info`](../../docs/core_catalog/bindings/document.lm2#L58548)
 
@@ -2809,6 +3103,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_fc3c08e8e3b7af88).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLconnector_info_to_str`](../../docs/core_catalog/bindings/document.lm2#L45764)
 
   --------------------------------------------------------------------------- Function: H5VLconnector_info_to_str
@@ -2830,6 +3126,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_971a3283d2fb0df8).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLconnector_str_to_info`](../../docs/core_catalog/bindings/document.lm2#L45578)
 
   **Call shape [`H5VLconnector_str_to_info`](../../docs/core_catalog/bindings/document.lm2#L45578):**
@@ -2843,6 +3141,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5VLconnector_passthru.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L149)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1b9094ce595d98a5).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5VLcopy_connector_info`](../../docs/core_catalog/bindings/document.lm2#L54491)
 
@@ -2865,6 +3165,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_dd7e744ab216a22a).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLfind_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L43599)
 
   **Call shape [`H5VLfind_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L43599):**
@@ -2878,6 +3180,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5VLconnector.h:1111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector.h#L1111)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_05458e8fe6b81755).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5VLfree_connector_info`](../../docs/core_catalog/bindings/document.lm2#L52363)
 
@@ -2900,6 +3204,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_7ffb249cc68fd3b3).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLfree_lib_state`](../../docs/core_catalog/bindings/document.lm2#L58895)
 
   --------------------------------------------------------------------------- Function: H5VLfree_lib_state
@@ -2920,6 +3226,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5VL.c:844](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VL.c#L844) · [H5VLconnector_passthru.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L129)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_6b19e082e7a2df48).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5VLfree_wrap_ctx`](../../docs/core_catalog/bindings/document.lm2#L57347)
 
@@ -2942,6 +3250,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ee2331546198ffc7).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLget_cap_flags`](../../docs/core_catalog/bindings/document.lm2#L55114)
 
   **Call shape [`H5VLget_cap_flags`](../../docs/core_catalog/bindings/document.lm2#L55114):**
@@ -2955,6 +3265,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5VLconnector_passthru.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L141)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c53b4b517fe62a1d).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5VLget_connector_id`](../../docs/core_catalog/bindings/document.lm2#L42364)
 
@@ -2978,6 +3290,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5VL.c:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VL.c#L277) · [H5VLpublic.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLpublic.h#L318)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b8519af9c2a2e174).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5VLget_connector_id_by_name`](../../docs/core_catalog/bindings/document.lm2#L41364)
 
@@ -3006,6 +3320,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_623068519831a2b7).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLget_connector_id_by_value`](../../docs/core_catalog/bindings/document.lm2#L40857)
 
   H5VLget_connector_id_by_value() retrieves the identifier for a registered VOL connector with the value `connector_value.` The identifier will need to be closed by H5VLclose().
@@ -3033,6 +3349,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_904bcaf1d3e946f7).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLget_connector_name`](../../docs/core_catalog/bindings/document.lm2#L53502)
 
   H5VLget_connector_name() retrieves up to `size` elements of the VOL name `name` associated with the object or file identifier \p id.
@@ -3050,6 +3368,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5VLpublic.h:370](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLpublic.h#L370) · [H5VLpublic.h:389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLpublic.h#L389)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_21116e635348ebd3).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5VLget_file_type`](../../docs/core_catalog/bindings/document.lm2#L57483)
 
@@ -3070,6 +3390,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5VL.c:665](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VL.c#L665) · [H5VLconnector.h:1104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector.h#L1104)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_26c57f408071e417).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5VLget_object`](../../docs/core_catalog/bindings/document.lm2#L57310)
 
@@ -3092,6 +3414,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1429d40b95d78bed).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLget_value`](../../docs/core_catalog/bindings/document.lm2#L53217)
 
   **Call shape [`H5VLget_value`](../../docs/core_catalog/bindings/document.lm2#L53217):**
@@ -3106,6 +3430,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_038e0a8074554e1a).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLget_wrap_ctx`](../../docs/core_catalog/bindings/document.lm2#L57980)
 
   **Call shape [`H5VLget_wrap_ctx`](../../docs/core_catalog/bindings/document.lm2#L57980):**
@@ -3119,6 +3445,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5VLconnector_passthru.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L133)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_5c53aaa4b64fc292).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5VLinitialize`](../../docs/core_catalog/bindings/document.lm2#L41702)
 
@@ -3141,6 +3469,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a4b9713f5b5f5a2d).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLintrospect_get_cap_flags`](../../docs/core_catalog/bindings/document.lm2#L45778)
 
   **Call shape [`H5VLintrospect_get_cap_flags`](../../docs/core_catalog/bindings/document.lm2#L45778):**
@@ -3154,6 +3484,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5VLconnector_passthru.h:261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L261)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f8b20924e4a56ba8).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5VLintrospect_get_conn_cls`](../../docs/core_catalog/bindings/document.lm2#L57364)
 
@@ -3171,6 +3503,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1aaf9802687b600a).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLintrospect_opt_query`](../../docs/core_catalog/bindings/document.lm2#L57401)
 
   **Call shape [`H5VLintrospect_opt_query`](../../docs/core_catalog/bindings/document.lm2#L57401):**
@@ -3184,6 +3518,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5VLconnector_passthru.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L262)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_039ba775c3e05f39).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5VLis_connector_registered_by_name`](../../docs/core_catalog/bindings/document.lm2#L41377)
 
@@ -3209,6 +3545,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_5de20a957a495a65).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLis_connector_registered_by_value`](../../docs/core_catalog/bindings/document.lm2#L40870)
 
   H5VLis_connector_registered_by_value() tests whether a VOL class has been registered, according to the supplied connector value \p connector_value.
@@ -3233,6 +3571,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_458f19376f78f04a).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLnative_addr_to_token`](../../docs/core_catalog/bindings/document.lm2#L50901)
 
   This API call maps pre-VOL haddr_t native file format addresses to the more generic H5O_token_t tokens used by the VOL.
@@ -3254,6 +3594,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5VLnative.c:364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLnative.c#L364) · [H5VLnative.h:526](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLnative.h#L526)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b55270eda753ab14).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5VLnative_token_to_addr`](../../docs/core_catalog/bindings/document.lm2#L46367)
 
@@ -3277,6 +3619,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_dbab92bf890a4b57).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLopen_lib_context`](../../docs/core_catalog/bindings/document.lm2#L59063)
 
   Opens a new internal context for the HDF5 library. The context returned (via the OUT parameter) must be passed to H5VLclose_lib_context() to conclude the library's context and release resources.
@@ -3296,6 +3640,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_3a16f740cf733839).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLoptional`](../../docs/core_catalog/bindings/document.lm2#L57877)
 
   Public wrappers for generic 'optional' callback
@@ -3312,6 +3658,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_adff6db7a7872294).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLquery_optional`](../../docs/core_catalog/bindings/document.lm2#L46762)
 
   **Result:** \herr_t
@@ -3327,6 +3675,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5VLpublic.h:423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLpublic.h#L423) · [H5VLpublic.h:436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLpublic.h#L436)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_fd3d3a959690a51a).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5VLregister_connector`](../../docs/core_catalog/bindings/document.lm2#L58528)
 
@@ -3354,6 +3704,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_4d0f7d179939ac33).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLregister_connector_by_name`](../../docs/core_catalog/bindings/document.lm2#L45499)
 
   H5VLregister_connector_by_name() registers a new VOL connector with the name `connector_name` as a member of the virtual object layer class. This VOL connector identifier is good until the library is closed or the connector is unregistered.
@@ -3379,6 +3731,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5VL.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VL.c#L113) · [H5VLpublic.h:214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLpublic.h#L214)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_29659db6af07c781).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5VLregister_connector_by_value`](../../docs/core_catalog/bindings/document.lm2#L43569)
 
@@ -3406,6 +3760,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d7c2a4585359b4d6).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLregister_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L43607)
 
   User-defined optional operations
@@ -3422,6 +3778,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b727a36656908094).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLrequest_cancel`](../../docs/core_catalog/bindings/document.lm2#L57908)
 
   **Call shape [`H5VLrequest_cancel`](../../docs/core_catalog/bindings/document.lm2#L57908):**
@@ -3435,6 +3793,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5VLconnector_passthru.h:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L269)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_970628f2909d23b6).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5VLrequest_free`](../../docs/core_catalog/bindings/document.lm2#L57333)
 
@@ -3457,6 +3817,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1b322478f7c98fd4).
 
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLrequest_notify`](../../docs/core_catalog/bindings/document.lm2#L57383)
 
   ------------------------------------------------------------------------- Function: H5VLrequest_notify
@@ -3477,6 +3839,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5VLcallback.c:6890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLcallback.c#L6890) · [H5VLconnector_passthru.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L268)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_3679b139f6876464).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5VLrequest_optional`](../../docs/core_catalog/bindings/document.lm2#L57803)
 
@@ -3499,6 +3863,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ec990e05324bf7b1).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLrequest_optional_op`](../../docs/core_catalog/bindings/document.lm2#L57813)
 
   ------------------------------------------------------------------------- Function: H5VLrequest_optional_op
@@ -3519,6 +3885,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5VLcallback.c:7248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLcallback.c#L7248) · [H5VLconnector.h:1129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector.h#L1129)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_e4d2b70f5f53ae22).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5VLrequest_specific`](../../docs/core_catalog/bindings/document.lm2#L57894)
 
@@ -3541,6 +3909,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_08e962ef855897f1).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLrequest_wait`](../../docs/core_catalog/bindings/document.lm2#L57997)
 
   Public wrappers for asynchronous request callbacks
@@ -3556,6 +3926,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5VLconnector_passthru.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L265) · [H5VLconnector_passthru.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L266)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c54658e396da73e8).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5VLrestore_lib_state`](../../docs/core_catalog/bindings/document.lm2#L41506)
 
@@ -3578,6 +3950,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d9bdbe075cb01e88).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLretrieve_lib_state`](../../docs/core_catalog/bindings/document.lm2#L59073)
 
   Library context and state routines
@@ -3593,6 +3967,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5VLconnector_passthru.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L85) · [H5VLconnector_passthru.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L86)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_4044df973c9eacfb).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5VLterminate`](../../docs/core_catalog/bindings/document.lm2#L41678)
 
@@ -3614,6 +3990,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5VLcallback.c:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLcallback.c#L251) · [H5VLconnector_passthru.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L140)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_5f6ee55e9c7bb960).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5VLtoken_cmp`](../../docs/core_catalog/bindings/document.lm2#L57966)
 
@@ -3639,6 +4017,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_31ec4095d362f7c3).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLtoken_from_str`](../../docs/core_catalog/bindings/document.lm2#L57255)
 
   --------------------------------------------------------------------------- Function: H5VLtoken_from_str
@@ -3660,6 +4040,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a8364e4429c2c005).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLtoken_to_str`](../../docs/core_catalog/bindings/document.lm2#L57295)
 
   --------------------------------------------------------------------------- Function: H5VLtoken_to_str
@@ -3680,6 +4062,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5VLcallback.c:7993](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLcallback.c#L7993) · [H5VLconnector_passthru.h:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L286)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9c63fa14770b6340).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5VLunregister_connector`](../../docs/core_catalog/bindings/document.lm2#L41688)
 
@@ -3704,6 +4088,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_3f096d714f712483).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLunregister_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L43585)
 
   --------------------------------------------------------------------------- Function: H5VLunregister_opt_operation
@@ -3724,6 +4110,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5VL.c:1007](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VL.c#L1007) · [H5VLconnector.h:1112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector.h#L1112)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1638030b9a4816a6).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5VLunwrap_object`](../../docs/core_catalog/bindings/document.lm2#L57319)
 
@@ -3746,6 +4134,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_e1919e81e65ac535).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\hdf5\H5VLwrap_object`](../../docs/core_catalog/bindings/document.lm2#L57274)
 
   --------------------------------------------------------------------------- Function: H5VLwrap_object
@@ -3766,6 +4156,8 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5VLcallback.c:885](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLcallback.c#L885) · [H5VLconnector_passthru.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L134)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b82158e12984eabd).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\hdf5\H5VLwrap_register`](../../docs/core_catalog/bindings/document.lm2#L57234)
 
@@ -3789,5 +4181,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   Source: [H5VL.c:537](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VL.c#L537) · [H5VLconnector_passthru.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L59)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1a6492812041f346).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 [All operator groups](../operators.en.md) · [Hierarchical scientific data](document-hdf5.en.md)

@@ -43,6 +43,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_61504481a477b1fc).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\gpu\glDeleteStatesNV`](../../docs/core_catalog/bindings/image.lm2#L31376)
 
   **Call shape [`glDeleteStatesNV`](../../docs/core_catalog/bindings/image.lm2#L31376):**
@@ -56,6 +58,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
   Source: [SDL_opengl_glext.h:10037](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L10037)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1bee1c983f9a3a29).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`image\gpu\glGetCommandHeaderNV`](../../docs/core_catalog/bindings/image.lm2#L24212)
 
@@ -71,6 +75,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1c596e1873e1dff2).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\gpu\glIsStateNV`](../../docs/core_catalog/bindings/image.lm2#L9420)
 
   **Call shape [`glIsStateNV`](../../docs/core_catalog/bindings/image.lm2#L9420):**
@@ -85,6 +91,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0bf4aec05381329b).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\gpu\glStateCaptureNV`](../../docs/core_catalog/bindings/image.lm2#L32585)
 
   **Call shape [`glStateCaptureNV`](../../docs/core_catalog/bindings/image.lm2#L32585):**
@@ -98,6 +106,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
   Source: [SDL_opengl_glext.h:10039](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L10039)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8636e275507803aa).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`image\gpu\scb_destroy_cmdbuf`](../../docs/core_catalog/bindings/image.lm2#L60145)
 
@@ -115,6 +125,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_62571f3d562178bd).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol](https://github.com/floooh/sokol)
+
 - [`image\gpu\scb_make_cmdbuf`](../../docs/core_catalog/bindings/image.lm2#L59645)
 
   create a cmdbuf object
@@ -131,6 +143,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_6dbac76ff62de967).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol](https://github.com/floooh/sokol)
+
 - [`image\gpu\sg_commit`](../../docs/core_catalog/bindings/image.lm2#L59437)
 
   **Call shape [`sg_commit`](../../docs/core_catalog/bindings/image.lm2#L59437):**
@@ -144,6 +158,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
   Source: [sokol_gfx.h:6325](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6325)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_e1680854d18b5ae7).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_commit](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6325)
 
 - [`image\gpu\sg_mtl_command_queue`](../../docs/core_catalog/bindings/image.lm2#L58840)
 
@@ -161,6 +177,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_d13017f1192edad6).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_mtl_command_queue](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6570)
+
 - [`image\gpu\sg_mtl_compute_command_encoder`](../../docs/core_catalog/bindings/image.lm2#L58846)
 
   Metal: return __bridge-casted MTLComputeCommandEncoder when inside compute pass (otherwise zero)
@@ -177,6 +195,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_53d1e166447e156b).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_mtl_compute_command_encoder](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6568)
+
 - [`image\gpu\sg_reset_state_cache`](../../docs/core_catalog/bindings/image.lm2#L59463)
 
   **Call shape [`sg_reset_state_cache`](../../docs/core_catalog/bindings/image.lm2#L59463):**
@@ -190,6 +210,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
   Source: [sokol_gfx.h:6289](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6289)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_b34ef914245948fc).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_reset_state_cache](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6289)
 
 - [`image\gpu\sg_wgpu_command_encoder`](../../docs/core_catalog/bindings/image.lm2#L58864)
 
@@ -207,6 +229,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_522afd885b313bbe).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_wgpu_command_encoder](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6587)
+
 - [`image\gpu\sgl_end`](../../docs/core_catalog/bindings/image.lm2#L59526)
 
   **Call shape [`sgl_end`](../../docs/core_catalog/bindings/image.lm2#L59526):**
@@ -221,6 +245,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_ede828c53c755b2d).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sgl_end](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L937)
+
 - [`image\gpu\sgl_num_commands`](../../docs/core_catalog/bindings/image.lm2#L58986)
 
   **Call shape [`sgl_num_commands`](../../docs/core_catalog/bindings/image.lm2#L58986):**
@@ -234,6 +260,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
   Source: [sokol_gl.h:848](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L848)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_a6dc6bb289b51c75).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sgl_num_commands](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L848)
 
 - [`image\gpu\AcquireGPUCommandBuffer`](../../docs/core_catalog/bindings/image.lm2#L49077)
 
@@ -254,6 +282,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4f819a397c0fc9d2).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Documentation: SDL_AcquireGPUCommandBuffer](https://wiki.libsdl.org/SDL3/SDL_AcquireGPUCommandBuffer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\gpu\CancelGPUCommandBuffer`](../../docs/core_catalog/bindings/image.lm2#L48961)
 
   Cancels a command buffer.
@@ -273,6 +303,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3164a13a9eee4575).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Documentation: SDL_CancelGPUCommandBuffer](https://wiki.libsdl.org/SDL3/SDL_CancelGPUCommandBuffer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\gpu\SubmitGPUCommandBuffer`](../../docs/core_catalog/bindings/image.lm2#L48968)
 
   Submits a command buffer so its commands can be processed on the GPU.
@@ -291,6 +323,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
   Source: [SDL_gpu.h:4367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L4367) · [SDL_gpu.h:4388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L4388)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e116e81882fc4655).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Documentation: SDL_SubmitGPUCommandBuffer](https://wiki.libsdl.org/SDL3/SDL_SubmitGPUCommandBuffer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 <a id="family-commands-bindings"></a>
 ### Resource and state selection
@@ -315,6 +349,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_209741b799e677d0).
 
+  **Further reading:** [DevDocs: glGetGraphicsResetStatus](https://devdocs.io/opengl~4/glgetgraphicsresetstatus.xhtml) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\gpu\glGetGraphicsResetStatusARB`](../../docs/core_catalog/bindings/image.lm2#L48539)
 
   **Call shape [`glGetGraphicsResetStatusARB`](../../docs/core_catalog/bindings/image.lm2#L48539):**
@@ -328,6 +364,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
   Source: [SDL_opengl_glext.h:4259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L4259)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b418ebf97445fa19).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`image\gpu\glGetGraphicsResetStatusEXT`](../../docs/core_catalog/bindings/image.lm2#L48836)
 
@@ -343,6 +381,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_330a09c7b2109ea6).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\gpu\glGetGraphicsResetStatusKHR`](../../docs/core_catalog/bindings/image.lm2#L48841)
 
   **Call shape [`glGetGraphicsResetStatusKHR`](../../docs/core_catalog/bindings/image.lm2#L48841):**
@@ -356,6 +396,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
   Source: [SDL_opengles2_gl2ext.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L173)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6ffa7bd32f5000a3).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`image\gpu\scb_apply_bindings`](../../docs/core_catalog/bindings/image.lm2#L58408)
 
@@ -373,6 +415,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_00feed6ad57d195a).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol](https://github.com/floooh/sokol)
+
 - [`image\gpu\scb_reset`](../../docs/core_catalog/bindings/image.lm2#L60151)
 
   reset a recorded command buffer, discarding its content
@@ -389,6 +433,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_f70805c15cb5d53d).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol](https://github.com/floooh/sokol)
+
 - [`image\gpu\sg_apply_bindings`](../../docs/core_catalog/bindings/image.lm2#L59727)
 
   **Call shape [`sg_apply_bindings`](../../docs/core_catalog/bindings/image.lm2#L59727):**
@@ -402,6 +448,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
   Source: [sokol_gfx.h:6317](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6317)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_5ef6423c728e1edd).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_apply_bindings](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6317)
 
 <a id="family-commands-query"></a>
 ### Reading current parameters
@@ -430,6 +478,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a89499e7f98a1bbd).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\gpu\glGetBooleani_v`](../../docs/core_catalog/bindings/image.lm2#L25635)
 
   **Call shape [`glGetBooleani_v`](../../docs/core_catalog/bindings/image.lm2#L25635):**
@@ -443,6 +493,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
   Source: [SDL_opengl_glext.h:1503](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L1503) · [glGet.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGet.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2a74944d99a68efc).
+
+  **Further reading:** [DevDocs: glGetBooleani_v](https://devdocs.io/opengl~4/glget.xhtml#glGetBooleani_v) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`image\gpu\glGetBooleanv`](../../docs/core_catalog/bindings/image.lm2#L26362)
 
@@ -458,6 +510,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b785777db3c81cc5).
 
+  **Further reading:** [DevDocs: glGetBooleanv](https://devdocs.io/opengl~4/glget.xhtml#glGetBooleanv) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\gpu\glGetDoubleIndexedvEXT`](../../docs/core_catalog/bindings/image.lm2#L25664)
 
   **Call shape [`glGetDoubleIndexedvEXT`](../../docs/core_catalog/bindings/image.lm2#L25664):**
@@ -471,6 +525,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
   Source: [SDL_opengl_glext.h:7432](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L7432) · [glGet.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGet.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_24399e151d394652).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`image\gpu\glGetDoublei_v`](../../docs/core_catalog/bindings/image.lm2#L25672)
 
@@ -486,6 +542,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a9d91bb1db21a9b8).
 
+  **Further reading:** [DevDocs: glGetDoublei_v](https://devdocs.io/opengl~4/glget.xhtml#glGetDoublei_v) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\gpu\glGetDoublei_vEXT`](../../docs/core_catalog/bindings/image.lm2#L25650)
 
   **Call shape [`glGetDoublei_vEXT`](../../docs/core_catalog/bindings/image.lm2#L25650):**
@@ -499,6 +557,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
   Source: [SDL_opengl_glext.h:7519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L7519) · [glGet.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGet.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d728b30c36e0806c).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`image\gpu\glGetDoublev`](../../docs/core_catalog/bindings/image.lm2#L26400)
 
@@ -514,6 +574,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a51ed5aee7bd4d70).
 
+  **Further reading:** [DevDocs: glGetDoublev](https://devdocs.io/opengl~4/glget.xhtml#glGetDoublev) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\gpu\glGetFixedvOES`](../../docs/core_catalog/bindings/image.lm2#L26423)
 
   **Call shape [`glGetFixedvOES`](../../docs/core_catalog/bindings/image.lm2#L26423):**
@@ -527,6 +589,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
   Source: [SDL_opengl_glext.h:5535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5535) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4589fe4bfd740e82).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`image\gpu\glGetFloatIndexedvEXT`](../../docs/core_catalog/bindings/image.lm2#L25741)
 
@@ -542,6 +606,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_39c5b7df00d330ea).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\gpu\glGetFloati_v`](../../docs/core_catalog/bindings/image.lm2#L25749)
 
   **Call shape [`glGetFloati_v`](../../docs/core_catalog/bindings/image.lm2#L25749):**
@@ -555,6 +621,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
   Source: [SDL_opengl_glext.h:2316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2316) · [glGet.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGet.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_aa86b8bf00dc24e9).
+
+  **Further reading:** [DevDocs: glGetFloati_v](https://devdocs.io/opengl~4/glget.xhtml#glGetFloati_v) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`image\gpu\glGetFloati_vEXT`](../../docs/core_catalog/bindings/image.lm2#L25707)
 
@@ -570,6 +638,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fcce6350b55086a0).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\gpu\glGetFloati_vNV`](../../docs/core_catalog/bindings/image.lm2#L25763)
 
   **Call shape [`glGetFloati_vNV`](../../docs/core_catalog/bindings/image.lm2#L25763):**
@@ -583,6 +653,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
   Source: [SDL_opengles2_gl2ext.h:3744](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L3744) · [glGet.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGet.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4cb6a29ded258858).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`image\gpu\glGetFloati_vOES`](../../docs/core_catalog/bindings/image.lm2#L25771)
 
@@ -598,6 +670,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3a3659b6f73140ec).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\gpu\glGetFloatv`](../../docs/core_catalog/bindings/image.lm2#L26488)
 
   **Call shape [`glGetFloatv`](../../docs/core_catalog/bindings/image.lm2#L26488):**
@@ -611,6 +685,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
   Source: [SDL_opengl.h:851](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L851) · [glGet.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGet.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1f52d410ffbd24d7).
+
+  **Further reading:** [DevDocs: glGetFloatv](https://devdocs.io/opengl~4/glget.xhtml#glGetFloatv) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`image\gpu\glGetFragDataIndex`](../../docs/core_catalog/bindings/image.lm2#L44566)
 
@@ -626,6 +702,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_78bd1a6eb729b93c).
 
+  **Further reading:** [DevDocs: glGetFragDataIndex](https://devdocs.io/opengl~4/glgetfragdataindex.xhtml) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\gpu\glGetFragDataIndexEXT`](../../docs/core_catalog/bindings/image.lm2#L44613)
 
   **Call shape [`glGetFragDataIndexEXT`](../../docs/core_catalog/bindings/image.lm2#L44613):**
@@ -639,6 +717,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
   Source: [SDL_opengles2_gl2ext.h:1137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L1137) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3f24e0e99b0a47c6).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`image\gpu\glGetHandleARB`](../../docs/core_catalog/bindings/image.lm2#L5158)
 
@@ -654,6 +734,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cfa098b432ccc1ea).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\gpu\glGetInfoLogARB`](../../docs/core_catalog/bindings/image.lm2#L27929)
 
   **Call shape [`glGetInfoLogARB`](../../docs/core_catalog/bindings/image.lm2#L27929):**
@@ -667,6 +749,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
   Source: [SDL_opengl_glext.h:4482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L4482)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2bea27df27f6578e).
+
+  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`image\gpu\glGetInteger64i_v`](../../docs/core_catalog/bindings/image.lm2#L25862)
 
@@ -682,6 +766,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_75d5434c2729a1d5).
 
+  **Further reading:** [DevDocs: glGetInteger64i_v](https://devdocs.io/opengl~4/glget.xhtml#glGetInteger64i_v) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\gpu\glGetInteger64v`](../../docs/core_catalog/bindings/image.lm2#L26553)
 
   **Call shape [`glGetInteger64v`](../../docs/core_catalog/bindings/image.lm2#L26553):**
@@ -695,6 +781,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
   Source: [SDL_opengl_glext.h:1779](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L1779) · [glGet.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGet.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d5653ecf5db8fa12).
+
+  **Further reading:** [DevDocs: glGetInteger64v](https://devdocs.io/opengl~4/glget.xhtml#glGetInteger64v) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`image\gpu\glGetInteger64vAPPLE`](../../docs/core_catalog/bindings/image.lm2#L26577)
 
@@ -710,6 +798,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_27fc76203dc0b3e9).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\gpu\glGetInteger64vEXT`](../../docs/core_catalog/bindings/image.lm2#L26565)
 
   **Call shape [`glGetInteger64vEXT`](../../docs/core_catalog/bindings/image.lm2#L26565):**
@@ -723,6 +813,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
   Source: [SDL_opengles2_gl2ext.h:1307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L1307) · [glGet.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGet.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6ea739eb0be3aae6).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`image\gpu\glGetIntegerIndexedvEXT`](../../docs/core_catalog/bindings/image.lm2#L25806)
 
@@ -738,6 +830,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4268b7ffdb7c75d8).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\gpu\glGetIntegeri_v`](../../docs/core_catalog/bindings/image.lm2#L25814)
 
   **Call shape [`glGetIntegeri_v`](../../docs/core_catalog/bindings/image.lm2#L25814):**
@@ -751,6 +845,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
   Source: [SDL_opengl_glext.h:1504](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L1504) · [glGet.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGet.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6edb090d87855b2f).
+
+  **Further reading:** [DevDocs: glGetIntegeri_v](https://devdocs.io/opengl~4/glget.xhtml#glGetIntegeri_v) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`image\gpu\glGetIntegeri_vEXT`](../../docs/core_catalog/bindings/image.lm2#L25827)
 
@@ -766,6 +862,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_86b7fe368634c3d8).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\gpu\glGetIntegerui64i_vNV`](../../docs/core_catalog/bindings/image.lm2#L25937)
 
   **Call shape [`glGetIntegerui64i_vNV`](../../docs/core_catalog/bindings/image.lm2#L25937):**
@@ -779,6 +877,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
   Source: [SDL_opengl_glext.h:11928](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11928)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3c007a7505aafd70).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`image\gpu\glGetIntegerui64vNV`](../../docs/core_catalog/bindings/image.lm2#L26615)
 
@@ -794,6 +894,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_692c02be82fb0035).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\gpu\glGetIntegerv`](../../docs/core_catalog/bindings/image.lm2#L26540)
 
   **Call shape [`glGetIntegerv`](../../docs/core_catalog/bindings/image.lm2#L26540):**
@@ -807,6 +909,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
   Source: [SDL_opengl.h:853](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L853) · [glGet.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGet.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e59f2ac1ea2fe3fc).
+
+  **Further reading:** [DevDocs: glGetIntegerv](https://devdocs.io/opengl~4/glget.xhtml#glGetIntegerv) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`image\gpu\glGetInternalformati64v`](../../docs/core_catalog/bindings/image.lm2#L14143)
 
@@ -822,6 +926,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a120f37fe03c960b).
 
+  **Further reading:** [DevDocs: glGetInternalformati64v](https://devdocs.io/opengl~4/glgetinternalformat.xhtml#glGetInternalformati64v) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\gpu\glGetInternalformativ`](../../docs/core_catalog/bindings/image.lm2#L14121)
 
   **Call shape [`glGetInternalformativ`](../../docs/core_catalog/bindings/image.lm2#L14121):**
@@ -835,6 +941,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
   Source: [SDL_opengl_glext.h:2451](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2451) · [glGetInternalformat.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetInternalformat.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8f93326311622dc9).
+
+  **Further reading:** [DevDocs: glGetInternalformativ](https://devdocs.io/opengl~4/glgetinternalformat.xhtml#glGetInternalformativ) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`image\gpu\glGetMapParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L17524)
 
@@ -850,6 +958,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_70e407c056276ac2).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\gpu\glGetMapParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L17839)
 
   **Call shape [`glGetMapParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L17839):**
@@ -863,6 +973,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
   Source: [SDL_opengl_glext.h:10229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L10229)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d2ec76366a54ce35).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`image\gpu\glGetMapdv`](../../docs/core_catalog/bindings/image.lm2#L17272)
 
@@ -878,6 +990,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_59869dbff33b80c2).
 
+  **Further reading:** [DevDocs: glGetMapdv](https://devdocs.io/opengl~2.1/glgetmap.xml#glGetMapdv) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\gpu\glGetMapfv`](../../docs/core_catalog/bindings/image.lm2#L17630)
 
   **Call shape [`glGetMapfv`](../../docs/core_catalog/bindings/image.lm2#L17630):**
@@ -891,6 +1005,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
   Source: [SDL_opengl.h:1421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L1421) · [glGetMap.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glGetMap.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_53a78ea1c4db4c9c).
+
+  **Further reading:** [DevDocs: glGetMapfv](https://devdocs.io/opengl~2.1/glgetmap.xml#glGetMapfv) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`image\gpu\glGetMapiv`](../../docs/core_catalog/bindings/image.lm2#L18055)
 
@@ -906,6 +1022,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_184e9a5efd320591).
 
+  **Further reading:** [DevDocs: glGetMapiv](https://devdocs.io/opengl~2.1/glgetmap.xml#glGetMapiv) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\gpu\glGetMapxvOES`](../../docs/core_catalog/bindings/image.lm2#L17346)
 
   **Call shape [`glGetMapxvOES`](../../docs/core_catalog/bindings/image.lm2#L17346):**
@@ -919,6 +1037,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
   Source: [SDL_opengl_glext.h:5577](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5577) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_53175003e11fc451).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`image\gpu\glGetMinmax`](../../docs/core_catalog/bindings/image.lm2#L13294)
 
@@ -934,6 +1054,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b448011cdbb7c9ef).
 
+  **Further reading:** [DevDocs: glGetMinmax](https://devdocs.io/opengl~2.1/glgetminmax.xml) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\gpu\glGetMinmaxEXT`](../../docs/core_catalog/bindings/image.lm2#L13245)
 
   **Call shape [`glGetMinmaxEXT`](../../docs/core_catalog/bindings/image.lm2#L13245):**
@@ -947,6 +1069,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
   Source: [SDL_opengl_glext.h:7972](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L7972) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bde0f2d8816c239b).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`image\gpu\glGetMinmaxParameterfv`](../../docs/core_catalog/bindings/image.lm2#L17582)
 
@@ -962,6 +1086,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ad167bcf914e6d95).
 
+  **Further reading:** [DevDocs: glGetMinmaxParameterfv](https://devdocs.io/opengl~2.1/glgetminmaxparameter.xml#glGetMinmaxParameterfv) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\gpu\glGetMinmaxParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L17531)
 
   **Call shape [`glGetMinmaxParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L17531):**
@@ -975,6 +1101,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
   Source: [SDL_opengl_glext.h:7973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L7973)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5f38e407db84aa35).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`image\gpu\glGetMinmaxParameteriv`](../../docs/core_catalog/bindings/image.lm2#L17976)
 
@@ -990,6 +1118,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_395f06c24952bdd8).
 
+  **Further reading:** [DevDocs: glGetMinmaxParameteriv](https://devdocs.io/opengl~2.1/glgetminmaxparameter.xml#glGetMinmaxParameteriv) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\gpu\glGetMinmaxParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L17846)
 
   **Call shape [`glGetMinmaxParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L17846):**
@@ -1003,6 +1133,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
   Source: [SDL_opengl_glext.h:7974](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L7974)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_76ec04a4df6fd07b).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`image\gpu\glGetObjectParameterfvARB`](../../docs/core_catalog/bindings/image.lm2#L27871)
 
@@ -1018,6 +1150,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ef74ff3b93dc5823).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\gpu\glGetObjectParameterivAPPLE`](../../docs/core_catalog/bindings/image.lm2#L24501)
 
   **Call shape [`glGetObjectParameterivAPPLE`](../../docs/core_catalog/bindings/image.lm2#L24501):**
@@ -1031,6 +1165,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
   Source: [SDL_opengl_glext.h:6210](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L6210)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d02211b8814166c0).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`image\gpu\glGetObjectParameterivARB`](../../docs/core_catalog/bindings/image.lm2#L27885)
 
@@ -1046,6 +1182,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ac79d96647af90b2).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\gpu\glGetPerfCounterInfoINTEL`](../../docs/core_catalog/bindings/image.lm2#L44205)
 
   **Call shape [`glGetPerfCounterInfoINTEL`](../../docs/core_catalog/bindings/image.lm2#L44205):**
@@ -1059,6 +1197,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
   Source: [SDL_opengl_glext.h:9652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L9652)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f21b57ff3483819f).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`image\gpu\glGetStageIndexNV`](../../docs/core_catalog/bindings/image.lm2#L5279)
 
@@ -1074,6 +1214,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e98c9e850ec58a53).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\gpu\glGetUnsignedBytei_vEXT`](../../docs/core_catalog/bindings/image.lm2#L25876)
 
   **Call shape [`glGetUnsignedBytei_vEXT`](../../docs/core_catalog/bindings/image.lm2#L25876):**
@@ -1087,6 +1229,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
   Source: [SDL_opengl_glext.h:8075](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L8075)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_90eb663c9feb25de).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`image\gpu\glGetUnsignedBytevEXT`](../../docs/core_catalog/bindings/image.lm2#L26589)
 
@@ -1102,6 +1246,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4f15e21583c74f26).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\gpu\glGetVideoi64vNV`](../../docs/core_catalog/bindings/image.lm2#L36350)
 
   **Call shape [`glGetVideoi64vNV`](../../docs/core_catalog/bindings/image.lm2#L36350):**
@@ -1115,6 +1261,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
   Source: [SDL_opengl_glext.h:11166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11166)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_60223b5561a83f7a).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`image\gpu\glGetVideoivNV`](../../docs/core_catalog/bindings/image.lm2#L36264)
 
@@ -1130,6 +1278,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5ead5e78a8955e0a).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\gpu\glGetVideoui64vNV`](../../docs/core_catalog/bindings/image.lm2#L36606)
 
   **Call shape [`glGetVideoui64vNV`](../../docs/core_catalog/bindings/image.lm2#L36606):**
@@ -1143,6 +1293,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
   Source: [SDL_opengl_glext.h:11167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11167)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7d7d6acf832acd06).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`image\gpu\glGetVideouivNV`](../../docs/core_catalog/bindings/image.lm2#L36517)
 
@@ -1158,6 +1310,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e26051c6b747af55).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\gpu\glGetVkProcAddrNV`](../../docs/core_catalog/bindings/image.lm2#L49458)
 
   **Call shape [`glGetVkProcAddrNV`](../../docs/core_catalog/bindings/image.lm2#L49458):**
@@ -1171,6 +1325,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
   Source: [SDL_opengl_glext.h:10182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L10182)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2fe065a8399d5f68).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`image\gpu\glGetnMapdv`](../../docs/core_catalog/bindings/image.lm2#L16531)
 
@@ -1186,6 +1342,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_549289d9cf88a044).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\gpu\glGetnMapdvARB`](../../docs/core_catalog/bindings/image.lm2#L16539)
 
   **Call shape [`glGetnMapdvARB`](../../docs/core_catalog/bindings/image.lm2#L16539):**
@@ -1199,6 +1357,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
   Source: [SDL_opengl_glext.h:4267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L4267) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5dd8429a27e5f220).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`image\gpu\glGetnMapfv`](../../docs/core_catalog/bindings/image.lm2#L16555)
 
@@ -1214,6 +1374,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c4c452aaa87db29c).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\gpu\glGetnMapfvARB`](../../docs/core_catalog/bindings/image.lm2#L16563)
 
   **Call shape [`glGetnMapfvARB`](../../docs/core_catalog/bindings/image.lm2#L16563):**
@@ -1227,6 +1389,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
   Source: [SDL_opengl_glext.h:4268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L4268) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fea42da6e1a3ca73).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`image\gpu\glGetnMapiv`](../../docs/core_catalog/bindings/image.lm2#L16579)
 
@@ -1242,6 +1406,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8f3f19c3d89a6af7).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\gpu\glGetnMapivARB`](../../docs/core_catalog/bindings/image.lm2#L16587)
 
   **Call shape [`glGetnMapivARB`](../../docs/core_catalog/bindings/image.lm2#L16587):**
@@ -1255,6 +1421,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
   Source: [SDL_opengl_glext.h:4269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L4269) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f6c8f6c9ce896898).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`image\gpu\glGetnMinmax`](../../docs/core_catalog/bindings/image.lm2#L13208)
 
@@ -1270,6 +1438,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d30e321c933474f9).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\gpu\glGetnMinmaxARB`](../../docs/core_catalog/bindings/image.lm2#L13218)
 
   **Call shape [`glGetnMinmaxARB`](../../docs/core_catalog/bindings/image.lm2#L13218):**
@@ -1283,6 +1453,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
   Source: [SDL_opengl_glext.h:4278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L4278) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fe7ae71d09c90c70).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`image\gpu\glIsNameAMD`](../../docs/core_catalog/bindings/image.lm2#L23881)
 
@@ -1298,6 +1470,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2197c95ff40548af).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\gpu\sgl_get_context`](../../docs/core_catalog/bindings/image.lm2#L59318)
 
   **Call shape [`sgl_get_context`](../../docs/core_catalog/bindings/image.lm2#L59318):**
@@ -1311,6 +1485,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
   Source: [sokol_gl.h:843](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L843)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_959fe8d6c4661cbd).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sgl_get_context](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L843)
 
 <a id="family-commands-lifetime"></a>
 ### Context setup and shutdown
@@ -1337,6 +1513,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_f2d045ae349cc935).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol](https://github.com/floooh/sokol)
+
 - [`image\gpu\scb_shutdown`](../../docs/core_catalog/bindings/image.lm2#L59392)
 
   shutdown sokol-cmdbuf
@@ -1353,6 +1531,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_2688487161835955).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol](https://github.com/floooh/sokol)
+
 - [`image\gpu\sg_alloc_view`](../../docs/core_catalog/bindings/image.lm2#L59305)
 
   **Call shape [`sg_alloc_view`](../../docs/core_catalog/bindings/image.lm2#L59305):**
@@ -1366,6 +1546,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
   Source: [sokol_gfx.h:6396](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6396)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_20c05f0bb70312b2).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_alloc_view](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6396)
 
 - [`image\gpu\sg_dealloc_view`](../../docs/core_catalog/bindings/image.lm2#L61551)
 
@@ -1381,6 +1563,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_549f65daf73ae24c).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_dealloc_view](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6402)
+
 - [`image\gpu\sg_destroy_view`](../../docs/core_catalog/bindings/image.lm2#L61556)
 
   **Call shape [`sg_destroy_view`](../../docs/core_catalog/bindings/image.lm2#L61556):**
@@ -1394,6 +1578,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
   Source: [sokol_gfx.h:6308](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6308)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_fef051df395644fd).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_destroy_view](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6308)
 
 - [`image\gpu\sg_fail_view`](../../docs/core_catalog/bindings/image.lm2#L61561)
 
@@ -1409,6 +1595,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_c95080c32278c875).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_fail_view](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6420)
+
 - [`image\gpu\sg_init_view`](../../docs/core_catalog/bindings/image.lm2#L58616)
 
   **Call shape [`sg_init_view`](../../docs/core_catalog/bindings/image.lm2#L58616):**
@@ -1423,6 +1611,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_500ff17eb1bddbbf).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_init_view](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6408)
+
 - [`image\gpu\sg_make_view`](../../docs/core_catalog/bindings/image.lm2#L59901)
 
   **Call shape [`sg_make_view`](../../docs/core_catalog/bindings/image.lm2#L59901):**
@@ -1436,6 +1626,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
   Source: [sokol_gfx.h:6302](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6302)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_c9ca93e6bdaa04fd).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_make_view](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6302)
 
 - [`image\gpu\sg_setup`](../../docs/core_catalog/bindings/image.lm2#L59785)
 
@@ -1453,6 +1645,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_5ba4459c1b7e019e).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_setup](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6286)
+
 - [`image\gpu\sg_shutdown`](../../docs/core_catalog/bindings/image.lm2#L59468)
 
   **Call shape [`sg_shutdown`](../../docs/core_catalog/bindings/image.lm2#L59468):**
@@ -1466,6 +1660,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
   Source: [sokol_gfx.h:6287](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6287)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_09a464e7d00e3bb1).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_shutdown](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6287)
 
 - [`image\gpu\sg_uninit_view`](../../docs/core_catalog/bindings/image.lm2#L61566)
 
@@ -1481,6 +1677,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_b2fa4220d459b45c).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_uninit_view](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6414)
+
 - [`image\gpu\sgl_destroy_context`](../../docs/core_catalog/bindings/image.lm2#L61689)
 
   **Call shape [`sgl_destroy_context`](../../docs/core_catalog/bindings/image.lm2#L61689):**
@@ -1494,6 +1692,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
   Source: [sokol_gl.h:841](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L841)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_1b036cec16ffaf27).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sgl_destroy_context](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L841)
 
 - [`image\gpu\sgl_make_context`](../../docs/core_catalog/bindings/image.lm2#L59950)
 
@@ -1511,6 +1711,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_2424232952d893dd).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sgl_make_context](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L840)
+
 - [`image\gpu\sgl_setup`](../../docs/core_catalog/bindings/image.lm2#L59960)
 
   setup/shutdown/misc
@@ -1527,6 +1729,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_a220f83c6ade6f9e).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sgl_setup](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L832)
+
 - [`image\gpu\sgl_shutdown`](../../docs/core_catalog/bindings/image.lm2#L59578)
 
   **Call shape [`sgl_shutdown`](../../docs/core_catalog/bindings/image.lm2#L59578):**
@@ -1540,6 +1744,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
   Source: [sokol_gl.h:833](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L833)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_92e388445e1634fc).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sgl_shutdown](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L833)
 
 <a id="family-commands-storage"></a>
 ### Allowing object-storage reclamation
@@ -1565,6 +1771,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2e67777a98137c46).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\gpu\glObjectUnpurgeableAPPLE`](../../docs/core_catalog/bindings/image.lm2#L24365)
 
   **Call shape [`glObjectUnpurgeableAPPLE`](../../docs/core_catalog/bindings/image.lm2#L24365):**
@@ -1578,6 +1786,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
   Source: [SDL_opengl_glext.h:6209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L6209)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bead1b42371a10a5).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 <a id="family-commands-submit"></a>
 ### Submitting recorded commands
@@ -1604,6 +1814,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_9473501d55c3ffb2).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol](https://github.com/floooh/sokol)
+
 <a id="family-commands-trace"></a>
 ### Tracing API calls
 
@@ -1626,6 +1838,8 @@ A pipeline combines processing state; a command buffer records an ordered sequen
   Source: [sokol_gfx.h:6290](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6290)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_fc707a7d40365aa3).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_install_trace_hooks](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6290)
 
 <a id="family-commands-native"></a>
 ### Native queue and command encoder
@@ -1650,6 +1864,8 @@ No arguments: these methods return the WebGPU queue or current compute-pass enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_b441dc324649bf94).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_wgpu_compute_pass_encoder](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6591)
+
 - [`image\gpu\sg_wgpu_queue`](../../docs/core_catalog/bindings/image.lm2#L58882)
 
   WebGPU: return WGPUQueue object
@@ -1665,6 +1881,8 @@ No arguments: these methods return the WebGPU queue or current compute-pass enco
   Source: [sokol_gfx.h:6584](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6584) · [sokol_gfx.h:6585](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6585)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_c0bac260a452ffbb).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_wgpu_queue](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6585)
 
 <a id="family-commands-context"></a>
 ### Context, layer and queue size
@@ -1689,6 +1907,8 @@ No arguments: these methods return the WebGPU queue or current compute-pass enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_1df259ab971c3aaa).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sgl_default_context](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L844)
+
 - [`image\gpu\sgl_defaults`](../../docs/core_catalog/bindings/image.lm2#L59505)
 
   render state functions
@@ -1705,6 +1925,8 @@ No arguments: these methods return the WebGPU queue or current compute-pass enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_ff35791416f95e1d).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sgl_defaults](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L862)
+
 - [`image\gpu\sgl_layer`](../../docs/core_catalog/bindings/image.lm2#L57736)
 
   **Call shape [`sgl_layer`](../../docs/core_catalog/bindings/image.lm2#L57736):**
@@ -1718,6 +1940,8 @@ No arguments: these methods return the WebGPU queue or current compute-pass enco
   Source: [sokol_gl.h:870](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L870)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_e7867dcf1ed726f9).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sgl_layer](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L870)
 
 - [`image\gpu\sgl_num_vertices`](../../docs/core_catalog/bindings/image.lm2#L58992)
 
@@ -1735,6 +1959,8 @@ No arguments: these methods return the WebGPU queue or current compute-pass enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_1f329286b6de9c34).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sgl_num_vertices](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L847)
+
 - [`image\gpu\sgl_set_context`](../../docs/core_catalog/bindings/image.lm2#L61694)
 
   **Call shape [`sgl_set_context`](../../docs/core_catalog/bindings/image.lm2#L61694):**
@@ -1748,5 +1974,7 @@ No arguments: these methods return the WebGPU queue or current compute-pass enco
   Source: [sokol_gl.h:842](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L842)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_44240057f52ebd0d).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sgl_set_context](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L842)
 
 [All operator groups](../operators.en.md) · [Graphics and GPU](image-gpu.en.md)

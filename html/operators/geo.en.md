@@ -79,6 +79,8 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_18a4a69943cea89d).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: radsToDegs](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L364)
+
 - [`geo\degsToRads`](../../docs/core_catalog/bindings/geo.lm2#L2817)
 
   **Upstream usage excerpt:**
@@ -113,6 +115,8 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_3932e2695b69a859).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: degsToRads](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L356)
+
 - [`geo\cellToLatLng`](../../docs/core_catalog/bindings/geo.lm2#L3176)
 
   **Upstream usage excerpt:**
@@ -146,6 +150,8 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_a55975fb79c71cfe).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: cellToLatLng](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L243)
+
 - [`geo\geod_direct`](../../docs/core_catalog/bindings/geo.lm2#L2078)
 
   Solve the direct geodesic problem.
@@ -174,6 +180,8 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_0c21c2a7b33f129b).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [Repository: geodesic: geod_direct](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L183)
+
 - [`geo\geod_directline`](../../docs/core_catalog/bindings/geo.lm2#L2420)
 
   Initialize a geod_geodesicline object in terms of the direct geodesic problem.
@@ -189,6 +197,8 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
   Source: [geodesic.h:354](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L354) · [geodesic.h:375](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L375)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_56093e955659ac4e).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [Repository: geodesic: geod_directline](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L375)
 
 - [`geo\geod_gendirect`](../../docs/core_catalog/bindings/geo.lm2#L2176)
 
@@ -208,6 +218,8 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_ff5d23aa23cd4fa2).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [Repository: geodesic: geod_gendirect](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L225)
+
 - [`geo\geod_gendirectline`](../../docs/core_catalog/bindings/geo.lm2#L2477)
 
   Initialize a geod_geodesicline object in terms of the direct geodesic problem specified in terms of either distance or arc length.
@@ -223,6 +235,8 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
   Source: [geodesic.h:381](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L381) · [geodesic.h:406](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L406)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_a095513452939bb2).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [Repository: geodesic: geod_gendirectline](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L406)
 
 - [`geo\geod_geninverse`](../../docs/core_catalog/bindings/geo.lm2#L2136)
 
@@ -241,6 +255,8 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
   Source: [geodesic.h:276](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L276) · [geodesic.h:303](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L303)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_526003efb9fc7595).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [Repository: geodesic: geod_geninverse](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L303)
 
 - [`geo\geod_genposition`](../../docs/core_catalog/bindings/geo.lm2#L2363)
 
@@ -279,6 +295,8 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_d523970b980f6516).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [Repository: geodesic: geod_genposition](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L550)
+
 - [`geo\geod_gensetdistance`](../../docs/core_catalog/bindings/geo.lm2#L2519)
 
   Specify position of point 3 in terms of either distance or arc length.
@@ -294,6 +312,8 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
   Source: [geodesic.h:569](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L569) · [geodesic.h:584](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L584)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_6d51b443b7581cfe).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [Repository: geodesic: geod_gensetdistance](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L584)
 
 - [`geo\geod_init`](../../docs/core_catalog/bindings/geo.lm2#L2378)
 
@@ -330,6 +350,8 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_aa25a8704ef3bb24).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [Repository: geodesic: geod_init](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L145)
+
 - [`geo\geod_inverse`](../../docs/core_catalog/bindings/geo.lm2#L2102)
 
   Solve the inverse geodesic problem.
@@ -358,6 +380,8 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_1ddf2392ac9cac68).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [Repository: geodesic: geod_inverse](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L271)
+
 - [`geo\geod_inverseline`](../../docs/core_catalog/bindings/geo.lm2#L2446)
 
   Initialize a geod_geodesicline object in terms of the inverse geodesic problem.
@@ -373,6 +397,8 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
   Source: [geodesic.h:412](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L412) · [geodesic.h:432](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L432)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_ca37107106eb5591).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [Repository: geodesic: geod_inverseline](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L432)
 
 - [`geo\geod_lineinit`](../../docs/core_catalog/bindings/geo.lm2#L2500)
 
@@ -390,6 +416,8 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_7596259e58406e18).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [Repository: geodesic: geod_lineinit](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L349)
+
 - [`geo\geod_polygon_addedge`](../../docs/core_catalog/bindings/geo.lm2#L2284)
 
   Add an edge to the polygon or polyline.
@@ -405,6 +433,8 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
   Source: [geodesic.h:637](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L637) · [geodesic.h:653](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L653)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_27244952222eeab7).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [Repository: geodesic: geod_polygon_addedge](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L653)
 
 - [`geo\geod_polygon_addpoint`](../../docs/core_catalog/bindings/geo.lm2#L2300)
 
@@ -439,6 +469,8 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_80429e3911b491b0).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [Repository: geodesic: geod_polygon_addpoint](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L633)
+
 - [`geo\geod_polygon_clear`](../../docs/core_catalog/bindings/geo.lm2#L2551)
 
   Clear the polygon, allowing a new polygon to be started.
@@ -454,6 +486,8 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
   Source: [geodesic.h:608](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L608) · [geodesic.h:613](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L613)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_d7459d3e8916986e).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [Repository: geodesic: geod_polygon_clear](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L613)
 
 - [`geo\geod_polygon_compute`](../../docs/core_catalog/bindings/geo.lm2#L2267)
 
@@ -499,6 +533,8 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_3b3aaeb3065dffda).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [Repository: geodesic: geod_polygon_compute](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L702)
+
 - [`geo\geod_polygon_init`](../../docs/core_catalog/bindings/geo.lm2#L2539)
 
   Initialize a geod_polygon object.
@@ -535,6 +571,8 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_8080e962e56ab2a9).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [Repository: geodesic: geod_polygon_init](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L606)
+
 - [`geo\geod_polygon_testedge`](../../docs/core_catalog/bindings/geo.lm2#L2207)
 
   Return the results assuming a tentative final test point is added via an azimuth and distance; however, the data for the test point is not saved. This lets you report a running result for the perimeter and area as the user moves the mouse cursor. Ordinary floating point arithmetic is used to accumulate the data for the test point; thus the area and perimeter returned are less accurate than if geod_polygon_addedge() and geod_polygon_compute() are used.
@@ -554,6 +592,8 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_9f42006a5ac78ac8).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [Repository: geodesic: geod_polygon_testedge](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L764)
+
 - [`geo\geod_polygon_testpoint`](../../docs/core_catalog/bindings/geo.lm2#L2238)
 
   Return the results assuming a tentative final test point is added; however, the data for the test point is not saved. This lets you report a running result for the perimeter and area as the user moves the mouse cursor. Ordinary floating point arithmetic is used to accumulate the data for the test point; thus the area and perimeter returned are less accurate than if geod_polygon_addpoint() and geod_polygon_compute() are used.
@@ -571,6 +611,8 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
   Source: [geodesic.h:707](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L707) · [geodesic.h:733](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L733)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_b1ad9400e99ac427).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [Repository: geodesic: geod_polygon_testpoint](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L733)
 
 - [`geo\geod_polygonarea`](../../docs/core_catalog/bindings/geo.lm2#L2053)
 
@@ -605,6 +647,8 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_5d48fa951877e053).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [Repository: geodesic: geod_polygonarea](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L803)
+
 - [`geo\geod_position`](../../docs/core_catalog/bindings/geo.lm2#L2321)
 
   Compute the position along a geod_geodesicline.
@@ -637,6 +681,8 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_d166686d72f355ea).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [Repository: geodesic: geod_position](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L483)
+
 - [`geo\geod_setdistance`](../../docs/core_catalog/bindings/geo.lm2#L2393)
 
   Specify position of point 3 in terms of distance.
@@ -652,6 +698,8 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
   Source: [geodesic.h:557](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L557) · [geodesic.h:567](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L567)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_9ede2e257a1b2a28).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [Repository: geodesic: geod_setdistance](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L567)
 
 - [`geo\latLngToCell`](../../docs/core_catalog/bindings/geo.lm2#L3554)
 
@@ -686,6 +734,8 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
   Source: [h3api.h.in:234](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L234) · [index.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/h3/examples/index.c#L32)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_d81ed50642d3e02d).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: latLngToCell](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L234)
 
 - [`geo\minmea_tocoord`](../../docs/core_catalog/bindings/geo.lm2#L4022)
 
@@ -723,6 +773,8 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_d7ad54cddeb8a504).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [Repository: minmea: minmea_tocoord](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L293)
+
 - [`geo\vertexToLatLng`](../../docs/core_catalog/bindings/geo.lm2#L3187)
 
   **Call shape [`vertexToLatLng`](../../docs/core_catalog/bindings/geo.lm2#L3187):**
@@ -736,6 +788,8 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
   Source: [h3api.h.in:815](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L815)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_5f918e1cda055832).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: vertexToLatLng](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L815)
 
 <a id="example-capi_3932e2695b69a859"></a>
 ### Call template: `geo\degsToRads`
@@ -841,6 +895,8 @@ An R-tree selects objects by intersection of their bounding rectangles. Applicat
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_d3c56df7173035f8).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SHPTreeFindLikelyShapes](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L372)
+
 - [`geo\SHPSearchDiskTreeEx`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_1e152f7c09b5ebbe)
 
   **Call form `SHPSearchDiskTreeEx`:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
@@ -848,6 +904,8 @@ An R-tree selects objects by intersection of their bounding rectangles. Applicat
   Source: [shapefil.h:389](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L389)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_1e152f7c09b5ebbe).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SHPSearchDiskTreeEx](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L389)
 
 - [`geo\SHPSearchDiskTree`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_f0a5bf44ffab8850)
 
@@ -857,6 +915,8 @@ An R-tree selects objects by intersection of their bounding rectangles. Applicat
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_f0a5bf44ffab8850).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SHPSearchDiskTree](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L378)
+
 - [`geo\SBNSearchDiskTreeInteger`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_791a9652eb0b7669)
 
   **Call form `SBNSearchDiskTreeInteger`:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
@@ -865,6 +925,8 @@ An R-tree selects objects by intersection of their bounding rectangles. Applicat
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_791a9652eb0b7669).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SBNSearchDiskTreeInteger](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L413)
+
 - [`geo\SBNSearchDiskTree`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_f530265a350a0308)
 
   **Call form `SBNSearchDiskTree`:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
@@ -872,6 +934,8 @@ An R-tree selects objects by intersection of their bounding rectangles. Applicat
   Source: [shapefil.h:408](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L408)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_f530265a350a0308).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SBNSearchDiskTree](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L408)
 
 - [`geo\rtree_search`](../../docs/core_catalog/bindings/geo.lm2#L4199)
 
@@ -889,6 +953,8 @@ An R-tree selects objects by intersection of their bounding rectangles. Applicat
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_rtree.md#method-capi_56aedb6d5e9b2e25).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [Repository: rtree: rtree_search](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L66)
+
 - [`geo\SHPCheckBoundsOverlap`](../../docs/core_catalog/bindings/geo.lm2#L5266)
 
   **Call shape [`SHPCheckBoundsOverlap`](../../docs/core_catalog/bindings/geo.lm2#L5266):**
@@ -902,6 +968,8 @@ An R-tree selects objects by intersection of their bounding rectangles. Applicat
   Source: [shapefil.h:374](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L374)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_37a064636768b6f6).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SHPCheckBoundsOverlap](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L374)
 
 <a id="purpose-shapes"></a>
 ## Shapes and bounds
@@ -949,6 +1017,8 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_8a2a8688257b6f2e).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: cellToBoundary](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L251)
+
 - [`geo\cellsToDirectedEdge`](../../docs/core_catalog/bindings/geo.lm2#L2840)
 
   **Upstream usage excerpt:**
@@ -983,6 +1053,8 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_bba38623cb312db4).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: cellsToDirectedEdge](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L709)
+
 - [`geo\cellsToLinkedMultiPolygon`](../../docs/core_catalog/bindings/geo.lm2#L3526)
 
   **Call shape [`cellsToLinkedMultiPolygon`](../../docs/core_catalog/bindings/geo.lm2#L3526):**
@@ -997,6 +1069,8 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_753a9c285912854e).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: cellsToLinkedMultiPolygon](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L343)
+
 - [`geo\destroyLinkedMultiPolygon`](../../docs/core_catalog/bindings/geo.lm2#L3587)
 
   **Call shape [`destroyLinkedMultiPolygon`](../../docs/core_catalog/bindings/geo.lm2#L3587):**
@@ -1010,6 +1084,8 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
   Source: [h3api.h.in:348](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L348)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_9ee9eb243831f7d9).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: destroyLinkedMultiPolygon](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L348)
 
 - [`geo\directedEdgeToBoundary`](../../docs/core_catalog/bindings/geo.lm2#L3082)
 
@@ -1045,6 +1121,8 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_39b7c8592f8646ad).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: directedEdgeToBoundary](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L770)
+
 - [`geo\directedEdgeToCells`](../../docs/core_catalog/bindings/geo.lm2#L3105)
 
   **Call shape [`directedEdgeToCells`](../../docs/core_catalog/bindings/geo.lm2#L3105):**
@@ -1058,6 +1136,8 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
   Source: [h3api.h.in:750](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L750)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_221d20f1c61f282c).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: directedEdgeToCells](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L750)
 
 - [`geo\getDirectedEdgeDestination`](../../docs/core_catalog/bindings/geo.lm2#L3116)
 
@@ -1073,6 +1153,8 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_50729cf5a7c770b4).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: getDirectedEdgeDestination](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L739)
+
 - [`geo\getDirectedEdgeOrigin`](../../docs/core_catalog/bindings/geo.lm2#L3122)
 
   **Call shape [`getDirectedEdgeOrigin`](../../docs/core_catalog/bindings/geo.lm2#L3122):**
@@ -1086,6 +1168,8 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
   Source: [h3api.h.in:729](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L729)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_b0cec00ece02e716).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: getDirectedEdgeOrigin](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L729)
 
 - [`geo\greatCircleDistanceKm`](../../docs/core_catalog/bindings/geo.lm2#L3599)
 
@@ -1101,6 +1185,8 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_76877a60f679d8ff).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: greatCircleDistanceKm](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L377)
+
 - [`geo\greatCircleDistanceM`](../../docs/core_catalog/bindings/geo.lm2#L3605)
 
   **Call shape [`greatCircleDistanceM`](../../docs/core_catalog/bindings/geo.lm2#L3605):**
@@ -1114,6 +1200,8 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
   Source: [h3api.h.in:381](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L381)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_23d24954330c976f).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: greatCircleDistanceM](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L381)
 
 - [`geo\greatCircleDistanceRads`](../../docs/core_catalog/bindings/geo.lm2#L3611)
 
@@ -1129,6 +1217,8 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_bee0d31ea285f2ba).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: greatCircleDistanceRads](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L372)
+
 - [`geo\isValidDirectedEdge`](../../docs/core_catalog/bindings/geo.lm2#L2704)
 
   **Call shape [`isValidDirectedEdge`](../../docs/core_catalog/bindings/geo.lm2#L2704):**
@@ -1142,6 +1232,8 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
   Source: [h3api.h.in:719](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L719)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_ca90ebd573a554e3).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: isValidDirectedEdge](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L719)
 
 - [`geo\maxPolygonToCellsSize`](../../docs/core_catalog/bindings/geo.lm2#L3463)
 
@@ -1157,6 +1249,8 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_184917989a2e6a8e).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: maxPolygonToCellsSize](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L313)
+
 - [`geo\maxPolygonToCellsSizeExperimental`](../../docs/core_catalog/bindings/geo.lm2#L3478)
 
   **Call shape [`maxPolygonToCellsSizeExperimental`](../../docs/core_catalog/bindings/geo.lm2#L3478):**
@@ -1170,6 +1264,8 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
   Source: [h3api.h.in:329](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L329)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_c219833ef68684a4).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: maxPolygonToCellsSizeExperimental](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L329)
 
 - [`geo\originToDirectedEdges`](../../docs/core_catalog/bindings/geo.lm2#L3139)
 
@@ -1185,6 +1281,8 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_e0a76693bbd8bf53).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: originToDirectedEdges](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L761)
+
 - [`geo\polygonToCells`](../../docs/core_catalog/bindings/geo.lm2#L3447)
 
   **Call shape [`polygonToCells`](../../docs/core_catalog/bindings/geo.lm2#L3447):**
@@ -1198,6 +1296,8 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
   Source: [h3api.h.in:318](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L318)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_e050cc2764f77753).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: polygonToCells](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L318)
 
 - [`geo\polygonToCellsExperimental`](../../docs/core_catalog/bindings/geo.lm2#L3431)
 
@@ -1213,6 +1313,8 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_1db77bd830cba99e).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: polygonToCellsExperimental](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L333)
+
 - [`geo\reverseDirectedEdge`](../../docs/core_catalog/bindings/geo.lm2#L3128)
 
   **Call shape [`reverseDirectedEdge`](../../docs/core_catalog/bindings/geo.lm2#L3128):**
@@ -1226,6 +1328,8 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
   Source: [h3api.h.in:780](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L780)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_fc3faceedced63bf).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: reverseDirectedEdge](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L780)
 
 - [`geo\rtree_rect`](../../docs/core_catalog/bindings/geo.lm2#L4288)
 
@@ -1242,6 +1346,8 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
   Source: [rtree.h:101](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L101) · [rtree.h:102](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L102)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_rtree.md#method-capi_2c0a805aa5987e82).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [Repository: rtree: rtree_rect](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L102)
 
 <a id="purpose-mesh"></a>
 ## Grid-cell vertices
@@ -1266,6 +1372,8 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_3afc2e979db3e655).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: cellToVertex](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L788)
+
 - [`geo\cellToVertexes`](../../docs/core_catalog/bindings/geo.lm2#L3150)
 
   **Call shape [`cellToVertexes`](../../docs/core_catalog/bindings/geo.lm2#L3150):**
@@ -1279,6 +1387,8 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
   Source: [h3api.h.in:797](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L797)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_64e6a615579121e0).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: cellToVertexes](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L797)
 
 - [`geo\edgeToVertexes`](../../docs/core_catalog/bindings/geo.lm2#L3164)
 
@@ -1294,6 +1404,8 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_72b0185b62bb82c8).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: edgeToVertexes](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L806)
+
 - [`geo\isValidVertex`](../../docs/core_catalog/bindings/geo.lm2#L2747)
 
   **Call shape [`isValidVertex`](../../docs/core_catalog/bindings/geo.lm2#L2747):**
@@ -1307,6 +1419,8 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
   Source: [h3api.h.in:823](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L823)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_503af3039c6f7c7a).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: isValidVertex](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L823)
 
 <a id="purpose-measures"></a>
 ## Distances, areas and orientation
@@ -1334,6 +1448,8 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_aea13d36c02cf902).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: getHexagonEdgeLengthAvgM](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L419)
+
 - [`geo\getHexagonEdgeLengthAvgKm`](../../docs/core_catalog/bindings/geo.lm2#L3362)
 
   **Call shape [`getHexagonEdgeLengthAvgKm`](../../docs/core_catalog/bindings/geo.lm2#L3362):**
@@ -1347,6 +1463,8 @@ Area, length and distance use the units of the selected representation. Ellipsoi
   Source: [h3api.h.in:416](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L416)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_0ef3b135ec9247be).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: getHexagonEdgeLengthAvgKm](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L416)
 
 - [`geo\edgeLengthRads`](../../docs/core_catalog/bindings/geo.lm2#L3241)
 
@@ -1362,6 +1480,8 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_7a345aaa22f0f387).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: edgeLengthRads](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L427)
+
 - [`geo\edgeLengthM`](../../docs/core_catalog/bindings/geo.lm2#L3235)
 
   **Call shape [`edgeLengthM`](../../docs/core_catalog/bindings/geo.lm2#L3235):**
@@ -1375,6 +1495,8 @@ Area, length and distance use the units of the selected representation. Ellipsoi
   Source: [h3api.h.in:433](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L433)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_54ac056232976556).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: edgeLengthM](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L433)
 
 - [`geo\edgeLengthKm`](../../docs/core_catalog/bindings/geo.lm2#L3229)
 
@@ -1390,6 +1512,8 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_125de1f9af5be43f).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: edgeLengthKm](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L430)
+
 - [`geo\cellAreaKm2`](../../docs/core_catalog/bindings/geo.lm2#L3252)
 
   **Call shape [`cellAreaKm2`](../../docs/core_catalog/bindings/geo.lm2#L3252):**
@@ -1403,6 +1527,8 @@ Area, length and distance use the units of the selected representation. Ellipsoi
   Source: [h3api.h.in:405](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L405)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_3e51d32ced145ca7).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: cellAreaKm2](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L405)
 
 - [`geo\cellAreaM2`](../../docs/core_catalog/bindings/geo.lm2#L3258)
 
@@ -1418,6 +1544,8 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_333076c0a581afb8).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: cellAreaM2](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L408)
+
 - [`geo\cellAreaRads2`](../../docs/core_catalog/bindings/geo.lm2#L3264)
 
   **Call shape [`cellAreaRads2`](../../docs/core_catalog/bindings/geo.lm2#L3264):**
@@ -1431,6 +1559,8 @@ Area, length and distance use the units of the selected representation. Ellipsoi
   Source: [h3api.h.in:401](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L401)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_2103ceac69c8bbee).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: cellAreaRads2](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L401)
 
 - [`geo\getHexagonAreaAvgKm2`](../../docs/core_catalog/bindings/geo.lm2#L3350)
 
@@ -1446,6 +1576,8 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_8ab747714572200e).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: getHexagonAreaAvgKm2](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L390)
+
 - [`geo\getHexagonAreaAvgM2`](../../docs/core_catalog/bindings/geo.lm2#L3356)
 
   **Call shape [`getHexagonAreaAvgM2`](../../docs/core_catalog/bindings/geo.lm2#L3356):**
@@ -1459,6 +1591,8 @@ Area, length and distance use the units of the selected representation. Ellipsoi
   Source: [h3api.h.in:393](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L393)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_89ee8c7c1488fff2).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: getHexagonAreaAvgM2](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L393)
 
 - [`geo\gridDiskDistances`](../../docs/core_catalog/bindings/geo.lm2#L3013)
 
@@ -1474,6 +1608,8 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_df231f6cd707e666).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: gridDiskDistances](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L290)
+
 - [`geo\gridDiskDistancesSafe`](../../docs/core_catalog/bindings/geo.lm2#L3021)
 
   **Call shape [`gridDiskDistancesSafe`](../../docs/core_catalog/bindings/geo.lm2#L3021):**
@@ -1488,6 +1624,8 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_b1ac80c3058d483a).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: gridDiskDistancesSafe](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L273)
+
 - [`geo\gridDiskDistancesUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L3029)
 
   **Call shape [`gridDiskDistancesUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L3029):**
@@ -1501,6 +1639,8 @@ Area, length and distance use the units of the selected representation. Ellipsoi
   Source: [h3api.h.in:267](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L267)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_2f19d7530c33aa03).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: gridDiskDistancesUnsafe](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L267)
 
 - [`geo\gridDistance`](../../docs/core_catalog/bindings/geo.lm2#L2881)
 
@@ -1536,6 +1676,8 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_5baf05c450c4bb59).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: gridDistance](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L831)
+
 <a id="purpose-support"></a>
 ## Files, spatial indexing and grid data
 
@@ -1566,6 +1708,8 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_rtree.md#method-capi_e17f29fd21dfb122).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [Repository: rtree: rtree_clone](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L28)
+
 - [`geo\rtree_count`](../../docs/core_catalog/bindings/geo.lm2#L4324)
 
   rtree_count returns the number of items in the rtree.
@@ -1581,6 +1725,8 @@ Area, length and distance use the units of the selected representation. Ellipsoi
   Source: [rtree.h:77](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L77) · [rtree.h:78](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L78)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_rtree.md#method-capi_d9aef1298360f406).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [Repository: rtree: rtree_count](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L78)
 
 - [`geo\rtree_delete`](../../docs/core_catalog/bindings/geo.lm2#L4253)
 
@@ -1598,6 +1744,8 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_rtree.md#method-capi_7a3095ca44af00de).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [Repository: rtree: rtree_delete](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L87)
+
 - [`geo\rtree_delete_with_comparator`](../../docs/core_catalog/bindings/geo.lm2#L4236)
 
   rtree_delete_with_comparator deletes an item from the rtree. This searches the tree for an item that is contained within the provided rectangle, and perform a comparison of its data to the provided data using a compare function. The first item that is found is deleted.
@@ -1613,6 +1761,8 @@ Area, length and distance use the units of the selected representation. Ellipsoi
   Source: [rtree.h:89](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L89) · [rtree.h:95](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L95)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_rtree.md#method-capi_884a07bfa7f092bb).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [Repository: rtree: rtree_delete_with_comparator](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L95)
 
 - [`geo\rtree_free`](../../docs/core_catalog/bindings/geo.lm2#L4344)
 
@@ -1630,6 +1780,8 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_rtree.md#method-capi_249f3d97d609fe05).
 
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [Repository: rtree: rtree_free](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L23)
+
 - [`geo\rtree_insert`](../../docs/core_catalog/bindings/geo.lm2#L4262)
 
   rtree_insert inserts an item into the rtree.
@@ -1645,6 +1797,8 @@ Area, length and distance use the units of the selected representation. Ellipsoi
   Source: [rtree.h:48](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L48) · [rtree.h:59](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L59)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_rtree.md#method-capi_4d096ee227d83779).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [Repository: rtree: rtree_insert](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L59)
 
 - [`geo\rtree_new`](../../docs/core_catalog/bindings/geo.lm2#L4313)
 
@@ -1662,6 +1816,8 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_rtree.md#method-capi_ccc9036738a89c4a).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [Repository: rtree: rtree_new](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L14)
+
 - [`geo\rtree_new_with_allocator`](../../docs/core_catalog/bindings/geo.lm2#L4181)
 
   rtree_new returns a new rtree using a custom allocator
@@ -1677,6 +1833,8 @@ Area, length and distance use the units of the selected representation. Ellipsoi
   Source: [rtree.h:17](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L17) · [rtree.h:20](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L20)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_rtree.md#method-capi_5fe0027fb179e342).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [Repository: rtree: rtree_new_with_allocator](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L20)
 
 - [`geo\rtree_opt_relaxed_atomics`](../../docs/core_catalog/bindings/geo.lm2#L4350)
 
@@ -1694,6 +1852,8 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_rtree.md#method-capi_2a90151301899328).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [Repository: rtree: rtree_opt_relaxed_atomics](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L106)
+
 - [`geo\rtree_scan`](../../docs/core_catalog/bindings/geo.lm2#L4213)
 
   rtree_scan iterates over every item in the rtree.
@@ -1709,6 +1869,8 @@ Area, length and distance use the units of the selected representation. Ellipsoi
   Source: [rtree.h:70](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L70) · [rtree.h:73](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L73)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_rtree.md#method-capi_06279c98eef81c4c).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [Repository: rtree: rtree_scan](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L73)
 
 - [`geo\rtree_set_item_callbacks`](../../docs/core_catalog/bindings/geo.lm2#L4303)
 
@@ -1726,6 +1888,8 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_rtree.md#method-capi_28d05c0f42570c11).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [Repository: rtree: rtree_set_item_callbacks](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L38)
+
 - [`geo\rtree_set_udata`](../../docs/core_catalog/bindings/geo.lm2#L4274)
 
   rtree_set_udata sets the user-defined data.
@@ -1741,6 +1905,8 @@ Area, length and distance use the units of the selected representation. Ellipsoi
   Source: [rtree.h:42](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L42) · [rtree.h:46](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L46)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_rtree.md#method-capi_12f5649112263d49).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [Repository: rtree: rtree_set_udata](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L46)
 
 <a id="example-capi_d9aef1298360f406"></a>
 #### Call template: `geo\rtree_count`
@@ -1800,6 +1966,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_5972e37d939055b3).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: DBFWriteAttributeDirectly](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L556)
+
 - [`geo\DBFCloneEmpty`](../../docs/core_catalog/bindings/geo.lm2#L5046)
 
   **Call shape [`DBFCloneEmpty`](../../docs/core_catalog/bindings/geo.lm2#L5046):**
@@ -1813,6 +1981,8 @@ Test execution status: `NOT_RUN`.
   Source: [shapefil.h:566](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L566)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_118b2ecd01496d0c).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: DBFCloneEmpty](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L566)
 
 - [`geo\DBFAddField`](../../docs/core_catalog/bindings/geo.lm2#L4741)
 
@@ -1848,6 +2018,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_e62ed04d199d72a8).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: DBFAddField](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L505)
+
 - [`geo\DBFAddNativeFieldType`](../../docs/core_catalog/bindings/geo.lm2#L4759)
 
   **Call shape [`DBFAddNativeFieldType`](../../docs/core_catalog/bindings/geo.lm2#L4759):**
@@ -1862,6 +2034,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_6311a53e49a54560).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: DBFAddNativeFieldType](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L508)
+
 - [`geo\DBFAlterFieldDefn`](../../docs/core_catalog/bindings/geo.lm2#L4813)
 
   **Call shape [`DBFAlterFieldDefn`](../../docs/core_catalog/bindings/geo.lm2#L4813):**
@@ -1875,6 +2049,8 @@ Test execution status: `NOT_RUN`.
   Source: [shapefil.h:516](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L516)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_f2143ce33fd2ba06).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: DBFAlterFieldDefn](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L516)
 
 - [`geo\DBFClose`](../../docs/core_catalog/bindings/geo.lm2#L4476)
 
@@ -1910,6 +2086,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_69b74a21db160888).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: DBFClose](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L569)
+
 - [`geo\DBFCreate`](../../docs/core_catalog/bindings/geo.lm2#L4711)
 
   **Upstream usage excerpt:**
@@ -1944,6 +2122,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_43432f4ea6b843f3).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: DBFCreate](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L496)
+
 - [`geo\DBFCreateEx`](../../docs/core_catalog/bindings/geo.lm2#L4702)
 
   **Call shape [`DBFCreateEx`](../../docs/core_catalog/bindings/geo.lm2#L4702):**
@@ -1957,6 +2137,8 @@ Test execution status: `NOT_RUN`.
   Source: [shapefil.h:497](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L497)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_1f800c34a0e6a274).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: DBFCreateEx](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L497)
 
 - [`geo\DBFCreateLL`](../../docs/core_catalog/bindings/geo.lm2#L5157)
 
@@ -1972,6 +2154,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_bbbc9d39eeb277e8).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: DBFCreateLL](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L499)
+
 - [`geo\DBFDeleteField`](../../docs/core_catalog/bindings/geo.lm2#L4783)
 
   **Call shape [`DBFDeleteField`](../../docs/core_catalog/bindings/geo.lm2#L4783):**
@@ -1986,6 +2170,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_e112e7e5653669c7).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: DBFDeleteField](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L512)
+
 - [`geo\DBFGetCodePage`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_9ad92e988e9cfd97)
 
   **Call form `DBFGetCodePage`:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
@@ -1993,6 +2179,8 @@ Test execution status: `NOT_RUN`.
   Source: [shapefil.h:573](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L573)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_9ad92e988e9cfd97).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: DBFGetCodePage](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L573)
 
 - [`geo\DBFGetFieldCount`](../../docs/core_catalog/bindings/geo.lm2#L4603)
 
@@ -2028,6 +2216,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_cf7b23ed3f7790a9).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: DBFGetFieldCount](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L503)
+
 - [`geo\DBFGetFieldIndex`](../../docs/core_catalog/bindings/geo.lm2#L5035)
 
   **Call shape [`DBFGetFieldIndex`](../../docs/core_catalog/bindings/geo.lm2#L5035):**
@@ -2041,6 +2231,8 @@ Test execution status: `NOT_RUN`.
   Source: [shapefil.h:524](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L524)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_d524bfcb5be7ea8c).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: DBFGetFieldIndex](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L524)
 
 - [`geo\DBFGetFieldInfo`](../../docs/core_catalog/bindings/geo.lm2#L5101)
 
@@ -2076,6 +2268,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_dd4e9e59dd08320b).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: DBFGetFieldInfo](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L520)
+
 - [`geo\DBFGetNativeFieldType`](../../docs/core_catalog/bindings/geo.lm2#L5058)
 
   **Upstream usage excerpt:**
@@ -2109,6 +2303,8 @@ Test execution status: `NOT_RUN`.
   Source: [shapefil.h:571](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L571) · [dbfdump.c:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfdump.c#L87)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_7dd94e292b6d6e8d).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: DBFGetNativeFieldType](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L571)
 
 - [`geo\DBFGetRecordCount`](../../docs/core_catalog/bindings/geo.lm2#L4608)
 
@@ -2144,6 +2340,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_f8c7fffdff3fb2f1).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: DBFGetRecordCount](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L504)
+
 - [`geo\DBFIsAttributeNULL`](../../docs/core_catalog/bindings/geo.lm2#L5083)
 
   **Upstream usage excerpt:**
@@ -2177,6 +2375,8 @@ Test execution status: `NOT_RUN`.
   Source: [shapefil.h:537](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L537) · [dbfdump.c:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfdump.c#L160)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_1cd9ebcaca83029b).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: DBFIsAttributeNULL](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L537)
 
 - [`geo\DBFIsRecordDeleted`](../../docs/core_catalog/bindings/geo.lm2#L5069)
 
@@ -2212,6 +2412,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_19f0b0ac9cd76dc8).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: DBFIsRecordDeleted](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L562)
+
 - [`geo\DBFMarkRecordDeleted`](../../docs/core_catalog/bindings/geo.lm2#L4887)
 
   **Call shape [`DBFMarkRecordDeleted`](../../docs/core_catalog/bindings/geo.lm2#L4887):**
@@ -2225,6 +2427,8 @@ Test execution status: `NOT_RUN`.
   Source: [shapefil.h:563](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L563)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_2ed6d5cb1774045e).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: DBFMarkRecordDeleted](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L563)
 
 - [`geo\DBFOpen`](../../docs/core_catalog/bindings/geo.lm2#L4691)
 
@@ -2262,6 +2466,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_5bac70c4629dca64).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: DBFOpen](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L491)
+
 - [`geo\DBFOpenLL`](../../docs/core_catalog/bindings/geo.lm2#L5144)
 
   **Call shape [`DBFOpenLL`](../../docs/core_catalog/bindings/geo.lm2#L5144):**
@@ -2276,6 +2482,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_ed7a8a5e03b1f371).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: DBFOpenLL](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L493)
+
 - [`geo\DBFReadDateAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4841)
 
   **Call shape [`DBFReadDateAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4841):**
@@ -2289,6 +2497,8 @@ Test execution status: `NOT_RUN`.
   Source: [shapefil.h:535](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L535)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_bfa5338d8e437c00).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: DBFReadDateAttribute](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L535)
 
 - [`geo\DBFReadDoubleAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4854)
 
@@ -2324,6 +2534,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_3510e59544563123).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: DBFReadDoubleAttribute](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L529)
+
 - [`geo\DBFReadIntegerAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4867)
 
   **Upstream usage excerpt:**
@@ -2358,6 +2570,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_716cc2a20e8c852a).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: DBFReadIntegerAttribute](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L527)
+
 - [`geo\DBFReadLogicalAttribute`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_e6eb346035c2fa30)
 
   **Call form `DBFReadLogicalAttribute`:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
@@ -2385,6 +2599,8 @@ Test execution status: `NOT_RUN`.
   Source: [shapefil.h:534](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L534) · [dbfdump.c:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfdump.c#L195)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_e6eb346035c2fa30).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: DBFReadLogicalAttribute](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L534)
 
 - [`geo\DBFReadStringAttribute`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_bbb4707e8936138d)
 
@@ -2414,6 +2630,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_bbb4707e8936138d).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: DBFReadStringAttribute](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L532)
+
 - [`geo\DBFReadTuple`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_a6f5a02774453f3e)
 
   **Call form `DBFReadTuple`:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
@@ -2421,6 +2639,8 @@ Test execution status: `NOT_RUN`.
   Source: [shapefil.h:558](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L558)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_a6f5a02774453f3e).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: DBFReadTuple](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L558)
 
 - [`geo\DBFReorderFields`](../../docs/core_catalog/bindings/geo.lm2#L4771)
 
@@ -2436,6 +2656,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_0abc0284029bac60).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: DBFReorderFields](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L514)
+
 - [`geo\DBFSetLastModifiedDate`](../../docs/core_catalog/bindings/geo.lm2#L4981)
 
   **Call shape [`DBFSetLastModifiedDate`](../../docs/core_catalog/bindings/geo.lm2#L4981):**
@@ -2449,6 +2671,8 @@ Test execution status: `NOT_RUN`.
   Source: [shapefil.h:575](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L575)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_1f93d707183c4eb5).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: DBFSetLastModifiedDate](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L575)
 
 - [`geo\DBFSetWriteEndOfFileChar`](../../docs/core_catalog/bindings/geo.lm2#L4793)
 
@@ -2464,6 +2688,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_623f678b414e0653).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: DBFSetWriteEndOfFileChar](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L578)
+
 - [`geo\DBFUpdateHeader`](../../docs/core_catalog/bindings/geo.lm2#L4481)
 
   **Call shape [`DBFUpdateHeader`](../../docs/core_catalog/bindings/geo.lm2#L4481):**
@@ -2477,6 +2703,8 @@ Test execution status: `NOT_RUN`.
   Source: [shapefil.h:570](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L570)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_3c5a2d8e9b7ed53a).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: DBFUpdateHeader](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L570)
 
 - [`geo\DBFWriteDateAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4997)
 
@@ -2512,6 +2740,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_b580c8c6eb4a9194).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: DBFWriteDateAttribute](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L553)
+
 - [`geo\DBFWriteDoubleAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4951)
 
   **Upstream usage excerpt:**
@@ -2545,6 +2775,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_e5c0acacfee7701e).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: DBFWriteDoubleAttribute](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L542)
+
 - [`geo\DBFWriteIntegerAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4967)
 
   **Call shape [`DBFWriteIntegerAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4967):**
@@ -2558,6 +2790,8 @@ Test execution status: `NOT_RUN`.
   Source: [shapefil.h:540](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L540)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_9293fdbbd018212a).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: DBFWriteIntegerAttribute](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L540)
 
 - [`geo\DBFWriteLogicalAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4903)
 
@@ -2593,6 +2827,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_a1fb3a21a8baaaf0).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: DBFWriteLogicalAttribute](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L550)
+
 - [`geo\DBFWriteNULLAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4874)
 
   **Upstream usage excerpt:**
@@ -2626,6 +2862,8 @@ Test execution status: `NOT_RUN`.
   Source: [shapefil.h:547](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L547) · [dbfadd.c:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfadd.c#L54)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_e04316de78b858f3).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: DBFWriteNULLAttribute](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L547)
 
 - [`geo\DBFWriteStringAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4919)
 
@@ -2661,6 +2899,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_3a6e4069fc0c46fe).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: DBFWriteStringAttribute](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L544)
+
 - [`geo\DBFWriteTuple`](../../docs/core_catalog/bindings/geo.lm2#L4827)
 
   **Call shape [`DBFWriteTuple`](../../docs/core_catalog/bindings/geo.lm2#L4827):**
@@ -2674,6 +2914,8 @@ Test execution status: `NOT_RUN`.
   Source: [shapefil.h:559](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L559)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_5b96a251d6b58187).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: DBFWriteTuple](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L559)
 
 <a id="example-capi_cf7b23ed3f7790a9"></a>
 #### Call template: `geo\DBFGetFieldCount`
@@ -2732,6 +2974,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_47bba231084448d8).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SASetupDefaultHooks](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L154)
+
 - [`geo\SASetupUtf8Hooks`](../../docs/core_catalog/bindings/geo.lm2#L5318)
 
   **Call shape [`SASetupUtf8Hooks`](../../docs/core_catalog/bindings/geo.lm2#L5318):**
@@ -2745,6 +2989,8 @@ Test execution status: `NOT_RUN`.
   Source: [shapefil.h:156](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L156)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_f8a996e87e68f258).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SASetupUtf8Hooks](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L156)
 
 - [`geo\SBNCloseDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L4510)
 
@@ -2760,6 +3006,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_4c3a95578d51f3cf).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SBNCloseDiskTree](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L405)
+
 - [`geo\SBNOpenDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L5248)
 
   **Call shape [`SBNOpenDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L5248):**
@@ -2774,6 +3022,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_04ea363aa761df7f).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SBNOpenDiskTree](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L402)
+
 - [`geo\SBNSearchFreeIds`](../../docs/core_catalog/bindings/geo.lm2#L5355)
 
   **Call shape [`SBNSearchFreeIds`](../../docs/core_catalog/bindings/geo.lm2#L5355):**
@@ -2787,6 +3037,8 @@ Test execution status: `NOT_RUN`.
   Source: [shapefil.h:417](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L417)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_fbd910666f5636af).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SBNSearchFreeIds](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L417)
 
 - [`geo\SHPClose`](../../docs/core_catalog/bindings/geo.lm2#L4539)
 
@@ -2822,6 +3074,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_68ee366bec06b40a).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SHPClose](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L316)
+
 - [`geo\SHPCloseDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L4583)
 
   **Call shape [`SHPCloseDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L4583):**
@@ -2836,6 +3090,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_8f4de9ef3c1ecd4a).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SHPCloseDiskTree](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L386)
+
 - [`geo\SHPComputeExtents`](../../docs/core_catalog/bindings/geo.lm2#L5327)
 
   **Call shape [`SHPComputeExtents`](../../docs/core_catalog/bindings/geo.lm2#L5327):**
@@ -2849,6 +3105,8 @@ Test execution status: `NOT_RUN`.
   Source: [shapefil.h:304](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L304)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_b2ed158928c6df30).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SHPComputeExtents](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L304)
 
 - [`geo\SHPCreate`](../../docs/core_catalog/bindings/geo.lm2#L5211)
 
@@ -2884,6 +3142,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_11a4e0339e3e6710).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SHPCreate](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L292)
+
 - [`geo\SHPCreateLL`](../../docs/core_catalog/bindings/geo.lm2#L5225)
 
   **Call shape [`SHPCreateLL`](../../docs/core_catalog/bindings/geo.lm2#L5225):**
@@ -2897,6 +3157,8 @@ Test execution status: `NOT_RUN`.
   Source: [shapefil.h:293](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L293)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_7eeca180b22e557a).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SHPCreateLL](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L293)
 
 - [`geo\SHPCreateObject`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_b3659026b8636f48)
 
@@ -2926,6 +3188,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_b3659026b8636f48).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SHPCreateObject](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L306)
+
 - [`geo\SHPCreateSimpleObject`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_0566945f89c56218)
 
   **Call form `SHPCreateSimpleObject`:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
@@ -2934,6 +3198,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_0566945f89c56218).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SHPCreateSimpleObject](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L311)
+
 - [`geo\SHPCreateTree`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_31ecc794d54302bf)
 
   **Call form `SHPCreateTree`:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
@@ -2941,6 +3207,8 @@ Test execution status: `NOT_RUN`.
   Source: [shapefil.h:361](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L361)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_31ecc794d54302bf).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SHPCreateTree](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L361)
 
 - [`geo\SHPDestroyObject`](../../docs/core_catalog/bindings/geo.lm2#L5332)
 
@@ -2976,6 +3244,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_7a08f69b99bbac8d).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SHPDestroyObject](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L303)
+
 - [`geo\SHPDestroyTree`](../../docs/core_catalog/bindings/geo.lm2#L5341)
 
   **Call shape [`SHPDestroyTree`](../../docs/core_catalog/bindings/geo.lm2#L5341):**
@@ -2989,6 +3259,8 @@ Test execution status: `NOT_RUN`.
   Source: [shapefil.h:363](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L363)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_5b182e810949179a).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SHPDestroyTree](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L363)
 
 - [`geo\SHPGetInfo`](../../docs/core_catalog/bindings/geo.lm2#L5130)
 
@@ -3023,6 +3295,8 @@ Test execution status: `NOT_RUN`.
   Source: [shapefil.h:295](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L295) · [shprewind.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/shprewind.c#L47)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_9b7c26a8f172ed1b).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SHPGetInfo](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L295)
 
 - [`geo\SHPOpen`](../../docs/core_catalog/bindings/geo.lm2#L4723)
 
@@ -3060,6 +3334,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_b18d30bf83dba872).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SHPOpen](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L273)
+
 - [`geo\SHPOpenDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L5237)
 
   **Call shape [`SHPOpenDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L5237):**
@@ -3073,6 +3349,8 @@ Test execution status: `NOT_RUN`.
   Source: [shapefil.h:383](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L383)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_8a06921562df298b).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SHPOpenDiskTree](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L383)
 
 - [`geo\SHPOpenLL`](../../docs/core_catalog/bindings/geo.lm2#L5170)
 
@@ -3088,6 +3366,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_8937de5c81c6209b).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SHPOpenLL](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L275)
+
 - [`geo\SHPOpenLLEx`](../../docs/core_catalog/bindings/geo.lm2#L5199)
 
   **Call shape [`SHPOpenLLEx`](../../docs/core_catalog/bindings/geo.lm2#L5199):**
@@ -3101,6 +3381,8 @@ Test execution status: `NOT_RUN`.
   Source: [shapefil.h:278](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L278)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_8c58646909f7a763).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SHPOpenLLEx](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L278)
 
 - [`geo\SHPPartTypeName`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_991d29616347106a)
 
@@ -3130,6 +3412,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_991d29616347106a).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SHPPartTypeName](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L320)
+
 - [`geo\SHPReadObject`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_2fe98898c5771bee)
 
   **Call form `SHPReadObject`:** the extracted source declaration is unresolved; result: parenthesized declarator has no target
@@ -3158,6 +3442,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_2fe98898c5771bee).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SHPReadObject](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L299)
+
 - [`geo\SHPRestoreSHX`](../../docs/core_catalog/bindings/geo.lm2#L5183)
 
   **Call shape [`SHPRestoreSHX`](../../docs/core_catalog/bindings/geo.lm2#L5183):**
@@ -3171,6 +3457,8 @@ Test execution status: `NOT_RUN`.
   Source: [shapefil.h:282](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L282)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_55725f896c611139).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SHPRestoreSHX](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L282)
 
 - [`geo\SHPRewindObject`](../../docs/core_catalog/bindings/geo.lm2#L5113)
 
@@ -3206,6 +3494,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_25914c3275f012fe).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SHPRewindObject](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L314)
+
 - [`geo\SHPSetFastModeReadObject`](../../docs/core_catalog/bindings/geo.lm2#L5009)
 
   type. It is illegal to free at hand any of the pointer members of the SHPObject structure
@@ -3222,6 +3512,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_a0282fee59cb9890).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SHPSetFastModeReadObject](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L290)
+
 - [`geo\SHPTreeAddShapeId`](../../docs/core_catalog/bindings/geo.lm2#L5304)
 
   **Call shape [`SHPTreeAddShapeId`](../../docs/core_catalog/bindings/geo.lm2#L5304):**
@@ -3236,6 +3528,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_5f7510919ab37825).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SHPTreeAddShapeId](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L367)
+
 - [`geo\SHPTreeTrimExtraNodes`](../../docs/core_catalog/bindings/geo.lm2#L5346)
 
   **Call shape [`SHPTreeTrimExtraNodes`](../../docs/core_catalog/bindings/geo.lm2#L5346):**
@@ -3249,6 +3543,8 @@ Test execution status: `NOT_RUN`.
   Source: [shapefil.h:369](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L369)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_85395151d9e10ae6).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SHPTreeTrimExtraNodes](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L369)
 
 - [`geo\SHPTypeName`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_613f2e10d654faa4)
 
@@ -3278,6 +3574,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_613f2e10d654faa4).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SHPTypeName](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L319)
+
 - [`geo\SHPWriteHeader`](../../docs/core_catalog/bindings/geo.lm2#L4544)
 
   **Call shape [`SHPWriteHeader`](../../docs/core_catalog/bindings/geo.lm2#L4544):**
@@ -3291,6 +3589,8 @@ Test execution status: `NOT_RUN`.
   Source: [shapefil.h:317](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L317)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_6f7d8482a9651d68).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SHPWriteHeader](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L317)
 
 - [`geo\SHPWriteObject`](../../docs/core_catalog/bindings/geo.lm2#L5023)
 
@@ -3326,6 +3626,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_230f57fb958e9660).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SHPWriteObject](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L300)
+
 - [`geo\SHPWriteTree`](../../docs/core_catalog/bindings/geo.lm2#L5278)
 
   **Call shape [`SHPWriteTree`](../../docs/core_catalog/bindings/geo.lm2#L5278):**
@@ -3340,6 +3642,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_4f9b22497cf685ed).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SHPWriteTree](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L365)
+
 - [`geo\SHPWriteTreeLL`](../../docs/core_catalog/bindings/geo.lm2#L5292)
 
   **Call shape [`SHPWriteTreeLL`](../../docs/core_catalog/bindings/geo.lm2#L5292):**
@@ -3353,6 +3657,8 @@ Test execution status: `NOT_RUN`.
   Source: [shapefil.h:393](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L393)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_82676b43bf6f6f65).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [Repository: shapelib: SHPWriteTreeLL](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L393)
 
 <a id="family-grid"></a>
 ### Geographic grid cells
@@ -3379,6 +3685,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_f066040a58337ee6).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: areNeighborCells](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L699)
+
 - [`geo\cellToCenterChild`](../../docs/core_catalog/bindings/geo.lm2#L2924)
 
   **Call shape [`cellToCenterChild`](../../docs/core_catalog/bindings/geo.lm2#L2924):**
@@ -3392,6 +3700,8 @@ Test execution status: `NOT_RUN`.
   Source: [h3api.h.in:616](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L616)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_24d3ff62be974c3b).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: cellToCenterChild](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L616)
 
 - [`geo\cellToChildPos`](../../docs/core_catalog/bindings/geo.lm2#L3057)
 
@@ -3407,6 +3717,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_af917a3d95a1071f).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: cellToChildPos](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L626)
+
 - [`geo\cellToChildren`](../../docs/core_catalog/bindings/geo.lm2#L2937)
 
   **Call shape [`cellToChildren`](../../docs/core_catalog/bindings/geo.lm2#L2937):**
@@ -3420,6 +3732,8 @@ Test execution status: `NOT_RUN`.
   Source: [h3api.h.in:606](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L606)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_ce305b84260d8c92).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: cellToChildren](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L606)
 
 - [`geo\cellToChildrenSize`](../../docs/core_catalog/bindings/geo.lm2#L3070)
 
@@ -3435,6 +3749,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_35d29cbc456ab3eb).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: cellToChildrenSize](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L602)
+
 - [`geo\cellToLocalIj`](../../docs/core_catalog/bindings/geo.lm2#L2910)
 
   **Call shape [`cellToLocalIj`](../../docs/core_catalog/bindings/geo.lm2#L2910):**
@@ -3448,6 +3764,8 @@ Test execution status: `NOT_RUN`.
   Source: [h3api.h.in:853](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L853)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_44dcf5cef7bc75fa).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: cellToLocalIj](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L853)
 
 - [`geo\cellToParent`](../../docs/core_catalog/bindings/geo.lm2#L2950)
 
@@ -3463,6 +3781,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_bd4a8e78ad46336b).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: cellToParent](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L592)
+
 - [`geo\childPosToCell`](../../docs/core_catalog/bindings/geo.lm2#L3310)
 
   **Call shape [`childPosToCell`](../../docs/core_catalog/bindings/geo.lm2#L3310):**
@@ -3476,6 +3796,8 @@ Test execution status: `NOT_RUN`.
   Source: [h3api.h.in:636](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L636)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_dfe68878f3b85f2b).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: childPosToCell](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L636)
 
 - [`geo\compactCells`](../../docs/core_catalog/bindings/geo.lm2#L3540)
 
@@ -3511,6 +3833,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_f6eeb618b6eec915).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: compactCells](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L645)
+
 - [`geo\constructCell`](../../docs/core_catalog/bindings/geo.lm2#L3326)
 
   **Call shape [`constructCell`](../../docs/core_catalog/bindings/geo.lm2#L3326):**
@@ -3524,6 +3848,8 @@ Test execution status: `NOT_RUN`.
   Source: [h3api.h.in:545](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L545)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_266e7c3c6efa36af).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: constructCell](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L545)
 
 - [`geo\describeH3Error`](../../docs/core_catalog/bindings/geo.lm2#L2684)
 
@@ -3539,6 +3865,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_0a6b17b8e1d27366).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: describeH3Error](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L121)
+
 - [`geo\getBaseCellNumber`](../../docs/core_catalog/bindings/geo.lm2#L2713)
 
   **Call shape [`getBaseCellNumber`](../../docs/core_catalog/bindings/geo.lm2#L2713):**
@@ -3552,6 +3880,8 @@ Test execution status: `NOT_RUN`.
   Source: [h3api.h.in:524](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L524)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_31873a8f9b583c71).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: getBaseCellNumber](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L524)
 
 - [`geo\getIcosahedronFaces`](../../docs/core_catalog/bindings/geo.lm2#L3276)
 
@@ -3567,6 +3897,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_60cd446ca5aea357).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: getIcosahedronFaces](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L691)
+
 - [`geo\getIndexDigit`](../../docs/core_catalog/bindings/geo.lm2#L3043)
 
   **Call shape [`getIndexDigit`](../../docs/core_catalog/bindings/geo.lm2#L3043):**
@@ -3580,6 +3912,8 @@ Test execution status: `NOT_RUN`.
   Source: [h3api.h.in:535](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L535)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_51284a83e2fcf941).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: getIndexDigit](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L535)
 
 - [`geo\getNumCells`](../../docs/core_catalog/bindings/geo.lm2#L3397)
 
@@ -3595,6 +3929,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_956c9057ed34f8f3).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: getNumCells](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L482)
+
 - [`geo\getPentagons`](../../docs/core_catalog/bindings/geo.lm2#L3338)
 
   **Call shape [`getPentagons`](../../docs/core_catalog/bindings/geo.lm2#L3338):**
@@ -3608,6 +3944,8 @@ Test execution status: `NOT_RUN`.
   Source: [h3api.h.in:504](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L504)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_4c8b23956a5abace).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: getPentagons](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L504)
 
 - [`geo\getRes0Cells`](../../docs/core_catalog/bindings/geo.lm2#L3578)
 
@@ -3623,6 +3961,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_4f07fc1f9ab79720).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: getRes0Cells](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L493)
+
 - [`geo\getResolution`](../../docs/core_catalog/bindings/geo.lm2#L2718)
 
   **Call shape [`getResolution`](../../docs/core_catalog/bindings/geo.lm2#L2718):**
@@ -3636,6 +3976,8 @@ Test execution status: `NOT_RUN`.
   Source: [h3api.h.in:513](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L513)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_8e6b9f63e55b313d).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: getResolution](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L513)
 
 - [`geo\gridDisk`](../../docs/core_catalog/bindings/geo.lm2#L2963)
 
@@ -3671,6 +4013,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_fc3c954075692378).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: gridDisk](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L281)
+
 - [`geo\gridDiskUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L2970)
 
   **Call shape [`gridDiskUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L2970):**
@@ -3684,6 +4028,8 @@ Test execution status: `NOT_RUN`.
   Source: [h3api.h.in:262](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L262)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_f739fc4c8ebe7ee0).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: gridDiskUnsafe](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L262)
 
 - [`geo\gridDisksUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L3413)
 
@@ -3699,6 +4045,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_575e3033f7fd3a21).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: gridDisksUnsafe](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L277)
+
 - [`geo\gridPathCells`](../../docs/core_catalog/bindings/geo.lm2#L2853)
 
   **Call shape [`gridPathCells`](../../docs/core_catalog/bindings/geo.lm2#L2853):**
@@ -3712,6 +4060,8 @@ Test execution status: `NOT_RUN`.
   Source: [h3api.h.in:844](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L844)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_dd0aafced9f18e7d).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: gridPathCells](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L844)
 
 - [`geo\gridPathCellsSize`](../../docs/core_catalog/bindings/geo.lm2#L2894)
 
@@ -3727,6 +4077,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_2c4d276507f722f1).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: gridPathCellsSize](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L840)
+
 - [`geo\gridRing`](../../docs/core_catalog/bindings/geo.lm2#L2977)
 
   **Call shape [`gridRing`](../../docs/core_catalog/bindings/geo.lm2#L2977):**
@@ -3740,6 +4092,8 @@ Test execution status: `NOT_RUN`.
   Source: [h3api.h.in:305](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L305)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_432ac1b89b76b0b2).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: gridRing](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L305)
 
 - [`geo\gridRingUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L2984)
 
@@ -3755,6 +4109,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_68e10bdd4d951359).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: gridRingUnsafe](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L302)
+
 - [`geo\h3ToString`](../../docs/core_catalog/bindings/geo.lm2#L3201)
 
   **Call shape [`h3ToString`](../../docs/core_catalog/bindings/geo.lm2#L3201):**
@@ -3768,6 +4124,8 @@ Test execution status: `NOT_RUN`.
   Source: [h3api.h.in:562](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L562)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_40e67fe347553716).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: h3ToString](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L562)
 
 - [`geo\isPentagon`](../../docs/core_catalog/bindings/geo.lm2#L2723)
 
@@ -3783,6 +4141,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_b10655bafa20744c).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: isPentagon](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L680)
+
 - [`geo\isResClassIII`](../../docs/core_catalog/bindings/geo.lm2#L2728)
 
   **Call shape [`isResClassIII`](../../docs/core_catalog/bindings/geo.lm2#L2728):**
@@ -3796,6 +4156,8 @@ Test execution status: `NOT_RUN`.
   Source: [h3api.h.in:672](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L672)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_610d238030215e20).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: isResClassIII](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L672)
 
 - [`geo\isValidCell`](../../docs/core_catalog/bindings/geo.lm2#L2733)
 
@@ -3811,6 +4173,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_0aeaebae5977e899).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: isValidCell](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L572)
+
 - [`geo\isValidIndex`](../../docs/core_catalog/bindings/geo.lm2#L2738)
 
   **Call shape [`isValidIndex`](../../docs/core_catalog/bindings/geo.lm2#L2738):**
@@ -3824,6 +4188,8 @@ Test execution status: `NOT_RUN`.
   Source: [h3api.h.in:583](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L583)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_db4208d0f2ad0004).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: isValidIndex](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L583)
 
 - [`geo\localIjToCell`](../../docs/core_catalog/bindings/geo.lm2#L3217)
 
@@ -3839,6 +4205,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_cf491c4731dbb942).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: localIjToCell](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L862)
+
 - [`geo\maxFaceCount`](../../docs/core_catalog/bindings/geo.lm2#L3282)
 
   **Call shape [`maxFaceCount`](../../docs/core_catalog/bindings/geo.lm2#L3282):**
@@ -3852,6 +4220,8 @@ Test execution status: `NOT_RUN`.
   Source: [h3api.h.in:688](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L688)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_7856ce16ab390a59).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: maxFaceCount](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L688)
 
 - [`geo\maxGridDiskSize`](../../docs/core_catalog/bindings/geo.lm2#L3380)
 
@@ -3887,6 +4257,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_cd976581dc68084a).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: maxGridDiskSize](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L259)
+
 - [`geo\maxGridRingSize`](../../docs/core_catalog/bindings/geo.lm2#L3386)
 
   **Call shape [`maxGridRingSize`](../../docs/core_catalog/bindings/geo.lm2#L3386):**
@@ -3900,6 +4272,8 @@ Test execution status: `NOT_RUN`.
   Source: [h3api.h.in:299](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L299)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_2e3d0bbfc419643b).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: maxGridRingSize](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L299)
 
 - [`geo\pentagonCount`](../../docs/core_catalog/bindings/geo.lm2#L3563)
 
@@ -3915,6 +4289,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_b5117897b2caca08).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: pentagonCount](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L501)
+
 - [`geo\res0CellCount`](../../docs/core_catalog/bindings/geo.lm2#L3568)
 
   **Call shape [`res0CellCount`](../../docs/core_catalog/bindings/geo.lm2#L3568):**
@@ -3928,6 +4304,8 @@ Test execution status: `NOT_RUN`.
   Source: [h3api.h.in:490](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L490)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_cb5557d3d9934e9a).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: res0CellCount](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L490)
 
 - [`geo\stringToH3`](../../docs/core_catalog/bindings/geo.lm2#L3294)
 
@@ -3963,6 +4341,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_1e0c6888c45e6c9a).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: stringToH3](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L554)
+
 - [`geo\uncompactCells`](../../docs/core_catalog/bindings/geo.lm2#L3512)
 
   **Upstream usage excerpt:**
@@ -3996,6 +4376,8 @@ Test execution status: `NOT_RUN`.
   Source: [h3api.h.in:661](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L661) · [compactCells.c:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/h3/examples/compactCells.c#L58)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_2dc53834cea3e3c3).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: uncompactCells](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L661)
 
 - [`geo\uncompactCellsSize`](../../docs/core_catalog/bindings/geo.lm2#L3494)
 
@@ -4031,6 +4413,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_24aa6b1d4314f7e9).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: uncompactCellsSize](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L656)
+
 <a id="family-navigation"></a>
 ### NMEA navigation messages
 
@@ -4058,6 +4442,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_ffe28c23608dfadc).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [Repository: minmea: minmea_check](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L207)
+
 - [`geo\minmea_checksum`](../../docs/core_catalog/bindings/geo.lm2#L3770)
 
   Calculate raw sentence checksum. Does not check sentence integrity.
@@ -4073,6 +4459,8 @@ Test execution status: `NOT_RUN`.
   Source: [minmea.h:199](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L199) · [minmea.h:202](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L202)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_72612dea011e4473).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [Repository: minmea: minmea_checksum](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L202)
 
 - [`geo\minmea_getdatetime`](../../docs/core_catalog/bindings/geo.lm2#L4011)
 
@@ -4090,6 +4478,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_c1d1e5a55f0feeb5).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [Repository: minmea: minmea_getdatetime](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L256)
+
 - [`geo\minmea_gettime`](../../docs/core_catalog/bindings/geo.lm2#L3996)
 
   Convert GPS UTC date/time representation to a UNIX timestamp.
@@ -4105,6 +4495,8 @@ Test execution status: `NOT_RUN`.
   Source: [minmea.h:258](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L258) · [minmea.h:261](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L261)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_d2bd8ac8ffe0feae).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [Repository: minmea: minmea_gettime](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L261)
 
 - [`geo\minmea_isfield`](../../docs/core_catalog/bindings/geo.lm2#L3759)
 
@@ -4122,6 +4514,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_a204273c8c74d68f).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [Repository: minmea: minmea_isfield](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L310)
+
 - [`geo\minmea_parse_gbs`](../../docs/core_catalog/bindings/geo.lm2#L3885)
 
   Parse a specific type of sentence. Return true on success.
@@ -4137,6 +4531,8 @@ Test execution status: `NOT_RUN`.
   Source: [minmea.h:240](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L240) · [minmea.h:243](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L243)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_b16e16f90adabc8f).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [Repository: minmea: minmea_parse_gbs](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L243)
 
 - [`geo\minmea_parse_gga`](../../docs/core_catalog/bindings/geo.lm2#L3897)
 
@@ -4172,6 +4568,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_c3d5f3b2f957ecaa).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [Repository: minmea: minmea_parse_gga](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L245)
+
 - [`geo\minmea_parse_gll`](../../docs/core_catalog/bindings/geo.lm2#L3909)
 
   **Call shape [`minmea_parse_gll`](../../docs/core_catalog/bindings/geo.lm2#L3909):**
@@ -4186,6 +4584,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_c0a964df13f1aeac).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [Repository: minmea: minmea_parse_gll](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L247)
+
 - [`geo\minmea_parse_gsa`](../../docs/core_catalog/bindings/geo.lm2#L3921)
 
   **Call shape [`minmea_parse_gsa`](../../docs/core_catalog/bindings/geo.lm2#L3921):**
@@ -4199,6 +4599,8 @@ Test execution status: `NOT_RUN`.
   Source: [minmea.h:246](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L246)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_7bfd3430e1f19f99).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [Repository: minmea: minmea_parse_gsa](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L246)
 
 - [`geo\minmea_parse_gst`](../../docs/core_catalog/bindings/geo.lm2#L3933)
 
@@ -4234,6 +4636,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_7adef0d696e6d37a).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [Repository: minmea: minmea_parse_gst](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L248)
+
 - [`geo\minmea_parse_gsv`](../../docs/core_catalog/bindings/geo.lm2#L3945)
 
   **Upstream usage excerpt:**
@@ -4267,6 +4671,8 @@ Test execution status: `NOT_RUN`.
   Source: [minmea.h:249](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L249) · [example.c:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/minmea/example.c#L77)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_57b96ee0349422e6).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [Repository: minmea: minmea_parse_gsv](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L249)
 
 - [`geo\minmea_parse_rmc`](../../docs/core_catalog/bindings/geo.lm2#L3957)
 
@@ -4302,6 +4708,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_22ea8328bbc6c294).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [Repository: minmea: minmea_parse_rmc](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L244)
+
 - [`geo\minmea_parse_vtg`](../../docs/core_catalog/bindings/geo.lm2#L3969)
 
   **Upstream usage excerpt:**
@@ -4336,6 +4744,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_802f6638a71ed755).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [Repository: minmea: minmea_parse_vtg](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L250)
+
 - [`geo\minmea_parse_zda`](../../docs/core_catalog/bindings/geo.lm2#L3981)
 
   **Upstream usage excerpt:**
@@ -4369,6 +4779,8 @@ Test execution status: `NOT_RUN`.
   Source: [minmea.h:251](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L251) · [example.c:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/minmea/example.c#L111)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_18931d033ad88495).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [Repository: minmea: minmea_parse_zda](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L251)
 
 - [`geo\minmea_rescale`](../../docs/core_catalog/bindings/geo.lm2#L3872)
 
@@ -4406,6 +4818,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_2c74ad8341cd0418).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [Repository: minmea: minmea_rescale](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L266)
+
 - [`geo\minmea_scan`](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_22cb006ea8444816)
 
   Scanf-like processor for NMEA sentences. Supports the following formats: c - single character (char *) d - direction, returned as 1/-1, default 0 (int *) f - fractional, returned as value + scale (struct minmea_float *) i - decimal, default zero (int *) s - string (char *) t - talker identifier and type (union minmea_type *) D - date (struct minmea_date *) T - time stamp (struct minmea_time *) _ - ignore this field ; - following fields are optional Returns true on success. See library source code for details.
@@ -4415,6 +4829,8 @@ Test execution status: `NOT_RUN`.
   Source: [minmea.h:224](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L224) · [minmea.h:238](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L238)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_22cb006ea8444816).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [Repository: minmea: minmea_scan](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L238)
 
 - [`geo\minmea_sentence`](../../docs/core_catalog/bindings/geo.lm2#L3821)
 
@@ -4431,6 +4847,8 @@ Test execution status: `NOT_RUN`.
   Source: [minmea.h:214](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L214) · [minmea.h:217](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L217)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_268fe564b358c56c).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [Repository: minmea: minmea_sentence](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L217)
 
 - [`geo\minmea_sentence_id`](../../docs/core_catalog/bindings/geo.lm2#L3847)
 
@@ -4468,6 +4886,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_a933f08abb88d77f).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [Repository: minmea: minmea_sentence_id](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L222)
+
 - [`geo\minmea_talker_id`](../../docs/core_catalog/bindings/geo.lm2#L3834)
 
   Determine talker identifier.
@@ -4483,6 +4903,8 @@ Test execution status: `NOT_RUN`.
   Source: [minmea.h:209](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L209) · [minmea.h:212](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L212)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_567659d9bef60a12).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [Repository: minmea: minmea_talker_id](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L212)
 
 - [`geo\minmea_tofloat`](../../docs/core_catalog/bindings/geo.lm2#L4028)
 
@@ -4519,6 +4941,8 @@ Test execution status: `NOT_RUN`.
   Source: [minmea.h:278](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L278) · [minmea.h:282](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L282)
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_5c12e8e371fabc52).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [Repository: minmea: minmea_tofloat](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L282)
 
 <a id="example-capi_5c12e8e371fabc52"></a>
 #### Call template: `geo\minmea_tofloat`

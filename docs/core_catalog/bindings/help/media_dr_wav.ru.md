@@ -6,6 +6,8 @@
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
+† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+
 <a id="method-capi_50ba181697b2e286"></a>
 ## `drwav_alaw_to_f32`
 
@@ -34,6 +36,8 @@ audio\dr_wav\drwav_alaw_to_f32(input_pOut input_pIn input_sampleCount)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [dr_wav.h:1193](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1193) · [dr_wav.h:1194](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1194)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_alaw_to_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1194)
 
 
 <a id="method-capi_ab16f5d45c205097"></a>
@@ -65,6 +69,8 @@ audio\dr_wav\drwav_alaw_to_s16(input_pOut input_pIn input_sampleCount)
 
 Источник: [dr_wav.h:1158](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1158) · [dr_wav.h:1159](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1159)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_alaw_to_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1159)
+
 
 <a id="method-capi_f88f3b8907790d75"></a>
 ## `drwav_alaw_to_s32`
@@ -94,6 +100,8 @@ audio\dr_wav\drwav_alaw_to_s32(input_pOut input_pIn input_sampleCount)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [dr_wav.h:1228](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1228) · [dr_wav.h:1229](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1229)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_alaw_to_s32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1229)
 
 
 <a id="method-capi_a879fc2356f232b2"></a>
@@ -125,6 +133,8 @@ audio\dr_wav\drwav_bytes_to_f32(input_data)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_bytes_to_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1337)
+
 
 <a id="method-capi_019ad58396e9b129"></a>
 ## `drwav_bytes_to_s16`
@@ -154,6 +164,8 @@ audio\dr_wav\drwav_bytes_to_s16(input_data)
 Источник: [dr_wav.h:1332](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1332)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_bytes_to_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1332)
 
 
 <a id="method-capi_d3ac8e0380cf3b81"></a>
@@ -185,6 +197,8 @@ audio\dr_wav\drwav_bytes_to_s32(input_data)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_bytes_to_s32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1334)
+
 
 <a id="method-capi_282be5d5b487e620"></a>
 ## `drwav_bytes_to_s64`
@@ -214,6 +228,8 @@ audio\dr_wav\drwav_bytes_to_s64(input_data)
 Источник: [dr_wav.h:1336](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1336)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_bytes_to_s64](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1336)
 
 
 <a id="method-capi_2a94760335a88863"></a>
@@ -245,6 +261,8 @@ audio\dr_wav\drwav_bytes_to_u16(input_data)
 
 Источник: [dr_wav.h:1330](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1330) · [dr_wav.h:1331](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1331)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_bytes_to_u16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1331)
+
 
 <a id="method-capi_b21078314434359a"></a>
 ## `drwav_bytes_to_u32`
@@ -274,6 +292,8 @@ audio\dr_wav\drwav_bytes_to_u32(input_data)
 Источник: [dr_wav.h:1333](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1333)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_bytes_to_u32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1333)
 
 
 <a id="method-capi_a30e011ce2be5874"></a>
@@ -305,6 +325,8 @@ audio\dr_wav\drwav_bytes_to_u64(input_data)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_bytes_to_u64](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1335)
+
 
 <a id="method-capi_5cb3d4533bf79bda"></a>
 ## `drwav_f32_to_s16`
@@ -334,6 +356,8 @@ audio\dr_wav\drwav_f32_to_s16(input_pOut input_pIn input_sampleCount)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [dr_wav.h:1152](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1152) · [dr_wav.h:1153](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1153)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_f32_to_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1153)
 
 
 <a id="method-capi_57774f7e9170ec67"></a>
@@ -365,6 +389,8 @@ audio\dr_wav\drwav_f32_to_s32(input_pOut input_pIn input_sampleCount)
 
 Источник: [dr_wav.h:1222](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1222) · [dr_wav.h:1223](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1223)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_f32_to_s32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1223)
+
 
 <a id="method-capi_489b6061adc0fe7f"></a>
 ## `drwav_f64_to_f32`
@@ -394,6 +420,8 @@ audio\dr_wav\drwav_f64_to_f32(input_pOut input_pIn input_sampleCount)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [dr_wav.h:1190](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1190) · [dr_wav.h:1191](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1191)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_f64_to_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1191)
 
 
 <a id="method-capi_68c40252bc7395a7"></a>
@@ -425,6 +453,8 @@ audio\dr_wav\drwav_f64_to_s16(input_pOut input_pIn input_sampleCount)
 
 Источник: [dr_wav.h:1155](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1155) · [dr_wav.h:1156](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1156)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_f64_to_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1156)
+
 
 <a id="method-capi_d1769036ef2fabe2"></a>
 ## `drwav_f64_to_s32`
@@ -455,6 +485,8 @@ audio\dr_wav\drwav_f64_to_s32(input_pOut input_pIn input_sampleCount)
 
 Источник: [dr_wav.h:1225](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1225) · [dr_wav.h:1226](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1226)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_f64_to_s32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1226)
+
 
 <a id="method-capi_889c7ea4839bccac"></a>
 ## `drwav_fmt_get_format`
@@ -484,6 +516,8 @@ audio\dr_wav\drwav_fmt_get_format(input_pFMT)
 Источник: [dr_wav.h:381](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L381)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Форматированный вывод C: по теме](https://devdocs.io/c/io/fprintf) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_fmt_get_format](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L381)
 
 
 <a id="method-capi_001fdb51ec9c13d9"></a>
@@ -516,6 +550,8 @@ audio\dr_wav\drwav_fourcc_equal(input_a input_b)
 
 Источник: [dr_wav.h:1342](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1342) · [dr_wav.h:1343](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1343)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_fourcc_equal](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1343)
+
 
 <a id="method-capi_4a4b1f85831acf7e"></a>
 ## `drwav_free`
@@ -525,7 +561,7 @@ audio\dr_wav\drwav_fourcc_equal(input_a input_b)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `p` | `@` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 ```c
 DRWAV_API void drwav_free ( void * p , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -545,6 +581,8 @@ audio\dr_wav\drwav_free(input_p input_pAllocationCallbacks)
 
 Источник: [dr_wav.h:1327](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1327) · [dr_wav.h:1328](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1328)
 
+**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_free](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1328)
+
 
 <a id="method-capi_68d4c98938a7aa04"></a>
 ## `drwav_get_cursor_in_pcm_frames`
@@ -553,7 +591,7 @@ audio\dr_wav\drwav_free(input_p input_pAllocationCallbacks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
 | `pCursor` | `@drwav_uint64` | — |
 
 **Тип результата LMX:** `drwav_result`.
@@ -576,6 +614,8 @@ audio\dr_wav\drwav_get_cursor_in_pcm_frames(input_pWav input_pCursor)
 
 Источник: [dr_wav.h:1097](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1097) · [dr_wav.h:1100](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1100)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_get_cursor_in_pcm_frames](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1100)
+
 
 <a id="method-capi_f215a85078f5a346"></a>
 ## `drwav_get_length_in_pcm_frames`
@@ -584,7 +624,7 @@ audio\dr_wav\drwav_get_cursor_in_pcm_frames(input_pWav input_pCursor)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
 | `pLength` | `@drwav_uint64` | — |
 
 **Тип результата LMX:** `drwav_result`.
@@ -606,6 +646,8 @@ audio\dr_wav\drwav_get_length_in_pcm_frames(input_pWav input_pLength)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [dr_wav.h:1102](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1102) · [dr_wav.h:1105](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1105)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_get_length_in_pcm_frames](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1105)
 
 
 <a id="method-capi_38e735d69d31ee59"></a>
@@ -638,6 +680,8 @@ audio\dr_wav\drwav_guid_equal(input_a input_b)
 
 Источник: [dr_wav.h:1339](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1339) · [dr_wav.h:1340](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1340)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_guid_equal](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1340)
+
 
 <a id="method-capi_bf92eed806b5b001"></a>
 ## `drwav_init`
@@ -646,12 +690,12 @@ audio\dr_wav\drwav_guid_equal(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
 | `onRead` | `drwav_read_proc` | — |
 | `onSeek` | `drwav_seek_proc` | — |
 | `onTell` | `drwav_tell_proc` | — |
-| `pUserData` | `@` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pUserData` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `drwav_bool32`.
 
@@ -696,6 +740,8 @@ audio\dr_wav\drwav_init(input_pWav input_onRead input_onSeek input_onTell input_
 
 Источник: [dr_wav.h:967](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L967) · [dr_wav.h:996](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L996)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_init](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L996)
+
 
 <a id="method-capi_664a01799b441110"></a>
 ## `drwav_init_ex`
@@ -704,7 +750,7 @@ audio\dr_wav\drwav_init(input_pWav input_onRead input_onSeek input_onTell input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
 | `onRead` | `drwav_read_proc` | — |
 | `onSeek` | `drwav_seek_proc` | — |
 | `onTell` | `drwav_tell_proc` | — |
@@ -712,7 +758,7 @@ audio\dr_wav\drwav_init(input_pWav input_onRead input_onSeek input_onTell input_
 | `pReadSeekTellUserData` | `@` | — |
 | `pChunkUserData` | `@` | — |
 | `flags` | `drwav_uint32` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `drwav_bool32`.
 
@@ -732,7 +778,7 @@ audio\dr_wav\drwav_init_ex(input_pWav input_onRead input_onSeek input_onTell inp
 
 Источник: [dr_wav.h:997](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L997)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_init_ex](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L997)
 
 
 <a id="method-capi_1d78958808f43284"></a>
@@ -742,9 +788,9 @@ audio\dr_wav\drwav_init_ex(input_pWav input_onRead input_onSeek input_onTell inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@drwav` | — |
-| `filename` | `const_char_ptr` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
+| `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `drwav_bool32`.
 
@@ -768,6 +814,8 @@ audio\dr_wav\drwav_init_file(input_pWav input_filename input_pAllocationCallback
 
 Источник: [dr_wav.h:1240](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1240) · [dr_wav.h:1247](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1247)
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_init_file](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1247)
+
 
 <a id="method-capi_bdb4ba251bae1f39"></a>
 ## `drwav_init_file_ex`
@@ -776,12 +824,12 @@ audio\dr_wav\drwav_init_file(input_pWav input_filename input_pAllocationCallback
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@drwav` | — |
-| `filename` | `const_char_ptr` | — |
+| `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
+| `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 | `onChunk` | `drwav_chunk_proc` | — |
 | `pChunkUserData` | `@` | — |
 | `flags` | `drwav_uint32` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `drwav_bool32`.
 
@@ -801,7 +849,7 @@ audio\dr_wav\drwav_init_file_ex(input_pWav input_filename input_onChunk input_pC
 
 Источник: [dr_wav.h:1248](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1248)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_init_file_ex](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1248)
 
 
 <a id="method-capi_0dbcb2b914e434eb"></a>
@@ -811,12 +859,12 @@ audio\dr_wav\drwav_init_file_ex(input_pWav input_filename input_onChunk input_pC
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
 | `filename` | `const_wchar_t_ptr` | — |
 | `onChunk` | `drwav_chunk_proc` | — |
 | `pChunkUserData` | `@` | — |
 | `flags` | `drwav_uint32` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `drwav_bool32`.
 
@@ -836,7 +884,7 @@ audio\dr_wav\drwav_init_file_ex_w(input_pWav input_filename input_onChunk input_
 
 Источник: [dr_wav.h:1250](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1250)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_init_file_ex_w](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1250)
 
 
 <a id="method-capi_ae6952e90e5b4c19"></a>
@@ -846,9 +894,9 @@ audio\dr_wav\drwav_init_file_ex_w(input_pWav input_filename input_onChunk input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
 | `filename` | `const_wchar_t_ptr` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `drwav_bool32`.
 
@@ -868,7 +916,7 @@ audio\dr_wav\drwav_init_file_w(input_pWav input_filename input_pAllocationCallba
 
 Источник: [dr_wav.h:1249](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1249)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_init_file_w](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1249)
 
 
 <a id="method-capi_2f4312725931e61f"></a>
@@ -878,10 +926,10 @@ audio\dr_wav\drwav_init_file_w(input_pWav input_filename input_pAllocationCallba
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@drwav` | — |
-| `filename` | `const_char_ptr` | — |
+| `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
+| `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 | `flags` | `drwav_uint32` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `drwav_bool32`.
 
@@ -901,7 +949,7 @@ audio\dr_wav\drwav_init_file_with_metadata(input_pWav input_filename input_flags
 
 Источник: [dr_wav.h:1251](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1251)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_init_file_with_metadata](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1251)
 
 
 <a id="method-capi_bc9efb2203fd2538"></a>
@@ -911,10 +959,10 @@ audio\dr_wav\drwav_init_file_with_metadata(input_pWav input_filename input_flags
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
 | `filename` | `const_wchar_t_ptr` | — |
 | `flags` | `drwav_uint32` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `drwav_bool32`.
 
@@ -934,7 +982,7 @@ audio\dr_wav\drwav_init_file_with_metadata_w(input_pWav input_filename input_fla
 
 Источник: [dr_wav.h:1252](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1252)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_init_file_with_metadata_w](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1252)
 
 
 <a id="method-capi_db60c6ab041f16ff"></a>
@@ -944,10 +992,10 @@ audio\dr_wav\drwav_init_file_with_metadata_w(input_pWav input_filename input_fla
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@drwav` | — |
-| `filename` | `const_char_ptr` | — |
+| `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
+| `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 | `pFormat` | `@const_drwav_data_format` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `drwav_bool32`.
 
@@ -971,6 +1019,8 @@ audio\dr_wav\drwav_init_file_write(input_pWav input_filename input_pFormat input
 
 Источник: [dr_wav.h:1255](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1255) · [dr_wav.h:1262](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1262)
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_init_file_write](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1262)
+
 
 <a id="method-capi_ac9ae8dcf2e64baf"></a>
 ## `drwav_init_file_write_sequential`
@@ -979,11 +1029,11 @@ audio\dr_wav\drwav_init_file_write(input_pWav input_filename input_pFormat input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@drwav` | — |
-| `filename` | `const_char_ptr` | — |
+| `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
+| `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 | `pFormat` | `@const_drwav_data_format` | — |
 | `totalSampleCount` | `drwav_uint64` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `drwav_bool32`.
 
@@ -1003,7 +1053,7 @@ audio\dr_wav\drwav_init_file_write_sequential(input_pWav input_filename input_pF
 
 Источник: [dr_wav.h:1263](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1263)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_init_file_write_sequential](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1263)
 
 
 <a id="method-capi_12e57dc248a5d080"></a>
@@ -1013,11 +1063,11 @@ audio\dr_wav\drwav_init_file_write_sequential(input_pWav input_filename input_pF
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@drwav` | — |
-| `filename` | `const_char_ptr` | — |
+| `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
+| `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 | `pFormat` | `@const_drwav_data_format` | — |
 | `totalPCMFrameCount` | `drwav_uint64` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `drwav_bool32`.
 
@@ -1037,7 +1087,7 @@ audio\dr_wav\drwav_init_file_write_sequential_pcm_frames(input_pWav input_filena
 
 Источник: [dr_wav.h:1264](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1264)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_init_file_write_sequential_pcm_frames](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1264)
 
 
 <a id="method-capi_1d82ea451ad3ce6c"></a>
@@ -1047,11 +1097,11 @@ audio\dr_wav\drwav_init_file_write_sequential_pcm_frames(input_pWav input_filena
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
 | `filename` | `const_wchar_t_ptr` | — |
 | `pFormat` | `@const_drwav_data_format` | — |
 | `totalPCMFrameCount` | `drwav_uint64` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `drwav_bool32`.
 
@@ -1071,7 +1121,7 @@ audio\dr_wav\drwav_init_file_write_sequential_pcm_frames_w(input_pWav input_file
 
 Источник: [dr_wav.h:1267](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1267)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_init_file_write_sequential_pcm_frames_w](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1267)
 
 
 <a id="method-capi_25c77a1b7346429d"></a>
@@ -1081,11 +1131,11 @@ audio\dr_wav\drwav_init_file_write_sequential_pcm_frames_w(input_pWav input_file
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
 | `filename` | `const_wchar_t_ptr` | — |
 | `pFormat` | `@const_drwav_data_format` | — |
 | `totalSampleCount` | `drwav_uint64` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `drwav_bool32`.
 
@@ -1105,7 +1155,7 @@ audio\dr_wav\drwav_init_file_write_sequential_w(input_pWav input_filename input_
 
 Источник: [dr_wav.h:1266](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1266)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_init_file_write_sequential_w](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1266)
 
 
 <a id="method-capi_0b03cdc1bd25015b"></a>
@@ -1115,10 +1165,10 @@ audio\dr_wav\drwav_init_file_write_sequential_w(input_pWav input_filename input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
 | `filename` | `const_wchar_t_ptr` | — |
 | `pFormat` | `@const_drwav_data_format` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `drwav_bool32`.
 
@@ -1138,7 +1188,7 @@ audio\dr_wav\drwav_init_file_write_w(input_pWav input_filename input_pFormat inp
 
 Источник: [dr_wav.h:1265](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1265)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_init_file_write_w](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1265)
 
 
 <a id="method-capi_6ed06742887fccb8"></a>
@@ -1148,10 +1198,10 @@ audio\dr_wav\drwav_init_file_write_w(input_pWav input_filename input_pFormat inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
 | `data` | `const_void_ptr` | — |
-| `dataSize` | `size_t` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `dataSize` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `drwav_bool32`.
 
@@ -1177,6 +1227,8 @@ audio\dr_wav\drwav_init_memory(input_pWav input_data input_dataSize input_pAlloc
 
 Источник: [dr_wav.h:1270](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1270) · [dr_wav.h:1278](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1278)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_init_memory](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1278)
+
 
 <a id="method-capi_9bb5d557a237e455"></a>
 ## `drwav_init_memory_ex`
@@ -1185,13 +1237,13 @@ audio\dr_wav\drwav_init_memory(input_pWav input_data input_dataSize input_pAlloc
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
 | `data` | `const_void_ptr` | — |
-| `dataSize` | `size_t` | — |
+| `dataSize` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
 | `onChunk` | `drwav_chunk_proc` | — |
 | `pChunkUserData` | `@` | — |
 | `flags` | `drwav_uint32` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `drwav_bool32`.
 
@@ -1211,7 +1263,7 @@ audio\dr_wav\drwav_init_memory_ex(input_pWav input_data input_dataSize input_onC
 
 Источник: [dr_wav.h:1279](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1279)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_init_memory_ex](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1279)
 
 
 <a id="method-capi_f3e6635e89d45395"></a>
@@ -1221,11 +1273,11 @@ audio\dr_wav\drwav_init_memory_ex(input_pWav input_data input_dataSize input_onC
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
 | `data` | `const_void_ptr` | — |
-| `dataSize` | `size_t` | — |
+| `dataSize` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
 | `flags` | `drwav_uint32` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `drwav_bool32`.
 
@@ -1245,7 +1297,7 @@ audio\dr_wav\drwav_init_memory_with_metadata(input_pWav input_data input_dataSiz
 
 Источник: [dr_wav.h:1280](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1280)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_init_memory_with_metadata](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1280)
 
 
 <a id="method-capi_f98514bfe0f9373f"></a>
@@ -1255,11 +1307,11 @@ audio\dr_wav\drwav_init_memory_with_metadata(input_pWav input_data input_dataSiz
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
 | `ppData` | `@@` | — |
 | `pDataSize` | `@size_t` | — |
 | `pFormat` | `@const_drwav_data_format` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `drwav_bool32`.
 
@@ -1285,6 +1337,8 @@ audio\dr_wav\drwav_init_memory_write(input_pWav input_ppData input_pDataSize inp
 
 Источник: [dr_wav.h:1282](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1282) · [dr_wav.h:1290](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1290)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_init_memory_write](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1290)
+
 
 <a id="method-capi_73d71d2acb2d9525"></a>
 ## `drwav_init_memory_write_sequential`
@@ -1293,12 +1347,12 @@ audio\dr_wav\drwav_init_memory_write(input_pWav input_ppData input_pDataSize inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
 | `ppData` | `@@` | — |
 | `pDataSize` | `@size_t` | — |
 | `pFormat` | `@const_drwav_data_format` | — |
 | `totalSampleCount` | `drwav_uint64` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `drwav_bool32`.
 
@@ -1318,7 +1372,7 @@ audio\dr_wav\drwav_init_memory_write_sequential(input_pWav input_ppData input_pD
 
 Источник: [dr_wav.h:1291](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1291)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_init_memory_write_sequential](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1291)
 
 
 <a id="method-capi_7ab3db6729362b0e"></a>
@@ -1328,12 +1382,12 @@ audio\dr_wav\drwav_init_memory_write_sequential(input_pWav input_ppData input_pD
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
 | `ppData` | `@@` | — |
 | `pDataSize` | `@size_t` | — |
 | `pFormat` | `@const_drwav_data_format` | — |
 | `totalPCMFrameCount` | `drwav_uint64` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `drwav_bool32`.
 
@@ -1353,7 +1407,7 @@ audio\dr_wav\drwav_init_memory_write_sequential_pcm_frames(input_pWav input_ppDa
 
 Источник: [dr_wav.h:1292](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1292)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_init_memory_write_sequential_pcm_frames](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1292)
 
 
 <a id="method-capi_a4d5473131f1a8f2"></a>
@@ -1363,13 +1417,13 @@ audio\dr_wav\drwav_init_memory_write_sequential_pcm_frames(input_pWav input_ppDa
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
 | `onRead` | `drwav_read_proc` | — |
 | `onSeek` | `drwav_seek_proc` | — |
 | `onTell` | `drwav_tell_proc` | — |
-| `pUserData` | `@` | — |
+| `pUserData` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 | `flags` | `drwav_uint32` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `drwav_bool32`.
 
@@ -1389,7 +1443,7 @@ audio\dr_wav\drwav_init_with_metadata(input_pWav input_onRead input_onSeek input
 
 Источник: [dr_wav.h:998](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L998)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_init_with_metadata](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L998)
 
 
 <a id="method-capi_1f882198d69d8dd6"></a>
@@ -1399,12 +1453,12 @@ audio\dr_wav\drwav_init_with_metadata(input_pWav input_onRead input_onSeek input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
 | `pFormat` | `@const_drwav_data_format` | — |
 | `onWrite` | `drwav_write_proc` | — |
 | `onSeek` | `drwav_seek_proc` | — |
-| `pUserData` | `@` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pUserData` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `drwav_bool32`.
 
@@ -1441,6 +1495,8 @@ audio\dr_wav\drwav_init_write(input_pWav input_pFormat input_onWrite input_onSee
 
 Источник: [dr_wav.h:1000](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1000) · [dr_wav.h:1020](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1020)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_init_write](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1020)
+
 
 <a id="method-capi_4a9606290c578405"></a>
 ## `drwav_init_write_sequential`
@@ -1449,12 +1505,12 @@ audio\dr_wav\drwav_init_write(input_pWav input_pFormat input_onWrite input_onSee
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
 | `pFormat` | `@const_drwav_data_format` | — |
 | `totalSampleCount` | `drwav_uint64` | — |
 | `onWrite` | `drwav_write_proc` | — |
-| `pUserData` | `@` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pUserData` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `drwav_bool32`.
 
@@ -1474,7 +1530,7 @@ audio\dr_wav\drwav_init_write_sequential(input_pWav input_pFormat input_totalSam
 
 Источник: [dr_wav.h:1021](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1021)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_init_write_sequential](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1021)
 
 
 <a id="method-capi_5d348bbd54e12a2c"></a>
@@ -1484,12 +1540,12 @@ audio\dr_wav\drwav_init_write_sequential(input_pWav input_pFormat input_totalSam
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
 | `pFormat` | `@const_drwav_data_format` | — |
 | `totalPCMFrameCount` | `drwav_uint64` | — |
 | `onWrite` | `drwav_write_proc` | — |
-| `pUserData` | `@` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pUserData` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `drwav_bool32`.
 
@@ -1509,7 +1565,7 @@ audio\dr_wav\drwav_init_write_sequential_pcm_frames(input_pWav input_pFormat inp
 
 Источник: [dr_wav.h:1022](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1022)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_init_write_sequential_pcm_frames](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1022)
 
 
 <a id="method-capi_645be2f8bc53cf30"></a>
@@ -1519,12 +1575,12 @@ audio\dr_wav\drwav_init_write_sequential_pcm_frames(input_pWav input_pFormat inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
 | `pFormat` | `@const_drwav_data_format` | — |
 | `onWrite` | `drwav_write_proc` | — |
 | `onSeek` | `drwav_seek_proc` | — |
-| `pUserData` | `@` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pUserData` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 | `pMetadata` | `@drwav_metadata` | — |
 | `metadataCount` | `drwav_uint32` | — |
 
@@ -1546,7 +1602,7 @@ audio\dr_wav\drwav_init_write_with_metadata(input_pWav input_pFormat input_onWri
 
 Источник: [dr_wav.h:1023](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1023)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_init_write_with_metadata](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1023)
 
 
 <a id="method-capi_d109876f7a7ed32f"></a>
@@ -1556,7 +1612,7 @@ audio\dr_wav\drwav_init_write_with_metadata(input_pWav input_pFormat input_onWri
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `@float` | — |
+| `pOut` | `@float` | Место для результата операции. † |
 | `pIn` | `@const_drwav_uint8` | — |
 | `sampleCount` | `size_t` | — |
 
@@ -1577,6 +1633,8 @@ audio\dr_wav\drwav_mulaw_to_f32(input_pOut input_pIn input_sampleCount)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [dr_wav.h:1196](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1196) · [dr_wav.h:1197](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1197)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_mulaw_to_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1197)
 
 
 <a id="method-capi_76893a747d24d299"></a>
@@ -1608,6 +1666,8 @@ audio\dr_wav\drwav_mulaw_to_s16(input_pOut input_pIn input_sampleCount)
 
 Источник: [dr_wav.h:1161](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1161) · [dr_wav.h:1162](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1162)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_mulaw_to_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1162)
+
 
 <a id="method-capi_aa01665184b3d8e7"></a>
 ## `drwav_mulaw_to_s32`
@@ -1638,6 +1698,8 @@ audio\dr_wav\drwav_mulaw_to_s32(input_pOut input_pIn input_sampleCount)
 
 Источник: [dr_wav.h:1231](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1231) · [dr_wav.h:1232](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1232)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_mulaw_to_s32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1232)
+
 
 <a id="method-capi_f5fcd4760cf15ddf"></a>
 ## `drwav_open_and_read_pcm_frames_f32`
@@ -1649,11 +1711,11 @@ audio\dr_wav\drwav_mulaw_to_s32(input_pOut input_pIn input_sampleCount)
 | `onRead` | `drwav_read_proc` | — |
 | `onSeek` | `drwav_seek_proc` | — |
 | `onTell` | `drwav_tell_proc` | — |
-| `pUserData` | `@` | — |
+| `pUserData` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 | `channelsOut` | `@uint` | — |
 | `sampleRateOut` | `@uint` | — |
 | `totalFrameCountOut` | `@drwav_uint64` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `@float`.
 
@@ -1673,7 +1735,7 @@ audio\dr_wav\drwav_open_and_read_pcm_frames_f32(input_onRead input_onSeek input_
 
 Источник: [dr_wav.h:1302](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1302)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_open_and_read_pcm_frames_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1302)
 
 
 <a id="method-capi_77ff4621b798a080"></a>
@@ -1686,11 +1748,11 @@ audio\dr_wav\drwav_open_and_read_pcm_frames_f32(input_onRead input_onSeek input_
 | `onRead` | `drwav_read_proc` | — |
 | `onSeek` | `drwav_seek_proc` | — |
 | `onTell` | `drwav_tell_proc` | — |
-| `pUserData` | `@` | — |
+| `pUserData` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 | `channelsOut` | `@uint` | — |
 | `sampleRateOut` | `@uint` | — |
 | `totalFrameCountOut` | `@drwav_uint64` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `@drwav_int16`.
 
@@ -1714,6 +1776,8 @@ audio\dr_wav\drwav_open_and_read_pcm_frames_s16(input_onRead input_onSeek input_
 
 Источник: [dr_wav.h:1296](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1296) · [dr_wav.h:1301](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1301)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_open_and_read_pcm_frames_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1301)
+
 
 <a id="method-capi_167eb6d7fe93afa5"></a>
 ## `drwav_open_and_read_pcm_frames_s32`
@@ -1725,11 +1789,11 @@ audio\dr_wav\drwav_open_and_read_pcm_frames_s16(input_onRead input_onSeek input_
 | `onRead` | `drwav_read_proc` | — |
 | `onSeek` | `drwav_seek_proc` | — |
 | `onTell` | `drwav_tell_proc` | — |
-| `pUserData` | `@` | — |
+| `pUserData` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 | `channelsOut` | `@uint` | — |
 | `sampleRateOut` | `@uint` | — |
 | `totalFrameCountOut` | `@drwav_uint64` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `@drwav_int32`.
 
@@ -1749,7 +1813,7 @@ audio\dr_wav\drwav_open_and_read_pcm_frames_s32(input_onRead input_onSeek input_
 
 Источник: [dr_wav.h:1303](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1303)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_open_and_read_pcm_frames_s32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1303)
 
 
 <a id="method-capi_f35251402823d34b"></a>
@@ -1759,11 +1823,11 @@ audio\dr_wav\drwav_open_and_read_pcm_frames_s32(input_onRead input_onSeek input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `const_char_ptr` | — |
+| `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 | `channelsOut` | `@uint` | — |
 | `sampleRateOut` | `@uint` | — |
 | `totalFrameCountOut` | `@drwav_uint64` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `@float`.
 
@@ -1783,7 +1847,7 @@ audio\dr_wav\drwav_open_file_and_read_pcm_frames_f32(input_filename input_channe
 
 Источник: [dr_wav.h:1311](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1311)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_open_file_and_read_pcm_frames_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1311)
 
 
 <a id="method-capi_ca17a62c788ce4c2"></a>
@@ -1797,7 +1861,7 @@ audio\dr_wav\drwav_open_file_and_read_pcm_frames_f32(input_filename input_channe
 | `channelsOut` | `@uint` | — |
 | `sampleRateOut` | `@uint` | — |
 | `totalFrameCountOut` | `@drwav_uint64` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `@float`.
 
@@ -1817,7 +1881,7 @@ audio\dr_wav\drwav_open_file_and_read_pcm_frames_f32_w(input_filename input_chan
 
 Источник: [dr_wav.h:1314](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1314)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_open_file_and_read_pcm_frames_f32_w](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1314)
 
 
 <a id="method-capi_74821280f041fba7"></a>
@@ -1827,11 +1891,11 @@ audio\dr_wav\drwav_open_file_and_read_pcm_frames_f32_w(input_filename input_chan
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `const_char_ptr` | — |
+| `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 | `channelsOut` | `@uint` | — |
 | `sampleRateOut` | `@uint` | — |
 | `totalFrameCountOut` | `@drwav_uint64` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `@drwav_int16`.
 
@@ -1855,6 +1919,8 @@ audio\dr_wav\drwav_open_file_and_read_pcm_frames_s16(input_filename input_channe
 
 Источник: [dr_wav.h:1305](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1305) · [dr_wav.h:1310](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1310)
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_open_file_and_read_pcm_frames_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1310)
+
 
 <a id="method-capi_c1af2b5ae0c356ca"></a>
 ## `drwav_open_file_and_read_pcm_frames_s16_w`
@@ -1867,7 +1933,7 @@ audio\dr_wav\drwav_open_file_and_read_pcm_frames_s16(input_filename input_channe
 | `channelsOut` | `@uint` | — |
 | `sampleRateOut` | `@uint` | — |
 | `totalFrameCountOut` | `@drwav_uint64` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `@drwav_int16`.
 
@@ -1887,7 +1953,7 @@ audio\dr_wav\drwav_open_file_and_read_pcm_frames_s16_w(input_filename input_chan
 
 Источник: [dr_wav.h:1313](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1313)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_open_file_and_read_pcm_frames_s16_w](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1313)
 
 
 <a id="method-capi_6052c3db8740cc7b"></a>
@@ -1897,11 +1963,11 @@ audio\dr_wav\drwav_open_file_and_read_pcm_frames_s16_w(input_filename input_chan
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `const_char_ptr` | — |
+| `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 | `channelsOut` | `@uint` | — |
 | `sampleRateOut` | `@uint` | — |
 | `totalFrameCountOut` | `@drwav_uint64` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `@drwav_int32`.
 
@@ -1921,7 +1987,7 @@ audio\dr_wav\drwav_open_file_and_read_pcm_frames_s32(input_filename input_channe
 
 Источник: [dr_wav.h:1312](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1312)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_open_file_and_read_pcm_frames_s32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1312)
 
 
 <a id="method-capi_eed503c64fe737a3"></a>
@@ -1935,7 +2001,7 @@ audio\dr_wav\drwav_open_file_and_read_pcm_frames_s32(input_filename input_channe
 | `channelsOut` | `@uint` | — |
 | `sampleRateOut` | `@uint` | — |
 | `totalFrameCountOut` | `@drwav_uint64` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `@drwav_int32`.
 
@@ -1955,7 +2021,7 @@ audio\dr_wav\drwav_open_file_and_read_pcm_frames_s32_w(input_filename input_chan
 
 Источник: [dr_wav.h:1315](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1315)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_open_file_and_read_pcm_frames_s32_w](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1315)
 
 
 <a id="method-capi_0c84cea94cae767c"></a>
@@ -1966,11 +2032,11 @@ audio\dr_wav\drwav_open_file_and_read_pcm_frames_s32_w(input_filename input_chan
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `data` | `const_void_ptr` | — |
-| `dataSize` | `size_t` | — |
+| `dataSize` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
 | `channelsOut` | `@uint` | — |
 | `sampleRateOut` | `@uint` | — |
 | `totalFrameCountOut` | `@drwav_uint64` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `@float`.
 
@@ -1990,7 +2056,7 @@ audio\dr_wav\drwav_open_memory_and_read_pcm_frames_f32(input_data input_dataSize
 
 Источник: [dr_wav.h:1323](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1323)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_open_memory_and_read_pcm_frames_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1323)
 
 
 <a id="method-capi_117d7d0a27773e19"></a>
@@ -2001,11 +2067,11 @@ audio\dr_wav\drwav_open_memory_and_read_pcm_frames_f32(input_data input_dataSize
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `data` | `const_void_ptr` | — |
-| `dataSize` | `size_t` | — |
+| `dataSize` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
 | `channelsOut` | `@uint` | — |
 | `sampleRateOut` | `@uint` | — |
 | `totalFrameCountOut` | `@drwav_uint64` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `@drwav_int16`.
 
@@ -2029,6 +2095,8 @@ audio\dr_wav\drwav_open_memory_and_read_pcm_frames_s16(input_data input_dataSize
 
 Источник: [dr_wav.h:1317](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1317) · [dr_wav.h:1322](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1322)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_open_memory_and_read_pcm_frames_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1322)
+
 
 <a id="method-capi_913fb1d9b85f4ca0"></a>
 ## `drwav_open_memory_and_read_pcm_frames_s32`
@@ -2038,11 +2106,11 @@ audio\dr_wav\drwav_open_memory_and_read_pcm_frames_s16(input_data input_dataSize
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `data` | `const_void_ptr` | — |
-| `dataSize` | `size_t` | — |
+| `dataSize` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
 | `channelsOut` | `@uint` | — |
 | `sampleRateOut` | `@uint` | — |
 | `totalFrameCountOut` | `@drwav_uint64` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Подготовленные настройки обработчиков выделения памяти кодека WAV, передаваемые операции. † |
 
 **Тип результата LMX:** `@drwav_int32`.
 
@@ -2062,7 +2130,7 @@ audio\dr_wav\drwav_open_memory_and_read_pcm_frames_s32(input_data input_dataSize
 
 Источник: [dr_wav.h:1324](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1324)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_open_memory_and_read_pcm_frames_s32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1324)
 
 
 <a id="method-capi_3a67d69966095e3f"></a>
@@ -2072,7 +2140,7 @@ audio\dr_wav\drwav_open_memory_and_read_pcm_frames_s32(input_data input_dataSize
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
 | `framesToRead` | `drwav_uint64` | — |
 | `pBufferOut` | `@` | — |
 
@@ -2104,6 +2172,8 @@ audio\dr_wav\drwav_read_pcm_frames(input_pWav input_framesToRead input_pBufferOu
 
 Источник: [dr_wav.h:1072](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1072) · [dr_wav.h:1086](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1086)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_read_pcm_frames](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1086)
+
 
 <a id="method-capi_ddb265b12d242270"></a>
 ## `drwav_read_pcm_frames_be`
@@ -2112,7 +2182,7 @@ audio\dr_wav\drwav_read_pcm_frames(input_pWav input_framesToRead input_pBufferOu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
 | `framesToRead` | `drwav_uint64` | — |
 | `pBufferOut` | `@` | — |
 
@@ -2134,7 +2204,7 @@ audio\dr_wav\drwav_read_pcm_frames_be(input_pWav input_framesToRead input_pBuffe
 
 Источник: [dr_wav.h:1088](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1088)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_read_pcm_frames_be](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1088)
 
 
 <a id="method-capi_22fbebefbef5e9eb"></a>
@@ -2144,7 +2214,7 @@ audio\dr_wav\drwav_read_pcm_frames_be(input_pWav input_framesToRead input_pBuffe
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
 | `framesToRead` | `drwav_uint64` | — |
 | `pBufferOut` | `@float` | — |
 
@@ -2174,6 +2244,8 @@ audio\dr_wav\drwav_read_pcm_frames_f32(input_pWav input_framesToRead input_pBuff
 
 Источник: [dr_wav.h:1165](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1165) · [dr_wav.h:1174](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1174)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_read_pcm_frames_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1174)
+
 
 <a id="method-capi_12f5ed0e72f48cf0"></a>
 ## `drwav_read_pcm_frames_f32be`
@@ -2182,7 +2254,7 @@ audio\dr_wav\drwav_read_pcm_frames_f32(input_pWav input_framesToRead input_pBuff
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
 | `framesToRead` | `drwav_uint64` | — |
 | `pBufferOut` | `@float` | — |
 
@@ -2204,7 +2276,7 @@ audio\dr_wav\drwav_read_pcm_frames_f32be(input_pWav input_framesToRead input_pBu
 
 Источник: [dr_wav.h:1176](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1176)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_read_pcm_frames_f32be](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1176)
 
 
 <a id="method-capi_90046c70917c294d"></a>
@@ -2214,7 +2286,7 @@ audio\dr_wav\drwav_read_pcm_frames_f32be(input_pWav input_framesToRead input_pBu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
 | `framesToRead` | `drwav_uint64` | — |
 | `pBufferOut` | `@float` | — |
 
@@ -2236,7 +2308,7 @@ audio\dr_wav\drwav_read_pcm_frames_f32le(input_pWav input_framesToRead input_pBu
 
 Источник: [dr_wav.h:1175](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1175)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_read_pcm_frames_f32le](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1175)
 
 
 <a id="method-capi_85c25c75e85248bb"></a>
@@ -2246,7 +2318,7 @@ audio\dr_wav\drwav_read_pcm_frames_f32le(input_pWav input_framesToRead input_pBu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
 | `framesToRead` | `drwav_uint64` | — |
 | `pBufferOut` | `@` | — |
 
@@ -2268,7 +2340,7 @@ audio\dr_wav\drwav_read_pcm_frames_le(input_pWav input_framesToRead input_pBuffe
 
 Источник: [dr_wav.h:1087](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1087)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_read_pcm_frames_le](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1087)
 
 
 <a id="method-capi_320367d21209cd34"></a>
@@ -2278,7 +2350,7 @@ audio\dr_wav\drwav_read_pcm_frames_le(input_pWav input_framesToRead input_pBuffe
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
 | `framesToRead` | `drwav_uint64` | — |
 | `pBufferOut` | `@drwav_int16` | — |
 
@@ -2308,6 +2380,8 @@ audio\dr_wav\drwav_read_pcm_frames_s16(input_pWav input_framesToRead input_pBuff
 
 Источник: [dr_wav.h:1130](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1130) · [dr_wav.h:1139](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1139)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_read_pcm_frames_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1139)
+
 
 <a id="method-capi_eea3e89123a29b8f"></a>
 ## `drwav_read_pcm_frames_s16be`
@@ -2316,7 +2390,7 @@ audio\dr_wav\drwav_read_pcm_frames_s16(input_pWav input_framesToRead input_pBuff
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
 | `framesToRead` | `drwav_uint64` | — |
 | `pBufferOut` | `@drwav_int16` | — |
 
@@ -2338,7 +2412,7 @@ audio\dr_wav\drwav_read_pcm_frames_s16be(input_pWav input_framesToRead input_pBu
 
 Источник: [dr_wav.h:1141](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1141)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_read_pcm_frames_s16be](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1141)
 
 
 <a id="method-capi_6fd5eea3255302be"></a>
@@ -2348,7 +2422,7 @@ audio\dr_wav\drwav_read_pcm_frames_s16be(input_pWav input_framesToRead input_pBu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
 | `framesToRead` | `drwav_uint64` | — |
 | `pBufferOut` | `@drwav_int16` | — |
 
@@ -2370,7 +2444,7 @@ audio\dr_wav\drwav_read_pcm_frames_s16le(input_pWav input_framesToRead input_pBu
 
 Источник: [dr_wav.h:1140](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1140)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_read_pcm_frames_s16le](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1140)
 
 
 <a id="method-capi_9752ad971985c899"></a>
@@ -2380,7 +2454,7 @@ audio\dr_wav\drwav_read_pcm_frames_s16le(input_pWav input_framesToRead input_pBu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
 | `framesToRead` | `drwav_uint64` | — |
 | `pBufferOut` | `@drwav_int32` | — |
 
@@ -2410,6 +2484,8 @@ audio\dr_wav\drwav_read_pcm_frames_s32(input_pWav input_framesToRead input_pBuff
 
 Источник: [dr_wav.h:1200](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1200) · [dr_wav.h:1209](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1209)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_read_pcm_frames_s32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1209)
+
 
 <a id="method-capi_db39b5f2ce2827fb"></a>
 ## `drwav_read_pcm_frames_s32be`
@@ -2418,7 +2494,7 @@ audio\dr_wav\drwav_read_pcm_frames_s32(input_pWav input_framesToRead input_pBuff
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
 | `framesToRead` | `drwav_uint64` | — |
 | `pBufferOut` | `@drwav_int32` | — |
 
@@ -2440,7 +2516,7 @@ audio\dr_wav\drwav_read_pcm_frames_s32be(input_pWav input_framesToRead input_pBu
 
 Источник: [dr_wav.h:1211](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1211)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_read_pcm_frames_s32be](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1211)
 
 
 <a id="method-capi_6fe3860e12a2027f"></a>
@@ -2450,7 +2526,7 @@ audio\dr_wav\drwav_read_pcm_frames_s32be(input_pWav input_framesToRead input_pBu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
 | `framesToRead` | `drwav_uint64` | — |
 | `pBufferOut` | `@drwav_int32` | — |
 
@@ -2472,7 +2548,7 @@ audio\dr_wav\drwav_read_pcm_frames_s32le(input_pWav input_framesToRead input_pBu
 
 Источник: [dr_wav.h:1210](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1210)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_read_pcm_frames_s32le](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1210)
 
 
 <a id="method-capi_9fc407beecafe0c6"></a>
@@ -2482,7 +2558,7 @@ audio\dr_wav\drwav_read_pcm_frames_s32le(input_pWav input_framesToRead input_pBu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
 | `bytesToRead` | `size_t` | — |
 | `pBufferOut` | `@` | — |
 
@@ -2514,6 +2590,8 @@ audio\dr_wav\drwav_read_raw(input_pWav input_bytesToRead input_pBufferOut)
 
 Источник: [dr_wav.h:1057](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1057) · [dr_wav.h:1070](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1070)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_read_raw](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1070)
+
 
 <a id="method-capi_ce6ed1c6f5da1a71"></a>
 ## `drwav_s16_to_f32`
@@ -2543,6 +2621,8 @@ audio\dr_wav\drwav_s16_to_f32(input_pOut input_pIn input_sampleCount)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [dr_wav.h:1181](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1181) · [dr_wav.h:1182](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1182)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_s16_to_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1182)
 
 
 <a id="method-capi_ff26cbd7a1b69c77"></a>
@@ -2574,6 +2654,8 @@ audio\dr_wav\drwav_s16_to_s32(input_pOut input_pIn input_sampleCount)
 
 Источник: [dr_wav.h:1216](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1216) · [dr_wav.h:1217](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1217)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_s16_to_s32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1217)
+
 
 <a id="method-capi_d58252c9ef3ae40e"></a>
 ## `drwav_s24_to_f32`
@@ -2603,6 +2685,8 @@ audio\dr_wav\drwav_s24_to_f32(input_pOut input_pIn input_sampleCount)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [dr_wav.h:1184](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1184) · [dr_wav.h:1185](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1185)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_s24_to_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1185)
 
 
 <a id="method-capi_9ad4e033e44ef42a"></a>
@@ -2634,6 +2718,8 @@ audio\dr_wav\drwav_s24_to_s16(input_pOut input_pIn input_sampleCount)
 
 Источник: [dr_wav.h:1146](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1146) · [dr_wav.h:1147](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1147)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_s24_to_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1147)
+
 
 <a id="method-capi_bd1512e94bf85461"></a>
 ## `drwav_s24_to_s32`
@@ -2663,6 +2749,8 @@ audio\dr_wav\drwav_s24_to_s32(input_pOut input_pIn input_sampleCount)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [dr_wav.h:1219](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1219) · [dr_wav.h:1220](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1220)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_s24_to_s32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1220)
 
 
 <a id="method-capi_5455c8aeab8280ee"></a>
@@ -2694,6 +2782,8 @@ audio\dr_wav\drwav_s32_to_f32(input_pOut input_pIn input_sampleCount)
 
 Источник: [dr_wav.h:1187](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1187) · [dr_wav.h:1188](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1188)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_s32_to_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1188)
+
 
 <a id="method-capi_10f3c5c600bbb7b1"></a>
 ## `drwav_s32_to_s16`
@@ -2724,6 +2814,8 @@ audio\dr_wav\drwav_s32_to_s16(input_pOut input_pIn input_sampleCount)
 
 Источник: [dr_wav.h:1149](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1149) · [dr_wav.h:1150](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1150)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_s32_to_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1150)
+
 
 <a id="method-capi_820ca0f0465b43c5"></a>
 ## `drwav_seek_to_pcm_frame`
@@ -2732,7 +2824,7 @@ audio\dr_wav\drwav_s32_to_s16(input_pOut input_pIn input_sampleCount)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
 | `targetFrameIndex` | `drwav_uint64` | — |
 
 **Тип результата LMX:** `drwav_bool32`.
@@ -2757,6 +2849,8 @@ audio\dr_wav\drwav_seek_to_pcm_frame(input_pWav input_targetFrameIndex)
 
 Источник: [dr_wav.h:1090](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1090) · [dr_wav.h:1095](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1095)
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_seek_to_pcm_frame](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1095)
+
 
 <a id="method-capi_4871cdaee08a9380"></a>
 ## `drwav_take_ownership_of_metadata`
@@ -2765,7 +2859,7 @@ audio\dr_wav\drwav_seek_to_pcm_frame(input_pWav input_targetFrameIndex)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
 
 **Тип результата LMX:** `@drwav_metadata`.
 
@@ -2790,6 +2884,8 @@ audio\dr_wav\drwav_take_ownership_of_metadata(input_pWav)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [dr_wav.h:1040](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1040) · [dr_wav.h:1047](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1047)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_take_ownership_of_metadata](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1047)
 
 
 <a id="method-capi_e05e581e04562fc8"></a>
@@ -2834,6 +2930,8 @@ audio\dr_wav\drwav_target_write_size_bytes(input_pFormat input_totalFrameCount i
 
 Источник: [dr_wav.h:1025](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1025) · [dr_wav.h:1038](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1038)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_target_write_size_bytes](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1038)
+
 
 <a id="method-capi_f698380d4dca2a05"></a>
 ## `drwav_u8_to_f32`
@@ -2863,6 +2961,8 @@ audio\dr_wav\drwav_u8_to_f32(input_pOut input_pIn input_sampleCount)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [dr_wav.h:1178](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1178) · [dr_wav.h:1179](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1179)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_u8_to_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1179)
 
 
 <a id="method-capi_409274b761970e24"></a>
@@ -2894,6 +2994,8 @@ audio\dr_wav\drwav_u8_to_s16(input_pOut input_pIn input_sampleCount)
 
 Источник: [dr_wav.h:1143](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1143) · [dr_wav.h:1144](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1144)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_u8_to_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1144)
+
 
 <a id="method-capi_678a7efe1fc214b3"></a>
 ## `drwav_u8_to_s32`
@@ -2924,6 +3026,8 @@ audio\dr_wav\drwav_u8_to_s32(input_pOut input_pIn input_sampleCount)
 
 Источник: [dr_wav.h:1213](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1213) · [dr_wav.h:1214](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1214)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_u8_to_s32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1214)
+
 
 <a id="method-capi_ca3865903a08d756"></a>
 ## `drwav_uninit`
@@ -2932,7 +3036,7 @@ audio\dr_wav\drwav_u8_to_s32(input_pOut input_pIn input_sampleCount)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
 
 **Тип результата LMX:** `drwav_result`.
 
@@ -2955,6 +3059,8 @@ audio\dr_wav\drwav_uninit(input_pWav)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [dr_wav.h:1049](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1049) · [dr_wav.h:1054](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1054)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_uninit](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1054)
 
 
 <a id="method-capi_4fc665aa28ce59d9"></a>
@@ -2986,6 +3092,8 @@ audio\dr_wav\drwav_version(input_pMajor input_pMinor input_pRevision)
 
 Источник: [dr_wav.h:290](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L290) · [dr_wav.h:294](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L294)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_version](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L294)
+
 
 <a id="method-capi_79e3a0ca719132df"></a>
 ## `drwav_version_string`
@@ -3014,6 +3122,8 @@ audio\dr_wav\drwav_version_string()
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_version_string](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L295)
+
 
 <a id="method-capi_0e5eff81e939f0e6"></a>
 ## `drwav_write_pcm_frames`
@@ -3022,7 +3132,7 @@ audio\dr_wav\drwav_version_string()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
 | `framesToWrite` | `drwav_uint64` | — |
 | `pData` | `const_void_ptr` | — |
 
@@ -3050,6 +3160,8 @@ audio\dr_wav\drwav_write_pcm_frames(input_pWav input_framesToWrite input_pData)
 
 Источник: [dr_wav.h:1115](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1115) · [dr_wav.h:1123](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1123)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_write_pcm_frames](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1123)
+
 
 <a id="method-capi_938b48c63c9d3c39"></a>
 ## `drwav_write_pcm_frames_be`
@@ -3058,7 +3170,7 @@ audio\dr_wav\drwav_write_pcm_frames(input_pWav input_framesToWrite input_pData)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
 | `framesToWrite` | `drwav_uint64` | — |
 | `pData` | `const_void_ptr` | — |
 
@@ -3080,7 +3192,7 @@ audio\dr_wav\drwav_write_pcm_frames_be(input_pWav input_framesToWrite input_pDat
 
 Источник: [dr_wav.h:1125](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1125)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_write_pcm_frames_be](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1125)
 
 
 <a id="method-capi_1ca2b78155888432"></a>
@@ -3090,7 +3202,7 @@ audio\dr_wav\drwav_write_pcm_frames_be(input_pWav input_framesToWrite input_pDat
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
 | `framesToWrite` | `drwav_uint64` | — |
 | `pData` | `const_void_ptr` | — |
 
@@ -3112,7 +3224,7 @@ audio\dr_wav\drwav_write_pcm_frames_le(input_pWav input_framesToWrite input_pDat
 
 Источник: [dr_wav.h:1124](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1124)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_write_pcm_frames_le](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1124)
 
 
 <a id="method-capi_235f8ad2d7519af8"></a>
@@ -3122,7 +3234,7 @@ audio\dr_wav\drwav_write_pcm_frames_le(input_pWav input_framesToWrite input_pDat
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | Состояние декодера или записи аудиофайла WAV. † |
 | `bytesToWrite` | `size_t` | — |
 | `pData` | `const_void_ptr` | — |
 
@@ -3147,3 +3259,5 @@ audio\dr_wav\drwav_write_raw(input_pWav input_bytesToWrite input_pData)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [dr_wav.h:1108](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1108) · [dr_wav.h:1113](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1113)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: WAV](https://ru.wikipedia.org/wiki/WAV) · [Репозиторий: dr_wav: drwav_write_raw](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1113)

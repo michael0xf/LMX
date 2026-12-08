@@ -35,6 +35,8 @@ Initializing sqlite-vec adds vector functions and virtual tables to an SQLite co
 
   [Full method reference](../../docs/core_catalog/bindings/help/sqlite_vec_sqlite_vec.md#method-capi_ed587c8c4b279f1f).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Vector database](https://en.wikipedia.org/wiki/Vector_database) · [Wikipedia: Database](https://en.wikipedia.org/wiki/Database) · [Repository: sqlite_vec](https://github.com/asg017/sqlite-vec)
+
 - [`db\sql\vector\sqlite3_vec_numpy_init`](../../docs/core_catalog/bindings/db.lm2#L31563)
 
   **Call shape [`sqlite3_vec_numpy_init`](../../docs/core_catalog/bindings/db.lm2#L31563):**
@@ -49,6 +51,8 @@ Initializing sqlite-vec adds vector functions and virtual tables to an SQLite co
 
   [Full method reference](../../docs/core_catalog/bindings/help/sqlite_vec_sqlite_vec.md#method-capi_5cbd69000ecd14bb).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Vector database](https://en.wikipedia.org/wiki/Vector_database) · [Wikipedia: Database](https://en.wikipedia.org/wiki/Database) · [Repository: sqlite_vec: sqlite3_vec_numpy_init](https://github.com/asg017/sqlite-vec/blob/e9f598abfa0c06b328d8fe5da9c3760cce74be10/sqlite-vec.c#L10149)
+
 - [`db\sql\vector\sqlite3_vec_static_blobs_init`](../../docs/core_catalog/bindings/db.lm2#L31570)
 
   **Call shape [`sqlite3_vec_static_blobs_init`](../../docs/core_catalog/bindings/db.lm2#L31570):**
@@ -62,6 +66,8 @@ Initializing sqlite-vec adds vector functions and virtual tables to an SQLite co
   Source: [sqlite-vec.c:10167](https://github.com/asg017/sqlite-vec/blob/e9f598abfa0c06b328d8fe5da9c3760cce74be10/sqlite-vec.c#L10167)
 
   [Full method reference](../../docs/core_catalog/bindings/help/sqlite_vec_sqlite_vec.md#method-capi_76a7ef813c7b5a8c).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Object storage](https://en.wikipedia.org/wiki/Object_storage) · [Wikipedia: Vector database](https://en.wikipedia.org/wiki/Vector_database) · [Wikipedia: Database](https://en.wikipedia.org/wiki/Database) · [Repository: sqlite_vec: sqlite3_vec_static_blobs_init](https://github.com/asg017/sqlite-vec/blob/e9f598abfa0c06b328d8fe5da9c3760cce74be10/sqlite-vec.c#L10167)
 
 <a id="example-capi_ed587c8c4b279f1f"></a>
 ### Call template: `db\sql\vector\sqlite3_vec_init`

@@ -6,6 +6,8 @@
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
+† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+
 <a id="method-capi_a81c2d614052124c"></a>
 ## `pcg32_advance`
 
@@ -13,7 +15,7 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `delta` | `uint64_t` | — |
+| `delta` | `uint64_t` | Число шагов, на которое сдвигается состояние генератора PCG. † |
 
 ```c
 extern void pcg32_advance ( uint64_t delta )
@@ -31,7 +33,7 @@ random\pcg_c\pcg32_advance(input_delta)
 
 Источник: [pcg_variants.h:2497](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2497)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg32_advance](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2497)
 
 
 <a id="method-capi_e504df620dea81e7"></a>
@@ -41,7 +43,7 @@ random\pcg_c\pcg32_advance(input_delta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bound` | `uint32_t` | — |
+| `bound` | `uint32_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -61,7 +63,7 @@ random\pcg_c\pcg32_boundedrand(input_bound)
 
 Источник: [pcg_variants.h:2495](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2495)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg32_boundedrand](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2495)
 
 
 <a id="method-capi_6cacf3f78955b313"></a>
@@ -91,6 +93,8 @@ random\pcg_c\pcg32_random()
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg32_random](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2494)
+
 
 <a id="method-capi_5971cc980d84298c"></a>
 ## `pcg32_srandom`
@@ -99,7 +103,7 @@ random\pcg_c\pcg32_random()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `seed` | `uint64_t` | — |
+| `seed` | `uint64_t` | Начальное значение состояния генератора псевдослучайных чисел. † |
 | `seq` | `uint64_t` | — |
 
 ```c
@@ -118,7 +122,7 @@ random\pcg_c\pcg32_srandom(input_seed input_seq)
 
 Источник: [pcg_variants.h:2496](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2496)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg32_srandom](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2496)
 
 
 <a id="method-capi_74bbb2706c65b166"></a>
@@ -128,7 +132,7 @@ random\pcg_c\pcg32_srandom(input_seed input_seq)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `delta` | `pcg128_t` | — |
+| `delta` | `pcg128_t` | Число шагов, на которое сдвигается состояние генератора PCG. † |
 
 ```c
 extern void pcg64_advance ( pcg128_t delta )
@@ -146,7 +150,7 @@ random\pcg_c\pcg64_advance(input_delta)
 
 Источник: [pcg_variants.h:2503](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2503)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg64_advance](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2503)
 
 
 <a id="method-capi_ee018d3b2a88ffb2"></a>
@@ -156,7 +160,7 @@ random\pcg_c\pcg64_advance(input_delta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bound` | `uint64_t` | — |
+| `bound` | `uint64_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -176,7 +180,7 @@ random\pcg_c\pcg64_boundedrand(input_bound)
 
 Источник: [pcg_variants.h:2501](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2501)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg64_boundedrand](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2501)
 
 
 <a id="method-capi_8a8c907238750d0e"></a>
@@ -206,6 +210,8 @@ random\pcg_c\pcg64_random()
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg64_random](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2500)
+
 
 <a id="method-capi_f92079e77ad6691a"></a>
 ## `pcg64_srandom`
@@ -214,7 +220,7 @@ random\pcg_c\pcg64_random()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `seed` | `pcg128_t` | — |
+| `seed` | `pcg128_t` | Начальное значение состояния генератора псевдослучайных чисел. † |
 | `seq` | `pcg128_t` | — |
 
 ```c
@@ -233,7 +239,7 @@ random\pcg_c\pcg64_srandom(input_seed input_seq)
 
 Источник: [pcg_variants.h:2502](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2502)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg64_srandom](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2502)
 
 
 <a id="method-capi_6ccb3ebc25abf562"></a>
@@ -243,10 +249,10 @@ random\pcg_c\pcg64_srandom(input_seed input_seq)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `pcg128_t` | — |
-| `delta` | `pcg128_t` | — |
-| `cur_mult` | `pcg128_t` | — |
-| `cur_plus` | `pcg128_t` | — |
+| `state` | `pcg128_t` | Значение состояния PCG, преобразуемое функцией вывода или перехода. † |
+| `delta` | `pcg128_t` | Число шагов, на которое сдвигается состояние генератора PCG. † |
+| `cur_mult` | `pcg128_t` | Текущий множитель рекуррентного перехода состояния генератора. † |
+| `cur_plus` | `pcg128_t` | Текущее слагаемое рекуррентного перехода состояния генератора. † |
 
 **Тип результата LMX:** `pcg128_t`.
 
@@ -266,7 +272,7 @@ random\pcg_c\pcg_advance_lcg_128(input_state input_delta input_cur_mult input_cu
 
 Источник: [pcg_variants.h:400](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L400)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_advance_lcg_128](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L400)
 
 
 <a id="method-capi_952fea5211ca5731"></a>
@@ -276,10 +282,10 @@ random\pcg_c\pcg_advance_lcg_128(input_state input_delta input_cur_mult input_cu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `uint16_t` | — |
-| `delta` | `uint16_t` | — |
-| `cur_mult` | `uint16_t` | — |
-| `cur_plus` | `uint16_t` | — |
+| `state` | `uint16_t` | Значение состояния PCG, преобразуемое функцией вывода или перехода. † |
+| `delta` | `uint16_t` | Число шагов, на которое сдвигается состояние генератора PCG. † |
+| `cur_mult` | `uint16_t` | Текущий множитель рекуррентного перехода состояния генератора. † |
+| `cur_plus` | `uint16_t` | Текущее слагаемое рекуррентного перехода состояния генератора. † |
 
 **Тип результата LMX:** `uint16_t`.
 
@@ -305,6 +311,8 @@ random\pcg_c\pcg_advance_lcg_16(input_state input_delta input_cur_mult input_cur
 
 Источник: [pcg-advance-16.c:33](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/src/pcg-advance-16.c#L33) · [pcg_variants.h:392](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L392)
 
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_advance_lcg_16](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L392)
+
 
 <a id="method-capi_e000c6683127fa83"></a>
 ## `pcg_advance_lcg_32`
@@ -313,10 +321,10 @@ random\pcg_c\pcg_advance_lcg_16(input_state input_delta input_cur_mult input_cur
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `uint32_t` | — |
-| `delta` | `uint32_t` | — |
-| `cur_mult` | `uint32_t` | — |
-| `cur_plus` | `uint32_t` | — |
+| `state` | `uint32_t` | Значение состояния PCG, преобразуемое функцией вывода или перехода. † |
+| `delta` | `uint32_t` | Число шагов, на которое сдвигается состояние генератора PCG. † |
+| `cur_mult` | `uint32_t` | Текущий множитель рекуррентного перехода состояния генератора. † |
+| `cur_plus` | `uint32_t` | Текущее слагаемое рекуррентного перехода состояния генератора. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -342,6 +350,8 @@ random\pcg_c\pcg_advance_lcg_32(input_state input_delta input_cur_mult input_cur
 
 Источник: [pcg-advance-32.c:33](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/src/pcg-advance-32.c#L33) · [pcg_variants.h:394](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L394)
 
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_advance_lcg_32](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L394)
+
 
 <a id="method-capi_ca9649cb98eec0d8"></a>
 ## `pcg_advance_lcg_64`
@@ -350,10 +360,10 @@ random\pcg_c\pcg_advance_lcg_32(input_state input_delta input_cur_mult input_cur
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `uint64_t` | — |
-| `delta` | `uint64_t` | — |
-| `cur_mult` | `uint64_t` | — |
-| `cur_plus` | `uint64_t` | — |
+| `state` | `uint64_t` | Значение состояния PCG, преобразуемое функцией вывода или перехода. † |
+| `delta` | `uint64_t` | Число шагов, на которое сдвигается состояние генератора PCG. † |
+| `cur_mult` | `uint64_t` | Текущий множитель рекуррентного перехода состояния генератора. † |
+| `cur_plus` | `uint64_t` | Текущее слагаемое рекуррентного перехода состояния генератора. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -379,6 +389,8 @@ random\pcg_c\pcg_advance_lcg_64(input_state input_delta input_cur_mult input_cur
 
 Источник: [pcg-advance-64.c:33](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/src/pcg-advance-64.c#L33) · [pcg_variants.h:396](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L396)
 
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_advance_lcg_64](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L396)
+
 
 <a id="method-capi_99c5fdabb60cd9ad"></a>
 ## `pcg_advance_lcg_8`
@@ -387,10 +399,10 @@ random\pcg_c\pcg_advance_lcg_64(input_state input_delta input_cur_mult input_cur
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `uint8_t` | — |
-| `delta` | `uint8_t` | — |
-| `cur_mult` | `uint8_t` | — |
-| `cur_plus` | `uint8_t` | — |
+| `state` | `uint8_t` | Значение состояния PCG, преобразуемое функцией вывода или перехода. † |
+| `delta` | `uint8_t` | Число шагов, на которое сдвигается состояние генератора PCG. † |
+| `cur_mult` | `uint8_t` | Текущий множитель рекуррентного перехода состояния генератора. † |
+| `cur_plus` | `uint8_t` | Текущее слагаемое рекуррентного перехода состояния генератора. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -418,6 +430,8 @@ random\pcg_c\pcg_advance_lcg_8(input_state input_delta input_cur_mult input_cur_
 
 Источник: [pcg-advance-8.c:33](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/src/pcg-advance-8.c#L33) · [pcg_variants.h:388](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L388) · [pcg_variants.h:390](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L390)
 
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_advance_lcg_8](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L390)
+
 
 <a id="method-capi_315539de2b3d6c0e"></a>
 ## `pcg_mcg_128_advance_r`
@@ -426,8 +440,8 @@ random\pcg_c\pcg_advance_lcg_8(input_state input_delta input_cur_mult input_cur_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_128` | — |
-| `delta` | `pcg128_t` | — |
+| `rng` | `@struct_pcg_state_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `delta` | `pcg128_t` | Число шагов, на которое сдвигается состояние генератора PCG. † |
 
 ```c
 inline void pcg_mcg_128_advance_r ( struct pcg_state_128 * rng , pcg128_t delta )
@@ -445,7 +459,7 @@ random\pcg_c\pcg_mcg_128_advance_r(input_rng input_delta)
 
 Источник: [pcg_variants.h:625](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L625)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_mcg_128_advance_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L625)
 
 
 <a id="method-capi_4e620ae50ec0a2a3"></a>
@@ -455,8 +469,8 @@ random\pcg_c\pcg_mcg_128_advance_r(input_rng input_delta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_128` | — |
-| `bound` | `uint64_t` | — |
+| `rng` | `@struct_pcg_state_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint64_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -476,7 +490,7 @@ random\pcg_c\pcg_mcg_128_rxs_m_64_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:2069](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2069)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_mcg_128_rxs_m_64_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2069)
 
 
 <a id="method-capi_77d9402eeed530c2"></a>
@@ -486,7 +500,7 @@ random\pcg_c\pcg_mcg_128_rxs_m_64_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_128` | — |
+| `rng` | `@struct_pcg_state_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -506,7 +520,7 @@ random\pcg_c\pcg_mcg_128_rxs_m_64_random_r(input_rng)
 
 Источник: [pcg_variants.h:2061](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2061)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_mcg_128_rxs_m_64_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2061)
 
 
 <a id="method-capi_485f42077a7dbeab"></a>
@@ -516,8 +530,8 @@ random\pcg_c\pcg_mcg_128_rxs_m_64_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_128` | — |
-| `initstate` | `pcg128_t` | — |
+| `rng` | `@struct_pcg_state_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `initstate` | `pcg128_t` | Начальное значение состояния генератора PCG. † |
 
 ```c
 inline void pcg_mcg_128_srandom_r ( struct pcg_state_128 * rng , pcg128_t initstate )
@@ -535,7 +549,7 @@ random\pcg_c\pcg_mcg_128_srandom_r(input_rng input_initstate)
 
 Источник: [pcg_variants.h:812](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L812)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_mcg_128_srandom_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L812)
 
 
 <a id="method-capi_2ea24c83e6ecc7c5"></a>
@@ -545,7 +559,7 @@ random\pcg_c\pcg_mcg_128_srandom_r(input_rng input_initstate)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_128` | — |
+| `rng` | `@struct_pcg_state_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 ```c
 inline void pcg_mcg_128_step_r ( struct pcg_state_128 * rng )
@@ -563,7 +577,7 @@ random\pcg_c\pcg_mcg_128_step_r(input_rng)
 
 Источник: [pcg_variants.h:618](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L618)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_mcg_128_step_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L618)
 
 
 <a id="method-capi_e011c8c5d78fca7c"></a>
@@ -573,8 +587,8 @@ random\pcg_c\pcg_mcg_128_step_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_128` | — |
-| `bound` | `uint64_t` | — |
+| `rng` | `@struct_pcg_state_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint64_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -594,7 +608,7 @@ random\pcg_c\pcg_mcg_128_xsh_rr_64_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:1480](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1480)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_mcg_128_xsh_rr_64_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1480)
 
 
 <a id="method-capi_0aa19787a855ab51"></a>
@@ -604,7 +618,7 @@ random\pcg_c\pcg_mcg_128_xsh_rr_64_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_128` | — |
+| `rng` | `@struct_pcg_state_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -624,7 +638,7 @@ random\pcg_c\pcg_mcg_128_xsh_rr_64_random_r(input_rng)
 
 Источник: [pcg_variants.h:1472](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1472)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_mcg_128_xsh_rr_64_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1472)
 
 
 <a id="method-capi_481a05759909255e"></a>
@@ -634,8 +648,8 @@ random\pcg_c\pcg_mcg_128_xsh_rr_64_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_128` | — |
-| `bound` | `uint64_t` | — |
+| `rng` | `@struct_pcg_state_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint64_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -655,7 +669,7 @@ random\pcg_c\pcg_mcg_128_xsh_rs_64_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:1169](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1169)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_mcg_128_xsh_rs_64_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1169)
 
 
 <a id="method-capi_2d7001d0e0bceea0"></a>
@@ -665,7 +679,7 @@ random\pcg_c\pcg_mcg_128_xsh_rs_64_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_128` | — |
+| `rng` | `@struct_pcg_state_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -685,7 +699,7 @@ random\pcg_c\pcg_mcg_128_xsh_rs_64_random_r(input_rng)
 
 Источник: [pcg_variants.h:1161](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1161)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_mcg_128_xsh_rs_64_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1161)
 
 
 <a id="method-capi_a09850d8391e1f73"></a>
@@ -695,8 +709,8 @@ random\pcg_c\pcg_mcg_128_xsh_rs_64_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_128` | — |
-| `bound` | `uint64_t` | — |
+| `rng` | `@struct_pcg_state_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint64_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -716,7 +730,7 @@ random\pcg_c\pcg_mcg_128_xsl_rr_64_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:2233](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2233)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_mcg_128_xsl_rr_64_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2233)
 
 
 <a id="method-capi_0898f8b101e7f21f"></a>
@@ -726,7 +740,7 @@ random\pcg_c\pcg_mcg_128_xsl_rr_64_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_128` | — |
+| `rng` | `@struct_pcg_state_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -746,7 +760,7 @@ random\pcg_c\pcg_mcg_128_xsl_rr_64_random_r(input_rng)
 
 Источник: [pcg_variants.h:2225](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2225)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_mcg_128_xsl_rr_64_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2225)
 
 
 <a id="method-capi_8b99675462eb5062"></a>
@@ -756,8 +770,8 @@ random\pcg_c\pcg_mcg_128_xsl_rr_64_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_16` | — |
-| `delta` | `uint16_t` | — |
+| `rng` | `@struct_pcg_state_16` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `delta` | `uint16_t` | Число шагов, на которое сдвигается состояние генератора PCG. † |
 
 ```c
 inline void pcg_mcg_16_advance_r ( struct pcg_state_16 * rng , uint16_t delta )
@@ -775,7 +789,7 @@ random\pcg_c\pcg_mcg_16_advance_r(input_rng input_delta)
 
 Источник: [pcg_variants.h:473](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L473)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_mcg_16_advance_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L473)
 
 
 <a id="method-capi_384b5e895951fe18"></a>
@@ -785,8 +799,8 @@ random\pcg_c\pcg_mcg_16_advance_r(input_rng input_delta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_16` | — |
-| `bound` | `uint8_t` | — |
+| `rng` | `@struct_pcg_state_16` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint8_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -806,7 +820,7 @@ random\pcg_c\pcg_mcg_16_rxs_m_8_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:2013](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2013)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_mcg_16_rxs_m_8_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2013)
 
 
 <a id="method-capi_4a0d30f716c037cc"></a>
@@ -816,7 +830,7 @@ random\pcg_c\pcg_mcg_16_rxs_m_8_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_16` | — |
+| `rng` | `@struct_pcg_state_16` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -836,7 +850,7 @@ random\pcg_c\pcg_mcg_16_rxs_m_8_random_r(input_rng)
 
 Источник: [pcg_variants.h:2006](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2006)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_mcg_16_rxs_m_8_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2006)
 
 
 <a id="method-capi_fb07d877f4d21bae"></a>
@@ -846,8 +860,8 @@ random\pcg_c\pcg_mcg_16_rxs_m_8_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_16` | — |
-| `initstate` | `uint16_t` | — |
+| `rng` | `@struct_pcg_state_16` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `initstate` | `uint16_t` | Начальное значение состояния генератора PCG. † |
 
 ```c
 inline void pcg_mcg_16_srandom_r ( struct pcg_state_16 * rng , uint16_t initstate )
@@ -865,7 +879,7 @@ random\pcg_c\pcg_mcg_16_srandom_r(input_rng input_initstate)
 
 Источник: [pcg_variants.h:710](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L710)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_mcg_16_srandom_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L710)
 
 
 <a id="method-capi_cf7c92c6cc9c9138"></a>
@@ -875,7 +889,7 @@ random\pcg_c\pcg_mcg_16_srandom_r(input_rng input_initstate)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_16` | — |
+| `rng` | `@struct_pcg_state_16` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 ```c
 inline void pcg_mcg_16_step_r ( struct pcg_state_16 * rng )
@@ -893,7 +907,7 @@ random\pcg_c\pcg_mcg_16_step_r(input_rng)
 
 Источник: [pcg_variants.h:468](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L468)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_mcg_16_step_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L468)
 
 
 <a id="method-capi_58a5d7e9a6f8b73b"></a>
@@ -903,8 +917,8 @@ random\pcg_c\pcg_mcg_16_step_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_16` | — |
-| `bound` | `uint8_t` | — |
+| `rng` | `@struct_pcg_state_16` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint8_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -924,7 +938,7 @@ random\pcg_c\pcg_mcg_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:1424](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1424)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_mcg_16_xsh_rr_8_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1424)
 
 
 <a id="method-capi_abea6e4544cb03d8"></a>
@@ -934,7 +948,7 @@ random\pcg_c\pcg_mcg_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_16` | — |
+| `rng` | `@struct_pcg_state_16` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -954,7 +968,7 @@ random\pcg_c\pcg_mcg_16_xsh_rr_8_random_r(input_rng)
 
 Источник: [pcg_variants.h:1417](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1417)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_mcg_16_xsh_rr_8_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1417)
 
 
 <a id="method-capi_1253f0c848c86fef"></a>
@@ -964,8 +978,8 @@ random\pcg_c\pcg_mcg_16_xsh_rr_8_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_16` | — |
-| `bound` | `uint8_t` | — |
+| `rng` | `@struct_pcg_state_16` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint8_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -985,7 +999,7 @@ random\pcg_c\pcg_mcg_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:1113](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1113)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_mcg_16_xsh_rs_8_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1113)
 
 
 <a id="method-capi_533d0776b7e6f1a2"></a>
@@ -995,7 +1009,7 @@ random\pcg_c\pcg_mcg_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_16` | — |
+| `rng` | `@struct_pcg_state_16` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -1015,7 +1029,7 @@ random\pcg_c\pcg_mcg_16_xsh_rs_8_random_r(input_rng)
 
 Источник: [pcg_variants.h:1106](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1106)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_mcg_16_xsh_rs_8_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1106)
 
 
 <a id="method-capi_4ba60886e68d39f8"></a>
@@ -1025,8 +1039,8 @@ random\pcg_c\pcg_mcg_16_xsh_rs_8_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_32` | — |
-| `delta` | `uint32_t` | — |
+| `rng` | `@struct_pcg_state_32` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `delta` | `uint32_t` | Число шагов, на которое сдвигается состояние генератора PCG. † |
 
 ```c
 inline void pcg_mcg_32_advance_r ( struct pcg_state_32 * rng , uint32_t delta )
@@ -1044,7 +1058,7 @@ random\pcg_c\pcg_mcg_32_advance_r(input_rng input_delta)
 
 Источник: [pcg_variants.h:521](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L521)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_mcg_32_advance_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L521)
 
 
 <a id="method-capi_c2232d81c13ec2d6"></a>
@@ -1054,8 +1068,8 @@ random\pcg_c\pcg_mcg_32_advance_r(input_rng input_delta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_32` | — |
-| `bound` | `uint16_t` | — |
+| `rng` | `@struct_pcg_state_32` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint16_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint16_t`.
 
@@ -1075,7 +1089,7 @@ random\pcg_c\pcg_mcg_32_rxs_m_16_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:2031](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2031)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_mcg_32_rxs_m_16_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2031)
 
 
 <a id="method-capi_0ca0c5a6a34aeb81"></a>
@@ -1085,7 +1099,7 @@ random\pcg_c\pcg_mcg_32_rxs_m_16_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_32` | — |
+| `rng` | `@struct_pcg_state_32` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint16_t`.
 
@@ -1105,7 +1119,7 @@ random\pcg_c\pcg_mcg_32_rxs_m_16_random_r(input_rng)
 
 Источник: [pcg_variants.h:2024](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2024)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_mcg_32_rxs_m_16_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2024)
 
 
 <a id="method-capi_ddf27cf90bccb526"></a>
@@ -1115,8 +1129,8 @@ random\pcg_c\pcg_mcg_32_rxs_m_16_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_32` | — |
-| `initstate` | `uint32_t` | — |
+| `rng` | `@struct_pcg_state_32` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `initstate` | `uint32_t` | Начальное значение состояния генератора PCG. † |
 
 ```c
 inline void pcg_mcg_32_srandom_r ( struct pcg_state_32 * rng , uint32_t initstate )
@@ -1134,7 +1148,7 @@ random\pcg_c\pcg_mcg_32_srandom_r(input_rng input_initstate)
 
 Источник: [pcg_variants.h:743](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L743)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_mcg_32_srandom_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L743)
 
 
 <a id="method-capi_d590edc412813fd1"></a>
@@ -1144,7 +1158,7 @@ random\pcg_c\pcg_mcg_32_srandom_r(input_rng input_initstate)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_32` | — |
+| `rng` | `@struct_pcg_state_32` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 ```c
 inline void pcg_mcg_32_step_r ( struct pcg_state_32 * rng )
@@ -1162,7 +1176,7 @@ random\pcg_c\pcg_mcg_32_step_r(input_rng)
 
 Источник: [pcg_variants.h:516](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L516)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_mcg_32_step_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L516)
 
 
 <a id="method-capi_f2a5d2e6d270736a"></a>
@@ -1172,8 +1186,8 @@ random\pcg_c\pcg_mcg_32_step_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_32` | — |
-| `bound` | `uint16_t` | — |
+| `rng` | `@struct_pcg_state_32` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint16_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint16_t`.
 
@@ -1193,7 +1207,7 @@ random\pcg_c\pcg_mcg_32_xsh_rr_16_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:1442](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1442)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_mcg_32_xsh_rr_16_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1442)
 
 
 <a id="method-capi_277c72e356ecdca0"></a>
@@ -1203,7 +1217,7 @@ random\pcg_c\pcg_mcg_32_xsh_rr_16_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_32` | — |
+| `rng` | `@struct_pcg_state_32` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint16_t`.
 
@@ -1223,7 +1237,7 @@ random\pcg_c\pcg_mcg_32_xsh_rr_16_random_r(input_rng)
 
 Источник: [pcg_variants.h:1435](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1435)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_mcg_32_xsh_rr_16_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1435)
 
 
 <a id="method-capi_87bc803d70e66f80"></a>
@@ -1233,8 +1247,8 @@ random\pcg_c\pcg_mcg_32_xsh_rr_16_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_32` | — |
-| `bound` | `uint16_t` | — |
+| `rng` | `@struct_pcg_state_32` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint16_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint16_t`.
 
@@ -1254,7 +1268,7 @@ random\pcg_c\pcg_mcg_32_xsh_rs_16_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:1131](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1131)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_mcg_32_xsh_rs_16_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1131)
 
 
 <a id="method-capi_8e0a5d2e735bb2ae"></a>
@@ -1264,7 +1278,7 @@ random\pcg_c\pcg_mcg_32_xsh_rs_16_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_32` | — |
+| `rng` | `@struct_pcg_state_32` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint16_t`.
 
@@ -1284,7 +1298,7 @@ random\pcg_c\pcg_mcg_32_xsh_rs_16_random_r(input_rng)
 
 Источник: [pcg_variants.h:1124](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1124)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_mcg_32_xsh_rs_16_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1124)
 
 
 <a id="method-capi_20d8d9d15e88695b"></a>
@@ -1294,8 +1308,8 @@ random\pcg_c\pcg_mcg_32_xsh_rs_16_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_64` | — |
-| `delta` | `uint64_t` | — |
+| `rng` | `@struct_pcg_state_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `delta` | `uint64_t` | Число шагов, на которое сдвигается состояние генератора PCG. † |
 
 ```c
 inline void pcg_mcg_64_advance_r ( struct pcg_state_64 * rng , uint64_t delta )
@@ -1313,7 +1327,7 @@ random\pcg_c\pcg_mcg_64_advance_r(input_rng input_delta)
 
 Источник: [pcg_variants.h:569](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L569)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_mcg_64_advance_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L569)
 
 
 <a id="method-capi_bb976145bbab438d"></a>
@@ -1323,8 +1337,8 @@ random\pcg_c\pcg_mcg_64_advance_r(input_rng input_delta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_64` | — |
-| `bound` | `uint32_t` | — |
+| `rng` | `@struct_pcg_state_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint32_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -1344,7 +1358,7 @@ random\pcg_c\pcg_mcg_64_rxs_m_32_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:2049](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2049)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_mcg_64_rxs_m_32_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2049)
 
 
 <a id="method-capi_4eabf1e7d5578f80"></a>
@@ -1354,7 +1368,7 @@ random\pcg_c\pcg_mcg_64_rxs_m_32_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_64` | — |
+| `rng` | `@struct_pcg_state_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -1374,7 +1388,7 @@ random\pcg_c\pcg_mcg_64_rxs_m_32_random_r(input_rng)
 
 Источник: [pcg_variants.h:2042](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2042)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_mcg_64_rxs_m_32_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2042)
 
 
 <a id="method-capi_a5e7d24f6efa6373"></a>
@@ -1384,8 +1398,8 @@ random\pcg_c\pcg_mcg_64_rxs_m_32_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_64` | — |
-| `initstate` | `uint64_t` | — |
+| `rng` | `@struct_pcg_state_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `initstate` | `uint64_t` | Начальное значение состояния генератора PCG. † |
 
 ```c
 inline void pcg_mcg_64_srandom_r ( struct pcg_state_64 * rng , uint64_t initstate )
@@ -1403,7 +1417,7 @@ random\pcg_c\pcg_mcg_64_srandom_r(input_rng input_initstate)
 
 Источник: [pcg_variants.h:776](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L776)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_mcg_64_srandom_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L776)
 
 
 <a id="method-capi_af098140c81eb9d2"></a>
@@ -1413,7 +1427,7 @@ random\pcg_c\pcg_mcg_64_srandom_r(input_rng input_initstate)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_64` | — |
+| `rng` | `@struct_pcg_state_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 ```c
 inline void pcg_mcg_64_step_r ( struct pcg_state_64 * rng )
@@ -1431,7 +1445,7 @@ random\pcg_c\pcg_mcg_64_step_r(input_rng)
 
 Источник: [pcg_variants.h:564](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L564)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_mcg_64_step_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L564)
 
 
 <a id="method-capi_71d47cccf9a07b6f"></a>
@@ -1441,8 +1455,8 @@ random\pcg_c\pcg_mcg_64_step_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_64` | — |
-| `bound` | `uint32_t` | — |
+| `rng` | `@struct_pcg_state_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint32_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -1462,7 +1476,7 @@ random\pcg_c\pcg_mcg_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:1460](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1460)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_mcg_64_xsh_rr_32_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1460)
 
 
 <a id="method-capi_0af115dece32ab23"></a>
@@ -1472,7 +1486,7 @@ random\pcg_c\pcg_mcg_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_64` | — |
+| `rng` | `@struct_pcg_state_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -1492,7 +1506,7 @@ random\pcg_c\pcg_mcg_64_xsh_rr_32_random_r(input_rng)
 
 Источник: [pcg_variants.h:1453](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1453)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_mcg_64_xsh_rr_32_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1453)
 
 
 <a id="method-capi_f11aa83b64a612f3"></a>
@@ -1502,8 +1516,8 @@ random\pcg_c\pcg_mcg_64_xsh_rr_32_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_64` | — |
-| `bound` | `uint32_t` | — |
+| `rng` | `@struct_pcg_state_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint32_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -1523,7 +1537,7 @@ random\pcg_c\pcg_mcg_64_xsh_rs_32_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:1149](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1149)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_mcg_64_xsh_rs_32_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1149)
 
 
 <a id="method-capi_c16a08d7e41b3471"></a>
@@ -1533,7 +1547,7 @@ random\pcg_c\pcg_mcg_64_xsh_rs_32_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_64` | — |
+| `rng` | `@struct_pcg_state_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -1553,7 +1567,7 @@ random\pcg_c\pcg_mcg_64_xsh_rs_32_random_r(input_rng)
 
 Источник: [pcg_variants.h:1142](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1142)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_mcg_64_xsh_rs_32_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1142)
 
 
 <a id="method-capi_eff099859e59ff83"></a>
@@ -1563,8 +1577,8 @@ random\pcg_c\pcg_mcg_64_xsh_rs_32_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_64` | — |
-| `bound` | `uint32_t` | — |
+| `rng` | `@struct_pcg_state_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint32_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -1584,7 +1598,7 @@ random\pcg_c\pcg_mcg_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:2213](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2213)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_mcg_64_xsl_rr_32_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2213)
 
 
 <a id="method-capi_2848bb94cae716e0"></a>
@@ -1594,7 +1608,7 @@ random\pcg_c\pcg_mcg_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_64` | — |
+| `rng` | `@struct_pcg_state_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -1614,7 +1628,7 @@ random\pcg_c\pcg_mcg_64_xsl_rr_32_random_r(input_rng)
 
 Источник: [pcg_variants.h:2206](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2206)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_mcg_64_xsl_rr_32_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2206)
 
 
 <a id="method-capi_deffe3a4bada7f8c"></a>
@@ -1624,8 +1638,8 @@ random\pcg_c\pcg_mcg_64_xsl_rr_32_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_8` | — |
-| `delta` | `uint8_t` | — |
+| `rng` | `@struct_pcg_state_8` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `delta` | `uint8_t` | Число шагов, на которое сдвигается состояние генератора PCG. † |
 
 ```c
 inline void pcg_mcg_8_advance_r ( struct pcg_state_8 * rng , uint8_t delta )
@@ -1643,7 +1657,7 @@ random\pcg_c\pcg_mcg_8_advance_r(input_rng input_delta)
 
 Источник: [pcg_variants.h:426](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L426)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_mcg_8_advance_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L426)
 
 
 <a id="method-capi_a56651c32f65409a"></a>
@@ -1653,8 +1667,8 @@ random\pcg_c\pcg_mcg_8_advance_r(input_rng input_delta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_8` | — |
-| `initstate` | `uint8_t` | — |
+| `rng` | `@struct_pcg_state_8` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `initstate` | `uint8_t` | Начальное значение состояния генератора PCG. † |
 
 ```c
 inline void pcg_mcg_8_srandom_r ( struct pcg_state_8 * rng , uint8_t initstate )
@@ -1672,7 +1686,7 @@ random\pcg_c\pcg_mcg_8_srandom_r(input_rng input_initstate)
 
 Источник: [pcg_variants.h:678](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L678)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_mcg_8_srandom_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L678)
 
 
 <a id="method-capi_f45dd730f271d06a"></a>
@@ -1682,7 +1696,7 @@ random\pcg_c\pcg_mcg_8_srandom_r(input_rng input_initstate)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_8` | — |
+| `rng` | `@struct_pcg_state_8` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 ```c
 inline void pcg_mcg_8_step_r ( struct pcg_state_8 * rng )
@@ -1700,7 +1714,7 @@ random\pcg_c\pcg_mcg_8_step_r(input_rng)
 
 Источник: [pcg_variants.h:421](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L421)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_mcg_8_step_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L421)
 
 
 <a id="method-capi_d897b771ec04af1f"></a>
@@ -1710,8 +1724,8 @@ random\pcg_c\pcg_mcg_8_step_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_128` | — |
-| `delta` | `pcg128_t` | — |
+| `rng` | `@struct_pcg_state_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `delta` | `pcg128_t` | Число шагов, на которое сдвигается состояние генератора PCG. † |
 
 ```c
 inline void pcg_oneseq_128_advance_r ( struct pcg_state_128 * rng , pcg128_t delta )
@@ -1729,7 +1743,7 @@ random\pcg_c\pcg_oneseq_128_advance_r(input_rng input_delta)
 
 Источник: [pcg_variants.h:609](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L609)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_128_advance_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L609)
 
 
 <a id="method-capi_4b06a58d11c610b5"></a>
@@ -1739,8 +1753,8 @@ random\pcg_c\pcg_oneseq_128_advance_r(input_rng input_delta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_128` | — |
-| `bound` | `uint64_t` | — |
+| `rng` | `@struct_pcg_state_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint64_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -1760,7 +1774,7 @@ random\pcg_c\pcg_oneseq_128_rxs_m_64_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:1839](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1839)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_128_rxs_m_64_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1839)
 
 
 <a id="method-capi_f2900f5154f6f48d"></a>
@@ -1770,7 +1784,7 @@ random\pcg_c\pcg_oneseq_128_rxs_m_64_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_128` | — |
+| `rng` | `@struct_pcg_state_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -1790,7 +1804,7 @@ random\pcg_c\pcg_oneseq_128_rxs_m_64_random_r(input_rng)
 
 Источник: [pcg_variants.h:1831](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1831)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_128_rxs_m_64_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1831)
 
 
 <a id="method-capi_d1e139d4cafa5abb"></a>
@@ -1800,8 +1814,8 @@ random\pcg_c\pcg_oneseq_128_rxs_m_64_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_128` | — |
-| `bound` | `pcg128_t` | — |
+| `rng` | `@struct_pcg_state_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `pcg128_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `pcg128_t`.
 
@@ -1821,7 +1835,7 @@ random\pcg_c\pcg_oneseq_128_rxs_m_xs_128_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:1581](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1581)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_128_rxs_m_xs_128_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1581)
 
 
 <a id="method-capi_9e567e940e19edf3"></a>
@@ -1831,7 +1845,7 @@ random\pcg_c\pcg_oneseq_128_rxs_m_xs_128_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_128` | — |
+| `rng` | `@struct_pcg_state_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `pcg128_t`.
 
@@ -1851,7 +1865,7 @@ random\pcg_c\pcg_oneseq_128_rxs_m_xs_128_random_r(input_rng)
 
 Источник: [pcg_variants.h:1572](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1572)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_128_rxs_m_xs_128_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1572)
 
 
 <a id="method-capi_ee8ebedc76a2be7b"></a>
@@ -1861,8 +1875,8 @@ random\pcg_c\pcg_oneseq_128_rxs_m_xs_128_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_128` | — |
-| `initstate` | `pcg128_t` | — |
+| `rng` | `@struct_pcg_state_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `initstate` | `pcg128_t` | Начальное значение состояния генератора PCG. † |
 
 ```c
 inline void pcg_oneseq_128_srandom_r ( struct pcg_state_128 * rng , pcg128_t initstate )
@@ -1880,7 +1894,7 @@ random\pcg_c\pcg_oneseq_128_srandom_r(input_rng input_initstate)
 
 Источник: [pcg_variants.h:801](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L801)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_128_srandom_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L801)
 
 
 <a id="method-capi_271d42e3b592bafb"></a>
@@ -1890,7 +1904,7 @@ random\pcg_c\pcg_oneseq_128_srandom_r(input_rng input_initstate)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_128` | — |
+| `rng` | `@struct_pcg_state_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 ```c
 inline void pcg_oneseq_128_step_r ( struct pcg_state_128 * rng )
@@ -1908,7 +1922,7 @@ random\pcg_c\pcg_oneseq_128_step_r(input_rng)
 
 Источник: [pcg_variants.h:601](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L601)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_128_step_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L601)
 
 
 <a id="method-capi_41828eb97a01a35d"></a>
@@ -1918,8 +1932,8 @@ random\pcg_c\pcg_oneseq_128_step_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_128` | — |
-| `bound` | `uint64_t` | — |
+| `rng` | `@struct_pcg_state_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint64_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -1939,7 +1953,7 @@ random\pcg_c\pcg_oneseq_128_xsh_rr_64_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:1247](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1247)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_128_xsh_rr_64_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1247)
 
 
 <a id="method-capi_b6bec9dc7cf062b1"></a>
@@ -1949,7 +1963,7 @@ random\pcg_c\pcg_oneseq_128_xsh_rr_64_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_128` | — |
+| `rng` | `@struct_pcg_state_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -1969,7 +1983,7 @@ random\pcg_c\pcg_oneseq_128_xsh_rr_64_random_r(input_rng)
 
 Источник: [pcg_variants.h:1238](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1238)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_128_xsh_rr_64_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1238)
 
 
 <a id="method-capi_9e4a0170375de54b"></a>
@@ -1979,8 +1993,8 @@ random\pcg_c\pcg_oneseq_128_xsh_rr_64_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_128` | — |
-| `bound` | `uint64_t` | — |
+| `rng` | `@struct_pcg_state_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint64_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -2000,7 +2014,7 @@ random\pcg_c\pcg_oneseq_128_xsh_rs_64_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:936](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L936)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_128_xsh_rs_64_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L936)
 
 
 <a id="method-capi_2fb1a8894ec065ae"></a>
@@ -2010,7 +2024,7 @@ random\pcg_c\pcg_oneseq_128_xsh_rs_64_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_128` | — |
+| `rng` | `@struct_pcg_state_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -2030,7 +2044,7 @@ random\pcg_c\pcg_oneseq_128_xsh_rs_64_random_r(input_rng)
 
 Источник: [pcg_variants.h:927](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L927)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_128_xsh_rs_64_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L927)
 
 
 <a id="method-capi_39f119b0afdb77f5"></a>
@@ -2040,8 +2054,8 @@ random\pcg_c\pcg_oneseq_128_xsh_rs_64_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_128` | — |
-| `bound` | `uint64_t` | — |
+| `rng` | `@struct_pcg_state_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint64_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -2061,7 +2075,7 @@ random\pcg_c\pcg_oneseq_128_xsl_rr_64_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:2111](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2111)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_128_xsl_rr_64_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2111)
 
 
 <a id="method-capi_fde3e0f255b24e15"></a>
@@ -2071,7 +2085,7 @@ random\pcg_c\pcg_oneseq_128_xsl_rr_64_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_128` | — |
+| `rng` | `@struct_pcg_state_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -2091,7 +2105,7 @@ random\pcg_c\pcg_oneseq_128_xsl_rr_64_random_r(input_rng)
 
 Источник: [pcg_variants.h:2102](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2102)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_128_xsl_rr_64_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2102)
 
 
 <a id="method-capi_f3ca2055211e8cd1"></a>
@@ -2101,8 +2115,8 @@ random\pcg_c\pcg_oneseq_128_xsl_rr_64_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_128` | — |
-| `bound` | `pcg128_t` | — |
+| `rng` | `@struct_pcg_state_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `pcg128_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `pcg128_t`.
 
@@ -2122,7 +2136,7 @@ random\pcg_c\pcg_oneseq_128_xsl_rr_rr_128_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:2276](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2276)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_128_xsl_rr_rr_128_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2276)
 
 
 <a id="method-capi_de869eca00a8218c"></a>
@@ -2132,7 +2146,7 @@ random\pcg_c\pcg_oneseq_128_xsl_rr_rr_128_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_128` | — |
+| `rng` | `@struct_pcg_state_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `pcg128_t`.
 
@@ -2152,7 +2166,7 @@ random\pcg_c\pcg_oneseq_128_xsl_rr_rr_128_random_r(input_rng)
 
 Источник: [pcg_variants.h:2267](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2267)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_128_xsl_rr_rr_128_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2267)
 
 
 <a id="method-capi_e53e067c7ea173f5"></a>
@@ -2162,8 +2176,8 @@ random\pcg_c\pcg_oneseq_128_xsl_rr_rr_128_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_16` | — |
-| `delta` | `uint16_t` | — |
+| `rng` | `@struct_pcg_state_16` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `delta` | `uint16_t` | Число шагов, на которое сдвигается состояние генератора PCG. † |
 
 ```c
 inline void pcg_oneseq_16_advance_r ( struct pcg_state_16 * rng , uint16_t delta )
@@ -2181,7 +2195,7 @@ random\pcg_c\pcg_oneseq_16_advance_r(input_rng input_delta)
 
 Источник: [pcg_variants.h:462](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L462)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_16_advance_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L462)
 
 
 <a id="method-capi_97bfb1fd1d0e92c1"></a>
@@ -2191,8 +2205,8 @@ random\pcg_c\pcg_oneseq_16_advance_r(input_rng input_delta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_16` | — |
-| `bound` | `uint8_t` | — |
+| `rng` | `@struct_pcg_state_16` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint8_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -2212,7 +2226,7 @@ random\pcg_c\pcg_oneseq_16_rxs_m_8_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:1783](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1783)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_16_rxs_m_8_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1783)
 
 
 <a id="method-capi_501cd816b56f49a3"></a>
@@ -2222,7 +2236,7 @@ random\pcg_c\pcg_oneseq_16_rxs_m_8_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_16` | — |
+| `rng` | `@struct_pcg_state_16` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -2244,6 +2258,8 @@ random\pcg_c\pcg_oneseq_16_rxs_m_8_random_r(input_rng)
 
 Источник: [pcg_variants.h:1774](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1774) · [pcg_variants.h:1776](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1776)
 
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_16_rxs_m_8_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1776)
+
 
 <a id="method-capi_98df24e0a4a0672a"></a>
 ## `pcg_oneseq_16_rxs_m_xs_16_boundedrand_r`
@@ -2252,8 +2268,8 @@ random\pcg_c\pcg_oneseq_16_rxs_m_8_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_16` | — |
-| `bound` | `uint16_t` | — |
+| `rng` | `@struct_pcg_state_16` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint16_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint16_t`.
 
@@ -2273,7 +2289,7 @@ random\pcg_c\pcg_oneseq_16_rxs_m_xs_16_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:1522](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1522)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_16_rxs_m_xs_16_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1522)
 
 
 <a id="method-capi_69c1e0ffad3a33d4"></a>
@@ -2283,7 +2299,7 @@ random\pcg_c\pcg_oneseq_16_rxs_m_xs_16_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_16` | — |
+| `rng` | `@struct_pcg_state_16` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint16_t`.
 
@@ -2303,7 +2319,7 @@ random\pcg_c\pcg_oneseq_16_rxs_m_xs_16_random_r(input_rng)
 
 Источник: [pcg_variants.h:1514](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1514)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_16_rxs_m_xs_16_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1514)
 
 
 <a id="method-capi_75e3764763cf19fa"></a>
@@ -2313,8 +2329,8 @@ random\pcg_c\pcg_oneseq_16_rxs_m_xs_16_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_16` | — |
-| `initstate` | `uint16_t` | — |
+| `rng` | `@struct_pcg_state_16` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `initstate` | `uint16_t` | Начальное значение состояния генератора PCG. † |
 
 ```c
 inline void pcg_oneseq_16_srandom_r ( struct pcg_state_16 * rng , uint16_t initstate )
@@ -2332,7 +2348,7 @@ random\pcg_c\pcg_oneseq_16_srandom_r(input_rng input_initstate)
 
 Источник: [pcg_variants.h:701](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L701)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_16_srandom_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L701)
 
 
 <a id="method-capi_0560a6c6972facd6"></a>
@@ -2342,7 +2358,7 @@ random\pcg_c\pcg_oneseq_16_srandom_r(input_rng input_initstate)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_16` | — |
+| `rng` | `@struct_pcg_state_16` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 ```c
 inline void pcg_oneseq_16_step_r ( struct pcg_state_16 * rng )
@@ -2360,7 +2376,7 @@ random\pcg_c\pcg_oneseq_16_step_r(input_rng)
 
 Источник: [pcg_variants.h:456](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L456)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_16_step_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L456)
 
 
 <a id="method-capi_4edc5709be983b83"></a>
@@ -2370,8 +2386,8 @@ random\pcg_c\pcg_oneseq_16_step_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_16` | — |
-| `bound` | `uint8_t` | — |
+| `rng` | `@struct_pcg_state_16` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint8_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -2391,7 +2407,7 @@ random\pcg_c\pcg_oneseq_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:1190](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1190)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_16_xsh_rr_8_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1190)
 
 
 <a id="method-capi_2c3feb7e0607a66a"></a>
@@ -2401,7 +2417,7 @@ random\pcg_c\pcg_oneseq_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_16` | — |
+| `rng` | `@struct_pcg_state_16` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -2423,6 +2439,8 @@ random\pcg_c\pcg_oneseq_16_xsh_rr_8_random_r(input_rng)
 
 Источник: [pcg_variants.h:1181](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1181) · [pcg_variants.h:1183](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1183)
 
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_16_xsh_rr_8_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1183)
+
 
 <a id="method-capi_34f7bac947f1ce0b"></a>
 ## `pcg_oneseq_16_xsh_rs_8_boundedrand_r`
@@ -2431,8 +2449,8 @@ random\pcg_c\pcg_oneseq_16_xsh_rr_8_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_16` | — |
-| `bound` | `uint8_t` | — |
+| `rng` | `@struct_pcg_state_16` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint8_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -2452,7 +2470,7 @@ random\pcg_c\pcg_oneseq_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:879](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L879)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_16_xsh_rs_8_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L879)
 
 
 <a id="method-capi_fd3bdc617da22ae2"></a>
@@ -2462,7 +2480,7 @@ random\pcg_c\pcg_oneseq_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_16` | — |
+| `rng` | `@struct_pcg_state_16` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -2484,6 +2502,8 @@ random\pcg_c\pcg_oneseq_16_xsh_rs_8_random_r(input_rng)
 
 Источник: [pcg_variants.h:870](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L870) · [pcg_variants.h:872](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L872)
 
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_16_xsh_rs_8_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L872)
+
 
 <a id="method-capi_bb4ecf84019e8676"></a>
 ## `pcg_oneseq_32_advance_r`
@@ -2492,8 +2512,8 @@ random\pcg_c\pcg_oneseq_16_xsh_rs_8_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_32` | — |
-| `delta` | `uint32_t` | — |
+| `rng` | `@struct_pcg_state_32` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `delta` | `uint32_t` | Число шагов, на которое сдвигается состояние генератора PCG. † |
 
 ```c
 inline void pcg_oneseq_32_advance_r ( struct pcg_state_32 * rng , uint32_t delta )
@@ -2511,7 +2531,7 @@ random\pcg_c\pcg_oneseq_32_advance_r(input_rng input_delta)
 
 Источник: [pcg_variants.h:510](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L510)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_32_advance_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L510)
 
 
 <a id="method-capi_caf983b07d91275e"></a>
@@ -2521,8 +2541,8 @@ random\pcg_c\pcg_oneseq_32_advance_r(input_rng input_delta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_32` | — |
-| `bound` | `uint16_t` | — |
+| `rng` | `@struct_pcg_state_32` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint16_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint16_t`.
 
@@ -2542,7 +2562,7 @@ random\pcg_c\pcg_oneseq_32_rxs_m_16_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:1801](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1801)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_32_rxs_m_16_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1801)
 
 
 <a id="method-capi_bde30eabd2d27980"></a>
@@ -2552,7 +2572,7 @@ random\pcg_c\pcg_oneseq_32_rxs_m_16_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_32` | — |
+| `rng` | `@struct_pcg_state_32` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint16_t`.
 
@@ -2572,7 +2592,7 @@ random\pcg_c\pcg_oneseq_32_rxs_m_16_random_r(input_rng)
 
 Источник: [pcg_variants.h:1794](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1794)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_32_rxs_m_16_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1794)
 
 
 <a id="method-capi_06cb0d49ee1593be"></a>
@@ -2582,8 +2602,8 @@ random\pcg_c\pcg_oneseq_32_rxs_m_16_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_32` | — |
-| `bound` | `uint32_t` | — |
+| `rng` | `@struct_pcg_state_32` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint32_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -2603,7 +2623,7 @@ random\pcg_c\pcg_oneseq_32_rxs_m_xs_32_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:1541](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1541)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_32_rxs_m_xs_32_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1541)
 
 
 <a id="method-capi_71be1db371407af7"></a>
@@ -2613,7 +2633,7 @@ random\pcg_c\pcg_oneseq_32_rxs_m_xs_32_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_32` | — |
+| `rng` | `@struct_pcg_state_32` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -2633,7 +2653,7 @@ random\pcg_c\pcg_oneseq_32_rxs_m_xs_32_random_r(input_rng)
 
 Источник: [pcg_variants.h:1533](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1533)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_32_rxs_m_xs_32_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1533)
 
 
 <a id="method-capi_6399f7e6ea7875bd"></a>
@@ -2643,8 +2663,8 @@ random\pcg_c\pcg_oneseq_32_rxs_m_xs_32_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_32` | — |
-| `initstate` | `uint32_t` | — |
+| `rng` | `@struct_pcg_state_32` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `initstate` | `uint32_t` | Начальное значение состояния генератора PCG. † |
 
 ```c
 inline void pcg_oneseq_32_srandom_r ( struct pcg_state_32 * rng , uint32_t initstate )
@@ -2662,7 +2682,7 @@ random\pcg_c\pcg_oneseq_32_srandom_r(input_rng input_initstate)
 
 Источник: [pcg_variants.h:734](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L734)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_32_srandom_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L734)
 
 
 <a id="method-capi_40441bda36c931a8"></a>
@@ -2672,7 +2692,7 @@ random\pcg_c\pcg_oneseq_32_srandom_r(input_rng input_initstate)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_32` | — |
+| `rng` | `@struct_pcg_state_32` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 ```c
 inline void pcg_oneseq_32_step_r ( struct pcg_state_32 * rng )
@@ -2690,7 +2710,7 @@ random\pcg_c\pcg_oneseq_32_step_r(input_rng)
 
 Источник: [pcg_variants.h:504](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L504)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_32_step_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L504)
 
 
 <a id="method-capi_1ddc73ea577e45cc"></a>
@@ -2700,8 +2720,8 @@ random\pcg_c\pcg_oneseq_32_step_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_32` | — |
-| `bound` | `uint16_t` | — |
+| `rng` | `@struct_pcg_state_32` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint16_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint16_t`.
 
@@ -2721,7 +2741,7 @@ random\pcg_c\pcg_oneseq_32_xsh_rr_16_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:1208](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1208)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_32_xsh_rr_16_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1208)
 
 
 <a id="method-capi_ecbe551e0259cbd6"></a>
@@ -2731,7 +2751,7 @@ random\pcg_c\pcg_oneseq_32_xsh_rr_16_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_32` | — |
+| `rng` | `@struct_pcg_state_32` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint16_t`.
 
@@ -2751,7 +2771,7 @@ random\pcg_c\pcg_oneseq_32_xsh_rr_16_random_r(input_rng)
 
 Источник: [pcg_variants.h:1201](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1201)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_32_xsh_rr_16_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1201)
 
 
 <a id="method-capi_3f367bcec7a5febd"></a>
@@ -2761,8 +2781,8 @@ random\pcg_c\pcg_oneseq_32_xsh_rr_16_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_32` | — |
-| `bound` | `uint16_t` | — |
+| `rng` | `@struct_pcg_state_32` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint16_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint16_t`.
 
@@ -2782,7 +2802,7 @@ random\pcg_c\pcg_oneseq_32_xsh_rs_16_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:897](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L897)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_32_xsh_rs_16_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L897)
 
 
 <a id="method-capi_764b87aac1d83311"></a>
@@ -2792,7 +2812,7 @@ random\pcg_c\pcg_oneseq_32_xsh_rs_16_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_32` | — |
+| `rng` | `@struct_pcg_state_32` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint16_t`.
 
@@ -2812,7 +2832,7 @@ random\pcg_c\pcg_oneseq_32_xsh_rs_16_random_r(input_rng)
 
 Источник: [pcg_variants.h:890](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L890)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_32_xsh_rs_16_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L890)
 
 
 <a id="method-capi_96fbdbd062a37cb8"></a>
@@ -2822,8 +2842,8 @@ random\pcg_c\pcg_oneseq_32_xsh_rs_16_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_64` | — |
-| `delta` | `uint64_t` | — |
+| `rng` | `@struct_pcg_state_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `delta` | `uint64_t` | Число шагов, на которое сдвигается состояние генератора PCG. † |
 
 ```c
 inline void pcg_oneseq_64_advance_r ( struct pcg_state_64 * rng , uint64_t delta )
@@ -2841,7 +2861,7 @@ random\pcg_c\pcg_oneseq_64_advance_r(input_rng input_delta)
 
 Источник: [pcg_variants.h:558](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L558)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_64_advance_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L558)
 
 
 <a id="method-capi_94c4431a0cbfb22a"></a>
@@ -2851,8 +2871,8 @@ random\pcg_c\pcg_oneseq_64_advance_r(input_rng input_delta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_64` | — |
-| `bound` | `uint32_t` | — |
+| `rng` | `@struct_pcg_state_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint32_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -2872,7 +2892,7 @@ random\pcg_c\pcg_oneseq_64_rxs_m_32_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:1819](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1819)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_64_rxs_m_32_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1819)
 
 
 <a id="method-capi_9847527ac1a0e84e"></a>
@@ -2882,7 +2902,7 @@ random\pcg_c\pcg_oneseq_64_rxs_m_32_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_64` | — |
+| `rng` | `@struct_pcg_state_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -2902,7 +2922,7 @@ random\pcg_c\pcg_oneseq_64_rxs_m_32_random_r(input_rng)
 
 Источник: [pcg_variants.h:1812](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1812)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_64_rxs_m_32_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1812)
 
 
 <a id="method-capi_976f47f7cd46e142"></a>
@@ -2912,8 +2932,8 @@ random\pcg_c\pcg_oneseq_64_rxs_m_32_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_64` | — |
-| `bound` | `uint64_t` | — |
+| `rng` | `@struct_pcg_state_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint64_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -2933,7 +2953,7 @@ random\pcg_c\pcg_oneseq_64_rxs_m_xs_64_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:1560](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1560)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_64_rxs_m_xs_64_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1560)
 
 
 <a id="method-capi_ea996d9a1817be5d"></a>
@@ -2943,7 +2963,7 @@ random\pcg_c\pcg_oneseq_64_rxs_m_xs_64_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_64` | — |
+| `rng` | `@struct_pcg_state_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -2963,7 +2983,7 @@ random\pcg_c\pcg_oneseq_64_rxs_m_xs_64_random_r(input_rng)
 
 Источник: [pcg_variants.h:1552](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1552)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_64_rxs_m_xs_64_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1552)
 
 
 <a id="method-capi_e769c4bdb43fd285"></a>
@@ -2973,8 +2993,8 @@ random\pcg_c\pcg_oneseq_64_rxs_m_xs_64_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_64` | — |
-| `initstate` | `uint64_t` | — |
+| `rng` | `@struct_pcg_state_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `initstate` | `uint64_t` | Начальное значение состояния генератора PCG. † |
 
 ```c
 inline void pcg_oneseq_64_srandom_r ( struct pcg_state_64 * rng , uint64_t initstate )
@@ -2992,7 +3012,7 @@ random\pcg_c\pcg_oneseq_64_srandom_r(input_rng input_initstate)
 
 Источник: [pcg_variants.h:767](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L767)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_64_srandom_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L767)
 
 
 <a id="method-capi_9aab5cfec310b5c3"></a>
@@ -3002,7 +3022,7 @@ random\pcg_c\pcg_oneseq_64_srandom_r(input_rng input_initstate)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_64` | — |
+| `rng` | `@struct_pcg_state_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 ```c
 inline void pcg_oneseq_64_step_r ( struct pcg_state_64 * rng )
@@ -3020,7 +3040,7 @@ random\pcg_c\pcg_oneseq_64_step_r(input_rng)
 
 Источник: [pcg_variants.h:552](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L552)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_64_step_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L552)
 
 
 <a id="method-capi_a02c6db75b7a7d7d"></a>
@@ -3030,8 +3050,8 @@ random\pcg_c\pcg_oneseq_64_step_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_64` | — |
-| `bound` | `uint32_t` | — |
+| `rng` | `@struct_pcg_state_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint32_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -3051,7 +3071,7 @@ random\pcg_c\pcg_oneseq_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:1226](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1226)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_64_xsh_rr_32_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1226)
 
 
 <a id="method-capi_a77e639a6f13317a"></a>
@@ -3061,7 +3081,7 @@ random\pcg_c\pcg_oneseq_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_64` | — |
+| `rng` | `@struct_pcg_state_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -3081,7 +3101,7 @@ random\pcg_c\pcg_oneseq_64_xsh_rr_32_random_r(input_rng)
 
 Источник: [pcg_variants.h:1219](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1219)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_64_xsh_rr_32_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1219)
 
 
 <a id="method-capi_cdb85f61eb9afb9b"></a>
@@ -3091,8 +3111,8 @@ random\pcg_c\pcg_oneseq_64_xsh_rr_32_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_64` | — |
-| `bound` | `uint32_t` | — |
+| `rng` | `@struct_pcg_state_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint32_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -3112,7 +3132,7 @@ random\pcg_c\pcg_oneseq_64_xsh_rs_32_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:915](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L915)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_64_xsh_rs_32_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L915)
 
 
 <a id="method-capi_0da45422c6fc092c"></a>
@@ -3122,7 +3142,7 @@ random\pcg_c\pcg_oneseq_64_xsh_rs_32_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_64` | — |
+| `rng` | `@struct_pcg_state_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -3142,7 +3162,7 @@ random\pcg_c\pcg_oneseq_64_xsh_rs_32_random_r(input_rng)
 
 Источник: [pcg_variants.h:908](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L908)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_64_xsh_rs_32_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L908)
 
 
 <a id="method-capi_8f02453f3820eabd"></a>
@@ -3152,8 +3172,8 @@ random\pcg_c\pcg_oneseq_64_xsh_rs_32_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_64` | — |
-| `bound` | `uint32_t` | — |
+| `rng` | `@struct_pcg_state_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint32_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -3173,7 +3193,7 @@ random\pcg_c\pcg_oneseq_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:2090](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2090)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_64_xsl_rr_32_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2090)
 
 
 <a id="method-capi_0f87796dc209ed7c"></a>
@@ -3183,7 +3203,7 @@ random\pcg_c\pcg_oneseq_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_64` | — |
+| `rng` | `@struct_pcg_state_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -3205,6 +3225,8 @@ random\pcg_c\pcg_oneseq_64_xsl_rr_32_random_r(input_rng)
 
 Источник: [pcg_variants.h:2081](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2081) · [pcg_variants.h:2083](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2083)
 
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_64_xsl_rr_32_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2083)
+
 
 <a id="method-capi_90e6cf3d9c7d4335"></a>
 ## `pcg_oneseq_64_xsl_rr_rr_64_boundedrand_r`
@@ -3213,8 +3235,8 @@ random\pcg_c\pcg_oneseq_64_xsl_rr_32_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_64` | — |
-| `bound` | `uint64_t` | — |
+| `rng` | `@struct_pcg_state_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint64_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -3234,7 +3256,7 @@ random\pcg_c\pcg_oneseq_64_xsl_rr_rr_64_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:2255](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2255)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_64_xsl_rr_rr_64_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2255)
 
 
 <a id="method-capi_77a2737c374e2d80"></a>
@@ -3244,7 +3266,7 @@ random\pcg_c\pcg_oneseq_64_xsl_rr_rr_64_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_64` | — |
+| `rng` | `@struct_pcg_state_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -3266,6 +3288,8 @@ random\pcg_c\pcg_oneseq_64_xsl_rr_rr_64_random_r(input_rng)
 
 Источник: [pcg_variants.h:2245](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2245) · [pcg_variants.h:2247](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2247)
 
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_64_xsl_rr_rr_64_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2247)
+
 
 <a id="method-capi_12f80f2164a8f7ef"></a>
 ## `pcg_oneseq_8_advance_r`
@@ -3274,8 +3298,8 @@ random\pcg_c\pcg_oneseq_64_xsl_rr_rr_64_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_8` | — |
-| `delta` | `uint8_t` | — |
+| `rng` | `@struct_pcg_state_8` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `delta` | `uint8_t` | Число шагов, на которое сдвигается состояние генератора PCG. † |
 
 ```c
 inline void pcg_oneseq_8_advance_r ( struct pcg_state_8 * rng , uint8_t delta )
@@ -3293,7 +3317,7 @@ random\pcg_c\pcg_oneseq_8_advance_r(input_rng input_delta)
 
 Источник: [pcg_variants.h:415](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L415)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_8_advance_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L415)
 
 
 <a id="method-capi_b9573cac2996157a"></a>
@@ -3303,8 +3327,8 @@ random\pcg_c\pcg_oneseq_8_advance_r(input_rng input_delta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_8` | — |
-| `bound` | `uint8_t` | — |
+| `rng` | `@struct_pcg_state_8` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint8_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -3324,7 +3348,7 @@ random\pcg_c\pcg_oneseq_8_rxs_m_xs_8_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:1503](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1503)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_8_rxs_m_xs_8_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1503)
 
 
 <a id="method-capi_b2c1e9fde94e9d79"></a>
@@ -3334,7 +3358,7 @@ random\pcg_c\pcg_oneseq_8_rxs_m_xs_8_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_8` | — |
+| `rng` | `@struct_pcg_state_8` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -3356,6 +3380,8 @@ random\pcg_c\pcg_oneseq_8_rxs_m_xs_8_random_r(input_rng)
 
 Источник: [pcg_variants.h:1492](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1492) · [pcg_variants.h:1496](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1496)
 
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_8_rxs_m_xs_8_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1496)
+
 
 <a id="method-capi_93920cefc66320a8"></a>
 ## `pcg_oneseq_8_srandom_r`
@@ -3364,8 +3390,8 @@ random\pcg_c\pcg_oneseq_8_rxs_m_xs_8_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_8` | — |
-| `initstate` | `uint8_t` | — |
+| `rng` | `@struct_pcg_state_8` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `initstate` | `uint8_t` | Начальное значение состояния генератора PCG. † |
 
 ```c
 inline void pcg_oneseq_8_srandom_r ( struct pcg_state_8 * rng , uint8_t initstate )
@@ -3385,6 +3411,8 @@ random\pcg_c\pcg_oneseq_8_srandom_r(input_rng input_initstate)
 
 Источник: [pcg_variants.h:665](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L665) · [pcg_variants.h:670](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L670)
 
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_8_srandom_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L670)
+
 
 <a id="method-capi_6f62801bec8a7cc0"></a>
 ## `pcg_oneseq_8_step_r`
@@ -3393,7 +3421,7 @@ random\pcg_c\pcg_oneseq_8_srandom_r(input_rng input_initstate)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_8` | — |
+| `rng` | `@struct_pcg_state_8` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 ```c
 inline void pcg_oneseq_8_step_r ( struct pcg_state_8 * rng )
@@ -3413,6 +3441,8 @@ random\pcg_c\pcg_oneseq_8_step_r(input_rng)
 
 Источник: [pcg_variants.h:404](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L404) · [pcg_variants.h:409](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L409)
 
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_oneseq_8_step_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L409)
+
 
 <a id="method-capi_18c52caf12dae04a"></a>
 ## `pcg_output_rxs_m_128_64`
@@ -3421,7 +3451,7 @@ random\pcg_c\pcg_oneseq_8_step_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `pcg128_t` | — |
+| `state` | `pcg128_t` | Значение состояния PCG, преобразуемое функцией вывода или перехода. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -3441,7 +3471,7 @@ random\pcg_c\pcg_output_rxs_m_128_64(input_state)
 
 Источник: [pcg_variants.h:225](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L225)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_output_rxs_m_128_64](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L225)
 
 
 <a id="method-capi_91cf6ca547688e22"></a>
@@ -3451,7 +3481,7 @@ random\pcg_c\pcg_output_rxs_m_128_64(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `uint16_t` | — |
+| `state` | `uint16_t` | Значение состояния PCG, преобразуемое функцией вывода или перехода. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -3473,6 +3503,8 @@ random\pcg_c\pcg_output_rxs_m_16_8(input_state)
 
 Источник: [pcg_variants.h:206](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L206) · [pcg_variants.h:208](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L208)
 
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_output_rxs_m_16_8](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L208)
+
 
 <a id="method-capi_7100709028e7f878"></a>
 ## `pcg_output_rxs_m_32_16`
@@ -3481,7 +3513,7 @@ random\pcg_c\pcg_output_rxs_m_16_8(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `uint32_t` | — |
+| `state` | `uint32_t` | Значение состояния PCG, преобразуемое функцией вывода или перехода. † |
 
 **Тип результата LMX:** `uint16_t`.
 
@@ -3501,7 +3533,7 @@ random\pcg_c\pcg_output_rxs_m_32_16(input_state)
 
 Источник: [pcg_variants.h:213](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L213)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_output_rxs_m_32_16](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L213)
 
 
 <a id="method-capi_c37a96102b2e7d45"></a>
@@ -3511,7 +3543,7 @@ random\pcg_c\pcg_output_rxs_m_32_16(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `uint64_t` | — |
+| `state` | `uint64_t` | Значение состояния PCG, преобразуемое функцией вывода или перехода. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -3531,7 +3563,7 @@ random\pcg_c\pcg_output_rxs_m_64_32(input_state)
 
 Источник: [pcg_variants.h:218](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L218)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_output_rxs_m_64_32](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L218)
 
 
 <a id="method-capi_76431fc0c0fa7b9e"></a>
@@ -3541,7 +3573,7 @@ random\pcg_c\pcg_output_rxs_m_64_32(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `pcg128_t` | — |
+| `state` | `pcg128_t` | Значение состояния PCG, преобразуемое функцией вывода или перехода. † |
 
 **Тип результата LMX:** `pcg128_t`.
 
@@ -3561,7 +3593,7 @@ random\pcg_c\pcg_output_rxs_m_xs_128_128(input_state)
 
 Источник: [pcg_variants.h:196](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L196)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_output_rxs_m_xs_128_128](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L196)
 
 
 <a id="method-capi_9ededd30c47967fe"></a>
@@ -3571,7 +3603,7 @@ random\pcg_c\pcg_output_rxs_m_xs_128_128(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `uint16_t` | — |
+| `state` | `uint16_t` | Значение состояния PCG, преобразуемое функцией вывода или перехода. † |
 
 **Тип результата LMX:** `uint16_t`.
 
@@ -3591,7 +3623,7 @@ random\pcg_c\pcg_output_rxs_m_xs_16_16(input_state)
 
 Источник: [pcg_variants.h:176](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L176)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_output_rxs_m_xs_16_16](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L176)
 
 
 <a id="method-capi_29228789d5154372"></a>
@@ -3601,7 +3633,7 @@ random\pcg_c\pcg_output_rxs_m_xs_16_16(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `uint32_t` | — |
+| `state` | `uint32_t` | Значение состояния PCG, преобразуемое функцией вывода или перехода. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -3621,7 +3653,7 @@ random\pcg_c\pcg_output_rxs_m_xs_32_32(input_state)
 
 Источник: [pcg_variants.h:182](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L182)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_output_rxs_m_xs_32_32](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L182)
 
 
 <a id="method-capi_f3bd9cf6d602ee7f"></a>
@@ -3631,7 +3663,7 @@ random\pcg_c\pcg_output_rxs_m_xs_32_32(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `uint64_t` | — |
+| `state` | `uint64_t` | Значение состояния PCG, преобразуемое функцией вывода или перехода. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -3651,7 +3683,7 @@ random\pcg_c\pcg_output_rxs_m_xs_64_64(input_state)
 
 Источник: [pcg_variants.h:188](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L188)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_output_rxs_m_xs_64_64](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L188)
 
 
 <a id="method-capi_cbf4b3b1f4a1a21c"></a>
@@ -3661,7 +3693,7 @@ random\pcg_c\pcg_output_rxs_m_xs_64_64(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `uint8_t` | — |
+| `state` | `uint8_t` | Значение состояния PCG, преобразуемое функцией вывода или перехода. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -3683,6 +3715,8 @@ random\pcg_c\pcg_output_rxs_m_xs_8_8(input_state)
 
 Источник: [pcg_variants.h:168](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L168) · [pcg_variants.h:170](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L170)
 
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_output_rxs_m_xs_8_8](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L170)
+
 
 <a id="method-capi_626247e930ffe1e3"></a>
 ## `pcg_output_xsh_rr_128_64`
@@ -3691,7 +3725,7 @@ random\pcg_c\pcg_output_rxs_m_xs_8_8(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `pcg128_t` | — |
+| `state` | `pcg128_t` | Значение состояния PCG, преобразуемое функцией вывода или перехода. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -3711,7 +3745,7 @@ random\pcg_c\pcg_output_xsh_rr_128_64(input_state)
 
 Источник: [pcg_variants.h:162](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L162)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_output_xsh_rr_128_64](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L162)
 
 
 <a id="method-capi_8b03f2d50c489aff"></a>
@@ -3721,7 +3755,7 @@ random\pcg_c\pcg_output_xsh_rr_128_64(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `uint16_t` | — |
+| `state` | `uint16_t` | Значение состояния PCG, преобразуемое функцией вывода или перехода. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -3743,6 +3777,8 @@ random\pcg_c\pcg_output_xsh_rr_16_8(input_state)
 
 Источник: [pcg_variants.h:144](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L144) · [pcg_variants.h:146](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L146)
 
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_output_xsh_rr_16_8](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L146)
+
 
 <a id="method-capi_3db0da1708211245"></a>
 ## `pcg_output_xsh_rr_32_16`
@@ -3751,7 +3787,7 @@ random\pcg_c\pcg_output_xsh_rr_16_8(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `uint32_t` | — |
+| `state` | `uint32_t` | Значение состояния PCG, преобразуемое функцией вывода или перехода. † |
 
 **Тип результата LMX:** `uint16_t`.
 
@@ -3771,7 +3807,7 @@ random\pcg_c\pcg_output_xsh_rr_32_16(input_state)
 
 Источник: [pcg_variants.h:151](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L151)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_output_xsh_rr_32_16](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L151)
 
 
 <a id="method-capi_08b3bd63c21be8b8"></a>
@@ -3781,7 +3817,7 @@ random\pcg_c\pcg_output_xsh_rr_32_16(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `uint64_t` | — |
+| `state` | `uint64_t` | Значение состояния PCG, преобразуемое функцией вывода или перехода. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -3801,7 +3837,7 @@ random\pcg_c\pcg_output_xsh_rr_64_32(input_state)
 
 Источник: [pcg_variants.h:156](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L156)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_output_xsh_rr_64_32](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L156)
 
 
 <a id="method-capi_939e7300341cad1b"></a>
@@ -3811,7 +3847,7 @@ random\pcg_c\pcg_output_xsh_rr_64_32(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `pcg128_t` | — |
+| `state` | `pcg128_t` | Значение состояния PCG, преобразуемое функцией вывода или перехода. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -3831,7 +3867,7 @@ random\pcg_c\pcg_output_xsh_rs_128_64(input_state)
 
 Источник: [pcg_variants.h:138](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L138)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_output_xsh_rs_128_64](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L138)
 
 
 <a id="method-capi_da6e315c62fef63b"></a>
@@ -3841,7 +3877,7 @@ random\pcg_c\pcg_output_xsh_rs_128_64(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `uint16_t` | — |
+| `state` | `uint16_t` | Значение состояния PCG, преобразуемое функцией вывода или перехода. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -3863,6 +3899,8 @@ random\pcg_c\pcg_output_xsh_rs_16_8(input_state)
 
 Источник: [pcg_variants.h:119](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L119) · [pcg_variants.h:121](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L121)
 
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_output_xsh_rs_16_8](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L121)
+
 
 <a id="method-capi_defddfcd18dc2c4f"></a>
 ## `pcg_output_xsh_rs_32_16`
@@ -3871,7 +3909,7 @@ random\pcg_c\pcg_output_xsh_rs_16_8(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `uint32_t` | — |
+| `state` | `uint32_t` | Значение состояния PCG, преобразуемое функцией вывода или перехода. † |
 
 **Тип результата LMX:** `uint16_t`.
 
@@ -3891,7 +3929,7 @@ random\pcg_c\pcg_output_xsh_rs_32_16(input_state)
 
 Источник: [pcg_variants.h:126](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L126)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_output_xsh_rs_32_16](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L126)
 
 
 <a id="method-capi_db76e632941d62d6"></a>
@@ -3901,7 +3939,7 @@ random\pcg_c\pcg_output_xsh_rs_32_16(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `uint64_t` | — |
+| `state` | `uint64_t` | Значение состояния PCG, преобразуемое функцией вывода или перехода. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -3921,7 +3959,7 @@ random\pcg_c\pcg_output_xsh_rs_64_32(input_state)
 
 Источник: [pcg_variants.h:131](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L131)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_output_xsh_rs_64_32](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L131)
 
 
 <a id="method-capi_e2eb4f9fe839ea5a"></a>
@@ -3931,7 +3969,7 @@ random\pcg_c\pcg_output_xsh_rs_64_32(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `pcg128_t` | — |
+| `state` | `pcg128_t` | Значение состояния PCG, преобразуемое функцией вывода или перехода. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -3951,7 +3989,7 @@ random\pcg_c\pcg_output_xsl_rr_128_64(input_state)
 
 Источник: [pcg_variants.h:243](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L243)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_output_xsl_rr_128_64](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L243)
 
 
 <a id="method-capi_465cc051c3a7faf9"></a>
@@ -3961,7 +3999,7 @@ random\pcg_c\pcg_output_xsl_rr_128_64(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `uint64_t` | — |
+| `state` | `uint64_t` | Значение состояния PCG, преобразуемое функцией вывода или перехода. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -3983,6 +4021,8 @@ random\pcg_c\pcg_output_xsl_rr_64_32(input_state)
 
 Источник: [pcg_variants.h:234](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L234) · [pcg_variants.h:236](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L236)
 
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_output_xsl_rr_64_32](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L236)
+
 
 <a id="method-capi_df650bdff5ac8312"></a>
 ## `pcg_output_xsl_rr_rr_128_128`
@@ -3991,7 +4031,7 @@ random\pcg_c\pcg_output_xsl_rr_64_32(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `pcg128_t` | — |
+| `state` | `pcg128_t` | Значение состояния PCG, преобразуемое функцией вывода или перехода. † |
 
 **Тип результата LMX:** `pcg128_t`.
 
@@ -4011,7 +4051,7 @@ random\pcg_c\pcg_output_xsl_rr_rr_128_128(input_state)
 
 Источник: [pcg_variants.h:264](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L264)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_output_xsl_rr_rr_128_128](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L264)
 
 
 <a id="method-capi_26d668aa85cf7482"></a>
@@ -4021,7 +4061,7 @@ random\pcg_c\pcg_output_xsl_rr_rr_128_128(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `uint64_t` | — |
+| `state` | `uint64_t` | Значение состояния PCG, преобразуемое функцией вывода или перехода. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -4043,6 +4083,8 @@ random\pcg_c\pcg_output_xsl_rr_rr_64_64(input_state)
 
 Источник: [pcg_variants.h:250](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L250) · [pcg_variants.h:252](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L252)
 
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_output_xsl_rr_rr_64_64](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L252)
+
 
 <a id="method-capi_9c57dc7331564dea"></a>
 ## `pcg_rotr_128`
@@ -4052,7 +4094,7 @@ random\pcg_c\pcg_output_xsl_rr_rr_64_64(input_state)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `value` | `pcg128_t` | — |
-| `rot` | `uint` | — |
+| `rot` | `uint` | Число битовых позиций вращения в перестановке вывода PCG. † |
 
 **Тип результата LMX:** `pcg128_t`.
 
@@ -4072,7 +4114,7 @@ random\pcg_c\pcg_rotr_128(input_value input_rot)
 
 Источник: [pcg_variants.h:109](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L109)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_rotr_128](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L109)
 
 
 <a id="method-capi_62d6371796764174"></a>
@@ -4083,7 +4125,7 @@ random\pcg_c\pcg_rotr_128(input_value input_rot)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `value` | `uint16_t` | — |
-| `rot` | `uint` | — |
+| `rot` | `uint` | Число битовых позиций вращения в перестановке вывода PCG. † |
 
 **Тип результата LMX:** `uint16_t`.
 
@@ -4103,7 +4145,7 @@ random\pcg_c\pcg_rotr_16(input_value input_rot)
 
 Источник: [pcg_variants.h:76](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L76)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_rotr_16](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L76)
 
 
 <a id="method-capi_4f29a9cd2f2ca546"></a>
@@ -4114,7 +4156,7 @@ random\pcg_c\pcg_rotr_16(input_value input_rot)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `value` | `uint32_t` | — |
-| `rot` | `uint` | — |
+| `rot` | `uint` | Число битовых позиций вращения в перестановке вывода PCG. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -4134,7 +4176,7 @@ random\pcg_c\pcg_rotr_32(input_value input_rot)
 
 Источник: [pcg_variants.h:86](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L86)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_rotr_32](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L86)
 
 
 <a id="method-capi_7249e14e362ba561"></a>
@@ -4145,7 +4187,7 @@ random\pcg_c\pcg_rotr_32(input_value input_rot)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `value` | `uint64_t` | — |
-| `rot` | `uint` | — |
+| `rot` | `uint` | Число битовых позиций вращения в перестановке вывода PCG. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -4165,7 +4207,7 @@ random\pcg_c\pcg_rotr_64(input_value input_rot)
 
 Источник: [pcg_variants.h:96](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L96)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_rotr_64](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L96)
 
 
 <a id="method-capi_4f1b77aa4f1093d9"></a>
@@ -4176,7 +4218,7 @@ random\pcg_c\pcg_rotr_64(input_value input_rot)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `value` | `uint8_t` | — |
-| `rot` | `uint` | — |
+| `rot` | `uint` | Число битовых позиций вращения в перестановке вывода PCG. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -4198,6 +4240,8 @@ random\pcg_c\pcg_rotr_8(input_value input_rot)
 
 Источник: [pcg_variants.h:58](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L58) · [pcg_variants.h:62](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L62)
 
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_rotr_8](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L62)
+
 
 <a id="method-capi_fb6f0fc357e43c28"></a>
 ## `pcg_setseq_128_advance_r`
@@ -4206,8 +4250,8 @@ random\pcg_c\pcg_rotr_8(input_value input_rot)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_128` | — |
-| `delta` | `pcg128_t` | — |
+| `rng` | `@struct_pcg_state_setseq_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `delta` | `pcg128_t` | Число шагов, на которое сдвигается состояние генератора PCG. † |
 
 ```c
 inline void pcg_setseq_128_advance_r ( struct pcg_state_setseq_128 * rng , pcg128_t delta )
@@ -4225,7 +4269,7 @@ random\pcg_c\pcg_setseq_128_advance_r(input_rng input_delta)
 
 Источник: [pcg_variants.h:657](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L657)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_128_advance_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L657)
 
 
 <a id="method-capi_1074f7f1a48f2ea6"></a>
@@ -4235,8 +4279,8 @@ random\pcg_c\pcg_setseq_128_advance_r(input_rng input_delta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_128` | — |
-| `bound` | `uint64_t` | — |
+| `rng` | `@struct_pcg_state_setseq_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint64_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -4256,7 +4300,7 @@ random\pcg_c\pcg_setseq_128_rxs_m_64_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:1994](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1994)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_128_rxs_m_64_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1994)
 
 
 <a id="method-capi_1e3ad047327b06f9"></a>
@@ -4266,7 +4310,7 @@ random\pcg_c\pcg_setseq_128_rxs_m_64_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_128` | — |
+| `rng` | `@struct_pcg_state_setseq_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -4286,7 +4330,7 @@ random\pcg_c\pcg_setseq_128_rxs_m_64_random_r(input_rng)
 
 Источник: [pcg_variants.h:1985](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1985)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_128_rxs_m_64_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1985)
 
 
 <a id="method-capi_36fe166bf0766b61"></a>
@@ -4296,8 +4340,8 @@ random\pcg_c\pcg_setseq_128_rxs_m_64_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_128` | — |
-| `bound` | `pcg128_t` | — |
+| `rng` | `@struct_pcg_state_setseq_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `pcg128_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `pcg128_t`.
 
@@ -4317,7 +4361,7 @@ random\pcg_c\pcg_setseq_128_rxs_m_xs_128_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:1762](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1762)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_128_rxs_m_xs_128_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1762)
 
 
 <a id="method-capi_d6593826ea017c60"></a>
@@ -4327,7 +4371,7 @@ random\pcg_c\pcg_setseq_128_rxs_m_xs_128_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_128` | — |
+| `rng` | `@struct_pcg_state_setseq_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `pcg128_t`.
 
@@ -4347,7 +4391,7 @@ random\pcg_c\pcg_setseq_128_rxs_m_xs_128_random_r(input_rng)
 
 Источник: [pcg_variants.h:1753](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1753)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_128_rxs_m_xs_128_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1753)
 
 
 <a id="method-capi_4345d1718715cb60"></a>
@@ -4357,9 +4401,9 @@ random\pcg_c\pcg_setseq_128_rxs_m_xs_128_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_128` | — |
-| `initstate` | `pcg128_t` | — |
-| `initseq` | `pcg128_t` | — |
+| `rng` | `@struct_pcg_state_setseq_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `initstate` | `pcg128_t` | Начальное значение состояния генератора PCG. † |
+| `initseq` | `pcg128_t` | Начальный выбор последовательности генератора PCG. † |
 
 ```c
 inline void pcg_setseq_128_srandom_r ( struct pcg_state_setseq_128 * rng , pcg128_t initstate , pcg128_t initseq )
@@ -4377,7 +4421,7 @@ random\pcg_c\pcg_setseq_128_srandom_r(input_rng input_initstate input_initseq)
 
 Источник: [pcg_variants.h:830](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L830)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_128_srandom_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L830)
 
 
 <a id="method-capi_386edb8b2808683a"></a>
@@ -4387,7 +4431,7 @@ random\pcg_c\pcg_setseq_128_srandom_r(input_rng input_initstate input_initseq)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_128` | — |
+| `rng` | `@struct_pcg_state_setseq_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 ```c
 inline void pcg_setseq_128_step_r ( struct pcg_state_setseq_128 * rng )
@@ -4405,7 +4449,7 @@ random\pcg_c\pcg_setseq_128_step_r(input_rng)
 
 Источник: [pcg_variants.h:650](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L650)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_128_step_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L650)
 
 
 <a id="method-capi_44af70dac4e90a67"></a>
@@ -4415,8 +4459,8 @@ random\pcg_c\pcg_setseq_128_step_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_128` | — |
-| `bound` | `uint64_t` | — |
+| `rng` | `@struct_pcg_state_setseq_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint64_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -4436,7 +4480,7 @@ random\pcg_c\pcg_setseq_128_xsh_rr_64_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:1405](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1405)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_128_xsh_rr_64_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1405)
 
 
 <a id="method-capi_d9da785e03a8d3d0"></a>
@@ -4446,7 +4490,7 @@ random\pcg_c\pcg_setseq_128_xsh_rr_64_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_128` | — |
+| `rng` | `@struct_pcg_state_setseq_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -4466,7 +4510,7 @@ random\pcg_c\pcg_setseq_128_xsh_rr_64_random_r(input_rng)
 
 Источник: [pcg_variants.h:1396](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1396)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_128_xsh_rr_64_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1396)
 
 
 <a id="method-capi_7310bb1a8058bac8"></a>
@@ -4476,8 +4520,8 @@ random\pcg_c\pcg_setseq_128_xsh_rr_64_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_128` | — |
-| `bound` | `uint64_t` | — |
+| `rng` | `@struct_pcg_state_setseq_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint64_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -4497,7 +4541,7 @@ random\pcg_c\pcg_setseq_128_xsh_rs_64_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:1094](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1094)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_128_xsh_rs_64_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1094)
 
 
 <a id="method-capi_7bb626169480575f"></a>
@@ -4507,7 +4551,7 @@ random\pcg_c\pcg_setseq_128_xsh_rs_64_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_128` | — |
+| `rng` | `@struct_pcg_state_setseq_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -4527,7 +4571,7 @@ random\pcg_c\pcg_setseq_128_xsh_rs_64_random_r(input_rng)
 
 Источник: [pcg_variants.h:1085](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1085)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_128_xsh_rs_64_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1085)
 
 
 <a id="method-capi_c58a2a71bd63f583"></a>
@@ -4537,8 +4581,8 @@ random\pcg_c\pcg_setseq_128_xsh_rs_64_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_128` | — |
-| `bound` | `uint64_t` | — |
+| `rng` | `@struct_pcg_state_setseq_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint64_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -4558,7 +4602,7 @@ random\pcg_c\pcg_setseq_128_xsl_rr_64_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:2194](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2194)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_128_xsl_rr_64_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2194)
 
 
 <a id="method-capi_c7a03c1ec5b081a6"></a>
@@ -4568,7 +4612,7 @@ random\pcg_c\pcg_setseq_128_xsl_rr_64_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_128` | — |
+| `rng` | `@struct_pcg_state_setseq_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -4588,7 +4632,7 @@ random\pcg_c\pcg_setseq_128_xsl_rr_64_random_r(input_rng)
 
 Источник: [pcg_variants.h:2185](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2185)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_128_xsl_rr_64_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2185)
 
 
 <a id="method-capi_a7f1ebc8b6bea40a"></a>
@@ -4598,8 +4642,8 @@ random\pcg_c\pcg_setseq_128_xsl_rr_64_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_128` | — |
-| `bound` | `pcg128_t` | — |
+| `rng` | `@struct_pcg_state_setseq_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `pcg128_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `pcg128_t`.
 
@@ -4619,7 +4663,7 @@ random\pcg_c\pcg_setseq_128_xsl_rr_rr_128_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:2360](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2360)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_128_xsl_rr_rr_128_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2360)
 
 
 <a id="method-capi_1ce9daa6b8d090b5"></a>
@@ -4629,7 +4673,7 @@ random\pcg_c\pcg_setseq_128_xsl_rr_rr_128_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_128` | — |
+| `rng` | `@struct_pcg_state_setseq_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `pcg128_t`.
 
@@ -4649,7 +4693,7 @@ random\pcg_c\pcg_setseq_128_xsl_rr_rr_128_random_r(input_rng)
 
 Источник: [pcg_variants.h:2351](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2351)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_128_xsl_rr_rr_128_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2351)
 
 
 <a id="method-capi_f3b806ff95a1aed8"></a>
@@ -4659,8 +4703,8 @@ random\pcg_c\pcg_setseq_128_xsl_rr_rr_128_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_16` | — |
-| `delta` | `uint16_t` | — |
+| `rng` | `@struct_pcg_state_setseq_16` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `delta` | `uint16_t` | Число шагов, на которое сдвигается состояние генератора PCG. † |
 
 ```c
 inline void pcg_setseq_16_advance_r ( struct pcg_state_setseq_16 * rng , uint16_t delta )
@@ -4678,7 +4722,7 @@ random\pcg_c\pcg_setseq_16_advance_r(input_rng input_delta)
 
 Источник: [pcg_variants.h:497](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L497)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_16_advance_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L497)
 
 
 <a id="method-capi_0f74905c382ddc8b"></a>
@@ -4688,8 +4732,8 @@ random\pcg_c\pcg_setseq_16_advance_r(input_rng input_delta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_16` | — |
-| `bound` | `uint8_t` | — |
+| `rng` | `@struct_pcg_state_setseq_16` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint8_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -4709,7 +4753,7 @@ random\pcg_c\pcg_setseq_16_rxs_m_8_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:1934](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1934)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_16_rxs_m_8_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1934)
 
 
 <a id="method-capi_db8d67e833c630e5"></a>
@@ -4719,7 +4763,7 @@ random\pcg_c\pcg_setseq_16_rxs_m_8_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_16` | — |
+| `rng` | `@struct_pcg_state_setseq_16` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -4739,7 +4783,7 @@ random\pcg_c\pcg_setseq_16_rxs_m_8_random_r(input_rng)
 
 Источник: [pcg_variants.h:1926](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1926)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_16_rxs_m_8_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1926)
 
 
 <a id="method-capi_3cc90009c1248fae"></a>
@@ -4749,8 +4793,8 @@ random\pcg_c\pcg_setseq_16_rxs_m_8_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_16` | — |
-| `bound` | `uint16_t` | — |
+| `rng` | `@struct_pcg_state_setseq_16` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint16_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint16_t`.
 
@@ -4770,7 +4814,7 @@ random\pcg_c\pcg_setseq_16_rxs_m_xs_16_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:1700](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1700)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_16_rxs_m_xs_16_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1700)
 
 
 <a id="method-capi_9917aa21848abd92"></a>
@@ -4780,7 +4824,7 @@ random\pcg_c\pcg_setseq_16_rxs_m_xs_16_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_16` | — |
+| `rng` | `@struct_pcg_state_setseq_16` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint16_t`.
 
@@ -4800,7 +4844,7 @@ random\pcg_c\pcg_setseq_16_rxs_m_xs_16_random_r(input_rng)
 
 Источник: [pcg_variants.h:1692](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1692)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_16_rxs_m_xs_16_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1692)
 
 
 <a id="method-capi_9666adc5c84cba8f"></a>
@@ -4810,9 +4854,9 @@ random\pcg_c\pcg_setseq_16_rxs_m_xs_16_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_16` | — |
-| `initstate` | `uint16_t` | — |
-| `initseq` | `uint16_t` | — |
+| `rng` | `@struct_pcg_state_setseq_16` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `initstate` | `uint16_t` | Начальное значение состояния генератора PCG. † |
+| `initseq` | `uint16_t` | Начальный выбор последовательности генератора PCG. † |
 
 ```c
 inline void pcg_setseq_16_srandom_r ( struct pcg_state_setseq_16 * rng , uint16_t initstate , uint16_t initseq )
@@ -4830,7 +4874,7 @@ random\pcg_c\pcg_setseq_16_srandom_r(input_rng input_initstate input_initseq)
 
 Источник: [pcg_variants.h:724](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L724)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_16_srandom_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L724)
 
 
 <a id="method-capi_2dbdcb9375b0cf96"></a>
@@ -4840,7 +4884,7 @@ random\pcg_c\pcg_setseq_16_srandom_r(input_rng input_initstate input_initseq)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_16` | — |
+| `rng` | `@struct_pcg_state_setseq_16` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 ```c
 inline void pcg_setseq_16_step_r ( struct pcg_state_setseq_16 * rng )
@@ -4858,7 +4902,7 @@ random\pcg_c\pcg_setseq_16_step_r(input_rng)
 
 Источник: [pcg_variants.h:492](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L492)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_16_step_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L492)
 
 
 <a id="method-capi_d8c302c078c50d78"></a>
@@ -4868,8 +4912,8 @@ random\pcg_c\pcg_setseq_16_step_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_16` | — |
-| `bound` | `uint8_t` | — |
+| `rng` | `@struct_pcg_state_setseq_16` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint8_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -4889,7 +4933,7 @@ random\pcg_c\pcg_setseq_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:1343](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1343)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_16_xsh_rr_8_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1343)
 
 
 <a id="method-capi_36c6e3955e48cd84"></a>
@@ -4899,7 +4943,7 @@ random\pcg_c\pcg_setseq_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_16` | — |
+| `rng` | `@struct_pcg_state_setseq_16` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -4919,7 +4963,7 @@ random\pcg_c\pcg_setseq_16_xsh_rr_8_random_r(input_rng)
 
 Источник: [pcg_variants.h:1335](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1335)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_16_xsh_rr_8_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1335)
 
 
 <a id="method-capi_1115b67dc4f4daf6"></a>
@@ -4929,8 +4973,8 @@ random\pcg_c\pcg_setseq_16_xsh_rr_8_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_16` | — |
-| `bound` | `uint8_t` | — |
+| `rng` | `@struct_pcg_state_setseq_16` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint8_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -4950,7 +4994,7 @@ random\pcg_c\pcg_setseq_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:1032](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1032)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_16_xsh_rs_8_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1032)
 
 
 <a id="method-capi_828aa695ecd56059"></a>
@@ -4960,7 +5004,7 @@ random\pcg_c\pcg_setseq_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_16` | — |
+| `rng` | `@struct_pcg_state_setseq_16` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -4980,7 +5024,7 @@ random\pcg_c\pcg_setseq_16_xsh_rs_8_random_r(input_rng)
 
 Источник: [pcg_variants.h:1024](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1024)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_16_xsh_rs_8_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1024)
 
 
 <a id="method-capi_f6815fc60ccf204c"></a>
@@ -4990,8 +5034,8 @@ random\pcg_c\pcg_setseq_16_xsh_rs_8_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_32` | — |
-| `delta` | `uint32_t` | — |
+| `rng` | `@struct_pcg_state_setseq_32` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `delta` | `uint32_t` | Число шагов, на которое сдвигается состояние генератора PCG. † |
 
 ```c
 inline void pcg_setseq_32_advance_r ( struct pcg_state_setseq_32 * rng , uint32_t delta )
@@ -5009,7 +5053,7 @@ random\pcg_c\pcg_setseq_32_advance_r(input_rng input_delta)
 
 Источник: [pcg_variants.h:545](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L545)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_32_advance_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L545)
 
 
 <a id="method-capi_0977ea334dbdc8bf"></a>
@@ -5019,8 +5063,8 @@ random\pcg_c\pcg_setseq_32_advance_r(input_rng input_delta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_32` | — |
-| `bound` | `uint16_t` | — |
+| `rng` | `@struct_pcg_state_setseq_32` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint16_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint16_t`.
 
@@ -5040,7 +5084,7 @@ random\pcg_c\pcg_setseq_32_rxs_m_16_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:1953](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1953)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_32_rxs_m_16_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1953)
 
 
 <a id="method-capi_1aae5abebec41f39"></a>
@@ -5050,7 +5094,7 @@ random\pcg_c\pcg_setseq_32_rxs_m_16_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_32` | — |
+| `rng` | `@struct_pcg_state_setseq_32` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint16_t`.
 
@@ -5070,7 +5114,7 @@ random\pcg_c\pcg_setseq_32_rxs_m_16_random_r(input_rng)
 
 Источник: [pcg_variants.h:1945](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1945)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_32_rxs_m_16_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1945)
 
 
 <a id="method-capi_e60e5e0bff393dff"></a>
@@ -5080,8 +5124,8 @@ random\pcg_c\pcg_setseq_32_rxs_m_16_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_32` | — |
-| `bound` | `uint32_t` | — |
+| `rng` | `@struct_pcg_state_setseq_32` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint32_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -5101,7 +5145,7 @@ random\pcg_c\pcg_setseq_32_rxs_m_xs_32_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:1720](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1720)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_32_rxs_m_xs_32_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1720)
 
 
 <a id="method-capi_f8b5b23420d6496a"></a>
@@ -5111,7 +5155,7 @@ random\pcg_c\pcg_setseq_32_rxs_m_xs_32_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_32` | — |
+| `rng` | `@struct_pcg_state_setseq_32` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -5131,7 +5175,7 @@ random\pcg_c\pcg_setseq_32_rxs_m_xs_32_random_r(input_rng)
 
 Источник: [pcg_variants.h:1712](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1712)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_32_rxs_m_xs_32_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1712)
 
 
 <a id="method-capi_f18e28abf138b9db"></a>
@@ -5141,9 +5185,9 @@ random\pcg_c\pcg_setseq_32_rxs_m_xs_32_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_32` | — |
-| `initstate` | `uint32_t` | — |
-| `initseq` | `uint32_t` | — |
+| `rng` | `@struct_pcg_state_setseq_32` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `initstate` | `uint32_t` | Начальное значение состояния генератора PCG. † |
+| `initseq` | `uint32_t` | Начальный выбор последовательности генератора PCG. † |
 
 ```c
 inline void pcg_setseq_32_srandom_r ( struct pcg_state_setseq_32 * rng , uint32_t initstate , uint32_t initseq )
@@ -5161,7 +5205,7 @@ random\pcg_c\pcg_setseq_32_srandom_r(input_rng input_initstate input_initseq)
 
 Источник: [pcg_variants.h:757](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L757)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_32_srandom_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L757)
 
 
 <a id="method-capi_3c8105777190659a"></a>
@@ -5171,7 +5215,7 @@ random\pcg_c\pcg_setseq_32_srandom_r(input_rng input_initstate input_initseq)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_32` | — |
+| `rng` | `@struct_pcg_state_setseq_32` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 ```c
 inline void pcg_setseq_32_step_r ( struct pcg_state_setseq_32 * rng )
@@ -5189,7 +5233,7 @@ random\pcg_c\pcg_setseq_32_step_r(input_rng)
 
 Источник: [pcg_variants.h:540](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L540)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_32_step_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L540)
 
 
 <a id="method-capi_c5525100d130cb68"></a>
@@ -5199,8 +5243,8 @@ random\pcg_c\pcg_setseq_32_step_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_32` | — |
-| `bound` | `uint16_t` | — |
+| `rng` | `@struct_pcg_state_setseq_32` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint16_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint16_t`.
 
@@ -5220,7 +5264,7 @@ random\pcg_c\pcg_setseq_32_xsh_rr_16_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:1363](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1363)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_32_xsh_rr_16_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1363)
 
 
 <a id="method-capi_be263e99412a18e7"></a>
@@ -5230,7 +5274,7 @@ random\pcg_c\pcg_setseq_32_xsh_rr_16_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_32` | — |
+| `rng` | `@struct_pcg_state_setseq_32` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint16_t`.
 
@@ -5250,7 +5294,7 @@ random\pcg_c\pcg_setseq_32_xsh_rr_16_random_r(input_rng)
 
 Источник: [pcg_variants.h:1355](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1355)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_32_xsh_rr_16_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1355)
 
 
 <a id="method-capi_c515d2fbd2c59c89"></a>
@@ -5260,8 +5304,8 @@ random\pcg_c\pcg_setseq_32_xsh_rr_16_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_32` | — |
-| `bound` | `uint16_t` | — |
+| `rng` | `@struct_pcg_state_setseq_32` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint16_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint16_t`.
 
@@ -5281,7 +5325,7 @@ random\pcg_c\pcg_setseq_32_xsh_rs_16_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:1052](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1052)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_32_xsh_rs_16_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1052)
 
 
 <a id="method-capi_9758ef78d9119c61"></a>
@@ -5291,7 +5335,7 @@ random\pcg_c\pcg_setseq_32_xsh_rs_16_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_32` | — |
+| `rng` | `@struct_pcg_state_setseq_32` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint16_t`.
 
@@ -5311,7 +5355,7 @@ random\pcg_c\pcg_setseq_32_xsh_rs_16_random_r(input_rng)
 
 Источник: [pcg_variants.h:1044](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1044)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_32_xsh_rs_16_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1044)
 
 
 <a id="method-capi_567e0a12ff144f9b"></a>
@@ -5321,8 +5365,8 @@ random\pcg_c\pcg_setseq_32_xsh_rs_16_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_64` | — |
-| `delta` | `uint64_t` | — |
+| `rng` | `@struct_pcg_state_setseq_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `delta` | `uint64_t` | Число шагов, на которое сдвигается состояние генератора PCG. † |
 
 ```c
 inline void pcg_setseq_64_advance_r ( struct pcg_state_setseq_64 * rng , uint64_t delta )
@@ -5340,7 +5384,7 @@ random\pcg_c\pcg_setseq_64_advance_r(input_rng input_delta)
 
 Источник: [pcg_variants.h:593](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L593)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_64_advance_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L593)
 
 
 <a id="method-capi_de7fbee6a5ef8cb0"></a>
@@ -5350,8 +5394,8 @@ random\pcg_c\pcg_setseq_64_advance_r(input_rng input_delta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_64` | — |
-| `bound` | `uint32_t` | — |
+| `rng` | `@struct_pcg_state_setseq_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint32_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -5371,7 +5415,7 @@ random\pcg_c\pcg_setseq_64_rxs_m_32_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:1972](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1972)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_64_rxs_m_32_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1972)
 
 
 <a id="method-capi_1e892625cefd4c06"></a>
@@ -5381,7 +5425,7 @@ random\pcg_c\pcg_setseq_64_rxs_m_32_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_64` | — |
+| `rng` | `@struct_pcg_state_setseq_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -5401,7 +5445,7 @@ random\pcg_c\pcg_setseq_64_rxs_m_32_random_r(input_rng)
 
 Источник: [pcg_variants.h:1964](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1964)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_64_rxs_m_32_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1964)
 
 
 <a id="method-capi_7f160badbf351733"></a>
@@ -5411,8 +5455,8 @@ random\pcg_c\pcg_setseq_64_rxs_m_32_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_64` | — |
-| `bound` | `uint64_t` | — |
+| `rng` | `@struct_pcg_state_setseq_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint64_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -5432,7 +5476,7 @@ random\pcg_c\pcg_setseq_64_rxs_m_xs_64_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:1740](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1740)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_64_rxs_m_xs_64_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1740)
 
 
 <a id="method-capi_0f124a7d240347c6"></a>
@@ -5442,7 +5486,7 @@ random\pcg_c\pcg_setseq_64_rxs_m_xs_64_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_64` | — |
+| `rng` | `@struct_pcg_state_setseq_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -5462,7 +5506,7 @@ random\pcg_c\pcg_setseq_64_rxs_m_xs_64_random_r(input_rng)
 
 Источник: [pcg_variants.h:1732](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1732)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_64_rxs_m_xs_64_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1732)
 
 
 <a id="method-capi_46c6b8f65765acb1"></a>
@@ -5472,9 +5516,9 @@ random\pcg_c\pcg_setseq_64_rxs_m_xs_64_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_64` | — |
-| `initstate` | `uint64_t` | — |
-| `initseq` | `uint64_t` | — |
+| `rng` | `@struct_pcg_state_setseq_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `initstate` | `uint64_t` | Начальное значение состояния генератора PCG. † |
+| `initseq` | `uint64_t` | Начальный выбор последовательности генератора PCG. † |
 
 ```c
 inline void pcg_setseq_64_srandom_r ( struct pcg_state_setseq_64 * rng , uint64_t initstate , uint64_t initseq )
@@ -5492,7 +5536,7 @@ random\pcg_c\pcg_setseq_64_srandom_r(input_rng input_initstate input_initseq)
 
 Источник: [pcg_variants.h:790](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L790)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_64_srandom_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L790)
 
 
 <a id="method-capi_e232ab3a1ce16dd6"></a>
@@ -5502,7 +5546,7 @@ random\pcg_c\pcg_setseq_64_srandom_r(input_rng input_initstate input_initseq)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_64` | — |
+| `rng` | `@struct_pcg_state_setseq_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 ```c
 inline void pcg_setseq_64_step_r ( struct pcg_state_setseq_64 * rng )
@@ -5520,7 +5564,7 @@ random\pcg_c\pcg_setseq_64_step_r(input_rng)
 
 Источник: [pcg_variants.h:588](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L588)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_64_step_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L588)
 
 
 <a id="method-capi_f0d444d7d4a762b2"></a>
@@ -5530,8 +5574,8 @@ random\pcg_c\pcg_setseq_64_step_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_64` | — |
-| `bound` | `uint32_t` | — |
+| `rng` | `@struct_pcg_state_setseq_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint32_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -5551,7 +5595,7 @@ random\pcg_c\pcg_setseq_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:1383](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1383)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_64_xsh_rr_32_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1383)
 
 
 <a id="method-capi_7f3ece29f5af3379"></a>
@@ -5561,7 +5605,7 @@ random\pcg_c\pcg_setseq_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_64` | — |
+| `rng` | `@struct_pcg_state_setseq_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -5581,7 +5625,7 @@ random\pcg_c\pcg_setseq_64_xsh_rr_32_random_r(input_rng)
 
 Источник: [pcg_variants.h:1375](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1375)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_64_xsh_rr_32_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1375)
 
 
 <a id="method-capi_9ecd49ff11f185a4"></a>
@@ -5591,8 +5635,8 @@ random\pcg_c\pcg_setseq_64_xsh_rr_32_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_64` | — |
-| `bound` | `uint32_t` | — |
+| `rng` | `@struct_pcg_state_setseq_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint32_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -5612,7 +5656,7 @@ random\pcg_c\pcg_setseq_64_xsh_rs_32_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:1072](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1072)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_64_xsh_rs_32_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1072)
 
 
 <a id="method-capi_42ab6e6f1c355ff0"></a>
@@ -5622,7 +5666,7 @@ random\pcg_c\pcg_setseq_64_xsh_rs_32_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_64` | — |
+| `rng` | `@struct_pcg_state_setseq_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -5642,7 +5686,7 @@ random\pcg_c\pcg_setseq_64_xsh_rs_32_random_r(input_rng)
 
 Источник: [pcg_variants.h:1064](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1064)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_64_xsh_rs_32_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1064)
 
 
 <a id="method-capi_1187d13081d675ec"></a>
@@ -5652,8 +5696,8 @@ random\pcg_c\pcg_setseq_64_xsh_rs_32_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_64` | — |
-| `bound` | `uint32_t` | — |
+| `rng` | `@struct_pcg_state_setseq_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint32_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -5673,7 +5717,7 @@ random\pcg_c\pcg_setseq_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:2172](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2172)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_64_xsl_rr_32_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2172)
 
 
 <a id="method-capi_29ca632a6853e939"></a>
@@ -5683,7 +5727,7 @@ random\pcg_c\pcg_setseq_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_64` | — |
+| `rng` | `@struct_pcg_state_setseq_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -5703,7 +5747,7 @@ random\pcg_c\pcg_setseq_64_xsl_rr_32_random_r(input_rng)
 
 Источник: [pcg_variants.h:2164](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2164)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_64_xsl_rr_32_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2164)
 
 
 <a id="method-capi_6522081f0390abed"></a>
@@ -5713,8 +5757,8 @@ random\pcg_c\pcg_setseq_64_xsl_rr_32_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_64` | — |
-| `bound` | `uint64_t` | — |
+| `rng` | `@struct_pcg_state_setseq_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint64_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -5734,7 +5778,7 @@ random\pcg_c\pcg_setseq_64_xsl_rr_rr_64_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:2338](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2338)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_64_xsl_rr_rr_64_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2338)
 
 
 <a id="method-capi_598626ceda32126a"></a>
@@ -5744,7 +5788,7 @@ random\pcg_c\pcg_setseq_64_xsl_rr_rr_64_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_64` | — |
+| `rng` | `@struct_pcg_state_setseq_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -5764,7 +5808,7 @@ random\pcg_c\pcg_setseq_64_xsl_rr_rr_64_random_r(input_rng)
 
 Источник: [pcg_variants.h:2330](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2330)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_64_xsl_rr_rr_64_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2330)
 
 
 <a id="method-capi_ba3a420e673fe4d9"></a>
@@ -5774,8 +5818,8 @@ random\pcg_c\pcg_setseq_64_xsl_rr_rr_64_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_8` | — |
-| `delta` | `uint8_t` | — |
+| `rng` | `@struct_pcg_state_setseq_8` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `delta` | `uint8_t` | Число шагов, на которое сдвигается состояние генератора PCG. † |
 
 ```c
 inline void pcg_setseq_8_advance_r ( struct pcg_state_setseq_8 * rng , uint8_t delta )
@@ -5793,7 +5837,7 @@ random\pcg_c\pcg_setseq_8_advance_r(input_rng input_delta)
 
 Источник: [pcg_variants.h:449](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L449)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_8_advance_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L449)
 
 
 <a id="method-capi_5afe2d7bd8862f41"></a>
@@ -5803,8 +5847,8 @@ random\pcg_c\pcg_setseq_8_advance_r(input_rng input_delta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_8` | — |
-| `bound` | `uint8_t` | — |
+| `rng` | `@struct_pcg_state_setseq_8` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint8_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -5824,7 +5868,7 @@ random\pcg_c\pcg_setseq_8_rxs_m_xs_8_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:1680](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1680)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_8_rxs_m_xs_8_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1680)
 
 
 <a id="method-capi_8e1987c97a9fcb15"></a>
@@ -5834,7 +5878,7 @@ random\pcg_c\pcg_setseq_8_rxs_m_xs_8_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_8` | — |
+| `rng` | `@struct_pcg_state_setseq_8` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -5854,7 +5898,7 @@ random\pcg_c\pcg_setseq_8_rxs_m_xs_8_random_r(input_rng)
 
 Источник: [pcg_variants.h:1672](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1672)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_8_rxs_m_xs_8_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1672)
 
 
 <a id="method-capi_d93c106b0cf1558c"></a>
@@ -5864,9 +5908,9 @@ random\pcg_c\pcg_setseq_8_rxs_m_xs_8_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_8` | — |
-| `initstate` | `uint8_t` | — |
-| `initseq` | `uint8_t` | — |
+| `rng` | `@struct_pcg_state_setseq_8` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `initstate` | `uint8_t` | Начальное значение состояния генератора PCG. † |
+| `initseq` | `uint8_t` | Начальный выбор последовательности генератора PCG. † |
 
 ```c
 inline void pcg_setseq_8_srandom_r ( struct pcg_state_setseq_8 * rng , uint8_t initstate , uint8_t initseq )
@@ -5884,7 +5928,7 @@ random\pcg_c\pcg_setseq_8_srandom_r(input_rng input_initstate input_initseq)
 
 Источник: [pcg_variants.h:691](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L691)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_8_srandom_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L691)
 
 
 <a id="method-capi_ef957a575cb0001c"></a>
@@ -5894,7 +5938,7 @@ random\pcg_c\pcg_setseq_8_srandom_r(input_rng input_initstate input_initseq)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_setseq_8` | — |
+| `rng` | `@struct_pcg_state_setseq_8` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 ```c
 inline void pcg_setseq_8_step_r ( struct pcg_state_setseq_8 * rng )
@@ -5912,7 +5956,7 @@ random\pcg_c\pcg_setseq_8_step_r(input_rng)
 
 Источник: [pcg_variants.h:444](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L444)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_8_step_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L444)
 
 
 <a id="method-capi_69deb3aedcc47a74"></a>
@@ -5922,8 +5966,8 @@ random\pcg_c\pcg_setseq_8_step_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_128` | — |
-| `delta` | `pcg128_t` | — |
+| `rng` | `@struct_pcg_state_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `delta` | `pcg128_t` | Число шагов, на которое сдвигается состояние генератора PCG. † |
 
 ```c
 inline void pcg_unique_128_advance_r ( struct pcg_state_128 * rng , pcg128_t delta )
@@ -5941,7 +5985,7 @@ random\pcg_c\pcg_unique_128_advance_r(input_rng input_delta)
 
 Источник: [pcg_variants.h:641](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L641)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_128_advance_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L641)
 
 
 <a id="method-capi_b3926941df6583a1"></a>
@@ -5951,8 +5995,8 @@ random\pcg_c\pcg_unique_128_advance_r(input_rng input_delta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_128` | — |
-| `bound` | `uint64_t` | — |
+| `rng` | `@struct_pcg_state_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint64_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -5972,7 +6016,7 @@ random\pcg_c\pcg_unique_128_rxs_m_64_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:1914](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1914)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_128_rxs_m_64_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1914)
 
 
 <a id="method-capi_ace26f722be6be78"></a>
@@ -5982,7 +6026,7 @@ random\pcg_c\pcg_unique_128_rxs_m_64_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_128` | — |
+| `rng` | `@struct_pcg_state_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -6002,7 +6046,7 @@ random\pcg_c\pcg_unique_128_rxs_m_64_random_r(input_rng)
 
 Источник: [pcg_variants.h:1906](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1906)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_128_rxs_m_64_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1906)
 
 
 <a id="method-capi_b1749c95b267bf05"></a>
@@ -6012,8 +6056,8 @@ random\pcg_c\pcg_unique_128_rxs_m_64_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_128` | — |
-| `bound` | `pcg128_t` | — |
+| `rng` | `@struct_pcg_state_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `pcg128_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `pcg128_t`.
 
@@ -6033,7 +6077,7 @@ random\pcg_c\pcg_unique_128_rxs_m_xs_128_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:1660](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1660)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_128_rxs_m_xs_128_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1660)
 
 
 <a id="method-capi_687725c376c067dd"></a>
@@ -6043,7 +6087,7 @@ random\pcg_c\pcg_unique_128_rxs_m_xs_128_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_128` | — |
+| `rng` | `@struct_pcg_state_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `pcg128_t`.
 
@@ -6063,7 +6107,7 @@ random\pcg_c\pcg_unique_128_rxs_m_xs_128_random_r(input_rng)
 
 Источник: [pcg_variants.h:1651](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1651)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_128_rxs_m_xs_128_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1651)
 
 
 <a id="method-capi_7f19bad2b739a529"></a>
@@ -6073,8 +6117,8 @@ random\pcg_c\pcg_unique_128_rxs_m_xs_128_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_128` | — |
-| `initstate` | `pcg128_t` | — |
+| `rng` | `@struct_pcg_state_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `initstate` | `pcg128_t` | Начальное значение состояния генератора PCG. † |
 
 ```c
 inline void pcg_unique_128_srandom_r ( struct pcg_state_128 * rng , pcg128_t initstate )
@@ -6092,7 +6136,7 @@ random\pcg_c\pcg_unique_128_srandom_r(input_rng input_initstate)
 
 Источник: [pcg_variants.h:819](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L819)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_128_srandom_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L819)
 
 
 <a id="method-capi_c2fffa71ec2e9b86"></a>
@@ -6102,7 +6146,7 @@ random\pcg_c\pcg_unique_128_srandom_r(input_rng input_initstate)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_128` | — |
+| `rng` | `@struct_pcg_state_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 ```c
 inline void pcg_unique_128_step_r ( struct pcg_state_128 * rng )
@@ -6120,7 +6164,7 @@ random\pcg_c\pcg_unique_128_step_r(input_rng)
 
 Источник: [pcg_variants.h:633](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L633)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_128_step_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L633)
 
 
 <a id="method-capi_48953b1ad160dd24"></a>
@@ -6130,8 +6174,8 @@ random\pcg_c\pcg_unique_128_step_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_128` | — |
-| `bound` | `uint64_t` | — |
+| `rng` | `@struct_pcg_state_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint64_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -6151,7 +6195,7 @@ random\pcg_c\pcg_unique_128_xsh_rr_64_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:1323](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1323)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_128_xsh_rr_64_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1323)
 
 
 <a id="method-capi_a2a3164ab737df18"></a>
@@ -6161,7 +6205,7 @@ random\pcg_c\pcg_unique_128_xsh_rr_64_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_128` | — |
+| `rng` | `@struct_pcg_state_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -6181,7 +6225,7 @@ random\pcg_c\pcg_unique_128_xsh_rr_64_random_r(input_rng)
 
 Источник: [pcg_variants.h:1314](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1314)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_128_xsh_rr_64_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1314)
 
 
 <a id="method-capi_07f0d0750f8328ef"></a>
@@ -6191,8 +6235,8 @@ random\pcg_c\pcg_unique_128_xsh_rr_64_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_128` | — |
-| `bound` | `uint64_t` | — |
+| `rng` | `@struct_pcg_state_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint64_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -6212,7 +6256,7 @@ random\pcg_c\pcg_unique_128_xsh_rs_64_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:1012](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1012)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_128_xsh_rs_64_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1012)
 
 
 <a id="method-capi_343d22021f071ed6"></a>
@@ -6222,7 +6266,7 @@ random\pcg_c\pcg_unique_128_xsh_rs_64_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_128` | — |
+| `rng` | `@struct_pcg_state_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -6242,7 +6286,7 @@ random\pcg_c\pcg_unique_128_xsh_rs_64_random_r(input_rng)
 
 Источник: [pcg_variants.h:1003](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1003)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_128_xsh_rs_64_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1003)
 
 
 <a id="method-capi_e125e4e3b8c89c8c"></a>
@@ -6252,8 +6296,8 @@ random\pcg_c\pcg_unique_128_xsh_rs_64_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_128` | — |
-| `bound` | `uint64_t` | — |
+| `rng` | `@struct_pcg_state_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint64_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -6273,7 +6317,7 @@ random\pcg_c\pcg_unique_128_xsl_rr_64_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:2151](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2151)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_128_xsl_rr_64_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2151)
 
 
 <a id="method-capi_21f5ebf28e82bc49"></a>
@@ -6283,7 +6327,7 @@ random\pcg_c\pcg_unique_128_xsl_rr_64_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_128` | — |
+| `rng` | `@struct_pcg_state_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -6303,7 +6347,7 @@ random\pcg_c\pcg_unique_128_xsl_rr_64_random_r(input_rng)
 
 Источник: [pcg_variants.h:2142](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2142)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_128_xsl_rr_64_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2142)
 
 
 <a id="method-capi_4a766cefb7bebd84"></a>
@@ -6313,8 +6357,8 @@ random\pcg_c\pcg_unique_128_xsl_rr_64_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_128` | — |
-| `bound` | `pcg128_t` | — |
+| `rng` | `@struct_pcg_state_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `pcg128_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `pcg128_t`.
 
@@ -6334,7 +6378,7 @@ random\pcg_c\pcg_unique_128_xsl_rr_rr_128_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:2317](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2317)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_128_xsl_rr_rr_128_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2317)
 
 
 <a id="method-capi_41b45c27e0f3708b"></a>
@@ -6344,7 +6388,7 @@ random\pcg_c\pcg_unique_128_xsl_rr_rr_128_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_128` | — |
+| `rng` | `@struct_pcg_state_128` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `pcg128_t`.
 
@@ -6364,7 +6408,7 @@ random\pcg_c\pcg_unique_128_xsl_rr_rr_128_random_r(input_rng)
 
 Источник: [pcg_variants.h:2308](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2308)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_128_xsl_rr_rr_128_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2308)
 
 
 <a id="method-capi_c1e9a8ea276336ee"></a>
@@ -6374,8 +6418,8 @@ random\pcg_c\pcg_unique_128_xsl_rr_rr_128_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_16` | — |
-| `delta` | `uint16_t` | — |
+| `rng` | `@struct_pcg_state_16` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `delta` | `uint16_t` | Число шагов, на которое сдвигается состояние генератора PCG. † |
 
 ```c
 inline void pcg_unique_16_advance_r ( struct pcg_state_16 * rng , uint16_t delta )
@@ -6393,7 +6437,7 @@ random\pcg_c\pcg_unique_16_advance_r(input_rng input_delta)
 
 Источник: [pcg_variants.h:485](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L485)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_16_advance_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L485)
 
 
 <a id="method-capi_1e5d955c16e22d2a"></a>
@@ -6403,8 +6447,8 @@ random\pcg_c\pcg_unique_16_advance_r(input_rng input_delta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_16` | — |
-| `bound` | `uint8_t` | — |
+| `rng` | `@struct_pcg_state_16` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint8_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -6424,7 +6468,7 @@ random\pcg_c\pcg_unique_16_rxs_m_8_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:1858](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1858)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_16_rxs_m_8_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1858)
 
 
 <a id="method-capi_0fb0e028e13e6874"></a>
@@ -6434,7 +6478,7 @@ random\pcg_c\pcg_unique_16_rxs_m_8_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_16` | — |
+| `rng` | `@struct_pcg_state_16` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -6454,7 +6498,7 @@ random\pcg_c\pcg_unique_16_rxs_m_8_random_r(input_rng)
 
 Источник: [pcg_variants.h:1851](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1851)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_16_rxs_m_8_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1851)
 
 
 <a id="method-capi_5aa23bf7b163f1ea"></a>
@@ -6464,8 +6508,8 @@ random\pcg_c\pcg_unique_16_rxs_m_8_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_16` | — |
-| `bound` | `uint16_t` | — |
+| `rng` | `@struct_pcg_state_16` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint16_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint16_t`.
 
@@ -6485,7 +6529,7 @@ random\pcg_c\pcg_unique_16_rxs_m_xs_16_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:1601](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1601)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_16_rxs_m_xs_16_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1601)
 
 
 <a id="method-capi_7fd1b4c759f962f3"></a>
@@ -6495,7 +6539,7 @@ random\pcg_c\pcg_unique_16_rxs_m_xs_16_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_16` | — |
+| `rng` | `@struct_pcg_state_16` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint16_t`.
 
@@ -6515,7 +6559,7 @@ random\pcg_c\pcg_unique_16_rxs_m_xs_16_random_r(input_rng)
 
 Источник: [pcg_variants.h:1593](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1593)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_16_rxs_m_xs_16_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1593)
 
 
 <a id="method-capi_73398861602c3366"></a>
@@ -6525,8 +6569,8 @@ random\pcg_c\pcg_unique_16_rxs_m_xs_16_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_16` | — |
-| `initstate` | `uint16_t` | — |
+| `rng` | `@struct_pcg_state_16` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `initstate` | `uint16_t` | Начальное значение состояния генератора PCG. † |
 
 ```c
 inline void pcg_unique_16_srandom_r ( struct pcg_state_16 * rng , uint16_t initstate )
@@ -6544,7 +6588,7 @@ random\pcg_c\pcg_unique_16_srandom_r(input_rng input_initstate)
 
 Источник: [pcg_variants.h:715](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L715)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_16_srandom_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L715)
 
 
 <a id="method-capi_6a256a82f3f2c9d2"></a>
@@ -6554,7 +6598,7 @@ random\pcg_c\pcg_unique_16_srandom_r(input_rng input_initstate)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_16` | — |
+| `rng` | `@struct_pcg_state_16` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 ```c
 inline void pcg_unique_16_step_r ( struct pcg_state_16 * rng )
@@ -6572,7 +6616,7 @@ random\pcg_c\pcg_unique_16_step_r(input_rng)
 
 Источник: [pcg_variants.h:479](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L479)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_16_step_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L479)
 
 
 <a id="method-capi_606957d4d1bf22b4"></a>
@@ -6582,8 +6626,8 @@ random\pcg_c\pcg_unique_16_step_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_16` | — |
-| `bound` | `uint8_t` | — |
+| `rng` | `@struct_pcg_state_16` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint8_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -6603,7 +6647,7 @@ random\pcg_c\pcg_unique_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:1266](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1266)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_16_xsh_rr_8_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1266)
 
 
 <a id="method-capi_41925012425037b2"></a>
@@ -6613,7 +6657,7 @@ random\pcg_c\pcg_unique_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_16` | — |
+| `rng` | `@struct_pcg_state_16` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -6633,7 +6677,7 @@ random\pcg_c\pcg_unique_16_xsh_rr_8_random_r(input_rng)
 
 Источник: [pcg_variants.h:1259](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1259)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_16_xsh_rr_8_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1259)
 
 
 <a id="method-capi_4231db207c6da996"></a>
@@ -6643,8 +6687,8 @@ random\pcg_c\pcg_unique_16_xsh_rr_8_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_16` | — |
-| `bound` | `uint8_t` | — |
+| `rng` | `@struct_pcg_state_16` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint8_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -6664,7 +6708,7 @@ random\pcg_c\pcg_unique_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:955](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L955)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_16_xsh_rs_8_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L955)
 
 
 <a id="method-capi_b253331a369dae01"></a>
@@ -6674,7 +6718,7 @@ random\pcg_c\pcg_unique_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_16` | — |
+| `rng` | `@struct_pcg_state_16` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -6694,7 +6738,7 @@ random\pcg_c\pcg_unique_16_xsh_rs_8_random_r(input_rng)
 
 Источник: [pcg_variants.h:948](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L948)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_16_xsh_rs_8_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L948)
 
 
 <a id="method-capi_f540f6cf940007db"></a>
@@ -6704,8 +6748,8 @@ random\pcg_c\pcg_unique_16_xsh_rs_8_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_32` | — |
-| `delta` | `uint32_t` | — |
+| `rng` | `@struct_pcg_state_32` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `delta` | `uint32_t` | Число шагов, на которое сдвигается состояние генератора PCG. † |
 
 ```c
 inline void pcg_unique_32_advance_r ( struct pcg_state_32 * rng , uint32_t delta )
@@ -6723,7 +6767,7 @@ random\pcg_c\pcg_unique_32_advance_r(input_rng input_delta)
 
 Источник: [pcg_variants.h:533](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L533)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_32_advance_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L533)
 
 
 <a id="method-capi_d305b0cbd0455956"></a>
@@ -6733,8 +6777,8 @@ random\pcg_c\pcg_unique_32_advance_r(input_rng input_delta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_32` | — |
-| `bound` | `uint16_t` | — |
+| `rng` | `@struct_pcg_state_32` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint16_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint16_t`.
 
@@ -6754,7 +6798,7 @@ random\pcg_c\pcg_unique_32_rxs_m_16_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:1876](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1876)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_32_rxs_m_16_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1876)
 
 
 <a id="method-capi_5ffe36aabe0f37a9"></a>
@@ -6764,7 +6808,7 @@ random\pcg_c\pcg_unique_32_rxs_m_16_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_32` | — |
+| `rng` | `@struct_pcg_state_32` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint16_t`.
 
@@ -6784,7 +6828,7 @@ random\pcg_c\pcg_unique_32_rxs_m_16_random_r(input_rng)
 
 Источник: [pcg_variants.h:1869](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1869)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_32_rxs_m_16_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1869)
 
 
 <a id="method-capi_668eda75048321f9"></a>
@@ -6794,8 +6838,8 @@ random\pcg_c\pcg_unique_32_rxs_m_16_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_32` | — |
-| `bound` | `uint32_t` | — |
+| `rng` | `@struct_pcg_state_32` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint32_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -6815,7 +6859,7 @@ random\pcg_c\pcg_unique_32_rxs_m_xs_32_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:1620](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1620)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_32_rxs_m_xs_32_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1620)
 
 
 <a id="method-capi_200e15fa28cc0978"></a>
@@ -6825,7 +6869,7 @@ random\pcg_c\pcg_unique_32_rxs_m_xs_32_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_32` | — |
+| `rng` | `@struct_pcg_state_32` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -6845,7 +6889,7 @@ random\pcg_c\pcg_unique_32_rxs_m_xs_32_random_r(input_rng)
 
 Источник: [pcg_variants.h:1612](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1612)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_32_rxs_m_xs_32_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1612)
 
 
 <a id="method-capi_2f9e73c4eb0ba821"></a>
@@ -6855,8 +6899,8 @@ random\pcg_c\pcg_unique_32_rxs_m_xs_32_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_32` | — |
-| `initstate` | `uint32_t` | — |
+| `rng` | `@struct_pcg_state_32` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `initstate` | `uint32_t` | Начальное значение состояния генератора PCG. † |
 
 ```c
 inline void pcg_unique_32_srandom_r ( struct pcg_state_32 * rng , uint32_t initstate )
@@ -6874,7 +6918,7 @@ random\pcg_c\pcg_unique_32_srandom_r(input_rng input_initstate)
 
 Источник: [pcg_variants.h:748](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L748)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_32_srandom_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L748)
 
 
 <a id="method-capi_f3043c8df4332114"></a>
@@ -6884,7 +6928,7 @@ random\pcg_c\pcg_unique_32_srandom_r(input_rng input_initstate)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_32` | — |
+| `rng` | `@struct_pcg_state_32` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 ```c
 inline void pcg_unique_32_step_r ( struct pcg_state_32 * rng )
@@ -6902,7 +6946,7 @@ random\pcg_c\pcg_unique_32_step_r(input_rng)
 
 Источник: [pcg_variants.h:527](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L527)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_32_step_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L527)
 
 
 <a id="method-capi_d41b02514baf51e7"></a>
@@ -6912,8 +6956,8 @@ random\pcg_c\pcg_unique_32_step_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_32` | — |
-| `bound` | `uint16_t` | — |
+| `rng` | `@struct_pcg_state_32` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint16_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint16_t`.
 
@@ -6933,7 +6977,7 @@ random\pcg_c\pcg_unique_32_xsh_rr_16_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:1284](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1284)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_32_xsh_rr_16_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1284)
 
 
 <a id="method-capi_c754f0c1421617b6"></a>
@@ -6943,7 +6987,7 @@ random\pcg_c\pcg_unique_32_xsh_rr_16_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_32` | — |
+| `rng` | `@struct_pcg_state_32` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint16_t`.
 
@@ -6963,7 +7007,7 @@ random\pcg_c\pcg_unique_32_xsh_rr_16_random_r(input_rng)
 
 Источник: [pcg_variants.h:1277](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1277)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_32_xsh_rr_16_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1277)
 
 
 <a id="method-capi_81d93aa7abd3d269"></a>
@@ -6973,8 +7017,8 @@ random\pcg_c\pcg_unique_32_xsh_rr_16_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_32` | — |
-| `bound` | `uint16_t` | — |
+| `rng` | `@struct_pcg_state_32` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint16_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint16_t`.
 
@@ -6994,7 +7038,7 @@ random\pcg_c\pcg_unique_32_xsh_rs_16_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:973](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L973)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_32_xsh_rs_16_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L973)
 
 
 <a id="method-capi_0003c362653ff32c"></a>
@@ -7004,7 +7048,7 @@ random\pcg_c\pcg_unique_32_xsh_rs_16_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_32` | — |
+| `rng` | `@struct_pcg_state_32` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint16_t`.
 
@@ -7024,7 +7068,7 @@ random\pcg_c\pcg_unique_32_xsh_rs_16_random_r(input_rng)
 
 Источник: [pcg_variants.h:966](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L966)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_32_xsh_rs_16_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L966)
 
 
 <a id="method-capi_39209439ad62d786"></a>
@@ -7034,8 +7078,8 @@ random\pcg_c\pcg_unique_32_xsh_rs_16_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_64` | — |
-| `delta` | `uint64_t` | — |
+| `rng` | `@struct_pcg_state_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `delta` | `uint64_t` | Число шагов, на которое сдвигается состояние генератора PCG. † |
 
 ```c
 inline void pcg_unique_64_advance_r ( struct pcg_state_64 * rng , uint64_t delta )
@@ -7053,7 +7097,7 @@ random\pcg_c\pcg_unique_64_advance_r(input_rng input_delta)
 
 Источник: [pcg_variants.h:581](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L581)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_64_advance_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L581)
 
 
 <a id="method-capi_181149d1bb34a207"></a>
@@ -7063,8 +7107,8 @@ random\pcg_c\pcg_unique_64_advance_r(input_rng input_delta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_64` | — |
-| `bound` | `uint32_t` | — |
+| `rng` | `@struct_pcg_state_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint32_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -7084,7 +7128,7 @@ random\pcg_c\pcg_unique_64_rxs_m_32_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:1894](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1894)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_64_rxs_m_32_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1894)
 
 
 <a id="method-capi_a0e836d96266bb17"></a>
@@ -7094,7 +7138,7 @@ random\pcg_c\pcg_unique_64_rxs_m_32_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_64` | — |
+| `rng` | `@struct_pcg_state_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -7114,7 +7158,7 @@ random\pcg_c\pcg_unique_64_rxs_m_32_random_r(input_rng)
 
 Источник: [pcg_variants.h:1887](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1887)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_64_rxs_m_32_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1887)
 
 
 <a id="method-capi_bccbdb40d991011f"></a>
@@ -7124,8 +7168,8 @@ random\pcg_c\pcg_unique_64_rxs_m_32_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_64` | — |
-| `bound` | `uint64_t` | — |
+| `rng` | `@struct_pcg_state_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint64_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -7145,7 +7189,7 @@ random\pcg_c\pcg_unique_64_rxs_m_xs_64_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:1639](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1639)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_64_rxs_m_xs_64_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1639)
 
 
 <a id="method-capi_2ed62443c2af5792"></a>
@@ -7155,7 +7199,7 @@ random\pcg_c\pcg_unique_64_rxs_m_xs_64_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_64` | — |
+| `rng` | `@struct_pcg_state_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -7175,7 +7219,7 @@ random\pcg_c\pcg_unique_64_rxs_m_xs_64_random_r(input_rng)
 
 Источник: [pcg_variants.h:1631](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1631)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_64_rxs_m_xs_64_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1631)
 
 
 <a id="method-capi_2701047ef2719977"></a>
@@ -7185,8 +7229,8 @@ random\pcg_c\pcg_unique_64_rxs_m_xs_64_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_64` | — |
-| `initstate` | `uint64_t` | — |
+| `rng` | `@struct_pcg_state_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `initstate` | `uint64_t` | Начальное значение состояния генератора PCG. † |
 
 ```c
 inline void pcg_unique_64_srandom_r ( struct pcg_state_64 * rng , uint64_t initstate )
@@ -7204,7 +7248,7 @@ random\pcg_c\pcg_unique_64_srandom_r(input_rng input_initstate)
 
 Источник: [pcg_variants.h:781](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L781)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_64_srandom_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L781)
 
 
 <a id="method-capi_231b7725c74f1aaf"></a>
@@ -7214,7 +7258,7 @@ random\pcg_c\pcg_unique_64_srandom_r(input_rng input_initstate)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_64` | — |
+| `rng` | `@struct_pcg_state_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 ```c
 inline void pcg_unique_64_step_r ( struct pcg_state_64 * rng )
@@ -7232,7 +7276,7 @@ random\pcg_c\pcg_unique_64_step_r(input_rng)
 
 Источник: [pcg_variants.h:575](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L575)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_64_step_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L575)
 
 
 <a id="method-capi_20bf3fc909614362"></a>
@@ -7242,8 +7286,8 @@ random\pcg_c\pcg_unique_64_step_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_64` | — |
-| `bound` | `uint32_t` | — |
+| `rng` | `@struct_pcg_state_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint32_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -7263,7 +7307,7 @@ random\pcg_c\pcg_unique_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:1302](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1302)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_64_xsh_rr_32_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1302)
 
 
 <a id="method-capi_f6085746025dfd64"></a>
@@ -7273,7 +7317,7 @@ random\pcg_c\pcg_unique_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_64` | — |
+| `rng` | `@struct_pcg_state_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -7293,7 +7337,7 @@ random\pcg_c\pcg_unique_64_xsh_rr_32_random_r(input_rng)
 
 Источник: [pcg_variants.h:1295](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1295)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_64_xsh_rr_32_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1295)
 
 
 <a id="method-capi_eab368e6577f7a93"></a>
@@ -7303,8 +7347,8 @@ random\pcg_c\pcg_unique_64_xsh_rr_32_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_64` | — |
-| `bound` | `uint32_t` | — |
+| `rng` | `@struct_pcg_state_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint32_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -7324,7 +7368,7 @@ random\pcg_c\pcg_unique_64_xsh_rs_32_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:991](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L991)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_64_xsh_rs_32_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L991)
 
 
 <a id="method-capi_dfb0c29775d6ec81"></a>
@@ -7334,7 +7378,7 @@ random\pcg_c\pcg_unique_64_xsh_rs_32_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_64` | — |
+| `rng` | `@struct_pcg_state_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -7354,7 +7398,7 @@ random\pcg_c\pcg_unique_64_xsh_rs_32_random_r(input_rng)
 
 Источник: [pcg_variants.h:984](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L984)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_64_xsh_rs_32_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L984)
 
 
 <a id="method-capi_daea004da0a17b21"></a>
@@ -7364,8 +7408,8 @@ random\pcg_c\pcg_unique_64_xsh_rs_32_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_64` | — |
-| `bound` | `uint32_t` | — |
+| `rng` | `@struct_pcg_state_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint32_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -7385,7 +7429,7 @@ random\pcg_c\pcg_unique_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:2130](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2130)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_64_xsl_rr_32_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2130)
 
 
 <a id="method-capi_492c61ae407faf76"></a>
@@ -7395,7 +7439,7 @@ random\pcg_c\pcg_unique_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_64` | — |
+| `rng` | `@struct_pcg_state_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -7415,7 +7459,7 @@ random\pcg_c\pcg_unique_64_xsl_rr_32_random_r(input_rng)
 
 Источник: [pcg_variants.h:2123](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2123)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_64_xsl_rr_32_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2123)
 
 
 <a id="method-capi_21511586ac55e9c2"></a>
@@ -7425,8 +7469,8 @@ random\pcg_c\pcg_unique_64_xsl_rr_32_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_64` | — |
-| `bound` | `uint64_t` | — |
+| `rng` | `@struct_pcg_state_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `bound` | `uint64_t` | Верхняя граница диапазона псевдослучайного результата. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -7446,7 +7490,7 @@ random\pcg_c\pcg_unique_64_xsl_rr_rr_64_boundedrand_r(input_rng input_bound)
 
 Источник: [pcg_variants.h:2296](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2296)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_64_xsl_rr_rr_64_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2296)
 
 
 <a id="method-capi_3e9c4cccb29354b5"></a>
@@ -7456,7 +7500,7 @@ random\pcg_c\pcg_unique_64_xsl_rr_rr_64_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_64` | — |
+| `rng` | `@struct_pcg_state_64` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -7476,7 +7520,7 @@ random\pcg_c\pcg_unique_64_xsl_rr_rr_64_random_r(input_rng)
 
 Источник: [pcg_variants.h:2288](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2288)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_64_xsl_rr_rr_64_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L2288)
 
 
 <a id="method-capi_e2a529dfc44bc698"></a>
@@ -7486,8 +7530,8 @@ random\pcg_c\pcg_unique_64_xsl_rr_rr_64_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_8` | — |
-| `delta` | `uint8_t` | — |
+| `rng` | `@struct_pcg_state_8` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `delta` | `uint8_t` | Число шагов, на которое сдвигается состояние генератора PCG. † |
 
 ```c
 inline void pcg_unique_8_advance_r ( struct pcg_state_8 * rng , uint8_t delta )
@@ -7505,7 +7549,7 @@ random\pcg_c\pcg_unique_8_advance_r(input_rng input_delta)
 
 Источник: [pcg_variants.h:438](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L438)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_8_advance_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L438)
 
 
 <a id="method-capi_64d9de1ae5a3d874"></a>
@@ -7515,8 +7559,8 @@ random\pcg_c\pcg_unique_8_advance_r(input_rng input_delta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_8` | — |
-| `initstate` | `uint8_t` | — |
+| `rng` | `@struct_pcg_state_8` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
+| `initstate` | `uint8_t` | Начальное значение состояния генератора PCG. † |
 
 ```c
 inline void pcg_unique_8_srandom_r ( struct pcg_state_8 * rng , uint8_t initstate )
@@ -7534,7 +7578,7 @@ random\pcg_c\pcg_unique_8_srandom_r(input_rng input_initstate)
 
 Источник: [pcg_variants.h:683](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L683)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_8_srandom_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L683)
 
 
 <a id="method-capi_582a1125e29160ce"></a>
@@ -7544,7 +7588,7 @@ random\pcg_c\pcg_unique_8_srandom_r(input_rng input_initstate)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@struct_pcg_state_8` | — |
+| `rng` | `@struct_pcg_state_8` | Состояние выбранного генератора псевдослучайных чисел PCG. † |
 
 ```c
 inline void pcg_unique_8_step_r ( struct pcg_state_8 * rng )
@@ -7562,4 +7606,4 @@ random\pcg_c\pcg_unique_8_step_r(input_rng)
 
 Источник: [pcg_variants.h:432](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L432)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_unique_8_step_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L432)

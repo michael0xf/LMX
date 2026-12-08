@@ -55,6 +55,8 @@ HDF5 stores an image as a dataset with conventions for dimensions and color repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c6f8c147afed5cdb).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`image\hdf5\H5IMis_image`](../../docs/core_catalog/bindings/image.lm2#L66762)
 
   -------------------------------------------------------------------------- H5IMis_image() inquires if a dataset named `dset_name`, attached to the file or group specified by the identifier loc_id, is an image based on the HDF5 Image and Palette Specification.
@@ -79,6 +81,8 @@ HDF5 stores an image as a dataset with conventions for dimensions and color repr
   Source: [H5IM.c:1064](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IM.c#L1064) · [H5IMpublic.h:331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IMpublic.h#L331)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_93f9ecfbec992cf9).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`image\hdf5\H5IMmake_image_24bit`](../../docs/core_catalog/bindings/image.lm2#L66832)
 
@@ -109,6 +113,8 @@ HDF5 stores an image as a dataset with conventions for dimensions and color repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_0ade78b2fc615dd0).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`image\hdf5\H5IMmake_image_8bit`](../../docs/core_catalog/bindings/image.lm2#L66855)
 
   -------------------------------------------------------------------------- H5IMmake_image_8bit() creates and writes a dataset named dset_name attached to the file or group specified by the identifier `loc_id.` Attributes conforming to the HDF5 Image and Palette specification for an indexed image are attached to the dataset, thus identifying it as an image. The image data is of the type #H5T_NATIVE_UCHAR. An indexed image is an image in which each each pixel information storage is an index to a table palette.
@@ -134,6 +140,8 @@ HDF5 stores an image as a dataset with conventions for dimensions and color repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_e7e8d2ae6af030b7).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`image\hdf5\H5IMread_image`](../../docs/core_catalog/bindings/image.lm2#L66979)
 
   -------------------------------------------------------------------------- H5IMread_image() reads a dataset named `dset_name` attached to the file or group specified by the identifier `loc_id.`
@@ -158,6 +166,8 @@ HDF5 stores an image as a dataset with conventions for dimensions and color repr
   Source: [H5IM.c:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IM.c#L348) · [H5IMpublic.h:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IMpublic.h#L189)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_441d85ed98a0c408).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 <a id="purpose-palettes"></a>
 ## Palettes
@@ -204,6 +214,8 @@ IndexedImage:
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_82be4e1d59d7de7a).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`image\hdf5\H5IMget_palette`](../../docs/core_catalog/bindings/image.lm2#L66896)
 
   -------------------------------------------------------------------------- H5IMget_palette() gets the palette dataset identified by `pal_number` (a zero based index) associated to an image specified by `image_name.`
@@ -228,6 +240,8 @@ IndexedImage:
   Source: [H5IM.c:873](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IM.c#L873) · [H5IMpublic.h:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IMpublic.h#L309)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_33ab86ca06620dbb).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`image\hdf5\H5IMget_palette_info`](../../docs/core_catalog/bindings/image.lm2#L66876)
 
@@ -254,6 +268,8 @@ IndexedImage:
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_60999b6b8980e7b8).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`image\hdf5\H5IMis_palette`](../../docs/core_catalog/bindings/image.lm2#L66773)
 
   -------------------------------------------------------------------------- H5IMis_palette() inquires if a dataset named `dset_name`, attached to the file or group specified by the identifier `loc_id`, is a palette based on the HDF5 Image and Palette Specification.
@@ -278,6 +294,8 @@ IndexedImage:
   Source: [H5IM.c:1083](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IM.c#L1083) · [H5IMpublic.h:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IMpublic.h#L350)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8a10d797a735c6e4).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`image\hdf5\H5IMlink_palette`](../../docs/core_catalog/bindings/image.lm2#L66794)
 
@@ -308,6 +326,8 @@ IndexedImage:
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_2e0dcca600760f4b).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`image\hdf5\H5IMmake_palette`](../../docs/core_catalog/bindings/image.lm2#L66917)
 
   -------------------------------------------------------------------------- H5IMmake_palette() creates and writes a dataset named `pal_name.` Attributes conforming to the HDF5 Image and Palette specification are attached to the dataset, thus identifying it as a palette. The palette data is of the type #H5T_NATIVE_UCHAR.
@@ -333,6 +353,8 @@ IndexedImage:
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9e808d7952fd6799).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`image\hdf5\H5IMunlink_palette`](../../docs/core_catalog/bindings/image.lm2#L66805)
 
   -------------------------------------------------------------------------- H5IMunlink_palette() detaches a palette from an image specified by `image_name.`
@@ -357,5 +379,7 @@ IndexedImage:
   Source: [H5IM.c:600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IM.c#L600) · [H5IMpublic.h:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IMpublic.h#L252)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_0a3a5a9b334a19e2).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 [All operator groups](../operators.en.md)

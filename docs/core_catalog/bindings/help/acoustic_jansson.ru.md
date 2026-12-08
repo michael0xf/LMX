@@ -6,6 +6,8 @@
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
+† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+
 <a id="method-capi_49f65f3906c14e7d"></a>
 ## `jansson_version_cmp`
 
@@ -45,6 +47,8 @@ document\json\jansson\jansson_version_cmp(input_major input_minor input_micro)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: jansson_version_cmp](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L419)
+
 
 <a id="method-capi_6219d15ac036be8f"></a>
 ## `jansson_version_str`
@@ -72,6 +76,8 @@ document\json\jansson\jansson_version_str()
 У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
 Источник: [jansson.h:416](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L416) · [jansson.h:418](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L418)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: jansson_version_str](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L418)
 
 
 <a id="method-capi_93fa6a62ecd0e15c"></a>
@@ -101,6 +107,8 @@ document\json\jansson\array()
 
 Источник: [value.c:431](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/value.c#L431) · [jansson.h:96](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L96)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_array](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L96)
+
 
 <a id="method-capi_869cd83e6124370b"></a>
 ## `json_array_append`
@@ -109,8 +117,8 @@ document\json\jansson\array()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `@json_t` | — |
-| `value` | `@json_t` | — |
+| `array` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
+| `value` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
 **Тип результата LMX:** `int`.
 
@@ -130,7 +138,7 @@ document\json\jansson\array_append(input_array input_value)
 
 Источник: [jansson.h:303](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L303)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_array_append](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L303)
 
 
 <a id="method-capi_dcde2798940ca59e"></a>
@@ -140,8 +148,8 @@ document\json\jansson\array_append(input_array input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `@json_t` | — |
-| `value` | `@json_t` | — |
+| `array` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
+| `value` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
 **Тип результата LMX:** `int`.
 
@@ -161,7 +169,7 @@ document\json\jansson\array_append_new(input_array input_value)
 
 Источник: [jansson.h:293](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L293)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_array_append_new](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L293)
 
 
 <a id="method-capi_aaee72289201d4b0"></a>
@@ -171,7 +179,7 @@ document\json\jansson\array_append_new(input_array input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `@json_t` | — |
+| `array` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
 **Тип результата LMX:** `int`.
 
@@ -191,7 +199,7 @@ document\json\jansson\array_clear(input_array)
 
 Источник: [jansson.h:296](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L296)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_array_clear](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L296)
 
 
 <a id="method-capi_3929a38ea37369b5"></a>
@@ -201,8 +209,8 @@ document\json\jansson\array_clear(input_array)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `@json_t` | — |
-| `other` | `@json_t` | — |
+| `array` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
+| `other` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
 **Тип результата LMX:** `int`.
 
@@ -222,7 +230,7 @@ document\json\jansson\array_extend(input_array input_other)
 
 Источник: [jansson.h:297](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L297)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_array_extend](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L297)
 
 
 <a id="method-capi_0fdd7fd9f7c002e2"></a>
@@ -232,7 +240,7 @@ document\json\jansson\array_extend(input_array input_other)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `@const_json_t` | — |
+| `array` | `@const_json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 | `index` | `size_t` | — |
 
 **Тип результата LMX:** `@json_t`.
@@ -253,7 +261,7 @@ document\json\jansson\array_get(input_array input_index)
 
 Источник: [jansson.h:290](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L290)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_array_get](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L290)
 
 
 <a id="method-capi_e746b9dd76031947"></a>
@@ -263,9 +271,9 @@ document\json\jansson\array_get(input_array input_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `@json_t` | — |
+| `array` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 | `ind` | `size_t` | — |
-| `value` | `@json_t` | — |
+| `value` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
 **Тип результата LMX:** `int`.
 
@@ -285,7 +293,7 @@ document\json\jansson\array_insert(input_array input_ind input_value)
 
 Источник: [jansson.h:307](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L307)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_array_insert](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L307)
 
 
 <a id="method-capi_91fadc09aa8bb619"></a>
@@ -295,9 +303,9 @@ document\json\jansson\array_insert(input_array input_ind input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `@json_t` | — |
+| `array` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 | `index` | `size_t` | — |
-| `value` | `@json_t` | — |
+| `value` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
 **Тип результата LMX:** `int`.
 
@@ -317,7 +325,7 @@ document\json\jansson\array_insert_new(input_array input_index input_value)
 
 Источник: [jansson.h:294](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L294)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_array_insert_new](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L294)
 
 
 <a id="method-capi_d40ab37dd578ba11"></a>
@@ -327,7 +335,7 @@ document\json\jansson\array_insert_new(input_array input_index input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `@json_t` | — |
+| `array` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 | `index` | `size_t` | — |
 
 **Тип результата LMX:** `int`.
@@ -348,7 +356,7 @@ document\json\jansson\array_remove(input_array input_index)
 
 Источник: [jansson.h:295](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L295)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_array_remove](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L295)
 
 
 <a id="method-capi_eb6cf46792a72f6e"></a>
@@ -358,9 +366,9 @@ document\json\jansson\array_remove(input_array input_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `@json_t` | — |
+| `array` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 | `ind` | `size_t` | — |
-| `value` | `@json_t` | — |
+| `value` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
 **Тип результата LMX:** `int`.
 
@@ -380,7 +388,7 @@ document\json\jansson\array_set(input_array input_ind input_value)
 
 Источник: [jansson.h:299](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L299)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_array_set](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L299)
 
 
 <a id="method-capi_013046d98d4bfcf6"></a>
@@ -390,9 +398,9 @@ document\json\jansson\array_set(input_array input_ind input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `@json_t` | — |
+| `array` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 | `index` | `size_t` | — |
-| `value` | `@json_t` | — |
+| `value` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
 **Тип результата LMX:** `int`.
 
@@ -412,7 +420,7 @@ document\json\jansson\array_set_new(input_array input_index input_value)
 
 Источник: [jansson.h:292](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L292)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_array_set_new](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L292)
 
 
 <a id="method-capi_304891d655ed20f0"></a>
@@ -422,7 +430,7 @@ document\json\jansson\array_set_new(input_array input_index input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `@const_json_t` | — |
+| `array` | `@const_json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -442,7 +450,7 @@ document\json\jansson\array_size(input_array)
 
 Источник: [jansson.h:289](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L289)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_array_size](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L289)
 
 
 <a id="method-capi_7f90e103d223f411"></a>
@@ -452,7 +460,7 @@ document\json\jansson\array_size(input_array)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `@json_t` | — |
+| `value` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
 **Тип результата LMX:** `@json_t`.
 
@@ -476,6 +484,8 @@ document\json\jansson\copy(input_value)
 
 Источник: [value.c:1056](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/value.c#L1056) · [jansson.h:351](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L351) · [jansson.h:353](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L353)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_copy](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L353)
+
 
 <a id="method-capi_708542bb97f5a051"></a>
 ## `json_decref`
@@ -484,7 +494,7 @@ document\json\jansson\copy(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `json` | `@json_t` | — |
+| `json` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
 ```c
 static JSON_INLINE void json_decref ( json_t * json )
@@ -502,7 +512,7 @@ document\json\jansson\decref(input_json)
 
 Источник: [jansson.h:131](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L131)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_decref](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L131)
 
 
 <a id="method-capi_3d295399b7bf484e"></a>
@@ -512,7 +522,7 @@ document\json\jansson\decref(input_json)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `json` | `@@json_t` | — |
+| `json` | `@@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
 ```c
 static JSON_INLINE void json_decrefp ( json_t * * json )
@@ -530,7 +540,7 @@ document\json\jansson\decrefp(input_json)
 
 Источник: [jansson.h:137](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L137)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_decrefp](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L137)
 
 
 <a id="method-capi_8bffdc5ee66d3cd2"></a>
@@ -540,7 +550,7 @@ document\json\jansson\decrefp(input_json)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `@const_json_t` | — |
+| `value` | `@const_json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
 **Тип результата LMX:** `@json_t`.
 
@@ -560,7 +570,7 @@ document\json\jansson\deep_copy(input_value)
 
 Источник: [jansson.h:354](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L354)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_deep_copy](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L354)
 
 
 <a id="method-capi_67f111ced3c6be18"></a>
@@ -570,7 +580,7 @@ document\json\jansson\deep_copy(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `json` | `@json_t` | — |
+| `json` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
 ```c
 void json_delete ( json_t * json )
@@ -592,6 +602,8 @@ document\json\jansson\delete(input_json)
 
 Источник: [value.c:991](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/value.c#L991) · [jansson.h:128](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L128) · [jansson.h:129](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L129)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_delete](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L129)
+
 
 <a id="method-capi_af4b923613ae09d9"></a>
 ## `json_dump_callback`
@@ -600,7 +612,7 @@ document\json\jansson\delete(input_json)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `json` | `@const_json_t` | — |
+| `json` | `@const_json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 | `callback` | `json_dump_callback_t` | — |
 | `data` | `@` | — |
 | `flags` | `size_t` | — |
@@ -623,7 +635,7 @@ document\json\jansson\dump_callback(input_json input_callback input_data input_f
 
 Источник: [jansson.h:399](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L399)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_dump_callback](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L399)
 
 
 <a id="method-capi_ef98f85adcfbd30b"></a>
@@ -633,8 +645,8 @@ document\json\jansson\dump_callback(input_json input_callback input_data input_f
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `json` | `@const_json_t` | — |
-| `path` | `const_char_ptr` | — |
+| `json` | `@const_json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
+| `path` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 | `flags` | `size_t` | — |
 
 **Тип результата LMX:** `int`.
@@ -655,7 +667,7 @@ document\json\jansson\dump_file(input_json input_path input_flags)
 
 Источник: [jansson.h:398](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L398)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_dump_file](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L398)
 
 
 <a id="method-capi_1a40d491e65c96a6"></a>
@@ -665,7 +677,7 @@ document\json\jansson\dump_file(input_json input_path input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `json` | `@const_json_t` | — |
+| `json` | `@const_json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 | `buffer` | `@char` | — |
 | `size` | `size_t` | — |
 | `flags` | `size_t` | — |
@@ -688,7 +700,7 @@ document\json\jansson\dumpb(input_json input_buffer input_size input_flags)
 
 Источник: [jansson.h:395](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L395)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_dumpb](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L395)
 
 
 <a id="method-capi_1fde950fe44ebfe5"></a>
@@ -698,8 +710,8 @@ document\json\jansson\dumpb(input_json input_buffer input_size input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `json` | `@const_json_t` | — |
-| `output` | `@FILE` | — |
+| `json` | `@const_json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
+| `output` | `@FILE` | Файловый поток C, используемый операцией. † |
 | `flags` | `size_t` | — |
 
 **Тип результата LMX:** `int`.
@@ -720,7 +732,7 @@ document\json\jansson\dumpf(input_json input_output input_flags)
 
 Источник: [jansson.h:396](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L396)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_dumpf](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L396)
 
 
 <a id="method-capi_6edc1ef179b468ac"></a>
@@ -730,7 +742,7 @@ document\json\jansson\dumpf(input_json input_output input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `json` | `@const_json_t` | — |
+| `json` | `@const_json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 | `output` | `int` | — |
 | `flags` | `size_t` | — |
 
@@ -752,7 +764,7 @@ document\json\jansson\dumpfd(input_json input_output input_flags)
 
 Источник: [jansson.h:397](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L397)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_dumpfd](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L397)
 
 
 <a id="method-capi_b9156ccd2ddf1730"></a>
@@ -762,7 +774,7 @@ document\json\jansson\dumpfd(input_json input_output input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `json` | `@const_json_t` | — |
+| `json` | `@const_json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 | `flags` | `size_t` | — |
 
 **Тип результата LMX:** `@char`.
@@ -783,7 +795,7 @@ document\json\jansson\dumps(input_json input_flags)
 
 Источник: [jansson.h:394](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L394)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_dumps](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L394)
 
 
 <a id="method-capi_c0c2021a34cf995c"></a>
@@ -793,8 +805,8 @@ document\json\jansson\dumps(input_json input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value1` | `@const_json_t` | — |
-| `value2` | `@const_json_t` | — |
+| `value1` | `@const_json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
+| `value2` | `@const_json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
 **Тип результата LMX:** `int`.
 
@@ -817,6 +829,8 @@ document\json\jansson\equal(input_value1 input_value2)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [value.c:1020](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/value.c#L1020) · [jansson.h:347](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L347) · [jansson.h:349](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L349)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_equal](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L349)
 
 
 <a id="method-capi_3e7862ae784863ec"></a>
@@ -848,6 +862,8 @@ document\json\jansson\error_code(input_e)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_error_code](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L181)
+
 
 <a id="method-capi_e8a81c1c0eb2c33b"></a>
 ## `json_false`
@@ -875,6 +891,8 @@ document\json\jansson\false()
 Источник: [jansson.h:104](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L104)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_false](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L104)
 
 
 <a id="method-capi_50943e125e697b05"></a>
@@ -904,6 +922,8 @@ document\json\jansson\get_alloc_funcs(input_malloc_fn input_free_fn)
 Источник: [jansson.h:409](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L409)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_get_alloc_funcs](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L409)
 
 
 <a id="method-capi_26df8d67bd5428e0"></a>
@@ -935,6 +955,8 @@ document\json\jansson\get_alloc_funcs2(input_malloc_fn input_realloc_fn input_fr
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_get_alloc_funcs2](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L413)
+
 
 <a id="method-capi_f7915f7939ceff4e"></a>
 ## `json_incref`
@@ -943,7 +965,7 @@ document\json\jansson\get_alloc_funcs2(input_malloc_fn input_realloc_fn input_fr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `json` | `@json_t` | — |
+| `json` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
 **Тип результата LMX:** `@json_t`.
 
@@ -963,7 +985,7 @@ document\json\jansson\incref(input_json)
 
 Источник: [jansson.h:122](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L122)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_incref](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L122)
 
 
 <a id="method-capi_a7cffc64e44397ab"></a>
@@ -995,6 +1017,8 @@ document\json\jansson\integer(input_value)
 
 Источник: [value.c:882](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/value.c#L882) · [jansson.h:101](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L101)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_integer](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L101)
+
 
 <a id="method-capi_3f0516e89a24bbe6"></a>
 ## `json_integer_set`
@@ -1003,7 +1027,7 @@ document\json\jansson\integer(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `integer` | `@json_t` | — |
+| `integer` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 | `value` | `json_int_t` | — |
 
 **Тип результата LMX:** `int`.
@@ -1024,7 +1048,7 @@ document\json\jansson\integer_set(input_integer input_value)
 
 Источник: [jansson.h:321](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L321)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_integer_set](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L321)
 
 
 <a id="method-capi_a25c15bc972eb10a"></a>
@@ -1034,7 +1058,7 @@ document\json\jansson\integer_set(input_integer input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `integer` | `@const_json_t` | — |
+| `integer` | `@const_json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
 **Тип результата LMX:** `json_int_t`.
 
@@ -1054,7 +1078,7 @@ document\json\jansson\integer_value(input_integer)
 
 Источник: [jansson.h:313](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L313)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_integer_value](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L313)
 
 
 <a id="method-capi_acbecc7c12490e3c"></a>
@@ -1089,6 +1113,8 @@ document\json\jansson\load_callback(input_callback input_data input_flags input_
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Синтаксический анализ](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%BD%D1%82%D0%B0%D0%BA%D1%81%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_load_callback](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L376)
+
 
 <a id="method-capi_36896f715ddbdb93"></a>
 ## `json_load_file`
@@ -1097,7 +1123,7 @@ document\json\jansson\load_callback(input_callback input_data input_flags input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `const_char_ptr` | — |
+| `path` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 | `flags` | `size_t` | — |
 | `error` | `@json_error_t` | — |
 
@@ -1119,7 +1145,7 @@ document\json\jansson\load_file(input_path input_flags input_error)
 
 Источник: [jansson.h:374](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L374)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Синтаксический анализ](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%BD%D1%82%D0%B0%D0%BA%D1%81%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_load_file](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L374)
 
 
 <a id="method-capi_5bf3eaac1de535e5"></a>
@@ -1154,6 +1180,8 @@ document\json\jansson\loadb(input_buffer input_buflen input_flags input_error)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Синтаксический анализ](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%BD%D1%82%D0%B0%D0%BA%D1%81%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_loadb](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L368)
+
 
 <a id="method-capi_e3b35f6ca70aec5d"></a>
 ## `json_loadf`
@@ -1162,7 +1190,7 @@ document\json\jansson\loadb(input_buffer input_buflen input_flags input_error)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@FILE` | — |
+| `input` | `@FILE` | Входные данные, используемые операцией. † |
 | `flags` | `size_t` | — |
 | `error` | `@json_error_t` | — |
 
@@ -1184,7 +1212,7 @@ document\json\jansson\loadf(input_input input_flags input_error)
 
 Источник: [jansson.h:370](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L370)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Синтаксический анализ](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%BD%D1%82%D0%B0%D0%BA%D1%81%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_loadf](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L370)
 
 
 <a id="method-capi_28c0cf96ce9ee470"></a>
@@ -1218,6 +1246,8 @@ document\json\jansson\loadfd(input_input input_flags input_error)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Синтаксический анализ](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%BD%D1%82%D0%B0%D0%BA%D1%81%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_loadfd](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L372)
+
 
 <a id="method-capi_3e2b03b8970c9712"></a>
 ## `json_loads`
@@ -1226,7 +1256,7 @@ document\json\jansson\loadfd(input_input input_flags input_error)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `const_char_ptr` | — |
+| `input` | `const_char_ptr` | Входные данные, используемые операцией. † |
 | `flags` | `size_t` | — |
 | `error` | `@json_error_t` | — |
 
@@ -1248,7 +1278,7 @@ document\json\jansson\loads(input_input input_flags input_error)
 
 Источник: [jansson.h:366](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L366)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Синтаксический анализ](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%BD%D1%82%D0%B0%D0%BA%D1%81%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_loads](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L366)
 
 
 <a id="method-capi_d45d771b27ee3a11"></a>
@@ -1278,6 +1308,8 @@ document\json\jansson\null()
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_null](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L106)
+
 
 <a id="method-capi_d3554a9c0c990f82"></a>
 ## `json_number_value`
@@ -1286,7 +1318,7 @@ document\json\jansson\null()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `json` | `@const_json_t` | — |
+| `json` | `@const_json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
 **Тип результата LMX:** `double`.
 
@@ -1307,6 +1339,8 @@ document\json\jansson\number_value(input_json)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [value.c:963](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/value.c#L963) · [jansson.h:315](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L315)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_number_value](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L315)
 
 
 <a id="method-capi_df3b87cba35b0d34"></a>
@@ -1336,6 +1370,8 @@ document\json\jansson\object()
 
 Источник: [jansson.h:93](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L93) · [jansson.h:95](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L95)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_object](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L95)
+
 
 <a id="method-capi_200ba5602528a847"></a>
 ## `json_object_clear`
@@ -1344,7 +1380,7 @@ document\json\jansson\object()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@json_t` | — |
+| `object` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1364,7 +1400,7 @@ document\json\jansson\object_clear(input_object)
 
 Источник: [jansson.h:200](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L200)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_object_clear](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L200)
 
 
 <a id="method-capi_4da1123788a4be94"></a>
@@ -1374,7 +1410,7 @@ document\json\jansson\object_clear(input_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@json_t` | — |
+| `object` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 | `key` | `const_char_ptr` | — |
 
 **Тип результата LMX:** `int`.
@@ -1395,7 +1431,7 @@ document\json\jansson\object_del(input_object input_key)
 
 Источник: [jansson.h:198](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L198)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_object_del](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L198)
 
 
 <a id="method-capi_d9b3ba101d370768"></a>
@@ -1405,9 +1441,9 @@ document\json\jansson\object_del(input_object input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@json_t` | — |
+| `object` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 | `key` | `const_char_ptr` | — |
-| `key_len` | `size_t` | — |
+| `key_len` | `size_t` | Длина или размер данных, на которые ссылается `key`. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1427,7 +1463,7 @@ document\json\jansson\object_deln(input_object input_key input_key_len)
 
 Источник: [jansson.h:199](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L199)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_object_deln](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L199)
 
 
 <a id="method-capi_afffdcd3a11c9e43"></a>
@@ -1437,7 +1473,7 @@ document\json\jansson\object_deln(input_object input_key input_key_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@const_json_t` | — |
+| `object` | `@const_json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 | `key` | `const_char_ptr` | — |
 
 **Тип результата LMX:** `@json_t`.
@@ -1458,7 +1494,7 @@ document\json\jansson\object_get(input_object input_key)
 
 Источник: [jansson.h:189](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L189)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_object_get](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L189)
 
 
 <a id="method-capi_1642e37251124437"></a>
@@ -1468,9 +1504,9 @@ document\json\jansson\object_get(input_object input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@const_json_t` | — |
+| `object` | `@const_json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 | `key` | `const_char_ptr` | — |
-| `key_len` | `size_t` | — |
+| `key_len` | `size_t` | Длина или размер данных, на которые ссылается `key`. † |
 
 **Тип результата LMX:** `@json_t`.
 
@@ -1490,7 +1526,7 @@ document\json\jansson\object_getn(input_object input_key input_key_len)
 
 Источник: [jansson.h:191](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L191)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_object_getn](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L191)
 
 
 <a id="method-capi_e72b38bd02231c31"></a>
@@ -1500,7 +1536,7 @@ document\json\jansson\object_getn(input_object input_key input_key_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@json_t` | — |
+| `object` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
 **Тип результата LMX:** `@`.
 
@@ -1520,7 +1556,7 @@ document\json\jansson\object_iter(input_object)
 
 Источник: [jansson.h:205](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L205)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_object_iter](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L205)
 
 
 <a id="method-capi_a9f9ed56186d5497"></a>
@@ -1530,7 +1566,7 @@ document\json\jansson\object_iter(input_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@json_t` | — |
+| `object` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 | `key` | `const_char_ptr` | — |
 
 **Тип результата LMX:** `@`.
@@ -1551,7 +1587,7 @@ document\json\jansson\object_iter_at(input_object input_key)
 
 Источник: [jansson.h:206](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L206)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_object_iter_at](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L206)
 
 
 <a id="method-capi_16bd40e6dde5530b"></a>
@@ -1583,6 +1619,8 @@ document\json\jansson\object_iter_key(input_iter)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_object_iter_key](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L209)
+
 
 <a id="method-capi_194636187f291866"></a>
 ## `json_object_iter_key_len`
@@ -1613,6 +1651,8 @@ document\json\jansson\object_iter_key_len(input_iter)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_object_iter_key_len](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L210)
+
 
 <a id="method-capi_b18e5190b4f150a7"></a>
 ## `json_object_iter_next`
@@ -1621,7 +1661,7 @@ document\json\jansson\object_iter_key_len(input_iter)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@json_t` | — |
+| `object` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 | `iter` | `@` | — |
 
 **Тип результата LMX:** `@`.
@@ -1642,7 +1682,7 @@ document\json\jansson\object_iter_next(input_object input_iter)
 
 Источник: [jansson.h:208](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L208)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_object_iter_next](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L208)
 
 
 <a id="method-capi_bc4ba060d23de549"></a>
@@ -1652,9 +1692,9 @@ document\json\jansson\object_iter_next(input_object input_iter)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@json_t` | — |
+| `object` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 | `iter` | `@` | — |
-| `value` | `@json_t` | — |
+| `value` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1674,7 +1714,7 @@ document\json\jansson\object_iter_set(input_object input_iter input_value)
 
 Источник: [jansson.h:267](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L267)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_object_iter_set](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L267)
 
 
 <a id="method-capi_1ad545e32d6ba13e"></a>
@@ -1684,9 +1724,9 @@ document\json\jansson\object_iter_set(input_object input_iter input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@json_t` | — |
+| `object` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 | `iter` | `@` | — |
-| `value` | `@json_t` | — |
+| `value` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1706,7 +1746,7 @@ document\json\jansson\object_iter_set_new(input_object input_iter input_value)
 
 Источник: [jansson.h:212](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L212)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_object_iter_set_new](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L212)
 
 
 <a id="method-capi_a0e6b0b13694788d"></a>
@@ -1738,6 +1778,8 @@ document\json\jansson\object_iter_value(input_iter)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_object_iter_value](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L211)
+
 
 <a id="method-capi_df16e3d0369d958f"></a>
 ## `json_object_key_to_iter`
@@ -1768,6 +1810,8 @@ document\json\jansson\object_key_to_iter(input_key)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_object_key_to_iter](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L207)
+
 
 <a id="method-capi_907532dff4e6022c"></a>
 ## `json_object_seed`
@@ -1776,7 +1820,7 @@ document\json\jansson\object_key_to_iter(input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `seed` | `size_t` | — |
+| `seed` | `size_t` | Начальное значение, примешиваемое к вычислению хеша. † |
 
 ```c
 void json_object_seed ( size_t seed )
@@ -1798,6 +1842,8 @@ document\json\jansson\object_seed(input_seed)
 
 Источник: [hashtable_seed.c:266](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/hashtable_seed.c#L266) · [jansson.h:185](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L185) · [jansson.h:187](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L187)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_object_seed](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L187)
+
 
 <a id="method-capi_6926838d71aa1297"></a>
 ## `json_object_set`
@@ -1806,9 +1852,9 @@ document\json\jansson\object_seed(input_seed)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@json_t` | — |
+| `object` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 | `key` | `const_char_ptr` | — |
-| `value` | `@json_t` | — |
+| `value` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1828,7 +1874,7 @@ document\json\jansson\object_set(input_object input_key input_value)
 
 Источник: [jansson.h:248](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L248)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_object_set](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L248)
 
 
 <a id="method-capi_a1600c98a4ec8a45"></a>
@@ -1838,9 +1884,9 @@ document\json\jansson\object_set(input_object input_key input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@json_t` | — |
+| `object` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 | `key` | `const_char_ptr` | — |
-| `value` | `@json_t` | — |
+| `value` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1860,7 +1906,7 @@ document\json\jansson\object_set_new(input_object input_key input_value)
 
 Источник: [jansson.h:193](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L193)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_object_set_new](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L193)
 
 
 <a id="method-capi_9fa00a26348d6396"></a>
@@ -1870,9 +1916,9 @@ document\json\jansson\object_set_new(input_object input_key input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@json_t` | — |
+| `object` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 | `key` | `const_char_ptr` | — |
-| `value` | `@json_t` | — |
+| `value` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1892,7 +1938,7 @@ document\json\jansson\object_set_new_nocheck(input_object input_key input_value)
 
 Источник: [jansson.h:195](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L195)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_object_set_new_nocheck](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L195)
 
 
 <a id="method-capi_db2cdf4417e59ae4"></a>
@@ -1902,9 +1948,9 @@ document\json\jansson\object_set_new_nocheck(input_object input_key input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@json_t` | — |
+| `object` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 | `key` | `const_char_ptr` | — |
-| `value` | `@json_t` | — |
+| `value` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1924,7 +1970,7 @@ document\json\jansson\object_set_nocheck(input_object input_key input_value)
 
 Источник: [jansson.h:257](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L257)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_object_set_nocheck](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L257)
 
 
 <a id="method-capi_604d5b2e90993f06"></a>
@@ -1934,10 +1980,10 @@ document\json\jansson\object_set_nocheck(input_object input_key input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@json_t` | — |
+| `object` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 | `key` | `const_char_ptr` | — |
-| `key_len` | `size_t` | — |
-| `value` | `@json_t` | — |
+| `key_len` | `size_t` | Длина или размер данных, на которые ссылается `key`. † |
+| `value` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1957,7 +2003,7 @@ document\json\jansson\object_setn(input_object input_key input_key_len input_val
 
 Источник: [jansson.h:252](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L252)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_object_setn](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L252)
 
 
 <a id="method-capi_0832371603b01bc9"></a>
@@ -1967,10 +2013,10 @@ document\json\jansson\object_setn(input_object input_key input_key_len input_val
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@json_t` | — |
+| `object` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 | `key` | `const_char_ptr` | — |
-| `key_len` | `size_t` | — |
-| `value` | `@json_t` | — |
+| `key_len` | `size_t` | Длина или размер данных, на которые ссылается `key`. † |
+| `value` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1990,7 +2036,7 @@ document\json\jansson\object_setn_new(input_object input_key input_key_len input
 
 Источник: [jansson.h:194](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L194)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_object_setn_new](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L194)
 
 
 <a id="method-capi_7a445da625e4a061"></a>
@@ -2000,10 +2046,10 @@ document\json\jansson\object_setn_new(input_object input_key input_key_len input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@json_t` | — |
+| `object` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 | `key` | `const_char_ptr` | — |
-| `key_len` | `size_t` | — |
-| `value` | `@json_t` | — |
+| `key_len` | `size_t` | Длина или размер данных, на которые ссылается `key`. † |
+| `value` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2023,7 +2069,7 @@ document\json\jansson\object_setn_new_nocheck(input_object input_key input_key_l
 
 Источник: [jansson.h:196](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L196)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_object_setn_new_nocheck](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L196)
 
 
 <a id="method-capi_ed03800cc7758b22"></a>
@@ -2033,10 +2079,10 @@ document\json\jansson\object_setn_new_nocheck(input_object input_key input_key_l
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@json_t` | — |
+| `object` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 | `key` | `const_char_ptr` | — |
-| `key_len` | `size_t` | — |
-| `value` | `@json_t` | — |
+| `key_len` | `size_t` | Длина или размер данных, на которые ссылается `key`. † |
+| `value` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2056,7 +2102,7 @@ document\json\jansson\object_setn_nocheck(input_object input_key input_key_len i
 
 Источник: [jansson.h:262](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L262)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_object_setn_nocheck](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L262)
 
 
 <a id="method-capi_7a1ab211076e92c9"></a>
@@ -2066,7 +2112,7 @@ document\json\jansson\object_setn_nocheck(input_object input_key input_key_len i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@const_json_t` | — |
+| `object` | `@const_json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -2086,7 +2132,7 @@ document\json\jansson\object_size(input_object)
 
 Источник: [jansson.h:188](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L188)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_object_size](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L188)
 
 
 <a id="method-capi_8cf319e82df3b81f"></a>
@@ -2096,8 +2142,8 @@ document\json\jansson\object_size(input_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@json_t` | — |
-| `other` | `@json_t` | — |
+| `object` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
+| `other` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2117,7 +2163,7 @@ document\json\jansson\object_update(input_object input_other)
 
 Источник: [jansson.h:201](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L201)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_object_update](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L201)
 
 
 <a id="method-capi_96450ad155847e8d"></a>
@@ -2127,8 +2173,8 @@ document\json\jansson\object_update(input_object input_other)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@json_t` | — |
-| `other` | `@json_t` | — |
+| `object` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
+| `other` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2148,7 +2194,7 @@ document\json\jansson\object_update_existing(input_object input_other)
 
 Источник: [jansson.h:202](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L202)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_object_update_existing](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L202)
 
 
 <a id="method-capi_d53ae2f80899f516"></a>
@@ -2158,8 +2204,8 @@ document\json\jansson\object_update_existing(input_object input_other)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@json_t` | — |
-| `other` | `@json_t` | — |
+| `object` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
+| `other` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2179,7 +2225,7 @@ document\json\jansson\object_update_existing_new(input_object input_other)
 
 Источник: [jansson.h:277](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L277)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_object_update_existing_new](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L277)
 
 
 <a id="method-capi_12b42e93aae5309c"></a>
@@ -2189,8 +2235,8 @@ document\json\jansson\object_update_existing_new(input_object input_other)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@json_t` | — |
-| `other` | `@json_t` | — |
+| `object` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
+| `other` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2210,7 +2256,7 @@ document\json\jansson\object_update_missing(input_object input_other)
 
 Источник: [jansson.h:203](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L203)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_object_update_missing](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L203)
 
 
 <a id="method-capi_f9b786af0ae451a1"></a>
@@ -2220,8 +2266,8 @@ document\json\jansson\object_update_missing(input_object input_other)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@json_t` | — |
-| `other` | `@json_t` | — |
+| `object` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
+| `other` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2241,7 +2287,7 @@ document\json\jansson\object_update_missing_new(input_object input_other)
 
 Источник: [jansson.h:283](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L283)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_object_update_missing_new](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L283)
 
 
 <a id="method-capi_246acb6a7ed3e814"></a>
@@ -2251,8 +2297,8 @@ document\json\jansson\object_update_missing_new(input_object input_other)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@json_t` | — |
-| `other` | `@json_t` | — |
+| `object` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
+| `other` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2272,7 +2318,7 @@ document\json\jansson\object_update_new(input_object input_other)
 
 Источник: [jansson.h:271](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L271)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_object_update_new](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L271)
 
 
 <a id="method-capi_8668468f258e04fe"></a>
@@ -2282,8 +2328,8 @@ document\json\jansson\object_update_new(input_object input_other)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@json_t` | — |
-| `other` | `@json_t` | — |
+| `object` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
+| `other` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2303,7 +2349,7 @@ document\json\jansson\object_update_recursive(input_object input_other)
 
 Источник: [jansson.h:204](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L204)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_object_update_recursive](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L204)
 
 
 <a id="method-capi_e79c0d07a7e298e0"></a>
@@ -2314,7 +2360,7 @@ document\json\jansson\object_update_recursive(input_object input_other)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `fmt` | `const_char_ptr` | — |
-| `varargs` | `[]lmx` | — |
+| `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
@@ -2332,6 +2378,8 @@ json_t * json_pack ( const char * fmt , ... ) JANSSON_ATTRS ( ( warn_unused_resu
 
 Источник: [jansson.h:324](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L324) · [jansson.h:326](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L326)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_pack](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L326)
+
 
 <a id="method-capi_71617a4fd8e6cc18"></a>
 ## `json_pack_ex`
@@ -2343,7 +2391,7 @@ json_t * json_pack ( const char * fmt , ... ) JANSSON_ATTRS ( ( warn_unused_resu
 | `error` | `@json_error_t` | — |
 | `flags` | `size_t` | — |
 | `fmt` | `const_char_ptr` | — |
-| `varargs` | `[]lmx` | — |
+| `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
@@ -2359,7 +2407,7 @@ json_t * json_pack_ex ( json_error_t * error , size_t flags , const char * fmt ,
 
 Источник: [jansson.h:327](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L327)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_pack_ex](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L327)
 
 
 <a id="method-capi_e4e86c2173006d3f"></a>
@@ -2391,6 +2439,8 @@ document\json\jansson\real(input_value)
 
 Источник: [value.c:920](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/value.c#L920) · [jansson.h:102](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L102)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_real](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L102)
+
 
 <a id="method-capi_9c55e11a69a4709e"></a>
 ## `json_real_set`
@@ -2399,7 +2449,7 @@ document\json\jansson\real(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `real` | `@json_t` | — |
+| `real` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 | `value` | `double` | — |
 
 **Тип результата LMX:** `int`.
@@ -2420,7 +2470,7 @@ document\json\jansson\real_set(input_real input_value)
 
 Источник: [jansson.h:322](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L322)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_real_set](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L322)
 
 
 <a id="method-capi_ddeb70d6e46238df"></a>
@@ -2430,7 +2480,7 @@ document\json\jansson\real_set(input_real input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `real` | `@const_json_t` | — |
+| `real` | `@const_json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
 **Тип результата LMX:** `double`.
 
@@ -2450,7 +2500,7 @@ document\json\jansson\real_value(input_real)
 
 Источник: [jansson.h:314](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L314)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_real_value](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L314)
 
 
 <a id="method-capi_e4c39e7be7f1d60f"></a>
@@ -2480,6 +2530,8 @@ document\json\jansson\set_alloc_funcs(input_malloc_fn input_free_fn)
 Источник: [jansson.h:408](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L408)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_set_alloc_funcs](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L408)
 
 
 <a id="method-capi_b8d9340d0ff3b406"></a>
@@ -2511,6 +2563,8 @@ document\json\jansson\set_alloc_funcs2(input_malloc_fn input_realloc_fn input_fr
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_set_alloc_funcs2](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L411)
+
 
 <a id="method-capi_f40f7612785b2f6b"></a>
 ## `json_sprintf`
@@ -2519,8 +2573,8 @@ document\json\jansson\set_alloc_funcs2(input_malloc_fn input_realloc_fn input_fr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fmt` | `const_char_ptr` | — |
-| `varargs` | `[]lmx` | — |
+| `fmt` | `const_char_ptr` | Строка формата, описывающая преобразование значений в текст или из текста. † |
+| `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
@@ -2537,6 +2591,8 @@ json_t * json_sprintf ( const char * fmt , ... ) JANSSON_ATTRS ( ( warn_unused_r
 **Форма вызова `json_sprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [jansson.h:340](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L340) · [jansson.h:342](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L342)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_sprintf](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L342)
 
 
 <a id="method-capi_a7e78d2668b00673"></a>
@@ -2568,6 +2624,8 @@ document\json\jansson\string(input_value)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_string](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L97)
+
 
 <a id="method-capi_096d9072c0f40e04"></a>
 ## `json_string_length`
@@ -2576,7 +2634,7 @@ document\json\jansson\string(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `string` | `@const_json_t` | — |
+| `string` | `@const_json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -2596,7 +2654,7 @@ document\json\jansson\string_length(input_string)
 
 Источник: [jansson.h:312](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L312)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_string_length](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L312)
 
 
 <a id="method-capi_8731e3f85109456f"></a>
@@ -2628,6 +2686,8 @@ document\json\jansson\string_nocheck(input_value)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_string_nocheck](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L99)
+
 
 <a id="method-capi_674aba17385188a5"></a>
 ## `json_string_set`
@@ -2636,7 +2696,7 @@ document\json\jansson\string_nocheck(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `string` | `@json_t` | — |
+| `string` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 | `value` | `const_char_ptr` | — |
 
 **Тип результата LMX:** `int`.
@@ -2657,7 +2717,7 @@ document\json\jansson\string_set(input_string input_value)
 
 Источник: [jansson.h:317](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L317)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_string_set](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L317)
 
 
 <a id="method-capi_e93ebcd9c60f22c9"></a>
@@ -2667,7 +2727,7 @@ document\json\jansson\string_set(input_string input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `string` | `@json_t` | — |
+| `string` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 | `value` | `const_char_ptr` | — |
 
 **Тип результата LMX:** `int`.
@@ -2688,7 +2748,7 @@ document\json\jansson\string_set_nocheck(input_string input_value)
 
 Источник: [jansson.h:319](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L319)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_string_set_nocheck](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L319)
 
 
 <a id="method-capi_dfce0d50b6d9b57d"></a>
@@ -2698,7 +2758,7 @@ document\json\jansson\string_set_nocheck(input_string input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `string` | `@json_t` | — |
+| `string` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 | `value` | `const_char_ptr` | — |
 | `len` | `size_t` | — |
 
@@ -2720,7 +2780,7 @@ document\json\jansson\string_setn(input_string input_value input_len)
 
 Источник: [jansson.h:318](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L318)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_string_setn](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L318)
 
 
 <a id="method-capi_8d5ae43ddf530b53"></a>
@@ -2730,7 +2790,7 @@ document\json\jansson\string_setn(input_string input_value input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `string` | `@json_t` | — |
+| `string` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 | `value` | `const_char_ptr` | — |
 | `len` | `size_t` | — |
 
@@ -2752,7 +2812,7 @@ document\json\jansson\string_setn_nocheck(input_string input_value input_len)
 
 Источник: [jansson.h:320](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L320)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_string_setn_nocheck](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L320)
 
 
 <a id="method-capi_109b988686584608"></a>
@@ -2762,7 +2822,7 @@ document\json\jansson\string_setn_nocheck(input_string input_value input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `string` | `@const_json_t` | — |
+| `string` | `@const_json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -2782,7 +2842,7 @@ document\json\jansson\string_value(input_string)
 
 Источник: [jansson.h:311](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L311)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_string_value](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L311)
 
 
 <a id="method-capi_a64763c3bd53caa7"></a>
@@ -2815,6 +2875,8 @@ document\json\jansson\stringn(input_value input_len)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_stringn](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L98)
+
 
 <a id="method-capi_0a007480efc1010f"></a>
 ## `json_stringn_nocheck`
@@ -2846,6 +2908,8 @@ document\json\jansson\stringn_nocheck(input_value input_len)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_stringn_nocheck](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L100)
+
 
 <a id="method-capi_6226aa7f87b4e3c0"></a>
 ## `json_true`
@@ -2874,6 +2938,8 @@ document\json\jansson\true()
 
 Источник: [value.c:974](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/value.c#L974) · [jansson.h:103](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L103)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_true](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L103)
+
 
 <a id="method-capi_17c5e2a3a6a0f997"></a>
 ## `json_unpack`
@@ -2882,9 +2948,9 @@ document\json\jansson\true()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `root` | `@json_t` | — |
+| `root` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 | `fmt` | `const_char_ptr` | — |
-| `varargs` | `[]lmx` | — |
+| `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
@@ -2900,7 +2966,7 @@ int json_unpack ( json_t * root , const char * fmt , ... )
 
 Источник: [jansson.h:335](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L335)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_unpack](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L335)
 
 
 <a id="method-capi_9a3840dc1fb199cd"></a>
@@ -2910,11 +2976,11 @@ int json_unpack ( json_t * root , const char * fmt , ... )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `root` | `@json_t` | — |
+| `root` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 | `error` | `@json_error_t` | — |
 | `flags` | `size_t` | — |
 | `fmt` | `const_char_ptr` | — |
-| `varargs` | `[]lmx` | — |
+| `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
@@ -2930,7 +2996,7 @@ int json_unpack_ex ( json_t * root , json_error_t * error , size_t flags , const
 
 Источник: [jansson.h:336](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L336)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_unpack_ex](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L336)
 
 
 <a id="method-capi_f55b97655a34bc95"></a>
@@ -2943,7 +3009,7 @@ int json_unpack_ex ( json_t * root , json_error_t * error , size_t flags , const
 | `error` | `@json_error_t` | — |
 | `flags` | `size_t` | — |
 | `fmt` | `const_char_ptr` | — |
-| `ap` | `va_list` | — |
+| `ap` | `va_list` | Нативный список аргументов переменной длины, используемый операцией. † |
 
 **Тип результата LMX:** `@json_t`.
 
@@ -2963,7 +3029,7 @@ document\json\jansson\vpack_ex(input_error input_flags input_fmt input_ap)
 
 Источник: [jansson.h:329](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L329)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_vpack_ex](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L329)
 
 
 <a id="method-capi_7f75ac2d2c3ad6b4"></a>
@@ -2973,8 +3039,8 @@ document\json\jansson\vpack_ex(input_error input_flags input_fmt input_ap)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fmt` | `const_char_ptr` | — |
-| `ap` | `va_list` | — |
+| `fmt` | `const_char_ptr` | Строка формата, описывающая преобразование значений в текст или из текста. † |
+| `ap` | `va_list` | Нативный список аргументов переменной длины, используемый операцией. † |
 
 **Тип результата LMX:** `@json_t`.
 
@@ -2994,7 +3060,7 @@ document\json\jansson\vsprintf(input_fmt input_ap)
 
 Источник: [jansson.h:344](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L344)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_vsprintf](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L344)
 
 
 <a id="method-capi_2f16ad575d7351f6"></a>
@@ -3004,11 +3070,11 @@ document\json\jansson\vsprintf(input_fmt input_ap)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `root` | `@json_t` | — |
+| `root` | `@json_t` | Значение JSON: объект, массив, строка, число, логическое значение либо null. † |
 | `error` | `@json_error_t` | — |
 | `flags` | `size_t` | — |
 | `fmt` | `const_char_ptr` | — |
-| `ap` | `va_list` | — |
+| `ap` | `va_list` | Нативный список аргументов переменной длины, используемый операцией. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3028,4 +3094,4 @@ document\json\jansson\vunpack_ex(input_root input_error input_flags input_fmt in
 
 Источник: [jansson.h:337](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L337)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_vunpack_ex](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L337)

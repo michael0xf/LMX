@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_2585a83e8ccbd515"></a>
 ## `tinydir_close`
 
@@ -48,6 +50,8 @@ Source: [tinydir.h:242](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea0153
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Repository: tinydir: tinydir_close](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L242)
+
 
 <a id="method-capi_e12a950a0a52ddda"></a>
 ## `tinydir_file_open`
@@ -57,7 +61,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `@tinydir_file` | — |
-| `path` | `const_char_ptr` | — |
+| `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 
 **LMX result type:** `int`.
 
@@ -97,7 +101,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tinydir.h:254](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L254) · [file_open_sample.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinydir/samples/file_open_sample.c#L12)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Repository: tinydir: tinydir_file_open](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L254)
 
 
 <a id="method-capi_9bd6fd5a2929cd21"></a>
@@ -149,6 +153,8 @@ Source: [tinydir.h:245](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea0153
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Repository: tinydir: tinydir_next](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L245)
+
 
 <a id="method-capi_a1cfc64ca51a6dae"></a>
 ## `tinydir_open`
@@ -158,7 +164,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dir` | `@tinydir_dir` | — |
-| `path` | `const_char_ptr` | — |
+| `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 
 **LMX result type:** `int`.
 
@@ -200,6 +206,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tinydir.h:235](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L235) · [tinydir.h:238](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L238) · [iterate_sample.c:7](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinydir/samples/iterate_sample.c#L7)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Repository: tinydir: tinydir_open](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L238)
+
 
 <a id="method-capi_01d45144eb37c616"></a>
 ## `tinydir_open_sorted`
@@ -209,7 +217,7 @@ Source: [tinydir.h:235](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea0153
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dir` | `@tinydir_dir` | — |
-| `path` | `const_char_ptr` | — |
+| `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 
 **LMX result type:** `int`.
 
@@ -249,7 +257,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tinydir.h:240](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L240) · [random_access_sample.c:8](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinydir/samples/random_access_sample.c#L8)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Repository: tinydir: tinydir_open_sorted](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L240)
 
 
 <a id="method-capi_816347a61128c803"></a>
@@ -281,6 +289,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [tinydir.h:251](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L251)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Repository: tinydir: tinydir_open_subdir_n](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L251)
 
 
 <a id="method-capi_9bd92f3e865d3c91"></a>
@@ -333,6 +343,8 @@ Source: [tinydir.h:247](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea0153
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Repository: tinydir: tinydir_readfile](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L247)
+
 
 <a id="method-capi_07a7326bf829b13b"></a>
 ## `tinydir_readfile_n`
@@ -384,3 +396,5 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [tinydir.h:249](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L249) · [random_access_sample.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinydir/samples/random_access_sample.c#L17)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Repository: tinydir: tinydir_readfile_n](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L249)

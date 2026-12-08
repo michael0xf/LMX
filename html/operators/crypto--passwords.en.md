@@ -53,6 +53,8 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_67da53c606587b9c).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`crypto\crypto_pwhash`](../../docs/core_catalog/bindings/crypto.lm2#L6541)
 
   With this function, do not forget to store all parameters, including the algorithm identifier in order to produce deterministic output. The crypto_pwhash_* definitions, including crypto_pwhash_ALG_DEFAULT, may change.
@@ -69,6 +71,8 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_3e0d22a24ca60e8b).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_pwhash_alg_default`](../../docs/core_catalog/bindings/crypto.lm2#L7107)
 
   **Call shape [`crypto_pwhash_alg_default`](../../docs/core_catalog/bindings/crypto.lm2#L7107):**
@@ -82,6 +86,8 @@ Choose a salt and computation costs; verify a stored string representation using
   Source: [crypto_pwhash.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash.h#L27)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_462ebf0d292edb79).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_pwhash_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L8181)
 
@@ -97,6 +103,8 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_641ab7449bbc48b6).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_pwhash_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L8186)
 
   **Call shape [`crypto_pwhash_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L8186):**
@@ -110,6 +118,8 @@ Choose a salt and computation costs; verify a stored string representation using
   Source: [crypto_pwhash.h:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash.h#L31)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_e47bc0e0fd235559).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_pwhash_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L8191)
 
@@ -125,6 +135,8 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b47549ead5916342).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_pwhash_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L8196)
 
   **Call shape [`crypto_pwhash_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L8196):**
@@ -138,6 +150,8 @@ Choose a salt and computation costs; verify a stored string representation using
   Source: [crypto_pwhash.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash.h#L71)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_3edc9818b711d4cb).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_pwhash_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L8201)
 
@@ -153,6 +167,8 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_6b3683bb6ef66d78).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_pwhash_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L8206)
 
   **Call shape [`crypto_pwhash_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L8206):**
@@ -166,6 +182,8 @@ Choose a salt and computation costs; verify a stored string representation using
   Source: [crypto_pwhash.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash.h#L87)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_01ab61afd90aaba5).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_pwhash_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L8211)
 
@@ -181,6 +199,8 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b8aa12e6db681b50).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_pwhash_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L8216)
 
   **Call shape [`crypto_pwhash_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L8216):**
@@ -194,6 +214,8 @@ Choose a salt and computation costs; verify a stored string representation using
   Source: [crypto_pwhash.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash.h#L75)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_488a42e56b223b3c).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_pwhash_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L8221)
 
@@ -209,6 +231,8 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_7fdbd2235227aa1c).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_pwhash_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L8226)
 
   **Call shape [`crypto_pwhash_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L8226):**
@@ -222,6 +246,8 @@ Choose a salt and computation costs; verify a stored string representation using
   Source: [crypto_pwhash.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash.h#L59)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_54aad7121a08a62f).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_pwhash_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L8231)
 
@@ -237,6 +263,8 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_48238ae2fec5fc08).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_pwhash_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L8236)
 
   **Call shape [`crypto_pwhash_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L8236):**
@@ -250,6 +278,8 @@ Choose a salt and computation costs; verify a stored string representation using
   Source: [crypto_pwhash.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash.h#L91)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_a71ed2656325badf).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_pwhash_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L8241)
 
@@ -265,6 +295,8 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_0b7f91844ec94b70).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_pwhash_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L8246)
 
   **Call shape [`crypto_pwhash_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L8246):**
@@ -278,6 +310,8 @@ Choose a salt and computation costs; verify a stored string representation using
   Source: [crypto_pwhash.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash.h#L39)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_ed350b5cba3a1a2a).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_pwhash_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L7049)
 
@@ -293,6 +327,8 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_71608ed385645ed9).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_pwhash_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8251)
 
   **Call shape [`crypto_pwhash_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8251):**
@@ -306,6 +342,8 @@ Choose a salt and computation costs; verify a stored string representation using
   Source: [crypto_pwhash.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash.h#L47)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_3b0f4f2b473dc68f).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_pwhash_str`](../../docs/core_catalog/bindings/crypto.lm2#L2899)
 
@@ -323,6 +361,8 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_fa4a2d7eb34af807).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_pwhash_str_alg`](../../docs/core_catalog/bindings/crypto.lm2#L2879)
 
   **Call shape [`crypto_pwhash_str_alg`](../../docs/core_catalog/bindings/crypto.lm2#L2879):**
@@ -336,6 +376,8 @@ Choose a salt and computation costs; verify a stored string representation using
   Source: [crypto_pwhash.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash.h#L122)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_c3d97821a6b58b39).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_pwhash_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L3058)
 
@@ -351,6 +393,8 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_5450c06c674d3172).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_pwhash_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3023)
 
   **Call shape [`crypto_pwhash_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3023):**
@@ -364,6 +408,8 @@ Choose a salt and computation costs; verify a stored string representation using
   Source: [crypto_pwhash.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash.h#L128)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_6ecd6e766b26d4b4).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_pwhash_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8326)
 
@@ -379,6 +425,8 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_efefb980a5ccbc1a).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_pwhash_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L7059)
 
   **Call shape [`crypto_pwhash_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L7059):**
@@ -392,6 +440,8 @@ Choose a salt and computation costs; verify a stored string representation using
   Source: [crypto_pwhash.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash.h#L55)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_dafc0c6063816ab1).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 ### Argon2
 
@@ -418,6 +468,8 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_008a874a61beec3d).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Repository: monocypher: crypto_argon2](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L181)
+
 - [`crypto\crypto_pwhash_alg_argon2i13`](../../docs/core_catalog/bindings/crypto.lm2#L7097)
 
   **Call shape [`crypto_pwhash_alg_argon2i13`](../../docs/core_catalog/bindings/crypto.lm2#L7097):**
@@ -431,6 +483,8 @@ Inputs include the password, salt, and memory and computation parameters of the 
   Source: [crypto_pwhash.h:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash.h#L19)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_dcc24781dac94f5d).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_pwhash_alg_argon2id13`](../../docs/core_catalog/bindings/crypto.lm2#L7102)
 
@@ -446,6 +500,8 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_c60a76e3863a31bc).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_pwhash_argon2i`](../../docs/core_catalog/bindings/crypto.lm2#L6553)
 
   **Call shape [`crypto_pwhash_argon2i`](../../docs/core_catalog/bindings/crypto.lm2#L6553):**
@@ -459,6 +515,8 @@ Inputs include the password, salt, and memory and computation parameters of the 
   Source: [crypto_pwhash_argon2i.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_argon2i.h#L91)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_1b3b04342955c580).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_pwhash_argon2i_alg_argon2i13`](../../docs/core_catalog/bindings/crypto.lm2#L7112)
 
@@ -474,6 +532,8 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_395acf7fa0fb036a).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_pwhash_argon2i_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L8021)
 
   **Call shape [`crypto_pwhash_argon2i_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L8021):**
@@ -487,6 +547,8 @@ Inputs include the password, salt, and memory and computation parameters of the 
   Source: [crypto_pwhash_argon2i.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_argon2i.h#L27)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_8598a375b1ee9722).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_pwhash_argon2i_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L8026)
 
@@ -502,6 +564,8 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_7227bc505a5cf7ad).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_pwhash_argon2i_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L8031)
 
   **Call shape [`crypto_pwhash_argon2i_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L8031):**
@@ -515,6 +579,8 @@ Inputs include the password, salt, and memory and computation parameters of the 
   Source: [crypto_pwhash_argon2i.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_argon2i.h#L72)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_583a4c9aae5d55e5).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_pwhash_argon2i_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L8036)
 
@@ -530,6 +596,8 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_07be4f3a23c0f9c4).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_pwhash_argon2i_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L8041)
 
   **Call shape [`crypto_pwhash_argon2i_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L8041):**
@@ -543,6 +611,8 @@ Inputs include the password, salt, and memory and computation parameters of the 
   Source: [crypto_pwhash_argon2i.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_argon2i.h#L59)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_4a746d5b651c5a43).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_pwhash_argon2i_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L8046)
 
@@ -558,6 +628,8 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_f155883aac27aa83).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_pwhash_argon2i_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L8051)
 
   **Call shape [`crypto_pwhash_argon2i_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L8051):**
@@ -571,6 +643,8 @@ Inputs include the password, salt, and memory and computation parameters of the 
   Source: [crypto_pwhash_argon2i.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_argon2i.h#L88)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_911838eb5a2a225c).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_pwhash_argon2i_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L8056)
 
@@ -586,6 +660,8 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_3ad31b8bd742c2dd).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_pwhash_argon2i_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L8061)
 
   **Call shape [`crypto_pwhash_argon2i_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L8061):**
@@ -599,6 +675,8 @@ Inputs include the password, salt, and memory and computation parameters of the 
   Source: [crypto_pwhash_argon2i.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_argon2i.h#L55)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_697526603beb562f).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_pwhash_argon2i_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L8066)
 
@@ -614,6 +692,8 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_3150234ac34f0b9e).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_pwhash_argon2i_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L8071)
 
   **Call shape [`crypto_pwhash_argon2i_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L8071):**
@@ -627,6 +707,8 @@ Inputs include the password, salt, and memory and computation parameters of the 
   Source: [crypto_pwhash_argon2i.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_argon2i.h#L76)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_8745c2ce5ff3be4c).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_pwhash_argon2i_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L8076)
 
@@ -642,6 +724,8 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_da3e16fdd06cc600).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_pwhash_argon2i_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L8081)
 
   **Call shape [`crypto_pwhash_argon2i_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L8081):**
@@ -655,6 +739,8 @@ Inputs include the password, salt, and memory and computation parameters of the 
   Source: [crypto_pwhash_argon2i.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_argon2i.h#L35)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_3253e273c3409d40).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_pwhash_argon2i_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L8086)
 
@@ -670,6 +756,8 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_9defaa42f57fe75b).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_pwhash_argon2i_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8091)
 
   **Call shape [`crypto_pwhash_argon2i_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8091):**
@@ -683,6 +771,8 @@ Inputs include the password, salt, and memory and computation parameters of the 
   Source: [crypto_pwhash_argon2i.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_argon2i.h#L39)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_21ea4b56c1dff81d).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_pwhash_argon2i_str`](../../docs/core_catalog/bindings/crypto.lm2#L2917)
 
@@ -698,6 +788,8 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_e45c94511910ca69).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_pwhash_argon2i_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L3037)
 
   **Call shape [`crypto_pwhash_argon2i_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L3037):**
@@ -711,6 +803,8 @@ Inputs include the password, salt, and memory and computation parameters of the 
   Source: [crypto_pwhash_argon2i.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_argon2i.h#L114)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_554bb3b02d59ee3e).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_pwhash_argon2i_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3002)
 
@@ -726,6 +820,8 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_da1133c3298e42ef).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_pwhash_argon2i_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8096)
 
   **Call shape [`crypto_pwhash_argon2i_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8096):**
@@ -739,6 +835,8 @@ Inputs include the password, salt, and memory and computation parameters of the 
   Source: [crypto_pwhash_argon2i.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_argon2i.h#L43)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_df799ca12c52ef72).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_pwhash_argon2i_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L7039)
 
@@ -754,6 +852,8 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_9767667f50beb2e5).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_pwhash_argon2id`](../../docs/core_catalog/bindings/crypto.lm2#L6565)
 
   **Call shape [`crypto_pwhash_argon2id`](../../docs/core_catalog/bindings/crypto.lm2#L6565):**
@@ -767,6 +867,8 @@ Inputs include the password, salt, and memory and computation parameters of the 
   Source: [crypto_pwhash_argon2id.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_argon2id.h#L91)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_5fee9e0711941ec0).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_pwhash_argon2id_alg_argon2id13`](../../docs/core_catalog/bindings/crypto.lm2#L7117)
 
@@ -782,6 +884,8 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_0c22c1891d171433).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_pwhash_argon2id_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L8101)
 
   **Call shape [`crypto_pwhash_argon2id_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L8101):**
@@ -795,6 +899,8 @@ Inputs include the password, salt, and memory and computation parameters of the 
   Source: [crypto_pwhash_argon2id.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_argon2id.h#L27)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_13bb9553631dec1c).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_pwhash_argon2id_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L8106)
 
@@ -810,6 +916,8 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_16c40e0591b4c8f0).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_pwhash_argon2id_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L8111)
 
   **Call shape [`crypto_pwhash_argon2id_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L8111):**
@@ -823,6 +931,8 @@ Inputs include the password, salt, and memory and computation parameters of the 
   Source: [crypto_pwhash_argon2id.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_argon2id.h#L72)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_8fead4cac59e58d0).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_pwhash_argon2id_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L8116)
 
@@ -838,6 +948,8 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d4704c7f96beb590).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_pwhash_argon2id_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L8121)
 
   **Call shape [`crypto_pwhash_argon2id_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L8121):**
@@ -851,6 +963,8 @@ Inputs include the password, salt, and memory and computation parameters of the 
   Source: [crypto_pwhash_argon2id.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_argon2id.h#L59)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d973cb2baad79e98).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_pwhash_argon2id_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L8126)
 
@@ -866,6 +980,8 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_ae8031a172111465).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_pwhash_argon2id_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L8131)
 
   **Call shape [`crypto_pwhash_argon2id_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L8131):**
@@ -879,6 +995,8 @@ Inputs include the password, salt, and memory and computation parameters of the 
   Source: [crypto_pwhash_argon2id.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_argon2id.h#L88)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_8de48d923bf20e18).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_pwhash_argon2id_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L8136)
 
@@ -894,6 +1012,8 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_2f87dd5bab364025).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_pwhash_argon2id_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L8141)
 
   **Call shape [`crypto_pwhash_argon2id_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L8141):**
@@ -907,6 +1027,8 @@ Inputs include the password, salt, and memory and computation parameters of the 
   Source: [crypto_pwhash_argon2id.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_argon2id.h#L55)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_0e338a175c96c300).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_pwhash_argon2id_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L8146)
 
@@ -922,6 +1044,8 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d57359cd2e9417ec).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_pwhash_argon2id_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L8151)
 
   **Call shape [`crypto_pwhash_argon2id_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L8151):**
@@ -935,6 +1059,8 @@ Inputs include the password, salt, and memory and computation parameters of the 
   Source: [crypto_pwhash_argon2id.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_argon2id.h#L76)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_803061d855ed43a2).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_pwhash_argon2id_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L8156)
 
@@ -950,6 +1076,8 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_5152039162c9f07d).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_pwhash_argon2id_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L8161)
 
   **Call shape [`crypto_pwhash_argon2id_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L8161):**
@@ -963,6 +1091,8 @@ Inputs include the password, salt, and memory and computation parameters of the 
   Source: [crypto_pwhash_argon2id.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_argon2id.h#L35)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_dce9e92f2fa3e92a).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_pwhash_argon2id_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L8166)
 
@@ -978,6 +1108,8 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_dc958171ca833fb1).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_pwhash_argon2id_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8171)
 
   **Call shape [`crypto_pwhash_argon2id_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8171):**
@@ -991,6 +1123,8 @@ Inputs include the password, salt, and memory and computation parameters of the 
   Source: [crypto_pwhash_argon2id.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_argon2id.h#L39)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_01e7a85deb6823f6).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_pwhash_argon2id_str`](../../docs/core_catalog/bindings/crypto.lm2#L2935)
 
@@ -1006,6 +1140,8 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_092e8b9e2219a0a2).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_pwhash_argon2id_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L3044)
 
   **Call shape [`crypto_pwhash_argon2id_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L3044):**
@@ -1019,6 +1155,8 @@ Inputs include the password, salt, and memory and computation parameters of the 
   Source: [crypto_pwhash_argon2id.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_argon2id.h#L114)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_823c81712694244a).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_pwhash_argon2id_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3009)
 
@@ -1034,6 +1172,8 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_e429f4ff4397af81).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_pwhash_argon2id_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8176)
 
   **Call shape [`crypto_pwhash_argon2id_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8176):**
@@ -1048,6 +1188,8 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_38876971f833cb8a).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_pwhash_argon2id_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L7044)
 
   **Call shape [`crypto_pwhash_argon2id_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L7044):**
@@ -1061,6 +1203,8 @@ Inputs include the password, salt, and memory and computation parameters of the 
   Source: [crypto_pwhash_argon2id.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_argon2id.h#L47)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_230ffc520549a12a).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 ### Keys from existing key material
 
@@ -1088,6 +1232,8 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_1619d7b83e6d8931).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_kdf_blake2b_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7821)
 
   **Call shape [`crypto_kdf_blake2b_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7821):**
@@ -1101,6 +1247,8 @@ Deriving subkeys associates the source key with a context, identifier or additio
   Source: [crypto_kdf_blake2b.h:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kdf_blake2b.h#L19)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d3fd4687f2599436).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_kdf_blake2b_contextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7826)
 
@@ -1116,6 +1264,8 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_2c071fd297575f50).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_kdf_blake2b_derive_from_key`](../../docs/core_catalog/bindings/crypto.lm2#L6344)
 
   **Call shape [`crypto_kdf_blake2b_derive_from_key`](../../docs/core_catalog/bindings/crypto.lm2#L6344):**
@@ -1129,6 +1279,8 @@ Deriving subkeys associates the source key with a context, identifier or additio
   Source: [crypto_kdf_blake2b.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kdf_blake2b.h#L34)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d7718089b83fb59d).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_kdf_blake2b_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7831)
 
@@ -1144,6 +1296,8 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_c029dd1a84038832).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_kdf_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7836)
 
   **Call shape [`crypto_kdf_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7836):**
@@ -1157,6 +1311,8 @@ Deriving subkeys associates the source key with a context, identifier or additio
   Source: [crypto_kdf.h:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kdf.h#L23)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_c9e7d3cc37df892f).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_kdf_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7841)
 
@@ -1172,6 +1328,8 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b1025be23f553c8a).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_kdf_contextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7846)
 
   **Call shape [`crypto_kdf_contextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7846):**
@@ -1185,6 +1343,8 @@ Deriving subkeys associates the source key with a context, identifier or additio
   Source: [crypto_kdf.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kdf.h#L27)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_85567a7eda122d4e).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_kdf_derive_from_key`](../../docs/core_catalog/bindings/crypto.lm2#L6326)
 
@@ -1200,6 +1360,8 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_c1263ef774ba3c78).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_kdf_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7891)
 
   **Call shape [`crypto_kdf_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7891):**
@@ -1213,6 +1375,8 @@ Deriving subkeys associates the source key with a context, identifier or additio
   Source: [crypto_kdf.h:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kdf.h#L31)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b66efed617127f94).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_kdf_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9459)
 
@@ -1228,6 +1392,8 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d93ab2862c3b5409).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_kdf_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L7019)
 
   **Call shape [`crypto_kdf_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L7019):**
@@ -1241,6 +1407,8 @@ Deriving subkeys associates the source key with a context, identifier or additio
   Source: [crypto_kdf.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kdf.h#L35)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_bedff9519fb84c08).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\psa_key_derivation_abort`](../../docs/core_catalog/bindings/crypto.lm2#L25333)
 
@@ -1267,6 +1435,8 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_dbb04053485ce555).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\psa_key_derivation_get_capacity`](../../docs/core_catalog/bindings/crypto.lm2#L15899)
 
   Retrieve the current capacity of a key derivation operation.
@@ -1292,6 +1462,8 @@ Deriving subkeys associates the source key with a context, identifier or additio
   Source: [crypto.h:3317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3317) · [crypto.h:3336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3336)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_bac40cc3f1cab66d).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\psa_key_derivation_input_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L21784)
 
@@ -1323,6 +1495,8 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a9d7d109f6208d89).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\psa_key_derivation_input_integer`](../../docs/core_catalog/bindings/crypto.lm2#L21864)
 
   Provide a numeric input for key derivation or key agreement.
@@ -1352,6 +1526,8 @@ Deriving subkeys associates the source key with a context, identifier or additio
   Source: [crypto.h:3423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3423) · [crypto.h:3460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3460)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_272ab15948d727d7).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\psa_key_derivation_input_key`](../../docs/core_catalog/bindings/crypto.lm2#L21842)
 
@@ -1388,6 +1564,8 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_88d03291682cb896).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\psa_key_derivation_key_agreement`](../../docs/core_catalog/bindings/crypto.lm2#L21817)
 
   Perform a key agreement and use the shared secret as input to a key derivation.
@@ -1421,6 +1599,8 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_bc63c1a5421d6f8d).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\psa_key_derivation_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L23258)
 
   Return an initial value for a key derivation operation object.
@@ -1436,6 +1616,8 @@ Deriving subkeys associates the source key with a context, identifier or additio
   Source: [crypto.h:3250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3250) · [crypto.h:3252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3252)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_df5f005509b37845).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\psa_key_derivation_output_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L21914)
 
@@ -1470,6 +1652,8 @@ Deriving subkeys associates the source key with a context, identifier or additio
   Source: [crypto.h:3603](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3603) · [crypto.h:3643](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3643)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_74efe395d72e9c0b).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\psa_key_derivation_output_key`](../../docs/core_catalog/bindings/crypto.lm2#L15847)
 
@@ -1524,6 +1708,8 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_550ea21bd2f54098).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\psa_key_derivation_output_key_custom`](../../docs/core_catalog/bindings/crypto.lm2#L15774)
 
   Derive a key from an ongoing key derivation operation with custom production parameters.
@@ -1576,6 +1762,8 @@ Deriving subkeys associates the source key with a context, identifier or additio
   Source: [crypto.h:3803](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3803) · [crypto.h:3870](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3870)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_4218d945646c7309).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\psa_key_derivation_output_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L15814)
 
@@ -1630,6 +1818,8 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b75b215a962195f7).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\psa_key_derivation_set_capacity`](../../docs/core_catalog/bindings/crypto.lm2#L21933)
 
   Set the maximum capacity of a key derivation operation.
@@ -1656,6 +1846,8 @@ Deriving subkeys associates the source key with a context, identifier or additio
   Source: [crypto.h:3340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3340) · [crypto.h:3364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3364)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_218d14f95f1fd715).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\psa_key_derivation_setup`](../../docs/core_catalog/bindings/crypto.lm2#L21760)
 
@@ -1687,6 +1879,8 @@ Deriving subkeys associates the source key with a context, identifier or additio
   Source: [crypto.h:3254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3254) · [crypto.h:3313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3313)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_91404c1c50875221).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\psa_key_derivation_verify_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L21739)
 
@@ -1735,6 +1929,8 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5dc65b22fecd9d95).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\psa_key_derivation_verify_key`](../../docs/core_catalog/bindings/crypto.lm2#L21892)
 
   Compare output data from a key derivation operation to an expected value stored in a key object.
@@ -1781,6 +1977,8 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6116d8d902870251).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 ### HKDF: extract and expand
 
 Extract obtains an intermediate key; expand produces the requested output length with the supplied info.
@@ -1807,6 +2005,8 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_38d75f164add473a).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HKDF](https://en.wikipedia.org/wiki/HKDF) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Wikipedia: Key derivation function](https://en.wikipedia.org/wiki/Key_derivation_function) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_kdf_hkdf_sha256_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7856)
 
   **Call shape [`crypto_kdf_hkdf_sha256_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7856):**
@@ -1820,6 +2020,8 @@ Extract obtains an intermediate key; expand produces the requested output length
   Source: [crypto_kdf_hkdf_sha256.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kdf_hkdf_sha256.h#L25)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b8397e7828a74e6b).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HKDF](https://en.wikipedia.org/wiki/HKDF) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Wikipedia: Key derivation function](https://en.wikipedia.org/wiki/Key_derivation_function) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_kdf_hkdf_sha256_expand`](../../docs/core_catalog/bindings/crypto.lm2#L6193)
 
@@ -1835,6 +2037,8 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_56e834be3ed0327a).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HKDF](https://en.wikipedia.org/wiki/HKDF) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Wikipedia: Key derivation function](https://en.wikipedia.org/wiki/Key_derivation_function) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_kdf_hkdf_sha256_extract`](../../docs/core_catalog/bindings/crypto.lm2#L6679)
 
   **Call shape [`crypto_kdf_hkdf_sha256_extract`](../../docs/core_catalog/bindings/crypto.lm2#L6679):**
@@ -1848,6 +2052,8 @@ Extract obtains an intermediate key; expand produces the requested output length
   Source: [crypto_kdf_hkdf_sha256.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kdf_hkdf_sha256.h#L32)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_5b94c12038119255).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HKDF](https://en.wikipedia.org/wiki/HKDF) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Wikipedia: Key derivation function](https://en.wikipedia.org/wiki/Key_derivation_function) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_kdf_hkdf_sha256_extract_final`](../../docs/core_catalog/bindings/crypto.lm2#L3671)
 
@@ -1863,6 +2069,8 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_7f65557ae95be84a).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HKDF](https://en.wikipedia.org/wiki/HKDF) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Wikipedia: Key derivation function](https://en.wikipedia.org/wiki/Key_derivation_function) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_kdf_hkdf_sha256_extract_init`](../../docs/core_catalog/bindings/crypto.lm2#L3659)
 
   **Call shape [`crypto_kdf_hkdf_sha256_extract_init`](../../docs/core_catalog/bindings/crypto.lm2#L3659):**
@@ -1876,6 +2084,8 @@ Extract obtains an intermediate key; expand produces the requested output length
   Source: [crypto_kdf_hkdf_sha256.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kdf_hkdf_sha256.h#L56)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_7b0a63c22483cabc).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HKDF](https://en.wikipedia.org/wiki/HKDF) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Wikipedia: Key derivation function](https://en.wikipedia.org/wiki/Key_derivation_function) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_kdf_hkdf_sha256_extract_update`](../../docs/core_catalog/bindings/crypto.lm2#L3646)
 
@@ -1891,6 +2101,8 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_eafab61bc37c5fac).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HKDF](https://en.wikipedia.org/wiki/HKDF) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Wikipedia: Key derivation function](https://en.wikipedia.org/wiki/Key_derivation_function) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_kdf_hkdf_sha256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7861)
 
   **Call shape [`crypto_kdf_hkdf_sha256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7861):**
@@ -1904,6 +2116,8 @@ Extract obtains an intermediate key; expand produces the requested output length
   Source: [crypto_kdf_hkdf_sha256.h:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kdf_hkdf_sha256.h#L21)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_9a9c67a15c857a86).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HKDF](https://en.wikipedia.org/wiki/HKDF) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Wikipedia: Key derivation function](https://en.wikipedia.org/wiki/Key_derivation_function) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_kdf_hkdf_sha256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9478)
 
@@ -1919,6 +2133,8 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_431bfc436726991f).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HKDF](https://en.wikipedia.org/wiki/HKDF) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Wikipedia: Key derivation function](https://en.wikipedia.org/wiki/Key_derivation_function) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_kdf_hkdf_sha256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7866)
 
   **Call shape [`crypto_kdf_hkdf_sha256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7866):**
@@ -1932,6 +2148,8 @@ Extract obtains an intermediate key; expand produces the requested output length
   Source: [crypto_kdf_hkdf_sha256.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kdf_hkdf_sha256.h#L53)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_f1ff2d5696381dc2).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HKDF](https://en.wikipedia.org/wiki/HKDF) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Wikipedia: Key derivation function](https://en.wikipedia.org/wiki/Key_derivation_function) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_kdf_hkdf_sha512_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7871)
 
@@ -1947,6 +2165,8 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_060e4e9b4ef52ee0).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HKDF](https://en.wikipedia.org/wiki/HKDF) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Wikipedia: Key derivation function](https://en.wikipedia.org/wiki/Key_derivation_function) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_kdf_hkdf_sha512_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7876)
 
   **Call shape [`crypto_kdf_hkdf_sha512_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7876):**
@@ -1960,6 +2180,8 @@ Extract obtains an intermediate key; expand produces the requested output length
   Source: [crypto_kdf_hkdf_sha512.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kdf_hkdf_sha512.h#L25)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_5f1675d3b5b6b682).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HKDF](https://en.wikipedia.org/wiki/HKDF) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Wikipedia: Key derivation function](https://en.wikipedia.org/wiki/Key_derivation_function) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_kdf_hkdf_sha512_expand`](../../docs/core_catalog/bindings/crypto.lm2#L6211)
 
@@ -1975,6 +2197,8 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_81291d6bfcce8a79).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HKDF](https://en.wikipedia.org/wiki/HKDF) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Wikipedia: Key derivation function](https://en.wikipedia.org/wiki/Key_derivation_function) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_kdf_hkdf_sha512_extract`](../../docs/core_catalog/bindings/crypto.lm2#L6697)
 
   **Call shape [`crypto_kdf_hkdf_sha512_extract`](../../docs/core_catalog/bindings/crypto.lm2#L6697):**
@@ -1988,6 +2212,8 @@ Extract obtains an intermediate key; expand produces the requested output length
   Source: [crypto_kdf_hkdf_sha512.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kdf_hkdf_sha512.h#L32)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_f291b5b86eade9f6).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HKDF](https://en.wikipedia.org/wiki/HKDF) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Wikipedia: Key derivation function](https://en.wikipedia.org/wiki/Key_derivation_function) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_kdf_hkdf_sha512_extract_final`](../../docs/core_catalog/bindings/crypto.lm2#L3710)
 
@@ -2003,6 +2229,8 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_9a1a650d1b46a55c).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HKDF](https://en.wikipedia.org/wiki/HKDF) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Wikipedia: Key derivation function](https://en.wikipedia.org/wiki/Key_derivation_function) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_kdf_hkdf_sha512_extract_init`](../../docs/core_catalog/bindings/crypto.lm2#L3698)
 
   **Call shape [`crypto_kdf_hkdf_sha512_extract_init`](../../docs/core_catalog/bindings/crypto.lm2#L3698):**
@@ -2016,6 +2244,8 @@ Extract obtains an intermediate key; expand produces the requested output length
   Source: [crypto_kdf_hkdf_sha512.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kdf_hkdf_sha512.h#L57)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_47fa46365d384b3f).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HKDF](https://en.wikipedia.org/wiki/HKDF) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Wikipedia: Key derivation function](https://en.wikipedia.org/wiki/Key_derivation_function) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_kdf_hkdf_sha512_extract_update`](../../docs/core_catalog/bindings/crypto.lm2#L3685)
 
@@ -2031,6 +2261,8 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_1c17e54670902303).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HKDF](https://en.wikipedia.org/wiki/HKDF) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Wikipedia: Key derivation function](https://en.wikipedia.org/wiki/Key_derivation_function) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_kdf_hkdf_sha512_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7881)
 
   **Call shape [`crypto_kdf_hkdf_sha512_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7881):**
@@ -2044,6 +2276,8 @@ Extract obtains an intermediate key; expand produces the requested output length
   Source: [crypto_kdf_hkdf_sha512.h:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kdf_hkdf_sha512.h#L21)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_e177a372776592ca).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HKDF](https://en.wikipedia.org/wiki/HKDF) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Wikipedia: Key derivation function](https://en.wikipedia.org/wiki/Key_derivation_function) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_kdf_hkdf_sha512_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9497)
 
@@ -2059,6 +2293,8 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d44998fee53d5486).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HKDF](https://en.wikipedia.org/wiki/HKDF) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Wikipedia: Key derivation function](https://en.wikipedia.org/wiki/Key_derivation_function) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_kdf_hkdf_sha512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7886)
 
   **Call shape [`crypto_kdf_hkdf_sha512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7886):**
@@ -2072,6 +2308,8 @@ Extract obtains an intermediate key; expand produces the requested output length
   Source: [crypto_kdf_hkdf_sha512.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kdf_hkdf_sha512.h#L54)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_06e37249b61f094d).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HKDF](https://en.wikipedia.org/wiki/HKDF) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Wikipedia: Key derivation function](https://en.wikipedia.org/wiki/Key_derivation_function) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_sha512_hkdf`](../../docs/core_catalog/bindings/crypto.lm2#L27571)
 
@@ -2087,6 +2325,8 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_878bb623edff5862).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HKDF](https://en.wikipedia.org/wiki/HKDF) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Wikipedia: Key derivation function](https://en.wikipedia.org/wiki/Key_derivation_function) · [Repository: monocypher: crypto_sha512_hkdf](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/optional/monocypher-ed25519.h#L109)
+
 - [`crypto\crypto_sha512_hkdf_expand`](../../docs/core_catalog/bindings/crypto.lm2#L27608)
 
   **Call shape [`crypto_sha512_hkdf_expand`](../../docs/core_catalog/bindings/crypto.lm2#L27608):**
@@ -2100,6 +2340,8 @@ Extract obtains an intermediate key; expand produces the requested output length
   Source: [monocypher-ed25519.h:106](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/optional/monocypher-ed25519.h#L106)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_69de428f899daf0e).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HKDF](https://en.wikipedia.org/wiki/HKDF) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Wikipedia: Key derivation function](https://en.wikipedia.org/wiki/Key_derivation_function) · [Repository: monocypher: crypto_sha512_hkdf_expand](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/optional/monocypher-ed25519.h#L106)
 
 - [`crypto\mbedtls_hkdf`](../../docs/core_catalog/bindings/crypto.lm2#L15007)
 
@@ -2122,6 +2364,8 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9a4c3be5bc28245e).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HKDF](https://en.wikipedia.org/wiki/HKDF) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Wikipedia: Key derivation function](https://en.wikipedia.org/wiki/Key_derivation_function) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_hkdf_expand`](../../docs/core_catalog/bindings/crypto.lm2#L15082)
 
   Expand the supplied `prk` into several additional pseudorandom keys, which is the output of the HKDF.
@@ -2143,6 +2387,8 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_77ca5e4580fcf940).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HKDF](https://en.wikipedia.org/wiki/HKDF) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Wikipedia: Key derivation function](https://en.wikipedia.org/wiki/Key_derivation_function) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_hkdf_extract`](../../docs/core_catalog/bindings/crypto.lm2#L15053)
 
   Take the input keying material `ikm` and extract from it a fixed-length pseudorandom key `prk.`
@@ -2163,6 +2409,8 @@ Extract obtains an intermediate key; expand produces the requested output length
   Source: [hkdf.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/hkdf.h#L61) · [hkdf.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/hkdf.h#L85)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_99026d1403eeb74c).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HKDF](https://en.wikipedia.org/wiki/HKDF) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Wikipedia: Key derivation function](https://en.wikipedia.org/wiki/Key_derivation_function) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 ### scrypt
 
@@ -2188,6 +2436,8 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_09add31a8de09e8d).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L8256)
 
   **Call shape [`crypto_pwhash_scryptsalsa208sha256_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L8256):**
@@ -2201,6 +2451,8 @@ Memory and computation parameters determine the cost of deriving a key from a pa
   Source: [crypto_pwhash_scryptsalsa208sha256.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_scryptsalsa208sha256.h#L24)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_7139a1267eef2e0c).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L8261)
 
@@ -2216,6 +2468,8 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_f350bb8da6bfa8c4).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_ll`](../../docs/core_catalog/bindings/crypto.lm2#L3215)
 
   **Call shape [`crypto_pwhash_scryptsalsa208sha256_ll`](../../docs/core_catalog/bindings/crypto.lm2#L3215):**
@@ -2229,6 +2483,8 @@ Memory and computation parameters determine the cost of deriving a key from a pa
   Source: [crypto_pwhash_scryptsalsa208sha256.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_scryptsalsa208sha256.h#L104)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_63fb6d1ef35a9559).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L8266)
 
@@ -2244,6 +2500,8 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_ac61a7386161c6df).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L8271)
 
   **Call shape [`crypto_pwhash_scryptsalsa208sha256_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L8271):**
@@ -2257,6 +2515,8 @@ Memory and computation parameters determine the cost of deriving a key from a pa
   Source: [crypto_pwhash_scryptsalsa208sha256.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_scryptsalsa208sha256.h#L61)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_c99ca2a6d79b330d).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L8276)
 
@@ -2272,6 +2532,8 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_a4343603bd190822).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L8281)
 
   **Call shape [`crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L8281):**
@@ -2285,6 +2547,8 @@ Memory and computation parameters determine the cost of deriving a key from a pa
   Source: [crypto_pwhash_scryptsalsa208sha256.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_scryptsalsa208sha256.h#L77)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_860812f33189d01b).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L8286)
 
@@ -2300,6 +2564,8 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_c4c554f10bc4b504).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L8291)
 
   **Call shape [`crypto_pwhash_scryptsalsa208sha256_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L8291):**
@@ -2313,6 +2579,8 @@ Memory and computation parameters determine the cost of deriving a key from a pa
   Source: [crypto_pwhash_scryptsalsa208sha256.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_scryptsalsa208sha256.h#L52)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_63275bc51d8461e6).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L8296)
 
@@ -2328,6 +2596,8 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_7aaf81cc09a39f20).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L8301)
 
   **Call shape [`crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L8301):**
@@ -2341,6 +2611,8 @@ Memory and computation parameters determine the cost of deriving a key from a pa
   Source: [crypto_pwhash_scryptsalsa208sha256.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_scryptsalsa208sha256.h#L73)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_84fa5403bda99924).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L8306)
 
@@ -2356,6 +2628,8 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_4faf2549121cccfa).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L8311)
 
   **Call shape [`crypto_pwhash_scryptsalsa208sha256_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L8311):**
@@ -2369,6 +2643,8 @@ Memory and computation parameters determine the cost of deriving a key from a pa
   Source: [crypto_pwhash_scryptsalsa208sha256.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_scryptsalsa208sha256.h#L28)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d3c090d0eafce45a).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8316)
 
@@ -2384,6 +2660,8 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_f8cdd2e63dbd01d8).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_str`](../../docs/core_catalog/bindings/crypto.lm2#L2953)
 
   **Call shape [`crypto_pwhash_scryptsalsa208sha256_str`](../../docs/core_catalog/bindings/crypto.lm2#L2953):**
@@ -2397,6 +2675,8 @@ Memory and computation parameters determine the cost of deriving a key from a pa
   Source: [crypto_pwhash_scryptsalsa208sha256.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_scryptsalsa208sha256.h#L90)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_59713471c680310c).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L3051)
 
@@ -2412,6 +2692,8 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_cf0c4b208d0812ef).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3016)
 
   **Call shape [`crypto_pwhash_scryptsalsa208sha256_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3016):**
@@ -2425,6 +2707,8 @@ Memory and computation parameters determine the cost of deriving a key from a pa
   Source: [crypto_pwhash_scryptsalsa208sha256.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_scryptsalsa208sha256.h#L98)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_5563b58084b3cc2a).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8321)
 
@@ -2440,6 +2724,8 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d24a59b115457b86).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_pwhash_scryptsalsa208sha256_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L7054)
 
   **Call shape [`crypto_pwhash_scryptsalsa208sha256_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L7054):**
@@ -2453,6 +2739,8 @@ Memory and computation parameters determine the cost of deriving a key from a pa
   Source: [crypto_pwhash_scryptsalsa208sha256.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_scryptsalsa208sha256.h#L44)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_877eed32ca1de9ef).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 ### Password-authenticated key exchange
 
@@ -2486,6 +2774,8 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_cce65f7b5042fa27).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_ecjpake_derive_secret`](../../docs/core_catalog/bindings/crypto.lm2#L18130)
 
   Derive the shared secret (TLS: Pre-Master Secret).
@@ -2505,6 +2795,8 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ad51ba928285282e).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_ecjpake_free`](../../docs/core_catalog/bindings/crypto.lm2#L24743)
 
   This clears an ECJPAKE context and frees any embedded data structure.
@@ -2521,6 +2813,8 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1315a0a4fe99f3b5).
 
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_ecjpake_init`](../../docs/core_catalog/bindings/crypto.lm2#L24749)
 
   Initialize an ECJPAKE context.
@@ -2536,6 +2830,8 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   Source: [ecjpake.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecjpake.c#L47) · [ecjpake.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecjpake.h#L82)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_40be432d910d6286).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_ecjpake_read_round_one`](../../docs/core_catalog/bindings/crypto.lm2#L18053)
 
@@ -2556,6 +2852,8 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_60f7bcf8a97a18cc).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_ecjpake_read_round_two`](../../docs/core_catalog/bindings/crypto.lm2#L18064)
 
   Read and process the second round message (TLS: contents of the Client/ServerKeyExchange).
@@ -2575,6 +2873,8 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1d5c1fe616842e7a).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_ecjpake_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11569)
 
   Checkup routine
@@ -2592,6 +2892,8 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   Source: [ecjpake.c:1050](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecjpake.c#L1050) · [ecjpake.h:284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecjpake.h#L284)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2402bc260724de9b).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_ecjpake_set_point_format`](../../docs/core_catalog/bindings/crypto.lm2#L18079)
 
@@ -2613,6 +2915,8 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8d94633d6a1e7ae8).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_ecjpake_setup`](../../docs/core_catalog/bindings/crypto.lm2#L18104)
 
   Set up an ECJPAKE context for use.
@@ -2631,6 +2935,8 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   Source: [ecjpake.c:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecjpake.c#L90) · [ecjpake.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecjpake.h#L90)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_321a9859a2ea9f37).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_ecjpake_write_round_one`](../../docs/core_catalog/bindings/crypto.lm2#L18146)
 
@@ -2651,6 +2957,8 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_56be17fd6a70e102).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_ecjpake_write_round_two`](../../docs/core_catalog/bindings/crypto.lm2#L18162)
 
   Generate and write the second round message (TLS: contents of the Client/ServerKeyExchange).
@@ -2670,6 +2978,8 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3e2122ea8d9dcd5b).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_ecjpake_write_shared_key`](../../docs/core_catalog/bindings/crypto.lm2#L18178)
 
   Write the shared key material to be passed to a Key Derivation Function as described in RFC8236.
@@ -2688,6 +2998,8 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   Source: [ecjpake.h:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecjpake.h#L249) · [ecjpake.h:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecjpake.h#L267)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_cdbea3bce1c7cafb).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\psa_crypto_driver_pake_get_cipher_suite`](../../docs/core_catalog/bindings/crypto.lm2#L15498)
 
@@ -2710,6 +3022,8 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_250e4a16cb3a61cd).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\psa_crypto_driver_pake_get_password`](../../docs/core_catalog/bindings/crypto.lm2#L15556)
 
   Get the password from given inputs.
@@ -2731,6 +3045,8 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6c5bccd53e95bf1e).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\psa_crypto_driver_pake_get_password_len`](../../docs/core_catalog/bindings/crypto.lm2#L15512)
 
   Get the length of the password in bytes from given inputs.
@@ -2751,6 +3067,8 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   Source: [crypto_extra.h:1503](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1503) · [crypto_extra.h:1513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1513)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b02202dc32d0e513).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\psa_crypto_driver_pake_get_peer`](../../docs/core_catalog/bindings/crypto.lm2#L15574)
 
@@ -2775,6 +3093,8 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2ce6bf81a75b545a).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\psa_crypto_driver_pake_get_peer_len`](../../docs/core_catalog/bindings/crypto.lm2#L15525)
 
   Get the length of the peer id in bytes from given inputs.
@@ -2795,6 +3115,8 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   Source: [crypto_extra.h:1547](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1547) · [crypto_extra.h:1557](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1557)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5a1d0cfd383b2367).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\psa_crypto_driver_pake_get_user`](../../docs/core_catalog/bindings/crypto.lm2#L15592)
 
@@ -2819,6 +3141,8 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b8a6c1e5f38f601b).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\psa_crypto_driver_pake_get_user_len`](../../docs/core_catalog/bindings/crypto.lm2#L15538)
 
   Get the length of the user id in bytes from given inputs.
@@ -2839,6 +3163,8 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   Source: [crypto_extra.h:1533](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1533) · [crypto_extra.h:1543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1543)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_913a88eb8a229daf).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\psa_pake_abort`](../../docs/core_catalog/bindings/crypto.lm2#L25371)
 
@@ -2865,6 +3191,8 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5e4129c2824ff0fd).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\psa_pake_cipher_suite_init`](../../docs/core_catalog/bindings/crypto.lm2#L23276)
 
   Return an initial value for a PAKE cipher suite object.
@@ -2880,6 +3208,8 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   Source: [crypto_extra.h:1360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1360) · [crypto_extra.h:1362](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1362)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_970423fe5d685bb7).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\psa_pake_cs_get_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L24338)
 
@@ -2899,6 +3229,8 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e5e8537444b41d8a).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\psa_pake_cs_get_bits`](../../docs/core_catalog/bindings/crypto.lm2#L24379)
 
   Retrieve the PAKE primitive bit-size from a PAKE cipher suite.
@@ -2917,6 +3249,8 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_46dffea4aaef01ae).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\psa_pake_cs_get_family`](../../docs/core_catalog/bindings/crypto.lm2#L24357)
 
   Retrieve the PAKE family from a PAKE cipher suite.
@@ -2934,6 +3268,8 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   Source: [crypto_extra.h:1415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1415) · [crypto_extra.h:1421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1421)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5364548c3e6cf9b2).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\psa_pake_cs_get_hash`](../../docs/core_catalog/bindings/crypto.lm2#L24346)
 
@@ -2955,6 +3291,8 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a81fdd8ed59c55ff).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\psa_pake_cs_get_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L24368)
 
   Retrieve the primitive from a PAKE cipher suite.
@@ -2973,6 +3311,8 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_79f6013f45111d2a).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\psa_pake_cs_set_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L22056)
 
   Declare the PAKE algorithm for the cipher suite.
@@ -2988,6 +3328,8 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   Source: [crypto_extra.h:1373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1373) · [crypto_extra.h:1387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1387)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_4e1f00fb039c7264).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\psa_pake_cs_set_hash`](../../docs/core_catalog/bindings/crypto.lm2#L22068)
 
@@ -3005,6 +3347,8 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_53064cbcb9371cc3).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\psa_pake_cs_set_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L22081)
 
   Declare the primitive for a PAKE cipher suite.
@@ -3020,6 +3364,8 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   Source: [crypto_extra.h:1399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1399) · [crypto_extra.h:1412](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1412)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d0a2fe01464bafbb).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\psa_pake_get_implicit_key`](../../docs/core_catalog/bindings/crypto.lm2#L22278)
 
@@ -3062,6 +3408,8 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_159d563db859670a).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\psa_pake_input`](../../docs/core_catalog/bindings/crypto.lm2#L22202)
 
   Provide input for a step of a password-authenticated key exchange.
@@ -3098,6 +3446,8 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_55489862d4d2ab4b).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\psa_pake_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L23285)
 
   Return an initial value for a PAKE operation object.
@@ -3113,6 +3463,8 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   Source: [crypto_extra.h:1499](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1499) · [crypto_extra.h:1501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1501)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_4e09e97178e52f6a).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\psa_pake_output`](../../docs/core_catalog/bindings/crypto.lm2#L22231)
 
@@ -3150,6 +3502,8 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   Source: [crypto_extra.h:1864](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1864) · [crypto_extra.h:1919](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1919)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_02507c020488d140).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\psa_pake_set_password_key`](../../docs/core_catalog/bindings/crypto.lm2#L22154)
 
@@ -3190,6 +3544,8 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_4b3f07897239a1ac).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\psa_pake_set_peer`](../../docs/core_catalog/bindings/crypto.lm2#L22105)
 
   Set the peer ID for a password-authenticated key exchange.
@@ -3221,6 +3577,8 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_12daeb2ce6ccc148).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\psa_pake_set_role`](../../docs/core_catalog/bindings/crypto.lm2#L22176)
 
   Set the application role for a password-authenticated key exchange.
@@ -3251,6 +3609,8 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c2e0d0a12fa5c4b3).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\psa_pake_set_user`](../../docs/core_catalog/bindings/crypto.lm2#L22127)
 
   Set the user ID for a password-authenticated key exchange.
@@ -3280,6 +3640,8 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   Source: [crypto_extra.h:1732](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1732) · [crypto_extra.h:1773](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1773)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_07474e6eaa736fb0).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\psa_pake_setup`](../../docs/core_catalog/bindings/crypto.lm2#L22254)
 
@@ -3316,6 +3678,8 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_40c870e34674e78a).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 ### PKCS and PBKDF2
 
 These families derive key material according to the parameters of their format and derivation function.
@@ -3346,6 +3710,8 @@ These families derive key material according to the parameters of their format a
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5ae643aac34f909e).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_pkcs12_derivation`](../../docs/core_catalog/bindings/crypto.lm2#L23034)
 
   The PKCS#12 derivation function uses a password and a salt to produce pseudo-random bits for a particular "purpose".
@@ -3363,6 +3729,8 @@ These families derive key material according to the parameters of their format a
   Source: [pkcs12.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pkcs12.h#L150) · [pkcs12.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pkcs12.h#L177)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ac5eef8187b9d5a4).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_pkcs12_pbe`](../../docs/core_catalog/bindings/crypto.lm2#L16368)
 
@@ -3382,6 +3750,8 @@ These families derive key material according to the parameters of their format a
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_056a5db5b155f26b).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_pkcs12_pbe_ext`](../../docs/core_catalog/bindings/crypto.lm2#L16338)
 
   PKCS12 Password Based function (encryption / decryption) for cipher-based and mbedtls_md-based PBE's
@@ -3399,6 +3769,8 @@ These families derive key material according to the parameters of their format a
   Source: [pkcs12.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pkcs12.h#L99) · [pkcs12.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pkcs12.h#L139)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_97cea0fe14aa1a62).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_pkcs5_pbes2`](../../docs/core_catalog/bindings/crypto.lm2#L14437)
 
@@ -3418,6 +3790,8 @@ These families derive key material according to the parameters of their format a
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_bd2377128106d3ce).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_pkcs5_pbes2_ext`](../../docs/core_catalog/bindings/crypto.lm2#L14468)
 
   PKCS#5 PBES2 function
@@ -3435,6 +3809,8 @@ These families derive key material according to the parameters of their format a
   Source: [pkcs5.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pkcs5.h#L92) · [pkcs5.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pkcs5.h#L125)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_cfa6c3900830c5d0).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_pkcs5_pbkdf2_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L19241)
 
@@ -3454,6 +3830,8 @@ These families derive key material according to the parameters of their format a
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_836d1228004f2c9f).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PBKDF2](https://en.wikipedia.org/wiki/PBKDF2) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_pkcs5_pbkdf2_hmac_ext`](../../docs/core_catalog/bindings/crypto.lm2#L13315)
 
   PKCS#5 PBKDF2 using HMAC without using the HMAC context
@@ -3472,6 +3850,8 @@ These families derive key material according to the parameters of their format a
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ec42a76d411adce3).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PBKDF2](https://en.wikipedia.org/wiki/PBKDF2) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_pkcs5_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11625)
 
   Checkup routine
@@ -3489,5 +3869,7 @@ These families derive key material according to the parameters of their format a
   Source: [pkcs5.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pkcs5.h#L185) · [pkcs5.h:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pkcs5.h#L190)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b472d17fc095f685).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 [All operator groups](../operators.en.md) · [Cryptography](crypto.en.md)

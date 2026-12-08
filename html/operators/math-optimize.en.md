@@ -45,6 +45,8 @@ L-BFGS minimizes a multivariable function using its value and gradient. Supply a
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.md#method-capi_3269b6dba5e31cab).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Limited-memory BFGS](https://en.wikipedia.org/wiki/Limited-memory_BFGS) · [Wikipedia: Mathematical optimization](https://en.wikipedia.org/wiki/Mathematical_optimization) · [Repository: liblbfgs: lbfgs](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L477)
+
 - [`math\optimize\lbfgs_free`](../../docs/core_catalog/bindings/math.lm2#L37775)
 
   Free an array of variables.
@@ -60,6 +62,8 @@ L-BFGS minimizes a multivariable function using its value and gradient. Supply a
   Source: [lbfgs.h:510](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L510) · [lbfgs.h:516](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L516)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.md#method-capi_1dc3cc24d811870c).
+
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Limited-memory BFGS](https://en.wikipedia.org/wiki/Limited-memory_BFGS) · [Wikipedia: Mathematical optimization](https://en.wikipedia.org/wiki/Mathematical_optimization) · [Repository: liblbfgs: lbfgs_free](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L516)
 
 - [`math\optimize\lbfgs_malloc`](../../docs/core_catalog/bindings/math.lm2#L37678)
 
@@ -77,6 +81,8 @@ L-BFGS minimizes a multivariable function using its value and gradient. Supply a
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.md#method-capi_8e3faacc08ad183c).
 
+  **Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: Limited-memory BFGS](https://en.wikipedia.org/wiki/Limited-memory_BFGS) · [Wikipedia: Mathematical optimization](https://en.wikipedia.org/wiki/Mathematical_optimization) · [Repository: liblbfgs: lbfgs_malloc](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L508)
+
 - [`math\optimize\lbfgs_parameter_init`](../../docs/core_catalog/bindings/math.lm2#L37765)
 
   Initialize L-BFGS parameters to the default values.
@@ -93,6 +99,8 @@ L-BFGS minimizes a multivariable function using its value and gradient. Supply a
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.md#method-capi_e3835af35a545eca).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Limited-memory BFGS](https://en.wikipedia.org/wiki/Limited-memory_BFGS) · [Wikipedia: Mathematical optimization](https://en.wikipedia.org/wiki/Mathematical_optimization) · [Repository: liblbfgs: lbfgs_parameter_init](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L495)
+
 - [`math\optimize\lbfgs_strerror`](../../docs/core_catalog/bindings/math.lm2#L37668)
 
   Get string description of an lbfgs() return code.
@@ -108,6 +116,8 @@ L-BFGS minimizes a multivariable function using its value and gradient. Supply a
   Source: [lbfgs.h:518](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L518) · [lbfgs.h:523](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L523)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.md#method-capi_e8f10d24b8998dfb).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Limited-memory BFGS](https://en.wikipedia.org/wiki/Limited-memory_BFGS) · [Wikipedia: Mathematical optimization](https://en.wikipedia.org/wiki/Mathematical_optimization) · [Repository: liblbfgs: lbfgs_strerror](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L523)
 
 <a id="example-capi_3269b6dba5e31cab"></a>
 ### Call template: `math\optimize\lbfgs`

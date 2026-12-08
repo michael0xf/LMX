@@ -39,6 +39,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.ru.md#method-capi_819d63a9f80afa8d).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
+
 - [`net\cn_error_success`](../../docs/core_catalog/bindings/net.lm2#L4151)
 
   **Форма вызова [`cn_error_success`](../../docs/core_catalog/bindings/net.lm2#L4151):**
@@ -53,6 +55,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.ru.md#method-capi_06b89b8b3690784a).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
+
 - [`net\cn_is_error`](../../docs/core_catalog/bindings/net.lm2#L3704)
 
   **Форма вызова [`cn_is_error`](../../docs/core_catalog/bindings/net.lm2#L3704):**
@@ -66,6 +70,8 @@
   Источник: [cute_net.h:575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L575)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.ru.md#method-capi_53e1bb4634ea748a).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
 - [`net\enet_linked_version`](../../docs/core_catalog/bindings/net.lm2#L9185)
 
@@ -85,6 +91,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_e9f8f3732a9cfb93).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Википедия: RUDP](https://ru.wikipedia.org/wiki/RUDP) · [Репозиторий: enet: enet_linked_version](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L480)
+
 - [`net\err_to_errno`](../../docs/core_catalog/bindings/net.lm2#L19221)
 
   **Форма вызова [`err_to_errno`](../../docs/core_catalog/bindings/net.lm2#L19221):**
@@ -99,6 +107,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_3e31f01f279eae09).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+
 - [`net\lwip_strerr`](../../docs/core_catalog/bindings/net.lm2#L19212)
 
   **Форма вызова [`lwip_strerr`](../../docs/core_catalog/bindings/net.lm2#L19212):**
@@ -112,6 +122,8 @@
   Источник: [err.h:104](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/err.h#L104)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_1e67ba3633783fca).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 ### Подготовка и сброс состояния
 
@@ -141,6 +153,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_d687bcd92a334e83).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Википедия: RUDP](https://ru.wikipedia.org/wiki/RUDP) · [Репозиторий: enet: enet_deinitialize](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L474)
+
 - [`net\enet_initialize`](../../docs/core_catalog/bindings/net.lm2#L9209)
 
   Инициализирует ENet глобально. Должен быть вызван перед использованием любых function в ENet.
@@ -158,6 +172,8 @@
   Источник: [enet.h:454](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L454) · [enet.h:459](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L459)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_0999b4a7787886f9).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Википедия: RUDP](https://ru.wikipedia.org/wiki/RUDP) · [Репозиторий: enet: enet_initialize](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L459)
 
 - [`net\enet_initialize_with_callbacks`](../../docs/core_catalog/bindings/net.lm2#L8729)
 
@@ -177,6 +193,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_f2b4f130166b8ba7).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Википедия: RUDP](https://ru.wikipedia.org/wiki/RUDP) · [Репозиторий: enet: enet_initialize_with_callbacks](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L468)
+
 - [`net\lwip_fuzz_rand`](../../docs/core_catalog/bindings/net.lm2#L23739)
 
   Использовать специальную воспроизводимую версию rand() для нечетких тестов?
@@ -193,6 +211,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_9c006489c5b24766).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+
 - [`net\lwip_if_indextoname`](../../docs/core_catalog/bindings/net.lm2#L23568)
 
   **Форма вызова [`lwip_if_indextoname`](../../docs/core_catalog/bindings/net.lm2#L23568):**
@@ -207,6 +227,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_fe891894cfd73e9e).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+
 - [`net\lwip_if_nametoindex`](../../docs/core_catalog/bindings/net.lm2#L18899)
 
   **Форма вызова [`lwip_if_nametoindex`](../../docs/core_catalog/bindings/net.lm2#L18899):**
@@ -220,6 +242,8 @@
   Источник: [if_api.h:57](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/if_api.h#L57)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_d280d3375f0e4b2d).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 - [`net\lwip_init`](../../docs/core_catalog/bindings/net.lm2#L23849)
 
@@ -237,6 +261,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_7a3848ee657db89c).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+
 - [`net\lwip_itoa`](../../docs/core_catalog/bindings/net.lm2#L20200)
 
   Это может быть #определено для itoa() или snprintf(result, bufsize, "%d", Number) в зависимости от вашей платформы.
@@ -252,6 +278,8 @@
   Источник: [def.h:132](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L132) · [def.h:133](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L133)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_a5ff621174d189d5).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 - [`net\lwip_strnistr`](../../docs/core_catalog/bindings/net.lm2#L19414)
 
@@ -269,6 +297,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_b7f012a70b2ead63).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+
 - [`net\lwip_strnstr`](../../docs/core_catalog/bindings/net.lm2#L19422)
 
   Это может быть #определено для strnstr() в зависимости от вашей платформы.
@@ -285,6 +315,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_53dca5ee3d28554f).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+
 - [`net\netbuf_chain`](../../docs/core_catalog/bindings/net.lm2#L24385)
 
   **Форма вызова [`netbuf_chain`](../../docs/core_catalog/bindings/net.lm2#L24385):**
@@ -298,6 +330,8 @@
   Источник: [netbuf.h:80](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netbuf.h#L80)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_eca6672811c8f4e1).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 - [`net\netbuf_data`](../../docs/core_catalog/bindings/net.lm2#L20828)
 
@@ -313,6 +347,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_962fee5476d1c7ff).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+
 - [`net\netbuf_delete`](../../docs/core_catalog/bindings/net.lm2#L24365)
 
   **Форма вызова [`netbuf_delete`](../../docs/core_catalog/bindings/net.lm2#L24365):**
@@ -327,6 +363,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_b6580e29311a747d).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+
 - [`net\netbuf_first`](../../docs/core_catalog/bindings/net.lm2#L24370)
 
   **Форма вызова [`netbuf_first`](../../docs/core_catalog/bindings/net.lm2#L24370):**
@@ -340,6 +378,8 @@
   Источник: [netbuf.h:85](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netbuf.h#L85)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_075ad22dedd9fce6).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 - [`net\netbuf_new`](../../docs/core_catalog/bindings/net.lm2#L23694)
 
@@ -357,6 +397,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f21d2c06975cb73a).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+
 - [`net\netbuf_next`](../../docs/core_catalog/bindings/net.lm2#L24357)
 
   **Форма вызова [`netbuf_next`](../../docs/core_catalog/bindings/net.lm2#L24357):**
@@ -371,6 +413,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_ec275e8d8faa3d80).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+
 - [`net\netbuf_ref`](../../docs/core_catalog/bindings/net.lm2#L20814)
 
   **Форма вызова [`netbuf_ref`](../../docs/core_catalog/bindings/net.lm2#L20814):**
@@ -384,6 +428,8 @@
   Источник: [netbuf.h:78](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netbuf.h#L78)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f685b13f3d0e5a82).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 - [`net\stats_display`](../../docs/core_catalog/bindings/net.lm2#L23924)
 
@@ -401,6 +447,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_bd7f92798e4874c1).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+
 - [`net\stats_display_proto`](../../docs/core_catalog/bindings/net.lm2#L22737)
 
   **Форма вызова [`stats_display_proto`](../../docs/core_catalog/bindings/net.lm2#L22737):**
@@ -415,6 +463,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_d20c7c752dc413df).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+
 - [`net\stats_display_sys`](../../docs/core_catalog/bindings/net.lm2#L24769)
 
   **Форма вызова [`stats_display_sys`](../../docs/core_catalog/bindings/net.lm2#L24769):**
@@ -428,6 +478,8 @@
   Источник: [stats.h:480](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/stats.h#L480)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_9a20318f3b938bea).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 - [`net\stats_init`](../../docs/core_catalog/bindings/net.lm2#L23930)
 
@@ -445,6 +497,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f3748e20a5b3694e).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+
 - [`net\sys_arch_protect`](../../docs/core_catalog/bindings/net.lm2#L23730)
 
   sys_prot_t sys_arch_protect(void)
@@ -460,6 +514,8 @@
   Источник: [sys_arch.c:772](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/contrib/ports/unix/port/sys_arch.c#L772) · [sys.h:496](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L496)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_b01eb6845331da9e).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 - [`net\sys_arch_sem_wait`](../../docs/core_catalog/bindings/net.lm2#L23270)
 
@@ -479,6 +535,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_24ff033e527926f4).
 
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+
 - [`net\sys_arch_unprotect`](../../docs/core_catalog/bindings/net.lm2#L25397)
 
   void sys_arch_unprotect(sys_prot_t pval)
@@ -495,6 +553,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_5e558bcc9f8ac685).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+
 - [`net\sys_init`](../../docs/core_catalog/bindings/net.lm2#L23935)
 
   **Форма вызова [`sys_init`](../../docs/core_catalog/bindings/net.lm2#L23935):**
@@ -509,6 +569,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_70f6adfc0f1d0923).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+
 - [`net\sys_jiffies`](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_db6dc9cb9846d4fb)
 
   Тики/дрожания с момента включения питания.
@@ -518,6 +580,8 @@
   Источник: [sys.h:442](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L442) · [sys.h:445](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L445)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_db6dc9cb9846d4fb).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 - [`net\sys_msleep`](../../docs/core_catalog/bindings/net.lm2#L25549)
 
@@ -535,6 +599,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_80bd15115e920c42).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+
 - [`net\sys_mutex_lock`](../../docs/core_catalog/bindings/net.lm2#L24929)
 
   **Форма вызова [`sys_mutex_lock`](../../docs/core_catalog/bindings/net.lm2#L24929):**
@@ -548,6 +614,8 @@
   Источник: [sys.h:138](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L138) · [sys.h:143](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L143)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_3a1a17bd4483e701).
+
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 - [`net\sys_mutex_new`](../../docs/core_catalog/bindings/net.lm2#L24907)
 
@@ -567,6 +635,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_99239eb2c34ee346).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+
 - [`net\sys_mutex_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L24934)
 
   **Форма вызова [`sys_mutex_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L24934):**
@@ -580,6 +650,8 @@
   Источник: [sys.h:167](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L167) · [sys.h:174](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L174)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_52b65579d984d10b).
+
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 - [`net\sys_mutex_unlock`](../../docs/core_catalog/bindings/net.lm2#L24939)
 
@@ -595,6 +667,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_a72fac059250d58a).
 
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+
 - [`net\sys_mutex_valid`](../../docs/core_catalog/bindings/net.lm2#L24916)
 
   **Форма вызова [`sys_mutex_valid`](../../docs/core_catalog/bindings/net.lm2#L24916):**
@@ -609,6 +683,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_209d7e1a46008e60).
 
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+
 - [`net\sys_now`](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_a863350c59bb80f6)
 
   Время
@@ -618,6 +694,8 @@
   Источник: [sys_arch.c:734](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/contrib/ports/unix/port/sys_arch.c#L734) · [sys.h:453](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L453)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_a863350c59bb80f6).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 - [`net\sys_sem_new`](../../docs/core_catalog/bindings/net.lm2#L23283)
 
@@ -635,6 +713,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_2def166d35437e7a).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+
 - [`net\sys_sem_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L24962)
 
   **Форма вызова [`sys_sem_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L24962):**
@@ -648,6 +728,8 @@
   Источник: [sys.h:239](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L239) · [sys.h:246](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L246)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_e1d0ceb7cdca95fa).
+
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 - [`net\sys_sem_signal`](../../docs/core_catalog/bindings/net.lm2#L24967)
 
@@ -663,6 +745,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_5053e23d837036d9).
 
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+
 - [`net\sys_sem_valid`](../../docs/core_catalog/bindings/net.lm2#L24949)
 
   **Форма вызова [`sys_sem_valid`](../../docs/core_catalog/bindings/net.lm2#L24949):**
@@ -676,6 +760,8 @@
   Источник: [sys.h:229](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L229) · [sys.h:236](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L236)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_1d84b6040dc76b8d).
+
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 ### Выделение и изменение размера
 
@@ -702,6 +788,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_d538aad89a218910).
 
+  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Википедия: RUDP](https://ru.wikipedia.org/wiki/RUDP) · [Репозиторий: enet: enet_free](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/callbacks.h#L22)
+
 - [`net\enet_malloc`](../../docs/core_catalog/bindings/net.lm2#L9361)
 
   **Форма вызова [`enet_malloc`](../../docs/core_catalog/bindings/net.lm2#L9361):**
@@ -715,6 +803,8 @@
   Источник: [callbacks.h:17](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/callbacks.h#L17) · [callbacks.h:21](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/callbacks.h#L21)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_6934a297d9649cfd).
+
+  **По теме:** [DevDocs: malloc (связанная операция C)](https://devdocs.io/c/memory/malloc) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Википедия: RUDP](https://ru.wikipedia.org/wiki/RUDP) · [Репозиторий: enet: enet_malloc](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/callbacks.h#L21)
 
 - [`net\mem_calloc`](../../docs/core_catalog/bindings/net.lm2#L19354)
 
@@ -734,6 +824,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_c6d6a60caddff84e).
 
+  **По теме:** [DevDocs: calloc (связанная операция C)](https://devdocs.io/c/memory/calloc) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+
 - [`net\mem_free`](../../docs/core_catalog/bindings/net.lm2#L24011)
 
   **Форма вызова [`mem_free`](../../docs/core_catalog/bindings/net.lm2#L24011):**
@@ -747,6 +839,8 @@
   Источник: [mem.h:76](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/mem.h#L76) · [mem.c:212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/core/mem.c#L212)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_439a7381a42e9d3b).
+
+  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 - [`net\mem_free_callback`](../../docs/core_catalog/bindings/net.lm2#L24003)
 
@@ -762,6 +856,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_e4f0f881c014efef).
 
+  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+
 - [`net\mem_init`](../../docs/core_catalog/bindings/net.lm2#L23866)
 
   **Форма вызова [`mem_init`](../../docs/core_catalog/bindings/net.lm2#L23866):**
@@ -775,6 +871,8 @@
   Источник: [mem.h:72](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/mem.h#L72)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_a865ab7c4b82827b).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 - [`net\mem_malloc`](../../docs/core_catalog/bindings/net.lm2#L19363)
 
@@ -790,6 +888,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_cbe7736a80237456).
 
+  **По теме:** [DevDocs: malloc (связанная операция C)](https://devdocs.io/c/memory/malloc) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+
 - [`net\mem_trim`](../../docs/core_catalog/bindings/net.lm2#L20114)
 
   **Форма вызова [`mem_trim`](../../docs/core_catalog/bindings/net.lm2#L20114):**
@@ -803,6 +903,8 @@
   Источник: [mem.h:73](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/mem.h#L73) · [mem.c:678](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/core/mem.c#L678)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_1643c0af6b43b612).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 - [`net\memp_free`](../../docs/core_catalog/bindings/net.lm2#L20023)
 
@@ -820,6 +922,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_1ee5a71cf5d3ada7).
 
+  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+
 - [`net\memp_init`](../../docs/core_catalog/bindings/net.lm2#L23872)
 
   Инициализирует встроенные пулы lwIP. Связанные function: memp_malloc, memp_free
@@ -836,6 +940,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_0752c30bcd369819).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+
 - [`net\memp_malloc`](../../docs/core_catalog/bindings/net.lm2#L19383)
 
   **Форма вызова [`memp_malloc`](../../docs/core_catalog/bindings/net.lm2#L19383):**
@@ -849,6 +955,8 @@
   Источник: [memp.h:147](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/memp.h#L147)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_3c6ce8233a3e4a1c).
+
+  **По теме:** [DevDocs: malloc (связанная операция C)](https://devdocs.io/c/memory/malloc) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 - [`net\memp_malloc_fn`](../../docs/core_catalog/bindings/net.lm2#L20011)
 
@@ -864,6 +972,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_c34b2a1a395fafed).
 
+  **По теме:** [DevDocs: malloc (связанная операция C)](https://devdocs.io/c/memory/malloc) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+
 - [`net\netbuf_alloc`](../../docs/core_catalog/bindings/net.lm2#L20840)
 
   **Форма вызова [`netbuf_alloc`](../../docs/core_catalog/bindings/net.lm2#L20840):**
@@ -877,6 +987,8 @@
   Источник: [netbuf.h:76](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netbuf.h#L76)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_7bd11d13b0541704).
+
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 - [`net\netbuf_free`](../../docs/core_catalog/bindings/net.lm2#L24375)
 
@@ -892,6 +1004,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_3d15ad666277e384).
 
+  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+
 - [`net\stats_display_mem`](../../docs/core_catalog/bindings/net.lm2#L22715)
 
   **Форма вызова [`stats_display_mem`](../../docs/core_catalog/bindings/net.lm2#L22715):**
@@ -905,6 +1019,8 @@
   Источник: [stats.h:478](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/stats.h#L478)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_2c2cc174bd8ab8bc).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 - [`net\stats_display_memp`](../../docs/core_catalog/bindings/net.lm2#L22726)
 
@@ -920,6 +1036,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_3e1c0bbbca1f3803).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+
 - [`net\sys_mutex_free`](../../docs/core_catalog/bindings/net.lm2#L24924)
 
   **Форма вызова [`sys_mutex_free`](../../docs/core_catalog/bindings/net.lm2#L24924):**
@@ -934,6 +1052,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_49382c0187396a41).
 
+  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+
 - [`net\sys_sem_free`](../../docs/core_catalog/bindings/net.lm2#L24957)
 
   **Форма вызова [`sys_sem_free`](../../docs/core_catalog/bindings/net.lm2#L24957):**
@@ -947,6 +1067,8 @@
   Источник: [sys.h:220](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L220) · [sys.h:225](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L225)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_74dac9b2ba17e33b).
+
+  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 ### Очереди и обслуживание событий
 
@@ -971,6 +1093,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_d53b4e0c569f3d19).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Википедия: RUDP](https://ru.wikipedia.org/wiki/RUDP) · [Репозиторий: enet: enet_list_clear](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/list.h#L23)
+
 - [`net\enet_list_insert`](../../docs/core_catalog/bindings/net.lm2#L8543)
 
   **Форма вызова [`enet_list_insert`](../../docs/core_catalog/bindings/net.lm2#L8543):**
@@ -984,6 +1108,8 @@
   Источник: [list.h:25](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/list.h#L25)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_a4023ab55bfbac26).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Википедия: RUDP](https://ru.wikipedia.org/wiki/RUDP) · [Репозиторий: enet: enet_list_insert](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/list.h#L25)
 
 - [`net\enet_list_move`](../../docs/core_catalog/bindings/net.lm2#L8557)
 
@@ -999,6 +1125,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_12239a8a449f4f6a).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Википедия: RUDP](https://ru.wikipedia.org/wiki/RUDP) · [Репозиторий: enet: enet_list_move](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/list.h#L27)
+
 - [`net\enet_list_remove`](../../docs/core_catalog/bindings/net.lm2#L8312)
 
   **Форма вызова [`enet_list_remove`](../../docs/core_catalog/bindings/net.lm2#L8312):**
@@ -1013,6 +1141,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_a378d1f975619f59).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Википедия: RUDP](https://ru.wikipedia.org/wiki/RUDP) · [Репозиторий: enet: enet_list_remove](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/list.h#L26)
+
 - [`net\enet_list_size`](../../docs/core_catalog/bindings/net.lm2#L9290)
 
   **Форма вызова [`enet_list_size`](../../docs/core_catalog/bindings/net.lm2#L9290):**
@@ -1026,6 +1156,8 @@
   Источник: [list.h:29](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/list.h#L29)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_7c035c48814806b1).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Википедия: RUDP](https://ru.wikipedia.org/wiki/RUDP) · [Репозиторий: enet: enet_list_size](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/list.h#L29)
 
 - [`net\sys_arch_mbox_fetch`](../../docs/core_catalog/bindings/net.lm2#L23256)
 
@@ -1043,6 +1175,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_98852c67b43f6429).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+
 - [`net\sys_arch_mbox_tryfetch`](../../docs/core_catalog/bindings/net.lm2#L23241)
 
   **Результат:** 0 (миллисекунды), если сообщение получено, или SYS_MBOX_EMPTY, если почтовый ящик пуст.
@@ -1059,6 +1193,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_38419793c2274e7f).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+
 - [`net\sys_mbox_free`](../../docs/core_catalog/bindings/net.lm2#L24890)
 
   **Форма вызова [`sys_mbox_free`](../../docs/core_catalog/bindings/net.lm2#L24890):**
@@ -1072,6 +1208,8 @@
   Источник: [sys.h:361](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L361) · [sys.h:369](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L369)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_c2f3868ad2a59d53).
+
+  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 - [`net\sys_mbox_new`](../../docs/core_catalog/bindings/net.lm2#L23200)
 
@@ -1089,6 +1227,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f37375bafa236685).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+
 - [`net\sys_mbox_post`](../../docs/core_catalog/bindings/net.lm2#L23228)
 
   **Форма вызова [`sys_mbox_post`](../../docs/core_catalog/bindings/net.lm2#L23228):**
@@ -1102,6 +1242,8 @@
   Источник: [sys.h:286](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L286) · [sys.h:294](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L294)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_a6990bc9af7d707d).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 - [`net\sys_mbox_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L24895)
 
@@ -1117,6 +1259,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_5afab5e4af7617e0).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+
 - [`net\sys_mbox_trypost`](../../docs/core_catalog/bindings/net.lm2#L23212)
 
   **Форма вызова [`sys_mbox_trypost`](../../docs/core_catalog/bindings/net.lm2#L23212):**
@@ -1130,6 +1274,8 @@
   Источник: [sys.h:295](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L295) · [sys.h:304](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L304)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_1e72565c69fbb3e9).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 - [`net\sys_mbox_trypost_fromisr`](../../docs/core_catalog/bindings/net.lm2#L23218)
 
@@ -1145,6 +1291,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_cf19824a7ab09058).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+
 - [`net\sys_mbox_valid`](../../docs/core_catalog/bindings/net.lm2#L24882)
 
   **Форма вызова [`sys_mbox_valid`](../../docs/core_catalog/bindings/net.lm2#L24882):**
@@ -1158,6 +1306,8 @@
   Источник: [sys.h:372](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L372) · [sys.h:379](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L379)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_0d88fc9c0d0eaf71).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 <a id="example-capi_7c035c48814806b1"></a>
 #### Шаблон вызова: `net\enet_list_size`
@@ -1217,6 +1367,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_ba04ff619bdb43b3).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Википедия: RUDP](https://ru.wikipedia.org/wiki/RUDP) · [Репозиторий: enet: enet_time_get](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L490)
+
 - [`net\enet_time_set`](../../docs/core_catalog/bindings/net.lm2#L8511)
 
   Устанавливает текущее время стены в миллисекундах.
@@ -1232,6 +1384,8 @@ Examples:
   Источник: [enet.h:491](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L491) · [enet.h:494](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L494)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_c7933224b6c69530).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Википедия: RUDP](https://ru.wikipedia.org/wiki/RUDP) · [Репозиторий: enet: enet_time_set](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L494)
 
 - [`net\lwip_cyclic_timer`](../../docs/core_catalog/bindings/net.lm2#L23994)
 
@@ -1249,6 +1403,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_928f37af39f05c8d).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+
 - [`net\lwip_memcmp_consttime`](../../docs/core_catalog/bindings/net.lm2#L19654)
 
   Это может быть #определено для чего-то, существующего на вашей платформе. Цель этой function — сравнить memory с постоянным временем выполнения, чтобы предотвратить атаки по времени на различные части stack. Для этого, в отличие от memcmp(), она возвращает только: 0: равно!= 0: не равно.
@@ -1265,6 +1421,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_5225f3cc3b280df5).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+
 - [`net\sys_check_timeouts`](../../docs/core_catalog/bindings/net.lm2#L23744)
 
   **Форма вызова [`sys_check_timeouts`](../../docs/core_catalog/bindings/net.lm2#L23744):**
@@ -1278,6 +1436,8 @@ Examples:
   Источник: [timeouts.h:114](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/timeouts.h#L114)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_25626c6cddee5a1d).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 - [`net\sys_restart_timeouts`](../../docs/core_catalog/bindings/net.lm2#L23942)
 
@@ -1295,6 +1455,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_fd04b7af1384e231).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+
 - [`net\sys_timeout`](../../docs/core_catalog/bindings/net.lm2#L23453)
 
   **Форма вызова [`sys_timeout`](../../docs/core_catalog/bindings/net.lm2#L23453):**
@@ -1308,6 +1470,8 @@ Examples:
   Источник: [timeouts.h:109](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/timeouts.h#L109)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_3d6ab7288210ac79).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 - [`net\sys_timeout_debug`](../../docs/core_catalog/bindings/net.lm2#L23468)
 
@@ -1323,6 +1487,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_5e2f5a19580707ce).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+
 - [`net\sys_timeouts_get_next_timeout`](../../docs/core_catalog/bindings/net.lm2#L23685)
 
   **Форма вызова [`sys_timeouts_get_next_timeout`](../../docs/core_catalog/bindings/net.lm2#L23685):**
@@ -1336,6 +1502,8 @@ Examples:
   Источник: [timeouts.h:118](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/timeouts.h#L118)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_b3ff98232ccc4863).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 - [`net\sys_timeouts_init`](../../docs/core_catalog/bindings/net.lm2#L23948)
 
@@ -1353,6 +1521,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_e561a089aebeabfd).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+
 - [`net\sys_timeouts_sleeptime`](../../docs/core_catalog/bindings/net.lm2#L23750)
 
   Возвращает время, оставшееся до наступления следующего timeout. Если timeout не поставлены в очередь, возвращается 0xffffffff.
@@ -1369,6 +1539,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_1c1b01f223e6cbe1).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+
 - [`net\sys_untimeout`](../../docs/core_catalog/bindings/net.lm2#L23367)
 
   Просмотрите список timeout (только для этой задачи) и удалите первую соответствующую запись (последующие записи остаются нетронутыми), даже если timeout еще не сработал.
@@ -1384,6 +1556,8 @@ Examples:
   Источник: [timeouts.c:308](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/timeouts.c#L308) · [timeouts.h:112](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/timeouts.h#L112)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_0441da45e245430f).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 ### Порядок байтов
 
@@ -1409,6 +1583,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_d95e7e07688ff430).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+
 - [`net\lwip_htons`](../../docs/core_catalog/bindings/net.lm2#L25529)
 
   Преобразуйте u16_t из хостового в сетевой byte order.
@@ -1426,5 +1602,7 @@ Examples:
   Источник: [def.c:69](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/def.c#L69) · [def.h:96](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/def.h#L96)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_ca767eec311ea079).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
 
 [Все группы операторов](../operators.ru.md) · [Сетевые операции](net.ru.md)

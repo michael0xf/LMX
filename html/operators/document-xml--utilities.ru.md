@@ -39,6 +39,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_77bac484c83577c8).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlDictCreate`](../../docs/core_catalog/bindings/document.lm2#L117179)
 
   Конструктор и деструктор.
@@ -56,6 +58,8 @@
   Источник: [dict.c:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/dict.c#L258) · [dict.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/dict.h#L37)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4c74524d1eb921fd).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlDictCreateSub`](../../docs/core_catalog/bindings/document.lm2#L118485)
 
@@ -75,6 +79,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0ada64be3e683c12).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlDictExists`](../../docs/core_catalog/bindings/document.lm2#L111522)
 
   Проверьте, существует ли string в словаре.
@@ -93,6 +99,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4344b38b29bf944a).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlDictFree`](../../docs/core_catalog/bindings/document.lm2#L118473)
 
   Освободите хэш `dict` и его содержимое. Пользовательские данные освобождаются с помощью `f`, если они предусмотрены.
@@ -108,6 +116,8 @@
   Источник: [dict.c:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/dict.c#L323) · [dict.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/dict.h#L52)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8eacc44a6dd3ce9d).
+
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlDictGetUsage`](../../docs/core_catalog/bindings/document.lm2#L118464)
 
@@ -127,6 +137,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7808f043e1e507e9).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlDictLookup`](../../docs/core_catalog/bindings/document.lm2#L111531)
 
   Поиск записи в словаре.
@@ -144,6 +156,8 @@
   Источник: [dict.c:815](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/dict.c#L815) · [dict.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/dict.h#L54)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_51bea1f72a3034e7).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlDictOwns`](../../docs/core_catalog/bindings/document.lm2#L111506)
 
@@ -163,6 +177,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d9876cd827ac023c).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlDictQLookup`](../../docs/core_catalog/bindings/document.lm2#L111547)
 
   Найдите QName `prefix:name` и добавьте его в словарь, если оно не найдено.
@@ -180,6 +196,8 @@
   Источник: [dict.c:878](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/dict.c#L878) · [dict.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/dict.h#L66)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_21f12af44723fda1).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlDictReference`](../../docs/core_catalog/bindings/document.lm2#L118446)
 
@@ -199,6 +217,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ca831124f85d1bcd).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlDictSetLimit`](../../docs/core_catalog/bindings/document.lm2#L111561)
 
   Установить ограничение размера словаря. Добавлено в 2.9.0.
@@ -217,6 +237,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e5d8f7577d5b56b9).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlDictSize`](../../docs/core_catalog/bindings/document.lm2#L118453)
 
   Запросите количество элементов, установленных в хеше `dict`.
@@ -234,6 +256,8 @@
   Источник: [dict.c:387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/dict.c#L387) · [dict.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/dict.h#L73)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_dcda9fdfbccfeb9c).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 ### Хеш-таблицы
 
@@ -259,6 +283,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e98aeac219b9fa05).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlHashAdd2`](../../docs/core_catalog/bindings/document.lm2#L112656)
 
   Добавьте запись hash table с двумя string в качестве ключа.
@@ -276,6 +302,8 @@
   Источник: [hash.c:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/hash.c#L614) · [hash.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/hash.h#L123)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e4a686026d4b57ed).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlHashAdd3`](../../docs/core_catalog/bindings/document.lm2#L112852)
 
@@ -295,6 +323,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_172df206d7790fe2).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlHashAddEntry`](../../docs/core_catalog/bindings/document.lm2#L112588)
 
   Добавьте запись hash table. Если запись с этим ключом уже существует, payload не будут обновлены и будет возвращен -1. Это return value нельзя отличить от ошибок нехватки memory, поэтому эту function следует использовать с осторожностью.
@@ -312,6 +342,8 @@
   Источник: [hash.c:654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/hash.c#L654) · [hash.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/hash.h#L114)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_574834059f679550).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlHashAddEntry2`](../../docs/core_catalog/bindings/document.lm2#L112666)
 
@@ -331,6 +363,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5df800638bc2afc4).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlHashAddEntry3`](../../docs/core_catalog/bindings/document.lm2#L112863)
 
   Добавьте запись hash table с тремя string в качестве ключа.
@@ -349,6 +383,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_341c4269c8e5b101).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlHashCopy`](../../docs/core_catalog/bindings/document.lm2#L112910)
 
   **Результат:** новую таблицу или NULL, если memory allocation не удалось.
@@ -364,6 +400,8 @@
   Источник: [hash.c:1150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/hash.c#L1150) · [hash.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/hash.h#L219)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f1e05033c9bfb69f).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlHashCopySafe`](../../docs/core_catalog/bindings/document.lm2#L112927)
 
@@ -383,6 +421,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_771a8c8a7c48a0f2).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlHashCreate`](../../docs/core_catalog/bindings/document.lm2#L108209)
 
   Конструктор и деструктор.
@@ -400,6 +440,8 @@
   Источник: [hash.c:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/hash.c#L150) · [hash.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/hash.h#L91)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_71fbdccae17b3fd1).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlHashCreateDict`](../../docs/core_catalog/bindings/document.lm2#L109098)
 
@@ -419,6 +461,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_92d7f3499865ad62).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlHashDefaultDeallocator`](../../docs/core_catalog/bindings/document.lm2#L109500)
 
   **Форма вызова [`xmlHashDefaultDeallocator`](../../docs/core_catalog/bindings/document.lm2#L109500):**
@@ -432,6 +476,8 @@
   Источник: [hash.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/hash.h#L103)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6c2a50b0c1ac33f0).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlHashFree`](../../docs/core_catalog/bindings/document.lm2#L112939)
 
@@ -448,6 +494,8 @@
   Источник: [hash.c:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/hash.c#L216) · [hash.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/hash.h#L100)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a5a40e0fe0ef99eb).
+
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlHashLookup`](../../docs/core_catalog/bindings/document.lm2#L112561)
 
@@ -467,6 +515,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_95bfb46660a7642e).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlHashLookup2`](../../docs/core_catalog/bindings/document.lm2#L112623)
 
   Найдите payload, указанную в файле (`key`, `key2`) tuple.
@@ -484,6 +534,8 @@
   Источник: [hash.c:815](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/hash.c#L815) · [hash.h:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/hash.h#L184)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_080778255b48bea0).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlHashLookup3`](../../docs/core_catalog/bindings/document.lm2#L112832)
 
@@ -503,6 +555,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_84cafdb671adc108).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlHashQLookup`](../../docs/core_catalog/bindings/document.lm2#L112638)
 
   Найдите payload, указанную QName `prefix:name` или `name`.
@@ -520,6 +574,8 @@
   Источник: [hash.c:829](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/hash.c#L829) · [hash.h:193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/hash.h#L193)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2e2ce14033ca1f69).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlHashQLookup2`](../../docs/core_catalog/bindings/document.lm2#L112706)
 
@@ -539,6 +595,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_46be4481bd4c4bff).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlHashQLookup3`](../../docs/core_catalog/bindings/document.lm2#L112771)
 
   Найдите payload, указанную кортежем QNames.
@@ -556,6 +614,8 @@
   Источник: [hash.c:885](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/hash.c#L885) · [hash.h:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/hash.h#L203)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ebfc0c6d2a15d6c7).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlHashRemoveEntry`](../../docs/core_catalog/bindings/document.lm2#L112897)
 
@@ -575,6 +635,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_aa5991c1f2fc9169).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlHashRemoveEntry2`](../../docs/core_catalog/bindings/document.lm2#L112881)
 
   Удалите запись с двумя string в качестве ключа.
@@ -592,6 +654,8 @@
   Источник: [hash.c:1193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/hash.c#L1193) · [hash.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/hash.h#L166)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_717f924e298fc815).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlHashRemoveEntry3`](../../docs/core_catalog/bindings/document.lm2#L112747)
 
@@ -611,6 +675,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fe3fe45814e7141d).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlHashScan`](../../docs/core_catalog/bindings/document.lm2#L112967)
 
   Сканируйте хэш `table` и примените `scan` к каждому значению.
@@ -626,6 +692,8 @@
   Источник: [hash.c:951](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/hash.c#L951) · [hash.h:224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/hash.h#L224)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e0083b1af1cf559f).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlHashScan3`](../../docs/core_catalog/bindings/document.lm2#L112792)
 
@@ -643,6 +711,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e51f3242a0b0f433).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlHashScanFull`](../../docs/core_catalog/bindings/document.lm2#L112953)
 
   Сканируйте хэш `table` и примените `scan` к каждому значению.
@@ -659,6 +729,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_065a7c0b414d554e).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlHashScanFull3`](../../docs/core_catalog/bindings/document.lm2#L112727)
 
   Отсканируйте хэш `table` и примените `scan` к каждому совпадению значений (`key`, `key2`, `key3`) tuple). Если один из ключей имеет значение null, сравнение считается совпадающим.
@@ -674,6 +746,8 @@
   Источник: [hash.c:1037](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/hash.c#L1037) · [hash.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/hash.h#L239)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e148024f064e89dc).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlHashSize`](../../docs/core_catalog/bindings/document.lm2#L118680)
 
@@ -693,6 +767,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b9bfdc7ea780998a).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlHashUpdateEntry`](../../docs/core_catalog/bindings/document.lm2#L112607)
 
   Добавьте запись hash table. Если запись с этим ключом уже существует, старая payload будет освобождена и обновлена ​​новым значением.
@@ -710,6 +786,8 @@
   Источник: [hash.c:730](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/hash.c#L730) · [hash.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/hash.h#L118)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ff190d810b3faf79).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlHashUpdateEntry2`](../../docs/core_catalog/bindings/document.lm2#L112686)
 
@@ -729,6 +807,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7ac8310bc4afbc4b).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlHashUpdateEntry3`](../../docs/core_catalog/bindings/document.lm2#L112814)
 
   Добавьте запись hash table с тремя string в качестве ключа.
@@ -746,6 +826,8 @@
   Источник: [hash.c:777](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/hash.c#L777) · [hash.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/hash.h#L151)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d2dd3ccb95d21b34).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 ### Выделение и учёт памяти
 
@@ -769,6 +851,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_01424376bd35b49c).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlGcMemGet`](../../docs/core_catalog/bindings/document.lm2#L112529)
 
   Предоставляет набор function доступа к memory, которые используются в настоящее время. mallocAtomicFunc специализируется на распределении atomic блоков (т. е. областей, полезных для memory allocator со сборкой мусора).
@@ -786,6 +870,8 @@
   Источник: [xmlmemory.c:529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlmemory.c#L529) · [xmlmemory.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmemory.h#L137)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e243184961eda2a2).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlGcMemSetup`](../../docs/core_catalog/bindings/document.lm2#L116768)
 
@@ -805,6 +891,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_38cc8fbce8220f1f).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlInitMemory`](../../docs/core_catalog/bindings/document.lm2#L116962)
 
   Инициализация слоя memory.
@@ -823,6 +911,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2813001eb4d3ea17).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlMallocAtomicLoc`](../../docs/core_catalog/bindings/document.lm2#L116697)
 
   **Форма вызова [`xmlMallocAtomicLoc`](../../docs/core_catalog/bindings/document.lm2#L116697):**
@@ -837,6 +927,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7f0c7a33cf0352c7).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlMallocLoc`](../../docs/core_catalog/bindings/document.lm2#L116704)
 
   **Форма вызова [`xmlMallocLoc`](../../docs/core_catalog/bindings/document.lm2#L116704):**
@@ -850,6 +942,8 @@
   Источник: [xmlmemory.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmemory.h#L187)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0d5822a6d3ccbc5b).
+
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlMemBlocks`](../../docs/core_catalog/bindings/document.lm2#L117088)
 
@@ -869,6 +963,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7a6f2fef2d2e026c).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlMemDisplay`](../../docs/core_catalog/bindings/document.lm2#L117517)
 
   **Форма вызова [`xmlMemDisplay`](../../docs/core_catalog/bindings/document.lm2#L117517):**
@@ -883,6 +979,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_bb161ff40b106261).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlMemDisplayLast`](../../docs/core_catalog/bindings/document.lm2#L109136)
 
   **Форма вызова [`xmlMemDisplayLast`](../../docs/core_catalog/bindings/document.lm2#L109136):**
@@ -896,6 +994,8 @@
   Источник: [xmlmemory.h:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmemory.h#L170)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6c7fdb579a54caa7).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlMemFree`](../../docs/core_catalog/bindings/document.lm2#L117507)
 
@@ -912,6 +1012,8 @@
   Источник: [xmlmemory.c:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlmemory.c#L179) · [xmlmemory.h:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmemory.h#L182)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_813ea9d5d61cb980).
+
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlMemGet`](../../docs/core_catalog/bindings/document.lm2#L112547)
 
@@ -931,6 +1033,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b4f15af6e4d1b62b).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlMemMalloc`](../../docs/core_catalog/bindings/document.lm2#L120457)
 
   эквивалент malloc() с регистрацией информации о распределении.
@@ -948,6 +1052,8 @@
   Источник: [xmlmemory.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlmemory.c#L88) · [xmlmemory.h:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmemory.h#L178)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5134e70d49ea3c32).
+
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlMemRealloc`](../../docs/core_catalog/bindings/document.lm2#L109782)
 
@@ -967,6 +1073,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_45796312e8a24ef2).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlMemSetup`](../../docs/core_catalog/bindings/document.lm2#L116787)
 
   Способ перегрузки существующих function. function xmlGc имеет дополнительную запись для распределения atomic блоков, полезную для memory allocator со сборкой мусора.
@@ -985,6 +1093,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_16575edb95920a18).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlMemShow`](../../docs/core_catalog/bindings/document.lm2#L109124)
 
   **Форма вызова [`xmlMemShow`](../../docs/core_catalog/bindings/document.lm2#L109124):**
@@ -998,6 +1108,8 @@
   Источник: [xmlmemory.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmemory.h#L173)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_efa75a0fe7dba515).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlMemSize`](../../docs/core_catalog/bindings/document.lm2#L117498)
 
@@ -1017,6 +1129,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_537591d3550a8c0a).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlMemStrdupLoc`](../../docs/core_catalog/bindings/document.lm2#L108430)
 
   **Форма вызова [`xmlMemStrdupLoc`](../../docs/core_catalog/bindings/document.lm2#L108430):**
@@ -1030,6 +1144,8 @@
   Источник: [xmlmemory.h:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmemory.h#L196)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4e0200ba4edd65ff).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlMemUsed`](../../docs/core_catalog/bindings/document.lm2#L117095)
 
@@ -1049,6 +1165,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2fdfd7eefc2fc7d0).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlMemoryStrdup`](../../docs/core_catalog/bindings/document.lm2#L108037)
 
   эквивалент strdup() с протоколированием информации о выделении.
@@ -1066,6 +1184,8 @@
   Источник: [xmlmemory.c:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlmemory.c#L228) · [xmlmemory.h:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmemory.h#L184)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_11a6d2d8e5a43151).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlModuleFree`](../../docs/core_catalog/bindings/document.lm2#L118833)
 
@@ -1085,6 +1205,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7e04a226cc0bb608).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlReallocLoc`](../../docs/core_catalog/bindings/document.lm2#L109798)
 
   **Форма вызова [`xmlReallocLoc`](../../docs/core_catalog/bindings/document.lm2#L109798):**
@@ -1098,6 +1220,8 @@
   Источник: [xmlmemory.h:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmemory.h#L190)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f6ab69758c57772c).
+
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 ### Диагностика
 
@@ -1124,6 +1248,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_cafdd1f0e693c195).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlFormatError`](../../docs/core_catalog/bindings/document.lm2#L110443)
 
   Сообщите об ошибке форматирования в callback, подобный printf.
@@ -1139,6 +1265,8 @@
   Источник: [error.c:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/error.c#L401) · [xmlerror.h:1041](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlerror.h#L1041)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_76af3a167cd41727).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlGetLastError`](../../docs/core_catalog/bindings/document.lm2#L117149)
 
@@ -1158,6 +1286,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d784b11b457f2f3d).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlInitializeDict`](../../docs/core_catalog/bindings/document.lm2#L116969)
 
   Инициализатор
@@ -1175,6 +1305,8 @@
   Источник: [dict.c:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/dict.c#L83) · [dict.h:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/dict.h#L31)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f9c56c86cb417668).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlModuleClose`](../../docs/core_catalog/bindings/document.lm2#L118825)
 
@@ -1194,6 +1326,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_64b11b8f440a9881).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlModuleOpen`](../../docs/core_catalog/bindings/document.lm2#L108577)
 
   **Форма вызова [`xmlModuleOpen`](../../docs/core_catalog/bindings/document.lm2#L108577):**
@@ -1207,6 +1341,8 @@
   Источник: [xmlmodule.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmodule.h#L40)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_72f5c0b40cd9a106).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlModuleSymbol`](../../docs/core_catalog/bindings/document.lm2#L113088)
 
@@ -1226,6 +1362,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3e27f93c04bd8282).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlResetError`](../../docs/core_catalog/bindings/document.lm2#L118668)
 
   Сбросьте ошибку до успеха.
@@ -1241,6 +1379,8 @@
   Источник: [error.c:944](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/error.c#L944) · [xmlerror.h:1057](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlerror.h#L1057)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_64209555d8cd6819).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlResetLastError`](../../docs/core_catalog/bindings/document.lm2#L117292)
 
@@ -1258,6 +1398,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8aa0495ad4205140).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlSetGenericErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L109836)
 
   Локальная переменная thread, содержащая пользовательские данные для структурированного обработчика ошибок.
@@ -1273,6 +1415,8 @@
   Источник: [error.c:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/error.c#L243) · [xmlerror.h:991](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlerror.h#L991)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_cbfddf91f0b145ae).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlSetStructuredErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L109860)
 
@@ -1290,6 +1434,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5327ae164aefb627).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlThrDefSetGenericErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L109825)
 
   Установите значение по умолчанию для каждого thread.
@@ -1306,6 +1452,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_688e371aa47cbe99).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlThrDefSetStructuredErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L109849)
 
   Установите значение по умолчанию для каждого thread.
@@ -1321,5 +1469,7 @@
   Источник: [globals.c:876](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/globals.c#L876) · [xmlerror.h:1013](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlerror.h#L1013)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_eff0f3893fe11c0b).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 [Все группы операторов](../operators.ru.md) · [Документы XML](document-xml.ru.md)

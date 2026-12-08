@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_cd5612ad9db98577"></a>
 ## `mu_begin`
 
@@ -13,7 +15,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 
 ```c
 void mu_begin ( mu_Context * ctx )
@@ -31,7 +33,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:221](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L221)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_begin](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L221)
 
 
 <a id="method-capi_ec41f61be4d8bbee"></a>
@@ -41,7 +43,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 | `name` | `const_char_ptr` | — |
 | `opt` | `int` | — |
 
@@ -61,7 +63,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:293](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L293)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_begin_panel_ex](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L293)
 
 
 <a id="method-capi_7f2c7a678beb9097"></a>
@@ -71,7 +73,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 | `name` | `const_char_ptr` | — |
 
 **LMX result type:** `int`.
@@ -92,7 +94,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:291](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L291)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_begin_popup](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L291)
 
 
 <a id="method-capi_0a37f6f91a932946"></a>
@@ -102,8 +104,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
-| `label` | `const_char_ptr` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
+| `label` | `const_char_ptr` | Text label displayed for the UI element. † |
 | `opt` | `int` | — |
 
 **LMX result type:** `int`.
@@ -124,7 +126,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:286](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L286)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_begin_treenode_ex](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L286)
 
 
 <a id="method-capi_b96ef646545a947b"></a>
@@ -134,8 +136,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
-| `title` | `const_char_ptr` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
+| `title` | `const_char_ptr` | Text displayed as the title of the UI element or window. † |
 | `rect` | `mu_Rect` | — |
 | `opt` | `int` | — |
 
@@ -157,7 +159,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:288](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L288)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_begin_window_ex](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L288)
 
 
 <a id="method-capi_b37e0f4a1dcce090"></a>
@@ -167,7 +169,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 | `cnt` | `@mu_Container` | — |
 
 ```c
@@ -186,7 +188,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:233](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L233)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_bring_to_front](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L233)
 
 
 <a id="method-capi_bb254a3d1f6ce65d"></a>
@@ -196,8 +198,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
-| `label` | `const_char_ptr` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
+| `label` | `const_char_ptr` | Text label displayed for the UI element. † |
 | `icon` | `int` | — |
 | `opt` | `int` | — |
 
@@ -219,7 +221,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:279](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L279)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_button_ex](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L279)
 
 
 <a id="method-capi_05763b940ffc14fe"></a>
@@ -229,7 +231,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 | `r` | `mu_Rect` | — |
 
 **LMX result type:** `int`.
@@ -250,7 +252,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:230](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L230)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_check_clip](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L230)
 
 
 <a id="method-capi_45100e8e7c3ae024"></a>
@@ -260,8 +262,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
-| `label` | `const_char_ptr` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
+| `label` | `const_char_ptr` | Text label displayed for the UI element. † |
 | `state` | `@int` | — |
 
 **LMX result type:** `int`.
@@ -282,7 +284,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:280](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L280)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_checkbox](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L280)
 
 
 <a id="method-capi_b443fcf4cc0970b5"></a>
@@ -317,6 +319,8 @@ Source: [microui.h:218](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_color](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L218)
+
 
 <a id="method-capi_ccba02d05aeb0903"></a>
 ## `mu_draw_box`
@@ -325,7 +329,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 | `rect` | `mu_Rect` | — |
 | `color` | `mu_Color` | — |
 
@@ -345,7 +349,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:251](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L251)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_draw_box](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L251)
 
 
 <a id="method-capi_9c527178352816c4"></a>
@@ -355,7 +359,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 | `id` | `mu_Id` | — |
 | `rect` | `mu_Rect` | — |
 | `colorid` | `int` | — |
@@ -377,7 +381,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:263](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L263)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_draw_control_frame](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L263)
 
 
 <a id="method-capi_c5d789809e7c95ec"></a>
@@ -387,8 +391,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
-| `str` | `const_char_ptr` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
+| `str` | `const_char_ptr` | Character data processed by this text operation. † |
 | `rect` | `mu_Rect` | — |
 | `colorid` | `int` | — |
 | `opt` | `int` | — |
@@ -409,7 +413,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:264](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L264)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_draw_control_text](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L264)
 
 
 <a id="method-capi_c87d5671af99e7ed"></a>
@@ -419,7 +423,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 | `id` | `int` | — |
 | `rect` | `mu_Rect` | — |
 | `color` | `mu_Color` | — |
@@ -440,7 +444,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:253](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L253)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_draw_icon](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L253)
 
 
 <a id="method-capi_7f31eaa7dc8c1e50"></a>
@@ -450,7 +454,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 | `rect` | `mu_Rect` | — |
 | `color` | `mu_Color` | — |
 
@@ -470,7 +474,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:250](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L250)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_draw_rect](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L250)
 
 
 <a id="method-capi_0f5f7940de6338f7"></a>
@@ -480,9 +484,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 | `font` | `mu_Font` | — |
-| `str` | `const_char_ptr` | — |
+| `str` | `const_char_ptr` | Character data processed by this text operation. † |
 | `len` | `int` | — |
 | `pos` | `mu_Vec2` | — |
 | `color` | `mu_Color` | — |
@@ -503,7 +507,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:252](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L252)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_draw_text](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L252)
 
 
 <a id="method-capi_5aec43c5e9520547"></a>
@@ -513,7 +517,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 
 ```c
 void mu_end ( mu_Context * ctx )
@@ -531,7 +535,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:222](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L222)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_end](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L222)
 
 
 <a id="method-capi_534a833699627fa8"></a>
@@ -541,7 +545,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 
 ```c
 void mu_end_panel ( mu_Context * ctx )
@@ -559,7 +563,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:294](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L294)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_end_panel](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L294)
 
 
 <a id="method-capi_78bd37124d0e84ff"></a>
@@ -569,7 +573,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 
 ```c
 void mu_end_popup ( mu_Context * ctx )
@@ -587,7 +591,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:292](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L292)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_end_popup](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L292)
 
 
 <a id="method-capi_d8c8b7ec74853b0a"></a>
@@ -597,7 +601,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 
 ```c
 void mu_end_treenode ( mu_Context * ctx )
@@ -615,7 +619,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:287](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L287)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_end_treenode](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L287)
 
 
 <a id="method-capi_4c3ba45c0ba43af6"></a>
@@ -625,7 +629,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 
 ```c
 void mu_end_window ( mu_Context * ctx )
@@ -643,7 +647,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:289](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L289)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_end_window](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L289)
 
 
 <a id="method-capi_461d2d4ceb40b242"></a>
@@ -653,7 +657,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 
 **LMX result type:** `mu_Rect`.
 
@@ -673,7 +677,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:229](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L229)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_get_clip_rect](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L229)
 
 
 <a id="method-capi_d263b1f54cb7ebdf"></a>
@@ -683,7 +687,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 | `name` | `const_char_ptr` | — |
 
 **LMX result type:** `@mu_Container`.
@@ -704,7 +708,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:232](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L232)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_get_container](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L232)
 
 
 <a id="method-capi_f3759cab1bd9548c"></a>
@@ -714,7 +718,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 
 **LMX result type:** `@mu_Container`.
 
@@ -734,7 +738,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:231](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L231)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_get_current_container](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L231)
 
 
 <a id="method-capi_e77b5d299ed23b20"></a>
@@ -744,7 +748,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 | `data` | `const_void_ptr` | — |
 | `size` | `int` | — |
 
@@ -766,7 +770,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:224](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L224)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_get_id](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L224)
 
 
 <a id="method-capi_db951bd3d78f0130"></a>
@@ -776,8 +780,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
-| `label` | `const_char_ptr` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
+| `label` | `const_char_ptr` | Text label displayed for the UI element. † |
 | `opt` | `int` | — |
 
 **LMX result type:** `int`.
@@ -798,7 +802,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:285](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L285)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_header_ex](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L285)
 
 
 <a id="method-capi_1369b8d08ade99f6"></a>
@@ -808,7 +812,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 
 ```c
 void mu_init ( mu_Context * ctx )
@@ -826,7 +830,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:220](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L220)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_init](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L220)
 
 
 <a id="method-capi_eedd50edf66365f2"></a>
@@ -836,7 +840,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 | `key` | `int` | — |
 
 ```c
@@ -855,7 +859,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:243](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L243)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_input_keydown](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L243)
 
 
 <a id="method-capi_042c8cf174be87d0"></a>
@@ -865,7 +869,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 | `key` | `int` | — |
 
 ```c
@@ -884,7 +888,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:244](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L244)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_input_keyup](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L244)
 
 
 <a id="method-capi_8613e02d94caf006"></a>
@@ -894,7 +898,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `btn` | `int` | — |
@@ -915,7 +919,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:240](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L240)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_input_mousedown](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L240)
 
 
 <a id="method-capi_1d0c0b2ac3a89ace"></a>
@@ -925,7 +929,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 | `x` | `int` | — |
 | `y` | `int` | — |
 
@@ -947,6 +951,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.c:376](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.c#L376) · [microui.h:239](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L239)
 
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_input_mousemove](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L239)
+
 
 <a id="method-capi_82c3ed0e056e3cf9"></a>
 ## `mu_input_mouseup`
@@ -955,7 +961,7 @@ Source: [microui.c:376](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `btn` | `int` | — |
@@ -976,7 +982,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:241](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L241)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_input_mouseup](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L241)
 
 
 <a id="method-capi_02fc9a66167c1c0b"></a>
@@ -986,7 +992,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 | `x` | `int` | — |
 | `y` | `int` | — |
 
@@ -1006,7 +1012,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:242](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L242)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_input_scroll](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L242)
 
 
 <a id="method-capi_9337684adb90e6e7"></a>
@@ -1016,8 +1022,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
-| `text` | `const_char_ptr` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
+| `text` | `const_char_ptr` | Character data processed by this text operation. † |
 
 ```c
 void mu_input_text ( mu_Context * ctx , const char * text )
@@ -1035,7 +1041,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:245](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L245)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_input_text](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L245)
 
 
 <a id="method-capi_7d8e27ce63444cab"></a>
@@ -1045,8 +1051,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
-| `text` | `const_char_ptr` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
+| `text` | `const_char_ptr` | Character data processed by this text operation. † |
 
 ```c
 void mu_label ( mu_Context * ctx , const char * text )
@@ -1064,7 +1070,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:278](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L278)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_label](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L278)
 
 
 <a id="method-capi_d64874a26056620f"></a>
@@ -1074,7 +1080,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 
 ```c
 void mu_layout_begin_column ( mu_Context * ctx )
@@ -1092,7 +1098,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:258](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L258)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_layout_begin_column](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L258)
 
 
 <a id="method-capi_69e944b2876d0f5c"></a>
@@ -1102,7 +1108,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 
 ```c
 void mu_layout_end_column ( mu_Context * ctx )
@@ -1120,7 +1126,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:259](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L259)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_layout_end_column](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L259)
 
 
 <a id="method-capi_fa663b6afbd37dc8"></a>
@@ -1130,7 +1136,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 | `height` | `int` | — |
 
 ```c
@@ -1149,7 +1155,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:257](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L257)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_layout_height](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L257)
 
 
 <a id="method-capi_9de6aa3e7a91dd8d"></a>
@@ -1159,7 +1165,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 
 **LMX result type:** `mu_Rect`.
 
@@ -1179,7 +1185,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:261](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L261)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_layout_next](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L261)
 
 
 <a id="method-capi_d0157644497f8dfb"></a>
@@ -1189,7 +1195,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 | `items` | `int` | — |
 | `widths` | `const_int_ptr` | — |
 | `height` | `int` | — |
@@ -1210,7 +1216,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:255](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L255)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_layout_row](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L255)
 
 
 <a id="method-capi_dcddca99f811ef86"></a>
@@ -1220,7 +1226,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 | `r` | `mu_Rect` | — |
 | `relative` | `int` | — |
 
@@ -1240,7 +1246,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:260](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L260)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_layout_set_next](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L260)
 
 
 <a id="method-capi_bbe8a353d1a86430"></a>
@@ -1250,7 +1256,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 | `width` | `int` | — |
 
 ```c
@@ -1269,7 +1275,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:256](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L256)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_layout_width](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L256)
 
 
 <a id="method-capi_c0803dc311e54d6c"></a>
@@ -1279,7 +1285,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 | `rect` | `mu_Rect` | — |
 
 **LMX result type:** `int`.
@@ -1300,7 +1306,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:265](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L265)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_mouse_over](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L265)
 
 
 <a id="method-capi_9f68b93aeeb0db4e"></a>
@@ -1310,7 +1316,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 | `cmd` | `@@mu_Command` | — |
 
 **LMX result type:** `int`.
@@ -1331,7 +1337,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:248](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L248)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_next_command](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L248)
 
 
 <a id="method-capi_583ebf2abbe13ba1"></a>
@@ -1341,7 +1347,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 | `value` | `@mu_Real` | — |
 | `step` | `mu_Real` | — |
 | `fmt` | `const_char_ptr` | — |
@@ -1365,7 +1371,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:284](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L284)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_number_ex](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L284)
 
 
 <a id="method-capi_bacfa7b7bef63452"></a>
@@ -1375,7 +1381,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 | `name` | `const_char_ptr` | — |
 
 ```c
@@ -1394,7 +1400,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:290](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L290)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_open_popup](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L290)
 
 
 <a id="method-capi_8ba51ec2cbb04ab7"></a>
@@ -1404,7 +1410,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 | `items` | `@mu_PoolItem` | — |
 | `len` | `int` | — |
 | `id` | `mu_Id` | — |
@@ -1427,7 +1433,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:236](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L236)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_pool_get](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L236)
 
 
 <a id="method-capi_6e65f834d74a240c"></a>
@@ -1437,7 +1443,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 | `items` | `@mu_PoolItem` | — |
 | `len` | `int` | — |
 | `id` | `mu_Id` | — |
@@ -1462,6 +1468,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.c:342](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.c#L342) · [microui.h:235](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L235)
 
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_pool_init](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L235)
+
 
 <a id="method-capi_0345c61b95e44f04"></a>
 ## `mu_pool_update`
@@ -1470,7 +1478,7 @@ Source: [microui.c:342](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 | `items` | `@mu_PoolItem` | — |
 | `idx` | `int` | — |
 
@@ -1490,7 +1498,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:237](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L237)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_pool_update](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L237)
 
 
 <a id="method-capi_e40bc8f105fa114f"></a>
@@ -1500,7 +1508,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 
 ```c
 void mu_pop_clip_rect ( mu_Context * ctx )
@@ -1518,7 +1526,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:228](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L228)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_pop_clip_rect](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L228)
 
 
 <a id="method-capi_2b3284adfe27f1ea"></a>
@@ -1528,7 +1536,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 
 ```c
 void mu_pop_id ( mu_Context * ctx )
@@ -1546,7 +1554,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:226](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L226)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_pop_id](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L226)
 
 
 <a id="method-capi_df4e3077e5acb394"></a>
@@ -1556,7 +1564,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 | `rect` | `mu_Rect` | — |
 
 ```c
@@ -1575,7 +1583,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:227](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L227)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_push_clip_rect](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L227)
 
 
 <a id="method-capi_07cc2a8d0a5d8757"></a>
@@ -1585,7 +1593,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 | `type` | `int` | — |
 | `size` | `int` | — |
 
@@ -1609,6 +1617,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.c:423](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.c#L423) · [microui.h:247](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L247)
 
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_push_command](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L247)
+
 
 <a id="method-capi_7665d6b05cc96eb8"></a>
 ## `mu_push_id`
@@ -1617,7 +1627,7 @@ Source: [microui.c:423](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 | `data` | `const_void_ptr` | — |
 | `size` | `int` | — |
 
@@ -1637,7 +1647,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:225](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L225)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_push_id](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L225)
 
 
 <a id="method-capi_6601e60ce9e2b712"></a>
@@ -1672,6 +1682,8 @@ Source: [microui.h:217](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_rect](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L217)
+
 
 <a id="method-capi_237fcdcb8275707e"></a>
 ## `mu_set_clip`
@@ -1680,7 +1692,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 | `rect` | `mu_Rect` | — |
 
 ```c
@@ -1699,7 +1711,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:249](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L249)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_set_clip](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L249)
 
 
 <a id="method-capi_df77cc2472027e23"></a>
@@ -1709,7 +1721,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 | `id` | `mu_Id` | — |
 
 ```c
@@ -1728,7 +1740,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:223](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L223)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_set_focus](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L223)
 
 
 <a id="method-capi_f31ff2ffb4c9cfce"></a>
@@ -1738,7 +1750,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 | `value` | `@mu_Real` | — |
 | `low` | `mu_Real` | — |
 | `high` | `mu_Real` | — |
@@ -1764,7 +1776,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:283](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L283)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_slider_ex](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L283)
 
 
 <a id="method-capi_e5782e156d4eac67"></a>
@@ -1774,8 +1786,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
-| `text` | `const_char_ptr` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
+| `text` | `const_char_ptr` | Character data processed by this text operation. † |
 
 ```c
 void mu_text ( mu_Context * ctx , const char * text )
@@ -1793,7 +1805,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:277](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L277)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_text](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L277)
 
 
 <a id="method-capi_e01993f4208da50f"></a>
@@ -1803,7 +1815,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 | `buf` | `@char` | — |
 | `bufsz` | `int` | — |
 | `opt` | `int` | — |
@@ -1826,7 +1838,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:282](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L282)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_textbox_ex](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L282)
 
 
 <a id="method-capi_0a03f7d932efd4b6"></a>
@@ -1836,7 +1848,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 | `buf` | `@char` | — |
 | `bufsz` | `int` | — |
 | `id` | `mu_Id` | — |
@@ -1861,7 +1873,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:281](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L281)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_textbox_raw](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L281)
 
 
 <a id="method-capi_d89900f84e1126cc"></a>
@@ -1871,7 +1883,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@mu_Context` | — |
+| `ctx` | `@mu_Context` | Immediate-mode user-interface context holding input, layout and drawing state. † |
 | `id` | `mu_Id` | — |
 | `rect` | `mu_Rect` | — |
 | `opt` | `int` | — |
@@ -1892,7 +1904,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [microui.h:266](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L266)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_update_control](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L266)
 
 
 <a id="method-capi_1b7eb576f0330764"></a>
@@ -1924,3 +1936,5 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [microui.h:216](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L216)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_vec2](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L216)

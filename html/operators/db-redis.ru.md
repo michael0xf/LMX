@@ -70,6 +70,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_0c4e7861afb94ae4).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Асинхронный ввод-вывод](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B2%D0%B2%D0%BE%D0%B4-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisAsyncConnect](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L120)
+
 - [`db\redis\redisAsyncConnectBind`](../../docs/core_catalog/bindings/db.lm2#L17922)
 
   **Форма вызова [`redisAsyncConnectBind`](../../docs/core_catalog/bindings/db.lm2#L17922):**
@@ -83,6 +85,8 @@
   Источник: [async.h:121](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L121)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_83edad76e9bec3a1).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Асинхронный ввод-вывод](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B2%D0%B2%D0%BE%D0%B4-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisAsyncConnectBind](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L121)
 
 - [`db\redis\redisAsyncConnectBindWithReuse`](../../docs/core_catalog/bindings/db.lm2#L17929)
 
@@ -98,6 +102,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_09de4a221fa36d19).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Асинхронный ввод-вывод](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B2%D0%B2%D0%BE%D0%B4-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisAsyncConnectBindWithReuse](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L122)
+
 - [`db\redis\redisAsyncConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L17267)
 
   **Форма вызова [`redisAsyncConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L17267):**
@@ -111,6 +117,8 @@
   Источник: [async.h:124](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L124)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_1ecfffa584a16868).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Асинхронный ввод-вывод](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B2%D0%B2%D0%BE%D0%B4-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisAsyncConnectUnix](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L124)
 
 - [`db\redis\redisAsyncConnectWithOptions`](../../docs/core_catalog/bindings/db.lm2#L20054)
 
@@ -127,6 +135,8 @@
   Источник: [async.h:118](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L118) · [async.h:119](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L119)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_6ec48896532c5ceb).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Асинхронный ввод-вывод](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B2%D0%B2%D0%BE%D0%B4-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisAsyncConnectWithOptions](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L119)
 
 - [`db\redis\redisAsyncDisconnect`](../../docs/core_catalog/bindings/db.lm2#L20148)
 
@@ -164,6 +174,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_58e2fd3c29629174).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Асинхронный ввод-вывод](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B2%D0%B2%D0%BE%D0%B4-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisAsyncDisconnect](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L131)
+
 - [`db\redis\redisAsyncHandleTimeout`](../../docs/core_catalog/bindings/db.lm2#L20167)
 
   **Форма вызова [`redisAsyncHandleTimeout`](../../docs/core_catalog/bindings/db.lm2#L20167):**
@@ -177,6 +189,8 @@
   Источник: [async.h:137](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L137)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_4c8f658626d0a607).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Асинхронный ввод-вывод](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B2%D0%B2%D0%BE%D0%B4-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisAsyncHandleTimeout](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L137)
 
 - [`db\redis\redisAsyncSetConnectCallback`](../../docs/core_catalog/bindings/db.lm2#L18487)
 
@@ -212,6 +226,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_ef18b315062a682b).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Асинхронный ввод-вывод](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B2%D0%B2%D0%BE%D0%B4-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisAsyncSetConnectCallback](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L125)
+
 - [`db\redis\redisAsyncSetConnectCallbackNC`](../../docs/core_catalog/bindings/db.lm2#L18499)
 
   **Форма вызова [`redisAsyncSetConnectCallbackNC`](../../docs/core_catalog/bindings/db.lm2#L18499):**
@@ -225,6 +241,8 @@
   Источник: [async.h:126](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L126)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_dd0ed4396cfc86f6).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Асинхронный ввод-вывод](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B2%D0%B2%D0%BE%D0%B4-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisAsyncSetConnectCallbackNC](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L126)
 
 - [`db\redis\redisAsyncSetDisconnectCallback`](../../docs/core_catalog/bindings/db.lm2#L18511)
 
@@ -260,6 +278,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_06aaf1ab1be2401e).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Асинхронный ввод-вывод](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B2%D0%B2%D0%BE%D0%B4-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisAsyncSetDisconnectCallback](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L127)
+
 - [`db\redis\redisAsyncSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18559)
 
   **Форма вызова [`redisAsyncSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18559):**
@@ -273,6 +293,8 @@
   Источник: [async.h:130](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L130)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_2e09b5ef036246fd).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Асинхронный ввод-вывод](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B2%D0%B2%D0%BE%D0%B4-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisAsyncSetTimeout](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L130)
 
 - [`db\redis\redisConnectUnixWithTimeout`](../../docs/core_catalog/bindings/db.lm2#L17877)
 
@@ -308,6 +330,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_3b8a2746a2ea4b2f).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisConnectUnixWithTimeout](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L308)
+
 - [`db\redis\redisConnectWithTimeout`](../../docs/core_catalog/bindings/db.lm2#L17983)
 
   **Фрагмент исходного примера:**
@@ -342,6 +366,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_13bae3d6d987b06a).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisConnectWithTimeout](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L301)
+
 - [`db\redis\redisContextSetTcpUserTimeout`](../../docs/core_catalog/bindings/db.lm2#L18834)
 
   **Форма вызова [`redisContextSetTcpUserTimeout`](../../docs/core_catalog/bindings/db.lm2#L18834):**
@@ -355,6 +381,8 @@
   Источник: [net.h:55](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/net.h#L55)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_b9af3248c2275f09).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisContextSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18667)
 
@@ -370,6 +398,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_08d3713f7c867bd6).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisLibevSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18185)
 
   **Форма вызова [`redisLibevSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18185):**
@@ -383,6 +413,8 @@
   Источник: [libev.h:136](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libev.h#L136)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_54cea881b9a358c0).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisLibevTimeout`](../../docs/core_catalog/bindings/db.lm2#L18096)
 
@@ -398,6 +430,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_b3e309904b2c4613).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisLibeventSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18191)
 
   **Форма вызова [`redisLibeventSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18191):**
@@ -411,6 +445,8 @@
   Источник: [libevent.h:138](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libevent.h#L138)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_11c24d239d2f500f).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisLibhvSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18197)
 
@@ -426,6 +462,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_078c112a5b96652b).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisLibhvTimeout`](../../docs/core_catalog/bindings/db.lm2#L20112)
 
   **Форма вызова [`redisLibhvTimeout`](../../docs/core_catalog/bindings/db.lm2#L20112):**
@@ -439,6 +477,8 @@
   Источник: [libhv.h:57](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libhv.h#L57)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_f74289522acbe4c3).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisLibsdeventSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18219)
 
@@ -454,6 +494,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_9ed609415ae2b81f).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisLibsdeventTimeoutHandler`](../../docs/core_catalog/bindings/db.lm2#L18960)
 
   **Форма вызова [`redisLibsdeventTimeoutHandler`](../../docs/core_catalog/bindings/db.lm2#L18960):**
@@ -467,6 +509,8 @@
   Источник: [libsdevent.h:31](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libsdevent.h#L31)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_02bca6d5c05d6513).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisLibuvSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18203)
 
@@ -482,6 +526,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_2525806e8b941f68).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisLibuvTimeout`](../../docs/core_catalog/bindings/db.lm2#L19046)
 
   **Форма вызова [`redisLibuvTimeout`](../../docs/core_catalog/bindings/db.lm2#L19046):**
@@ -495,6 +541,8 @@
   Источник: [libuv.h:105](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libuv.h#L105)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_51f37cf36ff3fa1f).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisModuleSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18209)
 
@@ -510,6 +558,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_a9e5f631d07221ae).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisModuleTimeout`](../../docs/core_catalog/bindings/db.lm2#L18133)
 
   **Форма вызова [`redisModuleTimeout`](../../docs/core_catalog/bindings/db.lm2#L18133):**
@@ -523,6 +573,8 @@
   Источник: [redismoduleapi.h:84](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/redismoduleapi.h#L84)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_5e9bf1dc624607b2).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisSetTcpUserTimeout`](../../docs/core_catalog/bindings/db.lm2#L18841)
 
@@ -540,6 +592,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_fab36c0cf739fdb4).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisSetTcpUserTimeout](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L327)
+
 - [`db\redis\redisSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18674)
 
   Установите timeout чтения/записи для блокирующего socket.
@@ -555,6 +609,8 @@
   Источник: [hiredis.c:950](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.c#L950) · [hiredis.h:324](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L324)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_88032263b64c4a77).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisSetTimeout](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L324)
 
 ### Создание и настройка соединения
 
@@ -578,6 +634,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_5f8b85a8c33b2c87).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisConnect`](../../docs/core_catalog/bindings/db.lm2#L17902)
 
   Подключитесь к instance Redis. В случае ошибки field error в возвращаемом context будет установлено в return value function ошибки. Если набор function ответа не указан, будет использоваться набор по умолчанию.
@@ -594,6 +652,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_0f369f836396b201).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisConnect](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L300)
+
 - [`db\redis\redisConnectBindNonBlock`](../../docs/core_catalog/bindings/db.lm2#L17942)
 
   **Форма вызова [`redisConnectBindNonBlock`](../../docs/core_catalog/bindings/db.lm2#L17942):**
@@ -607,6 +667,8 @@
   Источник: [hiredis.h:303](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L303)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_8056b9b91dddc767).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisConnectBindNonBlock](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L303)
 
 - [`db\redis\redisConnectBindNonBlockWithReuse`](../../docs/core_catalog/bindings/db.lm2#L17949)
 
@@ -622,6 +684,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_99d77ffa2485b14b).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisConnectBindNonBlockWithReuse](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L305)
+
 - [`db\redis\redisConnectFd`](../../docs/core_catalog/bindings/db.lm2#L19600)
 
   **Форма вызова [`redisConnectFd`](../../docs/core_catalog/bindings/db.lm2#L19600):**
@@ -635,6 +699,8 @@
   Источник: [hiredis.h:310](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L310)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_94582831454d18d9).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisConnectFd](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L310)
 
 - [`db\redis\redisConnectNonBlock`](../../docs/core_catalog/bindings/db.lm2#L17908)
 
@@ -650,6 +716,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_2df90ea392573b13).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisConnectNonBlock](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L302)
+
 - [`db\redis\redisConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L17276)
 
   **Форма вызова [`redisConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L17276):**
@@ -664,6 +732,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_7eb0d7c9a7b51076).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisConnectUnix](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L307)
+
 - [`db\redis\redisConnectUnixNonBlock`](../../docs/core_catalog/bindings/db.lm2#L17281)
 
   **Форма вызова [`redisConnectUnixNonBlock`](../../docs/core_catalog/bindings/db.lm2#L17281):**
@@ -677,6 +747,8 @@
   Источник: [hiredis.h:309](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L309)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_9e08f133778f5b47).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisConnectUnixNonBlock](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L309)
 
 - [`db\redis\redisConnectWithOptions`](../../docs/core_catalog/bindings/db.lm2#L20063)
 
@@ -712,6 +784,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_56cc03626d7bd5c0).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisConnectWithOptions](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L299)
+
 - [`db\redis\redisInitiateSSL`](../../docs/core_catalog/bindings/db.lm2#L18822)
 
   Инициируйте согласование SSL/TLS  для предоставленного object OpenSSL SSL.
@@ -727,6 +801,8 @@
   Источник: [hiredis_ssl.h:171](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L171) · [hiredis_ssl.h:175](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L175)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_881242c51dc4465a).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisInitiateSSLWithContext`](../../docs/core_catalog/bindings/db.lm2#L18787)
 
@@ -744,6 +820,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_bbf6dab8cef20c5c).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisReconnect`](../../docs/core_catalog/bindings/db.lm2#L20211)
 
   Восстановите данный context, используя сохраненную информацию.
@@ -759,6 +837,8 @@
   Источник: [hiredis.h:312](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L312) · [hiredis.h:321](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L321)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_44152a5735857fa5).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisReconnect](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L321)
 
 ### Транспорт и привязка к циклу событий
 
@@ -783,6 +863,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_2d3ce92b3f6ff183).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisContextConnectTcp`](../../docs/core_catalog/bindings/db.lm2#L18575)
 
   **Форма вызова [`redisContextConnectTcp`](../../docs/core_catalog/bindings/db.lm2#L18575):**
@@ -797,6 +879,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_755dc136337c847d).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisContextConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L18607)
 
   **Форма вызова [`redisContextConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L18607):**
@@ -810,6 +894,8 @@
   Источник: [net.h:50](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/net.h#L50)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_c80eaa03ef3b2bda).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisCreateSSLContext`](../../docs/core_catalog/bindings/db.lm2#L17772)
 
@@ -827,6 +913,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_128bca8e69906960).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisCreateSSLContextWithOptions`](../../docs/core_catalog/bindings/db.lm2#L18881)
 
   Вспомогательная function для инициализации context OpenSSL, который можно использовать для инициации соединений SSL. Это более расширяемая версия redisCreateSSLContext().
@@ -842,6 +930,8 @@
   Источник: [hiredis_ssl.h:144](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L144) · [hiredis_ssl.h:153](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L153)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_45a93c32c3d73347).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisFreeSSLContext`](../../docs/core_catalog/bindings/db.lm2#L20295)
 
@@ -859,6 +949,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_fbc98851836ec6dd).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisInitOpenSSL`](../../docs/core_catalog/bindings/db.lm2#L19479)
 
   Вспомогательная function для инициализации библиотеки OpenSSL.
@@ -874,6 +966,8 @@
   Источник: [hiredis_ssl.h:108](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L108) · [hiredis_ssl.h:115](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L115)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_5b6ff81e5e32a64c).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisSSLContextGetError`](../../docs/core_catalog/bindings/db.lm2#L19681)
 
@@ -891,6 +985,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_568167b3f322b8d6).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\win32_bind`](../../docs/core_catalog/bindings/db.lm2#L17730)
 
   **Форма вызова [`win32_bind`](../../docs/core_catalog/bindings/db.lm2#L17730):**
@@ -905,6 +1001,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_d8ac9ee770ed0bec).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\win32_connect`](../../docs/core_catalog/bindings/db.lm2#L17737)
 
   **Форма вызова [`win32_connect`](../../docs/core_catalog/bindings/db.lm2#L17737):**
@@ -918,6 +1016,8 @@
   Источник: [sockcompat.h:66](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L66)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_0e6b308cc80313b5).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 <a id="purpose-commands"></a>
 ## Команды и аргументы
@@ -939,6 +1039,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_17e4234e0279bd7a).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisAppendCommand](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L347)
+
 - [`db\redis\redisAppendCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18708)
 
   **Форма вызова [`redisAppendCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18708):**
@@ -952,6 +1054,8 @@
   Источник: [hiredis.h:348](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L348)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_61a4b4b1d14d8b7a).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisAppendCommandArgv](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L348)
 
 - [`db\redis\redisAppendFormattedCommand`](../../docs/core_catalog/bindings/db.lm2#L18623)
 
@@ -968,6 +1072,8 @@
   Источник: [hiredis.h:340](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L340) · [hiredis.h:342](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L342)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_22ad5640fbe781bb).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisAppendFormattedCommand](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L342)
 
 - [`db\redis\redisAsyncCommand`](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0b1ee0ce1c286c18)
 
@@ -997,6 +1103,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_0b1ee0ce1c286c18).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisAsyncCommand](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L144)
+
 - [`db\redis\redisAsyncCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18475)
 
   **Форма вызова [`redisAsyncCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18475):**
@@ -1011,6 +1119,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_a431c12dac94a1fb).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisAsyncCommandArgv](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L145)
+
 - [`db\redis\redisAsyncFormattedCommand`](../../docs/core_catalog/bindings/db.lm2#L18435)
 
   **Форма вызова [`redisAsyncFormattedCommand`](../../docs/core_catalog/bindings/db.lm2#L18435):**
@@ -1024,6 +1134,8 @@
   Источник: [async.h:146](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L146)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_ebf5fb4dd47db3ec).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisAsyncFormattedCommand](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L146)
 
 - [`db\redis\redisCommand`](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_180454d543fad9c2)
 
@@ -1052,6 +1164,8 @@
   Источник: [hiredis.h:356](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L356) · [example.c:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/hiredis/examples/example.c#L91)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_180454d543fad9c2).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisCommand](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L356)
 
 - [`db\redis\redisCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18723)
 
@@ -1087,6 +1201,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_b917bba49abc7171).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisCommandArgv](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L357)
+
 - [`db\redis\redisFormatCommand`](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2d3cb82f2fc80432)
 
   **Форма вызова `redisFormatCommand`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
@@ -1094,6 +1210,8 @@
   Источник: [hiredis.h:141](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L141)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_2d3cb82f2fc80432).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisFormatCommand](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L141)
 
 - [`db\redis\redisFormatCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18915)
 
@@ -1111,6 +1229,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_b605fa0d5546549d).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisFormatCommandArgv](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L142)
+
 - [`db\redis\redisFormatSdsCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18991)
 
   Отформатируйте команду по протоколу Redis, используя string sds и sdscatfmt для обработки argument. Эта function принимает количество argument, array с argument и array с их длинами. Если для последнего установлено значение NULL, strlen будет использоваться для вычисления длин argument.
@@ -1127,6 +1247,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_4a84191e1a0e863d).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisFormatSdsCommandArgv](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L143)
+
 - [`db\redis\redisFreeCommand`](../../docs/core_catalog/bindings/db.lm2#L20043)
 
   **Форма вызова [`redisFreeCommand`](../../docs/core_catalog/bindings/db.lm2#L20043):**
@@ -1141,6 +1263,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_2f2e9b9f58f0ccdd).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisFreeCommand](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L144)
+
 - [`db\redis\redisFreeSdsCommand`](../../docs/core_catalog/bindings/db.lm2#L20357)
 
   **Форма вызова [`redisFreeSdsCommand`](../../docs/core_catalog/bindings/db.lm2#L20357):**
@@ -1154,6 +1278,8 @@
   Источник: [hiredis.h:145](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L145)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_4b805eb7ae50ca2a).
+
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisFreeSdsCommand](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L145)
 
 - [`db\redis\redisvAppendCommand`](../../docs/core_catalog/bindings/db.lm2#L18638)
 
@@ -1171,6 +1297,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_dbfbe2817adb86ab).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisvAppendCommand](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L346)
+
 - [`db\redis\redisvAsyncCommand`](../../docs/core_catalog/bindings/db.lm2#L18455)
 
   Командные function для асинхронного context. Запишите команду в output buffer и зарегистрируйте предоставленный callback.
@@ -1186,6 +1314,8 @@
   Источник: [async.h:141](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L141) · [async.h:143](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L143)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_22af62533c2900ae).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisvAsyncCommand](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L143)
 
 - [`db\redis\redisvCommand`](../../docs/core_catalog/bindings/db.lm2#L18655)
 
@@ -1203,6 +1333,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_7574b3cb7b6069d2).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisvCommand](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L355)
+
 - [`db\redis\redisvFormatCommand`](../../docs/core_catalog/bindings/db.lm2#L18896)
 
   function форматирования команды согласно протоколу.
@@ -1218,6 +1350,8 @@
   Источник: [hiredis.h:139](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L139) · [hiredis.h:140](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L140)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_1a0bf8e8a4c09416).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisvFormatCommand](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L140)
 
 <a id="example-capi_4a84191e1a0e863d"></a>
 ### Шаблон вызова: `db\redis\redisFormatSdsCommandArgv`
@@ -1288,6 +1422,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_40b401407505a808).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\ffc_parse_double_simple`](../../docs/core_catalog/bindings/db.lm2#L19413)
 
   Упрощенный API; в случае ошибки результатом будет 0.0, а не неинициализированный. Если результат равен нулю, он не будет записан в
@@ -1304,6 +1440,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_1d9bc786dd3ccf3f).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\ffc_parse_float`](../../docs/core_catalog/bindings/db.lm2#L19442)
 
   **Форма вызова [`ffc_parse_float`](../../docs/core_catalog/bindings/db.lm2#L19442):**
@@ -1317,6 +1455,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [ffc.h:262](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L262)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_1f91e9b907ca0bc7).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\ffc_parse_float_simple`](../../docs/core_catalog/bindings/db.lm2#L19428)
 
@@ -1334,6 +1474,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_51d67e7a15bf968f).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\ffc_parse_i32`](../../docs/core_catalog/bindings/db.lm2#L19335)
 
   **Форма вызова [`ffc_parse_i32`](../../docs/core_catalog/bindings/db.lm2#L19335):**
@@ -1347,6 +1489,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [ffc.h:268](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L268)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_c414a583cbf0fbd3).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\ffc_parse_i32_simple`](../../docs/core_catalog/bindings/db.lm2#L19272)
 
@@ -1362,6 +1506,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_486ca6eb613bbb8b).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\ffc_parse_i64`](../../docs/core_catalog/bindings/db.lm2#L19351)
 
   **Форма вызова [`ffc_parse_i64`](../../docs/core_catalog/bindings/db.lm2#L19351):**
@@ -1375,6 +1521,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [ffc.h:266](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L266)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_44a0be4da138442c).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\ffc_parse_i64_simple`](../../docs/core_catalog/bindings/db.lm2#L19289)
 
@@ -1392,6 +1540,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_155d64650e0de4f0).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\ffc_parse_json_number`](../../docs/core_catalog/bindings/db.lm2#L17835)
 
   **Форма вызова [`ffc_parse_json_number`](../../docs/core_catalog/bindings/db.lm2#L17835):**
@@ -1405,6 +1555,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [ffc.h:304](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L304)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_2ad69eaf16e0f6e6).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\ffc_parse_options_default`](../../docs/core_catalog/bindings/db.lm2#L19470)
 
@@ -1422,6 +1574,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_47c6178c8c2bca40).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\ffc_parse_u32`](../../docs/core_catalog/bindings/db.lm2#L19367)
 
   **Форма вызова [`ffc_parse_u32`](../../docs/core_catalog/bindings/db.lm2#L19367):**
@@ -1435,6 +1589,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [ffc.h:269](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L269)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_d416b928c9cdea1d).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\ffc_parse_u32_simple`](../../docs/core_catalog/bindings/db.lm2#L19304)
 
@@ -1450,6 +1606,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_184dd47bcb413711).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\ffc_parse_u64`](../../docs/core_catalog/bindings/db.lm2#L19383)
 
   **Форма вызова [`ffc_parse_u64`](../../docs/core_catalog/bindings/db.lm2#L19383):**
@@ -1464,6 +1622,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_014edf9043f2ce65).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\ffc_parse_u64_simple`](../../docs/core_catalog/bindings/db.lm2#L19319)
 
   **Форма вызова [`ffc_parse_u64_simple`](../../docs/core_catalog/bindings/db.lm2#L19319):**
@@ -1477,6 +1637,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [ffc.h:276](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L276)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_88b5858c0731f8fc).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 ### Потоковый разбор RESP
 
@@ -1499,6 +1661,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_24f2ad1183e3ec27).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisReaderCreate](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L134)
+
 - [`db\redis\redisReaderCreateWithFunctions`](../../docs/core_catalog/bindings/db.lm2#L20285)
 
   Публичный API для анализатора протокола.
@@ -1515,6 +1679,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_b43120338b695dd9).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisReaderFeed`](../../docs/core_catalog/bindings/db.lm2#L18855)
 
   **Форма вызова [`redisReaderFeed`](../../docs/core_catalog/bindings/db.lm2#L18855):**
@@ -1528,6 +1694,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [read.h:123](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/read.h#L123)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_c5165d3c00919540).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisReaderFree`](../../docs/core_catalog/bindings/db.lm2#L20274)
 
@@ -1543,6 +1711,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_4d82c0eef00b0154).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisReaderGetReply`](../../docs/core_catalog/bindings/db.lm2#L18867)
 
   **Форма вызова [`redisReaderGetReply`](../../docs/core_catalog/bindings/db.lm2#L18867):**
@@ -1556,6 +1726,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [read.h:124](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/read.h#L124)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_79e1f0601dcfe170).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 ### Ответы и передача входных байтов
 
@@ -1601,6 +1773,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_622ed1acc07f52ac).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: freeReplyObject](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L137)
+
 - [`db\redis\redisAeAddRead`](../../docs/core_catalog/bindings/db.lm2#L19741)
 
   **Форма вызова [`redisAeAddRead`](../../docs/core_catalog/bindings/db.lm2#L19741):**
@@ -1614,6 +1788,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [ae.h:59](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/ae.h#L59)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_7662d148aeb4ac9f).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisAeDelRead`](../../docs/core_catalog/bindings/db.lm2#L19756)
 
@@ -1629,6 +1805,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_ab61925b09a6219d).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisAeReadEvent`](../../docs/core_catalog/bindings/db.lm2#L18234)
 
   **Форма вызова [`redisAeReadEvent`](../../docs/core_catalog/bindings/db.lm2#L18234):**
@@ -1642,6 +1820,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [ae.h:45](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/ae.h#L45)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_7475fa512fa446ec).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisAsyncHandleRead`](../../docs/core_catalog/bindings/db.lm2#L20162)
 
@@ -1659,6 +1839,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_3ec6cf1138b5bda5).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Асинхронный ввод-вывод](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B2%D0%B2%D0%BE%D0%B4-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisAsyncHandleRead](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L135)
+
 - [`db\redis\redisAsyncRead`](../../docs/core_catalog/bindings/db.lm2#L20177)
 
   **Форма вызова [`redisAsyncRead`](../../docs/core_catalog/bindings/db.lm2#L20177):**
@@ -1672,6 +1854,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [async.h:138](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L138)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_e069a9fa84543ce1).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Асинхронный ввод-вывод](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B2%D0%B2%D0%BE%D0%B4-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisAsyncRead](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L138)
 
 - [`db\redis\redisBufferRead`](../../docs/core_catalog/bindings/db.lm2#L20194)
 
@@ -1689,6 +1873,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_0105c75108213bcd).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisBufferRead](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L330)
+
 - [`db\redis\redisGetReply`](../../docs/core_catalog/bindings/db.lm2#L18802)
 
   В context блокировки эта function сначала проверяет, есть ли неиспользованные ответы для возврата, и возвращает один, если да. В противном случае он сбрасывает output buffer в socket и читает до тех пор, пока не получит ответ. В неблокирующем context он будет возвращать неиспользованные ответы до тех пор, пока их больше не останется.
@@ -1704,6 +1890,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [hiredis.h:333](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L333) · [hiredis.h:337](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L337)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_f7ac7d2f306ce3e6).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisGetReply](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L337)
 
 - [`db\redis\redisGetReplyFromReader`](../../docs/core_catalog/bindings/db.lm2#L18809)
 
@@ -1721,6 +1909,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_fa0c23fefdb1d5e7).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisGetReplyFromReader](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L338)
+
 - [`db\redis\redisIvykisAddRead`](../../docs/core_catalog/bindings/db.lm2#L19766)
 
   **Форма вызова [`redisIvykisAddRead`](../../docs/core_catalog/bindings/db.lm2#L19766):**
@@ -1734,6 +1924,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [ivykis.h:22](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/ivykis.h#L22)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_6d2b8c8fc8f22c10).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisIvykisDelRead`](../../docs/core_catalog/bindings/db.lm2#L19781)
 
@@ -1749,6 +1941,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_f15ba7c54ba3f3dd).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisIvykisReadEvent`](../../docs/core_catalog/bindings/db.lm2#L19700)
 
   **Форма вызова [`redisIvykisReadEvent`](../../docs/core_catalog/bindings/db.lm2#L19700):**
@@ -1762,6 +1956,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [ivykis.h:12](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/ivykis.h#L12)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_dc3a8b21b9b1293c).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisLibevAddRead`](../../docs/core_catalog/bindings/db.lm2#L19791)
 
@@ -1777,6 +1973,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_02a4049c28ffb981).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisLibevDelRead`](../../docs/core_catalog/bindings/db.lm2#L19806)
 
   **Форма вызова [`redisLibevDelRead`](../../docs/core_catalog/bindings/db.lm2#L19806):**
@@ -1790,6 +1988,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [libev.h:78](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libev.h#L78)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_fc3a4bc04700f739).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisLibevReadEvent`](../../docs/core_catalog/bindings/db.lm2#L18079)
 
@@ -1805,6 +2005,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_8556d3d5c1bc4691).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisLibeventAddRead`](../../docs/core_catalog/bindings/db.lm2#L19821)
 
   **Форма вызова [`redisLibeventAddRead`](../../docs/core_catalog/bindings/db.lm2#L19821):**
@@ -1818,6 +2020,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [libevent.h:106](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libevent.h#L106)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_5c09ff19cea7bfc0).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisLibeventDelRead`](../../docs/core_catalog/bindings/db.lm2#L19836)
 
@@ -1833,6 +2037,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_bfd091d35727bf0c).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisLibhvAddRead`](../../docs/core_catalog/bindings/db.lm2#L19846)
 
   **Форма вызова [`redisLibhvAddRead`](../../docs/core_catalog/bindings/db.lm2#L19846):**
@@ -1846,6 +2052,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [libhv.h:25](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libhv.h#L25)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_0fa11ede812434e4).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisLibhvDelRead`](../../docs/core_catalog/bindings/db.lm2#L19861)
 
@@ -1861,6 +2069,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_7422f34038b6941d).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisLibsdeventAddRead`](../../docs/core_catalog/bindings/db.lm2#L19976)
 
   **Форма вызова [`redisLibsdeventAddRead`](../../docs/core_catalog/bindings/db.lm2#L19976):**
@@ -1874,6 +2084,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [libsdevent.h:66](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libsdevent.h#L66)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_39983d8dd78b434c).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisLibsdeventDelRead`](../../docs/core_catalog/bindings/db.lm2#L19991)
 
@@ -1889,6 +2101,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_fc13878078c43c12).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisLibuvAddRead`](../../docs/core_catalog/bindings/db.lm2#L19871)
 
   **Форма вызова [`redisLibuvAddRead`](../../docs/core_catalog/bindings/db.lm2#L19871):**
@@ -1902,6 +2116,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [libuv.h:30](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libuv.h#L30)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_11147d9c163b7a08).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisLibuvDelRead`](../../docs/core_catalog/bindings/db.lm2#L19886)
 
@@ -1917,6 +2133,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_19d5e8b55e0611ec).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisMacOSAddRead`](../../docs/core_catalog/bindings/db.lm2#L19896)
 
   **Форма вызова [`redisMacOSAddRead`](../../docs/core_catalog/bindings/db.lm2#L19896):**
@@ -1930,6 +2148,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [macosx.h:63](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/macosx.h#L63)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_93e33681b3af9750).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisMacOSDelRead`](../../docs/core_catalog/bindings/db.lm2#L19911)
 
@@ -1945,6 +2165,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_c0622d992e302e6d).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisModuleAddRead`](../../docs/core_catalog/bindings/db.lm2#L19921)
 
   **Форма вызова [`redisModuleAddRead`](../../docs/core_catalog/bindings/db.lm2#L19921):**
@@ -1958,6 +2180,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [redismoduleapi.h:36](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/redismoduleapi.h#L36)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_1ad03d3962b1d439).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisModuleDelRead`](../../docs/core_catalog/bindings/db.lm2#L19936)
 
@@ -1973,6 +2197,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_058c456774b376fc).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisModuleReadEvent`](../../docs/core_catalog/bindings/db.lm2#L18061)
 
   **Форма вызова [`redisModuleReadEvent`](../../docs/core_catalog/bindings/db.lm2#L18061):**
@@ -1986,6 +2212,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [redismoduleapi.h:20](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/redismoduleapi.h#L20)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_6a2392adc836261a).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisNetRead`](../../docs/core_catalog/bindings/db.lm2#L18737)
 
@@ -2001,6 +2229,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_596f8725306fd670).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisPollAddRead`](../../docs/core_catalog/bindings/db.lm2#L19713)
 
   **Форма вызова [`redisPollAddRead`](../../docs/core_catalog/bindings/db.lm2#L19713):**
@@ -2014,6 +2244,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [poll.h:129](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/poll.h#L129)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_43dd209abb78b890).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisPollDelRead`](../../docs/core_catalog/bindings/db.lm2#L19728)
 
@@ -2029,6 +2261,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_9a7aa526e2cc8594).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redis_source_add_read`](../../docs/core_catalog/bindings/db.lm2#L17525)
 
   **Форма вызова [`redis_source_add_read`](../../docs/core_catalog/bindings/db.lm2#L17525):**
@@ -2043,6 +2277,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_e21ced71d3f77542).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redis_source_del_read`](../../docs/core_catalog/bindings/db.lm2#L17540)
 
   **Форма вызова [`redis_source_del_read`](../../docs/core_catalog/bindings/db.lm2#L17540):**
@@ -2056,6 +2292,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [glib.h:26](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/glib.h#L26)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_41b5d1a93d1a3243).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 <a id="purpose-async"></a>
 ## Асинхронные события и callback
@@ -2082,6 +2320,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_7fd1700a46455e14).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisAeWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L18242)
 
   **Форма вызова [`redisAeWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L18242):**
@@ -2095,6 +2335,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [ae.h:52](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/ae.h#L52)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_5638c67dfc8c135e).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisAsyncFree`](../../docs/core_catalog/bindings/db.lm2#L20156)
 
@@ -2112,6 +2354,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_90ab66d82a8938c0).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Асинхронный ввод-вывод](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B2%D0%B2%D0%BE%D0%B4-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisAsyncFree](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L132)
+
 - [`db\redis\redisAsyncHandleWrite`](../../docs/core_catalog/bindings/db.lm2#L20172)
 
   **Форма вызова [`redisAsyncHandleWrite`](../../docs/core_catalog/bindings/db.lm2#L20172):**
@@ -2125,6 +2369,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [async.h:136](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L136)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_d0b3b4254736f724).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Асинхронный ввод-вывод](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B2%D0%B2%D0%BE%D0%B4-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisAsyncHandleWrite](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L136)
 
 - [`db\redis\redisAsyncSetPushCallback`](../../docs/core_catalog/bindings/db.lm2#L18417)
 
@@ -2140,6 +2386,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_a64d0373cb5c13d2).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Асинхронный ввод-вывод](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B2%D0%B2%D0%BE%D0%B4-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisAsyncSetPushCallback](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L129)
+
 - [`db\redis\redisAsyncWrite`](../../docs/core_catalog/bindings/db.lm2#L20182)
 
   **Форма вызова [`redisAsyncWrite`](../../docs/core_catalog/bindings/db.lm2#L20182):**
@@ -2153,6 +2401,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [async.h:139](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L139)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_a69c5aa3d3c638dc).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Асинхронный ввод-вывод](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B2%D0%B2%D0%BE%D0%B4-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisAsyncWrite](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L139)
 
 - [`db\redis\redisIvykisWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L19705)
 
@@ -2168,6 +2418,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_930d0977ca12c002).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisLibevWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L18085)
 
   **Форма вызова [`redisLibevWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L18085):**
@@ -2181,6 +2433,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [libev.h:57](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libev.h#L57)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_cd6cf4616ddb9db4).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisLibeventAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19826)
 
@@ -2196,6 +2450,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_af62d21f7f06c418).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisLibeventAttach`](../../docs/core_catalog/bindings/db.lm2#L18523)
 
   **Форма вызова [`redisLibeventAttach`](../../docs/core_catalog/bindings/db.lm2#L18523):**
@@ -2209,6 +2465,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [libevent.h:146](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libevent.h#L146)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_c6e4e6e5477893e9).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisLibeventCleanup`](../../docs/core_catalog/bindings/db.lm2#L19831)
 
@@ -2224,6 +2482,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_c42ca7051f0207bf).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisLibeventDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19841)
 
   **Форма вызова [`redisLibeventDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19841):**
@@ -2237,6 +2497,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [libevent.h:118](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libevent.h#L118)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_acc6f5d049aaac6a).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisLibeventDestroy`](../../docs/core_catalog/bindings/db.lm2#L20256)
 
@@ -2252,6 +2514,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_7ee98ea449cf96e8).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisLibeventHandler`](../../docs/core_catalog/bindings/db.lm2#L18036)
 
   **Форма вызова [`redisLibeventHandler`](../../docs/core_catalog/bindings/db.lm2#L18036):**
@@ -2265,6 +2529,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [libevent.h:53](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libevent.h#L53)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_6831c51d87ce20ec).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisLibeventUpdate`](../../docs/core_catalog/bindings/db.lm2#L18146)
 
@@ -2280,6 +2546,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_f5c3504e33072eee).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisLibhvHandleEvents`](../../docs/core_catalog/bindings/db.lm2#L20092)
 
   **Форма вызова [`redisLibhvHandleEvents`](../../docs/core_catalog/bindings/db.lm2#L20092):**
@@ -2293,6 +2561,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [libhv.h:13](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libhv.h#L13)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_a68bcc66ed08af3e).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisLibsdeventAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19981)
 
@@ -2308,6 +2578,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_757142c2eface892).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisLibsdeventAttach`](../../docs/core_catalog/bindings/db.lm2#L18535)
 
   **Форма вызова [`redisLibsdeventAttach`](../../docs/core_catalog/bindings/db.lm2#L18535):**
@@ -2321,6 +2593,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [libsdevent.h:147](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libsdevent.h#L147)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_0213ccb5fa33199a).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisLibsdeventCleanup`](../../docs/core_catalog/bindings/db.lm2#L19986)
 
@@ -2336,6 +2610,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_a7ce0a505eccb1aa).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisLibsdeventDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19996)
 
   **Форма вызова [`redisLibsdeventDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19996):**
@@ -2349,6 +2625,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [libsdevent.h:110](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libsdevent.h#L110)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_bf028fa7dbefae66).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisLibsdeventDestroy`](../../docs/core_catalog/bindings/db.lm2#L20265)
 
@@ -2364,6 +2642,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_3eee01950962774b).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisLibsdeventHandler`](../../docs/core_catalog/bindings/db.lm2#L18946)
 
   **Форма вызова [`redisLibsdeventHandler`](../../docs/core_catalog/bindings/db.lm2#L18946):**
@@ -2377,6 +2657,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [libsdevent.h:39](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libsdevent.h#L39)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_47223b057b754518).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisLibuvPoll`](../../docs/core_catalog/bindings/db.lm2#L19035)
 
@@ -2392,6 +2674,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_afd9b90c2c11f934).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisMacOSAsyncCallback`](../../docs/core_catalog/bindings/db.lm2#L17636)
 
   **Форма вызова [`redisMacOSAsyncCallback`](../../docs/core_catalog/bindings/db.lm2#L17636):**
@@ -2405,6 +2689,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [macosx.h:88](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/macosx.h#L88)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_ba029d60e4b996f1).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Асинхронный ввод-вывод](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B2%D0%B2%D0%BE%D0%B4-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisModuleWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L18068)
 
@@ -2420,6 +2706,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_1bceb9a0ad00e5ed).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisPollAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19718)
 
   **Форма вызова [`redisPollAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19718):**
@@ -2433,6 +2721,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [poll.h:139](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/poll.h#L139)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_b8ee4f1a9f53c0f8).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisPollAttach`](../../docs/core_catalog/bindings/db.lm2#L20127)
 
@@ -2468,6 +2758,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_da040babca26d447).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisPollCleanup`](../../docs/core_catalog/bindings/db.lm2#L19723)
 
   **Форма вызова [`redisPollCleanup`](../../docs/core_catalog/bindings/db.lm2#L19723):**
@@ -2481,6 +2773,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [poll.h:149](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/poll.h#L149)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_e473b63e32f63b44).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisPollDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19733)
 
@@ -2496,6 +2790,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_b4470f35adac0394).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisPollGetNow`](../../docs/core_catalog/bindings/db.lm2#L19461)
 
   **Форма вызова [`redisPollGetNow`](../../docs/core_catalog/bindings/db.lm2#L19461):**
@@ -2510,6 +2806,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_747b5fe698787578).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisPollScheduleTimer`](../../docs/core_catalog/bindings/db.lm2#L18175)
 
   **Форма вызова [`redisPollScheduleTimer`](../../docs/core_catalog/bindings/db.lm2#L18175):**
@@ -2523,6 +2821,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [poll.h:159](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/poll.h#L159)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_2bfe5df84cc577d6).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisPollTick`](../../docs/core_catalog/bindings/db.lm2#L18381)
 
@@ -2556,6 +2856,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_84c7c7d74a5b2376).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisPollTimevalToDouble`](../../docs/core_catalog/bindings/db.lm2#L20314)
 
   **Форма вызова [`redisPollTimevalToDouble`](../../docs/core_catalog/bindings/db.lm2#L20314):**
@@ -2569,6 +2871,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [poll.h:28](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/poll.h#L28)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_8e22746b40b4a3f1).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisSetPushCallback`](../../docs/core_catalog/bindings/db.lm2#L18774)
 
@@ -2586,6 +2890,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_689f3fd55904c3b9).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisSetPushCallback](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L323)
+
 - [`db\redis\win32_poll`](../../docs/core_catalog/bindings/db.lm2#L19022)
 
   **Форма вызова [`win32_poll`](../../docs/core_catalog/bindings/db.lm2#L19022):**
@@ -2599,6 +2905,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [sockcompat.h:73](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L73)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_0ef10083ac492e03).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 <a id="purpose-strings"></a>
 ## Строки и буферы
@@ -2629,6 +2937,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_5ea7d1363dddcc81).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdsAllocPtr](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L270)
+
 - [`db\redis\sdsAllocSize`](../../docs/core_catalog/bindings/db.lm2#L20390)
 
   Возвращает общий размер выделения указанной string sds, включая: 1) Заголовок sds перед pointer. 2) string. 3) Свободный buffer в конце, если есть. 4) Неявный нулевой термин.
@@ -2644,6 +2954,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [sds.c:276](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L276) · [sds.h:269](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L269)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_c372b436a49df255).
+
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdsAllocSize](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L269)
 
 - [`db\redis\sdsIncrLen`](../../docs/core_catalog/bindings/db.lm2#L19186)
 
@@ -2661,6 +2973,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_d65909a53c2109f9).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdsIncrLen](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L267)
+
 - [`db\redis\sdsMakeRoomFor`](../../docs/core_catalog/bindings/db.lm2#L19217)
 
   function низкого уровня, доступные пользователю API
@@ -2676,6 +2990,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [sds.c:191](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L191) · [sds.h:265](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L265)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_625857ea8da979dd).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdsMakeRoomFor](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L266)
 
 - [`db\redis\sdsRemoveFreeSpace`](../../docs/core_catalog/bindings/db.lm2#L20368)
 
@@ -2693,6 +3009,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_0e8553d2517efa63).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdsRemoveFreeSpace](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L268)
+
 - [`db\redis\sdsTest`](../../docs/core_catalog/bindings/db.lm2#L18048)
 
   **Форма вызова [`sdsTest`](../../docs/core_catalog/bindings/db.lm2#L18048):**
@@ -2707,6 +3025,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_3140008981a5ca51).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdsTest](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L281)
+
 - [`db\redis\sds_free`](../../docs/core_catalog/bindings/db.lm2#L19959)
 
   **Форма вызова [`sds_free`](../../docs/core_catalog/bindings/db.lm2#L19959):**
@@ -2720,6 +3040,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [sds.h:278](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L278)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_cff81671f128a4bf).
+
+  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sds_free](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L278)
 
 - [`db\redis\sds_malloc`](../../docs/core_catalog/bindings/db.lm2#L20455)
 
@@ -2737,6 +3059,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_1195bd3f70855df0).
 
+  **По теме:** [DevDocs: malloc (связанная операция C)](https://devdocs.io/c/memory/malloc) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sds_malloc](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L276)
+
 - [`db\redis\sds_realloc`](../../docs/core_catalog/bindings/db.lm2#L18164)
 
   **Форма вызова [`sds_realloc`](../../docs/core_catalog/bindings/db.lm2#L18164):**
@@ -2750,6 +3074,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [sds.h:277](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L277)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_d5f2eea9b536de88).
+
+  **По теме:** [DevDocs: realloc (связанная операция C)](https://devdocs.io/c/memory/realloc) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sds_realloc](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L277)
 
 - [`db\redis\sdsalloc`](../../docs/core_catalog/bindings/db.lm2#L17346)
 
@@ -2767,6 +3093,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_a07f1f7b78e3037c).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdsalloc](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L190)
+
 - [`db\redis\sdsavail`](../../docs/core_catalog/bindings/db.lm2#L17351)
 
   **Форма вызова [`sdsavail`](../../docs/core_catalog/bindings/db.lm2#L17351):**
@@ -2780,6 +3108,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [sds.h:114](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L114)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_6f092252bab7e64b).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdsavail](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L114)
 
 - [`db\redis\sdscat`](../../docs/core_catalog/bindings/db.lm2#L19072)
 
@@ -2797,6 +3127,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_c663a12f3c6c3465).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdscat](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L235)
+
 - [`db\redis\sdscatfmt`](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_ea1817eabf280a90)
 
   **Форма вызова `sdscatfmt`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
@@ -2804,6 +3136,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [sds.h:248](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L248)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_ea1817eabf280a90).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdscatfmt](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L248)
 
 - [`db\redis\sdscatlen`](../../docs/core_catalog/bindings/db.lm2#L19173)
 
@@ -2821,6 +3155,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_770021b9490020c8).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdscatlen](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L234)
+
 - [`db\redis\sdscatprintf`](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_22804c7b2d8d47ab)
 
   **Форма вызова `sdscatprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
@@ -2828,6 +3164,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [sds.h:242](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L242)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_22804c7b2d8d47ab).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdscatprintf](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L242)
 
 - [`db\redis\sdscatrepr`](../../docs/core_catalog/bindings/db.lm2#L19114)
 
@@ -2845,6 +3183,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_15a8ebc275173bed).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdscatrepr](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L259)
+
 - [`db\redis\sdscatsds`](../../docs/core_catalog/bindings/db.lm2#L19157)
 
   Добавьте указанный SDS 't' к существующему SDS 's'.
@@ -2860,6 +3200,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [sds.c:400](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L400) · [sds.h:236](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L236)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_1219456f18aa2970).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdscatsds](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L236)
 
 - [`db\redis\sdscatvprintf`](../../docs/core_catalog/bindings/db.lm2#L19144)
 
@@ -2877,6 +3219,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_36effcd5d7e6769b).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdscatvprintf](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L240)
+
 - [`db\redis\sdsclear`](../../docs/core_catalog/bindings/db.lm2#L20401)
 
   Измените string sds на месте, чтобы сделать ее пустой (нулевой длины). Однако весь существующий buffer не удаляется, а устанавливается как свободное пространство, чтобы следующие операции добавления не требовали выделения ранее доступного количества byte.
@@ -2892,6 +3236,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [sds.c:182](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L182) · [sds.h:252](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L252)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_904e39db26b10c4f).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdsclear](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L252)
 
 - [`db\redis\sdscmp`](../../docs/core_catalog/bindings/db.lm2#L17326)
 
@@ -2915,6 +3261,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_eb5f7451e448fa2e).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdscmp](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L253)
+
 - [`db\redis\sdscpy`](../../docs/core_catalog/bindings/db.lm2#L19080)
 
   Как и sdscpylen(), но 't' должен быть string с нулевым завершением, чтобы длина string получалась с помощью strlen().
@@ -2930,6 +3278,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [sds.c:421](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L421) · [sds.h:238](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L238)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_b4ce178c3dd22948).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdscpy](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L238)
 
 - [`db\redis\sdscpylen`](../../docs/core_catalog/bindings/db.lm2#L19129)
 
@@ -2947,6 +3297,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_208fff52ff97d2c0).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdscpylen](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L237)
+
 - [`db\redis\sdsdup`](../../docs/core_catalog/bindings/db.lm2#L17336)
 
   Дублируйте string SDS.
@@ -2962,6 +3314,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [sds.c:152](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L152) · [sds.h:231](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L231)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_2573fd0ba47db05c).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdsdup](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L231)
 
 - [`db\redis\sdsempty`](../../docs/core_catalog/bindings/db.lm2#L19502)
 
@@ -2979,6 +3333,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_71b9a254666d4ec2).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdsempty](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L230)
+
 - [`db\redis\sdsfree`](../../docs/core_catalog/bindings/db.lm2#L20407)
 
   Освободите string SDS. Никакая операция не выполняется, если 's' равен NULL.
@@ -2994,6 +3350,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [sds.c:157](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L157) · [sds.h:232](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L232)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_571e7a3d75625160).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdsfree](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L232)
 
 - [`db\redis\sdsfreesplitres`](../../docs/core_catalog/bindings/db.lm2#L18972)
 
@@ -3011,6 +3369,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_6070977ddb5dcee7).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdsfreesplitres](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L255)
+
 - [`db\redis\sdsfromlonglong`](../../docs/core_catalog/bindings/db.lm2#L17619)
 
   Создайте string sds из длинного значения. Это намного быстрее, чем:
@@ -3026,6 +3386,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [sds.c:494](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L494) · [sds.h:258](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L258)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_7bc95fdc5e030697).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdsfromlonglong](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L258)
 
 - [`db\redis\sdsgrowzero`](../../docs/core_catalog/bindings/db.lm2#L19240)
 
@@ -3043,6 +3405,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_e28f98ce51d45b5a).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdsgrowzero](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L233)
+
 - [`db\redis\sdsinclen`](../../docs/core_catalog/bindings/db.lm2#L19227)
 
   **Форма вызова [`sdsinclen`](../../docs/core_catalog/bindings/db.lm2#L19227):**
@@ -3056,6 +3420,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [sds.h:164](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L164)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_ac4646f1a3f022cb).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdsinclen](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L164)
 
 - [`db\redis\sdsjoin`](../../docs/core_catalog/bindings/db.lm2#L18930)
 
@@ -3073,6 +3439,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_62cc635fee6ac47e).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdsjoin](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L262)
+
 - [`db\redis\sdsjoinsds`](../../docs/core_catalog/bindings/db.lm2#L19008)
 
   Аналогично sdsjoin, но объединяет array string SDS.
@@ -3089,6 +3457,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_1aeb3ac667375cb6).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdsjoinsds](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L263)
+
 - [`db\redis\sdslen`](../../docs/core_catalog/bindings/db.lm2#L17356)
 
   **Форма вызова [`sdslen`](../../docs/core_catalog/bindings/db.lm2#L17356):**
@@ -3102,6 +3472,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [sds.h:97](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L97)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_7c33f7f035161c35).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdslen](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L97)
 
 - [`db\redis\sdsmapchars`](../../docs/core_catalog/bindings/db.lm2#L19098)
 
@@ -3119,6 +3491,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_cb6a6d6763f47f98).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdsmapchars](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L261)
+
 - [`db\redis\sdsnew`](../../docs/core_catalog/bindings/db.lm2#L17258)
 
   Создайте новую string sds, начиная с string C с нулевым завершением.
@@ -3135,6 +3509,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_de12b44eb4bf15d6).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdsnew](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L229)
+
 - [`db\redis\sdsnewlen`](../../docs/core_catalog/bindings/db.lm2#L18023)
 
   Создайте новую string sds с содержимым, указанным pointer 'init' и 'initlen'. Если NULL используется вместо 'init', string инициализируется нулевыми byte.
@@ -3150,6 +3526,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [sds.c:71](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L71) · [sds.h:228](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L228)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_de7fa1cce642e54b).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdsnewlen](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L228)
 
 - [`db\redis\sdsrange`](../../docs/core_catalog/bindings/db.lm2#L19204)
 
@@ -3174,6 +3552,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_89268329fd5df91a).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdsrange](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L250)
+
 - [`db\redis\sdssetalloc`](../../docs/core_catalog/bindings/db.lm2#L19250)
 
   **Форма вызова [`sdssetalloc`](../../docs/core_catalog/bindings/db.lm2#L19250):**
@@ -3188,6 +3568,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_b8a0ebd788edd852).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdssetalloc](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L207)
+
 - [`db\redis\sdssetlen`](../../docs/core_catalog/bindings/db.lm2#L19256)
 
   **Форма вызова [`sdssetlen`](../../docs/core_catalog/bindings/db.lm2#L19256):**
@@ -3201,6 +3583,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [sds.h:140](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L140)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_1ef63e9b3ad0032a).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdssetlen](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L140)
 
 - [`db\redis\sdssplitargs`](../../docs/core_catalog/bindings/db.lm2#L17996)
 
@@ -3218,6 +3602,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_9ecdf24d0dd115d4).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdssplitargs](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L260)
+
 - [`db\redis\sdssplitlen`](../../docs/core_catalog/bindings/db.lm2#L17969)
 
   Разделить 's' с помощью разделителя в 'sep'. Возвращается array string SDS. *count будет установлен в зависимости от количества возвращенных token.
@@ -3233,6 +3619,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [sds.c:796](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L796) · [sds.h:254](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L254)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_0b17891cf6ecd908).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdssplitlen](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L254)
 
 - [`db\redis\sdstolower`](../../docs/core_catalog/bindings/db.lm2#L20413)
 
@@ -3250,6 +3638,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_dcd2fb8040cfc31d).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdstolower](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L256)
+
 - [`db\redis\sdstoupper`](../../docs/core_catalog/bindings/db.lm2#L20419)
 
   Примените toupper() к каждому символу string SDS 's'.
@@ -3265,6 +3655,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [sds.c:766](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L766) · [sds.h:257](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_6c891d56da70276e).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdstoupper](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L257)
 
 - [`db\redis\sdstrim`](../../docs/core_catalog/bindings/db.lm2#L19060)
 
@@ -3282,6 +3674,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_0b44087a60a6b5ad).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdstrim](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L249)
+
 - [`db\redis\sdsupdatelen`](../../docs/core_catalog/bindings/db.lm2#L20426)
 
   Установите длину string sds равной длине, полученной с помощью strlen(), чтобы считать содержимым только до первого символа нулевого термина.
@@ -3297,6 +3691,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [sds.c:163](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L163) · [sds.h:251](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L251)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_945373c122e9a167).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: sdsupdatelen](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L251)
 
 ### Аллокаторы и освобождение
 
@@ -3319,6 +3715,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_488d49dfcff1691e).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\hi_calloc`](../../docs/core_catalog/bindings/db.lm2#L20438)
 
   **Форма вызова [`hi_calloc`](../../docs/core_catalog/bindings/db.lm2#L20438):**
@@ -3332,6 +3730,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [alloc.h:85](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/alloc.h#L85)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_bdfd54abc10f2e40).
+
+  **По теме:** [DevDocs: calloc (связанная операция C)](https://devdocs.io/c/memory/calloc) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\hi_free`](../../docs/core_catalog/bindings/db.lm2#L19954)
 
@@ -3347,6 +3747,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_d7b9f5be111eda8f).
 
+  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\hi_malloc`](../../docs/core_catalog/bindings/db.lm2#L20447)
 
   **Форма вызова [`hi_malloc`](../../docs/core_catalog/bindings/db.lm2#L20447):**
@@ -3360,6 +3762,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [alloc.h:84](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/alloc.h#L84)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_db3d2228f8aae427).
+
+  **По теме:** [DevDocs: malloc (связанная операция C)](https://devdocs.io/c/memory/malloc) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\hi_realloc`](../../docs/core_catalog/bindings/db.lm2#L18158)
 
@@ -3375,6 +3779,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_5ee611f80c09ef31).
 
+  **По теме:** [DevDocs: realloc (связанная операция C)](https://devdocs.io/c/memory/realloc) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\hi_strdup`](../../docs/core_catalog/bindings/db.lm2#L17290)
 
   **Форма вызова [`hi_strdup`](../../docs/core_catalog/bindings/db.lm2#L17290):**
@@ -3388,6 +3794,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [alloc.h:87](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/alloc.h#L87)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_561f2934b320712c).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\hiredisResetAllocators`](../../docs/core_catalog/bindings/db.lm2#L19510)
 
@@ -3405,6 +3813,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_5f2e7f93f9abcdca).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\hiredisSetAllocators`](../../docs/core_catalog/bindings/db.lm2#L20103)
 
   Переопределить allocator Hiredis теми, которые предоставлены пользователем.
@@ -3420,6 +3830,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [alloc.c:44](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/alloc.c#L44) · [alloc.h:50](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/alloc.h#L50)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_1deb0c51eaec7ca4).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisFree`](../../docs/core_catalog/bindings/db.lm2#L20242)
 
@@ -3455,6 +3867,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_14aab942ef923835).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisFree](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L328)
+
 - [`db\redis\redisFreeKeepFd`](../../docs/core_catalog/bindings/db.lm2#L20234)
 
   **Форма вызова [`redisFreeKeepFd`](../../docs/core_catalog/bindings/db.lm2#L20234):**
@@ -3469,6 +3883,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_a5f503659de112ca).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisFreeKeepFd](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L329)
+
 - [`db\redis\win32_freeaddrinfo`](../../docs/core_catalog/bindings/db.lm2#L20304)
 
   **Форма вызова [`win32_freeaddrinfo`](../../docs/core_catalog/bindings/db.lm2#L20304):**
@@ -3482,6 +3898,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [sockcompat.h:62](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L62)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_5720252c7608f449).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 ### Буферы соединения
 
@@ -3505,6 +3923,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [hiredis.c:1002](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.c#L1002) · [hiredis.h:331](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L331)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_a52bcefafbc2c14e).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisBufferWrite](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L331)
 
 <a id="purpose-resources"></a>
 ## Служебные операции
@@ -3537,6 +3957,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_02111ffbc879e844).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\redis\redis_create`](../../docs/core_catalog/bindings/db.lm2#L16792)
 
   Создает новый клиентский object redisd.
@@ -3552,6 +3974,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [apr_redis.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_redis.h#L239) · [apr_redis.h:246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_redis.h#L246)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_d0e1566f5fa06fc1).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
 - [`db\redis\redis_decr`](../../docs/core_catalog/bindings/db.lm2#L16888)
 
@@ -3569,6 +3993,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_eaa565f194e81e59).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\redis\redis_delete`](../../docs/core_catalog/bindings/db.lm2#L16928)
 
   Удаляет ключ с сервера
@@ -3584,6 +4010,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [apr_redis.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_redis.h#L298) · [apr_redis.h:304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_redis.h#L304)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_58d75b1a88e7f02f).
+
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
 - [`db\redis\redis_disable_server`](../../docs/core_catalog/bindings/db.lm2#L17036)
 
@@ -3601,6 +4029,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_0a3d190135de4c7e).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\redis\redis_enable_server`](../../docs/core_catalog/bindings/db.lm2#L17043)
 
   Позволяет снова использовать сервер
@@ -3616,6 +4046,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [apr_redis.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_redis.h#L199) · [apr_redis.h:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_redis.h#L204)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_adb2913a005881ce).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
 - [`db\redis\redis_find_server`](../../docs/core_catalog/bindings/db.lm2#L16913)
 
@@ -3635,6 +4067,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_6c9ccb4c518c0e89).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\redis\redis_find_server_hash`](../../docs/core_catalog/bindings/db.lm2#L16871)
 
   Выбирает сервер на основе хеша
@@ -3653,6 +4087,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_0ea96f1bf90f2e84).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Хеш-таблица](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\redis\redis_find_server_hash_default`](../../docs/core_catalog/bindings/db.lm2#L16775)
 
   выбор сервера, совместимого со стандартным клиентом Perl.
@@ -3669,6 +4105,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_a13472fb8435ba91).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Хеш-таблица](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\redis\redis_getp`](../../docs/core_catalog/bindings/db.lm2#L17006)
 
   Получает значение с сервера, распределяя значение из p
@@ -3684,6 +4122,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [apr_redis.h:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_redis.h#L251) · [apr_redis.h:261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_redis.h#L261)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_f21095fc223f0872).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
 - [`db\redis\redis_hash`](../../docs/core_catalog/bindings/db.lm2#L16945)
 
@@ -3703,6 +4143,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_b24fb25c54aac5c7).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Хеш-таблица](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\redis\redis_hash_crc32`](../../docs/core_catalog/bindings/db.lm2#L16752)
 
   Чистый хеш CRC32. Используется некоторыми клиентами.
@@ -3718,6 +4160,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [apr_redis.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_redis.h#L145) · [apr_redis.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_redis.h#L148)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_4505ddcc0ec4daa8).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Хеш-таблица](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
 - [`db\redis\redis_hash_default`](../../docs/core_catalog/bindings/db.lm2#L16760)
 
@@ -3735,6 +4179,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_960531d96badc468).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Хеш-таблица](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\redis\redis_incr`](../../docs/core_catalog/bindings/db.lm2#L16897)
 
   Увеличивает значение
@@ -3750,6 +4196,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [apr_redis.h:328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_redis.h#L328) · [apr_redis.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_redis.h#L335)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_ef8ec22de442f1ba).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
 - [`db\redis\redis_info`](../../docs/core_catalog/bindings/db.lm2#L16849)
 
@@ -3767,6 +4215,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_38172d803dec10d1).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\redis\redis_multgetp`](../../docs/core_catalog/bindings/db.lm2#L17023)
 
   Получает несколько значений с сервера, распределяя значения из p
@@ -3782,6 +4232,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [apr_redis.h:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_redis.h#L358) · [apr_redis.h:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_redis.h#L368)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_b6263fa623c9a745).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
 - [`db\redis\redis_ping`](../../docs/core_catalog/bindings/db.lm2#L17066)
 
@@ -3799,6 +4251,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_11ab2d4c063bdbd4).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\redis\redis_server_create`](../../docs/core_catalog/bindings/db.lm2#L16819)
 
   Создает новый object сервера. min, smax и max используются только при APR_HAS_THREADS.
@@ -3814,6 +4268,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [apr_redis.h:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_redis.h#L216) · [apr_redis.h:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_redis.h#L230)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_412f78c8ad3acb3e).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
 - [`db\redis\redis_set`](../../docs/core_catalog/bindings/db.lm2#L16964)
 
@@ -3831,6 +4287,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_80c8ecce28d0e018).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\redis\redis_setex`](../../docs/core_catalog/bindings/db.lm2#L16985)
 
   Устанавливает значение по ключу на сервере
@@ -3846,6 +4304,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [apr_redis.h:282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_redis.h#L282) · [apr_redis.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_redis.h#L291)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_0a2ec092cfb05510).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
 - [`db\redis\redis_stats`](../../docs/core_catalog/bindings/db.lm2#L16834)
 
@@ -3863,6 +4323,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_583fa44a8e49f382).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\redis\redis_version`](../../docs/core_catalog/bindings/db.lm2#L16857)
 
   Запросить версию сервера
@@ -3878,6 +4340,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [apr_redis.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_redis.h#L308) · [apr_redis.h:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_redis.h#L314)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_1dba297c8f4325cd).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
 ### Чтение чисел из диапазона
 
@@ -3901,6 +4365,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_c20f64d947d812e6).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\ffc_from_chars_double_options`](../../docs/core_catalog/bindings/db.lm2#L17821)
 
   **Форма вызова [`ffc_from_chars_double_options`](../../docs/core_catalog/bindings/db.lm2#L17821):**
@@ -3914,6 +4380,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [ffc.h:255](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L255)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_9f6bb8556ee14c00).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\ffc_from_chars_float`](../../docs/core_catalog/bindings/db.lm2#L17849)
 
@@ -3929,6 +4397,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_84adb41ef766db8e).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\ffc_from_chars_float_options`](../../docs/core_catalog/bindings/db.lm2#L17865)
 
   **Форма вызова [`ffc_from_chars_float_options`](../../docs/core_catalog/bindings/db.lm2#L17865):**
@@ -3942,6 +4412,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [ffc.h:264](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L264)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_f85d584416170f96).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 ### Интеграция с циклами событий
 
@@ -3964,6 +4436,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_a729ce022c8e7f65).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisAeAttach`](../../docs/core_catalog/bindings/db.lm2#L18254)
 
   **Форма вызова [`redisAeAttach`](../../docs/core_catalog/bindings/db.lm2#L18254):**
@@ -3977,6 +4451,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [ae.h:102](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/ae.h#L102)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_52bd84af92e0f68e).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisAeCleanup`](../../docs/core_catalog/bindings/db.lm2#L19751)
 
@@ -3992,6 +4468,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_061c000d7963d72d).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisAeDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19761)
 
   **Форма вызова [`redisAeDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19761):**
@@ -4005,6 +4483,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [ae.h:86](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/ae.h#L86)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_bae0f1fffd9ea52f).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisIvykisAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19771)
 
@@ -4020,6 +4500,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_5344a5e34dddbe7a).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisIvykisAttach`](../../docs/core_catalog/bindings/db.lm2#L20122)
 
   **Форма вызова [`redisIvykisAttach`](../../docs/core_catalog/bindings/db.lm2#L20122):**
@@ -4033,6 +4515,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [ivykis.h:49](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/ivykis.h#L49)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_803804b828958406).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisIvykisCleanup`](../../docs/core_catalog/bindings/db.lm2#L19776)
 
@@ -4048,6 +4532,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_ad04ea2705820db9).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisIvykisDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19786)
 
   **Форма вызова [`redisIvykisDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19786):**
@@ -4061,6 +4547,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [ivykis.h:37](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/ivykis.h#L37)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_2a420727fbda1435).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisLibevAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19796)
 
@@ -4076,6 +4564,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_0f5f29223203528c).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisLibevAttach`](../../docs/core_catalog/bindings/db.lm2#L20006)
 
   **Форма вызова [`redisLibevAttach`](../../docs/core_catalog/bindings/db.lm2#L20006):**
@@ -4089,6 +4579,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [libev.h:151](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libev.h#L151)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_d697c81ed25abb1d).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisLibevCleanup`](../../docs/core_catalog/bindings/db.lm2#L19801)
 
@@ -4104,6 +4596,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_9d87d56092f09fcd).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisLibevDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19811)
 
   **Форма вызова [`redisLibevDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19811):**
@@ -4117,6 +4611,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [libev.h:100](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libev.h#L100)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_fa768db5a9553699).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisLibevStopTimer`](../../docs/core_catalog/bindings/db.lm2#L19816)
 
@@ -4132,6 +4628,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_d7e12583337ca943).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisLibhvAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19851)
 
   **Форма вызова [`redisLibhvAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19851):**
@@ -4145,6 +4643,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [libhv.h:35](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libhv.h#L35)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_6964d195f2d3ff73).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisLibhvAttach`](../../docs/core_catalog/bindings/db.lm2#L18405)
 
@@ -4160,6 +4660,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_512c7fb10db7b3e9).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisLibhvCleanup`](../../docs/core_catalog/bindings/db.lm2#L19856)
 
   **Форма вызова [`redisLibhvCleanup`](../../docs/core_catalog/bindings/db.lm2#L19856):**
@@ -4173,6 +4675,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [libhv.h:45](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libhv.h#L45)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_182d170259738625).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisLibhvDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19866)
 
@@ -4188,6 +4692,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_a83fa4edba7662e2).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisLibuvAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19876)
 
   **Форма вызова [`redisLibuvAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19876):**
@@ -4201,6 +4707,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [libuv.h:56](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libuv.h#L56)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_9ee686d3535eca00).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisLibuvAttach`](../../docs/core_catalog/bindings/db.lm2#L18547)
 
@@ -4216,6 +4724,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_0903a6bfd11a53df).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisLibuvCleanup`](../../docs/core_catalog/bindings/db.lm2#L19881)
 
   **Форма вызова [`redisLibuvCleanup`](../../docs/core_catalog/bindings/db.lm2#L19881):**
@@ -4230,6 +4740,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_876b7bc4111d9397).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisLibuvDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19891)
 
   **Форма вызова [`redisLibuvDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19891):**
@@ -4243,6 +4755,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [libuv.h:69](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libuv.h#L69)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_fc56578a3e0ac071).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 ### Контекст, параметры и вспомогательные операции
 
@@ -4262,6 +4776,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_cafc2c3b84540eff).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\c99_vsnprintf`](../../docs/core_catalog/bindings/db.lm2#L18270)
 
   **Форма вызова [`c99_vsnprintf`](../../docs/core_catalog/bindings/db.lm2#L18270):**
@@ -4275,6 +4791,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [win32.h:26](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/win32.h#L26)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_45d67b73f59a1b65).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\dictAdd`](../../docs/core_catalog/bindings/db.lm2#L18333)
 
@@ -4292,6 +4810,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_6c985de3d60a1217).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\dictCreate`](../../docs/core_catalog/bindings/db.lm2#L18294)
 
   Создайте новую hash table
@@ -4307,6 +4827,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [dict.c:73](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.c#L73) · [dict.h:115](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.h#L115)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_b88b58751d0c0b8d).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\dictDelete`](../../docs/core_catalog/bindings/db.lm2#L18307)
 
@@ -4324,6 +4846,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_84f36d21d82a24e4).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\dictExpand`](../../docs/core_catalog/bindings/db.lm2#L18355)
 
   Разверните или создайте хеш-таблицу
@@ -4340,6 +4864,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_eab6179b517c14eb).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\dictFind`](../../docs/core_catalog/bindings/db.lm2#L18318)
 
   **Форма вызова [`dictFind`](../../docs/core_catalog/bindings/db.lm2#L18318):**
@@ -4353,6 +4879,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [dict.h:121](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.h#L121)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_44143ce98ef4e967).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\dictGenHashFunction`](../../docs/core_catalog/bindings/db.lm2#L18009)
 
@@ -4370,6 +4898,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_b61fc4bffd70b419).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\dictInitIterator`](../../docs/core_catalog/bindings/db.lm2#L18281)
 
   **Форма вызова [`dictInitIterator`](../../docs/core_catalog/bindings/db.lm2#L18281):**
@@ -4384,6 +4914,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_8674c7657b82480d).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\dictNext`](../../docs/core_catalog/bindings/db.lm2#L20083)
 
   **Форма вызова [`dictNext`](../../docs/core_catalog/bindings/db.lm2#L20083):**
@@ -4397,6 +4929,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [dict.h:123](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.h#L123)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_1222f651ba47fe69).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\dictRelease`](../../docs/core_catalog/bindings/db.lm2#L20073)
 
@@ -4414,6 +4948,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_eec8535436eb8863).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\dictReplace`](../../docs/core_catalog/bindings/db.lm2#L18342)
 
   Добавьте элемент, отбросив старый, если ключ уже существует. Верните 1, если ключ был добавлен с нуля, 0, если элемент с таким ключом уже существовал, а dictReplace() только что выполнил операцию обновления значения.
@@ -4430,6 +4966,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_e0afef6809a7fa0e).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\on_timer_close`](../../docs/core_catalog/bindings/db.lm2#L20328)
 
   **Форма вызова [`on_timer_close`](../../docs/core_catalog/bindings/db.lm2#L20328):**
@@ -4444,6 +4982,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_e0726c60d4af8a88).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisCheckSocketError`](../../docs/core_catalog/bindings/db.lm2#L20199)
 
   **Форма вызова [`redisCheckSocketError`](../../docs/core_catalog/bindings/db.lm2#L20199):**
@@ -4457,6 +4997,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [net.h:44](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/net.h#L44)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_559ad4b4f88b4b10).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisEnableKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L20205)
 
@@ -4474,6 +5016,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_955be16b68d646f4).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisEnableKeepAlive](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L325)
+
 - [`db\redis\redisEnableKeepAliveWithInterval`](../../docs/core_catalog/bindings/db.lm2#L18686)
 
   **Форма вызова [`redisEnableKeepAliveWithInterval`](../../docs/core_catalog/bindings/db.lm2#L18686):**
@@ -4487,6 +5031,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [hiredis.h:326](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L326)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_7f76854790dd2ded).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis: redisEnableKeepAliveWithInterval](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L326)
 
 - [`db\redis\redisKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L18692)
 
@@ -4502,6 +5048,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_1a890f2e8ae171a5).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisMacOSAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19901)
 
   **Форма вызова [`redisMacOSAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19901):**
@@ -4515,6 +5063,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [macosx.h:73](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/macosx.h#L73)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_2695bb2b37d2fcd6).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisMacOSAttach`](../../docs/core_catalog/bindings/db.lm2#L18367)
 
@@ -4530,6 +5080,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_16f3d21c09ed15a4).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisMacOSCleanup`](../../docs/core_catalog/bindings/db.lm2#L19906)
 
   **Форма вызова [`redisMacOSCleanup`](../../docs/core_catalog/bindings/db.lm2#L19906):**
@@ -4543,6 +5095,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [macosx.h:83](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/macosx.h#L83)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_2a6f21834bd8d1de).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisMacOSDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19916)
 
@@ -4558,6 +5112,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_cf81fd622f32f667).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisModuleAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19926)
 
   **Форма вызова [`redisModuleAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19926):**
@@ -4571,6 +5127,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [redismoduleapi.h:52](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/redismoduleapi.h#L52)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_9eb677e93dfe3e5e).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisModuleAttach`](../../docs/core_catalog/bindings/db.lm2#L18393)
 
@@ -4586,6 +5144,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_e0f05508d838d2e2).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisModuleCleanup`](../../docs/core_catalog/bindings/db.lm2#L19931)
 
   **Форма вызова [`redisModuleCleanup`](../../docs/core_catalog/bindings/db.lm2#L19931):**
@@ -4599,6 +5159,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [redismoduleapi.h:76](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/redismoduleapi.h#L76)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_57cf7dc4da8adab9).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisModuleCompatibilityCheck`](../../docs/core_catalog/bindings/db.lm2#L19485)
 
@@ -4616,6 +5178,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_512bbb171abeae85).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisModuleDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19941)
 
   **Форма вызова [`redisModuleDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19941):**
@@ -4629,6 +5193,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [redismoduleapi.h:60](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/redismoduleapi.h#L60)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_e1f7947ecaa73fd3).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisModuleStopTimer`](../../docs/core_catalog/bindings/db.lm2#L19946)
 
@@ -4644,6 +5210,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_b45cf12e162eb917).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisNetClose`](../../docs/core_catalog/bindings/db.lm2#L20247)
 
   **Форма вызова [`redisNetClose`](../../docs/core_catalog/bindings/db.lm2#L20247):**
@@ -4657,6 +5225,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [net.h:40](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/net.h#L40)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_c8c1f4162486ba59).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisNetWrite`](../../docs/core_catalog/bindings/db.lm2#L20225)
 
@@ -4672,6 +5242,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_34fec9fb989d494c).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisSetTcpNoDelay`](../../docs/core_catalog/bindings/db.lm2#L20216)
 
   **Форма вызова [`redisSetTcpNoDelay`](../../docs/core_catalog/bindings/db.lm2#L20216):**
@@ -4685,6 +5257,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [net.h:54](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/net.h#L54)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_45f0944409996f9b).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redis_source_add_write`](../../docs/core_catalog/bindings/db.lm2#L17530)
 
@@ -4700,6 +5274,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_4add2314b4811bfb).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redis_source_check`](../../docs/core_catalog/bindings/db.lm2#L20016)
 
   **Форма вызова [`redis_source_check`](../../docs/core_catalog/bindings/db.lm2#L20016):**
@@ -4713,6 +5289,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [glib.h:81](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/glib.h#L81)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_d79dc39de175364d).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redis_source_cleanup`](../../docs/core_catalog/bindings/db.lm2#L17535)
 
@@ -4728,6 +5306,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_34b877c2c0ab18a9).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redis_source_del_write`](../../docs/core_catalog/bindings/db.lm2#L17545)
 
   **Форма вызова [`redis_source_del_write`](../../docs/core_catalog/bindings/db.lm2#L17545):**
@@ -4741,6 +5321,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [glib.h:44](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/glib.h#L44)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_c447784ef3bbdf40).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redis_source_dispatch`](../../docs/core_catalog/bindings/db.lm2#L18110)
 
@@ -4756,6 +5338,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_d6ba2717bf01f030).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redis_source_finalize`](../../docs/core_catalog/bindings/db.lm2#L20024)
 
   **Форма вызова [`redis_source_finalize`](../../docs/core_catalog/bindings/db.lm2#L20024):**
@@ -4769,6 +5353,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [glib.h:112](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/glib.h#L112)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_058192825da3ede6).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redis_source_new`](../../docs/core_catalog/bindings/db.lm2#L20136)
 
@@ -4784,6 +5370,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_ff9f3f142ed2ba79).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redis_source_prepare`](../../docs/core_catalog/bindings/db.lm2#L18122)
 
   **Форма вызова [`redis_source_prepare`](../../docs/core_catalog/bindings/db.lm2#L18122):**
@@ -4797,6 +5385,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [glib.h:72](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/glib.h#L72)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_93d55d746da9d125).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\win32_close`](../../docs/core_catalog/bindings/db.lm2#L17237)
 
@@ -4812,6 +5402,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_a7762eb72fa5f09e).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\win32_gai_strerror`](../../docs/core_catalog/bindings/db.lm2#L17608)
 
   **Форма вызова [`win32_gai_strerror`](../../docs/core_catalog/bindings/db.lm2#L17608):**
@@ -4825,6 +5417,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [sockcompat.h:61](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L61)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_6a67ff95e916f58c).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\win32_getaddrinfo`](../../docs/core_catalog/bindings/db.lm2#L17789)
 
@@ -4842,6 +5436,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_5101ecdadc8fa69f).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\win32_getsockopt`](../../docs/core_catalog/bindings/db.lm2#L17700)
 
   **Форма вызова [`win32_getsockopt`](../../docs/core_catalog/bindings/db.lm2#L17700):**
@@ -4855,6 +5451,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [sockcompat.h:67](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L67)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_3b181a98bef1d52c).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\win32_ioctl`](../../docs/core_catalog/bindings/db.lm2#L17751)
 
@@ -4870,6 +5468,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_c7627eb20901d8dc).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\win32_recv`](../../docs/core_catalog/bindings/db.lm2#L17716)
 
   **Форма вызова [`win32_recv`](../../docs/core_catalog/bindings/db.lm2#L17716):**
@@ -4883,6 +5483,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [sockcompat.h:70](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L70)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_fec60fdb93692e5e).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\win32_redisKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L17664)
 
@@ -4898,6 +5500,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_6cafc390fc89a60a).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\win32_send`](../../docs/core_catalog/bindings/db.lm2#L17652)
 
   **Форма вызова [`win32_send`](../../docs/core_catalog/bindings/db.lm2#L17652):**
@@ -4911,6 +5515,8 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [sockcompat.h:71](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L71)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_3494eb43032b7283).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\win32_setsockopt`](../../docs/core_catalog/bindings/db.lm2#L17682)
 
@@ -4926,6 +5532,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_397aa8afc2818807).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\win32_socket`](../../docs/core_catalog/bindings/db.lm2#L17599)
 
   **Форма вызова [`win32_socket`](../../docs/core_catalog/bindings/db.lm2#L17599):**
@@ -4939,5 +5547,7 @@ RESP-парсер принимает порции байтов и собирае
   Источник: [sockcompat.h:63](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L63)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_65f8b3864284898b).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
 
 [Все группы операторов](../operators.ru.md)

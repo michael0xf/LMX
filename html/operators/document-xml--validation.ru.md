@@ -43,6 +43,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6bfb57516dce31b2).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlTextWriterEndDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L120322)
 
   Завершите список атрибутов xml DTD.
@@ -60,6 +62,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [xmlwriter.c:3337](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L3337) · [xmlwriter.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L375)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a61c66b5c43f7542).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlTextWriterEndDTDElement`](../../docs/core_catalog/bindings/document.lm2#L120329)
 
@@ -79,6 +83,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_026b7e57b1db7507).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlTextWriterEndDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L120336)
 
   Завершите объект xml DTD.
@@ -96,6 +102,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [xmlwriter.c:3578](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L3578) · [xmlwriter.h:405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L405)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5df57ce24fac0a23).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlTextWriterStartDTD`](../../docs/core_catalog/bindings/document.lm2#L116164)
 
@@ -115,6 +123,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9c8bd681fe778d17).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlTextWriterStartDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L115860)
 
   Определение списка атрибутов DTD
@@ -132,6 +142,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [xmlwriter.c:3251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L3251) · [xmlwriter.h:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L369)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_158b5d4c447ff4a3).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlTextWriterStartDTDElement`](../../docs/core_catalog/bindings/document.lm2#L115868)
 
@@ -151,6 +163,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9d9cd1b14cc5b1c4).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlTextWriterStartDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L115717)
 
   Определение сущности DTD
@@ -168,6 +182,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [xmlwriter.c:3478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L3478) · [xmlwriter.h:399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L399)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_da31f2a133cb9acf).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlTextWriterWriteDTD`](../../docs/core_catalog/bindings/document.lm2#L116116)
 
@@ -187,6 +203,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_718acdb1b7d1f13c).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlTextWriterWriteDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L116008)
 
   Напишите DTD ATTLIST.
@@ -204,6 +222,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [xmlwriter.c:3441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L3441) · [xmlwriter.h:392](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L392)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4fe6d907f2dcf766).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlTextWriterWriteDTDElement`](../../docs/core_catalog/bindings/document.lm2#L116017)
 
@@ -223,6 +243,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3a048fa0eb5007e1).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlTextWriterWriteDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L115779)
 
   Напишите сущность DTD.
@@ -240,6 +262,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [xmlwriter.c:3694](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L3694) · [xmlwriter.h:443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L443)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_df084bc4133e66ff).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlTextWriterWriteDTDExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L115801)
 
@@ -259,6 +283,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f3a93dcb4c4b2463).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlTextWriterWriteDTDExternalEntityContents`](../../docs/core_catalog/bindings/document.lm2#L116218)
 
   Запишите содержимое внешнего объекта DTD.
@@ -276,6 +302,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [xmlwriter.c:3816](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L3816) · [xmlwriter.h:437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L437)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_16b402ee722004bc).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlTextWriterWriteDTDInternalEntity`](../../docs/core_catalog/bindings/document.lm2#L115755)
 
@@ -295,6 +323,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5b80508aa1d4120a).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlTextWriterWriteDTDNotation`](../../docs/core_catalog/bindings/document.lm2#L116174)
 
   Определение обозначения DTD
@@ -313,6 +343,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5ed4629630027322).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlTextWriterWriteFormatDTD`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1a55fb169581992f)
 
   DTD удобные function
@@ -322,6 +354,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [xmlwriter.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L310) · [xmlwriter.h:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L314)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1a55fb169581992f).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlTextWriterWriteFormatDTDAttlist`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_003209f3e09701ac)
 
@@ -333,6 +367,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_003209f3e09701ac).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlTextWriterWriteFormatDTDElement`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_995ce271d0a52e1e)
 
   DTD Удобные function определения элемента
@@ -343,6 +379,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_995ce271d0a52e1e).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlTextWriterWriteFormatDTDInternalEntity`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_cd4c6b18ab159777)
 
   DTD Удобные function определения объекта
@@ -352,6 +390,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [xmlwriter.h:408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L408) · [xmlwriter.h:412](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L412)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_cd4c6b18ab159777).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlTextWriterWriteVFormatDTD`](../../docs/core_catalog/bindings/document.lm2#L116063)
 
@@ -371,6 +411,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_dcc8d03ee95773e1).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlTextWriterWriteVFormatDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L115930)
 
   Напишите отформатированный DTD ATTLIST..
@@ -388,6 +430,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [xmlwriter.c:3411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L3411) · [xmlwriter.h:387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L387)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a4fe618a16f0a6b0).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlTextWriterWriteVFormatDTDElement`](../../docs/core_catalog/bindings/document.lm2#L115940)
 
@@ -407,6 +451,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c92e99246467268a).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlTextWriterWriteVFormatDTDInternalEntity`](../../docs/core_catalog/bindings/document.lm2#L115737)
 
   Запишите отформатированный внутренний объект DTD.
@@ -424,6 +470,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [xmlwriter.c:3661](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L3661) · [xmlwriter.h:418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L418)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_06b48d75e9902be9).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 ### Проверка документа и значений
 
@@ -449,6 +497,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2ec2ebaa42c89d1e).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlCtxtValidateDocument`](../../docs/core_catalog/bindings/document.lm2#L114236)
 
   Подтвердить документ.
@@ -466,6 +516,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [valid.c:6365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L6365) · [parser.h:1530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1530)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b217c1560f490885).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlCtxtValidateDtd`](../../docs/core_catalog/bindings/document.lm2#L114252)
 
@@ -485,6 +537,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9504dafc05a868de).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L120425)
 
   Освободите structure context проверки.
@@ -500,6 +554,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [valid.c:677](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L677) · [valid.h:288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L288)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9663ba690f3ce2e9).
+
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlIsBaseChar`](../../docs/core_catalog/bindings/document.lm2#L120499)
 
@@ -517,6 +573,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0a660bfa071fdc92).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlIsBlank`](../../docs/core_catalog/bindings/document.lm2#L120505)
 
   **Результат:** true, если argument действителен, в противном случае — false
@@ -532,6 +590,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [chvalid.c:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/chvalid.c#L92) · [chvalid.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/chvalid.h#L195)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_66ca1f3c23b7103c).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlIsChar`](../../docs/core_catalog/bindings/document.lm2#L120511)
 
@@ -549,6 +609,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_546903b7b98feb45).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlIsCombining`](../../docs/core_catalog/bindings/document.lm2#L120517)
 
   **Результат:** true, если argument действителен, в противном случае — false
@@ -564,6 +626,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [chvalid.c:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/chvalid.c#L116) · [chvalid.h:201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/chvalid.h#L201)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b78bfcc1fa497252).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlIsDigit`](../../docs/core_catalog/bindings/document.lm2#L120523)
 
@@ -581,6 +645,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_cf9aa9c3346a9041).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlIsExtender`](../../docs/core_catalog/bindings/document.lm2#L120529)
 
   **Результат:** true, если argument действителен, в противном случае — false
@@ -596,6 +662,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [chvalid.c:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/chvalid.c#L140) · [chvalid.h:207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/chvalid.h#L207)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ae6146a8c138b3f8).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlIsID`](../../docs/core_catalog/bindings/document.lm2#L112253)
 
@@ -615,6 +683,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_63fafcd16ed9c0b8).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlIsIdeographic`](../../docs/core_catalog/bindings/document.lm2#L120535)
 
   **Результат:** true, если argument действителен, в противном случае — false
@@ -630,6 +700,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [chvalid.c:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/chvalid.c#L152) · [chvalid.h:210](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/chvalid.h#L210)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_644171fc08bb8b74).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlIsMixedElement`](../../docs/core_catalog/bindings/document.lm2#L111709)
 
@@ -649,6 +721,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d52c3619d8d23a13).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlIsPubidChar`](../../docs/core_catalog/bindings/document.lm2#L120541)
 
   **Результат:** true, если argument действителен, в противном случае — false
@@ -664,6 +738,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [chvalid.c:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/chvalid.c#L164) · [chvalid.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/chvalid.h#L213)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_977e5959e439679b).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlIsRef`](../../docs/core_catalog/bindings/document.lm2#L112237)
 
@@ -683,6 +759,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7a4c3d2b329b3b8d).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L117230)
 
   Выделить/освободить context проверки
@@ -700,6 +778,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [valid.c:658](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L658) · [valid.h:284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L284)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_74805546136987d9).
+
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlTextReaderRelaxNGValidate`](../../docs/core_catalog/bindings/document.lm2#L115141)
 
@@ -719,6 +799,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a8b8c49d21d9449f).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: RELAX NG](https://ru.wikipedia.org/wiki/RELAX_NG) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlTextReaderRelaxNGValidateCtxt`](../../docs/core_catalog/bindings/document.lm2#L115470)
 
   Используйте context схемы RelaxNG для проверки документа во время его обработки. Активация возможна только до первого Read(). Если `ctxt` — NULL, то проверка схемы RelaxNG деактивируется.
@@ -736,6 +818,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [xmlreader.c:4334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlreader.c#L4334) · [xmlreader.h:304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlreader.h#L304)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_297e212b4f9b914c).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: RELAX NG](https://ru.wikipedia.org/wiki/RELAX_NG) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlTextReaderSchemaValidate`](../../docs/core_catalog/bindings/document.lm2#L115155)
 
@@ -755,6 +839,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c1147984bfecf67c).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML Schema (W3C)](https://ru.wikipedia.org/wiki/XML_Schema_%28W3C%29) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlTextReaderSchemaValidateCtxt`](../../docs/core_catalog/bindings/document.lm2#L115503)
 
   Используйте context W3C XSD schema для проверки документа во время его обработки. Активация возможна только до первого Read(). Если `ctxt` — NULL, то проверка схемы XML деактивируется.
@@ -772,6 +858,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [xmlreader.c:4297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlreader.c#L4297) · [xmlreader.h:317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlreader.h#L317)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ddbfcca0964dfb19).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML Schema (W3C)](https://ru.wikipedia.org/wiki/XML_Schema_%28W3C%29) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlValidCtxtNormalizeAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L116508)
 
@@ -791,6 +879,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fd8c1c7c57d3606e).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlValidateAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L116373)
 
   Попробуйте проверить определение одного атрибута. Выполняет следующие проверки, как описано в рекомендации XML-1.0 :
@@ -808,6 +898,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [valid.c:3620](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L3620) · [valid.h:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L314)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9ff46f37155dadb7).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlValidateAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L116732)
 
@@ -827,6 +919,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_797deeff265b4d61).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlValidateDocument`](../../docs/core_catalog/bindings/document.lm2#L116305)
 
   Попробуйте проверить instance документа.
@@ -844,6 +938,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [valid.c:6346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L6346) · [valid.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L335)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d381f041796c030c).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlValidateDocumentFinal`](../../docs/core_catalog/bindings/document.lm2#L116276)
 
@@ -863,6 +959,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_288ec1be5dfaddb6).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlValidateDtd`](../../docs/core_catalog/bindings/document.lm2#L116389)
 
   Попробуйте проверить документ на instance DTD.
@@ -880,6 +978,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [valid.c:6047](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L6047) · [valid.h:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L327)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_bb5688a264e7da97).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlValidateDtdFinal`](../../docs/core_catalog/bindings/document.lm2#L116284)
 
@@ -899,6 +999,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f49028a4af8ad6f9).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlValidateElement`](../../docs/core_catalog/bindings/document.lm2#L116438)
 
   Попробуйте проверить поддерево под элементом.
@@ -916,6 +1018,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [valid.c:5799](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L5799) · [valid.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L338)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_cc1ecf5eaa3aed25).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlValidateElementDecl`](../../docs/core_catalog/bindings/document.lm2#L116406)
 
@@ -935,6 +1039,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_08a57dc09b51598d).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlValidateNCName`](../../docs/core_catalog/bindings/document.lm2#L110006)
 
   Некоторые вспомогательные function
@@ -952,6 +1058,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [tree.c:346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L346) · [tree.h:939](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L939)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6dff3e929aeedc61).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlValidateNMToken`](../../docs/core_catalog/bindings/document.lm2#L110014)
 
@@ -971,6 +1079,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_98484020db25d502).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlValidateName`](../../docs/core_catalog/bindings/document.lm2#L110022)
 
   Убедитесь, что значение соответствует лексическому пространству имени.
@@ -988,6 +1098,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [tree.c:424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L424) · [tree.h:950](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L950)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_aefecff9b0ae97b6).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlValidateNameValue`](../../docs/core_catalog/bindings/document.lm2#L118036)
 
@@ -1007,6 +1119,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_03844ef054e50807).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlValidateNamesValue`](../../docs/core_catalog/bindings/document.lm2#L118043)
 
   Убедитесь, что данное значение соответствует продукции Names.
@@ -1024,6 +1138,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [valid.c:3149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L3149) · [valid.h:413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L413)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4343db7ce5d44817).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlValidateNmtokenValue`](../../docs/core_catalog/bindings/document.lm2#L118050)
 
@@ -1043,6 +1159,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fddbddf739579c24).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlValidateNmtokensValue`](../../docs/core_catalog/bindings/document.lm2#L118057)
 
   Убедитесь, что данное значение соответствует производству Nmtokens.
@@ -1061,6 +1179,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f6cf43b6327e21f2).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlValidateNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L116543)
 
   **Форма вызова [`xmlValidateNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L116543):**
@@ -1074,6 +1194,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [valid.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L323)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5f670b24fae27ee9).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlValidateNotationUse`](../../docs/core_catalog/bindings/document.lm2#L116321)
 
@@ -1093,6 +1215,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4efc2377ccfd03b9).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlValidateOneAttribute`](../../docs/core_catalog/bindings/document.lm2#L116529)
 
   Попробуйте проверить один атрибут элемента. Выполняет следующие проверки, как описано в рекомендации XML-1.0 :
@@ -1110,6 +1234,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [valid.c:3868](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L3868) · [valid.h:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L348)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_536ee64d58f86173).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlValidateOneElement`](../../docs/core_catalog/bindings/document.lm2#L116423)
 
@@ -1129,6 +1255,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_611084e0ec20e5ff).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlValidateOneNamespace`](../../docs/core_catalog/bindings/document.lm2#L116487)
 
   Попробуйте проверить одно объявление namespace для элемента. Выполняет следующие проверки, как описано в рекомендации XML-1.0 :
@@ -1147,6 +1275,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_67f2dc13b0c54c47).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlValidatePopElement`](../../docs/core_catalog/bindings/document.lm2#L116454)
 
   **Форма вызова [`xmlValidatePopElement`](../../docs/core_catalog/bindings/document.lm2#L116454):**
@@ -1160,6 +1290,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [valid.h:441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L441)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3ef6d032787434a5).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlValidatePushCData`](../../docs/core_catalog/bindings/document.lm2#L116262)
 
@@ -1179,6 +1311,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_845b73372ab2b7ad).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlValidatePushElement`](../../docs/core_catalog/bindings/document.lm2#L116464)
 
   Поместите начало нового элемента в stack проверки.
@@ -1196,6 +1330,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [valid.c:5209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L5209) · [valid.h:430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L430)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9c6ebabe7da6e363).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlValidateQName`](../../docs/core_catalog/bindings/document.lm2#L110030)
 
@@ -1215,6 +1351,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e842b43d81287ebd).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlValidateRoot`](../../docs/core_catalog/bindings/document.lm2#L116292)
 
   Попробуйте проверить корневой элемент. Выполняет следующую проверку, как описано в рекомендации XML-1.0 :
@@ -1232,6 +1370,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [valid.c:5730](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L5730) · [valid.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L292)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1414c6919e479786).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 ### Объявления, ID и ссылки
 
@@ -1258,6 +1398,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_91fb2a9233db601a).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlAddDtdEntity`](../../docs/core_catalog/bindings/document.lm2#L111802)
 
   Добавьте новую сущность во внешнее подмножество документа.
@@ -1275,6 +1417,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [entities.c:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/entities.c#L333) · [entities.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/entities.h#L120)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5d421e366c4a2670).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlAddElementDecl`](../../docs/core_catalog/bindings/document.lm2#L116611)
 
@@ -1294,6 +1438,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1972206efd2a2ca0).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlAddID`](../../docs/core_catalog/bindings/document.lm2#L116356)
 
   Добавьте атрибут в таблицу ID документа.
@@ -1311,6 +1457,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [valid.c:2263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L2263) · [valid.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L239)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_bc6c5b4eab203ae8).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlAddIDSafe`](../../docs/core_catalog/bindings/document.lm2#L110600)
 
@@ -1330,6 +1478,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9ec29c264d270ac1).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlAddNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L116591)
 
   Обозначения
@@ -1347,6 +1497,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [valid.c:1914](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L1914) · [valid.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L109)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b8cb82640e93408a).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlAddRef`](../../docs/core_catalog/bindings/document.lm2#L116339)
 
@@ -1366,6 +1518,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_588c29c6d4013795).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlCharInRange`](../../docs/core_catalog/bindings/document.lm2#L116718)
 
   Процедура проверки диапазона
@@ -1383,6 +1537,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [chvalid.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/chvalid.c#L23) · [chvalid.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/chvalid.h#L57)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_92b086f98320c12e).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlCopyAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L118261)
 
@@ -1402,6 +1558,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0c2a318ce38917ca).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlCopyDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L112011)
 
   Создайте копию описания содержимого элемента.
@@ -1419,6 +1577,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [valid.c:768](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L768) · [valid.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L151)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9eba0a1fa54191ed).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlCopyDtd`](../../docs/core_catalog/bindings/document.lm2#L118560)
 
@@ -1438,6 +1598,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d068c026176ebce6).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlCopyElementContent`](../../docs/core_catalog/bindings/document.lm2#L118572)
 
   Создайте копию описания содержимого элемента. Устарело, вместо этого используйте #xmlCopyDocElementContent.
@@ -1455,6 +1617,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [valid.c:862](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L862) · [valid.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L140)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_cde7102bcda324f6).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlCopyElementTable`](../../docs/core_catalog/bindings/document.lm2#L118605)
 
@@ -1474,6 +1638,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1e240510e4390922).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlCopyEnumeration`](../../docs/core_catalog/bindings/document.lm2#L118649)
 
   Скопируйте узел атрибута перечисления (рекурсивно).
@@ -1491,6 +1657,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [valid.c:1449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L1449) · [valid.h:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L204)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_924af4708d558290).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlCopyNotationTable`](../../docs/core_catalog/bindings/document.lm2#L119045)
 
@@ -1510,6 +1678,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a0887b42f4925913).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlCreateEnumeration`](../../docs/core_catalog/bindings/document.lm2#L117721)
 
   Перечисление
@@ -1528,6 +1698,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d3008629552ed819).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlCtxtGetDeclaredEncoding`](../../docs/core_catalog/bindings/document.lm2#L119510)
 
   **Результат:** кодировка из объявления кодировки. Это может отличаться от фактической кодировки.
@@ -1543,6 +1715,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [parserInternals.c:1719](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L1719) · [parser.h:1941](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1941)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8ff146de47d138eb).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlCtxtParseDtd`](../../docs/core_catalog/bindings/document.lm2#L114365)
 
@@ -1563,6 +1737,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_acd8b5e33404b46e).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlDebugDumpDTD`](../../docs/core_catalog/bindings/document.lm2#L109293)
 
   Выводит отладочную информацию для DTD.
@@ -1578,6 +1754,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [debugXML.c:1474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/debugXML.c#L1474) · [debugXML.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/debugXML.h#L61)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d1e63310542f0dc5).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlDumpAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L111025)
 
@@ -1595,6 +1773,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_50d6a9ead9dc45bf).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlDumpAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L111038)
 
   При этом содержимое таблицы атрибутов будет выгружено как определение XML DTD .
@@ -1610,6 +1790,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [valid.c:1868](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L1868) · [valid.h:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L226)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0e45abf2558a1de0).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlDumpElementDecl`](../../docs/core_catalog/bindings/document.lm2#L111100)
 
@@ -1627,6 +1809,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_990b6527305c671c).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlDumpElementTable`](../../docs/core_catalog/bindings/document.lm2#L111113)
 
   При этом содержимое таблицы элементов будет выгружено как определение XML DTD .
@@ -1642,6 +1826,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [valid.c:1380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L1380) · [valid.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L187)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ebd4de52e8170e32).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlDumpNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L111152)
 
@@ -1659,6 +1845,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3ebfddefe57af592).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlDumpNotationTable`](../../docs/core_catalog/bindings/document.lm2#L111164)
 
   XML_DEPRECATED, все еще используется в lxml.
@@ -1674,6 +1862,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [valid.c:2093](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L2093) · [valid.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5e78000ce0eeafc7).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlFreeAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L118250)
 
@@ -1691,6 +1881,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e1a5c77d1a71e6e6).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlFreeDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L112023)
 
   Освободите structure содержимого элемента. Все поддерево удаляется.
@@ -1706,6 +1898,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [valid.c:876](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L876) · [valid.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L155)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ac9c33ea162244f0).
+
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlFreeDtd`](../../docs/core_catalog/bindings/document.lm2#L118549)
 
@@ -1723,6 +1917,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_96ce7b7d99cc694e).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlFreeElementContent`](../../docs/core_catalog/bindings/document.lm2#L118583)
 
   Освободите structure содержимого элемента. Все поддерево удаляется. Устарело, вместо этого используйте #xmlFreeDocElementContent.
@@ -1738,6 +1934,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [valid.c:931](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L931) · [valid.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L143)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0e2bacfb694b6a90).
+
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlFreeElementTable`](../../docs/core_catalog/bindings/document.lm2#L118594)
 
@@ -1755,6 +1953,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_97c72168d0a38b28).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlFreeEnumeration`](../../docs/core_catalog/bindings/document.lm2#L118658)
 
   XML_DEPRECATED, необходим для кастомного attributeDecl SAX handler
@@ -1770,6 +1970,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [valid.c:1432](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L1432) · [valid.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L199)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5eb0309bddfafa22).
+
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlFreeIDTable`](../../docs/core_catalog/bindings/document.lm2#L118690)
 
@@ -1787,6 +1989,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_56ee4800bb3558f2).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlFreeNotationTable`](../../docs/core_catalog/bindings/document.lm2#L119034)
 
   Освободите memory, используемую hash table объектов.
@@ -1803,6 +2007,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ddf47dfb471428ac).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlFreeRefTable`](../../docs/core_catalog/bindings/document.lm2#L119770)
 
   Освободите memory, используемую hash table Ref.
@@ -1818,6 +2024,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [valid.c:2631](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L2631) · [valid.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L265)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4d4927e91f671660).
+
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlGetDtdAttrDesc`](../../docs/core_catalog/bindings/document.lm2#L112457)
 
@@ -1837,6 +2045,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f2d32d81c1de8016).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlGetDtdElementDesc`](../../docs/core_catalog/bindings/document.lm2#L112428)
 
   Найдите описание этого элемента по DTD.
@@ -1854,6 +2064,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [valid.c:2783](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L2783) · [valid.h:393](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L393)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_80d20bda7190e2e7).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlGetDtdEntity`](../../docs/core_catalog/bindings/document.lm2#L111722)
 
@@ -1873,6 +2085,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_59b7335254944443).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlGetDtdNotationDesc`](../../docs/core_catalog/bindings/document.lm2#L112441)
 
   Найдите DTD для описания этого обозначения.
@@ -1890,6 +2104,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [valid.c:2965](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L2965) · [valid.h:386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L386)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_40aabe17a237c206).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlGetDtdQAttrDesc`](../../docs/core_catalog/bindings/document.lm2#L112490)
 
@@ -1909,6 +2125,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b7bdb58f951474c2).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlGetDtdQElementDesc`](../../docs/core_catalog/bindings/document.lm2#L112472)
 
   Найдите описание этого элемента по DTD.
@@ -1926,6 +2144,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [valid.c:2887](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L2887) · [valid.h:389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L389)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e198299448f99fc8).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlGetID`](../../docs/core_catalog/bindings/document.lm2#L111669)
 
@@ -1945,6 +2165,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d77fc92b47fa72d3).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlGetRefs`](../../docs/core_catalog/bindings/document.lm2#L111656)
 
   Найдите набор каталожных номеров для прилагаемого ID.
@@ -1962,6 +2184,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [valid.c:2748](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L2748) · [valid.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L277)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d24ae257883b0736).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlIOParseDTD`](../../docs/core_catalog/bindings/document.lm2#L115015)
 
@@ -1982,6 +2206,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3a9fa810b59d59e4).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlNewDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L111890)
 
   Выделите structure содержимого элемента для документа.
@@ -1999,6 +2225,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [valid.c:695](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L695) · [valid.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L146)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_17455cf6f6336e6c).
+
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlNewDtd`](../../docs/core_catalog/bindings/document.lm2#L111874)
 
@@ -2018,6 +2246,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e8feff7aff7bcd4a).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlNewElementContent`](../../docs/core_catalog/bindings/document.lm2#L110258)
 
   Содержимое элемента
@@ -2035,6 +2265,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [valid.c:752](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L752) · [valid.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L133)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_62b8cf8f1d21a52c).
+
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlParseDTD`](../../docs/core_catalog/bindings/document.lm2#L117825)
 
@@ -2054,6 +2286,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_05b0ba6d58181955).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlParseNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L119264)
 
   Разберите объявление нотации. Всегда потребляет '<!'.
@@ -2069,6 +2303,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [parser.c:5339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L5339) · [parserInternals.h:374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L374)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_52088940d4b447db).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlParseNotationType`](../../docs/core_catalog/bindings/document.lm2#L119500)
 
@@ -2088,6 +2324,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8a800dfb6dc40326).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlParserValidityError`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2b0c2f4267011b5a)
 
   **Форма вызова `xmlParserValidityError`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
@@ -2096,6 +2334,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2b0c2f4267011b5a).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlParserValidityWarning`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_44bfd6f6e786babb)
 
   **Форма вызова `xmlParserValidityWarning`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
@@ -2103,6 +2343,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [xmlerror.h:1032](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlerror.h#L1032)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_44bfd6f6e786babb).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlRemoveID`](../../docs/core_catalog/bindings/document.lm2#L111997)
 
@@ -2122,6 +2364,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7a222dd0bc0519ae).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlRemoveRef`](../../docs/core_catalog/bindings/document.lm2#L111984)
 
   Удалите данный атрибут из таблицы Ref, поддерживаемой внутри.
@@ -2140,6 +2384,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ef22999403e11e0b).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlSAX2NotationDecl`](../../docs/core_catalog/bindings/document.lm2#L109684)
 
   Что делать, если объявление нотации было проанализировано.
@@ -2155,6 +2401,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [SAX2.c:709](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/SAX2.c#L709) · [SAX2.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/SAX2.h#L86)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_69c77bfd4146912b).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: SAX](https://ru.wikipedia.org/wiki/SAX) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlSAXParseDTD`](../../docs/core_catalog/bindings/document.lm2#L114999)
 
@@ -2174,6 +2422,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_91fce35a17373938).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: SAX](https://ru.wikipedia.org/wiki/SAX) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlSnprintfElementContent`](../../docs/core_catalog/bindings/document.lm2#L109877)
 
   Это приведет к сбросу содержимого определения содержимого элемента. Предназначено только для процедуры отладки.
@@ -2190,6 +2440,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8ea2527d2141e380).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlSprintfElementContent`](../../docs/core_catalog/bindings/document.lm2#L109891)
 
   **Форма вызова [`xmlSprintfElementContent`](../../docs/core_catalog/bindings/document.lm2#L109891):**
@@ -2203,6 +2455,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [valid.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L166)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9a58efbd621692e0).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlTextReaderIsValid`](../../docs/core_catalog/bindings/document.lm2#L119956)
 
@@ -2222,6 +2476,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d8f7bfd51e23ef8e).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlThrDefDoValidityCheckingDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L108220)
 
   Установите значение по умолчанию для каждого thread.
@@ -2239,6 +2495,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [globals.c:892](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/globals.c#L892) · [parser.h:1441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1441)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_962e810c6d3a30d2).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlThrDefLoadExtDtdDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L108253)
 
@@ -2258,6 +2516,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e28977792512ab6d).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlValidBuildContentModel`](../../docs/core_catalog/bindings/document.lm2#L116625)
 
   Проверка на основе поддержки регулярных выражений
@@ -2275,6 +2535,8 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [valid.c:586](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L586) · [valid.h:420](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L420)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ea5ae671f30e91b6).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\xml\xmlValidGetPotentialChildren`](../../docs/core_catalog/bindings/document.lm2#L112508)
 
@@ -2294,6 +2556,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f1d19851a0f102a6).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlValidGetValidElements`](../../docs/core_catalog/bindings/document.lm2#L113408)
 
   нужен только для `xmllint --insert`
@@ -2312,6 +2576,8 @@ DTD задаёт объявления элементов, атрибутов и 
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_96b95b90fd4e63b9).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\xml\xmlValidNormalizeAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L112220)
 
   Выполняет связанный с проверкой дополнительный шаг нормализации значений атрибутов:
@@ -2329,5 +2595,7 @@ DTD задаёт объявления элементов, атрибутов и 
   Источник: [valid.c:3556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L3556) · [valid.h:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L301)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a081a2d4e63784d8).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 [Все группы операторов](../operators.ru.md) · [Документы XML](document-xml.ru.md)

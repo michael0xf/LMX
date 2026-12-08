@@ -45,6 +45,8 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_29307a865beabd73).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+
 - [`math\linear\decasteljau`](../../docs/core_catalog/bindings/math.lm2#L9693)
 
   iterative way to solve cubic equation
@@ -62,6 +64,8 @@ Interpolation computes a value between specified points or states. Linear varian
   Source: [bezier.h:98](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/bezier.h#L98) · [bezier.h:111](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/bezier.h#L111)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3c8ec3f316a0e57c).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
 - [`math\linear\hermite`](../../docs/core_catalog/bindings/math.lm2#L9768)
 
@@ -81,6 +85,8 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7cb92558ae20ff7a).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+
 - [`math\linear\glmc_bezier`](../../docs/core_catalog/bindings/math.lm2#L9740)
 
   **Call shape [`glmc_bezier`](../../docs/core_catalog/bindings/math.lm2#L9740):**
@@ -94,6 +100,8 @@ Interpolation computes a value between specified points or states. Linear varian
   Source: [bezier.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/bezier.h#L18) · [bezier.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/bezier.c#L13)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2593c52a3e5822fa).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
 - [`math\linear\glmc_decasteljau`](../../docs/core_catalog/bindings/math.lm2#L9702)
 
@@ -109,6 +117,8 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c8f94be680f2e5cb).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+
 - [`math\linear\glmc_hermite`](../../docs/core_catalog/bindings/math.lm2#L9757)
 
   **Call shape [`glmc_hermite`](../../docs/core_catalog/bindings/math.lm2#L9757):**
@@ -122,6 +132,8 @@ Interpolation computes a value between specified points or states. Linear varian
   Source: [bezier.h:22](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/bezier.h#L22) · [bezier.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/bezier.c#L19)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fea9dcbbc8083d2e).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
 <a id="family-easing"></a>
 ### Easing the parameter
@@ -142,6 +154,8 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9e2c41fc0087091b).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+
 - [`math\linear\ease_back_inout`](../../docs/core_catalog/bindings/math.lm2#L9836)
 
   **Call shape [`glm_ease_back_inout`](../../docs/core_catalog/bindings/math.lm2#L9836):**
@@ -155,6 +169,8 @@ Interpolation computes a value between specified points or states. Linear varian
   Source: [ease.h:233](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ease.h#L233)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0ed9529cd1c77d82).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
 - [`math\linear\ease_back_out`](../../docs/core_catalog/bindings/math.lm2#L9841)
 
@@ -170,6 +186,8 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_64d4da028fa691a7).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+
 - [`math\linear\ease_bounce_in`](../../docs/core_catalog/bindings/math.lm2#L9846)
 
   **Call shape [`glm_ease_bounce_in`](../../docs/core_catalog/bindings/math.lm2#L9846):**
@@ -183,6 +201,8 @@ Interpolation computes a value between specified points or states. Linear varian
   Source: [ease.h:304](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ease.h#L304)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7ab87f44eb84bfa3).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
 - [`math\linear\ease_bounce_inout`](../../docs/core_catalog/bindings/math.lm2#L9851)
 
@@ -198,6 +218,8 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_87356b61adac1d88).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+
 - [`math\linear\ease_bounce_out`](../../docs/core_catalog/bindings/math.lm2#L9856)
 
   **Call shape [`glm_ease_bounce_out`](../../docs/core_catalog/bindings/math.lm2#L9856):**
@@ -211,6 +233,8 @@ Interpolation computes a value between specified points or states. Linear varian
   Source: [ease.h:283](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ease.h#L283)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5888f5fda82b6fc9).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
 - [`math\linear\ease_circ_in`](../../docs/core_catalog/bindings/math.lm2#L9861)
 
@@ -226,6 +250,8 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_340abdb79e1ad28e).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+
 - [`math\linear\ease_circ_inout`](../../docs/core_catalog/bindings/math.lm2#L9866)
 
   **Call shape [`glm_ease_circ_inout`](../../docs/core_catalog/bindings/math.lm2#L9866):**
@@ -239,6 +265,8 @@ Interpolation computes a value between specified points or states. Linear varian
   Source: [ease.h:201](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ease.h#L201)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_079ccb46575d1b17).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
 - [`math\linear\ease_circ_out`](../../docs/core_catalog/bindings/math.lm2#L9871)
 
@@ -254,6 +282,8 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5ec57a5dcf1bfbc5).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+
 - [`math\linear\ease_cubic_in`](../../docs/core_catalog/bindings/math.lm2#L9876)
 
   **Call shape [`glm_ease_cubic_in`](../../docs/core_catalog/bindings/math.lm2#L9876):**
@@ -267,6 +297,8 @@ Interpolation computes a value between specified points or states. Linear varian
   Source: [ease.h:63](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ease.h#L63)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2cafd5ed0cc06366).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
 - [`math\linear\ease_cubic_inout`](../../docs/core_catalog/bindings/math.lm2#L9881)
 
@@ -282,6 +314,8 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_925b178434509890).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+
 - [`math\linear\ease_cubic_out`](../../docs/core_catalog/bindings/math.lm2#L9886)
 
   **Call shape [`glm_ease_cubic_out`](../../docs/core_catalog/bindings/math.lm2#L9886):**
@@ -295,6 +329,8 @@ Interpolation computes a value between specified points or states. Linear varian
   Source: [ease.h:69](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ease.h#L69)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_200ebe1df9e9bab2).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
 - [`math\linear\ease_elast_in`](../../docs/core_catalog/bindings/math.lm2#L9891)
 
@@ -310,6 +346,8 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e70b55c5bdfecfd9).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+
 - [`math\linear\ease_elast_inout`](../../docs/core_catalog/bindings/math.lm2#L9896)
 
   **Call shape [`glm_ease_elast_inout`](../../docs/core_catalog/bindings/math.lm2#L9896):**
@@ -323,6 +361,8 @@ Interpolation computes a value between specified points or states. Linear varian
   Source: [ease.h:268](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ease.h#L268)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_306451c26a8c5b6e).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
 - [`math\linear\ease_elast_out`](../../docs/core_catalog/bindings/math.lm2#L9901)
 
@@ -338,6 +378,8 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_54046c1deb313fdc).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+
 - [`math\linear\ease_exp_in`](../../docs/core_catalog/bindings/math.lm2#L9906)
 
   **Call shape [`glm_ease_exp_in`](../../docs/core_catalog/bindings/math.lm2#L9906):**
@@ -351,6 +393,8 @@ Interpolation computes a value between specified points or states. Linear varian
   Source: [ease.h:159](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ease.h#L159)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4fd640ce85d3e725).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
 - [`math\linear\ease_exp_inout`](../../docs/core_catalog/bindings/math.lm2#L9911)
 
@@ -366,6 +410,8 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_694fde8021ecf69d).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+
 - [`math\linear\ease_exp_out`](../../docs/core_catalog/bindings/math.lm2#L9916)
 
   **Call shape [`glm_ease_exp_out`](../../docs/core_catalog/bindings/math.lm2#L9916):**
@@ -379,6 +425,8 @@ Interpolation computes a value between specified points or states. Linear varian
   Source: [ease.h:168](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ease.h#L168)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f6f678a6583d998e).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
 - [`math\linear\ease_linear`](../../docs/core_catalog/bindings/math.lm2#L9921)
 
@@ -394,6 +442,8 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6219389120de322e).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+
 - [`math\linear\ease_quad_in`](../../docs/core_catalog/bindings/math.lm2#L9926)
 
   **Call shape [`glm_ease_quad_in`](../../docs/core_catalog/bindings/math.lm2#L9926):**
@@ -407,6 +457,8 @@ Interpolation computes a value between specified points or states. Linear varian
   Source: [ease.h:39](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ease.h#L39)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9e8d68f8f14c671a).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
 - [`math\linear\ease_quad_inout`](../../docs/core_catalog/bindings/math.lm2#L9931)
 
@@ -422,6 +474,8 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4c8a501157d1fb0f).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+
 - [`math\linear\ease_quad_out`](../../docs/core_catalog/bindings/math.lm2#L9936)
 
   **Call shape [`glm_ease_quad_out`](../../docs/core_catalog/bindings/math.lm2#L9936):**
@@ -435,6 +489,8 @@ Interpolation computes a value between specified points or states. Linear varian
   Source: [ease.h:45](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ease.h#L45)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ed96e9c1011e8685).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
 - [`math\linear\ease_quart_in`](../../docs/core_catalog/bindings/math.lm2#L9941)
 
@@ -450,6 +506,8 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7d65f62c22300ab5).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+
 - [`math\linear\ease_quart_inout`](../../docs/core_catalog/bindings/math.lm2#L9946)
 
   **Call shape [`glm_ease_quart_inout`](../../docs/core_catalog/bindings/math.lm2#L9946):**
@@ -463,6 +521,8 @@ Interpolation computes a value between specified points or states. Linear varian
   Source: [ease.h:108](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ease.h#L108)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e487cb0bde3c873b).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
 - [`math\linear\ease_quart_out`](../../docs/core_catalog/bindings/math.lm2#L9951)
 
@@ -478,6 +538,8 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_91e7df476906ec14).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+
 - [`math\linear\ease_quint_in`](../../docs/core_catalog/bindings/math.lm2#L9956)
 
   **Call shape [`glm_ease_quint_in`](../../docs/core_catalog/bindings/math.lm2#L9956):**
@@ -491,6 +553,8 @@ Interpolation computes a value between specified points or states. Linear varian
   Source: [ease.h:124](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ease.h#L124)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_af6f3f42da76bc15).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
 - [`math\linear\ease_quint_inout`](../../docs/core_catalog/bindings/math.lm2#L9961)
 
@@ -506,6 +570,8 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e96bd090d2c444ea).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+
 - [`math\linear\ease_quint_out`](../../docs/core_catalog/bindings/math.lm2#L9966)
 
   **Call shape [`glm_ease_quint_out`](../../docs/core_catalog/bindings/math.lm2#L9966):**
@@ -519,6 +585,8 @@ Interpolation computes a value between specified points or states. Linear varian
   Source: [ease.h:132](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ease.h#L132)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_81970078eac2c152).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
 - [`math\linear\ease_sine_in`](../../docs/core_catalog/bindings/math.lm2#L9971)
 
@@ -534,6 +602,8 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d58102802de3b944).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+
 - [`math\linear\ease_sine_inout`](../../docs/core_catalog/bindings/math.lm2#L9976)
 
   **Call shape [`glm_ease_sine_inout`](../../docs/core_catalog/bindings/math.lm2#L9976):**
@@ -547,6 +617,8 @@ Interpolation computes a value between specified points or states. Linear varian
   Source: [ease.h:33](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ease.h#L33)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_dff78f579de98bf8).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
 - [`math\linear\ease_sine_out`](../../docs/core_catalog/bindings/math.lm2#L9981)
 
@@ -562,6 +634,8 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_994741cc757dff8e).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+
 - [`math\linear\glmc_ease_back_in`](../../docs/core_catalog/bindings/math.lm2#L9986)
 
   **Call shape [`glmc_ease_back_in`](../../docs/core_catalog/bindings/math.lm2#L9986):**
@@ -575,6 +649,8 @@ Interpolation computes a value between specified points or states. Linear varian
   Source: [ease.h:106](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/ease.h#L106)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_cb1e642ad4fd998b).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
 - [`math\linear\glmc_ease_back_inout`](../../docs/core_catalog/bindings/math.lm2#L9991)
 
@@ -590,6 +666,8 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1a4a5b878c8802db).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+
 - [`math\linear\glmc_ease_back_out`](../../docs/core_catalog/bindings/math.lm2#L9996)
 
   **Call shape [`glmc_ease_back_out`](../../docs/core_catalog/bindings/math.lm2#L9996):**
@@ -603,6 +681,8 @@ Interpolation computes a value between specified points or states. Linear varian
   Source: [ease.h:110](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/ease.h#L110)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_93a25bf54226322b).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
 - [`math\linear\glmc_ease_bounce_in`](../../docs/core_catalog/bindings/math.lm2#L10001)
 
@@ -618,6 +698,8 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0819e51dedbef0f5).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+
 - [`math\linear\glmc_ease_bounce_inout`](../../docs/core_catalog/bindings/math.lm2#L10006)
 
   **Call shape [`glmc_ease_bounce_inout`](../../docs/core_catalog/bindings/math.lm2#L10006):**
@@ -631,6 +713,8 @@ Interpolation computes a value between specified points or states. Linear varian
   Source: [ease.h:138](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/ease.h#L138)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f6c891f0f0bdbc4e).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
 - [`math\linear\glmc_ease_bounce_out`](../../docs/core_catalog/bindings/math.lm2#L10011)
 
@@ -646,6 +730,8 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5f71402d3b203029).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+
 - [`math\linear\glmc_ease_circ_in`](../../docs/core_catalog/bindings/math.lm2#L10016)
 
   **Call shape [`glmc_ease_circ_in`](../../docs/core_catalog/bindings/math.lm2#L10016):**
@@ -659,6 +745,8 @@ Interpolation computes a value between specified points or states. Linear varian
   Source: [ease.h:94](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/ease.h#L94)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_cf932f397cf10ec5).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
 - [`math\linear\glmc_ease_circ_inout`](../../docs/core_catalog/bindings/math.lm2#L10021)
 
@@ -674,6 +762,8 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_bd0db4061538426e).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+
 - [`math\linear\glmc_ease_circ_out`](../../docs/core_catalog/bindings/math.lm2#L10026)
 
   **Call shape [`glmc_ease_circ_out`](../../docs/core_catalog/bindings/math.lm2#L10026):**
@@ -687,6 +777,8 @@ Interpolation computes a value between specified points or states. Linear varian
   Source: [ease.h:98](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/ease.h#L98)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f037b60651976f33).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
 - [`math\linear\glmc_ease_cubic_in`](../../docs/core_catalog/bindings/math.lm2#L10031)
 
@@ -702,6 +794,8 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_bdc0cd6fbc1fe19e).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+
 - [`math\linear\glmc_ease_cubic_inout`](../../docs/core_catalog/bindings/math.lm2#L10036)
 
   **Call shape [`glmc_ease_cubic_inout`](../../docs/core_catalog/bindings/math.lm2#L10036):**
@@ -715,6 +809,8 @@ Interpolation computes a value between specified points or states. Linear varian
   Source: [ease.h:54](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/ease.h#L54)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_87b2da0faa39f9bb).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
 - [`math\linear\glmc_ease_cubic_out`](../../docs/core_catalog/bindings/math.lm2#L10041)
 
@@ -730,6 +826,8 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6f88584acbf00fe8).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+
 - [`math\linear\glmc_ease_elast_in`](../../docs/core_catalog/bindings/math.lm2#L10046)
 
   **Call shape [`glmc_ease_elast_in`](../../docs/core_catalog/bindings/math.lm2#L10046):**
@@ -743,6 +841,8 @@ Interpolation computes a value between specified points or states. Linear varian
   Source: [ease.h:118](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/ease.h#L118)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d7a8ee8a67255ec5).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
 - [`math\linear\glmc_ease_elast_inout`](../../docs/core_catalog/bindings/math.lm2#L10051)
 
@@ -758,6 +858,8 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_93dd516f62b23c29).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+
 - [`math\linear\glmc_ease_elast_out`](../../docs/core_catalog/bindings/math.lm2#L10056)
 
   **Call shape [`glmc_ease_elast_out`](../../docs/core_catalog/bindings/math.lm2#L10056):**
@@ -771,6 +873,8 @@ Interpolation computes a value between specified points or states. Linear varian
   Source: [ease.h:122](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/ease.h#L122)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_57e8c03f2c445542).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
 - [`math\linear\glmc_ease_exp_in`](../../docs/core_catalog/bindings/math.lm2#L10061)
 
@@ -786,6 +890,8 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_508323389f518d34).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+
 - [`math\linear\glmc_ease_exp_inout`](../../docs/core_catalog/bindings/math.lm2#L10066)
 
   **Call shape [`glmc_ease_exp_inout`](../../docs/core_catalog/bindings/math.lm2#L10066):**
@@ -799,6 +905,8 @@ Interpolation computes a value between specified points or states. Linear varian
   Source: [ease.h:90](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/ease.h#L90)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6f438f8228377a74).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
 - [`math\linear\glmc_ease_exp_out`](../../docs/core_catalog/bindings/math.lm2#L10071)
 
@@ -814,6 +922,8 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1f46f6ec7607d258).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+
 - [`math\linear\glmc_ease_linear`](../../docs/core_catalog/bindings/math.lm2#L10076)
 
   **Call shape [`glmc_ease_linear`](../../docs/core_catalog/bindings/math.lm2#L10076):**
@@ -827,6 +937,8 @@ Interpolation computes a value between specified points or states. Linear varian
   Source: [ease.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/ease.h#L18)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_818f8db0d319d7c5).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
 - [`math\linear\glmc_ease_quad_in`](../../docs/core_catalog/bindings/math.lm2#L10081)
 
@@ -850,6 +962,8 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_849d06d403a165fa).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+
 - [`math\linear\glmc_ease_quad_inout`](../../docs/core_catalog/bindings/math.lm2#L10086)
 
   **Call shape [`glmc_ease_quad_inout`](../../docs/core_catalog/bindings/math.lm2#L10086):**
@@ -863,6 +977,8 @@ Interpolation computes a value between specified points or states. Linear varian
   Source: [ease.h:42](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/ease.h#L42)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_dfbf8b6a6aea0863).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
 - [`math\linear\glmc_ease_quad_out`](../../docs/core_catalog/bindings/math.lm2#L10091)
 
@@ -878,6 +994,8 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6e8d9bfc22649a08).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+
 - [`math\linear\glmc_ease_quart_in`](../../docs/core_catalog/bindings/math.lm2#L10096)
 
   **Call shape [`glmc_ease_quart_in`](../../docs/core_catalog/bindings/math.lm2#L10096):**
@@ -891,6 +1009,8 @@ Interpolation computes a value between specified points or states. Linear varian
   Source: [ease.h:58](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/ease.h#L58)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c339ed8a1a866186).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
 - [`math\linear\glmc_ease_quart_inout`](../../docs/core_catalog/bindings/math.lm2#L10101)
 
@@ -906,6 +1026,8 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_bde3b6a92c5d65ef).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+
 - [`math\linear\glmc_ease_quart_out`](../../docs/core_catalog/bindings/math.lm2#L10106)
 
   **Call shape [`glmc_ease_quart_out`](../../docs/core_catalog/bindings/math.lm2#L10106):**
@@ -919,6 +1041,8 @@ Interpolation computes a value between specified points or states. Linear varian
   Source: [ease.h:62](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/ease.h#L62)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c1622f648633701c).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
 - [`math\linear\glmc_ease_quint_in`](../../docs/core_catalog/bindings/math.lm2#L10111)
 
@@ -934,6 +1058,8 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f248b1495f6ba113).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+
 - [`math\linear\glmc_ease_quint_inout`](../../docs/core_catalog/bindings/math.lm2#L10116)
 
   **Call shape [`glmc_ease_quint_inout`](../../docs/core_catalog/bindings/math.lm2#L10116):**
@@ -947,6 +1073,8 @@ Interpolation computes a value between specified points or states. Linear varian
   Source: [ease.h:78](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/ease.h#L78)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d2c9a7d1df50ea02).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
 - [`math\linear\glmc_ease_quint_out`](../../docs/core_catalog/bindings/math.lm2#L10121)
 
@@ -962,6 +1090,8 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_07bb368566699afc).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+
 - [`math\linear\glmc_ease_sine_in`](../../docs/core_catalog/bindings/math.lm2#L10126)
 
   **Call shape [`glmc_ease_sine_in`](../../docs/core_catalog/bindings/math.lm2#L10126):**
@@ -975,6 +1105,8 @@ Interpolation computes a value between specified points or states. Linear varian
   Source: [ease.h:22](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/ease.h#L22)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_377144a400ee514f).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
 - [`math\linear\glmc_ease_sine_inout`](../../docs/core_catalog/bindings/math.lm2#L10131)
 
@@ -990,6 +1122,8 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9cc4a623fe9f428a).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+
 - [`math\linear\glmc_ease_sine_out`](../../docs/core_catalog/bindings/math.lm2#L10136)
 
   **Call shape [`glmc_ease_sine_out`](../../docs/core_catalog/bindings/math.lm2#L10136):**
@@ -1003,6 +1137,8 @@ Interpolation computes a value between specified points or states. Linear varian
   Source: [ease.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/ease.h#L26)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ba7cbc55a4980a4d).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
 <a id="example-capi_849d06d403a165fa"></a>
 #### Example: `math\linear\glmc_ease_quad_in`
@@ -1069,6 +1205,8 @@ The source checks cover these cases:
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_744619505f372cd6).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+
 - [`math\linear\lerpc`](../../docs/core_catalog/bindings/math.lm2#L9529)
 
   clamped linear interpolation between two numbers
@@ -1084,6 +1222,8 @@ The source checks cover these cases:
   Source: [util.h:221](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L221) · [util.h:232](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L232)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e4b83525dc3083b0).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
 - [`math\linear\smc`](../../docs/core_catalog/bindings/math.lm2#L14846)
 
@@ -1103,6 +1243,8 @@ The source checks cover these cases:
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_cad37128030a853b).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+
 - [`math\linear\smooth`](../../docs/core_catalog/bindings/math.lm2#L10142)
 
   smooth Hermite interpolation
@@ -1118,6 +1260,8 @@ The source checks cover these cases:
   Source: [util.h:255](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L255) · [util.h:264](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L264)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3e51ea6d73151c72).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
 - [`math\linear\smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L9537)
 
@@ -1135,6 +1279,8 @@ The source checks cover these cases:
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fddfe96e24e427dc).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+
 - [`math\linear\smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L9545)
 
   clamped smoothstep interpolation between two numbers
@@ -1150,6 +1296,8 @@ The source checks cover these cases:
   Source: [util.h:300](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L300) · [util.h:311](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L311)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e8a3ef94627bef78).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
 - [`math\linear\smoothstep`](../../docs/core_catalog/bindings/math.lm2#L9415)
 
@@ -1167,6 +1315,8 @@ The source checks cover these cases:
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_316578ab151b1047).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+
 - [`math\linear\glmc_smc`](../../docs/core_catalog/bindings/math.lm2#L14837)
 
   **Call shape [`glmc_smc`](../../docs/core_catalog/bindings/math.lm2#L14837):**
@@ -1180,6 +1330,8 @@ The source checks cover these cases:
   Source: [curve.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/curve.h#L18) · [curve.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/curve.c#L13)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_35b0e2bfa006d019).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
 - [`math\linear\glms_smc`](../../docs/core_catalog/bindings/math.lm2#L14862)
 
@@ -1198,5 +1350,7 @@ The source checks cover these cases:
   Source: [curve.h:17](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/curve.h#L17) · [curve.h:36](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/curve.h#L36)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_795f1066e669f2e5).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
 [All operator groups](../operators.en.md) · [Linear algebra](math-linear.en.md)

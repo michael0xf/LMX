@@ -43,6 +43,8 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_95ae6796c331c2a8).
 
+  **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Cyclic redundancy check](https://en.wikipedia.org/wiki/Cyclic_redundancy_check) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+
 - [`archive\Crc64GenerateTable`](../../docs/core_catalog/bindings/archive.lm2#L6759)
 
   extern UInt64 g_Crc64Table[];
@@ -58,6 +60,8 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
   Source: [XzCrc64.h:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzCrc64.h#L13) · [XzCrc64.h:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzCrc64.h#L15)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_bdf8aa0eb25c6746).
+
+  **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Cyclic redundancy check](https://en.wikipedia.org/wiki/Cyclic_redundancy_check) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 - [`archive\Crc64Update`](../../docs/core_catalog/bindings/archive.lm2#L4941)
 
@@ -75,6 +79,8 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_d653177390a6a770).
 
+  **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Cyclic redundancy check](https://en.wikipedia.org/wiki/Cyclic_redundancy_check) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+
 - [`archive\CrcCalc`](../../docs/core_catalog/bindings/archive.lm2#L4980)
 
   **Call shape [`CrcCalc`](../../docs/core_catalog/bindings/archive.lm2#L4980):**
@@ -88,6 +94,8 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
   Source: [7zCrc.h:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zCrc.h#L21)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_bbee104113a18a45).
+
+  **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 - [`archive\CrcGenerateTable`](../../docs/core_catalog/bindings/archive.lm2#L6800)
 
@@ -105,6 +113,8 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_191acfa161c0b61d).
 
+  **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+
 - [`archive\CrcUpdate`](../../docs/core_catalog/bindings/archive.lm2#L4900)
 
   **Call shape [`CrcUpdate`](../../docs/core_catalog/bindings/archive.lm2#L4900):**
@@ -118,6 +128,8 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
   Source: [7zCrc.h:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zCrc.h#L20)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_ab260654a8551074).
+
+  **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 - [`archive\crc32_combine`](../../docs/core_catalog/bindings/archive.lm2#L12676)
 
@@ -133,6 +145,8 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_1ed8b56517cc7169).
 
+  **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Cyclic redundancy check](https://en.wikipedia.org/wiki/Cyclic_redundancy_check) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+
 - [`archive\crc32_combine64`](../../docs/core_catalog/bindings/archive.lm2#L12655)
 
   **Call shape [`crc32_combine64`](../../docs/core_catalog/bindings/archive.lm2#L12655):**
@@ -146,6 +160,8 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
   Source: [zlib.h:1994](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1994)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_a41f845b98b94ab5).
+
+  **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Cyclic redundancy check](https://en.wikipedia.org/wiki/Cyclic_redundancy_check) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
 - [`archive\crc32_combine_gen`](../../docs/core_catalog/bindings/archive.lm2#L13273)
 
@@ -161,6 +177,8 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_1edb3d5c722d3869).
 
+  **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Cyclic redundancy check](https://en.wikipedia.org/wiki/Cyclic_redundancy_check) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+
 - [`archive\crc32_combine_gen64`](../../docs/core_catalog/bindings/archive.lm2#L13253)
 
   **Call shape [`crc32_combine_gen64`](../../docs/core_catalog/bindings/archive.lm2#L13253):**
@@ -174,6 +192,8 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
   Source: [zlib.h:1995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1995)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_593e8de0636544ff).
+
+  **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Cyclic redundancy check](https://en.wikipedia.org/wiki/Cyclic_redundancy_check) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
 - [`archive\crc32_combine_op`](../../docs/core_catalog/bindings/archive.lm2#L13170)
 
@@ -191,6 +211,8 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_b5abdd00091862fc).
 
+  **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Cyclic redundancy check](https://en.wikipedia.org/wiki/Cyclic_redundancy_check) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+
 - [`archive\crc32_z`](../../docs/core_catalog/bindings/archive.lm2#L12634)
 
   Update a running CRC-32 with the bytes buf[0..len-1] and return the updated CRC-32. A CRC-32 value is in the range of a 32-bit unsigned integer. If buf is Z_NULL, this function returns the required initial value for the crc. Pre- and post-conditioning (one's complement) is performed within this function so it shouldn't be done by the application.
@@ -206,6 +228,8 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
   Source: [zlib.h:1859](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1859) · [zlib.h:1876](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1876)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_b0e53a585b0dc546).
+
+  **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Cyclic redundancy check](https://en.wikipedia.org/wiki/Cyclic_redundancy_check) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
 - [`archive\get_crc_table`](../../docs/core_catalog/bindings/archive.lm2#L13116)
 
@@ -223,6 +247,8 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_556216ec025c953e).
 
+  **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+
 - [`archive\crc32`](../../docs/core_catalog/bindings/archive.lm2#L8854)
 
   **Call shape [`crc32`](../../docs/core_catalog/bindings/archive.lm2#L8854):**
@@ -236,6 +262,8 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
   Source: [miniz.h:578](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L578)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_d0506acf5bd86049).
+
+  **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Cyclic redundancy check](https://en.wikipedia.org/wiki/Cyclic_redundancy_check) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: crc32](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L578)
 
 - [`archive\mz_crc32`](../../docs/core_catalog/bindings/archive.lm2#L8862)
 
@@ -253,6 +281,8 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_21c948acc80dbbdd).
 
+  **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Cyclic redundancy check](https://en.wikipedia.org/wiki/Cyclic_redundancy_check) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_crc32](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L254)
+
 - [`archive\z7_GetFunc_CrcUpdate`](../../docs/core_catalog/bindings/archive.lm2#L7636)
 
   **Call shape [`z7_GetFunc_CrcUpdate`](../../docs/core_catalog/bindings/archive.lm2#L7636):**
@@ -266,6 +296,8 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
   Source: [7zCrc.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zCrc.h#L24)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_a7286ebdd682fea0).
+
+  **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 - [`archive\zip_entry_crc32`](../../docs/core_catalog/bindings/archive.lm2#L781)
 
@@ -305,6 +337,8 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_f38e3feb24123668).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyclic redundancy check](https://en.wikipedia.org/wiki/Cyclic_redundancy_check) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: kuba_zip: zip_entry_crc32](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L369)
+
 - [`archive\zlib\crc32`](../../docs/core_catalog/bindings/archive.lm2#L12600)
 
   ZEXTERN uLong ZEXPORT adler32_combine(uLong adler1, uLong adler2, z_off_t len2);
@@ -320,6 +354,8 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
   Source: [zlib.h:1846](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1846) · [zlib.h:1858](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1858)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_339deaaf0dc42c50).
+
+  **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Cyclic redundancy check](https://en.wikipedia.org/wiki/Cyclic_redundancy_check) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
 <a id="example-capi_bbee104113a18a45"></a>
 #### Call template: `archive\CrcCalc`
@@ -414,6 +450,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_dcae325360586b57).
 
+  **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Adler-32](https://en.wikipedia.org/wiki/Adler-32) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+
 - [`archive\adler32_combine64`](../../docs/core_catalog/bindings/archive.lm2#L12648)
 
   **Call shape [`adler32_combine64`](../../docs/core_catalog/bindings/archive.lm2#L12648):**
@@ -427,6 +465,8 @@ Test execution status: `NOT_RUN`.
   Source: [zlib.h:1993](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1993)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_6f13e96144726dd7).
+
+  **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Adler-32](https://en.wikipedia.org/wiki/Adler-32) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
 - [`archive\adler32_z`](../../docs/core_catalog/bindings/archive.lm2#L12617)
 
@@ -444,6 +484,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_7c929f7e26849776).
 
+  **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Adler-32](https://en.wikipedia.org/wiki/Adler-32) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+
 - [`archive\adler32`](../../docs/core_catalog/bindings/archive.lm2#L8833)
 
   **Call shape [`adler32`](../../docs/core_catalog/bindings/archive.lm2#L8833):**
@@ -457,6 +499,8 @@ Test execution status: `NOT_RUN`.
   Source: [miniz.h:583](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L583)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_c59c05919ff2347f).
+
+  **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Adler-32](https://en.wikipedia.org/wiki/Adler-32) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: adler32](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L583)
 
 - [`archive\mz_adler32`](../../docs/core_catalog/bindings/archive.lm2#L8841)
 
@@ -474,6 +518,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_b8b4c65c54f7017d).
 
+  **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Adler-32](https://en.wikipedia.org/wiki/Adler-32) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_adler32](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L250)
+
 - [`archive\tdefl_get_adler32`](../../docs/core_catalog/bindings/archive.lm2#L10368)
 
   **Call shape [`tdefl_get_adler32`](../../docs/core_catalog/bindings/archive.lm2#L10368):**
@@ -487,6 +533,8 @@ Test execution status: `NOT_RUN`.
   Source: [miniz_tdef.h:179](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L179)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_f35053ed03415d0f).
+
+  **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Adler-32](https://en.wikipedia.org/wiki/Adler-32) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: tdefl_get_adler32](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L179)
 
 - [`archive\zlib\adler32`](../../docs/core_catalog/bindings/archive.lm2#L12586)
 
@@ -503,6 +551,8 @@ Test execution status: `NOT_RUN`.
   Source: [zlib.h:1813](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1813) · [zlib.h:1819](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1819)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_8a8201965bb8d0b4).
+
+  **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Adler-32](https://en.wikipedia.org/wiki/Adler-32) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
 ### xxHash hashing
 
@@ -527,6 +577,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_333a3dcb43470d1b).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: XXH32](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L169)
+
 - [`archive\XXH32_canonicalFromHash`](../../docs/core_catalog/bindings/archive.lm2#L2290)
 
   Default XXH result types are basic unsigned 32 and 64 bits. The canonical representation follows human-readable write convention, aka big-endian (large digits first). These functions allow transformation of hash result into and from its canonical format. This way, hash values can be written into a file or buffer, remaining comparable across different systems.
@@ -543,6 +595,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_74b63ddd20e0abce).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: XXH32_canonicalFromHash](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L205)
+
 - [`archive\XXH32_copyState`](../../docs/core_catalog/bindings/archive.lm2#L2315)
 
   **Call shape [`XXH32_copyState`](../../docs/core_catalog/bindings/archive.lm2#L2315):**
@@ -556,6 +610,8 @@ Test execution status: `NOT_RUN`.
   Source: [xxhash.h:175](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L175)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_839cae9e58b5db87).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: XXH32_copyState](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L175)
 
 - [`archive\XXH32_createState`](../../docs/core_catalog/bindings/archive.lm2#L2759)
 
@@ -573,6 +629,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_2bc8cd91c141b3fd).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: XXH32_createState](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L173)
+
 - [`archive\XXH32_digest`](../../docs/core_catalog/bindings/archive.lm2#L2968)
 
   **Call shape [`XXH32_digest`](../../docs/core_catalog/bindings/archive.lm2#L2968):**
@@ -586,6 +644,8 @@ Test execution status: `NOT_RUN`.
   Source: [xxhash.h:179](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L179)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_020d9f7dd118c06e).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: XXH32_digest](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L179)
 
 - [`archive\XXH32_freeState`](../../docs/core_catalog/bindings/archive.lm2#L2905)
 
@@ -601,6 +661,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_83575a233cf6f418).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: XXH32_freeState](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L174)
+
 - [`archive\XXH32_hashFromCanonical`](../../docs/core_catalog/bindings/archive.lm2#L2958)
 
   **Call shape [`XXH32_hashFromCanonical`](../../docs/core_catalog/bindings/archive.lm2#L2958):**
@@ -614,6 +676,8 @@ Test execution status: `NOT_RUN`.
   Source: [xxhash.h:206](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L206)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_e2a6119f38bb68b7).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: XXH32_hashFromCanonical](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L206)
 
 - [`archive\XXH32_reset`](../../docs/core_catalog/bindings/archive.lm2#L2327)
 
@@ -629,6 +693,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_a0f7e7b9b288a477).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: XXH32_reset](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L177)
+
 - [`archive\XXH32_update`](../../docs/core_catalog/bindings/archive.lm2#L2304)
 
   **Call shape [`XXH32_update`](../../docs/core_catalog/bindings/archive.lm2#L2304):**
@@ -642,6 +708,8 @@ Test execution status: `NOT_RUN`.
   Source: [xxhash.h:178](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L178)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_4ad88edf4fda95e9).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: XXH32_update](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L178)
 
 - [`archive\XXH64`](../../docs/core_catalog/bindings/archive.lm2#L1666)
 
@@ -659,6 +727,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_13faa360c257c582).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: XXH64](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L226)
+
 - [`archive\XXH64_canonicalFromHash`](../../docs/core_catalog/bindings/archive.lm2#L2339)
 
   ====== Canonical representation ======
@@ -675,6 +745,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_4850cb63b001141c).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: XXH64_canonicalFromHash](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L240)
+
 - [`archive\XXH64_copyState`](../../docs/core_catalog/bindings/archive.lm2#L2364)
 
   **Call shape [`XXH64_copyState`](../../docs/core_catalog/bindings/archive.lm2#L2364):**
@@ -688,6 +760,8 @@ Test execution status: `NOT_RUN`.
   Source: [xxhash.h:232](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L232)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_eb9459af6144c1f8).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: XXH64_copyState](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L232)
 
 - [`archive\XXH64_createState`](../../docs/core_catalog/bindings/archive.lm2#L2768)
 
@@ -705,6 +779,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_a45be822702e4ae1).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: XXH64_createState](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L230)
+
 - [`archive\XXH64_digest`](../../docs/core_catalog/bindings/archive.lm2#L2988)
 
   **Call shape [`XXH64_digest`](../../docs/core_catalog/bindings/archive.lm2#L2988):**
@@ -718,6 +794,8 @@ Test execution status: `NOT_RUN`.
   Source: [xxhash.h:236](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L236)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_c568af6e247c2597).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: XXH64_digest](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L236)
 
 - [`archive\XXH64_freeState`](../../docs/core_catalog/bindings/archive.lm2#L2915)
 
@@ -733,6 +811,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_e62966bfeb11cfe7).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: XXH64_freeState](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L231)
+
 - [`archive\XXH64_hashFromCanonical`](../../docs/core_catalog/bindings/archive.lm2#L2978)
 
   **Call shape [`XXH64_hashFromCanonical`](../../docs/core_catalog/bindings/archive.lm2#L2978):**
@@ -746,6 +826,8 @@ Test execution status: `NOT_RUN`.
   Source: [xxhash.h:241](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L241)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_6dc86d289022441e).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: XXH64_hashFromCanonical](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L241)
 
 - [`archive\XXH64_reset`](../../docs/core_catalog/bindings/archive.lm2#L2376)
 
@@ -761,6 +843,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_882563d7a1ae60e3).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: XXH64_reset](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L234)
+
 - [`archive\XXH64_update`](../../docs/core_catalog/bindings/archive.lm2#L2353)
 
   **Call shape [`XXH64_update`](../../docs/core_catalog/bindings/archive.lm2#L2353):**
@@ -774,6 +858,8 @@ Test execution status: `NOT_RUN`.
   Source: [xxhash.h:235](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L235)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_2d6bc3e529cc381f).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: XXH64_update](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L235)
 
 - [`archive\XXH_versionNumber`](../../docs/core_catalog/bindings/archive.lm2#L2791)
 
@@ -790,6 +876,8 @@ Test execution status: `NOT_RUN`.
   Source: [xxhash.h:149](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L149) · [xxhash.h:156](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L156)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_06f3187ba047c0ca).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: XXH_versionNumber](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L156)
 
 ### SHA hashing
 
@@ -812,6 +900,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_c05ee90bf75eca6f).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+
 - [`archive\CPU_IsSupported_SHA1`](../../docs/core_catalog/bindings/archive.lm2#L6700)
 
   BoolInt CPU_IsSupported_SHA3(void) { return z7_sysctlbyname_Get_BoolInt("hw.optional.armv8_2_sha3"); }
@@ -828,6 +918,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_4a61c69e3932e676).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+
 - [`archive\CPU_IsSupported_SHA2`](../../docs/core_catalog/bindings/archive.lm2#L6705)
 
   **Call shape [`CPU_IsSupported_SHA2`](../../docs/core_catalog/bindings/archive.lm2#L6705):**
@@ -842,6 +934,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_604b8db1da78dfef).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+
 - [`archive\CPU_IsSupported_SHA512`](../../docs/core_catalog/bindings/archive.lm2#L6710)
 
   **Call shape [`CPU_IsSupported_SHA512`](../../docs/core_catalog/bindings/archive.lm2#L6710):**
@@ -855,6 +949,8 @@ Test execution status: `NOT_RUN`.
   Source: [CpuArch.h:690](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/CpuArch.h#L690)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_d09769f6217928f5).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 - [`archive\Sha256Prepare`](../../docs/core_catalog/bindings/archive.lm2#L6786)
 
@@ -872,6 +968,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_6058ff26ea4d79ba).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+
 - [`archive\Sha256_Final`](../../docs/core_catalog/bindings/archive.lm2#L5839)
 
   **Call shape [`Sha256_Final`](../../docs/core_catalog/bindings/archive.lm2#L5839):**
@@ -885,6 +983,8 @@ Test execution status: `NOT_RUN`.
   Source: [Sha256.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Sha256.h#L70)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_1bf0462f6e2bb8cd).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 - [`archive\Sha256_Init`](../../docs/core_catalog/bindings/archive.lm2#L7362)
 
@@ -900,6 +1000,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_cac6b8088009928a).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+
 - [`archive\Sha256_InitState`](../../docs/core_catalog/bindings/archive.lm2#L7367)
 
   **Call shape [`Sha256_InitState`](../../docs/core_catalog/bindings/archive.lm2#L7367):**
@@ -913,6 +1015,8 @@ Test execution status: `NOT_RUN`.
   Source: [Sha256.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Sha256.h#L67)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_417b3d3b006effd9).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 - [`archive\Sha256_SetFunction`](../../docs/core_catalog/bindings/archive.lm2#L5867)
 
@@ -933,6 +1037,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_ff5051eb8ecbf20d).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+
 - [`archive\Sha256_Update`](../../docs/core_catalog/bindings/archive.lm2#L5852)
 
   **Call shape [`Sha256_Update`](../../docs/core_catalog/bindings/archive.lm2#L5852):**
@@ -946,5 +1052,7 @@ Test execution status: `NOT_RUN`.
   Source: [Sha256.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Sha256.h#L69)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_1847108accd55c54).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 [All operator groups](../operators.en.md) · [Archives and compression](archive.en.md)

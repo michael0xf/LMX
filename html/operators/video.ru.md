@@ -45,6 +45,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_5951aef988d939ad).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdAlloc](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L88)
+
 - [`video\h264bsdAllocateDpbImage`](../../docs/core_catalog/bindings/video.lm2#L1734)
 
   ------------------------------------------------------------------------------
@@ -64,6 +66,8 @@
   Источник: [h264bsd_dpb.c:863](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.c#L863) · [h264bsd_dpb.h:120](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L120)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_c493a317820c48d2).
+
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdAllocateDpbImage](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L120)
 
 - [`video\h264bsdCheckFrameNum`](../../docs/core_catalog/bindings/video.lm2#L1232)
 
@@ -85,6 +89,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_81591d8beefe24c3).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 - [`video\h264bsdCheckGapsInFrameNum`](../../docs/core_catalog/bindings/video.lm2#L277)
 
   ------------------------------------------------------------------------------
@@ -104,6 +110,8 @@
   Источник: [h264bsd_dpb.c:1216](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.c#L1216) · [h264bsd_dpb.h:140](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L140)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_854002bebf34e96e).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdCheckGapsInFrameNum](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L140)
 
 - [`video\h264bsdCheckValidParamSets`](../../docs/core_catalog/bindings/video.lm2#L1797)
 
@@ -125,6 +133,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_90e7a9011b0c9f94).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdCheckValidParamSets](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L82)
+
 - [`video\h264bsdConvertToBGRA`](../../docs/core_catalog/bindings/video.lm2#L1619)
 
   ------------------------------------------------------------------------------
@@ -144,6 +154,8 @@
   Источник: [h264bsd_decoder.c:1219](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L1219) · [h264bsd_decoder.h:92](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L92)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_98a5337727438e35).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdConvertToBGRA](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L92)
 
 - [`video\h264bsdConvertToRGBA`](../../docs/core_catalog/bindings/video.lm2#L1629)
 
@@ -165,6 +177,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_264231cb63c00539).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdConvertToRGBA](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L91)
+
 - [`video\h264bsdConvertToYCbCrA`](../../docs/core_catalog/bindings/video.lm2#L1639)
 
   ------------------------------------------------------------------------------
@@ -184,6 +198,8 @@
   Источник: [h264bsd_decoder.c:1300](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L1300) · [h264bsd_decoder.h:93](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L93)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_29584b41e7b9e2a0).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdConvertToYCbCrA](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L93)
 
 - [`video\h264bsdCroppingParams`](../../docs/core_catalog/bindings/video.lm2#L759)
 
@@ -205,6 +221,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_439d7a02394763d4).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdCroppingParams](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L78)
+
 - [`video\h264bsdDecode`](../../docs/core_catalog/bindings/video.lm2#L782)
 
   ------------------------------------------------------------------------------
@@ -224,6 +242,8 @@
   Источник: [h264bsd_decoder.c:115](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L115) · [h264bsd_decoder.h:65](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L65)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_c1b625c2f0adf553).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdDecode](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L65)
 
 - [`video\h264bsdDecodeExpGolombMapped`](../../docs/core_catalog/bindings/video.lm2#L1157)
 
@@ -245,6 +265,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_178837f759e78f26).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 - [`video\h264bsdDecodeExpGolombSigned`](../../docs/core_catalog/bindings/video.lm2#L853)
 
   ------------------------------------------------------------------------------
@@ -264,6 +286,8 @@
   Источник: [h264bsd_vlc.c:203](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_vlc.c#L203) · [h264bsd_vlc.h:55](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_vlc.h#L55)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_a0d615548b14b32e).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
 
 - [`video\h264bsdDecodeExpGolombTruncated`](../../docs/core_catalog/bindings/video.lm2#L1141)
 
@@ -285,6 +309,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_79617c18407b9545).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 - [`video\h264bsdDecodeExpGolombUnsigned`](../../docs/core_catalog/bindings/video.lm2#L1124)
 
   ------------------------------------------------------------------------------
@@ -304,6 +330,8 @@
   Источник: [h264bsd_vlc.c:71](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_vlc.c#L71) · [h264bsd_vlc.h:53](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_vlc.h#L53)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_a886825cfffaf152).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
 
 - [`video\h264bsdDecodeMacroblock`](../../docs/core_catalog/bindings/video.lm2#L498)
 
@@ -325,6 +353,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_f127c7289ff61b3f).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 - [`video\h264bsdDecodeMacroblockLayer`](../../docs/core_catalog/bindings/video.lm2#L894)
 
   ------------------------------------------------------------------------------
@@ -344,6 +374,8 @@
   Источник: [h264bsd_macroblock_layer.c:112](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.c#L112) · [h264bsd_macroblock_layer.h:191](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.h#L191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_1d8d36d391e6dd1d).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
 
 - [`video\h264bsdDecodeNalUnit`](../../docs/core_catalog/bindings/video.lm2#L909)
 
@@ -365,6 +397,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_6f60c16618fc31a5).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 - [`video\h264bsdDecodePicOrderCnt`](../../docs/core_catalog/bindings/video.lm2#L619)
 
   ------------------------------------------------------------------------------
@@ -385,6 +419,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_f39c65f309ebcf44).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 - [`video\h264bsdDecodePicParamSet`](../../docs/core_catalog/bindings/video.lm2#L943)
 
   ------------------------------------------------------------------------------
@@ -404,6 +440,8 @@
   Источник: [h264bsd_pic_param_set.c:59](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_pic_param_set.c#L59) · [h264bsd_pic_param_set.h:74](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_pic_param_set.h#L74)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_be94eaeff1db64dd).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
 
 - [`video\h264bsdDecodeResidualBlockCavlc`](../../docs/core_catalog/bindings/video.lm2#L873)
 
@@ -426,6 +464,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_020e9d6074e0b5d6).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 - [`video\h264bsdDecodeSeiMessage`](../../docs/core_catalog/bindings/video.lm2#L1055)
 
   ------------------------------------------------------------------------------
@@ -441,6 +481,8 @@
   Источник: [h264bsd_sei.c:166](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_sei.c#L166) · [h264bsd_sei.h:246](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_sei.h#L246)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_797ef26fa893361f).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
 
 - [`video\h264bsdDecodeSeqParamSet`](../../docs/core_catalog/bindings/video.lm2#L958)
 
@@ -462,6 +504,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_e90b532a937a7790).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 - [`video\h264bsdDecodeSliceData`](../../docs/core_catalog/bindings/video.lm2#L1095)
 
   ------------------------------------------------------------------------------
@@ -481,6 +525,8 @@
   Источник: [h264bsd_slice_data.c:56](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_data.c#L56) · [h264bsd_slice_data.h:54](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_data.h#L54)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_9ba2b212d6e708d9).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
 
 - [`video\h264bsdDecodeSliceGroupMap`](../../docs/core_catalog/bindings/video.lm2#L1270)
 
@@ -502,6 +548,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_b543ee9a4291dc61).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 - [`video\h264bsdDecodeSliceHeader`](../../docs/core_catalog/bindings/video.lm2#L1076)
 
   ------------------------------------------------------------------------------
@@ -521,6 +569,8 @@
   Источник: [h264bsd_slice_header.c:74](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.c#L74) · [h264bsd_slice_header.h:135](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.h#L135)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_c50b0b5fcf92f1b4).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
 
 - [`video\h264bsdDecodeVuiParameters`](../../docs/core_catalog/bindings/video.lm2#L1172)
 
@@ -542,6 +592,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_1617ef3ec9108f8f).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 - [`video\h264bsdDpbOutputPicture`](../../docs/core_catalog/bindings/video.lm2#L1722)
 
   ------------------------------------------------------------------------------
@@ -562,6 +614,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_56edf3d82b3b6999).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdDpbOutputPicture](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L143)
+
 - [`video\h264bsdFilterPicture`](../../docs/core_catalog/bindings/video.lm2#L362)
 
   **Форма вызова [`h264bsdFilterPicture`](../../docs/core_catalog/bindings/video.lm2#L362):**
@@ -575,6 +629,8 @@
   Источник: [h264bsd_deblocking.h:52](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_deblocking.h#L52)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_dc57902dcaabb57f).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
 
 - [`video\h264bsdFlushBuffer`](../../docs/core_catalog/bindings/video.lm2#L1864)
 
@@ -591,6 +647,8 @@
   Источник: [h264bsd_decoder.c:822](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L822) · [h264bsd_decoder.h:84](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L84)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_3f1b68bc2b3b62eb).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdFlushBuffer](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L84)
 
 - [`video\h264bsdFree`](../../docs/core_catalog/bindings/video.lm2#L1871)
 
@@ -612,6 +670,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_c7c21b60f0282daa).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdFree](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L89)
+
 - [`video\h264bsdInit`](../../docs/core_catalog/bindings/video.lm2#L808)
 
   ------------------------------------------------------------------------------
@@ -631,6 +691,8 @@
   Источник: [h264bsd_decoder.c:71](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L71) · [h264bsd_decoder.h:64](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L64)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_e999410b22010c2b).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdInit](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L64)
 
 - [`video\h264bsdIsEndOfPicture`](../../docs/core_catalog/bindings/video.lm2#L1805)
 
@@ -652,6 +714,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_244dbf9ddb9f073f).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 - [`video\h264bsdIsStartOfPicture`](../../docs/core_catalog/bindings/video.lm2#L1813)
 
   ------------------------------------------------------------------------------
@@ -672,6 +736,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_4f267c23a1fa8cd7).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 - [`video\h264bsdMatrixCoefficients`](../../docs/core_catalog/bindings/video.lm2#L1819)
 
   ------------------------------------------------------------------------------
@@ -687,6 +753,8 @@
   Источник: [h264bsd_decoder.c:912](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L912) · [h264bsd_decoder.h:77](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L77)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_18db15f107ca08ac).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdMatrixCoefficients](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L77)
 
 - [`video\h264bsdNextOutputPicture`](../../docs/core_catalog/bindings/video.lm2#L738)
 
@@ -708,6 +776,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_c063a63c80af8cae).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdNextOutputPicture](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L69)
+
 - [`video\h264bsdNextOutputPictureBGRA`](../../docs/core_catalog/bindings/video.lm2#L698)
 
   ------------------------------------------------------------------------------
@@ -727,6 +797,8 @@
   Источник: [h264bsd_decoder.c:668](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L668) · [h264bsd_decoder.h:71](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L71)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_bf0a65bd2bc1c67e).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdNextOutputPictureBGRA](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L71)
 
 - [`video\h264bsdNextOutputPictureRGBA`](../../docs/core_catalog/bindings/video.lm2#L709)
 
@@ -748,6 +820,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_f7978bacba2f298c).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdNextOutputPictureRGBA](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L70)
+
 - [`video\h264bsdNextOutputPictureYCbCrA`](../../docs/core_catalog/bindings/video.lm2#L720)
 
   ------------------------------------------------------------------------------
@@ -767,6 +841,8 @@
   Источник: [h264bsd_decoder.c:710](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L710) · [h264bsd_decoder.h:72](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L72)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_15de9c4d105ffd52).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdNextOutputPictureYCbCrA](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L72)
 
 - [`video\h264bsdPicHeight`](../../docs/core_catalog/bindings/video.lm2#L1827)
 
@@ -788,6 +864,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_286216f5492e4d39).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdPicHeight](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L75)
+
 - [`video\h264bsdPicWidth`](../../docs/core_catalog/bindings/video.lm2#L1835)
 
   ------------------------------------------------------------------------------
@@ -808,6 +886,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_6d5be7998ad2af01).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdPicWidth](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L74)
+
 - [`video\h264bsdProfile`](../../docs/core_catalog/bindings/video.lm2#L1841)
 
   ------------------------------------------------------------------------------
@@ -824,6 +904,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_615725e872c3fa2a).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdProfile](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L86)
+
 - [`video\h264bsdSampleAspectRatio`](../../docs/core_catalog/bindings/video.lm2#L679)
 
   ------------------------------------------------------------------------------
@@ -839,6 +921,8 @@
   Источник: [h264bsd_decoder.c:1003](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L1003) · [h264bsd_decoder.h:80](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L80)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_183b82f896aae20d).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdSampleAspectRatio](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L80)
 
 - [`video\h264bsdSetCurrImageMbPointers`](../../docs/core_catalog/bindings/video.lm2#L404)
 
@@ -859,6 +943,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_01bb584f85f220df).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 - [`video\h264bsdShutdown`](../../docs/core_catalog/bindings/video.lm2#L1892)
 
   ------------------------------------------------------------------------------
@@ -878,6 +964,8 @@
   Источник: [h264bsd_decoder.c:517](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L517) · [h264bsd_decoder.h:67](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L67)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_f9ff8ff378b7025d).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdShutdown](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L67)
 
 - [`video\h264bsdVideoRange`](../../docs/core_catalog/bindings/video.lm2#L1855)
 
@@ -900,6 +988,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_2dfffe7cd461e528).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdVideoRange](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L76)
+
 - [`video\h264bsdWriteMacroblock`](../../docs/core_catalog/bindings/video.lm2#L375)
 
   ------------------------------------------------------------------------------
@@ -919,6 +1009,8 @@
   Источник: [h264bsd_image.c:61](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_image.c#L61) · [h264bsd_image.h:61](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_image.h#L61)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_d31a2e527fceba26).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
 
 - [`video\h264bsdWriteOutputBlocks`](../../docs/core_catalog/bindings/video.lm2#L421)
 
@@ -940,6 +1032,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_15865c2a605ca3ba).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 - [`video\nestegg_offset_seek`](../../docs/core_catalog/bindings/video.lm2#L2780)
 
   Seek to `offset.` Stream будет искать прямое offset. Должен использоваться для поиска начала кластера; синтаксический анализатор не сможет понять другие offset.
@@ -958,6 +1052,8 @@
   Источник: [nestegg.h:272](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L272) · [nestegg.h:279](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L279)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_b8c46b23489e6e1d).
+
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: WebM](https://ru.wikipedia.org/wiki/WebM) · [Репозиторий: nestegg: nestegg_offset_seek](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L279)
 
 - [`video\nestegg_packet_has_keyframe`](../../docs/core_catalog/bindings/video.lm2#L3071)
 
@@ -980,6 +1076,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_f1fc0486dabc6791).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebM](https://ru.wikipedia.org/wiki/WebM) · [Репозиторий: nestegg: nestegg_packet_has_keyframe](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L431)
+
 - [`video\nestegg_read_total_frames_count`](../../docs/core_catalog/bindings/video.lm2#L2718)
 
   Считайте общее количество frame для дорожки, не затрагивая текущее состояние анализатора.\ Это необходимо вызывать перед любым вызовом nestegg_read_packet!
@@ -998,6 +1096,8 @@
   Источник: [nestegg.h:413](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L413) · [nestegg.h:419](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L419)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_2aefd2c70e0dc63b).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebM](https://ru.wikipedia.org/wiki/WebM) · [Репозиторий: nestegg: nestegg_read_total_frames_count](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L419)
 
 - [`video\nestegg_track_seek`](../../docs/core_catalog/bindings/video.lm2#L2920)
 
@@ -1018,6 +1118,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_3e7869317e00aff3).
 
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: WebM](https://ru.wikipedia.org/wiki/WebM) · [Репозиторий: nestegg: nestegg_track_seek](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L289)
+
 - [`video\plm_audio_decode`](../../docs/core_catalog/bindings/video.lm2#L3793)
 
   Декодируйте и верните один "frame" аудио и увеличьте внутреннее время на (PLM_AUDIO_SAMPLES_PER_FRAME/частота выборки) секунд. Возвращенный samples_t действителен до следующего вызова plm_audio_decode() или до уничтожения аудиодекодера.
@@ -1033,6 +1135,8 @@
   Источник: [pl_mpeg.h:803](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L803) · [pl_mpeg.h:808](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L808)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_95a5e52f740a3bf3).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_audio_decode](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L808)
 
 - [`video\plm_decode`](../../docs/core_catalog/bindings/video.lm2#L3446)
 
@@ -1050,6 +1154,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_aa7d79717a64849e).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_decode](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L422)
+
 - [`video\plm_decode_audio`](../../docs/core_catalog/bindings/video.lm2#L4043)
 
   Декодируйте и возвращайте один аудиокадр. Возвращает NULL, если ни один frame не может быть декодирован (либо из-за того, что источник закончился, либо из-за повреждения данных). Если вы хотите декодировать только аудио, вам следует отключить видео с помощью plm_set_video_enabled(). Возвращенный plm_samples_t действителен до следующего вызова plm_decode_audio() или до вызова plm_destroy().
@@ -1065,6 +1171,8 @@
   Источник: [pl_mpeg.h:434](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L434) · [pl_mpeg.h:440](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L440)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_1c6c3518f9407bc7).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_decode_audio](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L440)
 
 - [`video\plm_decode_video`](../../docs/core_catalog/bindings/video.lm2#L4031)
 
@@ -1082,6 +1190,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_f4c6954f369e424b).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_decode_video](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L431)
+
 - [`video\plm_demux_decode`](../../docs/core_catalog/bindings/video.lm2#L3903)
 
   Декодируйте и верните следующий packet. Возвращенный packet_t действителен до следующего вызова plm_demux_decode() или до уничтожения демультиплексора.
@@ -1097,6 +1207,8 @@
   Источник: [pl_mpeg.h:664](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L664) · [pl_mpeg.h:667](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L667)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_220995e7c0276685).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_demux_decode](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L667)
 
 - [`video\plm_demux_seek`](../../docs/core_catalog/bindings/video.lm2#L3335)
 
@@ -1114,6 +1226,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_90e1f437cf511582).
 
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_demux_seek](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L648)
+
 - [`video\plm_frame_to_abgr`](../../docs/core_catalog/bindings/video.lm2#L3383)
 
   **Форма вызова [`plm_frame_to_abgr`](../../docs/core_catalog/bindings/video.lm2#L3383):**
@@ -1127,6 +1241,8 @@
   Источник: [pl_mpeg.h:752](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L752)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_b1002f651a6d421f).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_frame_to_abgr](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L752)
 
 - [`video\plm_frame_to_argb`](../../docs/core_catalog/bindings/video.lm2#L3390)
 
@@ -1142,6 +1258,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_2855ef61a6a164ea).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_frame_to_argb](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L751)
+
 - [`video\plm_frame_to_bgr`](../../docs/core_catalog/bindings/video.lm2#L3397)
 
   **Форма вызова [`plm_frame_to_bgr`](../../docs/core_catalog/bindings/video.lm2#L3397):**
@@ -1156,6 +1274,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_69a55a427504b5d9).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_frame_to_bgr](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L748)
+
 - [`video\plm_frame_to_bgra`](../../docs/core_catalog/bindings/video.lm2#L3404)
 
   **Форма вызова [`plm_frame_to_bgra`](../../docs/core_catalog/bindings/video.lm2#L3404):**
@@ -1169,6 +1289,8 @@
   Источник: [pl_mpeg.h:750](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L750)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_5008a17da6722f8b).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_frame_to_bgra](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L750)
 
 - [`video\plm_frame_to_rgb`](../../docs/core_catalog/bindings/video.lm2#L3415)
 
@@ -1186,6 +1308,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_28c98a79871b5fe4).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_frame_to_rgb](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L747)
+
 - [`video\plm_frame_to_rgba`](../../docs/core_catalog/bindings/video.lm2#L3422)
 
   **Форма вызова [`plm_frame_to_rgba`](../../docs/core_catalog/bindings/video.lm2#L3422):**
@@ -1199,6 +1323,8 @@
   Источник: [pl_mpeg.h:749](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L749)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_1da46370362eaf4c).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_frame_to_rgba](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L749)
 
 - [`video\plm_get_framerate`](../../docs/core_catalog/bindings/video.lm2#L3943)
 
@@ -1216,6 +1342,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_e102b3d5fc5245b0).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_get_framerate](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L343)
+
 - [`video\plm_seek`](../../docs/core_catalog/bindings/video.lm2#L3464)
 
   Ищите указанное время, зажатое между 0 -- длительность. Это можно использовать только тогда, когда базовый plm_buffer доступен для поиска, то есть для файлов, фиксированных buffer memory или buffer _for_appending. Если seek_exact равен TRUE, будет выполнен поиск точного времени, в противном случае будет выполнен поиск последнего внутреннего frame непосредственно перед желаемым временем. Точный поиск может быть медленным, поскольку все frame до искомого должны быть декодированы поверх предыдущего внутреннего frame. Если поиск увенчается успехом, эта function вызовет video_decode_callback ровно один раз с целевым frame. Если звук включен, он также будет вызывать audio_decode_callback любое количество раз, пока audio_lead_time не будет удовлетворен. Возвращает TRUE, если поиск удался, или FALSE, если frame не найден.
@@ -1231,6 +1359,8 @@
   Источник: [pl_mpeg.h:443](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L443) · [pl_mpeg.h:456](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L456)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_f2ba0036b618aae1).
+
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_seek](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L456)
 
 - [`video\plm_seek_frame`](../../docs/core_catalog/bindings/video.lm2#L3479)
 
@@ -1248,6 +1378,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_14d9f1531c40c96c).
 
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_seek_frame](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L463)
+
 - [`video\plm_set_audio_decode_callback`](../../docs/core_catalog/bindings/video.lm2#L3532)
 
   Установите callback для декодированных аудиосэмплов, используемых с plm_decode(). Если callback не установлен, аудиоданные будут игнорироваться и не декодироваться. parameter *user будет передан в ваш callback.
@@ -1263,6 +1395,8 @@
   Источник: [pl_mpeg.h:410](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L410) · [pl_mpeg.h:414](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L414)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_977bdad319c83b6b).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_set_audio_decode_callback](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L414)
 
 - [`video\plm_set_video_decode_callback`](../../docs/core_catalog/bindings/video.lm2#L3547)
 
@@ -1280,6 +1414,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_f3f3fd7d4a3f17e4).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_set_video_decode_callback](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L407)
+
 - [`video\plm_video_decode`](../../docs/core_catalog/bindings/video.lm2#L4118)
 
   Декодируйте и верните один frame видео и увеличьте внутреннее время на 1/частоту frame в секундах. Возвращенный frame_t действителен до следующего вызова plm_video_decode() или до уничтожения видеодекодера.
@@ -1296,6 +1432,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_290974573333634c).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_video_decode](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L737)
+
 - [`video\plm_video_get_framerate`](../../docs/core_catalog/bindings/video.lm2#L4069)
 
   Получите частоту frame в frame в секунду.
@@ -1311,6 +1449,8 @@
   Источник: [pl_mpeg.h:692](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L692) · [pl_mpeg.h:694](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L694)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_750e93cb9e6d0a73).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_video_get_framerate](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L694)
 
 <a id="purpose-encoding"></a>
 ## Кодирование
@@ -1341,6 +1481,8 @@
   Источник: [minih264e.h:282](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L282) · [minih264e.h:291](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L291)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_minih264.ru.md#method-capi_dc0749b163baf200).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: minih264: H264E_encode](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L291)
 
 <a id="purpose-demux"></a>
 ## Потоки и контейнеры
@@ -1374,6 +1516,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_425f413b59555bf9).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 - [`video\h264bsdFlushBits`](../../docs/core_catalog/bindings/video.lm2#L1187)
 
   ------------------------------------------------------------------------------
@@ -1393,6 +1537,8 @@
   Источник: [h264bsd_stream.c:169](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_stream.c#L169) · [h264bsd_stream.h:63](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_stream.h#L63)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_8868a3288054e45a).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
 
 - [`video\h264bsdGetBits`](../../docs/core_catalog/bindings/video.lm2#L1196)
 
@@ -1414,6 +1560,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_d9def4e63af4b46b).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 - [`video\h264bsdIsByteAligned`](../../docs/core_catalog/bindings/video.lm2#L1905)
 
   ------------------------------------------------------------------------------
@@ -1434,6 +1582,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_9d64f73680fc2cfa).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 - [`video\h264bsdPredictSamples`](../../docs/core_catalog/bindings/video.lm2#L1313)
 
   ------------------------------------------------------------------------------
@@ -1449,6 +1599,8 @@
   Источник: [h264bsd_reconstruct.c:1793](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.c#L1793) · [h264bsd_reconstruct.h:52](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L52)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_e25035e4e205a74f).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdPredictSamples](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L52)
 
 - [`video\h264bsdShowBits32`](../../docs/core_catalog/bindings/video.lm2#L1916)
 
@@ -1470,6 +1622,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_8e743eec98933d86).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 - [`video\jo_write_mpeg`](../../docs/core_catalog/bindings/video.lm2#L2336)
 
   Чтобы получить для этого файл заголовка, либо вырежьте и вставьте заголовок, либо создайте jo_mpeg.h, #define JO_MPEG_HEADER_FILE_ONLY, а затем включите в него jo_mpeg.c.
@@ -1486,6 +1640,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_jo_mpeg.ru.md#method-capi_4b1df25f0240a045).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Исходники автора: jo_mpeg](https://www.jonolick.com/code.html)
+
 - [`video\nestegg_free_packet`](../../docs/core_catalog/bindings/video.lm2#L3080)
 
   Уничтожьте nestegg_packet и освободите связанную memory.
@@ -1501,6 +1657,8 @@
   Источник: [nestegg.h:421](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L421) · [nestegg.h:423](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L423)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_143237ad0fb250a4).
+
+  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: WebM](https://ru.wikipedia.org/wiki/WebM) · [Репозиторий: nestegg: nestegg_free_packet](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L423)
 
 - [`video\nestegg_packet_additional_data`](../../docs/core_catalog/bindings/video.lm2#L2642)
 
@@ -1521,6 +1679,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_9def6d9d2205e8dc).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebM](https://ru.wikipedia.org/wiki/WebM) · [Репозиторий: nestegg: nestegg_packet_additional_data](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L482)
+
 - [`video\nestegg_packet_count`](../../docs/core_catalog/bindings/video.lm2#L2581)
 
   Запрос количества фрагментов данных, содержащихся в `packet.`.
@@ -1539,6 +1699,8 @@
   Источник: [nestegg.h:454](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L454) · [nestegg.h:459](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L459)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_4c74fcf8cb812ce7).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebM](https://ru.wikipedia.org/wiki/WebM) · [Репозиторий: nestegg: nestegg_packet_count](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L459)
 
 - [`video\nestegg_packet_data`](../../docs/core_catalog/bindings/video.lm2#L2660)
 
@@ -1559,6 +1721,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_737b85f7fb38af76).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebM](https://ru.wikipedia.org/wiki/WebM) · [Репозиторий: nestegg: nestegg_packet_data](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L469)
+
 - [`video\nestegg_packet_discard_padding`](../../docs/core_catalog/bindings/video.lm2#L2539)
 
   Возвращает discard_padding для данного packet.
@@ -1578,6 +1742,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_d49d119ea0ff5c8e).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebM](https://ru.wikipedia.org/wiki/WebM) · [Репозиторий: nestegg: nestegg_packet_discard_padding](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L490)
+
 - [`video\nestegg_packet_duration`](../../docs/core_catalog/bindings/video.lm2#L2608)
 
   Запрос продолжительности в наносекундах `packet.`
@@ -1596,6 +1762,8 @@
   Источник: [nestegg.h:447](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L447) · [nestegg.h:452](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L452)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_78230c810cfe533b).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebM](https://ru.wikipedia.org/wiki/WebM) · [Репозиторий: nestegg: nestegg_packet_duration](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L452)
 
 - [`video\nestegg_packet_encryption`](../../docs/core_catalog/bindings/video.lm2#L3063)
 
@@ -1619,6 +1787,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_fb7e74564808676f).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebM](https://ru.wikipedia.org/wiki/WebM) · [Репозиторий: nestegg: nestegg_packet_encryption](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L504)
+
 - [`video\nestegg_packet_end_offset`](../../docs/core_catalog/bindings/video.lm2#L2554)
 
   Запросите позицию логического stream после того, как packet будет полностью прочитан. Для packet SimpleBlock это конец блока; для packet BlockGroup это конец всей группы, включая любые элементы BlockDuration, ReferenceBlock и BlockAdditions.
@@ -1637,6 +1807,8 @@
   Источник: [nestegg.h:538](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L538) · [nestegg.h:546](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L546)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_2a6d5f4302b3a832).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebM](https://ru.wikipedia.org/wiki/WebM) · [Репозиторий: nestegg: nestegg_packet_end_offset](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L546)
 
 - [`video\nestegg_packet_iv`](../../docs/core_catalog/bindings/video.lm2#L2508)
 
@@ -1657,6 +1829,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_c4695af0858ffc8b).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebM](https://ru.wikipedia.org/wiki/WebM) · [Репозиторий: nestegg: nestegg_packet_iv](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L515)
+
 - [`video\nestegg_packet_offsets`](../../docs/core_catalog/bindings/video.lm2#L2525)
 
   Запросите packet на наличие offset.
@@ -1675,6 +1849,8 @@
   Источник: [nestegg.h:518](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L518) · [nestegg.h:526](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L526)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_8d69ba33acb9ce16).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebM](https://ru.wikipedia.org/wiki/WebM) · [Репозиторий: nestegg: nestegg_packet_offsets](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L526)
 
 - [`video\nestegg_packet_reference_block`](../../docs/core_catalog/bindings/video.lm2#L2567)
 
@@ -1695,6 +1871,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_423ff4390deb92b0).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebM](https://ru.wikipedia.org/wiki/WebM) · [Репозиторий: nestegg: nestegg_packet_reference_block](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L535)
+
 - [`video\nestegg_packet_track`](../../docs/core_catalog/bindings/video.lm2#L2594)
 
   Запросить трек-номер `packet.`
@@ -1713,6 +1891,8 @@
   Источник: [nestegg.h:433](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L433) · [nestegg.h:438](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L438)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_e53b4d7e411647eb).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebM](https://ru.wikipedia.org/wiki/WebM) · [Репозиторий: nestegg: nestegg_packet_track](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L438)
 
 - [`video\nestegg_packet_tstamp`](../../docs/core_catalog/bindings/video.lm2#L2621)
 
@@ -1733,6 +1913,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_7340c45ae49c9152).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebM](https://ru.wikipedia.org/wiki/WebM) · [Репозиторий: nestegg: nestegg_packet_tstamp](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L445)
+
 - [`video\nestegg_read_last_packet`](../../docs/core_catalog/bindings/video.lm2#L2869)
 
   Прочитайте последний packet трека, не затрагивая текущее состояние parser.
@@ -1751,6 +1933,8 @@
   Источник: [nestegg.h:403](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L403) · [nestegg.h:409](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L409)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_84009f994768b882).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebM](https://ru.wikipedia.org/wiki/WebM) · [Репозиторий: nestegg: nestegg_read_last_packet](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L409)
 
 - [`video\nestegg_read_packet`](../../docs/core_catalog/bindings/video.lm2#L2676)
 
@@ -1772,6 +1956,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_18b563ab2e1eae7f).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebM](https://ru.wikipedia.org/wiki/WebM) · [Репозиторий: nestegg: nestegg_read_packet](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L401)
+
 - [`video\nestegg_track_audio_params`](../../docs/core_catalog/bindings/video.lm2#L2837)
 
   Запросите parameter звука, указанные в `track.`.
@@ -1790,6 +1976,8 @@
   Источник: [nestegg.h:345](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L345) · [nestegg.h:351](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L351)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_0d9c77ab854a72e4).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebM](https://ru.wikipedia.org/wiki/WebM) · [Репозиторий: nestegg: nestegg_track_audio_params](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L351)
 
 - [`video\nestegg_track_codec_data`](../../docs/core_catalog/bindings/video.lm2#L2940)
 
@@ -1810,6 +1998,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_0026c79e2638eb9e).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebM](https://ru.wikipedia.org/wiki/WebM) · [Репозиторий: nestegg: nestegg_track_codec_data](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L333)
+
 - [`video\nestegg_track_codec_data_count`](../../docs/core_catalog/bindings/video.lm2#L2886)
 
   Запросите количество фрагментов инициализации кодека для `track.`. Каждый фрагмент данных должен быть передан function инициализации кодека в возвращенном порядке.
@@ -1828,6 +2018,8 @@
   Источник: [nestegg.h:312](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L312) · [nestegg.h:320](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L320)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_671b2b4e6b37e393).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebM](https://ru.wikipedia.org/wiki/WebM) · [Репозиторий: nestegg: nestegg_track_codec_data_count](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L320)
 
 - [`video\nestegg_track_codec_id`](../../docs/core_catalog/bindings/video.lm2#L2747)
 
@@ -1853,6 +2045,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_78dc994acee1cd41).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebM](https://ru.wikipedia.org/wiki/WebM) · [Репозиторий: nestegg: nestegg_track_codec_id](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L310)
+
 - [`video\nestegg_track_content_enc_key_id`](../../docs/core_catalog/bindings/video.lm2#L2799)
 
   Запрос ContentEncKeyId для `track.`. Возвращает ошибку, если трек не зашифрован или не распознан.
@@ -1871,6 +2065,8 @@
   Источник: [nestegg.h:363](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L363) · [nestegg.h:372](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L372)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_539a23147bacaa97).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebM](https://ru.wikipedia.org/wiki/WebM) · [Репозиторий: nestegg: nestegg_track_content_enc_key_id](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L372)
 
 - [`video\nestegg_track_count`](../../docs/core_catalog/bindings/video.lm2#L2690)
 
@@ -1891,6 +2087,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_733291c55bf38748).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebM](https://ru.wikipedia.org/wiki/WebM) · [Репозиторий: nestegg: nestegg_track_count](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L256)
+
 - [`video\nestegg_track_default_duration`](../../docs/core_catalog/bindings/video.lm2#L2903)
 
   Запросите длительность frame по умолчанию для `track.`. Для видеодорожки это обычно обратная частота frame видео.
@@ -1909,6 +2107,8 @@
   Источник: [nestegg.h:376](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L376) · [nestegg.h:383](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L383)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_7822adac378c2a23).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebM](https://ru.wikipedia.org/wiki/WebM) · [Репозиторий: nestegg: nestegg_track_default_duration](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L383)
 
 - [`video\nestegg_track_encoding`](../../docs/core_catalog/bindings/video.lm2#L2756)
 
@@ -1929,6 +2129,8 @@
   Источник: [nestegg.h:354](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L354) · [nestegg.h:361](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L361)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_2841089fd82ca616).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebM](https://ru.wikipedia.org/wiki/WebM) · [Репозиторий: nestegg: nestegg_track_encoding](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L361)
 
 - [`video\nestegg_track_type`](../../docs/core_catalog/bindings/video.lm2#L2765)
 
@@ -1951,6 +2153,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_8c60cd4a03dcbfe9).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebM](https://ru.wikipedia.org/wiki/WebM) · [Репозиторий: nestegg: nestegg_track_type](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L298)
+
 - [`video\nestegg_track_video_params`](../../docs/core_catalog/bindings/video.lm2#L2853)
 
   Запросите parameter видео, указанные `track.`.
@@ -1970,6 +2174,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_086d87a73a2b1579).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebM](https://ru.wikipedia.org/wiki/WebM) · [Репозиторий: nestegg: nestegg_track_video_params](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L342)
+
 - [`video\plm_audio_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L3245)
 
   ---------------------------------------------------------------------------- plm_audio public API Декодирование MPEG-1 Audio Layer II ("mp2") данных в необработанные образцы
@@ -1985,6 +2191,8 @@
   Источник: [pl_mpeg.h:755](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L755) · [pl_mpeg.h:762](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L762)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_069b75a031c88c74).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_audio_create_with_buffer](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L762)
 
 - [`video\plm_audio_destroy`](../../docs/core_catalog/bindings/video.lm2#L3802)
 
@@ -2002,6 +2210,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_053deaeba3faa106).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_audio_destroy](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L767)
+
 - [`video\plm_audio_get_samplerate`](../../docs/core_catalog/bindings/video.lm2#L3769)
 
   Получите частоту дискретизации в выборках в секунду.
@@ -2017,6 +2227,8 @@
   Источник: [pl_mpeg.h:776](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L776) · [pl_mpeg.h:778](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L778)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_11ef164780a01045).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_audio_get_samplerate](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L778)
 
 - [`video\plm_audio_get_time`](../../docs/core_catalog/bindings/video.lm2#L3759)
 
@@ -2034,6 +2246,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_cb99f7a37620782f).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_audio_get_time](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L783)
+
 - [`video\plm_audio_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3775)
 
   Узнайте, закончился ли файл. Это будет очищено при перемотке назад.
@@ -2049,6 +2263,8 @@
   Источник: [pl_mpeg.h:798](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L798) · [pl_mpeg.h:800](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L800)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_a3e0510b7b0e4cde).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_audio_has_ended](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L800)
 
 - [`video\plm_audio_has_header`](../../docs/core_catalog/bindings/video.lm2#L3781)
 
@@ -2066,6 +2282,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_a3277ed03bad6044).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_audio_has_header](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L773)
+
 - [`video\plm_audio_rewind`](../../docs/core_catalog/bindings/video.lm2#L3808)
 
   Перемотка внутреннего buffer. См. plm_buffer_rewind().
@@ -2081,6 +2299,8 @@
   Источник: [pl_mpeg.h:793](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L793) · [pl_mpeg.h:795](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L795)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_10533d82417182c9).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_audio_rewind](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L795)
 
 - [`video\plm_audio_set_time`](../../docs/core_catalog/bindings/video.lm2#L3231)
 
@@ -2098,6 +2318,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_0fa71fd8d5709c4d).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_audio_set_time](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L790)
+
 - [`video\plm_buffer_create_for_appending`](../../docs/core_catalog/bindings/video.lm2#L4157)
 
   Создайте пустой buffer с начальной емкостью. buffer будет расти по мере необходимости. Декодированные данные *не* будут отброшены. Это можно использовать при загрузке файла по сети без необходимости регулирования загрузки. Это также позволяет осуществлять поиск по уже загруженным данным.
@@ -2114,6 +2336,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_a447e25b0efec4e4).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_buffer_create_for_appending](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L527)
+
 - [`video\plm_buffer_create_with_callbacks`](../../docs/core_catalog/bindings/video.lm2#L3191)
 
   **Форма вызова [`plm_buffer_create_with_callbacks`](../../docs/core_catalog/bindings/video.lm2#L3191):**
@@ -2127,6 +2351,8 @@
   Источник: [pl_mpeg.h:499](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L499)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_1976bae8d7aa807b).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_buffer_create_with_callbacks](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L499)
 
 - [`video\plm_buffer_create_with_capacity`](../../docs/core_catalog/bindings/video.lm2#L4145)
 
@@ -2144,6 +2370,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_dd657ffc66c42088).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_buffer_create_with_capacity](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L519)
+
 - [`video\plm_buffer_create_with_file`](../../docs/core_catalog/bindings/video.lm2#L3205)
 
   Создайте instance buffer с file handle. Передайте TRUE в close_when_done, чтобы позволить plmpeg вызывать fclose() для handle при вызове plm_destroy().
@@ -2159,6 +2387,8 @@
   Источник: [pl_mpeg.h:486](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L486) · [pl_mpeg.h:489](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L489)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_b246fecd1b92d4d0).
+
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_buffer_create_with_file](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L489)
 
 - [`video\plm_buffer_create_with_filename`](../../docs/core_catalog/bindings/video.lm2#L3163)
 
@@ -2176,6 +2406,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_ad3db3ce5a92323d).
 
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_buffer_create_with_filename](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L483)
+
 - [`video\plm_buffer_create_with_memory`](../../docs/core_catalog/bindings/video.lm2#L3605)
 
   Создайте instance buffer с pointer на memory в качестве источника. Предполагается, что весь файл находится в memory. byte не копируются. Передайте 1 в free_when_done, чтобы позволить plmpeg вызывать free() по pointer при вызове plm_destroy().
@@ -2191,6 +2423,8 @@
   Источник: [pl_mpeg.h:508](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L508) · [pl_mpeg.h:513](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L513)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_d6c4353762a6f289).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_buffer_create_with_memory](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L513)
 
 - [`video\plm_buffer_destroy`](../../docs/core_catalog/bindings/video.lm2#L3845)
 
@@ -2208,6 +2442,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_50787de5dbd19a09).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_buffer_destroy](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L532)
+
 - [`video\plm_buffer_get_remaining`](../../docs/core_catalog/bindings/video.lm2#L3829)
 
   Получите количество оставшихся (пока непрочитанных) byte в buffer. Это может быть полезно для ограничения записи.
@@ -2223,6 +2459,8 @@
   Источник: [pl_mpeg.h:569](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L569) · [pl_mpeg.h:572](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L572)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_c159a44fbad96ea6).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_buffer_get_remaining](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L572)
 
 - [`video\plm_buffer_get_size`](../../docs/core_catalog/bindings/video.lm2#L3836)
 
@@ -2240,6 +2478,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_01d9d42dce989a2a).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_buffer_get_size](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L566)
+
 - [`video\plm_buffer_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3819)
 
   Узнайте, находится ли позиция чтения buffer в конце и больше не ожидается данных.
@@ -2255,6 +2495,8 @@
   Источник: [pl_mpeg.h:575](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L575) · [pl_mpeg.h:578](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L578)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_bdce68cb95f8b864).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_buffer_has_ended](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L578)
 
 - [`video\plm_buffer_rewind`](../../docs/core_catalog/bindings/video.lm2#L3852)
 
@@ -2272,6 +2514,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_7979f7ce9b96548a).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_buffer_rewind](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L560)
+
 - [`video\plm_buffer_set_load_callback`](../../docs/core_catalog/bindings/video.lm2#L3298)
 
   Установите callback, который вызывается всякий раз, когда buffer требуется больше данных.
@@ -2287,6 +2531,8 @@
   Источник: [pl_mpeg.h:552](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L552) · [pl_mpeg.h:554](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L554)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_f09a8dfede7ffa01).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_buffer_set_load_callback](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L554)
 
 - [`video\plm_buffer_signal_end`](../../docs/core_catalog/bindings/video.lm2#L3860)
 
@@ -2304,6 +2550,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_2c9400114d09370b).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_buffer_signal_end](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L549)
+
 - [`video\plm_buffer_write`](../../docs/core_catalog/bindings/video.lm2#L3315)
 
   Скопируйте данные в buffer. Если записываемые данные превышают доступное пространство, buffer будет realloc() с большей емкостью. Возвращает количество записанных byte. Длина всегда будет такой же, как переданная, за исключением случаев, когда был создан buffer _with_memory(), для которого _write() запрещен.
@@ -2319,6 +2567,8 @@
   Источник: [pl_mpeg.h:535](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L535) · [pl_mpeg.h:541](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L541)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_a488ad56c0c1531f).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_buffer_write](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L541)
 
 - [`video\plm_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L3271)
 
@@ -2336,6 +2586,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_2c17d8d8fba73a68).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_create_with_buffer](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L291)
+
 - [`video\plm_create_with_file`](../../docs/core_catalog/bindings/video.lm2#L3218)
 
   Создайте instance plmpeg с file handle. Передайте TRUE в close_when_done, чтобы позволить plmpeg вызывать fclose() для handle при вызове plm_destroy().
@@ -2351,6 +2603,8 @@
   Источник: [pl_mpeg.h:271](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L271) · [pl_mpeg.h:274](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L274)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_4040ce82df5de804).
+
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_create_with_file](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L274)
 
 - [`video\plm_create_with_filename`](../../docs/core_catalog/bindings/video.lm2#L3173)
 
@@ -2368,6 +2622,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_182ac8f25fea5e32).
 
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_create_with_filename](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L268)
+
 - [`video\plm_create_with_memory`](../../docs/core_catalog/bindings/video.lm2#L3618)
 
   **Форма вызова [`plm_create_with_memory`](../../docs/core_catalog/bindings/video.lm2#L3618):**
@@ -2381,6 +2637,8 @@
   Источник: [pl_mpeg.h:284](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L284)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_f42e08836ef9cf52).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_create_with_memory](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L284)
 
 - [`video\plm_demux_create`](../../docs/core_catalog/bindings/video.lm2#L3258)
 
@@ -2398,6 +2656,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_f5a8a67966f42592).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_demux_create](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L600)
+
 - [`video\plm_demux_destroy`](../../docs/core_catalog/bindings/video.lm2#L3912)
 
   Уничтожьте демультиплексор и освободите все данные.
@@ -2413,6 +2673,8 @@
   Источник: [pl_mpeg.h:603](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L603) · [pl_mpeg.h:605](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L605)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_d008ad1c504102dc).
+
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_demux_destroy](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L605)
 
 - [`video\plm_demux_get_duration`](../../docs/core_catalog/bindings/video.lm2#L3349)
 
@@ -2430,6 +2692,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_31e779aa19ca91b9).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_demux_get_duration](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L661)
+
 - [`video\plm_demux_get_num_audio_streams`](../../docs/core_catalog/bindings/video.lm2#L3872)
 
   Возвращает количество audio stream, найденных в системном заголовке. Будет предпринята попытка прочитать системный заголовок, если он еще не присутствует.
@@ -2445,6 +2709,8 @@
   Источник: [pl_mpeg.h:626](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L626) · [pl_mpeg.h:629](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L629)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_7c60ca4ad735e4e9).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_demux_get_num_audio_streams](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L629)
 
 - [`video\plm_demux_get_num_video_streams`](../../docs/core_catalog/bindings/video.lm2#L3879)
 
@@ -2462,6 +2728,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_1a5a933363b88348).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_demux_get_num_video_streams](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L623)
+
 - [`video\plm_demux_get_start_time`](../../docs/core_catalog/bindings/video.lm2#L3357)
 
   Получите PTS первого packet этого type. Возвращает PLM_PACKET_INVALID_TS, если packet этого type не найден.
@@ -2477,6 +2745,8 @@
   Источник: [pl_mpeg.h:651](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L651) · [pl_mpeg.h:654](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L654)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_0daf4d70df4f7909).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_demux_get_start_time](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L654)
 
 - [`video\plm_demux_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3885)
 
@@ -2494,6 +2764,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_9c16ce7d8175f533).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_demux_has_ended](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L639)
+
 - [`video\plm_demux_has_headers`](../../docs/core_catalog/bindings/video.lm2#L3892)
 
   Возвращает TRUE/FALSE , были ли найдены заголовки пакета и системы. Будет предпринята попытка прочитать заголовки, если их еще нет.
@@ -2509,6 +2781,8 @@
   Источник: [pl_mpeg.h:608](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L608) · [pl_mpeg.h:611](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L611)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_0532dca61ee4c304).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_demux_has_headers](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L611)
 
 - [`video\plm_demux_probe`](../../docs/core_catalog/bindings/video.lm2#L3370)
 
@@ -2526,6 +2800,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_967b052762243906).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_demux_probe](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L617)
+
 - [`video\plm_demux_rewind`](../../docs/core_catalog/bindings/video.lm2#L3918)
 
   Перемотка внутреннего buffer. См. plm_buffer_rewind().
@@ -2541,6 +2817,8 @@
   Источник: [pl_mpeg.h:632](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L632) · [pl_mpeg.h:634](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L634)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_0aa69290c982a0b9).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_demux_rewind](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L634)
 
 - [`video\plm_destroy`](../../docs/core_catalog/bindings/video.lm2#L4052)
 
@@ -2558,6 +2836,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_6922b3d0e9e7665f).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_destroy](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L296)
+
 - [`video\plm_get_audio_enabled`](../../docs/core_catalog/bindings/video.lm2#L3964)
 
   Получите или установите, включено ли декодирование звука. По умолчанию TRUE.
@@ -2573,6 +2853,8 @@
   Источник: [pl_mpeg.h:346](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L346) · [pl_mpeg.h:348](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L348)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_86e01681d18ff23f).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_get_audio_enabled](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L348)
 
 - [`video\plm_get_audio_lead_time`](../../docs/core_catalog/bindings/video.lm2#L3931)
 
@@ -2590,6 +2872,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_d1cacc8d060b0758).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_get_audio_lead_time](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L372)
+
 - [`video\plm_get_duration`](../../docs/core_catalog/bindings/video.lm2#L3937)
 
   Получите продолжительность видео основного источника в секундах.
@@ -2606,6 +2890,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_aee552ab05c45083).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_get_duration](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L383)
+
 - [`video\plm_get_height`](../../docs/core_catalog/bindings/video.lm2#L3969)
 
   **Форма вызова [`plm_get_height`](../../docs/core_catalog/bindings/video.lm2#L3969):**
@@ -2619,6 +2905,8 @@
   Источник: [pl_mpeg.h:337](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L337)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_28bb0608cd62b4c5).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_get_height](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L337)
 
 - [`video\plm_get_loop`](../../docs/core_catalog/bindings/video.lm2#L3975)
 
@@ -2636,6 +2924,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_86da7d4d60042602).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_get_loop](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L393)
+
 - [`video\plm_get_num_audio_streams`](../../docs/core_catalog/bindings/video.lm2#L3981)
 
   Получите количество audio stream (0--4)  указано в шапке системы.
@@ -2651,6 +2941,8 @@
   Источник: [pl_mpeg.h:352](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L352) · [pl_mpeg.h:354](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L354)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_860b1a429f673c19).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_get_num_audio_streams](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L354)
 
 - [`video\plm_get_num_video_streams`](../../docs/core_catalog/bindings/video.lm2#L3987)
 
@@ -2668,6 +2960,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_ffb63fc99d8ef8fa).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_get_num_video_streams](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L331)
+
 - [`video\plm_get_pixel_aspect_ratio`](../../docs/core_catalog/bindings/video.lm2#L3948)
 
   **Форма вызова [`plm_get_pixel_aspect_ratio`](../../docs/core_catalog/bindings/video.lm2#L3948):**
@@ -2681,6 +2975,8 @@
   Источник: [pl_mpeg.h:338](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L338)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_90f78347d7f64958).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_get_pixel_aspect_ratio](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L338)
 
 - [`video\plm_get_samplerate`](../../docs/core_catalog/bindings/video.lm2#L3993)
 
@@ -2698,6 +2994,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_785bb36ad875df54).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_get_samplerate](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L364)
+
 - [`video\plm_get_time`](../../docs/core_catalog/bindings/video.lm2#L3954)
 
   Получите текущее внутреннее время в секундах.
@@ -2713,6 +3011,8 @@
   Источник: [pl_mpeg.h:376](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L376) · [pl_mpeg.h:378](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L378)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_872744fe18a24380).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_get_time](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L378)
 
 - [`video\plm_get_video_enabled`](../../docs/core_catalog/bindings/video.lm2#L3999)
 
@@ -2730,6 +3030,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_f52200e7db50ceb2).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_get_video_enabled](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L325)
+
 - [`video\plm_get_width`](../../docs/core_catalog/bindings/video.lm2#L4005)
 
   Получите ширину/высоту отображения видеопотока.
@@ -2745,6 +3047,8 @@
   Источник: [pl_mpeg.h:334](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L334) · [pl_mpeg.h:336](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L336)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_8f743c3fad5bb492).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_get_width](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L336)
 
 - [`video\plm_has_ended`](../../docs/core_catalog/bindings/video.lm2#L4011)
 
@@ -2762,6 +3066,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_e77be6bab6615cb1).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_has_ended](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L400)
+
 - [`video\plm_has_headers`](../../docs/core_catalog/bindings/video.lm2#L4019)
 
   Узнайте, есть ли у нас заголовки для всех доступных stream, и мы можем сообщить количество видео/audio stream, размеры видео, частоту кадров и частоту дискретизации звука. Это возвращает FALSE, если файл не является файлом MPEG-PS  или — если файл не используется в качестве источника — когда доступно недостаточно данных.
@@ -2777,6 +3083,8 @@
   Источник: [pl_mpeg.h:299](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L299) · [pl_mpeg.h:305](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L305)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_c1b3a46a4f36eec3).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_has_headers](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L305)
 
 - [`video\plm_probe`](../../docs/core_catalog/bindings/video.lm2#L3563)
 
@@ -2794,6 +3102,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_7bc68a7c90d49306).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_probe](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L320)
+
 - [`video\plm_rewind`](../../docs/core_catalog/bindings/video.lm2#L4058)
 
   Перемотать все buffer обратно в начало.
@@ -2810,6 +3120,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_f1c5281c45eeb337).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_rewind](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L388)
+
 - [`video\plm_set_audio_enabled`](../../docs/core_catalog/bindings/video.lm2#L3490)
 
   **Форма вызова [`plm_set_audio_enabled`](../../docs/core_catalog/bindings/video.lm2#L3490):**
@@ -2824,6 +3136,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_1c202554890cedfe).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_set_audio_enabled](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L349)
+
 - [`video\plm_set_audio_lead_time`](../../docs/core_catalog/bindings/video.lm2#L3433)
 
   **Форма вызова [`plm_set_audio_lead_time`](../../docs/core_catalog/bindings/video.lm2#L3433):**
@@ -2837,6 +3151,8 @@
   Источник: [pl_mpeg.h:373](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L373)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_e2adb93da36f5a9c).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_set_audio_lead_time](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L373)
 
 - [`video\plm_set_audio_stream`](../../docs/core_catalog/bindings/video.lm2#L3517)
 
@@ -2854,6 +3170,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_863a59573d2ce816).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_set_audio_stream](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L359)
+
 - [`video\plm_set_loop`](../../docs/core_catalog/bindings/video.lm2#L3506)
 
   **Форма вызова [`plm_set_loop`](../../docs/core_catalog/bindings/video.lm2#L3506):**
@@ -2868,6 +3186,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_6244fb58bb4df129).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_set_loop](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L394)
+
 - [`video\plm_set_video_enabled`](../../docs/core_catalog/bindings/video.lm2#L3496)
 
   **Форма вызова [`plm_set_video_enabled`](../../docs/core_catalog/bindings/video.lm2#L3496):**
@@ -2881,6 +3201,8 @@
   Источник: [pl_mpeg.h:326](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L326)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_ae210cf1c115cc84).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_set_video_enabled](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L326)
 
 - [`video\plm_video_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L3284)
 
@@ -2898,6 +3220,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_f49d2556caf8a110).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_video_create_with_buffer](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L678)
+
 - [`video\plm_video_destroy`](../../docs/core_catalog/bindings/video.lm2#L4127)
 
   Уничтожьте видеодекодер и освободите все данные.
@@ -2914,6 +3238,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_82a6cf1cf026f9fe).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_video_destroy](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L683)
+
 - [`video\plm_video_get_height`](../../docs/core_catalog/bindings/video.lm2#L4089)
 
   **Форма вызова [`plm_video_get_height`](../../docs/core_catalog/bindings/video.lm2#L4089):**
@@ -2928,6 +3254,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_5b181c63126b1116).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_video_get_height](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L701)
+
 - [`video\plm_video_get_pixel_aspect_ratio`](../../docs/core_catalog/bindings/video.lm2#L4074)
 
   **Форма вызова [`plm_video_get_pixel_aspect_ratio`](../../docs/core_catalog/bindings/video.lm2#L4074):**
@@ -2941,6 +3269,8 @@
   Источник: [pl_mpeg.h:695](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L695)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_11c894d27c3636c3).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_video_get_pixel_aspect_ratio](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L695)
 
 - [`video\plm_video_get_time`](../../docs/core_catalog/bindings/video.lm2#L4080)
 
@@ -2958,6 +3288,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_c368a65c09b02a93).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_video_get_time](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L713)
+
 - [`video\plm_video_get_width`](../../docs/core_catalog/bindings/video.lm2#L4095)
 
   Получите ширину/высоту дисплея.
@@ -2973,6 +3305,8 @@
   Источник: [pl_mpeg.h:698](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L698) · [pl_mpeg.h:700](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L700)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_5e7281fc5dd157e1).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_video_get_width](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L700)
 
 - [`video\plm_video_has_ended`](../../docs/core_catalog/bindings/video.lm2#L4101)
 
@@ -2990,6 +3324,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_dd869313f41fc605).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_video_has_ended](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L730)
+
 - [`video\plm_video_has_header`](../../docs/core_catalog/bindings/video.lm2#L4107)
 
   Узнайте, был ли найден заголовок последовательности, и мы сможем точно сообщить о размерах и частоте кадров.
@@ -3005,6 +3341,8 @@
   Источник: [pl_mpeg.h:686](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L686) · [pl_mpeg.h:689](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L689)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_2ce0c28e8a03479c).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_video_has_header](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L689)
 
 - [`video\plm_video_rewind`](../../docs/core_catalog/bindings/video.lm2#L4133)
 
@@ -3022,6 +3360,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_42fd88dd5c232240).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_video_rewind](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L725)
+
 - [`video\plm_video_set_no_delay`](../../docs/core_catalog/bindings/video.lm2#L3589)
 
   Установите режим "no delay". Если этот параметр включен, декодер предполагает, что видео *не* содержит B-frame. Это полезно для уменьшения задержки при потоковой передаче. По умолчанию — FALSE.
@@ -3038,6 +3378,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_ef8a04937f5a9069).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_video_set_no_delay](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L708)
+
 - [`video\plm_video_set_time`](../../docs/core_catalog/bindings/video.lm2#L3576)
 
   Установите текущее внутреннее время в секундах. Это полезно только в том случае, если вы манипулируете базовым видеобуфером и хотите установить правильные timestamp.
@@ -3053,6 +3395,8 @@
   Источник: [pl_mpeg.h:716](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L716) · [pl_mpeg.h:720](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L720)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_pl_mpeg.ru.md#method-capi_564dbdba3f98aa0b).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Репозиторий: pl_mpeg: plm_video_set_time](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L720)
 
 <a id="example-capi_4b1df25f0240a045"></a>
 ### Шаблон вызова: `video\jo_write_mpeg`
@@ -3160,6 +3504,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_e6da36f56a9a2c5a).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebM](https://ru.wikipedia.org/wiki/WebM) · [Репозиторий: nestegg: nestegg_read_reset](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L390)
+
 <a id="purpose-configuration"></a>
 ## Контексты и параметры
 
@@ -3193,6 +3539,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_minih264.ru.md#method-capi_2f2d699135e1cf63).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: minih264: H264E_init](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L277)
+
 - [`video\H264E_set_vbv_state`](../../docs/core_catalog/bindings/video.lm2#L2405)
 
   Это function "hack" для установки внутреннего состояния управления скоростью. Обратите внимание, что кодер позволяет приложению полностью игнорировать управление скоростью, поэтому эту function следует использовать только ленивым программистам, которые просто хотят изменить размер VBV, не реализуя пользовательское управление скоростью.
@@ -3208,6 +3556,8 @@ Examples:
   Источник: [minih264e.h:300](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L300) · [minih264e.h:308](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L308)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_minih264.ru.md#method-capi_27a199f78f570bbc).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: minih264: H264E_set_vbv_state](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L308)
 
 - [`video\H264E_sizeof`](../../docs/core_catalog/bindings/video.lm2#L2460)
 
@@ -3242,6 +3592,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_minih264.ru.md#method-capi_456860c95259f83f).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: minih264: H264E_sizeof](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L264)
+
 - [`video\abs`](../../docs/core_catalog/bindings/video.lm2#L96)
 
   **Форма вызова [`abs`](../../docs/core_catalog/bindings/video.lm2#L96):**
@@ -3256,6 +3608,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_964cfbb9c1c94a4c).
 
+  **По теме:** [DevDocs: abs (связанная операция C)](https://devdocs.io/c/numeric/math/abs) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 - [`video\clip`](../../docs/core_catalog/bindings/video.lm2#L109)
 
   **Форма вызова [`clip`](../../docs/core_catalog/bindings/video.lm2#L109):**
@@ -3269,6 +3623,8 @@ Examples:
   Источник: [h264bsd_util.h:179](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_util.h#L179)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_cd69c1cba3d2e1c3).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
 
 - [`video\h264bsdActivateParamSets`](../../docs/core_catalog/bindings/video.lm2#L838)
 
@@ -3290,6 +3646,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_30389ad9f77b4304).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 - [`video\h264bsdCheckAccessUnitBoundary`](../../docs/core_catalog/bindings/video.lm2#L928)
 
   ------------------------------------------------------------------------------
@@ -3309,6 +3667,8 @@ Examples:
   Источник: [h264bsd_storage.c:591](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.c#L591) · [h264bsd_storage.h:168](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.h#L168)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_579f9a88f15a1e05).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
 
 - [`video\h264bsdCheckDeltaPicOrderCnt`](../../docs/core_catalog/bindings/video.lm2#L1017)
 
@@ -3330,6 +3690,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_0db8ed298694531d).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 - [`video\h264bsdCheckDeltaPicOrderCntBottom`](../../docs/core_catalog/bindings/video.lm2#L977)
 
   ------------------------------------------------------------------------------
@@ -3349,6 +3711,8 @@ Examples:
   Источник: [h264bsd_slice_header.c:1027](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.c#L1027) · [h264bsd_slice_header.h:160](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.h#L160)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_1174148e5fbc6891).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
 
 - [`video\h264bsdCheckIdrPicId`](../../docs/core_catalog/bindings/video.lm2#L1215)
 
@@ -3370,6 +3734,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_6db9ea50442da3cf).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 - [`video\h264bsdCheckPicOrderCntLsb`](../../docs/core_catalog/bindings/video.lm2#L996)
 
   ------------------------------------------------------------------------------
@@ -3389,6 +3755,8 @@ Examples:
   Источник: [h264bsd_slice_header.c:927](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.c#L927) · [h264bsd_slice_header.h:154](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.h#L154)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_e9dd66b725dd4ab7).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
 
 - [`video\h264bsdCheckPpsId`](../../docs/core_catalog/bindings/video.lm2#L1110)
 
@@ -3410,6 +3778,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_cf139f0a061b16fd).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 - [`video\h264bsdCheckPriorPicsFlag`](../../docs/core_catalog/bindings/video.lm2#L1251)
 
   lint -e715 отключить информацию о lint nalUnitType не упоминается
@@ -3425,6 +3795,8 @@ Examples:
   Источник: [h264bsd_slice_header.c:1399](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.c#L1399) · [h264bsd_slice_header.h:180](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.h#L180)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_fefd7a42662d0e33).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
 
 - [`video\h264bsdCheckRedundantPicCnt`](../../docs/core_catalog/bindings/video.lm2#L1038)
 
@@ -3446,6 +3818,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_7b562c93a5e8138e).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 - [`video\h264bsdClearMbLayer`](../../docs/core_catalog/bindings/video.lm2#L433)
 
   **Форма вызова [`h264bsdClearMbLayer`](../../docs/core_catalog/bindings/video.lm2#L433):**
@@ -3459,6 +3833,8 @@ Examples:
   Источник: [h264bsd_macroblock_layer.h:208](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.h#L208)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_6088d056e53aaeea).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
 
 - [`video\h264bsdCompareSeqParamSets`](../../docs/core_catalog/bindings/video.lm2#L1784)
 
@@ -3475,6 +3851,8 @@ Examples:
   Источник: [h264bsd_seq_param_set.c:492](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_seq_param_set.c#L492) · [h264bsd_seq_param_set.h:84](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_seq_param_set.h#L84)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_6bc174804c2ab2a4).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
 
 - [`video\h264bsdComputeSliceGroupMap`](../../docs/core_catalog/bindings/video.lm2#L820)
 
@@ -3496,6 +3874,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_c7d4a661db36e98d).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 - [`video\h264bsdConceal`](../../docs/core_catalog/bindings/video.lm2#L635)
 
   ------------------------------------------------------------------------------
@@ -3515,6 +3895,8 @@ Examples:
   Источник: [h264bsd_conceal.c:61](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_conceal.c#L61) · [h264bsd_conceal.h:52](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_conceal.h#L52)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_01075c0dd3ed3069).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
 
 - [`video\h264bsdCountLeadingZeros`](../../docs/core_catalog/bindings/video.lm2#L2088)
 
@@ -3536,6 +3918,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_d95083c99fbd0633).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 - [`video\h264bsdFillBlock`](../../docs/core_catalog/bindings/video.lm2#L1457)
 
   ------------------------------------------------------------------------------
@@ -3551,6 +3935,8 @@ Examples:
   Источник: [h264bsd_reconstruct.c:2222](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.c#L2222) · [h264bsd_reconstruct.h:72](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L72)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_7a04e6c7054e3e58).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdFillBlock](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L72)
 
 - [`video\h264bsdFillRow7`](../../docs/core_catalog/bindings/video.lm2#L1331)
 
@@ -3568,6 +3954,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_69a14b56f2011420).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdFillRow7](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L203)
+
 - [`video\h264bsdFlushDpb`](../../docs/core_catalog/bindings/video.lm2#L1743)
 
   ------------------------------------------------------------------------------
@@ -3584,6 +3972,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_acc63da2101fb572).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdFlushDpb](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L145)
+
 - [`video\h264bsdFreeDpb`](../../docs/core_catalog/bindings/video.lm2#L1749)
 
   ------------------------------------------------------------------------------
@@ -3599,6 +3989,8 @@ Examples:
   Источник: [h264bsd_dpb.c:1515](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.c#L1515) · [h264bsd_dpb.h:147](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L147)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_6c972a1f804afe88).
+
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdFreeDpb](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L147)
 
 - [`video\h264bsdGetNeighbourMb`](../../docs/core_catalog/bindings/video.lm2#L448)
 
@@ -3620,6 +4012,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_fdbe85514e459fad).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 - [`video\h264bsdGetNeighbourPels`](../../docs/core_catalog/bindings/video.lm2#L391)
 
   ------------------------------------------------------------------------------
@@ -3635,6 +4029,8 @@ Examples:
   Источник: [h264bsd_intra_prediction.c:535](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_intra_prediction.c#L535) · [h264bsd_intra_prediction.h:64](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_intra_prediction.h#L64)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_687c36def289e346).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
 
 - [`video\h264bsdGetRefPicData`](../../docs/core_catalog/bindings/video.lm2#L257)
 
@@ -3656,6 +4052,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_dfcb44ba833de815).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdGetRefPicData](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L122)
+
 - [`video\h264bsdInitDpb`](../../docs/core_catalog/bindings/video.lm2#L300)
 
   ------------------------------------------------------------------------------
@@ -3675,6 +4073,8 @@ Examples:
   Источник: [h264bsd_dpb.c:951](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.c#L951) · [h264bsd_dpb.h:102](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L102)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_ad7b814ea506c5d5).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdInitDpb](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L102)
 
 - [`video\h264bsdInitMbNeighbours`](../../docs/core_catalog/bindings/video.lm2#L601)
 
@@ -3696,6 +4096,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_22238c7504f53c6d).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 - [`video\h264bsdInitRefPicList`](../../docs/core_catalog/bindings/video.lm2#L1756)
 
   ------------------------------------------------------------------------------
@@ -3715,6 +4117,8 @@ Examples:
   Источник: [h264bsd_dpb.c:1084](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.c#L1084) · [h264bsd_dpb.h:118](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L118)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_72a3187b4728ae36).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdInitRefPicList](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L118)
 
 - [`video\h264bsdInitStorage`](../../docs/core_catalog/bindings/video.lm2#L1878)
 
@@ -3736,6 +4140,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_43ea02b036cd194e).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 - [`video\h264bsdInterPrediction`](../../docs/core_catalog/bindings/video.lm2#L471)
 
   ------------------------------------------------------------------------------
@@ -3756,6 +4162,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_28e37bd1f0987b97).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 - [`video\h264bsdInterpolateChromaHor`](../../docs/core_catalog/bindings/video.lm2#L1407)
 
   ------------------------------------------------------------------------------
@@ -3771,6 +4179,8 @@ Examples:
   Источник: [h264bsd_reconstruct.c:86](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.c#L86) · [h264bsd_reconstruct.h:83](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L83)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_292820b9aef5ab22).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdInterpolateChromaHor](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L83)
 
 - [`video\h264bsdInterpolateChromaHorVer`](../../docs/core_catalog/bindings/video.lm2#L1583)
 
@@ -3788,6 +4198,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_8a07b90eb85010f2).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdInterpolateChromaHorVer](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L105)
+
 - [`video\h264bsdInterpolateChromaVer`](../../docs/core_catalog/bindings/video.lm2#L1432)
 
   ------------------------------------------------------------------------------
@@ -3803,6 +4215,8 @@ Examples:
   Источник: [h264bsd_reconstruct.c:193](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.c#L193) · [h264bsd_reconstruct.h:94](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L94)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_abc96977cdd27008).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdInterpolateChromaVer](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L94)
 
 - [`video\h264bsdInterpolateHorHalf`](../../docs/core_catalog/bindings/video.lm2#L1355)
 
@@ -3820,6 +4234,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_329ffed4f5c73b8b).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdInterpolateHorHalf](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L138)
+
 - [`video\h264bsdInterpolateHorQuarter`](../../docs/core_catalog/bindings/video.lm2#L1481)
 
   **Форма вызова [`h264bsdInterpolateHorQuarter`](../../docs/core_catalog/bindings/video.lm2#L1481):**
@@ -3834,6 +4250,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_df782ee064db3416).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdInterpolateHorQuarter](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L148)
+
 - [`video\h264bsdInterpolateHorVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1518)
 
   **Форма вызова [`h264bsdInterpolateHorVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1518):**
@@ -3847,6 +4265,8 @@ Examples:
   Источник: [h264bsd_reconstruct.h:159](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L159)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_c8d1cabd6db659b9).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdInterpolateHorVerQuarter](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L159)
 
 - [`video\h264bsdInterpolateMidHalf`](../../docs/core_catalog/bindings/video.lm2#L1368)
 
@@ -3864,6 +4284,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_20e234fad4438fd9).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdInterpolateMidHalf](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L170)
+
 - [`video\h264bsdInterpolateMidHorQuarter`](../../docs/core_catalog/bindings/video.lm2#L1494)
 
   **Форма вызова [`h264bsdInterpolateMidHorQuarter`](../../docs/core_catalog/bindings/video.lm2#L1494):**
@@ -3878,6 +4300,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_cfa505135aa089d3).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdInterpolateMidHorQuarter](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L191)
+
 - [`video\h264bsdInterpolateMidVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1542)
 
   **Форма вызова [`h264bsdInterpolateMidVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1542):**
@@ -3891,6 +4315,8 @@ Examples:
   Источник: [h264bsd_reconstruct.h:180](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L180)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_17d2cec8eb918880).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdInterpolateMidVerQuarter](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L180)
 
 - [`video\h264bsdInterpolateVerHalf`](../../docs/core_catalog/bindings/video.lm2#L1381)
 
@@ -3908,6 +4334,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_b712f13b26b16e2b).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdInterpolateVerHalf](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L117)
+
 - [`video\h264bsdInterpolateVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1555)
 
   **Форма вызова [`h264bsdInterpolateVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1555):**
@@ -3921,6 +4349,8 @@ Examples:
   Источник: [h264bsd_reconstruct.h:127](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_ef7fc9fd00a72f6b).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdInterpolateVerQuarter](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L127)
 
 - [`video\h264bsdIntra16x16Prediction`](../../docs/core_catalog/bindings/video.lm2#L542)
 
@@ -3938,6 +4368,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_446275260a8f3a01).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 - [`video\h264bsdIntra4x4Prediction`](../../docs/core_catalog/bindings/video.lm2#L586)
 
   ------------------------------------------------------------------------------
@@ -3954,6 +4386,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_3ba0fd1fdcdb8fbf).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 - [`video\h264bsdIntraChromaPrediction`](../../docs/core_catalog/bindings/video.lm2#L565)
 
   ------------------------------------------------------------------------------
@@ -3969,6 +4403,8 @@ Examples:
   Источник: [h264bsd_intra_prediction.c:835](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_intra_prediction.c#L835) · [h264bsd_intra_prediction.h:61](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_intra_prediction.h#L61)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_4b894d0350c67b9c).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
 
 - [`video\h264bsdIntraPrediction`](../../docs/core_catalog/bindings/video.lm2#L521)
 
@@ -3990,6 +4426,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_d905bc8433842a0e).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 - [`video\h264bsdIsNeighbourAvailable`](../../docs/core_catalog/bindings/video.lm2#L1771)
 
   ------------------------------------------------------------------------------
@@ -4009,6 +4447,8 @@ Examples:
   Источник: [h264bsd_neighbour.c:348](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_neighbour.c#L348) · [h264bsd_neighbour.h:71](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_neighbour.h#L71)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_4ca6aeee957e07bd).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
 
 - [`video\h264bsdMarkDecRefPic`](../../docs/core_catalog/bindings/video.lm2#L223)
 
@@ -4030,6 +4470,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_d0a5348bd356ca82).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdMarkDecRefPic](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L130)
+
 - [`video\h264bsdMarkSliceCorrupted`](../../docs/core_catalog/bindings/video.lm2#L795)
 
   ------------------------------------------------------------------------------
@@ -4050,6 +4492,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_4def623b1bb73491).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 - [`video\h264bsdMbPartPredMode`](../../docs/core_catalog/bindings/video.lm2#L180)
 
   ------------------------------------------------------------------------------
@@ -4065,6 +4509,8 @@ Examples:
   Источник: [h264bsd_macroblock_layer.c:245](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.c#L245) · [h264bsd_macroblock_layer.h:206](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.h#L206)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_a460881b55ccd7a0).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
 
 - [`video\h264bsdMoreRbspData`](../../docs/core_catalog/bindings/video.lm2#L1928)
 
@@ -4086,6 +4532,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_2e010c3bc7e85ca7).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 - [`video\h264bsdNeighbour4x4BlockA`](../../docs/core_catalog/bindings/video.lm2#L2050)
 
   ------------------------------------------------------------------------------
@@ -4105,6 +4553,8 @@ Examples:
   Источник: [h264bsd_neighbour.c:224](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_neighbour.c#L224) · [h264bsd_neighbour.h:73](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_neighbour.h#L73)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_7077fa7d821a036d).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
 
 - [`video\h264bsdNeighbour4x4BlockB`](../../docs/core_catalog/bindings/video.lm2#L2058)
 
@@ -4126,6 +4576,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_441e5a3b61c0859f).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 - [`video\h264bsdNeighbour4x4BlockC`](../../docs/core_catalog/bindings/video.lm2#L2066)
 
   ------------------------------------------------------------------------------
@@ -4145,6 +4597,8 @@ Examples:
   Источник: [h264bsd_neighbour.c:286](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_neighbour.c#L286) · [h264bsd_neighbour.h:75](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_neighbour.h#L75)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_da7708e07403da08).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
 
 - [`video\h264bsdNeighbour4x4BlockD`](../../docs/core_catalog/bindings/video.lm2#L2074)
 
@@ -4166,6 +4620,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_7d5e1c50547e4214).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 - [`video\h264bsdNextMbAddress`](../../docs/core_catalog/bindings/video.lm2#L1287)
 
   ------------------------------------------------------------------------------
@@ -4186,6 +4642,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_5126d8296006af97).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 - [`video\h264bsdNumMbPart`](../../docs/core_catalog/bindings/video.lm2#L190)
 
   ------------------------------------------------------------------------------
@@ -4201,6 +4659,8 @@ Examples:
   Источник: [h264bsd_macroblock_layer.c:273](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.c#L273) · [h264bsd_macroblock_layer.h:195](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.h#L195)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_8c122af9a1d95035).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
 
 - [`video\h264bsdNumSubMbPart`](../../docs/core_catalog/bindings/video.lm2#L2027)
 
@@ -4218,6 +4678,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_4d9d9dcc53e87aab).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 - [`video\h264bsdPredModeIntra16x16`](../../docs/core_catalog/bindings/video.lm2#L196)
 
   ------------------------------------------------------------------------------
@@ -4233,6 +4695,8 @@ Examples:
   Источник: [h264bsd_macroblock_layer.c:910](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.c#L910) · [h264bsd_macroblock_layer.h:204](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.h#L204)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_dc0ed52d2cdfae7c).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
 
 - [`video\h264bsdProcessBlock`](../../docs/core_catalog/bindings/video.lm2#L351)
 
@@ -4254,6 +4718,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_7601d609de7ec625).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 - [`video\h264bsdProcessChromaDc`](../../docs/core_catalog/bindings/video.lm2#L324)
 
   ------------------------------------------------------------------------------
@@ -4273,6 +4739,8 @@ Examples:
   Источник: [h264bsd_transform.c:340](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_transform.c#L340) · [h264bsd_transform.h:52](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_transform.h#L52)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_3d41c472e7d9f2f5).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
 
 - [`video\h264bsdProcessLumaDc`](../../docs/core_catalog/bindings/video.lm2#L332)
 
@@ -4294,6 +4762,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_c41a555846e8967f).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 - [`video\h264bsdRbspTrailingBits`](../../docs/core_catalog/bindings/video.lm2#L1936)
 
   ------------------------------------------------------------------------------
@@ -4313,6 +4783,8 @@ Examples:
   Источник: [h264bsd_util.c:102](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_util.c#L102) · [h264bsd_util.h:170](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_util.h#L170)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_caa7d5da9a81d948).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
 
 - [`video\h264bsdReorderRefPicList`](../../docs/core_catalog/bindings/video.lm2#L242)
 
@@ -4334,6 +4806,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_72f3c6d65475bb8e).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdReorderRefPicList](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L124)
+
 - [`video\h264bsdResetDpb`](../../docs/core_catalog/bindings/video.lm2#L311)
 
   ------------------------------------------------------------------------------
@@ -4349,6 +4823,8 @@ Examples:
   Источник: [h264bsd_dpb.c:1048](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.c#L1048) · [h264bsd_dpb.h:110](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L110)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_c1d16e32da79d3d5).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdResetDpb](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L110)
 
 - [`video\h264bsdResetStorage`](../../docs/core_catalog/bindings/video.lm2#L1885)
 
@@ -4370,6 +4846,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_6045a21513f85652).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 - [`video\h264bsdStorePicParamSet`](../../docs/core_catalog/bindings/video.lm2#L650)
 
   ------------------------------------------------------------------------------
@@ -4389,6 +4867,8 @@ Examples:
   Источник: [h264bsd_storage.c:188](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.c#L188) · [h264bsd_storage.h:163](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.h#L163)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_4c539e78770fd624).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
 
 - [`video\h264bsdStoreSeqParamSet`](../../docs/core_catalog/bindings/video.lm2#L665)
 
@@ -4410,6 +4890,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_09fdf163378b50fa).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 - [`video\h264bsdSubMbPartMode`](../../docs/core_catalog/bindings/video.lm2#L2017)
 
   ------------------------------------------------------------------------------
@@ -4425,6 +4907,8 @@ Examples:
   Источник: [h264bsd_macroblock_layer.c:1424](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.c#L1424) · [h264bsd_macroblock_layer.h:198](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.h#L198)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_e48290d94100ed56).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
 
 - [`video\h264bsdValidParamSets`](../../docs/core_catalog/bindings/video.lm2#L1847)
 
@@ -4442,6 +4926,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_h264bsd.ru.md#method-capi_88a711d626c8030a).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 - [`video\nestegg_destroy`](../../docs/core_catalog/bindings/video.lm2#L3047)
 
   Уничтожьте context гнезда и освободите связанную memory.
@@ -4457,6 +4943,8 @@ Examples:
   Источник: [nestegg.h:231](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L231) · [nestegg.h:233](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L233)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_bf627c39be5dfc64).
+
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: WebM](https://ru.wikipedia.org/wiki/WebM) · [Репозиторий: nestegg: nestegg_destroy](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L233)
 
 - [`video\nestegg_duration`](../../docs/core_catalog/bindings/video.lm2#L2704)
 
@@ -4477,6 +4965,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_bf4e76c6c116bd73).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebM](https://ru.wikipedia.org/wiki/WebM) · [Репозиторий: nestegg: nestegg_duration](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L240)
+
 - [`video\nestegg_get_cue_point`](../../docs/core_catalog/bindings/video.lm2#L2821)
 
   Запросите начальное и конечное offset для определенного кластера.
@@ -4495,6 +4985,8 @@ Examples:
   Источник: [nestegg.h:258](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L258) · [nestegg.h:268](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L268)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_9d7e3bfa6b458193).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebM](https://ru.wikipedia.org/wiki/WebM) · [Репозиторий: nestegg: nestegg_get_cue_point](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L268)
 
 - [`video\nestegg_has_cues`](../../docs/core_catalog/bindings/video.lm2#L3031)
 
@@ -4515,6 +5007,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_17acc50677033048).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebM](https://ru.wikipedia.org/wiki/WebM) · [Репозиторий: nestegg: nestegg_has_cues](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L552)
+
 - [`video\nestegg_init`](../../docs/core_catalog/bindings/video.lm2#L2959)
 
   Инициализируйте context Nesteg. Во время инициализации анализатор будет считывать в stream обработки все элементы до тех пор, пока не будет достигнут первый блок мультимедиа. На этом этапе все метаданные трека обработаны.
@@ -4533,6 +5027,8 @@ Examples:
   Источник: [nestegg.h:220](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L220) · [nestegg.h:229](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L229)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_e5ab1d9446f52ebb).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebM](https://ru.wikipedia.org/wiki/WebM) · [Репозиторий: nestegg: nestegg_init](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L229)
 
 - [`video\nestegg_sniff_mkv`](../../docs/core_catalog/bindings/video.lm2#L2483)
 
@@ -4553,6 +5049,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_66f52b7e9b1664f1).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebM](https://ru.wikipedia.org/wiki/WebM) · [Репозиторий: nestegg: nestegg_sniff_mkv](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L566)
+
 - [`video\nestegg_sniff_webm`](../../docs/core_catalog/bindings/video.lm2#L2491)
 
   Попробуйте определить, похож ли buffer на начало файла WebM.
@@ -4572,6 +5070,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_10edd758cdb5fa82).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebM](https://ru.wikipedia.org/wiki/WebM) · [Репозиторий: nestegg: nestegg_sniff_webm](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L559)
+
 - [`video\nestegg_tstamp_scale`](../../docs/core_catalog/bindings/video.lm2#L2731)
 
   Запросите масштаб tstamp медиапотока в наносекундах.
@@ -4590,6 +5090,8 @@ Examples:
   Источник: [nestegg.h:242](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L242) · [nestegg.h:249](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L249)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_nestegg.ru.md#method-capi_e8192bcbe59db5ff).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebM](https://ru.wikipedia.org/wiki/WebM) · [Репозиторий: nestegg: nestegg_tstamp_scale](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L249)
 
 <a id="example-capi_456860c95259f83f"></a>
 ### Шаблон вызова: `video\H264E_sizeof`

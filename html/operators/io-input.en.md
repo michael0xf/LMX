@@ -53,6 +53,8 @@ Window selects the window whose unfinished IME composition is cleared.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6dbbc8528d27c9c3).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_ClearComposition](https://wiki.libsdl.org/SDL3/SDL_ClearComposition) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 ### Device identity and properties
 
 Names, identifiers and properties help select a device and inspect its characteristics.
@@ -78,6 +80,8 @@ Name is the textual key name for GetKeyFromName; key is an SDL_Keycode for the r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_eb789bddde65498a).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetKeyFromName](https://wiki.libsdl.org/SDL3/SDL_GetKeyFromName) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetKeyName`](../../docs/core_catalog/bindings/io.lm2#L975)
 
   Get a human-readable name for a key.
@@ -95,6 +99,8 @@ Name is the textual key name for GetKeyFromName; key is an SDL_Keycode for the r
   Source: [SDL_keyboard.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L322) · [SDL_keyboard.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L340)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4e0b7d6bcd10dce3).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetKeyName](https://wiki.libsdl.org/SDL3/SDL_GetKeyName) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 ### Keys and text input
 
@@ -126,6 +132,8 @@ Key codes and text input have separate representations; use the form matching th
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7ac0a8507096d5ca).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetKeyFromScancode](https://wiki.libsdl.org/SDL3/SDL_GetKeyFromScancode) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetKeyboardFocus`](../../docs/core_catalog/bindings/io.lm2#L2794)
 
   Query the window which currently has keyboard focus.
@@ -143,6 +151,8 @@ Key codes and text input have separate representations; use the form matching th
   Source: [SDL_keyboard.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L117) · [SDL_keyboard.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L126)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_72b07aac0378632b).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Computer keyboard](https://en.wikipedia.org/wiki/Computer_keyboard) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetKeyboardFocus](https://wiki.libsdl.org/SDL3/SDL_GetKeyboardFocus) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\GetKeyboardNameForID`](../../docs/core_catalog/bindings/io.lm2#L953)
 
@@ -163,6 +173,8 @@ Key codes and text input have separate representations; use the form matching th
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_360fe4cc7c93bdcc).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Computer keyboard](https://en.wikipedia.org/wiki/Computer_keyboard) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetKeyboardNameForID](https://wiki.libsdl.org/SDL3/SDL_GetKeyboardNameForID) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetKeyboardState`](../../docs/core_catalog/bindings/io.lm2#L3588)
 
   Get a snapshot of the current state of the keyboard.
@@ -180,6 +192,8 @@ Key codes and text input have separate representations; use the form matching th
   Source: [SDL_keyboard.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L128) · [SDL_keyboard.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L166)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d8358dbf09a9888e).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Computer keyboard](https://en.wikipedia.org/wiki/Computer_keyboard) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetKeyboardState](https://wiki.libsdl.org/SDL3/SDL_GetKeyboardState) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\GetKeyboards`](../../docs/core_catalog/bindings/io.lm2#L3541)
 
@@ -201,6 +215,8 @@ Key codes and text input have separate representations; use the form matching th
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_df4ba46500c736ab).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Computer keyboard](https://en.wikipedia.org/wiki/Computer_keyboard) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetKeyboards](https://wiki.libsdl.org/SDL3/SDL_GetKeyboards) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetScancodeFromKey`](../../docs/core_catalog/bindings/io.lm2#L1614)
 
   Get the scancode corresponding to the given key code according to the current keyboard layout.
@@ -218,6 +234,8 @@ Key codes and text input have separate representations; use the form matching th
   Source: [SDL_keyboard.h:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L240) · [SDL_keyboard.h:259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L259)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a6f244090084ffa0).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetScancodeFromKey](https://wiki.libsdl.org/SDL3/SDL_GetScancodeFromKey) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\GetScancodeFromName`](../../docs/core_catalog/bindings/io.lm2#L1427)
 
@@ -238,6 +256,8 @@ Key codes and text input have separate representations; use the form matching th
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6431c9f46da24435).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetScancodeFromName](https://wiki.libsdl.org/SDL3/SDL_GetScancodeFromName) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetScancodeName`](../../docs/core_catalog/bindings/io.lm2#L1123)
 
   Get a human-readable name for a scancode.
@@ -256,6 +276,8 @@ Key codes and text input have separate representations; use the form matching th
   Source: [SDL_keyboard.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L279) · [SDL_keyboard.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L303)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c9505d0cd4f11c22).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetScancodeName](https://wiki.libsdl.org/SDL3/SDL_GetScancodeName) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\GetTextInputArea`](../../docs/core_catalog/bindings/io.lm2#L2574)
 
@@ -276,6 +298,8 @@ Key codes and text input have separate representations; use the form matching th
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_840d8d2c71697fc3).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetTextInputArea](https://wiki.libsdl.org/SDL3/SDL_GetTextInputArea) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\HasKeyboard`](../../docs/core_catalog/bindings/io.lm2#L2708)
 
   Return whether a keyboard is currently connected.
@@ -293,6 +317,8 @@ Key codes and text input have separate representations; use the form matching th
   Source: [SDL_keyboard.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L64) · [SDL_keyboard.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L75)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7f7a1620a0dc5748).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Computer keyboard](https://en.wikipedia.org/wiki/Computer_keyboard) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_HasKeyboard](https://wiki.libsdl.org/SDL3/SDL_HasKeyboard) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\HasScreenKeyboardSupport`](../../docs/core_catalog/bindings/io.lm2#L2722)
 
@@ -313,6 +339,8 @@ Key codes and text input have separate representations; use the form matching th
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7072fcd51df93aaa).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Computer keyboard](https://en.wikipedia.org/wiki/Computer_keyboard) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_HasScreenKeyboardSupport](https://wiki.libsdl.org/SDL3/SDL_HasScreenKeyboardSupport) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\ResetKeyboard`](../../docs/core_catalog/bindings/io.lm2#L2821)
 
   Clear the state of the keyboard.
@@ -328,6 +356,8 @@ Key codes and text input have separate representations; use the form matching th
   Source: [SDL_keyboard.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L168) · [SDL_keyboard.h:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L179)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c77a6b81ccfa87d2).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Computer keyboard](https://en.wikipedia.org/wiki/Computer_keyboard) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_ResetKeyboard](https://wiki.libsdl.org/SDL3/SDL_ResetKeyboard) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\ScreenKeyboardShown`](../../docs/core_catalog/bindings/io.lm2#L3417)
 
@@ -346,6 +376,8 @@ Key codes and text input have separate representations; use the form matching th
   Source: [SDL_keyboard.h:595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L595) · [SDL_keyboard.h:607](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L607)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c0ecf0161fe6a269).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Computer keyboard](https://en.wikipedia.org/wiki/Computer_keyboard) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_ScreenKeyboardShown](https://wiki.libsdl.org/SDL3/SDL_ScreenKeyboardShown) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\SetScancodeName`](../../docs/core_catalog/bindings/io.lm2#L1660)
 
@@ -366,6 +398,8 @@ Key codes and text input have separate representations; use the form matching th
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3a09aeab3a81af3c).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetScancodeName](https://wiki.libsdl.org/SDL3/SDL_SetScancodeName) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\SetTextInputArea`](../../docs/core_catalog/bindings/io.lm2#L2591)
 
   Set the area used to type Unicode text input.
@@ -384,6 +418,8 @@ Key codes and text input have separate representations; use the form matching th
   Source: [SDL_keyboard.h:536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L536) · [SDL_keyboard.h:557](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L557)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9c8d853dc1163a97).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetTextInputArea](https://wiki.libsdl.org/SDL3/SDL_SetTextInputArea) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\StartTextInput`](../../docs/core_catalog/bindings/io.lm2#L3424)
 
@@ -404,6 +440,8 @@ Key codes and text input have separate representations; use the form matching th
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5bf5495e7317546e).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_StartTextInput](https://wiki.libsdl.org/SDL3/SDL_StartTextInput) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\StartTextInputWithProperties`](../../docs/core_catalog/bindings/io.lm2#L2530)
 
   Start accepting Unicode text input events in a window, with properties describing the input.
@@ -422,6 +460,8 @@ Key codes and text input have separate representations; use the form matching th
   Source: [SDL_keyboard.h:430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L430) · [SDL_keyboard.h:480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L480)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_918091dbb44f9e57).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_StartTextInputWithProperties](https://wiki.libsdl.org/SDL3/SDL_StartTextInputWithProperties) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\StopTextInput`](../../docs/core_catalog/bindings/io.lm2#L3431)
 
@@ -442,6 +482,8 @@ Key codes and text input have separate representations; use the form matching th
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ff9db53d69aa1e94).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_StopTextInput](https://wiki.libsdl.org/SDL3/SDL_StopTextInput) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\TextInputActive`](../../docs/core_catalog/bindings/io.lm2#L3438)
 
   Check whether or not Unicode text input events are enabled for a window.
@@ -459,6 +501,8 @@ Key codes and text input have separate representations; use the form matching th
   Source: [SDL_keyboard.h:488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L488) · [SDL_keyboard.h:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L500)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bd121a7dbc5c20a7).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_TextInputActive](https://wiki.libsdl.org/SDL3/SDL_TextInputActive) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 ### State and parameter queries
 
@@ -484,6 +528,8 @@ No arguments. Returns the current SDL_Keymod keyboard-modifier mask.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c4dd0821b877ea31).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetModState](https://wiki.libsdl.org/SDL3/SDL_GetModState) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 ### Settings and callbacks
 
 Settings control subsequent work; a callback connects an event to an application handler.
@@ -505,6 +551,8 @@ Modstate is the new SDL_Keymod mask to store as current modifier state.
   Source: [SDL_keyboard.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L195) · [SDL_keyboard.h:214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L214)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ae0437e300527836).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetModState](https://wiki.libsdl.org/SDL3/SDL_SetModState) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 <a id="purpose-mouse"></a>
 ## Mouse and cursor
@@ -541,6 +589,8 @@ ShowCursor/HideCursor change visibility without arguments; CursorVisible and Has
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f5b64df7b2c0c91f).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Computer mouse](https://en.wikipedia.org/wiki/Computer_mouse) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_CaptureMouse](https://wiki.libsdl.org/SDL3/SDL_CaptureMouse) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\CursorVisible`](../../docs/core_catalog/bindings/io.lm2#L2680)
 
   Return whether the cursor is currently being shown.
@@ -560,6 +610,8 @@ ShowCursor/HideCursor change visibility without arguments; CursorVisible and Has
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_97116dbd30d7627b).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_CursorVisible](https://wiki.libsdl.org/SDL3/SDL_CursorVisible) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\HasMouse`](../../docs/core_catalog/bindings/io.lm2#L2715)
 
   Return whether a mouse is currently connected.
@@ -577,6 +629,8 @@ ShowCursor/HideCursor change visibility without arguments; CursorVisible and Has
   Source: [SDL_mouse.h:215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L215) · [SDL_mouse.h:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L226)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5bff44e04e67d691).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Computer mouse](https://en.wikipedia.org/wiki/Computer_mouse) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_HasMouse](https://wiki.libsdl.org/SDL3/SDL_HasMouse) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\HideCursor`](../../docs/core_catalog/bindings/io.lm2#L2729)
 
@@ -597,6 +651,8 @@ ShowCursor/HideCursor change visibility without arguments; CursorVisible and Has
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_51f0ab7c36d43939).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_HideCursor](https://wiki.libsdl.org/SDL3/SDL_HideCursor) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\ShowCursor`](../../docs/core_catalog/bindings/io.lm2#L2757)
 
   Show the cursor.
@@ -615,6 +671,8 @@ ShowCursor/HideCursor change visibility without arguments; CursorVisible and Has
   Source: [SDL_mouse.h:762](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L762) · [SDL_mouse.h:775](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L775)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6fe18f9ca4658dcf).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_ShowCursor](https://wiki.libsdl.org/SDL3/SDL_ShowCursor) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\WarpMouseGlobal`](../../docs/core_catalog/bindings/io.lm2#L1477)
 
@@ -635,6 +693,8 @@ ShowCursor/HideCursor change visibility without arguments; CursorVisible and Has
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c8ed05408431e634).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Computer mouse](https://en.wikipedia.org/wiki/Computer_mouse) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_WarpMouseGlobal](https://wiki.libsdl.org/SDL3/SDL_WarpMouseGlobal) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\WarpMouseInWindow`](../../docs/core_catalog/bindings/io.lm2#L2544)
 
   Move the mouse cursor to the given position within the window.
@@ -650,6 +710,8 @@ ShowCursor/HideCursor change visibility without arguments; CursorVisible and Has
   Source: [SDL_mouse.h:384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L384) · [SDL_mouse.h:405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L405)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a101f5e59286f219).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_WarpMouseInWindow](https://wiki.libsdl.org/SDL3/SDL_WarpMouseInWindow) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 ### State preparation and reset
 
@@ -681,6 +743,8 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cbc68503925a1364).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_CreateAnimatedCursor](https://wiki.libsdl.org/SDL3/SDL_CreateAnimatedCursor) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\CreateColorCursor`](../../docs/core_catalog/bindings/io.lm2#L2516)
 
   Create a color cursor.
@@ -699,6 +763,8 @@ Creation and initialization prepare working state; reset returns it to the start
   Source: [SDL_mouse.h:590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L590) · [SDL_mouse.h:622](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L622)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6af18f3e93d96b93).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_CreateColorCursor](https://wiki.libsdl.org/SDL3/SDL_CreateColorCursor) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\CreateCursor`](../../docs/core_catalog/bindings/io.lm2#L2632)
 
@@ -719,6 +785,8 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9745ec2ea8f15b9a).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_CreateCursor](https://wiki.libsdl.org/SDL3/SDL_CreateCursor) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\CreateSystemCursor`](../../docs/core_catalog/bindings/io.lm2#L1165)
 
   Create a system cursor.
@@ -737,6 +805,8 @@ Creation and initialization prepare working state; reset returns it to the start
   Source: [SDL_mouse.h:677](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L677) · [SDL_mouse.h:690](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L690)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_969d47d23db58ec1).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_CreateSystemCursor](https://wiki.libsdl.org/SDL3/SDL_CreateSystemCursor) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 ### Completion and release
 
@@ -759,6 +829,8 @@ Cursor is the created SDL cursor to release.
   Source: [SDL_mouse.h:743](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L743) · [SDL_mouse.h:760](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L760)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e61edc4629b4fbe4).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_DestroyCursor](https://wiki.libsdl.org/SDL3/SDL_DestroyCursor) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 ### State and parameter queries
 
@@ -790,6 +862,8 @@ GetCursor/GetDefaultCursor/GetMouseFocus take no arguments and return the curren
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f524abb6fc123315).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetCursor](https://wiki.libsdl.org/SDL3/SDL_GetCursor) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetDefaultCursor`](../../docs/core_catalog/bindings/io.lm2#L2774)
 
   Get the default cursor.
@@ -809,6 +883,8 @@ GetCursor/GetDefaultCursor/GetMouseFocus take no arguments and return the curren
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_541dcd8c2b6b9899).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetDefaultCursor](https://wiki.libsdl.org/SDL3/SDL_GetDefaultCursor) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetGlobalMouseState`](../../docs/core_catalog/bindings/io.lm2#L3478)
 
   Query the platform for the asynchronous mouse button state and the desktop-relative platform-cursor position.
@@ -827,6 +903,8 @@ GetCursor/GetDefaultCursor/GetMouseFocus take no arguments and return the curren
   Source: [SDL_mouse.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L312) · [SDL_mouse.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L347)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b3ba5e3dcfcea516).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Computer mouse](https://en.wikipedia.org/wiki/Computer_mouse) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetGlobalMouseState](https://wiki.libsdl.org/SDL3/SDL_GetGlobalMouseState) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\GetMice`](../../docs/core_catalog/bindings/io.lm2#L3553)
 
@@ -848,6 +926,8 @@ GetCursor/GetDefaultCursor/GetMouseFocus take no arguments and return the curren
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9af0af1e71b0efb3).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetMice](https://wiki.libsdl.org/SDL3/SDL_GetMice) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetMouseFocus`](../../docs/core_catalog/bindings/io.lm2#L2801)
 
   Get the window which currently has mouse focus.
@@ -865,6 +945,8 @@ GetCursor/GetDefaultCursor/GetMouseFocus take no arguments and return the curren
   Source: [SDL_mouse.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L268) · [SDL_mouse.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L277)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_17e6fd41e3e61288).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Computer mouse](https://en.wikipedia.org/wiki/Computer_mouse) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetMouseFocus](https://wiki.libsdl.org/SDL3/SDL_GetMouseFocus) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\GetMouseState`](../../docs/core_catalog/bindings/io.lm2#L3488)
 
@@ -885,6 +967,8 @@ GetCursor/GetDefaultCursor/GetMouseFocus take no arguments and return the curren
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5860432ed39cff35).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Computer mouse](https://en.wikipedia.org/wiki/Computer_mouse) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetMouseState](https://wiki.libsdl.org/SDL3/SDL_GetMouseState) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetRelativeMouseState`](../../docs/core_catalog/bindings/io.lm2#L3496)
 
   Query SDL's cache for the synchronous mouse button state and accumulated mouse delta since last call.
@@ -904,6 +988,8 @@ GetCursor/GetDefaultCursor/GetMouseFocus take no arguments and return the curren
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4287e808bf873bf0).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Computer mouse](https://en.wikipedia.org/wiki/Computer_mouse) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetRelativeMouseState](https://wiki.libsdl.org/SDL3/SDL_GetRelativeMouseState) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetWindowRelativeMouseMode`](../../docs/core_catalog/bindings/io.lm2#L3410)
 
   Query whether relative mouse mode is enabled for a window.
@@ -921,6 +1007,8 @@ GetCursor/GetDefaultCursor/GetMouseFocus take no arguments and return the curren
   Source: [SDL_mouse.h:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L478) · [SDL_mouse.h:490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L490)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ea8cb65139f5e9b1).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowRelativeMouseMode](https://wiki.libsdl.org/SDL3/SDL_GetWindowRelativeMouseMode) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 ### Device identity and properties
 
@@ -947,6 +1035,8 @@ Instance_id is the SDL_MouseID of the mouse whose name is requested.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3f79a00a7a5e2320).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Computer mouse](https://en.wikipedia.org/wiki/Computer_mouse) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetMouseNameForID](https://wiki.libsdl.org/SDL3/SDL_GetMouseNameForID) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 ### Effects and indicators
 
 The device receives vibration, haptic-effect or light-indicator settings.
@@ -971,6 +1061,8 @@ No arguments. IsMouseHaptic checks haptic support; OpenHapticFromMouse opens the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cdba7ce382addab6).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Computer mouse](https://en.wikipedia.org/wiki/Computer_mouse) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_IsMouseHaptic](https://wiki.libsdl.org/SDL3/SDL_IsMouseHaptic) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\OpenHapticFromMouse`](../../docs/core_catalog/bindings/io.lm2#L2784)
 
   Try to open a haptic device from the current mouse.
@@ -989,6 +1081,8 @@ No arguments. IsMouseHaptic checks haptic support; OpenHapticFromMouse opens the
   Source: [SDL_haptic.h:1067](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1067) · [SDL_haptic.h:1078](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1078)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bb0ae4a57a276b22).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Computer mouse](https://en.wikipedia.org/wiki/Computer_mouse) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_OpenHapticFromMouse](https://wiki.libsdl.org/SDL3/SDL_OpenHapticFromMouse) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 ### Settings and callbacks
 
@@ -1019,6 +1113,8 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b18f37ac420274a8).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetCursor](https://wiki.libsdl.org/SDL3/SDL_SetCursor) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\SetRelativeMouseTransform`](../../docs/core_catalog/bindings/io.lm2#L1629)
 
   Set a user-defined function by which to transform relative mouse inputs.
@@ -1038,6 +1134,8 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5958eb8d683252e0).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Computer mouse](https://en.wikipedia.org/wiki/Computer_mouse) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetRelativeMouseTransform](https://wiki.libsdl.org/SDL3/SDL_SetRelativeMouseTransform) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\SetWindowRelativeMouseMode`](../../docs/core_catalog/bindings/io.lm2#L2558)
 
   Set relative mouse mode for a window.
@@ -1056,6 +1154,8 @@ Settings control subsequent work; a callback connects an event to an application
   Source: [SDL_mouse.h:450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L450) · [SDL_mouse.h:476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L476)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8b53cc282b2de6a2).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetWindowRelativeMouseMode](https://wiki.libsdl.org/SDL3/SDL_SetWindowRelativeMouseMode) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 <a id="purpose-gamepad"></a>
 ## Gamepads and joysticks
@@ -1091,6 +1191,8 @@ Mappings associate controls on a particular device with standard gamepad control
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_83bde5aa130dcfb5).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_AddGamepadMapping](https://wiki.libsdl.org/SDL3/SDL_AddGamepadMapping) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\AddGamepadMappingsFromFile`](../../docs/core_catalog/bindings/io.lm2#L1392)
 
   Load a set of gamepad mappings from a file.
@@ -1110,6 +1212,8 @@ Mappings associate controls on a particular device with standard gamepad control
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3a79610f93b8f855).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_AddGamepadMappingsFromFile](https://wiki.libsdl.org/SDL3/SDL_AddGamepadMappingsFromFile) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\AddGamepadMappingsFromIO`](../../docs/core_catalog/bindings/io.lm2#L2214)
 
   Load a set of gamepad mappings from an SDL_IOStream.
@@ -1128,6 +1232,8 @@ Mappings associate controls on a particular device with standard gamepad control
   Source: [SDL_gamepad.c:2406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L2406) · [SDL_gamepad.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L349)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_56e7fb9e58c47b1d).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_AddGamepadMappingsFromIO](https://wiki.libsdl.org/SDL3/SDL_AddGamepadMappingsFromIO) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\GetGamepadBindings`](../../docs/core_catalog/bindings/io.lm2#L2050)
 
@@ -1150,6 +1256,8 @@ Mappings associate controls on a particular device with standard gamepad control
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1b797b0b7f493e5a).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetGamepadBindings](https://wiki.libsdl.org/SDL3/SDL_GetGamepadBindings) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L3065)
 
   Get the current mapping of a gamepad.
@@ -1169,6 +1277,8 @@ Mappings associate controls on a particular device with standard gamepad control
   Source: [SDL_gamepad.c:2893](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L2893) · [SDL_gamepad.h:470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L470)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1fe038ec07478b38).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetGamepadMapping](https://wiki.libsdl.org/SDL3/SDL_GetGamepadMapping) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\GetGamepadMappingForGUID`](../../docs/core_catalog/bindings/io.lm2#L491)
 
@@ -1190,6 +1300,8 @@ Mappings associate controls on a particular device with standard gamepad control
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a3b5e18172586a3f).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetGamepadMappingForGUID](https://wiki.libsdl.org/SDL3/SDL_GetGamepadMappingForGUID) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetGamepadMappingForID`](../../docs/core_catalog/bindings/io.lm2#L921)
 
   Get the mapping of a gamepad.
@@ -1208,6 +1320,8 @@ Mappings associate controls on a particular device with standard gamepad control
   Source: [SDL_gamepad.h:722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L722) · [SDL_gamepad.h:738](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L738)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d92922e73eeb63b0).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetGamepadMappingForID](https://wiki.libsdl.org/SDL3/SDL_GetGamepadMappingForID) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\GetGamepadMappings`](../../docs/core_catalog/bindings/io.lm2#L3577)
 
@@ -1230,6 +1344,8 @@ Mappings associate controls on a particular device with standard gamepad control
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0fa49ee585e253f0).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetGamepadMappings](https://wiki.libsdl.org/SDL3/SDL_GetGamepadMappings) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\ReloadGamepadMappings`](../../docs/core_catalog/bindings/io.lm2#L2750)
 
   Reinitialize the SDL mapping database to its initial state.
@@ -1249,6 +1365,8 @@ Mappings associate controls on a particular device with standard gamepad control
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f229890880a27a80).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_ReloadGamepadMappings](https://wiki.libsdl.org/SDL3/SDL_ReloadGamepadMappings) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\SetGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L1599)
 
   Set the current mapping of a joystick or gamepad.
@@ -1267,6 +1385,8 @@ Mappings associate controls on a particular device with standard gamepad control
   Source: [SDL_gamepad.c:2911](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L2911) · [SDL_gamepad.h:491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L491)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_47b98ec99688f664).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetGamepadMapping](https://wiki.libsdl.org/SDL3/SDL_SetGamepadMapping) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 ### Operations on working state
 
@@ -1299,6 +1419,8 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_63e363e39d75d35a).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_AttachVirtualJoystick](https://wiki.libsdl.org/SDL3/SDL_AttachVirtualJoystick) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\DetachVirtualJoystick`](../../docs/core_catalog/bindings/io.lm2#L856)
 
   Detach a virtual joystick.
@@ -1317,6 +1439,8 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
   Source: [SDL_joystick.h:541](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L541) · [SDL_joystick.h:555](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L555)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0739d246355a0b6c).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_DetachVirtualJoystick](https://wiki.libsdl.org/SDL3/SDL_DetachVirtualJoystick) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\GamepadConnected`](../../docs/core_catalog/bindings/io.lm2#L3042)
 
@@ -1339,6 +1463,8 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_90fa50de0a477687).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GamepadConnected](https://wiki.libsdl.org/SDL3/SDL_GamepadConnected) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GamepadEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2687)
 
   Query the state of gamepad event processing.
@@ -1356,6 +1482,8 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
   Source: [SDL_gamepad.h:1109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1109) · [SDL_gamepad.h:1123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1123)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_19fbb77aefd90b2a).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GamepadEventsEnabled](https://wiki.libsdl.org/SDL3/SDL_GamepadEventsEnabled) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\HasGamepad`](../../docs/core_catalog/bindings/io.lm2#L2694)
 
@@ -1375,6 +1503,8 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_22a16fe1820bb5ff).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_HasGamepad](https://wiki.libsdl.org/SDL3/SDL_HasGamepad) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\HasJoystick`](../../docs/core_catalog/bindings/io.lm2#L2701)
 
   Return whether a joystick is currently connected.
@@ -1392,6 +1522,8 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
   Source: [SDL_joystick.h:201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L201) · [SDL_joystick.h:212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L212)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_30dbd3d72992f13a).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_HasJoystick](https://wiki.libsdl.org/SDL3/SDL_HasJoystick) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\IsGamepad`](../../docs/core_catalog/bindings/io.lm2#L864)
 
@@ -1412,6 +1544,8 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_32605296ba0162c8).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_IsGamepad](https://wiki.libsdl.org/SDL3/SDL_IsGamepad) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\IsJoystickVirtual`](../../docs/core_catalog/bindings/io.lm2#L871)
 
   Query whether or not a joystick is virtual.
@@ -1429,6 +1563,8 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
   Source: [SDL_joystick.h:557](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L557) · [SDL_joystick.h:567](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L567)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6e0d1ab03b47d382).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_IsJoystickVirtual](https://wiki.libsdl.org/SDL3/SDL_IsJoystickVirtual) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\JoystickConnected`](../../docs/core_catalog/bindings/io.lm2#L3370)
 
@@ -1451,6 +1587,8 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fc91aa5308943b50).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_JoystickConnected](https://wiki.libsdl.org/SDL3/SDL_JoystickConnected) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\JoystickEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2743)
 
   Query the state of joystick event processing.
@@ -1469,6 +1607,8 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_14d75c7fa35f8b75).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_JoystickEventsEnabled](https://wiki.libsdl.org/SDL3/SDL_JoystickEventsEnabled) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\LockJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2809)
 
   Locking for atomic access to the joystick API.
@@ -1484,6 +1624,8 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
   Source: [SDL_joystick.h:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L178) · [SDL_joystick.h:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L189)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_14164905d7de74ae).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_LockJoysticks](https://wiki.libsdl.org/SDL3/SDL_LockJoysticks) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\UnlockJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2827)
 
@@ -1501,6 +1643,8 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_feaa4c7e0fdb9850).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_UnlockJoysticks](https://wiki.libsdl.org/SDL3/SDL_UnlockJoysticks) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\UpdateGamepads`](../../docs/core_catalog/bindings/io.lm2#L2833)
 
   Manually pump gamepad updates if not using the loop.
@@ -1517,6 +1661,8 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8685352cb8a52d0a).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_UpdateGamepads](https://wiki.libsdl.org/SDL3/SDL_UpdateGamepads) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\UpdateJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2839)
 
   Update the current state of the open joysticks.
@@ -1532,6 +1678,8 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
   Source: [SDL_joystick.h:1116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1116) · [SDL_joystick.h:1126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1126)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7ef989e4fb0784ac).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_UpdateJoysticks](https://wiki.libsdl.org/SDL3/SDL_UpdateJoysticks) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 ### Completion and release
 
@@ -1555,6 +1703,8 @@ Gamepad or joystick is the open device closed by the corresponding function.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1b6588c4d04638ee).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_CloseGamepad](https://wiki.libsdl.org/SDL3/SDL_CloseGamepad) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\CloseJoystick`](../../docs/core_catalog/bindings/io.lm2#L3391)
 
   Close a joystick previously opened with SDL_OpenJoystick().
@@ -1570,6 +1720,8 @@ Gamepad or joystick is the open device closed by the corresponding function.
   Source: [SDL_joystick.c:2175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L2175) · [SDL_joystick.h:1329](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1329)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dc5725e5472f41c9).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_CloseJoystick](https://wiki.libsdl.org/SDL3/SDL_CloseJoystick) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 ### Axes and directional controls
 
@@ -1600,6 +1752,8 @@ An axis, ball or hat value describes the current position of that input control.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9702b01ab60dcc28).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GamepadHasAxis](https://wiki.libsdl.org/SDL3/SDL_GamepadHasAxis) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetGamepadAppleSFSymbolsNameForAxis`](../../docs/core_catalog/bindings/io.lm2#L1782)
 
   Return the sfSymbolsName for a given axis on a gamepad on Apple platforms.
@@ -1617,6 +1771,8 @@ An axis, ball or hat value describes the current position of that input control.
   Source: [SDL_gamepad.h:1635](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1635) · [SDL_gamepad.h:1648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1648)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_650fbe8c8c54c1df).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetGamepadAppleSFSymbolsNameForAxis](https://wiki.libsdl.org/SDL3/SDL_GetGamepadAppleSFSymbolsNameForAxis) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\GetGamepadAxis`](../../docs/core_catalog/bindings/io.lm2#L1769)
 
@@ -1636,6 +1792,8 @@ An axis, ball or hat value describes the current position of that input control.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7f3602766e462e9b).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetGamepadAxis](https://wiki.libsdl.org/SDL3/SDL_GetGamepadAxis) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetGamepadAxisFromString`](../../docs/core_catalog/bindings/io.lm2#L1439)
 
   Convert a string into SDL_GamepadAxis enum.
@@ -1654,6 +1812,8 @@ An axis, ball or hat value describes the current position of that input control.
   Source: [SDL_gamepad.c:1543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L1543) · [SDL_gamepad.h:1190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1190)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e575e86796f9b576).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetGamepadAxisFromString](https://wiki.libsdl.org/SDL3/SDL_GetGamepadAxisFromString) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\GetGamepadStringForAxis`](../../docs/core_catalog/bindings/io.lm2#L524)
 
@@ -1675,6 +1835,8 @@ An axis, ball or hat value describes the current position of that input control.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3d1af9e218a67b68).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetGamepadStringForAxis](https://wiki.libsdl.org/SDL3/SDL_GetGamepadStringForAxis) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetJoystickAxis`](../../docs/core_catalog/bindings/io.lm2#L2318)
 
   Get the current state of an axis control on a joystick.
@@ -1694,6 +1856,8 @@ An axis, ball or hat value describes the current position of that input control.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d3647f0463996ebc).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetJoystickAxis](https://wiki.libsdl.org/SDL3/SDL_GetJoystickAxis) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetJoystickAxisInitialState`](../../docs/core_catalog/bindings/io.lm2#L2466)
 
   Get the initial state of an axis control on a joystick.
@@ -1711,6 +1875,8 @@ An axis, ball or hat value describes the current position of that input control.
   Source: [SDL_joystick.c:1767](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1767) · [SDL_joystick.h:1154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1154)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c5e0a4d9d621aa86).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetJoystickAxisInitialState](https://wiki.libsdl.org/SDL3/SDL_GetJoystickAxisInitialState) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\GetJoystickBall`](../../docs/core_catalog/bindings/io.lm2#L2484)
 
@@ -1731,6 +1897,8 @@ An axis, ball or hat value describes the current position of that input control.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f06f14dbf961ea09).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetJoystickBall](https://wiki.libsdl.org/SDL3/SDL_GetJoystickBall) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetJoystickHat`](../../docs/core_catalog/bindings/io.lm2#L2344)
 
   Get the current state of a POV hat on a joystick.
@@ -1748,6 +1916,8 @@ An axis, ball or hat value describes the current position of that input control.
   Source: [SDL_joystick.c:1793](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1793) · [SDL_joystick.h:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1195)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8d3c553fc93b2d9a).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetJoystickHat](https://wiki.libsdl.org/SDL3/SDL_GetJoystickHat) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\GetNumJoystickBalls`](../../docs/core_catalog/bindings/io.lm2#L3337)
 
@@ -1768,6 +1938,8 @@ An axis, ball or hat value describes the current position of that input control.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_efafd8df971ddeb3).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetNumJoystickBalls](https://wiki.libsdl.org/SDL3/SDL_GetNumJoystickBalls) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetNumJoystickHats`](../../docs/core_catalog/bindings/io.lm2#L3351)
 
   Get the number of POV hats on a joystick.
@@ -1786,6 +1958,8 @@ An axis, ball or hat value describes the current position of that input control.
   Source: [SDL_joystick.c:1690](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1690) · [SDL_joystick.h:1045](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1045)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9a6b42dd585b9d17).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetNumJoystickHats](https://wiki.libsdl.org/SDL3/SDL_GetNumJoystickHats) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\SetJoystickVirtualAxis`](../../docs/core_catalog/bindings/io.lm2#L2374)
 
@@ -1806,6 +1980,8 @@ An axis, ball or hat value describes the current position of that input control.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ae029f542c4c782c).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetJoystickVirtualAxis](https://wiki.libsdl.org/SDL3/SDL_SetJoystickVirtualAxis) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\SetJoystickVirtualBall`](../../docs/core_catalog/bindings/io.lm2#L2392)
 
   Generate ball motion on an opened virtual joystick.
@@ -1825,6 +2001,8 @@ An axis, ball or hat value describes the current position of that input control.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_42603187bc387f01).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetJoystickVirtualBall](https://wiki.libsdl.org/SDL3/SDL_SetJoystickVirtualBall) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\SetJoystickVirtualHat`](../../docs/core_catalog/bindings/io.lm2#L2408)
 
   Set the state of a hat on an opened virtual joystick.
@@ -1843,6 +2021,8 @@ An axis, ball or hat value describes the current position of that input control.
   Source: [SDL_joystick.h:655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L655) · [SDL_joystick.h:680](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L680)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f5588856a84a6fd3).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetJoystickVirtualHat](https://wiki.libsdl.org/SDL3/SDL_SetJoystickVirtualHat) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 ### Buttons and their labels
 
@@ -1872,6 +2052,8 @@ Functions read button states and associate identifiers with labels.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_aaa8c3d807ac9930).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GamepadHasButton](https://wiki.libsdl.org/SDL3/SDL_GamepadHasButton) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetGamepadAppleSFSymbolsNameForButton`](../../docs/core_catalog/bindings/io.lm2#L1822)
 
   Return the sfSymbolsName for a given button on a gamepad on Apple platforms.
@@ -1890,6 +2072,8 @@ Functions read button states and associate identifiers with labels.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6c031962e4f6a149).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetGamepadAppleSFSymbolsNameForButton](https://wiki.libsdl.org/SDL3/SDL_GetGamepadAppleSFSymbolsNameForButton) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetGamepadButton`](../../docs/core_catalog/bindings/io.lm2#L1843)
 
   Get the current state of a button on a gamepad.
@@ -1907,6 +2091,8 @@ Functions read button states and associate identifiers with labels.
   Source: [SDL_gamepad.c:3535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3535) · [SDL_gamepad.h:1331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1331)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_905dba56ea6348ae).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetGamepadButton](https://wiki.libsdl.org/SDL3/SDL_GetGamepadButton) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\GetGamepadButtonFromString`](../../docs/core_catalog/bindings/io.lm2#L1451)
 
@@ -1927,6 +2113,8 @@ Functions read button states and associate identifiers with labels.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ce9846cf21edd37c).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetGamepadButtonFromString](https://wiki.libsdl.org/SDL3/SDL_GetGamepadButtonFromString) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetGamepadButtonLabel`](../../docs/core_catalog/bindings/io.lm2#L1809)
 
   Get the label of a button on a gamepad.
@@ -1945,6 +2133,8 @@ Functions read button states and associate identifiers with labels.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_76d6664bd3d1b885).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetGamepadButtonLabel](https://wiki.libsdl.org/SDL3/SDL_GetGamepadButtonLabel) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetGamepadButtonLabelForType`](../../docs/core_catalog/bindings/io.lm2#L1585)
 
   Get the label of a button on a gamepad.
@@ -1962,6 +2152,8 @@ Functions read button states and associate identifiers with labels.
   Source: [SDL_gamepad.h:1347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1347) · [SDL_gamepad.h:1360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1360)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2483587abd475b42).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetGamepadButtonLabelForType](https://wiki.libsdl.org/SDL3/SDL_GetGamepadButtonLabelForType) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\GetGamepadStringForButton`](../../docs/core_catalog/bindings/io.lm2#L567)
 
@@ -1983,6 +2175,8 @@ Functions read button states and associate identifiers with labels.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2e6add0efb903fd0).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetGamepadStringForButton](https://wiki.libsdl.org/SDL3/SDL_GetGamepadStringForButton) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetJoystickButton`](../../docs/core_catalog/bindings/io.lm2#L2331)
 
   Get the current state of a button on a joystick.
@@ -2000,6 +2194,8 @@ Functions read button states and associate identifiers with labels.
   Source: [SDL_joystick.c:1846](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1846) · [SDL_joystick.h:1222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1222)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_58b8d4aa4c4e2781).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetJoystickButton](https://wiki.libsdl.org/SDL3/SDL_GetJoystickButton) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\GetNumJoystickButtons`](../../docs/core_catalog/bindings/io.lm2#L3344)
 
@@ -2020,6 +2216,8 @@ Functions read button states and associate identifiers with labels.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_59a1399cbfa248a7).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetNumJoystickButtons](https://wiki.libsdl.org/SDL3/SDL_GetNumJoystickButtons) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\SetJoystickVirtualButton`](../../docs/core_catalog/bindings/io.lm2#L2450)
 
   Set the state of a button on an opened virtual joystick.
@@ -2038,6 +2236,8 @@ Functions read button states and associate identifiers with labels.
   Source: [SDL_joystick.h:628](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L628) · [SDL_joystick.h:653](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L653)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_da1440fa7a465195).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetJoystickVirtualButton](https://wiki.libsdl.org/SDL3/SDL_SetJoystickVirtualButton) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 ### Sensors and touchpads
 
@@ -2070,6 +2270,8 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_28e4de42b1d165a9).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GamepadHasSensor](https://wiki.libsdl.org/SDL3/SDL_GamepadHasSensor) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GamepadSensorEnabled`](../../docs/core_catalog/bindings/io.lm2#L1878)
 
   Query whether sensor data reporting is enabled for a gamepad.
@@ -2087,6 +2289,8 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
   Source: [SDL_gamepad.c:3877](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3877) · [SDL_gamepad.h:1467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1467)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c79ba8743591248f).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GamepadSensorEnabled](https://wiki.libsdl.org/SDL3/SDL_GamepadSensorEnabled) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\GetGamepadSensorData`](../../docs/core_catalog/bindings/io.lm2#L1912)
 
@@ -2107,6 +2311,8 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_054e581a0c38a1e2).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetGamepadSensorData](https://wiki.libsdl.org/SDL3/SDL_GetGamepadSensorData) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetGamepadSensorDataRate`](../../docs/core_catalog/bindings/io.lm2#L1857)
 
   Get the data rate (number of events per second) of a gamepad sensor.
@@ -2124,6 +2330,8 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
   Source: [SDL_gamepad.c:3902](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3902) · [SDL_gamepad.h:1482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1482)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b15bf194634cb1fb).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetGamepadSensorDataRate](https://wiki.libsdl.org/SDL3/SDL_GetGamepadSensorDataRate) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\GetGamepadTouchpadFinger`](../../docs/core_catalog/bindings/io.lm2#L2035)
 
@@ -2144,6 +2352,8 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_244404d7a8e73e94).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetGamepadTouchpadFinger](https://wiki.libsdl.org/SDL3/SDL_GetGamepadTouchpadFinger) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetNumGamepadTouchpadFingers`](../../docs/core_catalog/bindings/io.lm2#L2009)
 
   Get the number of supported simultaneous fingers on a touchpad on a game gamepad.
@@ -2162,6 +2372,8 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_242532cbb9cd3955).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetNumGamepadTouchpadFingers](https://wiki.libsdl.org/SDL3/SDL_GetNumGamepadTouchpadFingers) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetNumGamepadTouchpads`](../../docs/core_catalog/bindings/io.lm2#L3030)
 
   Get the number of touchpads on a gamepad.
@@ -2179,6 +2391,8 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
   Source: [SDL_gamepad.h:1377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1377) · [SDL_gamepad.h:1389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1389)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a02158d3bbeb3ce8).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetNumGamepadTouchpads](https://wiki.libsdl.org/SDL3/SDL_GetNumGamepadTouchpads) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\SendJoystickVirtualSensorData`](../../docs/core_catalog/bindings/io.lm2#L2234)
 
@@ -2199,6 +2413,8 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9c14e2897ae4777e).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SendJoystickVirtualSensorData](https://wiki.libsdl.org/SDL3/SDL_SendJoystickVirtualSensorData) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\SetGamepadSensorEnabled`](../../docs/core_catalog/bindings/io.lm2#L1894)
 
   Set whether data reporting for a gamepad sensor is enabled.
@@ -2218,6 +2434,8 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_788329deab311638).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetGamepadSensorEnabled](https://wiki.libsdl.org/SDL3/SDL_SetGamepadSensorEnabled) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\SetJoystickVirtualTouchpad`](../../docs/core_catalog/bindings/io.lm2#L2434)
 
   Set touchpad finger state on an opened virtual joystick.
@@ -2236,6 +2454,8 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
   Source: [SDL_joystick.h:682](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L682) · [SDL_joystick.h:714](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L714)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3366d9eb5f114afc).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetJoystickVirtualTouchpad](https://wiki.libsdl.org/SDL3/SDL_SetJoystickVirtualTouchpad) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 ### State and parameter queries
 
@@ -2267,6 +2487,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_930abfdf179803f0).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetGamepadConnectionState](https://wiki.libsdl.org/SDL3/SDL_GetGamepadConnectionState) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetGamepadJoystick`](../../docs/core_catalog/bindings/io.lm2#L3053)
 
   Get the underlying joystick from a gamepad.
@@ -2286,6 +2508,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_475c1973e937d7d2).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetGamepadJoystick](https://wiki.libsdl.org/SDL3/SDL_GetGamepadJoystick) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetGamepadPowerInfo`](../../docs/core_catalog/bindings/io.lm2#L2064)
 
   Get the battery state of a gamepad.
@@ -2304,6 +2528,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_765b74291461a701).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetGamepadPowerInfo](https://wiki.libsdl.org/SDL3/SDL_GetGamepadPowerInfo) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetGamepadSteamHandle`](../../docs/core_catalog/bindings/io.lm2#L2985)
 
   Get the Steam Input handle of an opened gamepad, if available.
@@ -2321,6 +2547,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Source: [SDL_gamepad.h:1005](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1005) · [SDL_gamepad.h:1018](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1018)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_709f4852cdf0f09f).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetGamepadSteamHandle](https://wiki.libsdl.org/SDL3/SDL_GetGamepadSteamHandle) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\GetGamepads`](../../docs/core_catalog/bindings/io.lm2#L3521)
 
@@ -2342,6 +2570,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2b4e49e184404af6).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetGamepads](https://wiki.libsdl.org/SDL3/SDL_GetGamepads) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetJoystickConnectionState`](../../docs/core_catalog/bindings/io.lm2#L3218)
 
   Get the connection state of a joystick.
@@ -2362,6 +2592,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c5fec44b4bdd5310).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetJoystickConnectionState](https://wiki.libsdl.org/SDL3/SDL_GetJoystickConnectionState) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetJoystickPowerInfo`](../../docs/core_catalog/bindings/io.lm2#L2500)
 
   Get the battery state of a joystick.
@@ -2380,6 +2612,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Source: [SDL_joystick.h:1356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1356) · [SDL_joystick.h:1377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1377)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_29eb16cc07134a52).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetJoystickPowerInfo](https://wiki.libsdl.org/SDL3/SDL_GetJoystickPowerInfo) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\GetJoysticks`](../../docs/core_catalog/bindings/io.lm2#L3529)
 
@@ -2400,6 +2634,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Source: [SDL_joystick.h:214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L214) · [SDL_joystick.h:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L230)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b99c4141ee2a0cd9).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetJoysticks](https://wiki.libsdl.org/SDL3/SDL_GetJoysticks) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 ### Device identity and properties
 
@@ -2430,6 +2666,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b4e813c561acc155).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetGamepadFirmwareVersion](https://wiki.libsdl.org/SDL3/SDL_GetGamepadFirmwareVersion) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetGamepadFromID`](../../docs/core_catalog/bindings/io.lm2#L883)
 
   Get the SDL_Gamepad associated with a joystick instance ID, if it has been opened.
@@ -2449,6 +2687,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2edb10f1eb187275).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetGamepadFromID](https://wiki.libsdl.org/SDL3/SDL_GetGamepadFromID) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetGamepadFromPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1501)
 
   Get the SDL_Gamepad associated with a player index.
@@ -2466,6 +2706,8 @@ Names, identifiers and properties help select a device and inspect its character
   Source: [SDL_gamepad.c:4207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L4207) · [SDL_gamepad.h:770](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L770)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e87fd199f7e5d60c).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetGamepadFromPlayerIndex](https://wiki.libsdl.org/SDL3/SDL_GetGamepadFromPlayerIndex) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\GetGamepadGUIDForID`](../../docs/core_catalog/bindings/io.lm2#L704)
 
@@ -2486,6 +2728,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_151518aeb9006597).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetGamepadGUIDForID](https://wiki.libsdl.org/SDL3/SDL_GetGamepadGUIDForID) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetGamepadID`](../../docs/core_catalog/bindings/io.lm2#L2931)
 
   Get the instance ID of an opened gamepad.
@@ -2504,6 +2748,8 @@ Names, identifiers and properties help select a device and inspect its character
   Source: [SDL_gamepad.h:820](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L820) · [SDL_gamepad.h:832](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L832)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4cbe47f7a6895aeb).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetGamepadID](https://wiki.libsdl.org/SDL3/SDL_GetGamepadID) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\GetGamepadName`](../../docs/core_catalog/bindings/io.lm2#L2997)
 
@@ -2524,6 +2770,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9513800b4c9ed4ad).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetGamepadName](https://wiki.libsdl.org/SDL3/SDL_GetGamepadName) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetGamepadNameForID`](../../docs/core_catalog/bindings/io.lm2#L803)
 
   Get the implementation dependent name of a gamepad.
@@ -2542,6 +2790,8 @@ Names, identifiers and properties help select a device and inspect its character
   Source: [SDL_gamepad.h:558](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L558) · [SDL_gamepad.h:574](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L574)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6cbbb24af3389397).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetGamepadNameForID](https://wiki.libsdl.org/SDL3/SDL_GetGamepadNameForID) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\GetGamepadPath`](../../docs/core_catalog/bindings/io.lm2#L3005)
 
@@ -2562,6 +2812,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_41292a49dd4520c1).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetGamepadPath](https://wiki.libsdl.org/SDL3/SDL_GetGamepadPath) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetGamepadPathForID`](../../docs/core_catalog/bindings/io.lm2#L811)
 
   Get the implementation dependent path of a gamepad.
@@ -2581,6 +2833,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1408e538a5e2ca87).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetGamepadPathForID](https://wiki.libsdl.org/SDL3/SDL_GetGamepadPathForID) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetGamepadPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L3023)
 
   Get the player index of an opened gamepad.
@@ -2598,6 +2852,8 @@ Names, identifiers and properties help select a device and inspect its character
   Source: [SDL_gamepad.h:896](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L896) · [SDL_gamepad.h:910](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L910)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_726b475d4a6986ba).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetGamepadPlayerIndex](https://wiki.libsdl.org/SDL3/SDL_GetGamepadPlayerIndex) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\GetGamepadPlayerIndexForID`](../../docs/core_catalog/bindings/io.lm2#L838)
 
@@ -2617,6 +2873,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_028c2d1ce4f9c813).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetGamepadPlayerIndexForID](https://wiki.libsdl.org/SDL3/SDL_GetGamepadPlayerIndexForID) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetGamepadProduct`](../../docs/core_catalog/bindings/io.lm2#L2960)
 
   Get the USB product ID of an opened gamepad, if available.
@@ -2634,6 +2892,8 @@ Names, identifiers and properties help select a device and inspect its character
   Source: [SDL_gamepad.h:945](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L945) · [SDL_gamepad.h:959](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L959)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_970fbbedf7a2bd85).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetGamepadProduct](https://wiki.libsdl.org/SDL3/SDL_GetGamepadProduct) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\GetGamepadProductForID`](../../docs/core_catalog/bindings/io.lm2#L753)
 
@@ -2654,6 +2914,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_aeb77d18af120d70).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetGamepadProductForID](https://wiki.libsdl.org/SDL3/SDL_GetGamepadProductForID) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetGamepadProductVersion`](../../docs/core_catalog/bindings/io.lm2#L2967)
 
   Get the product version of an opened gamepad, if available.
@@ -2671,6 +2933,8 @@ Names, identifiers and properties help select a device and inspect its character
   Source: [SDL_gamepad.h:961](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L961) · [SDL_gamepad.h:975](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L975)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_55583181dbbd01ef).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetGamepadProductVersion](https://wiki.libsdl.org/SDL3/SDL_GetGamepadProductVersion) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\GetGamepadProductVersionForID`](../../docs/core_catalog/bindings/io.lm2#L760)
 
@@ -2691,6 +2955,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0e0c3d330834a544).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetGamepadProductVersionForID](https://wiki.libsdl.org/SDL3/SDL_GetGamepadProductVersionForID) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetGamepadProperties`](../../docs/core_catalog/bindings/io.lm2#L2942)
 
   Get the properties associated with an opened gamepad.
@@ -2710,6 +2976,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9146e86fd1084567).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetGamepadProperties](https://wiki.libsdl.org/SDL3/SDL_GetGamepadProperties) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetGamepadSerial`](../../docs/core_catalog/bindings/io.lm2#L3012)
 
   Get the serial number of an opened gamepad, if available.
@@ -2727,6 +2995,8 @@ Names, identifiers and properties help select a device and inspect its character
   Source: [SDL_gamepad.h:991](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L991) · [SDL_gamepad.h:1003](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1003)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_936ce95f1cae951d).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetGamepadSerial](https://wiki.libsdl.org/SDL3/SDL_GetGamepadSerial) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\GetGamepadStringForType`](../../docs/core_catalog/bindings/io.lm2#L590)
 
@@ -2748,6 +3018,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_db1c4cdf04365c9c).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetGamepadStringForType](https://wiki.libsdl.org/SDL3/SDL_GetGamepadStringForType) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetGamepadType`](../../docs/core_catalog/bindings/io.lm2#L2900)
 
   Get the type of an opened gamepad.
@@ -2767,6 +3039,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f36e161bed262fad).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetGamepadType](https://wiki.libsdl.org/SDL3/SDL_GetGamepadType) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetGamepadTypeForID`](../../docs/core_catalog/bindings/io.lm2#L723)
 
   Get the type of a gamepad.
@@ -2784,6 +3058,8 @@ Names, identifiers and properties help select a device and inspect its character
   Source: [SDL_gamepad.h:686](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L686) · [SDL_gamepad.h:702](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L702)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4ee764e1d8c2b7f3).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetGamepadTypeForID](https://wiki.libsdl.org/SDL3/SDL_GetGamepadTypeForID) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\GetGamepadTypeFromString`](../../docs/core_catalog/bindings/io.lm2#L1463)
 
@@ -2804,6 +3080,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8f4ca1aa973d80ea).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetGamepadTypeFromString](https://wiki.libsdl.org/SDL3/SDL_GetGamepadTypeFromString) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetGamepadVendor`](../../docs/core_catalog/bindings/io.lm2#L2974)
 
   Get the USB vendor ID of an opened gamepad, if available.
@@ -2821,6 +3099,8 @@ Names, identifiers and properties help select a device and inspect its character
   Source: [SDL_gamepad.h:929](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L929) · [SDL_gamepad.h:943](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L943)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e054f6aefa8c70eb).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetGamepadVendor](https://wiki.libsdl.org/SDL3/SDL_GetGamepadVendor) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\GetGamepadVendorForID`](../../docs/core_catalog/bindings/io.lm2#L767)
 
@@ -2841,6 +3121,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cd38e97f01577cad).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetGamepadVendorForID](https://wiki.libsdl.org/SDL3/SDL_GetGamepadVendorForID) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetJoystickFirmwareVersion`](../../docs/core_catalog/bindings/io.lm2#L3263)
 
   Get the firmware version of an opened joystick, if available.
@@ -2859,6 +3141,8 @@ Names, identifiers and properties help select a device and inspect its character
   Source: [SDL_joystick.h:909](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L909) · [SDL_joystick.h:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L922)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7ed7afb14ca56aea).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetJoystickFirmwareVersion](https://wiki.libsdl.org/SDL3/SDL_GetJoystickFirmwareVersion) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\GetJoystickFromID`](../../docs/core_catalog/bindings/io.lm2#L902)
 
@@ -2879,6 +3163,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b0919ad7206e2ddb).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetJoystickFromID](https://wiki.libsdl.org/SDL3/SDL_GetJoystickFromID) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetJoystickFromPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1512)
 
   Get the SDL_Joystick associated with a player index.
@@ -2897,6 +3183,8 @@ Names, identifiers and properties help select a device and inspect its character
   Source: [SDL_joystick.c:1922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1922) · [SDL_joystick.h:410](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L410)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_67e8863861195a1b).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetJoystickFromPlayerIndex](https://wiki.libsdl.org/SDL3/SDL_GetJoystickFromPlayerIndex) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\GetJoystickGUID`](../../docs/core_catalog/bindings/io.lm2#L3206)
 
@@ -2918,6 +3206,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_88b29367da767372).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetJoystickGUID](https://wiki.libsdl.org/SDL3/SDL_GetJoystickGUID) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetJoystickGUIDForID`](../../docs/core_catalog/bindings/io.lm2#L712)
 
   Get the implementation-dependent GUID of a joystick.
@@ -2937,6 +3227,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_36809819eab90aea).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetJoystickGUIDForID](https://wiki.libsdl.org/SDL3/SDL_GetJoystickGUIDForID) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetJoystickGUIDInfo`](../../docs/core_catalog/bindings/io.lm2#L1571)
 
   Get the device information encoded in a SDL_GUID structure.
@@ -2952,6 +3244,8 @@ Names, identifiers and properties help select a device and inspect its character
   Source: [SDL_joystick.h:953](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L953) · [SDL_joystick.h:972](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L972)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ad3fd57330e52007).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetJoystickGUIDInfo](https://wiki.libsdl.org/SDL3/SDL_GetJoystickGUIDInfo) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\GetJoystickID`](../../docs/core_catalog/bindings/io.lm2#L3230)
 
@@ -2972,6 +3266,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2daaea183ea944ec).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetJoystickID](https://wiki.libsdl.org/SDL3/SDL_GetJoystickID) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetJoystickName`](../../docs/core_catalog/bindings/io.lm2#L3296)
 
   Get the implementation dependent name of a joystick.
@@ -2990,6 +3286,8 @@ Names, identifiers and properties help select a device and inspect its character
   Source: [SDL_joystick.c:1962](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1962) · [SDL_joystick.h:778](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L778)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c9719d5a4182d669).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetJoystickName](https://wiki.libsdl.org/SDL3/SDL_GetJoystickName) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\GetJoystickNameForID`](../../docs/core_catalog/bindings/io.lm2#L819)
 
@@ -3010,6 +3308,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9e20500eb80cdd01).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetJoystickNameForID](https://wiki.libsdl.org/SDL3/SDL_GetJoystickNameForID) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetJoystickPath`](../../docs/core_catalog/bindings/io.lm2#L3304)
 
   Get the implementation dependent path of a joystick.
@@ -3028,6 +3328,8 @@ Names, identifiers and properties help select a device and inspect its character
   Source: [SDL_joystick.c:1986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1986) · [SDL_joystick.h:793](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L793)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6f9ebbf63a0f1c75).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetJoystickPath](https://wiki.libsdl.org/SDL3/SDL_GetJoystickPath) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\GetJoystickPathForID`](../../docs/core_catalog/bindings/io.lm2#L827)
 
@@ -3048,6 +3350,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_16340c53e5703ec5).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetJoystickPathForID](https://wiki.libsdl.org/SDL3/SDL_GetJoystickPathForID) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetJoystickPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L3322)
 
   Get the player index of an opened joystick.
@@ -3065,6 +3369,8 @@ Names, identifiers and properties help select a device and inspect its character
   Source: [SDL_joystick.c:2009](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L2009) · [SDL_joystick.h:808](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L808)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fe8da8cc9ea6ad4f).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetJoystickPlayerIndex](https://wiki.libsdl.org/SDL3/SDL_GetJoystickPlayerIndex) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\GetJoystickPlayerIndexForID`](../../docs/core_catalog/bindings/io.lm2#L845)
 
@@ -3084,6 +3390,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_212293911eb1dec0).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetJoystickPlayerIndexForID](https://wiki.libsdl.org/SDL3/SDL_GetJoystickPlayerIndexForID) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetJoystickProduct`](../../docs/core_catalog/bindings/io.lm2#L3270)
 
   Get the USB product ID of an opened joystick, if available.
@@ -3101,6 +3409,8 @@ Names, identifiers and properties help select a device and inspect its character
   Source: [SDL_joystick.h:877](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L877) · [SDL_joystick.h:891](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L891)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f122b33d8f32e12d).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetJoystickProduct](https://wiki.libsdl.org/SDL3/SDL_GetJoystickProduct) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\GetJoystickProductForID`](../../docs/core_catalog/bindings/io.lm2#L775)
 
@@ -3121,6 +3431,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_29982f6cafcfc69d).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetJoystickProductForID](https://wiki.libsdl.org/SDL3/SDL_GetJoystickProductForID) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetJoystickProductVersion`](../../docs/core_catalog/bindings/io.lm2#L3277)
 
   Get the product version of an opened joystick, if available.
@@ -3138,6 +3450,8 @@ Names, identifiers and properties help select a device and inspect its character
   Source: [SDL_joystick.h:893](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L893) · [SDL_joystick.h:907](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L907)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_91de7357981f4899).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetJoystickProductVersion](https://wiki.libsdl.org/SDL3/SDL_GetJoystickProductVersion) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\GetJoystickProductVersionForID`](../../docs/core_catalog/bindings/io.lm2#L783)
 
@@ -3158,6 +3472,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2876610c4ca4894e).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetJoystickProductVersionForID](https://wiki.libsdl.org/SDL3/SDL_GetJoystickProductVersionForID) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetJoystickProperties`](../../docs/core_catalog/bindings/io.lm2#L3252)
 
   Get the properties associated with a joystick.
@@ -3176,6 +3492,8 @@ Names, identifiers and properties help select a device and inspect its character
   Source: [SDL_joystick.c:1941](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1941) · [SDL_joystick.h:746](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L746)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d5dc73301a26505d).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetJoystickProperties](https://wiki.libsdl.org/SDL3/SDL_GetJoystickProperties) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\GetJoystickSerial`](../../docs/core_catalog/bindings/io.lm2#L3311)
 
@@ -3196,6 +3514,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_03a0efe22766d595).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetJoystickSerial](https://wiki.libsdl.org/SDL3/SDL_GetJoystickSerial) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetJoystickType`](../../docs/core_catalog/bindings/io.lm2#L3241)
 
   Get the type of an opened joystick.
@@ -3213,6 +3533,8 @@ Names, identifiers and properties help select a device and inspect its character
   Source: [SDL_joystick.h:939](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L939) · [SDL_joystick.h:951](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L951)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fecb2efbedfa4200).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetJoystickType](https://wiki.libsdl.org/SDL3/SDL_GetJoystickType) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\GetJoystickTypeForID`](../../docs/core_catalog/bindings/io.lm2#L742)
 
@@ -3234,6 +3556,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e4220d07413e7df9).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetJoystickTypeForID](https://wiki.libsdl.org/SDL3/SDL_GetJoystickTypeForID) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetJoystickVendor`](../../docs/core_catalog/bindings/io.lm2#L3284)
 
   Get the USB vendor ID of an opened joystick, if available.
@@ -3251,6 +3575,8 @@ Names, identifiers and properties help select a device and inspect its character
   Source: [SDL_joystick.h:861](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L861) · [SDL_joystick.h:875](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L875)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a852fb263630303b).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetJoystickVendor](https://wiki.libsdl.org/SDL3/SDL_GetJoystickVendor) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\GetJoystickVendorForID`](../../docs/core_catalog/bindings/io.lm2#L791)
 
@@ -3271,6 +3597,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5b761b66e8ffee13).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetJoystickVendorForID](https://wiki.libsdl.org/SDL3/SDL_GetJoystickVendorForID) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetNumJoystickAxes`](../../docs/core_catalog/bindings/io.lm2#L3330)
 
   Get the number of general axis controls on a joystick.
@@ -3289,6 +3617,8 @@ Names, identifiers and properties help select a device and inspect its character
   Source: [SDL_joystick.c:1672](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1672) · [SDL_joystick.h:1000](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1000)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5938cd522dc608fe).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetNumJoystickAxes](https://wiki.libsdl.org/SDL3/SDL_GetNumJoystickAxes) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\GetRealGamepadType`](../../docs/core_catalog/bindings/io.lm2#L2907)
 
@@ -3309,6 +3639,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f0edb0043a8111fc).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetRealGamepadType](https://wiki.libsdl.org/SDL3/SDL_GetRealGamepadType) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetRealGamepadTypeForID`](../../docs/core_catalog/bindings/io.lm2#L730)
 
   Get the type of a gamepad, ignoring any mapping override.
@@ -3326,6 +3658,8 @@ Names, identifiers and properties help select a device and inspect its character
   Source: [SDL_gamepad.h:704](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L704) · [SDL_gamepad.h:720](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L720)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_94ed8509d0675649).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetRealGamepadTypeForID](https://wiki.libsdl.org/SDL3/SDL_GetRealGamepadTypeForID) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\SetGamepadPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1996)
 
@@ -3346,6 +3680,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3780d3a1e7ef9100).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetGamepadPlayerIndex](https://wiki.libsdl.org/SDL3/SDL_SetGamepadPlayerIndex) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\SetJoystickPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L2358)
 
   Set the player index of an opened joystick.
@@ -3364,6 +3700,8 @@ Names, identifiers and properties help select a device and inspect its character
   Source: [SDL_joystick.c:2027](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L2027) · [SDL_joystick.h:825](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L825)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_600927a9c87561df).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetJoystickPlayerIndex](https://wiki.libsdl.org/SDL3/SDL_SetJoystickPlayerIndex) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 ### Effects and indicators
 
@@ -3394,6 +3732,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_38c0711c98c8cdf9).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_IsJoystickHaptic](https://wiki.libsdl.org/SDL3/SDL_IsJoystickHaptic) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\OpenHapticFromJoystick`](../../docs/core_catalog/bindings/io.lm2#L3382)
 
   Open a haptic device for use from a joystick device.
@@ -3412,6 +3752,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
   Source: [SDL_haptic.h:1092](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1092) · [SDL_haptic.h:1112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1112)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9bb58242c8fe1733).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_OpenHapticFromJoystick](https://wiki.libsdl.org/SDL3/SDL_OpenHapticFromJoystick) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\RumbleGamepad`](../../docs/core_catalog/bindings/io.lm2#L1947)
 
@@ -3432,6 +3774,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_133c339339da6643).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_RumbleGamepad](https://wiki.libsdl.org/SDL3/SDL_RumbleGamepad) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\RumbleGamepadTriggers`](../../docs/core_catalog/bindings/io.lm2#L1930)
 
   Start a rumble effect in the gamepad's triggers.
@@ -3451,6 +3795,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ff5f82670245eaa3).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_RumbleGamepadTriggers](https://wiki.libsdl.org/SDL3/SDL_RumbleGamepadTriggers) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\RumbleJoystick`](../../docs/core_catalog/bindings/io.lm2#L2269)
 
   Start a rumble effect.
@@ -3468,6 +3814,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
   Source: [SDL_joystick.h:1238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1238) · [SDL_joystick.h:1259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1259)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a0975cf82240c5c7).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_RumbleJoystick](https://wiki.libsdl.org/SDL3/SDL_RumbleJoystick) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\RumbleJoystickTriggers`](../../docs/core_catalog/bindings/io.lm2#L2252)
 
@@ -3488,6 +3836,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_13974f2aa8917344).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_RumbleJoystickTriggers](https://wiki.libsdl.org/SDL3/SDL_RumbleJoystickTriggers) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\SendGamepadEffect`](../../docs/core_catalog/bindings/io.lm2#L1981)
 
   Send a gamepad specific effect packet.
@@ -3506,6 +3856,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
   Source: [SDL_gamepad.h:1590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1590) · [SDL_gamepad.h:1603](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1603)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f422bde2c52a61ce).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SendGamepadEffect](https://wiki.libsdl.org/SDL3/SDL_SendGamepadEffect) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\SendJoystickEffect`](../../docs/core_catalog/bindings/io.lm2#L2303)
 
@@ -3526,6 +3878,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e5c220499288a176).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SendJoystickEffect](https://wiki.libsdl.org/SDL3/SDL_SendJoystickEffect) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\SetGamepadLED`](../../docs/core_catalog/bindings/io.lm2#L1965)
 
   Update a gamepad's LED color.
@@ -3545,6 +3899,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5bc03635a40680af).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetGamepadLED](https://wiki.libsdl.org/SDL3/SDL_SetGamepadLED) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\SetJoystickLED`](../../docs/core_catalog/bindings/io.lm2#L2287)
 
   Update a joystick's LED color.
@@ -3563,6 +3919,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
   Source: [SDL_joystick.h:1292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1292) · [SDL_joystick.h:1312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1312)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_81e79a5898f90c5d).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetJoystickLED](https://wiki.libsdl.org/SDL3/SDL_SetJoystickLED) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 ### State preparation and reset
 
@@ -3589,6 +3947,8 @@ Instance_id is the device SDL_JoystickID; Open returns an open gamepad or joysti
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_af464113b3c0a0a6).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_OpenGamepad](https://wiki.libsdl.org/SDL3/SDL_OpenGamepad) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\OpenJoystick`](../../docs/core_catalog/bindings/io.lm2#L909)
 
   Open a joystick for use.
@@ -3607,6 +3967,8 @@ Instance_id is the device SDL_JoystickID; Open returns an open gamepad or joysti
   Source: [SDL_joystick.c:1323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1323) · [SDL_joystick.h:379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L379)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3aea13bbcf7d101f).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Game controller](https://en.wikipedia.org/wiki/Game_controller) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_OpenJoystick](https://wiki.libsdl.org/SDL3/SDL_OpenJoystick) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 ### Settings and callbacks
 
@@ -3630,6 +3992,8 @@ Enabled switches gamepad or joystick events on or off.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0c671e049c82e9ff).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetGamepadEventsEnabled](https://wiki.libsdl.org/SDL3/SDL_SetGamepadEventsEnabled) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\SetJoystickEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2659)
 
   Set the state of joystick event processing.
@@ -3645,6 +4009,8 @@ Enabled switches gamepad or joystick events on or off.
   Source: [SDL_joystick.h:1081](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1081) · [SDL_joystick.h:1097](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1097)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_28a219371b774ad7).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetJoystickEventsEnabled](https://wiki.libsdl.org/SDL3/SDL_SetJoystickEventsEnabled) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 <a id="purpose-touch"></a>
 ## Touch and pen input
@@ -3676,6 +4042,8 @@ A touch contact or pen has an identifier and coordinates; additional properties 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f884441ba237fe30).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetPenDeviceType](https://wiki.libsdl.org/SDL3/SDL_GetPenDeviceType) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetTouchDeviceName`](../../docs/core_catalog/bindings/io.lm2#L1208)
 
   Get the touch device name as reported from the driver.
@@ -3695,6 +4063,8 @@ A touch contact or pen has an identifier and coordinates; additional properties 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c1a71271f71b8bf9).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Touchscreen](https://en.wikipedia.org/wiki/Touchscreen) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetTouchDeviceName](https://wiki.libsdl.org/SDL3/SDL_GetTouchDeviceName) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetTouchDeviceType`](../../docs/core_catalog/bindings/io.lm2#L1197)
 
   Get the type of the given touch device.
@@ -3712,6 +4082,8 @@ A touch contact or pen has an identifier and coordinates; additional properties 
   Source: [SDL_touch.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_touch.h#L153) · [SDL_touch.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_touch.h#L161)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_78c6b92fdee32699).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Touchscreen](https://en.wikipedia.org/wiki/Touchscreen) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetTouchDeviceType](https://wiki.libsdl.org/SDL3/SDL_GetTouchDeviceType) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\GetTouchDevices`](../../docs/core_catalog/bindings/io.lm2#L3565)
 
@@ -3732,6 +4104,8 @@ A touch contact or pen has an identifier and coordinates; additional properties 
   Source: [SDL_touch.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_touch.h#L125) · [SDL_touch.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_touch.h#L140)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_511c2baf8f868b93).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Touchscreen](https://en.wikipedia.org/wiki/Touchscreen) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetTouchDevices](https://wiki.libsdl.org/SDL3/SDL_GetTouchDevices) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\GetTouchFingers`](../../docs/core_catalog/bindings/io.lm2#L1675)
 
@@ -3754,6 +4128,8 @@ A touch contact or pen has an identifier and coordinates; additional properties 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dea12a31209940d8).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Touchscreen](https://en.wikipedia.org/wiki/Touchscreen) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetTouchFingers](https://wiki.libsdl.org/SDL3/SDL_GetTouchFingers) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\OpenHaptic`](../../docs/core_catalog/bindings/io.lm2#L652)
 
   Open a haptic device for use.
@@ -3772,6 +4148,8 @@ A touch contact or pen has an identifier and coordinates; additional properties 
   Source: [SDL_haptic.h:994](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L994) · [SDL_haptic.h:1017](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1017)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_24091b89c578805d).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_OpenHaptic](https://wiki.libsdl.org/SDL3/SDL_OpenHaptic) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 <a id="purpose-haptic"></a>
 ## Haptic feedback
@@ -3804,6 +4182,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_285392b2b96301fc).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_CloseHaptic](https://wiki.libsdl.org/SDL3/SDL_CloseHaptic) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\CreateHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2187)
 
   Create a new haptic effect on a specified device.
@@ -3823,6 +4203,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a75d9d2771bfaf47).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_CreateHapticEffect](https://wiki.libsdl.org/SDL3/SDL_CreateHapticEffect) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\DestroyHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2097)
 
   Destroy a haptic effect on the device.
@@ -3838,6 +4220,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
   Source: [SDL_haptic.h:1279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1279) · [SDL_haptic.h:1292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1292)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_67711fe8d7e2826f).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_DestroyHapticEffect](https://wiki.libsdl.org/SDL3/SDL_DestroyHapticEffect) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\GetHapticEffectStatus`](../../docs/core_catalog/bindings/io.lm2#L2078)
 
@@ -3858,6 +4242,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d7d2ea2a93ab7a06).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetHapticEffectStatus](https://wiki.libsdl.org/SDL3/SDL_GetHapticEffectStatus) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetHapticFeatures`](../../docs/core_catalog/bindings/io.lm2#L3099)
 
   Get the haptic device's supported features in bitwise manner.
@@ -3876,6 +4262,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
   Source: [SDL_haptic.h:1159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1159) · [SDL_haptic.h:1171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1171)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0ab5db84d8b5c7da).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetHapticFeatures](https://wiki.libsdl.org/SDL3/SDL_GetHapticFeatures) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\GetHapticFromID`](../../docs/core_catalog/bindings/io.lm2#L645)
 
@@ -3896,6 +4284,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_48c2248d54691fbb).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetHapticFromID](https://wiki.libsdl.org/SDL3/SDL_GetHapticFromID) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetHapticID`](../../docs/core_catalog/bindings/io.lm2#L3087)
 
   Get the instance ID of an opened haptic device.
@@ -3914,6 +4304,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
   Source: [SDL_haptic.h:1031](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1031) · [SDL_haptic.h:1040](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1040)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_64c10fdf0df8a7d1).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetHapticID](https://wiki.libsdl.org/SDL3/SDL_GetHapticID) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\GetHapticName`](../../docs/core_catalog/bindings/io.lm2#L3111)
 
@@ -3935,6 +4327,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_65b5745b1b38b5cb).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetHapticName](https://wiki.libsdl.org/SDL3/SDL_GetHapticName) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetHapticNameForID`](../../docs/core_catalog/bindings/io.lm2#L633)
 
   Get the implementation dependent name of a haptic device.
@@ -3954,6 +4348,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
   Source: [SDL_haptic.h:977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L977) · [SDL_haptic.h:992](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L992)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_694784dcc4a04800).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetHapticNameForID](https://wiki.libsdl.org/SDL3/SDL_GetHapticNameForID) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\GetHaptics`](../../docs/core_catalog/bindings/io.lm2#L3509)
 
@@ -3975,6 +4371,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9931ee5c750dd881).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetHaptics](https://wiki.libsdl.org/SDL3/SDL_GetHaptics) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetMaxHapticEffects`](../../docs/core_catalog/bindings/io.lm2#L3123)
 
   Get the number of effects a haptic device can store.
@@ -3993,6 +4391,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
   Source: [SDL_haptic.h:1125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1125) · [SDL_haptic.h:1141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1141)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0555cbb375441985).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetMaxHapticEffects](https://wiki.libsdl.org/SDL3/SDL_GetMaxHapticEffects) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\GetMaxHapticEffectsPlaying`](../../docs/core_catalog/bindings/io.lm2#L3131)
 
@@ -4013,6 +4413,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6cb1713200dacae8).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetMaxHapticEffectsPlaying](https://wiki.libsdl.org/SDL3/SDL_GetMaxHapticEffectsPlaying) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetNumHapticAxes`](../../docs/core_catalog/bindings/io.lm2#L3138)
 
   Get the number of haptic axes the device has.
@@ -4032,6 +4434,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_593e02531011d9ea).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetNumHapticAxes](https://wiki.libsdl.org/SDL3/SDL_GetNumHapticAxes) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\HapticEffectSupported`](../../docs/core_catalog/bindings/io.lm2#L2200)
 
   Check to see if an effect is supported by a haptic device.
@@ -4050,6 +4454,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3f23f865b408f231).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_HapticEffectSupported](https://wiki.libsdl.org/SDL3/SDL_HapticEffectSupported) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\HapticRumbleSupported`](../../docs/core_catalog/bindings/io.lm2#L3149)
 
   Check whether rumble is supported on a haptic device.
@@ -4067,6 +4473,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
   Source: [SDL_haptic.h:1399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1399) · [SDL_haptic.h:1409](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1409)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_137e73cd06c206eb).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_HapticRumbleSupported](https://wiki.libsdl.org/SDL3/SDL_HapticRumbleSupported) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\InitHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L3156)
 
@@ -4087,6 +4495,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_580111508b3dddfb).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_InitHapticRumble](https://wiki.libsdl.org/SDL3/SDL_InitHapticRumble) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\PauseHaptic`](../../docs/core_catalog/bindings/io.lm2#L3163)
 
   Pause a haptic device.
@@ -4105,6 +4515,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
   Source: [SDL_haptic.h:1351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1351) · [SDL_haptic.h:1368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1368)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1ea5d0c1d0d6e730).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_PauseHaptic](https://wiki.libsdl.org/SDL3/SDL_PauseHaptic) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\PlayHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L2145)
 
@@ -4125,6 +4537,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_10761a15d4011f6a).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_PlayHapticRumble](https://wiki.libsdl.org/SDL3/SDL_PlayHapticRumble) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\ResumeHaptic`](../../docs/core_catalog/bindings/io.lm2#L3170)
 
   Resume a haptic device.
@@ -4143,6 +4557,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
   Source: [SDL_haptic.h:1370](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1370) · [SDL_haptic.h:1383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1383)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a751681b640e5578).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_ResumeHaptic](https://wiki.libsdl.org/SDL3/SDL_ResumeHaptic) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\RunHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2113)
 
@@ -4163,6 +4579,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8da82d7fdebffd84).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_RunHapticEffect](https://wiki.libsdl.org/SDL3/SDL_RunHapticEffect) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\SetHapticAutocenter`](../../docs/core_catalog/bindings/io.lm2#L2159)
 
   Set the global autocenter of the device.
@@ -4181,6 +4599,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
   Source: [SDL_haptic.h:1332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1332) · [SDL_haptic.h:1349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1349)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9b7bf5611f1e56ab).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetHapticAutocenter](https://wiki.libsdl.org/SDL3/SDL_SetHapticAutocenter) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\SetHapticGain`](../../docs/core_catalog/bindings/io.lm2#L2172)
 
@@ -4201,6 +4621,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c68448b042a02dca).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetHapticGain](https://wiki.libsdl.org/SDL3/SDL_SetHapticGain) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\StopHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2086)
 
   Stop the haptic effect on its associated haptic device.
@@ -4219,6 +4641,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
   Source: [SDL_haptic.h:1264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1264) · [SDL_haptic.h:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1277)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ea0dbd71c3b9a824).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_StopHapticEffect](https://wiki.libsdl.org/SDL3/SDL_StopHapticEffect) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\StopHapticEffects`](../../docs/core_catalog/bindings/io.lm2#L3177)
 
@@ -4239,6 +4663,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e2897dcbc1a784f1).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_StopHapticEffects](https://wiki.libsdl.org/SDL3/SDL_StopHapticEffects) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\StopHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L3184)
 
   Stop the simple rumble on a haptic device.
@@ -4258,6 +4684,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ca6b3636c66a6d00).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_StopHapticRumble](https://wiki.libsdl.org/SDL3/SDL_StopHapticRumble) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\UpdateHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2129)
 
   Update the properties of an effect.
@@ -4276,6 +4704,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
   Source: [SDL_haptic.h:1218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1218) · [SDL_haptic.h:1238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1238)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d5648ddc92eeccdf).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_UpdateHapticEffect](https://wiki.libsdl.org/SDL3/SDL_UpdateHapticEffect) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 <a id="purpose-events"></a>
 ## Events and input devices
@@ -4313,6 +4743,8 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1ae8a6736044ea35).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_AddEventWatch](https://wiki.libsdl.org/SDL3/SDL_AddEventWatch) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\EventEnabled`](../../docs/core_catalog/bindings/io.lm2#L1294)
 
   Query the state of processing events by type.
@@ -4331,6 +4763,8 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_babbe865a77727f4).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_EventEnabled](https://wiki.libsdl.org/SDL3/SDL_EventEnabled) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\FilterEvents`](../../docs/core_catalog/bindings/io.lm2#L1538)
 
   Run a specific filter function on the current event queue, removing any events for which the filter returns false.
@@ -4346,6 +4780,8 @@ The following methods operate on the selected family’s state and data.
   Source: [SDL_events.h:1533](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1533) · [SDL_events.h:1551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1551)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_54c37e9e35951ec0).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_FilterEvents](https://wiki.libsdl.org/SDL3/SDL_FilterEvents) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\FlushEvent`](../../docs/core_catalog/bindings/io.lm2#L1310)
 
@@ -4363,6 +4799,8 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8ea0394de74c562e).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_FlushEvent](https://wiki.libsdl.org/SDL3/SDL_FlushEvent) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\FlushEvents`](../../docs/core_catalog/bindings/io.lm2#L1283)
 
   Clear events of a range of types from the event queue.
@@ -4378,6 +4816,8 @@ The following methods operate on the selected family’s state and data.
   Source: [SDL_events.h:1234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1234) · [SDL_events.h:1259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1259)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cf51a0522001531f).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_FlushEvents](https://wiki.libsdl.org/SDL3/SDL_FlushEvents) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\HasEvent`](../../docs/core_catalog/bindings/io.lm2#L1301)
 
@@ -4398,6 +4838,8 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_065ff86cf84b71c3).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_HasEvent](https://wiki.libsdl.org/SDL3/SDL_HasEvent) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\HasEvents`](../../docs/core_catalog/bindings/io.lm2#L1272)
 
   Check for the existence of certain event types in the event queue.
@@ -4416,6 +4858,8 @@ The following methods operate on the selected family’s state and data.
   Source: [SDL_events.h:1186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1186) · [SDL_events.h:1204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1204)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6d1fe25aee6f86df).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_HasEvents](https://wiki.libsdl.org/SDL3/SDL_HasEvents) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\PeepEvents`](../../docs/core_catalog/bindings/io.lm2#L1755)
 
@@ -4436,6 +4880,8 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e16c1015b65b7daa).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_PeepEvents](https://wiki.libsdl.org/SDL3/SDL_PeepEvents) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\PollEvent`](../../docs/core_catalog/bindings/io.lm2#L2872)
 
   Poll for currently pending events.
@@ -4454,6 +4900,8 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f5292c08aae2ce79).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_PollEvent](https://wiki.libsdl.org/SDL3/SDL_PollEvent) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\PumpEvents`](../../docs/core_catalog/bindings/io.lm2#L2815)
 
   Pump the event loop, gathering events from the input devices.
@@ -4469,6 +4917,8 @@ The following methods operate on the selected family’s state and data.
   Source: [SDL_events.h:1086](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1086) · [SDL_events.h:1106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1106)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_736c81f87746ff71).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_PumpEvents](https://wiki.libsdl.org/SDL3/SDL_PumpEvents) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\PushEvent`](../../docs/core_catalog/bindings/io.lm2#L2880)
 
@@ -4490,6 +4940,8 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1ea876a78131ed96).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_PushEvent](https://wiki.libsdl.org/SDL3/SDL_PushEvent) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\RegisterEvents`](../../docs/core_catalog/bindings/io.lm2#L1490)
 
   Allocate a set of user-defined events, and return the beginning event number for that set of events.
@@ -4509,6 +4961,8 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5dab8dfc6cadd020).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_RegisterEvents](https://wiki.libsdl.org/SDL3/SDL_RegisterEvents) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\RemoveEventWatch`](../../docs/core_catalog/bindings/io.lm2#L1545)
 
   Remove an event watch callback added with SDL_AddEventWatch().
@@ -4524,6 +4978,8 @@ The following methods operate on the selected family’s state and data.
   Source: [SDL_events.h:1516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1516) · [SDL_events.h:1531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1531)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5ea16714a2a148ef).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_RemoveEventWatch](https://wiki.libsdl.org/SDL3/SDL_RemoveEventWatch) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\input\WaitEvent`](../../docs/core_catalog/bindings/io.lm2#L2888)
 
@@ -4544,6 +5000,8 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b53ce09f63b4cb45).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_WaitEvent](https://wiki.libsdl.org/SDL3/SDL_WaitEvent) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\WaitEventTimeout`](../../docs/core_catalog/bindings/io.lm2#L1733)
 
   Wait until the specified timeout (in milliseconds) for the next available event.
@@ -4562,6 +5020,8 @@ The following methods operate on the selected family’s state and data.
   Source: [SDL_events.h:1336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1336) · [SDL_events.h:1364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1364)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_063d8839948c4b71).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_WaitEventTimeout](https://wiki.libsdl.org/SDL3/SDL_WaitEventTimeout) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 ### State and parameter queries
 
@@ -4591,6 +5051,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_81d73f4e47f0f154).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetEventDescription](https://wiki.libsdl.org/SDL3/SDL_GetEventDescription) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetEventFilter`](../../docs/core_catalog/bindings/io.lm2#L1719)
 
   Query the current event filter.
@@ -4609,6 +5071,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3c9c003237eaa239).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetEventFilter](https://wiki.libsdl.org/SDL3/SDL_GetEventFilter) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\GetWindowFromEvent`](../../docs/core_catalog/bindings/io.lm2#L3450)
 
   Get window associated with an event.
@@ -4626,6 +5090,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Source: [SDL_events.h:1597](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1597) · [SDL_events.h:1611](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1611)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e890c010913ace3d).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowFromEvent](https://wiki.libsdl.org/SDL3/SDL_GetWindowFromEvent) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 ### Settings and callbacks
 
@@ -4652,6 +5118,8 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c7996478c1d2a781).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetEventEnabled](https://wiki.libsdl.org/SDL3/SDL_SetEventEnabled) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\input\SetEventFilter`](../../docs/core_catalog/bindings/io.lm2#L1552)
 
   Set up a filter to process all events before they are added to the internal event queue.
@@ -4667,5 +5135,7 @@ Settings control subsequent work; a callback connects an event to an application
   Source: [SDL_events.h:1421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1421) · [SDL_events.h:1463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1463)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9a2221456648e6dd).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetEventFilter](https://wiki.libsdl.org/SDL3/SDL_SetEventFilter) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 [All operator groups](../operators.en.md)

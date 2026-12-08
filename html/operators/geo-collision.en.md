@@ -49,6 +49,8 @@ Supporting operations convert points and directions between object-local coordin
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_eadfeede3e68a243).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+
 - [`geo\collision\c2Project`](../../docs/core_catalog/bindings/geo.lm2#L736)
 
   **Call shape [`c2Project`](../../docs/core_catalog/bindings/geo.lm2#L736):**
@@ -63,6 +65,8 @@ Supporting operations convert points and directions between object-local coordin
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_6ae29fa33ad71b6d).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+
 - [`geo\collision\c2Transform`](../../docs/core_catalog/bindings/geo.lm2#L855)
 
   **Call shape [`c2Transform`](../../docs/core_catalog/bindings/geo.lm2#L855):**
@@ -76,6 +80,8 @@ Supporting operations convert points and directions between object-local coordin
   Source: [cute_c2.h:511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L511)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_a57e3a1f847aca53).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 <a id="purpose-intersection"></a>
 ## Intersections and collisions
@@ -103,6 +109,8 @@ An intersection test reports whether contact exists. A contact-manifold or penet
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_055bc5d59d206cf4).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+
 - [`geo\collision\c2Collide`](../../docs/core_catalog/bindings/geo.lm2#L970)
 
   **Call shape [`c2Collide`](../../docs/core_catalog/bindings/geo.lm2#L970):**
@@ -116,6 +124,8 @@ An intersection test reports whether contact exists. A contact-manifold or penet
   Source: [cute_c2.h:428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L428)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_4d9fc477aaf8834d).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 - [`geo\collision\c2Collided`](../../docs/core_catalog/bindings/geo.lm2#L994)
 
@@ -133,6 +143,8 @@ An intersection test reports whether contact exists. A contact-manifold or penet
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_2a2e753ef9aa55f9).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+
 - [`geo\collision\c2GJK`](../../docs/core_catalog/bindings/geo.lm2#L949)
 
   This is an advanced function, intended to be used by people who know what they're doing.
@@ -149,6 +161,8 @@ An intersection test reports whether contact exists. A contact-manifold or penet
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_7ceb1872dc84d7b0).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+
 - [`geo\collision\c2Intersect`](../../docs/core_catalog/bindings/geo.lm2#L826)
 
   **Call shape [`c2Intersect`](../../docs/core_catalog/bindings/geo.lm2#L826):**
@@ -162,6 +176,8 @@ An intersection test reports whether contact exists. A contact-manifold or penet
   Source: [cute_c2.h:519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L519)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_b021649bf645ab0c).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 - [`geo\collision\ccdGJKIntersect`](../../docs/core_catalog/bindings/geo.lm2#L1414)
 
@@ -179,6 +195,8 @@ An intersection test reports whether contact exists. A contact-manifold or penet
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_6bc0a889cada71cd).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: libccd: ccdGJKIntersect](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/ccd.h#L96)
+
 - [`geo\collision\ccdGJKPenetration`](../../docs/core_catalog/bindings/geo.lm2#L1445)
 
   Computes penetration of obj2 into obj1. Depth of penetration, direction and position is returned. It means that if obj2 is translated by distance depth in direction dir objects will have touching contact, pos should be position in global coordinates where force should take a place.
@@ -194,6 +212,8 @@ An intersection test reports whether contact exists. A contact-manifold or penet
   Source: [ccd.h:110](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/ccd.h#L110) · [ccd.h:124](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/ccd.h#L124)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_644b2984617de276).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: libccd: ccdGJKPenetration](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/ccd.h#L124)
 
 - [`geo\collision\ccdGJKSeparate`](../../docs/core_catalog/bindings/geo.lm2#L1477)
 
@@ -211,6 +231,8 @@ An intersection test reports whether contact exists. A contact-manifold or penet
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_0eed090aaae55860).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: libccd: ccdGJKSeparate](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/ccd.h#L107)
+
 - [`geo\collision\ccdMPRIntersect`](../../docs/core_catalog/bindings/geo.lm2#L1422)
 
   Returns true if two given objects intersect - MPR algorithm is used.
@@ -226,6 +248,8 @@ An intersection test reports whether contact exists. A contact-manifold or penet
   Source: [ccd.h:128](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/ccd.h#L128) · [ccd.h:131](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/ccd.h#L131)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_ebb31df8d0febb52).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: libccd: ccdMPRIntersect](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/ccd.h#L131)
 
 <a id="example-capi_6bc0a889cada71cd"></a>
 ### Call template: `geo\collision\ccdGJKIntersect`
@@ -289,6 +313,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_1f7619bffab42ace).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+
 - [`geo\collision\c2AABBtoAABBManifold`](../../docs/core_catalog/bindings/geo.lm2#L453)
 
   **Call shape [`c2AABBtoAABBManifold`](../../docs/core_catalog/bindings/geo.lm2#L453):**
@@ -302,6 +328,8 @@ Test execution status: `NOT_RUN`.
   Source: [cute_c2.h:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L314)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_f7c8f917aa244f58).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 - [`geo\collision\c2AABBtoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L465)
 
@@ -317,6 +345,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_caac0f126563c0df).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+
 - [`geo\collision\c2AABBtoCapsuleManifold`](../../docs/core_catalog/bindings/geo.lm2#L478)
 
   **Call shape [`c2AABBtoCapsuleManifold`](../../docs/core_catalog/bindings/geo.lm2#L478):**
@@ -331,6 +361,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_2164ef3867deaa90).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+
 - [`geo\collision\c2AABBtoPoly`](../../docs/core_catalog/bindings/geo.lm2#L492)
 
   **Call shape [`c2AABBtoPoly`](../../docs/core_catalog/bindings/geo.lm2#L492):**
@@ -344,6 +376,8 @@ Test execution status: `NOT_RUN`.
   Source: [cute_c2.h:293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L293)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_e19f2804269d45a0).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 - [`geo\collision\c2AABBtoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L508)
 
@@ -361,6 +395,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_05fcbf54452de098).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+
 - [`geo\collision\c2CapsuletoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L64)
 
   **Call shape [`c2CapsuletoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L64):**
@@ -374,6 +410,8 @@ Test execution status: `NOT_RUN`.
   Source: [cute_c2.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L291)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_52b77997513b0e97).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 - [`geo\collision\c2CapsuletoCapsuleManifold`](../../docs/core_catalog/bindings/geo.lm2#L521)
 
@@ -389,6 +427,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_576e713c2fcbef54).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+
 - [`geo\collision\c2CapsuletoPoly`](../../docs/core_catalog/bindings/geo.lm2#L535)
 
   **Call shape [`c2CapsuletoPoly`](../../docs/core_catalog/bindings/geo.lm2#L535):**
@@ -402,6 +442,8 @@ Test execution status: `NOT_RUN`.
   Source: [cute_c2.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L294)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_1b96a912e50f5a2c).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 - [`geo\collision\c2CapsuletoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L550)
 
@@ -417,6 +459,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_e243a2dbb850e17d).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+
 - [`geo\collision\c2CircletoAABB`](../../docs/core_catalog/bindings/geo.lm2#L562)
 
   **Call shape [`c2CircletoAABB`](../../docs/core_catalog/bindings/geo.lm2#L562):**
@@ -431,6 +475,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_1894ad112fcaaf21).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+
 - [`geo\collision\c2CircletoAABBManifold`](../../docs/core_catalog/bindings/geo.lm2#L575)
 
   **Call shape [`c2CircletoAABBManifold`](../../docs/core_catalog/bindings/geo.lm2#L575):**
@@ -444,6 +490,8 @@ Test execution status: `NOT_RUN`.
   Source: [cute_c2.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L312)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_be428887cfa981cd).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 - [`geo\collision\c2CircletoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L588)
 
@@ -461,6 +509,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_c819d89ca70b8a41).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+
 - [`geo\collision\c2CircletoCapsuleManifold`](../../docs/core_catalog/bindings/geo.lm2#L601)
 
   **Call shape [`c2CircletoCapsuleManifold`](../../docs/core_catalog/bindings/geo.lm2#L601):**
@@ -474,6 +524,8 @@ Test execution status: `NOT_RUN`.
   Source: [cute_c2.h:313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L313)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_9906dc148100cb9c).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 - [`geo\collision\c2CircletoCircle`](../../docs/core_catalog/bindings/geo.lm2#L87)
 
@@ -491,6 +543,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_c7c06695b6a0cf60).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+
 - [`geo\collision\c2CircletoCircleManifold`](../../docs/core_catalog/bindings/geo.lm2#L617)
 
   manifold generation These functions are (generally) slower than the boolean versions, but will compute one or two points that represent the plane of contact. This information is usually needed to resolve and prevent shapes from colliding. If no collision occured the count member of the manifold struct is set to 0.
@@ -507,6 +561,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_61ba49f01970b4b9).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+
 - [`geo\collision\c2CircletoPoly`](../../docs/core_catalog/bindings/geo.lm2#L631)
 
   **Call shape [`c2CircletoPoly`](../../docs/core_catalog/bindings/geo.lm2#L631):**
@@ -521,6 +577,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_7919335e68a0564b).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+
 - [`geo\collision\c2CircletoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L646)
 
   **Call shape [`c2CircletoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L646):**
@@ -534,6 +592,8 @@ Test execution status: `NOT_RUN`.
   Source: [cute_c2.h:317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L317)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_4448a7849196aca6).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 - [`geo\collision\c2Hull`](../../docs/core_catalog/bindings/geo.lm2#L1035)
 
@@ -551,6 +611,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_3e522ed6e3d77237).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+
 - [`geo\collision\c2MakePoly`](../../docs/core_catalog/bindings/geo.lm2#L1124)
 
   runs c2Hull and c2Norms, assumes p->verts and p->count are both set to valid values
@@ -567,6 +629,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_0905d734027bce8c).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+
 - [`geo\collision\c2PolytoPoly`](../../docs/core_catalog/bindings/geo.lm2#L1075)
 
   **Call shape [`c2PolytoPoly`](../../docs/core_catalog/bindings/geo.lm2#L1075):**
@@ -580,6 +644,8 @@ Test execution status: `NOT_RUN`.
   Source: [cute_c2.h:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L295)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_a3a0c33938ca43e7).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 - [`geo\collision\c2PolytoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L1096)
 
@@ -597,6 +663,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_a31968e15b3df06d).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+
 - [`geo\collision\c2RaytoAABB`](../../docs/core_catalog/bindings/geo.lm2#L660)
 
   **Call shape [`c2RaytoAABB`](../../docs/core_catalog/bindings/geo.lm2#L660):**
@@ -611,6 +679,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_47d8caef8e09a0e3).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+
 - [`geo\collision\c2RaytoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L674)
 
   **Call shape [`c2RaytoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L674):**
@@ -624,6 +694,8 @@ Test execution status: `NOT_RUN`.
   Source: [cute_c2.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L303)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_22e87aaee1258a76).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 - [`geo\collision\c2RaytoCircle`](../../docs/core_catalog/bindings/geo.lm2#L690)
 
@@ -641,6 +713,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_6e06e5206151a291).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+
 - [`geo\collision\c2RaytoPoly`](../../docs/core_catalog/bindings/geo.lm2#L724)
 
   **Call shape [`c2RaytoPoly`](../../docs/core_catalog/bindings/geo.lm2#L724):**
@@ -654,6 +728,8 @@ Test execution status: `NOT_RUN`.
   Source: [cute_c2.h:304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L304)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_734348796b887bfd).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 <a id="example-capi_c7c06695b6a0cf60"></a>
 ### Call template: `geo\collision\c2CircletoCircle`
@@ -710,6 +786,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_88ea02d6ebf2df28).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+
 - [`geo\collision\ccdQuatSetAngleAxis`](../../docs/core_catalog/bindings/geo.lm2#L1521)
 
   **Call shape [`ccdQuatSetAngleAxis`](../../docs/core_catalog/bindings/geo.lm2#L1521):**
@@ -723,6 +801,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
   Source: [quat.h:44](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L44)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_93240ac296a61c3b).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: libccd: ccdQuatSetAngleAxis](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L44)
 
 - [`geo\collision\ccdVec3Cross`](../../docs/core_catalog/bindings/geo.lm2#L1655)
 
@@ -740,6 +820,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_c4ca968e6236c1df).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: libccd: ccdVec3Cross](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L180)
+
 - [`geo\collision\ccdVec3Dot`](../../docs/core_catalog/bindings/geo.lm2#L1770)
 
   Dot product of two vectors.
@@ -755,6 +837,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
   Source: [vec3.h:172](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L172) · [vec3.h:175](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L175)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_9ba547e077fffd17).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: libccd: ccdVec3Dot](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L175)
 
 - [`geo\collision\ccdVec3PointSegmentDist2`](../../docs/core_catalog/bindings/geo.lm2#L1707)
 
@@ -772,6 +856,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_3a8687f038a297c4).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: libccd: ccdVec3PointSegmentDist2](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L188)
+
 - [`geo\collision\ccdVec3PointTriDist2`](../../docs/core_catalog/bindings/geo.lm2#L1689)
 
   Returns distance^2 of point P from triangle formed by triplet a, b, c. If witness vector is provided it is filled with coordinates of point from which was computed distance to point P.
@@ -787,6 +873,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
   Source: [vec3.h:193](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L193) · [vec3.h:198](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L198)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_ebb5b32ca7e38679).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: libccd: ccdVec3PointTriDist2](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L198)
 
 <a id="purpose-support"></a>
 ## Contexts and calculation options
@@ -812,6 +900,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_b9a7de0b6dac141a).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+
 - [`geo\collision\c2Add`](../../docs/core_catalog/bindings/geo.lm2#L326)
 
   **Call shape [`c2Add`](../../docs/core_catalog/bindings/geo.lm2#L326):**
@@ -825,6 +915,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
   Source: [cute_c2.h:462](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L462)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_ca799efe0a30c69f).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 - [`geo\collision\c2BBVerts`](../../docs/core_catalog/bindings/geo.lm2#L1046)
 
@@ -840,6 +932,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_1b7869f7eba89ded).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+
 - [`geo\collision\c2CCW90`](../../docs/core_catalog/bindings/geo.lm2#L263)
 
   **Call shape [`c2CCW90`](../../docs/core_catalog/bindings/geo.lm2#L263):**
@@ -853,6 +947,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
   Source: [cute_c2.h:469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L469)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_be2125befcecddff).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 - [`geo\collision\c2Clampv`](../../docs/core_catalog/bindings/geo.lm2#L296)
 
@@ -868,6 +964,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_bbeb0aef16e7b22b).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+
 - [`geo\collision\c2Det2`](../../docs/core_catalog/bindings/geo.lm2#L361)
 
   **Call shape [`c2Det2`](../../docs/core_catalog/bindings/geo.lm2#L361):**
@@ -881,6 +979,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
   Source: [cute_c2.h:470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L470)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_7ac7997858a16472).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 - [`geo\collision\c2Dist`](../../docs/core_catalog/bindings/geo.lm2#L747)
 
@@ -896,6 +996,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_12ddcb4e56d43fc9).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+
 - [`geo\collision\c2Div`](../../docs/core_catalog/bindings/geo.lm2#L838)
 
   **Call shape [`c2Div`](../../docs/core_catalog/bindings/geo.lm2#L838):**
@@ -909,6 +1011,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
   Source: [cute_c2.h:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L467)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_c81faf46273d02a5).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 - [`geo\collision\c2Hmax`](../../docs/core_catalog/bindings/geo.lm2#L305)
 
@@ -924,6 +1028,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_b2f7e81014b74b83).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+
 - [`geo\collision\c2Hmin`](../../docs/core_catalog/bindings/geo.lm2#L310)
 
   **Call shape [`c2Hmin`](../../docs/core_catalog/bindings/geo.lm2#L310):**
@@ -937,6 +1043,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
   Source: [cute_c2.h:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L475)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_c6cde31c783ab631).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 - [`geo\collision\c2Len`](../../docs/core_catalog/bindings/geo.lm2#L315)
 
@@ -952,6 +1060,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_5ba1c9535dcd7c18).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+
 - [`geo\collision\c2Lerp`](../../docs/core_catalog/bindings/geo.lm2#L810)
 
   **Call shape [`c2Lerp`](../../docs/core_catalog/bindings/geo.lm2#L810):**
@@ -965,6 +1075,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
   Source: [cute_c2.h:481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L481)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_49359d19b3e9c8d1).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 - [`geo\collision\c2Maxv`](../../docs/core_catalog/bindings/geo.lm2#L332)
 
@@ -980,6 +1092,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_870fb96f32e3cd08).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+
 - [`geo\collision\c2Minv`](../../docs/core_catalog/bindings/geo.lm2#L338)
 
   **Call shape [`c2Minv`](../../docs/core_catalog/bindings/geo.lm2#L338):**
@@ -993,6 +1107,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
   Source: [cute_c2.h:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L471)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_cdc81af6b117d57a).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 - [`geo\collision\c2Mulmm`](../../docs/core_catalog/bindings/geo.lm2#L190)
 
@@ -1008,6 +1124,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_b0e6e39224bd9ad0).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+
 - [`geo\collision\c2MulmmT`](../../docs/core_catalog/bindings/geo.lm2#L196)
 
   **Call shape [`c2MulmmT`](../../docs/core_catalog/bindings/geo.lm2#L196):**
@@ -1021,6 +1139,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
   Source: [cute_c2.h:503](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L503)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_17a42b77ed2e75aa).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 - [`geo\collision\c2Mulmv`](../../docs/core_catalog/bindings/geo.lm2#L759)
 
@@ -1036,6 +1156,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_306c0ae98c8c896a).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+
 - [`geo\collision\c2MulmvT`](../../docs/core_catalog/bindings/geo.lm2#L765)
 
   **Call shape [`c2MulmvT`](../../docs/core_catalog/bindings/geo.lm2#L765):**
@@ -1049,6 +1171,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
   Source: [cute_c2.h:501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L501)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_cc3917f65799ab84).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 - [`geo\collision\c2Mulrr`](../../docs/core_catalog/bindings/geo.lm2#L218)
 
@@ -1064,6 +1188,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_3bea752901c588eb).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+
 - [`geo\collision\c2MulrrT`](../../docs/core_catalog/bindings/geo.lm2#L224)
 
   **Call shape [`c2MulrrT`](../../docs/core_catalog/bindings/geo.lm2#L224):**
@@ -1077,6 +1203,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
   Source: [cute_c2.h:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L498)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_641d7d6099c28a85).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 - [`geo\collision\c2Mulrv`](../../docs/core_catalog/bindings/geo.lm2#L777)
 
@@ -1092,6 +1220,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_316a29dcf84e3ee7).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+
 - [`geo\collision\c2MulrvT`](../../docs/core_catalog/bindings/geo.lm2#L783)
 
   **Call shape [`c2MulrvT`](../../docs/core_catalog/bindings/geo.lm2#L783):**
@@ -1105,6 +1235,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
   Source: [cute_c2.h:496](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L496)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_3eaeb4232e4f10c3).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 - [`geo\collision\c2Mulvs`](../../docs/core_catalog/bindings/geo.lm2#L844)
 
@@ -1120,6 +1252,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_131a5aea0bf81ac8).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+
 - [`geo\collision\c2Mulvv`](../../docs/core_catalog/bindings/geo.lm2#L344)
 
   **Call shape [`c2Mulvv`](../../docs/core_catalog/bindings/geo.lm2#L344):**
@@ -1133,6 +1267,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
   Source: [cute_c2.h:466](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L466)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_0ea98f9859ae4f14).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 - [`geo\collision\c2Mulxh`](../../docs/core_catalog/bindings/geo.lm2#L867)
 
@@ -1148,6 +1284,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_f865084132de49d5).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+
 - [`geo\collision\c2MulxhT`](../../docs/core_catalog/bindings/geo.lm2#L873)
 
   **Call shape [`c2MulxhT`](../../docs/core_catalog/bindings/geo.lm2#L873):**
@@ -1161,6 +1299,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
   Source: [cute_c2.h:518](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L518)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_26270bc9116224df).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 - [`geo\collision\c2Mulxv`](../../docs/core_catalog/bindings/geo.lm2#L885)
 
@@ -1176,6 +1316,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_be6ea5534d175035).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+
 - [`geo\collision\c2MulxvT`](../../docs/core_catalog/bindings/geo.lm2#L891)
 
   **Call shape [`c2MulxvT`](../../docs/core_catalog/bindings/geo.lm2#L891):**
@@ -1189,6 +1331,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
   Source: [cute_c2.h:508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L508)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_cd7217af35070468).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 - [`geo\collision\c2Mulxx`](../../docs/core_catalog/bindings/geo.lm2#L389)
 
@@ -1204,6 +1348,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_f3fdfcd919f841f5).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+
 - [`geo\collision\c2MulxxT`](../../docs/core_catalog/bindings/geo.lm2#L395)
 
   **Call shape [`c2MulxxT`](../../docs/core_catalog/bindings/geo.lm2#L395):**
@@ -1217,6 +1363,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
   Source: [cute_c2.h:510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L510)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_5b04858576c94dd6).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 - [`geo\collision\c2Neg`](../../docs/core_catalog/bindings/geo.lm2#L268)
 
@@ -1232,6 +1380,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_d3e4b43f5bf1ba24).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+
 - [`geo\collision\c2Norm`](../../docs/core_catalog/bindings/geo.lm2#L273)
 
   **Call shape [`c2Norm`](../../docs/core_catalog/bindings/geo.lm2#L273):**
@@ -1246,6 +1396,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_1179e64d6de84967).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+
 - [`geo\collision\c2Norms`](../../docs/core_catalog/bindings/geo.lm2#L1059)
 
   **Call shape [`c2Norms`](../../docs/core_catalog/bindings/geo.lm2#L1059):**
@@ -1259,6 +1411,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
   Source: [cute_c2.h:418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L418)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_3cca7066ae2f56b0).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 - [`geo\collision\c2Origin`](../../docs/core_catalog/bindings/geo.lm2#L168)
 
@@ -1276,6 +1430,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_1d00b18f9f17d0a9).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+
 - [`geo\collision\c2Parallel`](../../docs/core_catalog/bindings/geo.lm2#L797)
 
   **Call shape [`c2Parallel`](../../docs/core_catalog/bindings/geo.lm2#L797):**
@@ -1289,6 +1445,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
   Source: [cute_c2.h:482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L482)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_a050842712e1f701).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 - [`geo\collision\c2Rot`](../../docs/core_catalog/bindings/geo.lm2#L426)
 
@@ -1306,6 +1464,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_c8d948d0d4b2b826).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+
 - [`geo\collision\c2RotIdentity`](../../docs/core_catalog/bindings/geo.lm2#L1105)
 
   **Call shape [`c2RotIdentity`](../../docs/core_catalog/bindings/geo.lm2#L1105):**
@@ -1319,6 +1479,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
   Source: [cute_c2.h:492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L492)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_63e02f002374c80d).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 - [`geo\collision\c2RotX`](../../docs/core_catalog/bindings/geo.lm2#L233)
 
@@ -1334,6 +1496,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_d7e47d1318d6199b).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+
 - [`geo\collision\c2RotY`](../../docs/core_catalog/bindings/geo.lm2#L238)
 
   **Call shape [`c2RotY`](../../docs/core_catalog/bindings/geo.lm2#L238):**
@@ -1347,6 +1511,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
   Source: [cute_c2.h:494](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L494)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_ffd0c710f631085c).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 - [`geo\collision\c2SafeNorm`](../../docs/core_catalog/bindings/geo.lm2#L278)
 
@@ -1362,6 +1528,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_521b2a5c55901219).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+
 - [`geo\collision\c2SinCos`](../../docs/core_catalog/bindings/geo.lm2#L1007)
 
   **Call shape [`c2SinCos`](../../docs/core_catalog/bindings/geo.lm2#L1007):**
@@ -1375,6 +1543,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
   Source: [cute_c2.h:447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L447)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_208a01a5937e2dae).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 - [`geo\collision\c2Skew`](../../docs/core_catalog/bindings/geo.lm2#L283)
 
@@ -1390,6 +1560,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_ca6aa26a754ed7ef).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+
 - [`geo\collision\c2Sub`](../../docs/core_catalog/bindings/geo.lm2#L350)
 
   **Call shape [`c2Sub`](../../docs/core_catalog/bindings/geo.lm2#L350):**
@@ -1403,6 +1575,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
   Source: [cute_c2.h:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L463)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_2b4562bc06015fea).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 - [`geo\collision\c2TOI`](../../docs/core_catalog/bindings/geo.lm2#L918)
 
@@ -1420,6 +1594,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_4702357cd5335eb2).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+
 - [`geo\collision\c2V`](../../docs/core_catalog/bindings/geo.lm2#L440)
 
   The rest of the functions in the header-only portion are all for internal use and use the author's personal naming conventions. It is recommended to use one's own math library instead of the one embedded here in cute_c2, but for those curious or interested in trying it out here's the details:
@@ -1435,6 +1611,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
   Source: [cute_c2.h:450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L450) · [cute_c2.h:461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_c2.h#L461)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_c53f564f8928f7a7).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
 
 - [`geo\collision\c2xIdentity`](../../docs/core_catalog/bindings/geo.lm2#L1114)
 
@@ -1452,6 +1630,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_114e3c20083ecd0c).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+
 - [`geo\collision\ccdEq`](../../docs/core_catalog/bindings/geo.lm2#L1329)
 
   Returns true if a and b equal. *
@@ -1467,6 +1647,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
   Source: [vec3.h:109](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L109) · [vec3.h:110](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L110)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_18caf5ebfbf9e9b5).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: libccd: ccdEq](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L110)
 
 - [`geo\collision\ccdFirstDirDefault`](../../docs/core_catalog/bindings/geo.lm2#L1399)
 
@@ -1484,6 +1666,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_918d28002d0c9ea3).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: libccd: ccdFirstDirDefault](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/ccd.h#L75)
+
 - [`geo\collision\ccdIsZero`](../../docs/core_catalog/bindings/geo.lm2#L1339)
 
   Returns true if val is zero. *
@@ -1499,6 +1683,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
   Source: [vec3.h:107](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L107) · [vec3.h:108](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L108)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_ffea12cdf4f1104c).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: libccd: ccdIsZero](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L108)
 
 - [`geo\collision\ccdMPRPenetration`](../../docs/core_catalog/bindings/geo.lm2#L1458)
 
@@ -1516,6 +1702,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_4c3090e68d08eb34).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: libccd: ccdMPRPenetration](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/ccd.h#L146)
+
 - [`geo\collision\ccdQuatCopy`](../../docs/core_catalog/bindings/geo.lm2#L1544)
 
   **Call shape [`ccdQuatCopy`](../../docs/core_catalog/bindings/geo.lm2#L1544):**
@@ -1529,6 +1717,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
   Source: [quat.h:40](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L40)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_2c9f763769c345de).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: libccd: ccdQuatCopy](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L40)
 
 - [`geo\collision\ccdQuatInvert`](../../docs/core_catalog/bindings/geo.lm2#L1718)
 
@@ -1546,6 +1736,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_7b9683dbd9ca0f47).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: libccd: ccdQuatInvert](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L64)
+
 - [`geo\collision\ccdQuatInvert2`](../../docs/core_catalog/bindings/geo.lm2#L1533)
 
   **Call shape [`ccdQuatInvert2`](../../docs/core_catalog/bindings/geo.lm2#L1533):**
@@ -1560,6 +1752,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_054c48d1ee8a64c6).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: libccd: ccdQuatInvert2](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L65)
+
 - [`geo\collision\ccdQuatLen`](../../docs/core_catalog/bindings/geo.lm2#L1744)
 
   **Call shape [`ccdQuatLen`](../../docs/core_catalog/bindings/geo.lm2#L1744):**
@@ -1573,6 +1767,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
   Source: [quat.h:37](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L37)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_c79d0e55fd6915da).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: libccd: ccdQuatLen](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L37)
 
 - [`geo\collision\ccdQuatLen2`](../../docs/core_catalog/bindings/geo.lm2#L1750)
 
@@ -1590,6 +1786,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_e203008ee5d99d0c).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: libccd: ccdQuatLen2](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L36)
+
 - [`geo\collision\ccdQuatMul`](../../docs/core_catalog/bindings/geo.lm2#L1556)
 
   q = q * q2
@@ -1605,6 +1803,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
   Source: [quat.h:49](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L49) · [quat.h:52](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L52)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_f253d37051c5c50e).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: libccd: ccdQuatMul](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L52)
 
 - [`geo\collision\ccdQuatMul2`](../../docs/core_catalog/bindings/geo.lm2#L1571)
 
@@ -1622,6 +1822,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_42616380d128f77b).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: libccd: ccdQuatMul2](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L57)
+
 - [`geo\collision\ccdQuatNormalize`](../../docs/core_catalog/bindings/geo.lm2#L1723)
 
   **Call shape [`ccdQuatNormalize`](../../docs/core_catalog/bindings/geo.lm2#L1723):**
@@ -1635,6 +1837,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
   Source: [quat.h:42](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L42)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_042eaebb961b52b5).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: libccd: ccdQuatNormalize](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L42)
 
 - [`geo\collision\ccdQuatRotVec`](../../docs/core_catalog/bindings/geo.lm2#L1613)
 
@@ -1652,6 +1856,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_8bc38776e0e76ce2).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: libccd: ccdQuatRotVec](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L71)
+
 - [`geo\collision\ccdQuatScale`](../../docs/core_catalog/bindings/geo.lm2#L1489)
 
   **Call shape [`ccdQuatScale`](../../docs/core_catalog/bindings/geo.lm2#L1489):**
@@ -1666,6 +1872,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_ff68009124284565).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: libccd: ccdQuatScale](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L47)
+
 - [`geo\collision\ccdQuatSet`](../../docs/core_catalog/bindings/geo.lm2#L1507)
 
   **Call shape [`ccdQuatSet`](../../docs/core_catalog/bindings/geo.lm2#L1507):**
@@ -1679,6 +1887,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
   Source: [quat.h:39](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L39)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_41007660bc3a0e29).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: libccd: ccdQuatSet](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/quat.h#L39)
 
 - [`geo\collision\ccdSign`](../../docs/core_catalog/bindings/geo.lm2#L1345)
 
@@ -1696,6 +1906,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_2c82d3cdedfa1202).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: libccd: ccdSign](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L106)
+
 - [`geo\collision\ccdVec3Add`](../../docs/core_catalog/bindings/geo.lm2#L1626)
 
   Adds coordinates of vector w to vector v. v = v + w
@@ -1711,6 +1923,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
   Source: [vec3.h:151](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L151) · [vec3.h:154](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L154)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_65a3968744a01d79).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: libccd: ccdVec3Add](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L154)
 
 - [`geo\collision\ccdVec3Copy`](../../docs/core_catalog/bindings/geo.lm2#L1633)
 
@@ -1728,6 +1942,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_61e04c44a0b49cee).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: libccd: ccdVec3Copy](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L144)
+
 - [`geo\collision\ccdVec3Dist2`](../../docs/core_catalog/bindings/geo.lm2#L1763)
 
   Returns distance between a and b.
@@ -1743,6 +1959,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
   Source: [vec3.h:133](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L133) · [vec3.h:136](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L136)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_327f50326bad13d0).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: libccd: ccdVec3Dist2](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L136)
 
 - [`geo\collision\ccdVec3Eq`](../../docs/core_catalog/bindings/geo.lm2#L1782)
 
@@ -1760,6 +1978,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_9fc95c637d97b8f2).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: libccd: ccdVec3Eq](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L126)
+
 - [`geo\collision\ccdVec3Len2`](../../docs/core_catalog/bindings/geo.lm2#L1792)
 
   Returns squared length of vector.
@@ -1775,6 +1995,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
   Source: [vec3.h:128](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L128) · [vec3.h:131](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L131)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_5109b193bd6148bd).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: libccd: ccdVec3Len2](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L131)
 
 - [`geo\collision\ccdVec3Normalize`](../../docs/core_catalog/bindings/geo.lm2#L1734)
 
@@ -1792,6 +2014,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_37658ec0b8f4e19a).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: libccd: ccdVec3Normalize](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L169)
+
 - [`geo\collision\ccdVec3Scale`](../../docs/core_catalog/bindings/geo.lm2#L1584)
 
   d = d * k;
@@ -1808,6 +2032,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_01c6a315019a2b31).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: libccd: ccdVec3Scale](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L164)
+
 - [`geo\collision\ccdVec3Set`](../../docs/core_catalog/bindings/geo.lm2#L1600)
 
   **Call shape [`ccdVec3Set`](../../docs/core_catalog/bindings/geo.lm2#L1600):**
@@ -1821,6 +2047,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
   Source: [vec3.h:139](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L139)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_114136701cd97310).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: libccd: ccdVec3Set](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L139)
 
 - [`geo\collision\ccdVec3Sub`](../../docs/core_catalog/bindings/geo.lm2#L1640)
 
@@ -1838,6 +2066,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_4bbf79f8cdcee0c5).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: libccd: ccdVec3Sub](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L149)
+
 - [`geo\collision\ccdVec3Sub2`](../../docs/core_catalog/bindings/geo.lm2#L1669)
 
   d = v - w
@@ -1854,6 +2084,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_f885b45c72994398).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: libccd: ccdVec3Sub2](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L159)
+
 - [`geo\collision\ccdVec3X`](../../docs/core_catalog/bindings/geo.lm2#L1797)
 
   **Call shape [`ccdVec3X`](../../docs/core_catalog/bindings/geo.lm2#L1797):**
@@ -1867,6 +2099,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
   Source: [vec3.h:119](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L119)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_d58b5c578838b73b).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: libccd: ccdVec3X](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L119)
 
 - [`geo\collision\ccdVec3Y`](../../docs/core_catalog/bindings/geo.lm2#L1802)
 
@@ -1882,6 +2116,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_a95d6466c4e2de16).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: libccd: ccdVec3Y](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L120)
+
 - [`geo\collision\ccdVec3Z`](../../docs/core_catalog/bindings/geo.lm2#L1807)
 
   **Call shape [`ccdVec3Z`](../../docs/core_catalog/bindings/geo.lm2#L1807):**
@@ -1895,5 +2131,7 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
   Source: [vec3.h:121](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L121)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_c6ff774bbae17ca2).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: libccd: ccdVec3Z](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/ccd/vec3.h#L121)
 
 [All operator groups](../operators.en.md)

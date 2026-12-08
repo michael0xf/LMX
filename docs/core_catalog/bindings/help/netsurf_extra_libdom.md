@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_0dbb77b8862760f5"></a>
 ## `dom__html_select_element_add`
 
@@ -13,7 +15,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `select` | `@dom_html_select_element` | — |
+| `select` | `@dom_html_select_element` | DOM object representing an HTML select element. † |
 | `ele` | `@struct_dom_html_element` | — |
 | `before` | `@struct_dom_html_element` | — |
 
@@ -36,6 +38,8 @@ document\dom\libdom\dom__html_select_element_add(input_select input_ele input_be
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [html_select_element.c:636](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_select_element.c#L636) · [html_select_element.h:75](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L75) · [html_select_element.h:76](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L76)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_30e61df7138c4ddc"></a>
@@ -67,6 +71,8 @@ document\dom\libdom\dom__html_select_element_get_options(input_ele input_col)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [html_select_element.c:476](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_select_element.c#L476) · [html_select_element.h:43](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L43)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_26eda91c0dfe246a"></a>
@@ -101,6 +107,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [attr.c:332](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/attr.c#L332) · [attr.h:142](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L142)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_3d8a68f74dfa1983"></a>
 ## `dom_attr_get_integer`
@@ -134,6 +142,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [attr.c:198](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/attr.c#L198) · [attr.h:138](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L138)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_e566f430eee3ffd6"></a>
 ## `dom_attr_get_name`
@@ -143,7 +153,7 @@ Source: [attr.c:198](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 | Name | LMX type | Meaning |
 |---|---|---|
 | `attr` | `@struct_dom_attr` | — |
-| `result` | `@@dom_string` | — |
+| `result` | `@@dom_string` | Value of the DOM `name` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -163,7 +173,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [attr.h:53](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L53)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_0c3e374991e68880"></a>
@@ -194,6 +204,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [attr.h:86](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L86) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_95c13a912ab02a0f"></a>
 ## `dom_attr_get_schema_type_info`
@@ -203,7 +215,7 @@ Source: [attr.h:86](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77
 | Name | LMX type | Meaning |
 |---|---|---|
 | `attr` | `@struct_dom_attr` | — |
-| `result` | `@@struct_dom_type_info` | — |
+| `result` | `@@struct_dom_type_info` | Value of the DOM `schema_type_info` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -223,7 +235,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [attr.h:95](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L95)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_3c5182171d499ee1"></a>
@@ -258,6 +270,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [attr.c:265](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/attr.c#L265) · [attr.h:140](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L140)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_6862d2f09e1f662a"></a>
 ## `dom_attr_get_specified`
@@ -267,7 +281,7 @@ Source: [attr.c:265](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 | Name | LMX type | Meaning |
 |---|---|---|
 | `attr` | `@struct_dom_attr` | — |
-| `result` | `@native_bool` | — |
+| `result` | `@native_bool` | Value of the DOM `specified` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -287,7 +301,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [attr.h:61](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L61)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_122ba09db486eb7e"></a>
@@ -342,6 +356,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [attr.c:187](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/attr.c#L187) · [attr.h:113](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L113) · [attr.h:137](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L137)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_db536aeacf2af203"></a>
 ## `dom_attr_get_value`
@@ -351,7 +367,7 @@ Source: [attr.c:187](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 | Name | LMX type | Meaning |
 |---|---|---|
 | `attr` | `@struct_dom_attr` | — |
-| `result` | `@@dom_string` | — |
+| `result` | `@@dom_string` | Value of the DOM `value` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -371,7 +387,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [attr.h:70](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L70)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_091c9d78e3d5f3a2"></a>
@@ -404,6 +420,8 @@ Source: [attr.h:104](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_1845c03f8e4e9029"></a>
 ## `dom_attr_mark_readonly`
@@ -433,6 +451,8 @@ document\dom\libdom\dom_attr_mark_readonly(input_a)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [attr.c:399](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/attr.c#L399) · [attr.h:144](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L144) · [attr.h:145](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L145)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_9769bedb3c881030"></a>
@@ -468,6 +488,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [attr.c:351](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/attr.c#L351) · [attr.h:143](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L143)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_492120e30e7467f5"></a>
 ## `dom_attr_set_integer`
@@ -501,6 +523,8 @@ document\dom\libdom\dom_attr_set_integer(input_a input_value)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [attr.c:217](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/attr.c#L217) · [attr.h:139](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L139)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_06a654ef9aee50c1"></a>
@@ -536,6 +560,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [attr.c:284](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/attr.c#L284) · [attr.h:141](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L141)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_c632eba367b2900d"></a>
 ## `dom_attr_set_value`
@@ -545,7 +571,7 @@ Source: [attr.c:284](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 | Name | LMX type | Meaning |
 |---|---|---|
 | `attr` | `@struct_dom_attr` | — |
-| `value` | `@dom_string` | — |
+| `value` | `@dom_string` | Value assigned to the DOM `value` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -565,7 +591,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [attr.h:78](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L78)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_1d6d073720039507"></a>
@@ -576,7 +602,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `cdata` | `@struct_dom_characterdata` | — |
-| `data` | `@dom_string` | — |
+| `data` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -594,9 +620,9 @@ document\dom\libdom\dom_characterdata_append_data(input_cdata input_data)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [characterdata.h:88](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/characterdata.h#L88)
+Source: [characterdata.h:88](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/characterdata.h#L88) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_94f5e5c5ccb9a247"></a>
@@ -630,6 +656,8 @@ Source: [characterdata.h:107](https://github.com/netsurf-browser/libdom/blob/e41
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_0af4432eb7753e86"></a>
 ## `dom_characterdata_get_data`
@@ -639,7 +667,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `cdata` | `@struct_dom_characterdata` | — |
-| `data` | `@@dom_string` | — |
+| `data` | `@@dom_string` | Value of the DOM `data` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -659,7 +687,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [characterdata.h:48](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/characterdata.h#L48)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_1194f2b573e84593"></a>
@@ -670,7 +698,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `cdata` | `@struct_dom_characterdata` | — |
-| `length` | `@dom_ulong` | — |
+| `length` | `@dom_ulong` | Value of the DOM `length` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -690,7 +718,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [characterdata.h:66](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/characterdata.h#L66)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_d64ac7982c61ce89"></a>
@@ -702,7 +730,7 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `cdata` | `@struct_dom_characterdata` | — |
 | `offset` | `uint32_t` | — |
-| `data` | `@dom_string` | — |
+| `data` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -720,9 +748,9 @@ document\dom\libdom\dom_characterdata_insert_data(input_cdata input_offset input
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [characterdata.h:97](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/characterdata.h#L97)
+Source: [characterdata.h:97](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/characterdata.h#L97) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_4f46d35ec78ba941"></a>
@@ -735,7 +763,7 @@ The retained source has no individual prose comment for this declaration. The si
 | `cdata` | `@struct_dom_characterdata` | — |
 | `offset` | `uint32_t` | — |
 | `count` | `uint32_t` | — |
-| `data` | `@dom_string` | — |
+| `data` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -753,9 +781,9 @@ document\dom\libdom\dom_characterdata_replace_data(input_cdata input_offset inpu
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [characterdata.h:118](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/characterdata.h#L118)
+Source: [characterdata.h:118](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/characterdata.h#L118) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_2e0c709e54be2d98"></a>
@@ -766,7 +794,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `cdata` | `@struct_dom_characterdata` | — |
-| `data` | `@dom_string` | — |
+| `data` | `@dom_string` | Value assigned to the DOM `data` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -786,7 +814,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [characterdata.h:57](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/characterdata.h#L57)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_5678a36a5da6eeb7"></a>
@@ -799,7 +827,7 @@ The retained source has no individual prose comment for this declaration. The si
 | `cdata` | `@struct_dom_characterdata` | — |
 | `offset` | `uint32_t` | — |
 | `count` | `uint32_t` | — |
-| `data` | `@@dom_string` | — |
+| `data` | `@@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -817,9 +845,9 @@ document\dom\libdom\dom_characterdata_substring_data(input_cdata input_offset in
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [characterdata.h:75](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/characterdata.h#L75)
+Source: [characterdata.h:75](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/characterdata.h#L75) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_f653a5e9efb81b41"></a>
@@ -851,6 +879,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [document.h:415](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L415) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_ddc4f6b345b30f69"></a>
 ## `dom_document_create_attribute`
@@ -860,7 +890,7 @@ Source: [document.h:415](https://github.com/netsurf-browser/libdom/blob/e4150b65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `doc` | `@struct_dom_document` | DOM document object: the document node and its document-wide URI, node-list and event state. |
-| `name` | `@dom_string` | — |
+| `name` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 | `result` | `@@struct_dom_attr` | — |
 
 **LMX result type:** `dom_exception`.
@@ -879,7 +909,9 @@ document\dom\libdom\dom_document_create_attribute(input_doc input_name input_res
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [document.h:230](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L230) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
+Source: [document.h:230](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L230) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_a2028d0e47ba53fb"></a>
@@ -890,8 +922,8 @@ Source: [document.h:230](https://github.com/netsurf-browser/libdom/blob/e4150b65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `doc` | `@struct_dom_document` | DOM document object: the document node and its document-wide URI, node-list and event state. |
-| `namespace` | `@dom_string` | — |
-| `qname` | `@dom_string` | — |
+| `namespace` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
+| `qname` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 | `result` | `@@struct_dom_attr` | — |
 
 **LMX result type:** `dom_exception`.
@@ -910,7 +942,9 @@ document\dom\libdom\dom_document_create_attribute_ns(input_doc input_namespace i
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [document.h:288](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L288) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
+Source: [document.h:288](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L288) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_8bd5fdfe3b73597a"></a>
@@ -921,7 +955,7 @@ Source: [document.h:288](https://github.com/netsurf-browser/libdom/blob/e4150b65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `doc` | `@struct_dom_document` | DOM document object: the document node and its document-wide URI, node-list and event state. |
-| `data` | `@dom_string` | — |
+| `data` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 | `result` | `@@struct_dom_cdata_section` | — |
 
 **LMX result type:** `dom_exception`.
@@ -940,7 +974,9 @@ document\dom\libdom\dom_document_create_cdata_section(input_doc input_data input
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [document.h:205](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L205) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
+Source: [document.h:205](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L205) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_98fc7a2ee51d86b5"></a>
@@ -951,7 +987,7 @@ Source: [document.h:205](https://github.com/netsurf-browser/libdom/blob/e4150b65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `doc` | `@struct_dom_document` | DOM document object: the document node and its document-wide URI, node-list and event state. |
-| `data` | `@dom_string` | — |
+| `data` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 | `result` | `@@struct_dom_comment` | — |
 
 **LMX result type:** `dom_exception`.
@@ -970,7 +1006,9 @@ document\dom\libdom\dom_document_create_comment(input_doc input_data input_resul
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [document.h:194](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L194) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
+Source: [document.h:194](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L194) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_9b60990a77d2353f"></a>
@@ -1001,6 +1039,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [document.h:172](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L172) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_1851bbb85c0840cf"></a>
 ## `dom_document_create_element`
@@ -1010,7 +1050,7 @@ Source: [document.h:172](https://github.com/netsurf-browser/libdom/blob/e4150b65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `doc` | `@struct_dom_document` | DOM document object: the document node and its document-wide URI, node-list and event state. |
-| `tag_name` | `@dom_string` | — |
+| `tag_name` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 | `result` | `@@struct_dom_element` | DOM element node with its attributes, namespace-related identifiers and class list. |
 
 **LMX result type:** `dom_exception`.
@@ -1029,7 +1069,9 @@ document\dom\libdom\dom_document_create_element(input_doc input_tag_name input_r
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [document.h:161](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L161) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
+Source: [document.h:161](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L161) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_f247e4be0e7e1059"></a>
@@ -1040,8 +1082,8 @@ Source: [document.h:161](https://github.com/netsurf-browser/libdom/blob/e4150b65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `doc` | `@struct_dom_document` | DOM document object: the document node and its document-wide URI, node-list and event state. |
-| `namespace` | `@dom_string` | — |
-| `qname` | `@dom_string` | — |
+| `namespace` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
+| `qname` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 | `result` | `@@struct_dom_element` | DOM element node with its attributes, namespace-related identifiers and class list. |
 
 **LMX result type:** `dom_exception`.
@@ -1060,7 +1102,9 @@ document\dom\libdom\dom_document_create_element_ns(input_doc input_namespace inp
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [document.h:275](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L275) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
+Source: [document.h:275](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L275) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_4263f8b82ae56667"></a>
@@ -1071,7 +1115,7 @@ Source: [document.h:275](https://github.com/netsurf-browser/libdom/blob/e4150b65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `doc` | `@struct_dom_document` | DOM document object: the document node and its document-wide URI, node-list and event state. |
-| `name` | `@dom_string` | — |
+| `name` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 | `result` | `@@struct_dom_entity_reference` | — |
 
 **LMX result type:** `dom_exception`.
@@ -1090,7 +1134,9 @@ document\dom\libdom\dom_document_create_entity_reference(input_doc input_name in
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [document.h:241](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L241) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
+Source: [document.h:241](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L241) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_2d6e868d2ac76a12"></a>
@@ -1101,8 +1147,8 @@ Source: [document.h:241](https://github.com/netsurf-browser/libdom/blob/e4150b65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `doc` | `@struct_dom_document` | DOM document object: the document node and its document-wide URI, node-list and event state. |
-| `target` | `@dom_string` | — |
-| `data` | `@dom_string` | — |
+| `target` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
+| `data` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 | `result` | `@@struct_dom_processing_instruction` | — |
 
 **LMX result type:** `dom_exception`.
@@ -1121,7 +1167,9 @@ document\dom\libdom\dom_document_create_processing_instruction(input_doc input_t
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [document.h:216](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L216) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
+Source: [document.h:216](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L216) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_71d1970be4014ea5"></a>
@@ -1132,7 +1180,7 @@ Source: [document.h:216](https://github.com/netsurf-browser/libdom/blob/e4150b65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `doc` | `@struct_dom_document` | DOM document object: the document node and its document-wide URI, node-list and event state. |
-| `data` | `@dom_string` | — |
+| `data` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 | `result` | `@@struct_dom_text` | — |
 
 **LMX result type:** `dom_exception`.
@@ -1151,7 +1199,9 @@ document\dom\libdom\dom_document_create_text_node(input_doc input_data input_res
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [document.h:183](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L183) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
+Source: [document.h:183](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L183) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_0fada98327dd9abe"></a>
@@ -1162,7 +1212,7 @@ Source: [document.h:183](https://github.com/netsurf-browser/libdom/blob/e4150b65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `doc` | `@struct_dom_document` | DOM document object: the document node and its document-wide URI, node-list and event state. |
-| `result` | `@@struct_dom_document_type` | — |
+| `result` | `@@struct_dom_document_type` | Value of the DOM `doctype` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -1181,6 +1231,8 @@ document\dom\libdom\dom_document_get_doctype(input_doc input_result)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [document.h:133](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L133) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_1bf897f0e0832027"></a>
@@ -1211,6 +1263,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [document.h:151](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L151) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_c9ee7995830edae0"></a>
 ## `dom_document_get_dom_config`
@@ -1220,7 +1274,7 @@ Source: [document.h:151](https://github.com/netsurf-browser/libdom/blob/e4150b65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `doc` | `@struct_dom_document` | DOM document object: the document node and its document-wide URI, node-list and event state. |
-| `result` | `@@struct_dom_configuration` | — |
+| `result` | `@@struct_dom_configuration` | Value of the DOM `dom_config` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -1240,6 +1294,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [document.h:424](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L424) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_c598ba829fec7a78"></a>
 ## `dom_document_get_element_by_id`
@@ -1249,7 +1305,7 @@ Source: [document.h:424](https://github.com/netsurf-browser/libdom/blob/e4150b65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `doc` | `@struct_dom_document` | DOM document object: the document node and its document-wide URI, node-list and event state. |
-| `id` | `@dom_string` | — |
+| `id` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 | `result` | `@@struct_dom_element` | DOM element node with its attributes, namespace-related identifiers and class list. |
 
 **LMX result type:** `dom_exception`.
@@ -1268,7 +1324,9 @@ document\dom\libdom\dom_document_get_element_by_id(input_doc input_id input_resu
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [document.h:312](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L312) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
+Source: [document.h:312](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L312) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_3678ac13be0273d7"></a>
@@ -1279,8 +1337,8 @@ Source: [document.h:312](https://github.com/netsurf-browser/libdom/blob/e4150b65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `doc` | `@struct_dom_document` | DOM document object: the document node and its document-wide URI, node-list and event state. |
-| `tagname` | `@dom_string` | — |
-| `result` | `@@struct_dom_nodelist` | — |
+| `tagname` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
+| `result` | `@@struct_dom_nodelist` | Ordered collection of DOM nodes. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -1298,7 +1356,9 @@ document\dom\libdom\dom_document_get_elements_by_tag_name(input_doc input_tagnam
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [document.h:253](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L253) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
+Source: [document.h:253](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L253) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_1b33e7599c79e20e"></a>
@@ -1309,9 +1369,9 @@ Source: [document.h:253](https://github.com/netsurf-browser/libdom/blob/e4150b65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `doc` | `@struct_dom_document` | DOM document object: the document node and its document-wide URI, node-list and event state. |
-| `namespace` | `@dom_string` | — |
-| `localname` | `@dom_string` | — |
-| `result` | `@@struct_dom_nodelist` | — |
+| `namespace` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
+| `localname` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
+| `result` | `@@struct_dom_nodelist` | Ordered collection of DOM nodes. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -1329,7 +1389,9 @@ document\dom\libdom\dom_document_get_elements_by_tag_name_ns(input_doc input_nam
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [document.h:300](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L300) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
+Source: [document.h:300](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L300) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_cae7e7e37a15303e"></a>
@@ -1340,7 +1402,7 @@ Source: [document.h:300](https://github.com/netsurf-browser/libdom/blob/e4150b65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `doc` | `@struct_dom_document` | DOM document object: the document node and its document-wide URI, node-list and event state. |
-| `result` | `@@dom_implementation` | — |
+| `result` | `@@dom_implementation` | Value of the DOM `implementation` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -1360,6 +1422,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [document.h:142](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L142) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_6e4bf9ae39c65aa6"></a>
 ## `dom_document_get_input_encoding`
@@ -1369,7 +1433,7 @@ Source: [document.h:142](https://github.com/netsurf-browser/libdom/blob/e4150b65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `doc` | `@struct_dom_document` | DOM document object: the document node and its document-wide URI, node-list and event state. |
-| `result` | `@@dom_string` | — |
+| `result` | `@@dom_string` | Value of the DOM `input_encoding` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -1389,6 +1453,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [document.h:323](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L323) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_a1ebfcbe4a5ad8a3"></a>
 ## `dom_document_get_quirks_mode`
@@ -1398,7 +1464,7 @@ Source: [document.h:323](https://github.com/netsurf-browser/libdom/blob/e4150b65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `doc` | `@dom_document` | DOM document object: the document node and its document-wide URI, node-list and event state. |
-| `result` | `@dom_document_quirks_mode` | — |
+| `result` | `@dom_document_quirks_mode` | Value of the DOM `quirks_mode` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -1418,6 +1484,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [document.h:453](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L453) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_6efa0295ddc79b0e"></a>
 ## `dom_document_get_strict_error_checking`
@@ -1427,7 +1495,7 @@ Source: [document.h:453](https://github.com/netsurf-browser/libdom/blob/e4150b65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `doc` | `@struct_dom_document` | DOM document object: the document node and its document-wide URI, node-list and event state. |
-| `result` | `@native_bool` | — |
+| `result` | `@native_bool` | Value of the DOM `strict_error_checking` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -1447,6 +1515,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [document.h:377](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L377) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_255d1a837001c499"></a>
 ## `dom_document_get_uri`
@@ -1456,7 +1526,7 @@ Source: [document.h:377](https://github.com/netsurf-browser/libdom/blob/e4150b65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `doc` | `@struct_dom_document` | DOM document object: the document node and its document-wide URI, node-list and event state. |
-| `result` | `@@dom_string` | — |
+| `result` | `@@dom_string` | Value of the DOM `uri` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -1476,6 +1546,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [document.h:397](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L397) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_b67da83fdb406b51"></a>
 ## `dom_document_get_xml_encoding`
@@ -1485,7 +1557,7 @@ Source: [document.h:397](https://github.com/netsurf-browser/libdom/blob/e4150b65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `doc` | `@struct_dom_document` | DOM document object: the document node and its document-wide URI, node-list and event state. |
-| `result` | `@@dom_string` | — |
+| `result` | `@@dom_string` | Value of the DOM `xml_encoding` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -1505,6 +1577,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [document.h:332](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L332) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_b8400e25db2c1d57"></a>
 ## `dom_document_get_xml_standalone`
@@ -1514,7 +1588,7 @@ Source: [document.h:332](https://github.com/netsurf-browser/libdom/blob/e4150b65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `doc` | `@struct_dom_document` | DOM document object: the document node and its document-wide URI, node-list and event state. |
-| `result` | `@native_bool` | — |
+| `result` | `@native_bool` | Value of the DOM `xml_standalone` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -1534,6 +1608,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [document.h:341](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L341) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_67077679e279ca23"></a>
 ## `dom_document_get_xml_version`
@@ -1543,7 +1619,7 @@ Source: [document.h:341](https://github.com/netsurf-browser/libdom/blob/e4150b65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `doc` | `@struct_dom_document` | DOM document object: the document node and its document-wide URI, node-list and event state. |
-| `result` | `@@dom_string` | — |
+| `result` | `@@dom_string` | Value of the DOM `xml_version` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -1562,6 +1638,8 @@ document\dom\libdom\dom_document_get_xml_version(input_doc input_result)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [document.h:359](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L359) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_7204e295937a1fcf"></a>
@@ -1594,6 +1672,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [document.h:265](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L265) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_ebbf5e7047cfd6d0"></a>
 ## `dom_document_normalize`
@@ -1622,6 +1702,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [document.h:433](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L433) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_b157ca2889c79eee"></a>
 ## `dom_document_rename_node`
@@ -1632,8 +1714,8 @@ Source: [document.h:433](https://github.com/netsurf-browser/libdom/blob/e4150b65
 |---|---|---|
 | `doc` | `@struct_dom_document` | DOM document object: the document node and its document-wide URI, node-list and event state. |
 | `node` | `@struct_dom_node` | DOM tree node with a name/value, owning document and parent, child and sibling relationships. |
-| `namespace` | `@dom_string` | — |
-| `qname` | `@dom_string` | — |
+| `namespace` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
+| `qname` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 | `result` | `@@struct_dom_node` | DOM tree node with a name/value, owning document and parent, child and sibling relationships. |
 
 **LMX result type:** `dom_exception`.
@@ -1652,7 +1734,9 @@ document\dom\libdom\dom_document_rename_node(input_doc input_node input_namespac
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [document.h:440](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L440) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
+Source: [document.h:440](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L440) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_d9925e1343040494"></a>
@@ -1663,7 +1747,7 @@ Source: [document.h:440](https://github.com/netsurf-browser/libdom/blob/e4150b65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `doc` | `@dom_document` | DOM document object: the document node and its document-wide URI, node-list and event state. |
-| `quirks` | `dom_document_quirks_mode` | — |
+| `quirks` | `dom_document_quirks_mode` | Value assigned to the DOM `quirks_mode` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -1683,6 +1767,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [document.h:462](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L462) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_e118e5a4d721a82e"></a>
 ## `dom_document_set_strict_error_checking`
@@ -1692,7 +1778,7 @@ Source: [document.h:462](https://github.com/netsurf-browser/libdom/blob/e4150b65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `doc` | `@struct_dom_document` | DOM document object: the document node and its document-wide URI, node-list and event state. |
-| `strict` | `native_bool` | — |
+| `strict` | `native_bool` | Value assigned to the DOM `strict_error_checking` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -1712,6 +1798,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [document.h:387](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L387) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_d4ea939e7bf0e3f1"></a>
 ## `dom_document_set_uri`
@@ -1721,7 +1809,7 @@ Source: [document.h:387](https://github.com/netsurf-browser/libdom/blob/e4150b65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `doc` | `@struct_dom_document` | DOM document object: the document node and its document-wide URI, node-list and event state. |
-| `uri` | `@dom_string` | — |
+| `uri` | `@dom_string` | Value assigned to the DOM `uri` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -1741,6 +1829,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [document.h:406](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L406) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_a3d47652c366015f"></a>
 ## `dom_document_set_xml_standalone`
@@ -1750,7 +1840,7 @@ Source: [document.h:406](https://github.com/netsurf-browser/libdom/blob/e4150b65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `doc` | `@struct_dom_document` | DOM document object: the document node and its document-wide URI, node-list and event state. |
-| `standalone` | `native_bool` | — |
+| `standalone` | `native_bool` | Value assigned to the DOM `xml_standalone` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -1770,6 +1860,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [document.h:350](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L350) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_2a7ceae207b74be8"></a>
 ## `dom_document_set_xml_version`
@@ -1779,7 +1871,7 @@ Source: [document.h:350](https://github.com/netsurf-browser/libdom/blob/e4150b65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `doc` | `@struct_dom_document` | DOM document object: the document node and its document-wide URI, node-list and event state. |
-| `version` | `@dom_string` | — |
+| `version` | `@dom_string` | Value assigned to the DOM `xml_version` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -1799,6 +1891,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [document.h:368](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L368) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_2cc7b6e4246aa76e"></a>
 ## `dom_document_type_get_entities`
@@ -1808,7 +1902,7 @@ Source: [document.h:368](https://github.com/netsurf-browser/libdom/blob/e4150b65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `doc_type` | `@struct_dom_document_type` | — |
-| `result` | `@@struct_dom_namednodemap` | — |
+| `result` | `@@struct_dom_namednodemap` | Value of the DOM `entities` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -1828,7 +1922,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [document_type.h:51](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document_type.h#L51)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_ed9678d10db7a547"></a>
@@ -1839,7 +1933,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `doc_type` | `@struct_dom_document_type` | — |
-| `result` | `@@dom_string` | — |
+| `result` | `@@dom_string` | Value of the DOM `internal_subset` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -1859,7 +1953,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [document_type.h:93](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document_type.h#L93)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e3dc42a6f6df72fa"></a>
@@ -1870,7 +1964,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `doc_type` | `@struct_dom_document_type` | — |
-| `result` | `@@dom_string` | — |
+| `result` | `@@dom_string` | Value of the DOM `name` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -1890,7 +1984,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [document_type.h:42](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document_type.h#L42)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_a73cc3ddfe24f92d"></a>
@@ -1901,7 +1995,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `doc_type` | `@struct_dom_document_type` | — |
-| `result` | `@@struct_dom_namednodemap` | — |
+| `result` | `@@struct_dom_namednodemap` | Value of the DOM `notations` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -1921,7 +2015,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [document_type.h:61](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document_type.h#L61)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_5833d6487a7f1125"></a>
@@ -1932,7 +2026,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `doc_type` | `@struct_dom_document_type` | — |
-| `result` | `@@dom_string` | — |
+| `result` | `@@dom_string` | Value of the DOM `public_id` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -1952,7 +2046,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [document_type.h:71](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document_type.h#L71)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_ee51f25d9647870c"></a>
@@ -1963,7 +2057,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `doc_type` | `@struct_dom_document_type` | — |
-| `result` | `@@dom_string` | — |
+| `result` | `@@dom_string` | Value of the DOM `system_id` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -1983,7 +2077,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [document_type.h:82](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document_type.h#L82)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_63b27f49a256f409"></a>
@@ -1994,8 +2088,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `element` | `@struct_dom_element` | DOM element node with its attributes, namespace-related identifiers and class list. |
-| `name` | `@dom_string` | — |
-| `value` | `@@dom_string` | — |
+| `name` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
+| `value` | `@@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -2013,7 +2107,9 @@ document\dom\libdom\dom_element_get_attribute(input_element input_name input_val
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [element.h:110](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L110) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
+Source: [element.h:110](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L110) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_506af204a507df65"></a>
@@ -2024,7 +2120,7 @@ Source: [element.h:110](https://github.com/netsurf-browser/libdom/blob/e4150b65e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `element` | `@struct_dom_element` | DOM element node with its attributes, namespace-related identifiers and class list. |
-| `name` | `@dom_string` | — |
+| `name` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 | `result` | `@@struct_dom_attr` | — |
 
 **LMX result type:** `dom_exception`.
@@ -2043,7 +2139,9 @@ document\dom\libdom\dom_element_get_attribute_node(input_element input_name inpu
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [element.h:139](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L139) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
+Source: [element.h:139](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L139) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_a779cd9203e83f6d"></a>
@@ -2054,8 +2152,8 @@ Source: [element.h:139](https://github.com/netsurf-browser/libdom/blob/e4150b65e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `element` | `@struct_dom_element` | DOM element node with its attributes, namespace-related identifiers and class list. |
-| `namespace` | `@dom_string` | — |
-| `localname` | `@dom_string` | — |
+| `namespace` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
+| `localname` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 | `result` | `@@struct_dom_attr` | — |
 
 **LMX result type:** `dom_exception`.
@@ -2074,7 +2172,9 @@ document\dom\libdom\dom_element_get_attribute_node_ns(input_element input_namesp
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [element.h:224](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L224) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
+Source: [element.h:224](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L224) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_bb9371a2e72ae775"></a>
@@ -2085,9 +2185,9 @@ Source: [element.h:224](https://github.com/netsurf-browser/libdom/blob/e4150b65e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `element` | `@struct_dom_element` | DOM element node with its attributes, namespace-related identifiers and class list. |
-| `namespace` | `@dom_string` | — |
-| `localname` | `@dom_string` | — |
-| `value` | `@@dom_string` | — |
+| `namespace` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
+| `localname` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
+| `value` | `@@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -2105,7 +2205,9 @@ document\dom\libdom\dom_element_get_attribute_ns(input_element input_namespace i
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [element.h:186](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L186) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
+Source: [element.h:186](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L186) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_97674c07cd1f7721"></a>
@@ -2117,7 +2219,7 @@ Source: [element.h:186](https://github.com/netsurf-browser/libdom/blob/e4150b65e
 |---|---|---|
 | `element` | `@struct_dom_element` | DOM element node with its attributes, namespace-related identifiers and class list. |
 | `classes` | `@@@lwc_string` | — |
-| `n_classes` | `@uint32_t` | — |
+| `n_classes` | `@uint32_t` | Number of entries in `classes`. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -2137,6 +2239,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [element.h:327](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L327) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_e7d4e7f1bedd051d"></a>
 ## `dom_element_get_elements_by_tag_name`
@@ -2146,8 +2250,8 @@ Source: [element.h:327](https://github.com/netsurf-browser/libdom/blob/e4150b65e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `element` | `@struct_dom_element` | DOM element node with its attributes, namespace-related identifiers and class list. |
-| `name` | `@dom_string` | — |
-| `result` | `@@struct_dom_nodelist` | — |
+| `name` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
+| `result` | `@@struct_dom_nodelist` | Ordered collection of DOM nodes. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -2165,7 +2269,9 @@ document\dom\libdom\dom_element_get_elements_by_tag_name(input_element input_nam
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [element.h:174](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L174) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
+Source: [element.h:174](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L174) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_178471c2c100863d"></a>
@@ -2176,9 +2282,9 @@ Source: [element.h:174](https://github.com/netsurf-browser/libdom/blob/e4150b65e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `element` | `@struct_dom_element` | DOM element node with its attributes, namespace-related identifiers and class list. |
-| `namespace` | `@dom_string` | — |
-| `localname` | `@dom_string` | — |
-| `result` | `@@struct_dom_nodelist` | — |
+| `namespace` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
+| `localname` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
+| `result` | `@@struct_dom_nodelist` | Ordered collection of DOM nodes. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -2196,7 +2302,9 @@ document\dom\libdom\dom_element_get_elements_by_tag_name_ns(input_element input_
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [element.h:249](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L249) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
+Source: [element.h:249](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L249) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_55fff20364cef41d"></a>
@@ -2207,7 +2315,7 @@ Source: [element.h:249](https://github.com/netsurf-browser/libdom/blob/e4150b65e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `element` | `@struct_dom_element` | DOM element node with its attributes, namespace-related identifiers and class list. |
-| `result` | `@@struct_dom_type_info` | — |
+| `result` | `@@struct_dom_type_info` | Value of the DOM `schema_type_info` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -2227,6 +2335,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [element.h:282](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L282) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_f891be09c8fdb3a9"></a>
 ## `dom_element_get_tag_name`
@@ -2236,7 +2346,7 @@ Source: [element.h:282](https://github.com/netsurf-browser/libdom/blob/e4150b65e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `element` | `@struct_dom_element` | DOM element node with its attributes, namespace-related identifiers and class list. |
-| `name` | `@@dom_string` | — |
+| `name` | `@@dom_string` | Value of the DOM `tag_name` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -2256,6 +2366,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [element.h:101](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L101) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_1e133bc47d52fd59"></a>
 ## `dom_element_has_attribute`
@@ -2265,7 +2377,7 @@ Source: [element.h:101](https://github.com/netsurf-browser/libdom/blob/e4150b65e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `element` | `@struct_dom_element` | DOM element node with its attributes, namespace-related identifiers and class list. |
-| `name` | `@dom_string` | — |
+| `name` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 | `result` | `@native_bool` | — |
 
 **LMX result type:** `dom_exception`.
@@ -2284,7 +2396,9 @@ document\dom\libdom\dom_element_has_attribute(input_element input_name input_res
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [element.h:261](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L261) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
+Source: [element.h:261](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L261) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_2a1592bf093689cb"></a>
@@ -2295,8 +2409,8 @@ Source: [element.h:261](https://github.com/netsurf-browser/libdom/blob/e4150b65e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `element` | `@struct_dom_element` | DOM element node with its attributes, namespace-related identifiers and class list. |
-| `namespace` | `@dom_string` | — |
-| `localname` | `@dom_string` | — |
+| `namespace` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
+| `localname` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 | `result` | `@native_bool` | — |
 
 **LMX result type:** `dom_exception`.
@@ -2315,7 +2429,9 @@ document\dom\libdom\dom_element_has_attribute_ns(input_element input_namespace i
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [element.h:271](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L271) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
+Source: [element.h:271](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L271) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_d6bc549fae862c4b"></a>
@@ -2346,6 +2462,8 @@ document\dom\libdom\dom_element_has_class(input_element input_name input_match)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [element.h:338](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L338) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_fab0ecfb28b3dca3"></a>
@@ -2383,6 +2501,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [element.c:1232](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/element.c#L1232) · [element.h:349](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L349) · [element.h:353](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L353)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_777111b93bb54270"></a>
 ## `dom_element_named_parent_node`
@@ -2417,6 +2537,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [element.c:1264](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/element.c#L1264) · [element.h:355](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L355)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_33c5b23bb0129325"></a>
 ## `dom_element_parent_node`
@@ -2450,6 +2572,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [element.c:1296](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/element.c#L1296) · [element.h:357](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L357)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_7ad16409dcfd34ee"></a>
 ## `dom_element_remove_attribute`
@@ -2459,7 +2583,7 @@ Source: [element.c:1296](https://github.com/netsurf-browser/libdom/blob/e4150b65
 | Name | LMX type | Meaning |
 |---|---|---|
 | `element` | `@struct_dom_element` | DOM element node with its attributes, namespace-related identifiers and class list. |
-| `name` | `@dom_string` | — |
+| `name` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -2477,7 +2601,9 @@ document\dom\libdom\dom_element_remove_attribute(input_element input_name)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [element.h:130](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L130) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
+Source: [element.h:130](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L130) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_77a855e42aa6513a"></a>
@@ -2509,6 +2635,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [element.h:161](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L161) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_4610e6cd31d21006"></a>
 ## `dom_element_remove_attribute_ns`
@@ -2518,8 +2646,8 @@ Source: [element.h:161](https://github.com/netsurf-browser/libdom/blob/e4150b65e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `element` | `@struct_dom_element` | DOM element node with its attributes, namespace-related identifiers and class list. |
-| `namespace` | `@dom_string` | — |
-| `localname` | `@dom_string` | — |
+| `namespace` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
+| `localname` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -2537,7 +2665,9 @@ document\dom\libdom\dom_element_remove_attribute_ns(input_element input_namespac
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [element.h:211](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L211) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
+Source: [element.h:211](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L211) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_0d065530cba1f768"></a>
@@ -2548,8 +2678,8 @@ Source: [element.h:211](https://github.com/netsurf-browser/libdom/blob/e4150b65e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `element` | `@struct_dom_element` | DOM element node with its attributes, namespace-related identifiers and class list. |
-| `name` | `@dom_string` | — |
-| `value` | `@dom_string` | — |
+| `name` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
+| `value` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -2567,7 +2697,9 @@ document\dom\libdom\dom_element_set_attribute(input_element input_name input_val
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [element.h:120](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L120) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
+Source: [element.h:120](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L120) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_b4802ee0d0c1a0a1"></a>
@@ -2599,6 +2731,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [element.h:150](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L150) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_d754cc492c3e88c7"></a>
 ## `dom_element_set_attribute_node_ns`
@@ -2629,6 +2763,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [element.h:237](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L237) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_d1b23f59e8844280"></a>
 ## `dom_element_set_attribute_ns`
@@ -2638,9 +2774,9 @@ Source: [element.h:237](https://github.com/netsurf-browser/libdom/blob/e4150b65e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `element` | `@struct_dom_element` | DOM element node with its attributes, namespace-related identifiers and class list. |
-| `namespace` | `@dom_string` | — |
-| `qname` | `@dom_string` | — |
-| `value` | `@dom_string` | — |
+| `namespace` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
+| `qname` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
+| `value` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -2658,7 +2794,9 @@ document\dom\libdom\dom_element_set_attribute_ns(input_element input_namespace i
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [element.h:198](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L198) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
+Source: [element.h:198](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L198) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_85765c2336835ef0"></a>
@@ -2669,7 +2807,7 @@ Source: [element.h:198](https://github.com/netsurf-browser/libdom/blob/e4150b65e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `element` | `@struct_dom_element` | DOM element node with its attributes, namespace-related identifiers and class list. |
-| `name` | `@dom_string` | — |
+| `name` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 | `is_id` | `native_bool` | — |
 
 **LMX result type:** `dom_exception`.
@@ -2688,7 +2826,9 @@ document\dom\libdom\dom_element_set_id_attribute(input_element input_name input_
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [element.h:292](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L292) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
+Source: [element.h:292](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L292) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_be09fde8d9fc661d"></a>
@@ -2720,6 +2860,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [element.h:315](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L315) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_31ec81eed244b2f3"></a>
 ## `dom_element_set_id_attribute_ns`
@@ -2729,8 +2871,8 @@ Source: [element.h:315](https://github.com/netsurf-browser/libdom/blob/e4150b65e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `element` | `@struct_dom_element` | DOM element node with its attributes, namespace-related identifiers and class list. |
-| `namespace` | `@dom_string` | — |
-| `localname` | `@dom_string` | — |
+| `namespace` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
+| `localname` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 | `is_id` | `native_bool` | — |
 
 **LMX result type:** `dom_exception`.
@@ -2749,7 +2891,9 @@ document\dom\libdom\dom_element_set_id_attribute_ns(input_element input_namespac
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [element.h:303](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L303) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
+Source: [element.h:303](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L303) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_536dc7fd13111ce2"></a>
@@ -2783,6 +2927,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [event_listener.c:13](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/events/event_listener.c#L13) · [event_listener.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/events/event_listener.h#L20)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: DOM event](https://en.wikipedia.org/wiki/DOM_event) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_c9fc7253b6267b89"></a>
 ## `dom_event_listener_ref`
@@ -2810,6 +2956,8 @@ document\dom\libdom\dom_event_listener_ref(input_listener)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [event_listener.c:38](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/events/event_listener.c#L38) · [event_listener.h:23](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/events/event_listener.h#L23)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: DOM event](https://en.wikipedia.org/wiki/DOM_event) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_37f3be83ffb6c985"></a>
@@ -2839,6 +2987,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [event_listener.c:48](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/events/event_listener.c#L48) · [event_listener.h:24](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/events/event_listener.h#L24)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: DOM event](https://en.wikipedia.org/wiki/DOM_event) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_cd975816a48092a8"></a>
 ## `dom_event_target_add_event_listener`
@@ -2848,7 +2998,7 @@ Source: [event_listener.c:48](https://github.com/netsurf-browser/libdom/blob/e41
 | Name | LMX type | Meaning |
 |---|---|---|
 | `et` | `@dom_event_target` | — |
-| `type` | `@dom_string` | — |
+| `type` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 | `listener` | `@struct_dom_event_listener` | — |
 | `capture` | `native_bool` | — |
 
@@ -2868,9 +3018,9 @@ document\dom\libdom\dom_event_target_add_event_listener(input_et input_type inpu
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [event_target.h:48](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/events/event_target.h#L48)
+Source: [event_target.h:48](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/events/event_target.h#L48) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: DOM event](https://en.wikipedia.org/wiki/DOM_event) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e055b1cdb3d84e96"></a>
@@ -2881,8 +3031,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `et` | `@dom_event_target` | — |
-| `namespace` | `@dom_string` | — |
-| `type` | `@dom_string` | — |
+| `namespace` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
+| `type` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 | `listener` | `@struct_dom_event_listener` | — |
 | `capture` | `native_bool` | — |
 
@@ -2902,9 +3052,9 @@ document\dom\libdom\dom_event_target_add_event_listener_ns(input_et input_namesp
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [event_target.h:82](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/events/event_target.h#L82)
+Source: [event_target.h:82](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/events/event_target.h#L82) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: DOM event](https://en.wikipedia.org/wiki/DOM_event) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_96ff3a9d04ae7e04"></a>
@@ -2915,7 +3065,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `et` | `@dom_event_target` | — |
-| `evt` | `@struct_dom_event` | — |
+| `evt` | `@struct_dom_event` | DOM event object used for event dispatch. † |
 | `success` | `@native_bool` | — |
 
 **LMX result type:** `dom_exception`.
@@ -2936,7 +3086,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [event_target.h:72](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/events/event_target.h#L72)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: DOM event](https://en.wikipedia.org/wiki/DOM_event) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_292c257040ea58cb"></a>
@@ -2947,7 +3097,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `et` | `@dom_event_target` | — |
-| `type` | `@dom_string` | — |
+| `type` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 | `listener` | `@struct_dom_event_listener` | — |
 | `capture` | `native_bool` | — |
 
@@ -2967,9 +3117,9 @@ document\dom\libdom\dom_event_target_remove_event_listener(input_et input_type i
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [event_target.h:60](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/events/event_target.h#L60)
+Source: [event_target.h:60](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/events/event_target.h#L60) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: DOM event](https://en.wikipedia.org/wiki/DOM_event) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_34c6d13115e62a69"></a>
@@ -2980,8 +3130,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `et` | `@dom_event_target` | — |
-| `namespace` | `@dom_string` | — |
-| `type` | `@dom_string` | — |
+| `namespace` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
+| `type` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 | `listener` | `@struct_dom_event_listener` | — |
 | `capture` | `native_bool` | — |
 
@@ -3001,9 +3151,9 @@ document\dom\libdom\dom_event_target_remove_event_listener_ns(input_et input_nam
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [event_target.h:96](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/events/event_target.h#L96)
+Source: [event_target.h:96](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/events/event_target.h#L96) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: DOM event](https://en.wikipedia.org/wiki/DOM_event) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_899d4ab586609ca0"></a>
@@ -3035,6 +3185,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_anchor_element.c:215](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_anchor_element.c#L215) · [html_anchor_element.h:91](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_anchor_element.h#L91)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_747f18fe5a8e37c3"></a>
 ## `dom_html_anchor_element_focus`
@@ -3065,6 +3217,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_anchor_element.c:235](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_anchor_element.c#L235) · [html_anchor_element.h:92](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_anchor_element.h#L92)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_4c45c5ffdbfbd5c3"></a>
 ## `dom_html_anchor_element_get_access_key`
@@ -3073,8 +3227,8 @@ Source: [html_anchor_element.c:235](https://github.com/netsurf-browser/libdom/bl
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `anchor` | `@dom_html_anchor_element` | — |
-| `access_key` | `@@dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | DOM object representing an HTML a element. † |
+| `access_key` | `@@dom_string` | Value of the DOM `access_key` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -3094,7 +3248,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_anchor_element.h:19](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_anchor_element.h#L19)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_f4f1462c341834bd"></a>
@@ -3104,8 +3258,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `anchor` | `@dom_html_anchor_element` | — |
-| `charset` | `@@dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | DOM object representing an HTML a element. † |
+| `charset` | `@@dom_string` | Value of the DOM `charset` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -3125,7 +3279,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_anchor_element.h:25](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_anchor_element.h#L25)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_355d77c67ba554e9"></a>
@@ -3135,8 +3289,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `anchor` | `@dom_html_anchor_element` | — |
-| `coords` | `@@dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | DOM object representing an HTML a element. † |
+| `coords` | `@@dom_string` | Value of the DOM `coords` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -3156,7 +3310,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_anchor_element.h:31](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_anchor_element.h#L31)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_c5459aca86bea2ad"></a>
@@ -3166,8 +3320,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `anchor` | `@dom_html_anchor_element` | — |
-| `href` | `@@dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | DOM object representing an HTML a element. † |
+| `href` | `@@dom_string` | Value of the DOM `href` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -3187,7 +3341,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_anchor_element.h:37](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_anchor_element.h#L37)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e8fb38519187c830"></a>
@@ -3197,8 +3351,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `anchor` | `@dom_html_anchor_element` | — |
-| `hreflang` | `@@dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | DOM object representing an HTML a element. † |
+| `hreflang` | `@@dom_string` | Value of the DOM `hreflang` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -3218,7 +3372,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_anchor_element.h:43](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_anchor_element.h#L43)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_f9d651d32e5c2ff3"></a>
@@ -3228,8 +3382,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `anchor` | `@dom_html_anchor_element` | — |
-| `name` | `@@dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | DOM object representing an HTML a element. † |
+| `name` | `@@dom_string` | Value of the DOM `name` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -3249,7 +3403,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_anchor_element.h:49](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_anchor_element.h#L49)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_b1a2c6b1c8d41201"></a>
@@ -3259,8 +3413,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `anchor` | `@dom_html_anchor_element` | — |
-| `rel` | `@@dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | DOM object representing an HTML a element. † |
+| `rel` | `@@dom_string` | Value of the DOM `rel` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -3280,7 +3434,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_anchor_element.h:55](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_anchor_element.h#L55)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_fa9f4a74b0488dd0"></a>
@@ -3290,8 +3444,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `anchor` | `@dom_html_anchor_element` | — |
-| `rev` | `@@dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | DOM object representing an HTML a element. † |
+| `rev` | `@@dom_string` | Value of the DOM `rev` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -3311,7 +3465,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_anchor_element.h:61](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_anchor_element.h#L61)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_4b89147f3a5392be"></a>
@@ -3321,8 +3475,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `anchor` | `@dom_html_anchor_element` | — |
-| `shape` | `@@dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | DOM object representing an HTML a element. † |
+| `shape` | `@@dom_string` | Value of the DOM `shape` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -3342,7 +3496,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_anchor_element.h:67](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_anchor_element.h#L67)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_0eb7a4ce7d8640eb"></a>
@@ -3352,8 +3506,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `anchor` | `@dom_html_anchor_element` | — |
-| `tab_index` | `@int32_t` | — |
+| `anchor` | `@dom_html_anchor_element` | DOM object representing an HTML a element. † |
+| `tab_index` | `@int32_t` | Value of the DOM `tab_index` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -3373,7 +3527,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_anchor_element.h:85](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_anchor_element.h#L85)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_cd0115015592ee57"></a>
@@ -3383,8 +3537,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `anchor` | `@dom_html_anchor_element` | — |
-| `target` | `@@dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | DOM object representing an HTML a element. † |
+| `target` | `@@dom_string` | Value of the DOM `target` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -3404,7 +3558,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_anchor_element.h:73](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_anchor_element.h#L73)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_b2bc7b3ae7efa669"></a>
@@ -3414,8 +3568,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `anchor` | `@dom_html_anchor_element` | — |
-| `type` | `@@dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | DOM object representing an HTML a element. † |
+| `type` | `@@dom_string` | Value of the DOM `type` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -3435,7 +3589,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_anchor_element.h:79](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_anchor_element.h#L79)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_277659759e5e58ca"></a>
@@ -3445,8 +3599,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `anchor` | `@dom_html_anchor_element` | — |
-| `access_key` | `@dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | DOM object representing an HTML a element. † |
+| `access_key` | `@dom_string` | Value assigned to the DOM `access_key` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -3466,7 +3620,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_anchor_element.h:22](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_anchor_element.h#L22)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_12a9a37f24897d22"></a>
@@ -3476,8 +3630,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `anchor` | `@dom_html_anchor_element` | — |
-| `charset` | `@dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | DOM object representing an HTML a element. † |
+| `charset` | `@dom_string` | Value assigned to the DOM `charset` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -3497,7 +3651,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_anchor_element.h:28](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_anchor_element.h#L28)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_459926aefd8fd8f8"></a>
@@ -3507,8 +3661,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `anchor` | `@dom_html_anchor_element` | — |
-| `coords` | `@dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | DOM object representing an HTML a element. † |
+| `coords` | `@dom_string` | Value assigned to the DOM `coords` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -3528,7 +3682,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_anchor_element.h:34](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_anchor_element.h#L34)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_a541bb40c3b0806a"></a>
@@ -3538,8 +3692,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `anchor` | `@dom_html_anchor_element` | — |
-| `href` | `@dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | DOM object representing an HTML a element. † |
+| `href` | `@dom_string` | Value assigned to the DOM `href` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -3559,7 +3713,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_anchor_element.h:40](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_anchor_element.h#L40)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_1686f7517785dcae"></a>
@@ -3569,8 +3723,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `anchor` | `@dom_html_anchor_element` | — |
-| `hreflang` | `@dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | DOM object representing an HTML a element. † |
+| `hreflang` | `@dom_string` | Value assigned to the DOM `hreflang` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -3590,7 +3744,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_anchor_element.h:46](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_anchor_element.h#L46)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_28b9cc11300b2b2f"></a>
@@ -3600,8 +3754,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `anchor` | `@dom_html_anchor_element` | — |
-| `name` | `@dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | DOM object representing an HTML a element. † |
+| `name` | `@dom_string` | Value assigned to the DOM `name` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -3621,7 +3775,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_anchor_element.h:52](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_anchor_element.h#L52)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_cb1031319d69cb53"></a>
@@ -3631,8 +3785,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `anchor` | `@dom_html_anchor_element` | — |
-| `rel` | `@dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | DOM object representing an HTML a element. † |
+| `rel` | `@dom_string` | Value assigned to the DOM `rel` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -3652,7 +3806,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_anchor_element.h:58](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_anchor_element.h#L58)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_345bf7461453cf5d"></a>
@@ -3662,8 +3816,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `anchor` | `@dom_html_anchor_element` | — |
-| `rev` | `@dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | DOM object representing an HTML a element. † |
+| `rev` | `@dom_string` | Value assigned to the DOM `rev` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -3683,7 +3837,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_anchor_element.h:64](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_anchor_element.h#L64)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_1957f6786cf5ce22"></a>
@@ -3693,8 +3847,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `anchor` | `@dom_html_anchor_element` | — |
-| `shape` | `@dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | DOM object representing an HTML a element. † |
+| `shape` | `@dom_string` | Value assigned to the DOM `shape` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -3714,7 +3868,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_anchor_element.h:70](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_anchor_element.h#L70)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_4ec0da3f1e2196a2"></a>
@@ -3724,8 +3878,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `anchor` | `@dom_html_anchor_element` | — |
-| `tab_index` | `uint32_t` | — |
+| `anchor` | `@dom_html_anchor_element` | DOM object representing an HTML a element. † |
+| `tab_index` | `uint32_t` | Value assigned to the DOM `tab_index` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -3745,7 +3899,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_anchor_element.h:88](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_anchor_element.h#L88)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_9c2440feae9c2cfa"></a>
@@ -3755,8 +3909,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `anchor` | `@dom_html_anchor_element` | — |
-| `target` | `@dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | DOM object representing an HTML a element. † |
+| `target` | `@dom_string` | Value assigned to the DOM `target` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -3776,7 +3930,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_anchor_element.h:76](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_anchor_element.h#L76)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_fec46ff5595e952e"></a>
@@ -3786,8 +3940,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `anchor` | `@dom_html_anchor_element` | — |
-| `type` | `@dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | DOM object representing an HTML a element. † |
+| `type` | `@dom_string` | Value assigned to the DOM `type` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -3807,7 +3961,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_anchor_element.h:82](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_anchor_element.h#L82)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e95fbe12f3290871"></a>
@@ -3817,8 +3971,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `applet` | `@dom_html_applet_element` | — |
-| `align` | `@@dom_string` | — |
+| `applet` | `@dom_html_applet_element` | DOM object representing an HTML applet element. † |
+| `align` | `@@dom_string` | Value of the DOM `align` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -3838,7 +3992,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_applet_element.h:18](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_applet_element.h#L18)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e4277c81cb894bd6"></a>
@@ -3848,8 +4002,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `applet` | `@dom_html_applet_element` | — |
-| `alt` | `@@dom_string` | — |
+| `applet` | `@dom_html_applet_element` | DOM object representing an HTML applet element. † |
+| `alt` | `@@dom_string` | Value of the DOM `alt` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -3869,7 +4023,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_applet_element.h:24](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_applet_element.h#L24)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_bc25afaabdd380c9"></a>
@@ -3879,8 +4033,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `applet` | `@dom_html_applet_element` | — |
-| `archive` | `@@dom_string` | — |
+| `applet` | `@dom_html_applet_element` | DOM object representing an HTML applet element. † |
+| `archive` | `@@dom_string` | Value of the DOM `archive` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -3900,7 +4054,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_applet_element.h:30](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_applet_element.h#L30)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_26ec02615962639b"></a>
@@ -3910,8 +4064,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `applet` | `@dom_html_applet_element` | — |
-| `code` | `@@dom_string` | — |
+| `applet` | `@dom_html_applet_element` | DOM object representing an HTML applet element. † |
+| `code` | `@@dom_string` | Value of the DOM `code` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -3931,7 +4085,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_applet_element.h:36](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_applet_element.h#L36)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_7a583943cfc63ab5"></a>
@@ -3941,8 +4095,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `applet` | `@dom_html_applet_element` | — |
-| `code_base` | `@@dom_string` | — |
+| `applet` | `@dom_html_applet_element` | DOM object representing an HTML applet element. † |
+| `code_base` | `@@dom_string` | Value of the DOM `code_base` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -3962,7 +4116,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_applet_element.h:42](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_applet_element.h#L42)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_48f040743750322d"></a>
@@ -3972,8 +4126,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `applet` | `@dom_html_applet_element` | — |
-| `height` | `@@dom_string` | — |
+| `applet` | `@dom_html_applet_element` | DOM object representing an HTML applet element. † |
+| `height` | `@@dom_string` | Value of the DOM `height` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -3993,7 +4147,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_applet_element.h:48](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_applet_element.h#L48)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_585c9fdc5a49fa5b"></a>
@@ -4003,8 +4157,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `applet` | `@dom_html_applet_element` | — |
-| `hspace` | `@int32_t` | — |
+| `applet` | `@dom_html_applet_element` | DOM object representing an HTML applet element. † |
+| `hspace` | `@int32_t` | Value of the DOM `hspace` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -4024,7 +4178,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_applet_element.h:73](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_applet_element.h#L73)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_8614e609e670469f"></a>
@@ -4034,8 +4188,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `applet` | `@dom_html_applet_element` | — |
-| `name` | `@@dom_string` | — |
+| `applet` | `@dom_html_applet_element` | DOM object representing an HTML applet element. † |
+| `name` | `@@dom_string` | Value of the DOM `name` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -4055,7 +4209,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_applet_element.h:54](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_applet_element.h#L54)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_b0bb63b174e980f5"></a>
@@ -4065,8 +4219,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `applet` | `@dom_html_applet_element` | — |
-| `object` | `@@dom_string` | — |
+| `applet` | `@dom_html_applet_element` | DOM object representing an HTML applet element. † |
+| `object` | `@@dom_string` | Value of the DOM `object` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -4086,7 +4240,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_applet_element.h:60](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_applet_element.h#L60)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_67cb26c0d6c2de64"></a>
@@ -4096,8 +4250,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `applet` | `@dom_html_applet_element` | — |
-| `vspace` | `@int32_t` | — |
+| `applet` | `@dom_html_applet_element` | DOM object representing an HTML applet element. † |
+| `vspace` | `@int32_t` | Value of the DOM `vspace` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -4117,7 +4271,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_applet_element.h:79](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_applet_element.h#L79)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e1ad37c830d5739a"></a>
@@ -4127,8 +4281,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `applet` | `@dom_html_applet_element` | — |
-| `width` | `@@dom_string` | — |
+| `applet` | `@dom_html_applet_element` | DOM object representing an HTML applet element. † |
+| `width` | `@@dom_string` | Value of the DOM `width` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -4148,7 +4302,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_applet_element.h:66](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_applet_element.h#L66)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_f8e447bcad59c5c8"></a>
@@ -4158,8 +4312,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `applet` | `@dom_html_applet_element` | — |
-| `align` | `@dom_string` | — |
+| `applet` | `@dom_html_applet_element` | DOM object representing an HTML applet element. † |
+| `align` | `@dom_string` | Value assigned to the DOM `align` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -4179,7 +4333,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_applet_element.h:21](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_applet_element.h#L21)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e83b2d16d33e357a"></a>
@@ -4189,8 +4343,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `applet` | `@dom_html_applet_element` | — |
-| `alt` | `@dom_string` | — |
+| `applet` | `@dom_html_applet_element` | DOM object representing an HTML applet element. † |
+| `alt` | `@dom_string` | Value assigned to the DOM `alt` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -4210,7 +4364,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_applet_element.h:27](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_applet_element.h#L27)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_201b8602c517d595"></a>
@@ -4220,8 +4374,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `applet` | `@dom_html_applet_element` | — |
-| `archive` | `@dom_string` | — |
+| `applet` | `@dom_html_applet_element` | DOM object representing an HTML applet element. † |
+| `archive` | `@dom_string` | Value assigned to the DOM `archive` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -4241,7 +4395,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_applet_element.h:33](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_applet_element.h#L33)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_1c87a0c604cf82a3"></a>
@@ -4251,8 +4405,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `applet` | `@dom_html_applet_element` | — |
-| `code` | `@dom_string` | — |
+| `applet` | `@dom_html_applet_element` | DOM object representing an HTML applet element. † |
+| `code` | `@dom_string` | Value assigned to the DOM `code` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -4272,7 +4426,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_applet_element.h:39](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_applet_element.h#L39)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_a14110a672df7ca7"></a>
@@ -4282,8 +4436,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `applet` | `@dom_html_applet_element` | — |
-| `code_base` | `@dom_string` | — |
+| `applet` | `@dom_html_applet_element` | DOM object representing an HTML applet element. † |
+| `code_base` | `@dom_string` | Value assigned to the DOM `code_base` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -4303,7 +4457,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_applet_element.h:45](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_applet_element.h#L45)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_0b1bbf46a58e38d2"></a>
@@ -4313,8 +4467,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `applet` | `@dom_html_applet_element` | — |
-| `height` | `@dom_string` | — |
+| `applet` | `@dom_html_applet_element` | DOM object representing an HTML applet element. † |
+| `height` | `@dom_string` | Value assigned to the DOM `height` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -4334,7 +4488,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_applet_element.h:51](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_applet_element.h#L51)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e549f659607dadfc"></a>
@@ -4344,8 +4498,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `applet` | `@dom_html_applet_element` | — |
-| `hspace` | `uint32_t` | — |
+| `applet` | `@dom_html_applet_element` | DOM object representing an HTML applet element. † |
+| `hspace` | `uint32_t` | Value assigned to the DOM `hspace` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -4365,7 +4519,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_applet_element.h:76](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_applet_element.h#L76)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_c302ac4cb9e1a77b"></a>
@@ -4375,8 +4529,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `applet` | `@dom_html_applet_element` | — |
-| `name` | `@dom_string` | — |
+| `applet` | `@dom_html_applet_element` | DOM object representing an HTML applet element. † |
+| `name` | `@dom_string` | Value assigned to the DOM `name` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -4396,7 +4550,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_applet_element.h:57](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_applet_element.h#L57)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_2d448f128c2005fc"></a>
@@ -4406,8 +4560,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `applet` | `@dom_html_applet_element` | — |
-| `object` | `@dom_string` | — |
+| `applet` | `@dom_html_applet_element` | DOM object representing an HTML applet element. † |
+| `object` | `@dom_string` | Value assigned to the DOM `object` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -4427,7 +4581,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_applet_element.h:63](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_applet_element.h#L63)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_f7b45e36b30f1d71"></a>
@@ -4437,8 +4591,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `applet` | `@dom_html_applet_element` | — |
-| `vspace` | `uint32_t` | — |
+| `applet` | `@dom_html_applet_element` | DOM object representing an HTML applet element. † |
+| `vspace` | `uint32_t` | Value assigned to the DOM `vspace` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -4458,7 +4612,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_applet_element.h:82](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_applet_element.h#L82)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_033e9387b1a93a81"></a>
@@ -4468,8 +4622,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `applet` | `@dom_html_applet_element` | — |
-| `width` | `@dom_string` | — |
+| `applet` | `@dom_html_applet_element` | DOM object representing an HTML applet element. † |
+| `width` | `@dom_string` | Value assigned to the DOM `width` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -4489,7 +4643,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_applet_element.h:69](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_applet_element.h#L69)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_525c3b81f1460a7a"></a>
@@ -4499,8 +4653,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `area` | `@dom_html_area_element` | — |
-| `access_key` | `@@dom_string` | — |
+| `area` | `@dom_html_area_element` | DOM object representing an HTML area element. † |
+| `access_key` | `@@dom_string` | Value of the DOM `access_key` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -4520,7 +4674,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_area_element.h:21](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_area_element.h#L21)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e254de453bfd0fc4"></a>
@@ -4530,8 +4684,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `area` | `@dom_html_area_element` | — |
-| `alt` | `@@dom_string` | — |
+| `area` | `@dom_html_area_element` | DOM object representing an HTML area element. † |
+| `alt` | `@@dom_string` | Value of the DOM `alt` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -4551,7 +4705,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_area_element.h:27](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_area_element.h#L27)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_c3c2bd8055644647"></a>
@@ -4561,8 +4715,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `area` | `@dom_html_area_element` | — |
-| `coords` | `@@dom_string` | — |
+| `area` | `@dom_html_area_element` | DOM object representing an HTML area element. † |
+| `coords` | `@@dom_string` | Value of the DOM `coords` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -4582,7 +4736,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_area_element.h:33](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_area_element.h#L33)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e90d15f423aed1a3"></a>
@@ -4592,8 +4746,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `area` | `@dom_html_area_element` | — |
-| `href` | `@@dom_string` | — |
+| `area` | `@dom_html_area_element` | DOM object representing an HTML area element. † |
+| `href` | `@@dom_string` | Value of the DOM `href` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -4613,7 +4767,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_area_element.h:39](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_area_element.h#L39)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_68a6dc2cd760a53b"></a>
@@ -4646,6 +4800,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_area_element.c:87](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_area_element.c#L87) · [html_area_element.h:45](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_area_element.h#L45)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_f7fabd8da10472cc"></a>
 ## `dom_html_area_element_get_shape`
@@ -4654,8 +4810,8 @@ Source: [html_area_element.c:87](https://github.com/netsurf-browser/libdom/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `area` | `@dom_html_area_element` | — |
-| `shape` | `@@dom_string` | — |
+| `area` | `@dom_html_area_element` | DOM object representing an HTML area element. † |
+| `shape` | `@@dom_string` | Value of the DOM `shape` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -4675,7 +4831,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_area_element.h:51](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_area_element.h#L51)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_769a1e7e35b3fcea"></a>
@@ -4685,8 +4841,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `area` | `@dom_html_area_element` | — |
-| `tab_index` | `@int32_t` | — |
+| `area` | `@dom_html_area_element` | DOM object representing an HTML area element. † |
+| `tab_index` | `@int32_t` | Value of the DOM `tab_index` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -4708,6 +4864,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_area_element.c:115](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_area_element.c#L115) · [html_area_element.h:57](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_area_element.h#L57)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_145165345fde7088"></a>
 ## `dom_html_area_element_get_target`
@@ -4716,8 +4874,8 @@ Source: [html_area_element.c:115](https://github.com/netsurf-browser/libdom/blob
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `area` | `@dom_html_area_element` | — |
-| `target` | `@@dom_string` | — |
+| `area` | `@dom_html_area_element` | DOM object representing an HTML area element. † |
+| `target` | `@@dom_string` | Value of the DOM `target` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -4737,7 +4895,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_area_element.h:63](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_area_element.h#L63)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_4d8f79ee46a59a07"></a>
@@ -4747,8 +4905,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `area` | `@dom_html_area_element` | — |
-| `access_key` | `@dom_string` | — |
+| `area` | `@dom_html_area_element` | DOM object representing an HTML area element. † |
+| `access_key` | `@dom_string` | Value assigned to the DOM `access_key` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -4768,7 +4926,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_area_element.h:24](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_area_element.h#L24)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_65cc76a2bd0be029"></a>
@@ -4778,8 +4936,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `area` | `@dom_html_area_element` | — |
-| `alt` | `@dom_string` | — |
+| `area` | `@dom_html_area_element` | DOM object representing an HTML area element. † |
+| `alt` | `@dom_string` | Value assigned to the DOM `alt` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -4799,7 +4957,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_area_element.h:30](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_area_element.h#L30)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_10e8b9baecd7fbe0"></a>
@@ -4809,8 +4967,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `area` | `@dom_html_area_element` | — |
-| `coords` | `@dom_string` | — |
+| `area` | `@dom_html_area_element` | DOM object representing an HTML area element. † |
+| `coords` | `@dom_string` | Value assigned to the DOM `coords` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -4830,7 +4988,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_area_element.h:36](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_area_element.h#L36)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_8e7b31164993952b"></a>
@@ -4840,8 +4998,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `area` | `@dom_html_area_element` | — |
-| `href` | `@dom_string` | — |
+| `area` | `@dom_html_area_element` | DOM object representing an HTML area element. † |
+| `href` | `@dom_string` | Value assigned to the DOM `href` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -4861,7 +5019,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_area_element.h:42](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_area_element.h#L42)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_757fb3bdfb587d7f"></a>
@@ -4894,6 +5052,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_area_element.c:101](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_area_element.c#L101) · [html_area_element.h:48](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_area_element.h#L48)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_d6f4603bf387b11d"></a>
 ## `dom_html_area_element_set_shape`
@@ -4902,8 +5062,8 @@ Source: [html_area_element.c:101](https://github.com/netsurf-browser/libdom/blob
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `area` | `@dom_html_area_element` | — |
-| `shape` | `@dom_string` | — |
+| `area` | `@dom_html_area_element` | DOM object representing an HTML area element. † |
+| `shape` | `@dom_string` | Value assigned to the DOM `shape` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -4923,7 +5083,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_area_element.h:54](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_area_element.h#L54)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_9623214bc527cb72"></a>
@@ -4933,8 +5093,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `area` | `@dom_html_area_element` | — |
-| `tab_index` | `uint32_t` | — |
+| `area` | `@dom_html_area_element` | DOM object representing an HTML area element. † |
+| `tab_index` | `uint32_t` | Value assigned to the DOM `tab_index` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -4956,6 +5116,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_area_element.c:129](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_area_element.c#L129) · [html_area_element.h:60](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_area_element.h#L60)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_19e3504ee22a92d6"></a>
 ## `dom_html_area_element_set_target`
@@ -4964,8 +5126,8 @@ Source: [html_area_element.c:129](https://github.com/netsurf-browser/libdom/blob
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `area` | `@dom_html_area_element` | — |
-| `target` | `@dom_string` | — |
+| `area` | `@dom_html_area_element` | DOM object representing an HTML area element. † |
+| `target` | `@dom_string` | Value assigned to the DOM `target` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -4985,7 +5147,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_area_element.h:66](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_area_element.h#L66)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_19dd6a0c35ae7ec1"></a>
@@ -4995,8 +5157,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_base_element` | — |
-| `href` | `@@dom_string` | — |
+| `element` | `@dom_html_base_element` | DOM object representing an HTML base element. † |
+| `href` | `@@dom_string` | Value of the DOM `href` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -5016,7 +5178,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_base_element.h:17](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_base_element.h#L17)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_1408a9bad95dd18c"></a>
@@ -5026,8 +5188,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_base_element` | — |
-| `target` | `@@dom_string` | — |
+| `element` | `@dom_html_base_element` | DOM object representing an HTML base element. † |
+| `target` | `@@dom_string` | Value of the DOM `target` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -5047,7 +5209,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_base_element.h:23](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_base_element.h#L23)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_4a409fd6f1294959"></a>
@@ -5057,8 +5219,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_base_element` | — |
-| `href` | `@dom_string` | — |
+| `element` | `@dom_html_base_element` | DOM object representing an HTML base element. † |
+| `href` | `@dom_string` | Value assigned to the DOM `href` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -5078,7 +5240,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_base_element.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_base_element.h#L20)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_53d5854f8f5e6929"></a>
@@ -5088,8 +5250,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_base_element` | — |
-| `target` | `@dom_string` | — |
+| `element` | `@dom_html_base_element` | DOM object representing an HTML base element. † |
+| `target` | `@dom_string` | Value assigned to the DOM `target` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -5109,7 +5271,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_base_element.h:26](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_base_element.h#L26)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_0edc7dc2d3bcf1a1"></a>
@@ -5120,7 +5282,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `element` | `@dom_html_base_font_element` | — |
-| `color` | `@@dom_string` | — |
+| `color` | `@@dom_string` | Value of the DOM `color` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -5140,7 +5302,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_basefont_element.h:23](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_basefont_element.h#L23)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_07d69b9359414724"></a>
@@ -5151,7 +5313,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `element` | `@dom_html_base_font_element` | — |
-| `face` | `@@dom_string` | — |
+| `face` | `@@dom_string` | Value of the DOM `face` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -5171,7 +5333,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_basefont_element.h:29](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_basefont_element.h#L29)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_4bb710229128f42f"></a>
@@ -5182,7 +5344,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `element` | `@dom_html_base_font_element` | The dom_html_base_font_element object |
-| `size` | `@int32_t` | — |
+| `size` | `@int32_t` | Value of the DOM `size` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -5204,6 +5366,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_basefont_element.c:87](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_basefont_element.c#L87) · [html_basefont_element.h:17](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_basefont_element.h#L17)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_0a9aa90cf2bd5587"></a>
 ## `dom_html_base_font_element_set_color`
@@ -5213,7 +5377,7 @@ Source: [html_basefont_element.c:87](https://github.com/netsurf-browser/libdom/b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `element` | `@dom_html_base_font_element` | — |
-| `color` | `@dom_string` | — |
+| `color` | `@dom_string` | Value assigned to the DOM `color` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -5233,7 +5397,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_basefont_element.h:26](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_basefont_element.h#L26)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_74f486afd300f24d"></a>
@@ -5244,7 +5408,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `element` | `@dom_html_base_font_element` | — |
-| `face` | `@dom_string` | — |
+| `face` | `@dom_string` | Value assigned to the DOM `face` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -5264,7 +5428,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_basefont_element.h:32](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_basefont_element.h#L32)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_4f78f3014bcacf6b"></a>
@@ -5275,7 +5439,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `element` | `@dom_html_base_font_element` | The dom_html_base_font_element object |
-| `size` | `uint32_t` | — |
+| `size` | `uint32_t` | Value assigned to the DOM `size` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -5297,6 +5461,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_basefont_element.c:99](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_basefont_element.c#L99) · [html_basefont_element.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_basefont_element.h#L20)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_7e1039fad3743f41"></a>
 ## `dom_html_body_element_get_a_link`
@@ -5305,8 +5471,8 @@ Source: [html_basefont_element.c:99](https://github.com/netsurf-browser/libdom/b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_body_element` | — |
-| `a_link` | `@@dom_string` | — |
+| `ele` | `@dom_html_body_element` | DOM object representing an HTML body element. † |
+| `a_link` | `@@dom_string` | Value of the DOM `a_link` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -5326,7 +5492,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_body_element.h:16](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_body_element.h#L16)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_bba7c04a10b3d898"></a>
@@ -5336,8 +5502,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_body_element` | — |
-| `background` | `@@dom_string` | — |
+| `ele` | `@dom_html_body_element` | DOM object representing an HTML body element. † |
+| `background` | `@@dom_string` | Value of the DOM `background` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -5357,7 +5523,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_body_element.h:28](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_body_element.h#L28)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_94aed3daebf1b13f"></a>
@@ -5367,8 +5533,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_body_element` | — |
-| `bg_color` | `@@dom_string` | — |
+| `ele` | `@dom_html_body_element` | DOM object representing an HTML body element. † |
+| `bg_color` | `@@dom_string` | Value of the DOM `bg_color` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -5388,7 +5554,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_body_element.h:34](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_body_element.h#L34)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_72fd89a7a796a468"></a>
@@ -5398,8 +5564,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_body_element` | — |
-| `link` | `@@dom_string` | — |
+| `ele` | `@dom_html_body_element` | DOM object representing an HTML body element. † |
+| `link` | `@@dom_string` | Value of the DOM `link` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -5419,7 +5585,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_body_element.h:40](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_body_element.h#L40)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_b78e80036c8c3c9a"></a>
@@ -5429,8 +5595,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_body_element` | — |
-| `text` | `@@dom_string` | — |
+| `ele` | `@dom_html_body_element` | DOM object representing an HTML body element. † |
+| `text` | `@@dom_string` | Value of the DOM `text` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -5450,7 +5616,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_body_element.h:46](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_body_element.h#L46)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_457ba65d8a110718"></a>
@@ -5460,8 +5626,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_body_element` | — |
-| `v_link` | `@@dom_string` | — |
+| `ele` | `@dom_html_body_element` | DOM object representing an HTML body element. † |
+| `v_link` | `@@dom_string` | Value of the DOM `v_link` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -5481,7 +5647,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_body_element.h:22](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_body_element.h#L22)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_8e32b466b0a75950"></a>
@@ -5491,8 +5657,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_body_element` | — |
-| `a_link` | `@dom_string` | — |
+| `ele` | `@dom_html_body_element` | DOM object representing an HTML body element. † |
+| `a_link` | `@dom_string` | Value assigned to the DOM `a_link` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -5512,7 +5678,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_body_element.h:19](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_body_element.h#L19)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_f2f0ae64158fb7d9"></a>
@@ -5522,8 +5688,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_body_element` | — |
-| `background` | `@dom_string` | — |
+| `ele` | `@dom_html_body_element` | DOM object representing an HTML body element. † |
+| `background` | `@dom_string` | Value assigned to the DOM `background` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -5543,7 +5709,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_body_element.h:31](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_body_element.h#L31)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_46dffe23a80333bc"></a>
@@ -5553,8 +5719,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_body_element` | — |
-| `bg_color` | `@dom_string` | — |
+| `ele` | `@dom_html_body_element` | DOM object representing an HTML body element. † |
+| `bg_color` | `@dom_string` | Value assigned to the DOM `bg_color` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -5574,7 +5740,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_body_element.h:37](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_body_element.h#L37)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_2258a054e7af04dd"></a>
@@ -5584,8 +5750,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_body_element` | — |
-| `link` | `@dom_string` | — |
+| `ele` | `@dom_html_body_element` | DOM object representing an HTML body element. † |
+| `link` | `@dom_string` | Value assigned to the DOM `link` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -5605,7 +5771,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_body_element.h:43](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_body_element.h#L43)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_edf560074a2de5c1"></a>
@@ -5615,8 +5781,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_body_element` | — |
-| `text` | `@dom_string` | — |
+| `ele` | `@dom_html_body_element` | DOM object representing an HTML body element. † |
+| `text` | `@dom_string` | Value assigned to the DOM `text` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -5636,7 +5802,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_body_element.h:49](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_body_element.h#L49)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_7581ab1f1024b9db"></a>
@@ -5646,8 +5812,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_body_element` | — |
-| `v_link` | `@dom_string` | — |
+| `ele` | `@dom_html_body_element` | DOM object representing an HTML body element. † |
+| `v_link` | `@dom_string` | Value assigned to the DOM `v_link` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -5667,7 +5833,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_body_element.h:25](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_body_element.h#L25)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_52f2fff9419da087"></a>
@@ -5677,8 +5843,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_br_element` | — |
-| `clear` | `@@dom_string` | — |
+| `ele` | `@dom_html_br_element` | DOM object representing an HTML br element. † |
+| `clear` | `@@dom_string` | Value of the DOM `clear` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -5698,7 +5864,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_br_element.h:17](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_br_element.h#L17)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_a59a8367e7a42c29"></a>
@@ -5708,8 +5874,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_br_element` | — |
-| `clear` | `@dom_string` | — |
+| `ele` | `@dom_html_br_element` | DOM object representing an HTML br element. † |
+| `clear` | `@dom_string` | Value assigned to the DOM `clear` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -5729,7 +5895,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_br_element.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_br_element.h#L20)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_60208146b16e27cc"></a>
@@ -5739,8 +5905,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `button` | `@dom_html_button_element` | — |
-| `access_key` | `@@dom_string` | — |
+| `button` | `@dom_html_button_element` | DOM object representing an HTML button element. † |
+| `access_key` | `@@dom_string` | Value of the DOM `access_key` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -5760,7 +5926,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_button_element.h:21](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_button_element.h#L21)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_4dae1c164648a04e"></a>
@@ -5793,6 +5959,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_button_element.c:92](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_button_element.c#L92) · [html_button_element.h:27](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_button_element.h#L27)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_539bd056c605830e"></a>
 ## `dom_html_button_element_get_form`
@@ -5801,8 +5969,8 @@ Source: [html_button_element.c:92](https://github.com/netsurf-browser/libdom/blo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `button` | `@dom_html_button_element` | — |
-| `form` | `@@dom_html_form_element` | — |
+| `button` | `@dom_html_button_element` | DOM object representing an HTML button element. † |
+| `form` | `@@dom_html_form_element` | Value of the DOM `form` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -5822,7 +5990,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_button_element.h:18](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_button_element.h#L18)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_11e5d54dbb4f8cb7"></a>
@@ -5832,8 +6000,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `button` | `@dom_html_button_element` | — |
-| `name` | `@@dom_string` | — |
+| `button` | `@dom_html_button_element` | DOM object representing an HTML button element. † |
+| `name` | `@@dom_string` | Value of the DOM `name` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -5853,7 +6021,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_button_element.h:33](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_button_element.h#L33)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_08c336c79b821f00"></a>
@@ -5863,8 +6031,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `button` | `@dom_html_button_element` | — |
-| `tab_index` | `@int32_t` | — |
+| `button` | `@dom_html_button_element` | DOM object representing an HTML button element. † |
+| `tab_index` | `@int32_t` | Value of the DOM `tab_index` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -5884,7 +6052,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_button_element.h:39](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_button_element.h#L39)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_f20f751dc5fc6f32"></a>
@@ -5894,8 +6062,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `button` | `@dom_html_button_element` | — |
-| `type` | `@@dom_string` | — |
+| `button` | `@dom_html_button_element` | DOM object representing an HTML button element. † |
+| `type` | `@@dom_string` | Value of the DOM `type` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -5915,7 +6083,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_button_element.h:45](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_button_element.h#L45)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_4949959d8f9c6872"></a>
@@ -5925,8 +6093,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `button` | `@dom_html_button_element` | — |
-| `value` | `@@dom_string` | — |
+| `button` | `@dom_html_button_element` | DOM object representing an HTML button element. † |
+| `value` | `@@dom_string` | Value of the DOM `value` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -5946,7 +6114,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_button_element.h:48](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_button_element.h#L48)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_4b16a01033af5df4"></a>
@@ -5956,8 +6124,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `button` | `@dom_html_button_element` | — |
-| `access_key` | `@dom_string` | — |
+| `button` | `@dom_html_button_element` | DOM object representing an HTML button element. † |
+| `access_key` | `@dom_string` | Value assigned to the DOM `access_key` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -5977,7 +6145,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_button_element.h:24](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_button_element.h#L24)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e5d19e4905587996"></a>
@@ -6010,6 +6178,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_button_element.c:106](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_button_element.c#L106) · [html_button_element.h:30](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_button_element.h#L30)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_5ea35bc137f167ca"></a>
 ## `dom_html_button_element_set_name`
@@ -6018,8 +6188,8 @@ Source: [html_button_element.c:106](https://github.com/netsurf-browser/libdom/bl
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `button` | `@dom_html_button_element` | — |
-| `name` | `@dom_string` | — |
+| `button` | `@dom_html_button_element` | DOM object representing an HTML button element. † |
+| `name` | `@dom_string` | Value assigned to the DOM `name` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -6039,7 +6209,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_button_element.h:36](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_button_element.h#L36)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_5459ca240bfbbb7e"></a>
@@ -6049,8 +6219,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `button` | `@dom_html_button_element` | — |
-| `tab_index` | `uint32_t` | — |
+| `button` | `@dom_html_button_element` | DOM object representing an HTML button element. † |
+| `tab_index` | `uint32_t` | Value assigned to the DOM `tab_index` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -6070,7 +6240,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_button_element.h:42](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_button_element.h#L42)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_8d57456a6152ba3e"></a>
@@ -6080,8 +6250,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `button` | `@dom_html_button_element` | — |
-| `value` | `@dom_string` | — |
+| `button` | `@dom_html_button_element` | DOM object representing an HTML button element. † |
+| `value` | `@dom_string` | Value assigned to the DOM `value` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -6101,7 +6271,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_button_element.h:51](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_button_element.h#L51)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_7506bc762961fdf0"></a>
@@ -6111,8 +6281,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@dom_html_canvas_element` | — |
-| `height` | `@dom_ulong` | — |
+| `object` | `@dom_html_canvas_element` | DOM object representing an HTML canvas element. † |
+| `height` | `@dom_ulong` | Value of the DOM `height` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -6132,7 +6302,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_canvas_element.h:24](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_canvas_element.h#L24)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_3bdd9f33eab8b617"></a>
@@ -6142,8 +6312,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@dom_html_canvas_element` | — |
-| `width` | `@dom_ulong` | — |
+| `object` | `@dom_html_canvas_element` | DOM object representing an HTML canvas element. † |
+| `width` | `@dom_ulong` | Value of the DOM `width` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -6165,6 +6335,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_canvas_element.c:148](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_canvas_element.c#L148) · [html_canvas_element.h:18](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_canvas_element.h#L18)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_43cb1eeaa0103340"></a>
 ## `dom_html_canvas_element_set_height`
@@ -6173,8 +6345,8 @@ Source: [html_canvas_element.c:148](https://github.com/netsurf-browser/libdom/bl
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@dom_html_canvas_element` | — |
-| `height` | `dom_ulong` | — |
+| `object` | `@dom_html_canvas_element` | DOM object representing an HTML canvas element. † |
+| `height` | `dom_ulong` | Value assigned to the DOM `height` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -6194,7 +6366,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_canvas_element.h:27](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_canvas_element.h#L27)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_1262434212fc57ac"></a>
@@ -6204,8 +6376,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@dom_html_canvas_element` | — |
-| `width` | `dom_ulong` | — |
+| `object` | `@dom_html_canvas_element` | DOM object representing an HTML canvas element. † |
+| `width` | `dom_ulong` | Value assigned to the DOM `width` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -6225,7 +6397,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_canvas_element.h:21](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_canvas_element.h#L21)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e5ac8d8709e7ed8b"></a>
@@ -6257,6 +6429,8 @@ document\dom\libdom\dom_html_collection_get_length(input_col input_len)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [html_collection.c:109](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_collection.c#L109) · [html_collection.h:18](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_collection.h#L18)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_8b80a3f693bf0f14"></a>
@@ -6290,6 +6464,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_collection.c:152](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_collection.c#L152) · [html_collection.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_collection.h#L20)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_5771697c4bcef093"></a>
 ## `dom_html_collection_named_item`
@@ -6322,6 +6498,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_collection.c:204](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_collection.c#L204) · [html_collection.h:22](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_collection.h#L22)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_a7deca7081003c9e"></a>
 ## `dom_html_collection_ref`
@@ -6350,6 +6528,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_collection.c:287](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_collection.c#L287) · [html_collection.h:25](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_collection.h#L25)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_be6f5ab1bcc698e1"></a>
 ## `dom_html_collection_unref`
@@ -6377,6 +6557,8 @@ document\dom\libdom\dom_html_collection_unref(input_col)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [html_collection.c:300](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_collection.c#L300) · [html_collection.h:26](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_collection.h#L26)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_30bb81c92eebf48d"></a>
@@ -6409,6 +6591,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_directory_element.c:87](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_directory_element.c#L87) · [html_directory_element.h:17](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_directory_element.h#L17)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_0541ef510d5f5a79"></a>
 ## `dom_html_directory_element_set_compact`
@@ -6440,6 +6624,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_directory_element.c:101](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_directory_element.c#L101) · [html_directory_element.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_directory_element.h#L20)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_1034ffc9327b81f8"></a>
 ## `dom_html_div_element_get_align`
@@ -6448,8 +6634,8 @@ Source: [html_directory_element.c:101](https://github.com/netsurf-browser/libdom
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_div_element` | — |
-| `align` | `@@dom_string` | — |
+| `element` | `@dom_html_div_element` | DOM object representing an HTML div element. † |
+| `align` | `@@dom_string` | Value of the DOM `align` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -6469,7 +6655,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_div_element.h:17](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_div_element.h#L17)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_8b573cc7c1b2bf65"></a>
@@ -6479,8 +6665,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_div_element` | — |
-| `align` | `@dom_string` | — |
+| `element` | `@dom_html_div_element` | DOM object representing an HTML div element. † |
+| `align` | `@dom_string` | Value assigned to the DOM `align` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -6500,7 +6686,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_div_element.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_div_element.h#L20)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_7734260b7dfbc7c7"></a>
@@ -6533,6 +6719,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_dlist_element.c:87](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_dlist_element.c#L87) · [html_dlist_element.h:17](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_dlist_element.h#L17)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_0571ac96515a62ae"></a>
 ## `dom_html_dlist_element_set_compact`
@@ -6564,6 +6752,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_dlist_element.c:101](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_dlist_element.c#L101) · [html_dlist_element.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_dlist_element.h#L20)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_2d6042ca4a9a953a"></a>
 ## `dom_html_document_close`
@@ -6572,7 +6762,7 @@ Source: [html_dlist_element.c:101](https://github.com/netsurf-browser/libdom/blo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `@dom_html_document` | — |
+| `doc` | `@dom_html_document` | HTML document object in the DOM tree. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -6592,7 +6782,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_document.h:207](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_document.h#L207)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_3d78ec3df0e4ddb0"></a>
@@ -6602,8 +6792,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `@dom_html_document` | — |
-| `col` | `@@struct_dom_html_collection` | — |
+| `doc` | `@dom_html_document` | HTML document object in the DOM tree. † |
+| `col` | `@@struct_dom_html_collection` | Value of the DOM `anchors` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -6623,7 +6813,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_document.h:170](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_document.h#L170)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_b86a4433545359bb"></a>
@@ -6633,8 +6823,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `@dom_html_document` | — |
-| `col` | `@@struct_dom_html_collection` | — |
+| `doc` | `@dom_html_document` | HTML document object in the DOM tree. † |
+| `col` | `@@struct_dom_html_collection` | Value of the DOM `applets` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -6654,7 +6844,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_document.h:140](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_document.h#L140)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_56d95ac8aa64b198"></a>
@@ -6664,8 +6854,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `@dom_html_document` | — |
-| `body` | `@@struct_dom_html_element` | — |
+| `doc` | `@dom_html_document` | HTML document object in the DOM tree. † |
+| `body` | `@@struct_dom_html_element` | Value of the DOM `body` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -6685,7 +6875,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_document.h:110](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_document.h#L110)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_b34e55e1ee395d36"></a>
@@ -6695,8 +6885,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `@dom_html_document` | — |
-| `cookie` | `@@dom_string` | — |
+| `doc` | `@dom_html_document` | HTML document object in the DOM tree. † |
+| `cookie` | `@@dom_string` | Value of the DOM `cookie` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -6716,7 +6906,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_document.h:180](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_document.h#L180)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_a71fc049f61d4f06"></a>
@@ -6726,8 +6916,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `@dom_html_document` | — |
-| `domain` | `@@dom_string` | — |
+| `doc` | `@dom_html_document` | HTML document object in the DOM tree. † |
+| `domain` | `@@dom_string` | Value of the DOM `domain` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -6747,7 +6937,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_document.h:92](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_document.h#L92)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_1a0b65d6f670348a"></a>
@@ -6757,9 +6947,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `@dom_html_document` | — |
-| `name` | `@dom_string` | — |
-| `list` | `@@struct_dom_nodelist` | — |
+| `doc` | `@dom_html_document` | HTML document object in the DOM tree. † |
+| `name` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
+| `list` | `@@struct_dom_nodelist` | Ordered collection of DOM nodes. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -6777,9 +6967,9 @@ document\dom\libdom\dom_html_document_get_elements_by_name(input_doc input_name 
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [html_document.h:234](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_document.h#L234)
+Source: [html_document.h:234](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_document.h#L234) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_758854657d378332"></a>
@@ -6789,8 +6979,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `@dom_html_document` | — |
-| `col` | `@@struct_dom_html_collection` | — |
+| `doc` | `@dom_html_document` | HTML document object in the DOM tree. † |
+| `col` | `@@struct_dom_html_collection` | Value of the DOM `forms` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -6810,7 +7000,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_document.h:160](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_document.h#L160)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_4d54578bfff6911d"></a>
@@ -6820,8 +7010,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `@dom_html_document` | — |
-| `col` | `@@struct_dom_html_collection` | — |
+| `doc` | `@dom_html_document` | HTML document object in the DOM tree. † |
+| `col` | `@@struct_dom_html_collection` | Value of the DOM `images` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -6841,7 +7031,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_document.h:130](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_document.h#L130)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_c7f1e860cde6bd7b"></a>
@@ -6851,8 +7041,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `@dom_html_document` | — |
-| `col` | `@@struct_dom_html_collection` | — |
+| `doc` | `@dom_html_document` | HTML document object in the DOM tree. † |
+| `col` | `@@struct_dom_html_collection` | Value of the DOM `links` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -6872,7 +7062,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_document.h:150](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_document.h#L150)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_c31774732d48d57b"></a>
@@ -6882,8 +7072,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `@dom_html_document` | — |
-| `referrer` | `@@dom_string` | — |
+| `doc` | `@dom_html_document` | HTML document object in the DOM tree. † |
+| `referrer` | `@@dom_string` | Value of the DOM `referrer` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -6903,7 +7093,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_document.h:83](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_document.h#L83)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_2266bd3d818feb4f"></a>
@@ -6913,8 +7103,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `@dom_html_document` | — |
-| `title` | `@@dom_string` | — |
+| `doc` | `@dom_html_document` | HTML document object in the DOM tree. † |
+| `title` | `@@dom_string` | Value of the DOM `title` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -6934,7 +7124,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_document.h:65](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_document.h#L65)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_40974c8e2e7ba94e"></a>
@@ -6944,8 +7134,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `@dom_html_document` | — |
-| `url` | `@@dom_string` | — |
+| `doc` | `@dom_html_document` | HTML document object in the DOM tree. † |
+| `url` | `@@dom_string` | Value of the DOM `url` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -6965,7 +7155,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_document.h:101](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_document.h#L101)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_79a280436ef449d3"></a>
@@ -6975,7 +7165,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `@dom_html_document` | — |
+| `doc` | `@dom_html_document` | HTML document object in the DOM tree. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -6995,7 +7185,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_document.h:199](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_document.h#L199)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_745ecf98400d488e"></a>
@@ -7005,8 +7195,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `@dom_html_document` | — |
-| `body` | `@struct_dom_html_element` | — |
+| `doc` | `@dom_html_document` | HTML document object in the DOM tree. † |
+| `body` | `@struct_dom_html_element` | Value assigned to the DOM `body` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -7026,7 +7216,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_document.h:120](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_document.h#L120)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_cd5438b90f324930"></a>
@@ -7036,8 +7226,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `@dom_html_document` | — |
-| `cookie` | `@dom_string` | — |
+| `doc` | `@dom_html_document` | HTML document object in the DOM tree. † |
+| `cookie` | `@dom_string` | Value assigned to the DOM `cookie` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -7057,7 +7247,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_document.h:189](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_document.h#L189)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_d593904c4ce769ef"></a>
@@ -7067,8 +7257,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `@dom_html_document` | — |
-| `title` | `@dom_string` | — |
+| `doc` | `@dom_html_document` | HTML document object in the DOM tree. † |
+| `title` | `@dom_string` | Value assigned to the DOM `title` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -7088,7 +7278,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_document.h:74](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_document.h#L74)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_83eaad055c43b203"></a>
@@ -7098,8 +7288,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `@dom_html_document` | — |
-| `text` | `@dom_string` | — |
+| `doc` | `@dom_html_document` | HTML document object in the DOM tree. † |
+| `text` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -7117,9 +7307,9 @@ document\dom\libdom\dom_html_document_write(input_doc input_text)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [html_document.h:216](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_document.h#L216)
+Source: [html_document.h:216](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_document.h#L216) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_8d22767131226816"></a>
@@ -7129,8 +7319,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `doc` | `@dom_html_document` | — |
-| `text` | `@dom_string` | — |
+| `doc` | `@dom_html_document` | HTML document object in the DOM tree. † |
+| `text` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -7148,9 +7338,9 @@ document\dom\libdom\dom_html_document_writeln(input_doc input_text)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [html_document.h:225](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_document.h#L225)
+Source: [html_document.h:225](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_document.h#L225) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_5d7b89e1938a1080"></a>
@@ -7161,7 +7351,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `element` | `@struct_dom_html_element` | — |
-| `class_name` | `@@dom_string` | — |
+| `class_name` | `@@dom_string` | Value of the DOM `class_name` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -7181,7 +7371,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_element.h:129](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_element.h#L129)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_5f8ab384c83a01a9"></a>
@@ -7192,7 +7382,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `element` | `@struct_dom_html_element` | — |
-| `dir` | `@@dom_string` | — |
+| `dir` | `@@dom_string` | Value of the DOM `dir` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -7212,7 +7402,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_element.h:111](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_element.h#L111)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_efc529c4d165a2d3"></a>
@@ -7223,7 +7413,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `element` | `@struct_dom_html_element` | — |
-| `id` | `@@dom_string` | — |
+| `id` | `@@dom_string` | Value of the DOM `id` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -7243,7 +7433,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_element.h:57](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_element.h#L57)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_cea6d9c57a485848"></a>
@@ -7254,7 +7444,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `element` | `@struct_dom_html_element` | — |
-| `lang` | `@@dom_string` | — |
+| `lang` | `@@dom_string` | Value of the DOM `lang` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -7274,7 +7464,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_element.h:93](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_element.h#L93)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_838ea88fa33e7c3f"></a>
@@ -7285,7 +7475,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `element` | `@const_struct_dom_html_element` | — |
-| `type` | `@dom_html_element_type` | — |
+| `type` | `@dom_html_element_type` | Value of the DOM `tag_type` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -7305,7 +7495,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_element.h:149](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_element.h#L149)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_b0b3157715cea927"></a>
@@ -7316,7 +7506,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `element` | `@struct_dom_html_element` | — |
-| `title` | `@@dom_string` | — |
+| `title` | `@@dom_string` | Value of the DOM `title` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -7336,7 +7526,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_element.h:75](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_element.h#L75)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_8c84e56bda071e8f"></a>
@@ -7347,7 +7537,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `element` | `@struct_dom_html_element` | — |
-| `class_name` | `@dom_string` | — |
+| `class_name` | `@dom_string` | Value assigned to the DOM `class_name` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -7367,7 +7557,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_element.h:139](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_element.h#L139)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_faa5bbbf4169e4b6"></a>
@@ -7378,7 +7568,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `element` | `@struct_dom_html_element` | — |
-| `dir` | `@dom_string` | — |
+| `dir` | `@dom_string` | Value assigned to the DOM `dir` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -7398,7 +7588,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_element.h:120](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_element.h#L120)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_c511003290f86e7d"></a>
@@ -7409,7 +7599,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `element` | `@struct_dom_html_element` | — |
-| `id` | `@dom_string` | — |
+| `id` | `@dom_string` | Value assigned to the DOM `id` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -7429,7 +7619,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_element.h:66](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_element.h#L66)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_b8988dd36e8f1fde"></a>
@@ -7440,7 +7630,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `element` | `@struct_dom_html_element` | — |
-| `lang` | `@dom_string` | — |
+| `lang` | `@dom_string` | Value assigned to the DOM `lang` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -7460,7 +7650,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_element.h:102](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_element.h#L102)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_2a359cd288f3e06b"></a>
@@ -7471,7 +7661,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `element` | `@struct_dom_html_element` | — |
-| `title` | `@dom_string` | — |
+| `title` | `@dom_string` | Value assigned to the DOM `title` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -7491,7 +7681,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_element.h:84](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_element.h#L84)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_f2be6f0c4f588a55"></a>
@@ -7524,6 +7714,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_fieldset_element.c:147](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_fieldset_element.c#L147) · [html_fieldset_element.h:21](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_fieldset_element.h#L21)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_ccd0616aff9f3258"></a>
 ## `dom_html_font_element_get_color`
@@ -7532,8 +7724,8 @@ Source: [html_fieldset_element.c:147](https://github.com/netsurf-browser/libdom/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_font_element` | — |
-| `color` | `@@dom_string` | — |
+| `ele` | `@dom_html_font_element` | DOM object representing an HTML font element. † |
+| `color` | `@@dom_string` | Value of the DOM `color` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -7553,7 +7745,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_font_element.h:17](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_font_element.h#L17)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_5d14c0149a7e3d9b"></a>
@@ -7563,8 +7755,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_font_element` | — |
-| `face` | `@@dom_string` | — |
+| `ele` | `@dom_html_font_element` | DOM object representing an HTML font element. † |
+| `face` | `@@dom_string` | Value of the DOM `face` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -7584,7 +7776,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_font_element.h:23](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_font_element.h#L23)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_c6615621f33c405b"></a>
@@ -7594,8 +7786,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_font_element` | — |
-| `size` | `@@dom_string` | — |
+| `ele` | `@dom_html_font_element` | DOM object representing an HTML font element. † |
+| `size` | `@@dom_string` | Value of the DOM `size` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -7615,7 +7807,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_font_element.h:29](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_font_element.h#L29)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e47ac0d09da1a4d7"></a>
@@ -7625,8 +7817,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_font_element` | — |
-| `color` | `@dom_string` | — |
+| `ele` | `@dom_html_font_element` | DOM object representing an HTML font element. † |
+| `color` | `@dom_string` | Value assigned to the DOM `color` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -7646,7 +7838,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_font_element.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_font_element.h#L20)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e8f7589cf5ffd6df"></a>
@@ -7656,8 +7848,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_font_element` | — |
-| `face` | `@dom_string` | — |
+| `ele` | `@dom_html_font_element` | DOM object representing an HTML font element. † |
+| `face` | `@dom_string` | Value assigned to the DOM `face` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -7677,7 +7869,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_font_element.h:26](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_font_element.h#L26)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_d3a50cd451e126ca"></a>
@@ -7687,8 +7879,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_font_element` | — |
-| `size` | `@dom_string` | — |
+| `ele` | `@dom_html_font_element` | DOM object representing an HTML font element. † |
+| `size` | `@dom_string` | Value assigned to the DOM `size` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -7708,7 +7900,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_font_element.h:32](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_font_element.h#L32)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_cf7f068a88a7bdf1"></a>
@@ -7718,8 +7910,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_form_element` | — |
-| `accept_charset` | `@@dom_string` | — |
+| `ele` | `@dom_html_form_element` | DOM object representing an HTML form element. † |
+| `accept_charset` | `@@dom_string` | Value of the DOM `accept_charset` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -7739,7 +7931,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_form_element.h:23](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_form_element.h#L23)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_511731d00cf621d7"></a>
@@ -7749,8 +7941,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_form_element` | — |
-| `action` | `@@dom_string` | — |
+| `ele` | `@dom_html_form_element` | DOM object representing an HTML form element. † |
+| `action` | `@@dom_string` | Value of the DOM `action` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -7770,7 +7962,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_form_element.h:29](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_form_element.h#L29)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_1687bde682a20db7"></a>
@@ -7803,6 +7995,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_form_element.c:162](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_form_element.c#L162) · [html_form_element.h:18](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_form_element.h#L18)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_bb84e603a43c6775"></a>
 ## `dom_html_form_element_get_enctype`
@@ -7811,8 +8005,8 @@ Source: [html_form_element.c:162](https://github.com/netsurf-browser/libdom/blob
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_form_element` | — |
-| `enctype` | `@@dom_string` | — |
+| `ele` | `@dom_html_form_element` | DOM object representing an HTML form element. † |
+| `enctype` | `@@dom_string` | Value of the DOM `enctype` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -7832,7 +8026,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_form_element.h:35](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_form_element.h#L35)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_28592d1167b2e5cd"></a>
@@ -7865,6 +8059,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_form_element.c:182](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_form_element.c#L182) · [html_form_element.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_form_element.h#L20)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_de9e437feb9669e9"></a>
 ## `dom_html_form_element_get_method`
@@ -7873,8 +8069,8 @@ Source: [html_form_element.c:182](https://github.com/netsurf-browser/libdom/blob
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_form_element` | — |
-| `method` | `@@dom_string` | — |
+| `ele` | `@dom_html_form_element` | DOM object representing an HTML form element. † |
+| `method` | `@@dom_string` | Value of the DOM `method` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -7894,7 +8090,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_form_element.h:41](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_form_element.h#L41)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_748cf4e2c7674602"></a>
@@ -7904,8 +8100,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_form_element` | — |
-| `target` | `@@dom_string` | — |
+| `ele` | `@dom_html_form_element` | DOM object representing an HTML form element. † |
+| `target` | `@@dom_string` | Value of the DOM `target` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -7925,7 +8121,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_form_element.h:47](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_form_element.h#L47)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_a4caa5f9232517cf"></a>
@@ -7957,6 +8153,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_form_element.c:275](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_form_element.c#L275) · [html_form_element.h:54](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_form_element.h#L54)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_c246d2a418376b82"></a>
 ## `dom_html_form_element_set_accept_charset`
@@ -7965,8 +8163,8 @@ Source: [html_form_element.c:275](https://github.com/netsurf-browser/libdom/blob
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_form_element` | — |
-| `accept_charset` | `@dom_string` | — |
+| `ele` | `@dom_html_form_element` | DOM object representing an HTML form element. † |
+| `accept_charset` | `@dom_string` | Value assigned to the DOM `accept_charset` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -7986,7 +8184,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_form_element.h:26](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_form_element.h#L26)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_85ae3ed7f4bade9e"></a>
@@ -7996,8 +8194,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_form_element` | — |
-| `action` | `@dom_string` | — |
+| `ele` | `@dom_html_form_element` | DOM object representing an HTML form element. † |
+| `action` | `@dom_string` | Value assigned to the DOM `action` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -8017,7 +8215,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_form_element.h:32](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_form_element.h#L32)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_7cbdae01e628c791"></a>
@@ -8027,8 +8225,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_form_element` | — |
-| `enctype` | `@dom_string` | — |
+| `ele` | `@dom_html_form_element` | DOM object representing an HTML form element. † |
+| `enctype` | `@dom_string` | Value assigned to the DOM `enctype` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -8048,7 +8246,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_form_element.h:38](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_form_element.h#L38)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_149d134424d6c3e6"></a>
@@ -8058,8 +8256,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_form_element` | — |
-| `method` | `@dom_string` | — |
+| `ele` | `@dom_html_form_element` | DOM object representing an HTML form element. † |
+| `method` | `@dom_string` | Value assigned to the DOM `method` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -8079,7 +8277,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_form_element.h:44](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_form_element.h#L44)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_9abb2c28aa279855"></a>
@@ -8089,8 +8287,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_form_element` | — |
-| `target` | `@dom_string` | — |
+| `ele` | `@dom_html_form_element` | DOM object representing an HTML form element. † |
+| `target` | `@dom_string` | Value assigned to the DOM `target` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -8110,7 +8308,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_form_element.h:50](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_form_element.h#L50)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_c78042ced323cd5e"></a>
@@ -8142,6 +8340,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_form_element.c:253](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_form_element.c#L253) · [html_form_element.h:53](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_form_element.h#L53)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_95730103e6e00902"></a>
 ## `dom_html_frame_element_get_content_document`
@@ -8150,7 +8350,7 @@ Source: [html_form_element.c:253](https://github.com/netsurf-browser/libdom/blob
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_frame_element` | — |
+| `ele` | `@dom_html_frame_element` | DOM object representing an HTML frame element. † |
 | `content_document` | `@@dom_document` | DOM document object: the document node and its document-wide URI, node-list and event state. |
 
 **LMX result type:** `dom_exception`.
@@ -8171,6 +8371,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_frame_element.h:66](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_frame_element.h#L66) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_9531d9e1230ee56f"></a>
 ## `dom_html_frame_element_get_frame_border`
@@ -8179,8 +8381,8 @@ Source: [html_frame_element.h:66](https://github.com/netsurf-browser/libdom/blob
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_frame_element` | — |
-| `frame_border` | `@@dom_string` | — |
+| `element` | `@dom_html_frame_element` | DOM object representing an HTML frame element. † |
+| `frame_border` | `@@dom_string` | Value of the DOM `frame_border` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -8200,7 +8402,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_frame_element.h:18](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_frame_element.h#L18)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_1450ffecbc2dadf2"></a>
@@ -8210,8 +8412,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_frame_element` | — |
-| `long_desc` | `@@dom_string` | — |
+| `ele` | `@dom_html_frame_element` | DOM object representing an HTML frame element. † |
+| `long_desc` | `@@dom_string` | Value of the DOM `long_desc` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -8231,7 +8433,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_frame_element.h:27](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_frame_element.h#L27)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_f4b79445e6feb6b7"></a>
@@ -8241,8 +8443,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_frame_element` | — |
-| `margin_height` | `@@dom_string` | — |
+| `element` | `@dom_html_frame_element` | DOM object representing an HTML frame element. † |
+| `margin_height` | `@@dom_string` | Value of the DOM `margin_height` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -8262,7 +8464,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_frame_element.h:30](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_frame_element.h#L30)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_9b2558f25b1e4077"></a>
@@ -8272,8 +8474,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_frame_element` | — |
-| `margin_width` | `@@dom_string` | — |
+| `element` | `@dom_html_frame_element` | DOM object representing an HTML frame element. † |
+| `margin_width` | `@@dom_string` | Value of the DOM `margin_width` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -8293,7 +8495,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_frame_element.h:36](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_frame_element.h#L36)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_cab28fb174e148d6"></a>
@@ -8303,8 +8505,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_frame_element` | — |
-| `name` | `@@dom_string` | — |
+| `element` | `@dom_html_frame_element` | DOM object representing an HTML frame element. † |
+| `name` | `@@dom_string` | Value of the DOM `name` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -8324,7 +8526,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_frame_element.h:42](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_frame_element.h#L42)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_24cebd5d3228323e"></a>
@@ -8357,6 +8559,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_frame_element.c:87](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_frame_element.c#L87) · [html_frame_element.h:63](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_frame_element.h#L63)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_f78c74dc371f36d4"></a>
 ## `dom_html_frame_element_get_scrolling`
@@ -8365,8 +8569,8 @@ Source: [html_frame_element.c:87](https://github.com/netsurf-browser/libdom/blob
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_frame_element` | — |
-| `scrolling` | `@@dom_string` | — |
+| `element` | `@dom_html_frame_element` | DOM object representing an HTML frame element. † |
+| `scrolling` | `@@dom_string` | Value of the DOM `scrolling` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -8386,7 +8590,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_frame_element.h:48](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_frame_element.h#L48)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_7672d615ad4cd300"></a>
@@ -8396,8 +8600,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_frame_element` | — |
-| `src` | `@@dom_string` | — |
+| `element` | `@dom_html_frame_element` | DOM object representing an HTML frame element. † |
+| `src` | `@@dom_string` | Value of the DOM `src` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -8417,7 +8621,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_frame_element.h:54](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_frame_element.h#L54)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_72886db98b1e9540"></a>
@@ -8427,8 +8631,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_frame_element` | — |
-| `frame_border` | `@dom_string` | — |
+| `element` | `@dom_html_frame_element` | DOM object representing an HTML frame element. † |
+| `frame_border` | `@dom_string` | Value assigned to the DOM `frame_border` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -8448,7 +8652,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_frame_element.h:21](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_frame_element.h#L21)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_a5050c28d6db130b"></a>
@@ -8458,8 +8662,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_frame_element` | — |
-| `long_desc` | `@dom_string` | — |
+| `ele` | `@dom_html_frame_element` | DOM object representing an HTML frame element. † |
+| `long_desc` | `@dom_string` | Value assigned to the DOM `long_desc` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -8479,7 +8683,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_frame_element.h:24](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_frame_element.h#L24)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_5deb98598541e078"></a>
@@ -8489,8 +8693,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_frame_element` | — |
-| `margin_height` | `@dom_string` | — |
+| `element` | `@dom_html_frame_element` | DOM object representing an HTML frame element. † |
+| `margin_height` | `@dom_string` | Value assigned to the DOM `margin_height` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -8510,7 +8714,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_frame_element.h:33](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_frame_element.h#L33)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_b4d6d1af58a17167"></a>
@@ -8520,8 +8724,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_frame_element` | — |
-| `margin_width` | `@dom_string` | — |
+| `element` | `@dom_html_frame_element` | DOM object representing an HTML frame element. † |
+| `margin_width` | `@dom_string` | Value assigned to the DOM `margin_width` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -8541,7 +8745,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_frame_element.h:39](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_frame_element.h#L39)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_b0de56843edd022b"></a>
@@ -8551,8 +8755,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_frame_element` | — |
-| `name` | `@dom_string` | — |
+| `element` | `@dom_html_frame_element` | DOM object representing an HTML frame element. † |
+| `name` | `@dom_string` | Value assigned to the DOM `name` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -8572,7 +8776,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_frame_element.h:45](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_frame_element.h#L45)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_7125bfbb82eca3ff"></a>
@@ -8605,6 +8809,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_frame_element.c:101](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_frame_element.c#L101) · [html_frame_element.h:60](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_frame_element.h#L60)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_9392a28ee25c092a"></a>
 ## `dom_html_frame_element_set_scrolling`
@@ -8613,8 +8819,8 @@ Source: [html_frame_element.c:101](https://github.com/netsurf-browser/libdom/blo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_frame_element` | — |
-| `scrolling` | `@dom_string` | — |
+| `element` | `@dom_html_frame_element` | DOM object representing an HTML frame element. † |
+| `scrolling` | `@dom_string` | Value assigned to the DOM `scrolling` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -8634,7 +8840,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_frame_element.h:51](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_frame_element.h#L51)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_b1c353ac0edb6c9c"></a>
@@ -8644,8 +8850,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_frame_element` | — |
-| `src` | `@dom_string` | — |
+| `element` | `@dom_html_frame_element` | DOM object representing an HTML frame element. † |
+| `src` | `@dom_string` | Value assigned to the DOM `src` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -8665,7 +8871,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_frame_element.h:57](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_frame_element.h#L57)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_60dbdcf2520fa3b3"></a>
@@ -8676,7 +8882,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ele` | `@dom_html_frame_set_element` | — |
-| `cols` | `@@dom_string` | — |
+| `cols` | `@@dom_string` | Value assigned to the DOM `element_get_cols` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -8696,7 +8902,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_frameset_element.h:26](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_frameset_element.h#L26)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_11dbe57f0d2cd84b"></a>
@@ -8707,7 +8913,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `element` | `@dom_html_frame_set_element` | — |
-| `rows` | `@@dom_string` | — |
+| `rows` | `@@dom_string` | Value assigned to the DOM `element_get_rows` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -8727,7 +8933,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_frameset_element.h:17](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_frameset_element.h#L17)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_50adab5fbbfd110c"></a>
@@ -8738,7 +8944,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ele` | `@dom_html_frame_set_element` | — |
-| `cols` | `@dom_string` | — |
+| `cols` | `@dom_string` | Value assigned to the DOM `element_set_cols` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -8758,7 +8964,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_frameset_element.h:23](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_frameset_element.h#L23)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_9545585bb9ffce9a"></a>
@@ -8769,7 +8975,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `element` | `@dom_html_frame_set_element` | — |
-| `rows` | `@dom_string` | — |
+| `rows` | `@dom_string` | Value assigned to the DOM `element_set_rows` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -8789,7 +8995,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_frameset_element.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_frameset_element.h#L20)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_4c6774ccef3fffde"></a>
@@ -8799,8 +9005,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@struct_dom_html_head_element` | — |
-| `profile` | `@@dom_string` | — |
+| `element` | `@struct_dom_html_head_element` | DOM object representing an HTML head element. † |
+| `profile` | `@@dom_string` | Value of the DOM `profile` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -8820,7 +9026,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_head_element.h:15](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_head_element.h#L15)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_85027bce02526144"></a>
@@ -8830,8 +9036,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@struct_dom_html_head_element` | — |
-| `profile` | `@dom_string` | — |
+| `element` | `@struct_dom_html_head_element` | DOM object representing an HTML head element. † |
+| `profile` | `@dom_string` | Value assigned to the DOM `profile` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -8851,7 +9057,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_head_element.h:17](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_head_element.h#L17)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_2d1656782be4e8c1"></a>
@@ -8861,8 +9067,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_heading_element` | — |
-| `align` | `@@dom_string` | — |
+| `element` | `@dom_html_heading_element` | DOM object representing an HTML heading element. † |
+| `align` | `@@dom_string` | Value of the DOM `align` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -8882,7 +9088,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_heading_element.h:17](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_heading_element.h#L17)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_3a7a6024aa0629e6"></a>
@@ -8892,8 +9098,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_heading_element` | — |
-| `align` | `@dom_string` | — |
+| `element` | `@dom_html_heading_element` | DOM object representing an HTML heading element. † |
+| `align` | `@dom_string` | Value assigned to the DOM `align` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -8913,7 +9119,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_heading_element.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_heading_element.h#L20)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_1abaed40a53ea318"></a>
@@ -8923,8 +9129,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_hr_element` | — |
-| `align` | `@@dom_string` | — |
+| `element` | `@dom_html_hr_element` | DOM object representing an HTML hr element. † |
+| `align` | `@@dom_string` | Value of the DOM `align` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -8944,7 +9150,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_hr_element.h:23](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_hr_element.h#L23)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_2bff823caddce32d"></a>
@@ -8977,6 +9183,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_hr_element.c:87](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_hr_element.c#L87) · [html_hr_element.h:17](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_hr_element.h#L17)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_ec9ee0c6585beed3"></a>
 ## `dom_html_hr_element_get_size`
@@ -8985,8 +9193,8 @@ Source: [html_hr_element.c:87](https://github.com/netsurf-browser/libdom/blob/e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_hr_element` | — |
-| `size` | `@@dom_string` | — |
+| `element` | `@dom_html_hr_element` | DOM object representing an HTML hr element. † |
+| `size` | `@@dom_string` | Value of the DOM `size` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -9006,7 +9214,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_hr_element.h:29](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_hr_element.h#L29)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_12ea7eb98d1cfbc2"></a>
@@ -9016,8 +9224,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_hr_element` | — |
-| `width` | `@@dom_string` | — |
+| `ele` | `@dom_html_hr_element` | DOM object representing an HTML hr element. † |
+| `width` | `@@dom_string` | Value of the DOM `width` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -9037,7 +9245,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_hr_element.h:35](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_hr_element.h#L35)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_6f954e5e74ae7a70"></a>
@@ -9047,8 +9255,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_hr_element` | — |
-| `align` | `@dom_string` | — |
+| `element` | `@dom_html_hr_element` | DOM object representing an HTML hr element. † |
+| `align` | `@dom_string` | Value assigned to the DOM `align` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -9068,7 +9276,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_hr_element.h:26](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_hr_element.h#L26)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_c9827d1b750fce76"></a>
@@ -9101,6 +9309,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_hr_element.c:101](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_hr_element.c#L101) · [html_hr_element.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_hr_element.h#L20)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_6b2d5728f392a516"></a>
 ## `dom_html_hr_element_set_size`
@@ -9109,8 +9319,8 @@ Source: [html_hr_element.c:101](https://github.com/netsurf-browser/libdom/blob/e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_hr_element` | — |
-| `size` | `@dom_string` | — |
+| `ele` | `@dom_html_hr_element` | DOM object representing an HTML hr element. † |
+| `size` | `@dom_string` | Value assigned to the DOM `size` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -9130,7 +9340,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_hr_element.h:32](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_hr_element.h#L32)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_a84edb39711baccc"></a>
@@ -9140,8 +9350,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_hr_element` | — |
-| `width` | `@dom_string` | — |
+| `ele` | `@dom_html_hr_element` | DOM object representing an HTML hr element. † |
+| `width` | `@dom_string` | Value assigned to the DOM `width` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -9161,7 +9371,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_hr_element.h:38](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_hr_element.h#L38)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_7b6dee0ec45cb7dc"></a>
@@ -9171,8 +9381,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@struct_dom_html_html_element` | — |
-| `version` | `@@dom_string` | — |
+| `element` | `@struct_dom_html_html_element` | DOM object representing an HTML html element. † |
+| `version` | `@@dom_string` | Value of the DOM `version` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -9192,7 +9402,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_html_element.h:15](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_html_element.h#L15)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e2c650457db8d7ed"></a>
@@ -9202,8 +9412,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@struct_dom_html_html_element` | — |
-| `version` | `@dom_string` | — |
+| `element` | `@struct_dom_html_html_element` | DOM object representing an HTML html element. † |
+| `version` | `@dom_string` | Value assigned to the DOM `version` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -9223,7 +9433,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_html_element.h:17](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_html_element.h#L17)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_50cee3c4d4c2950b"></a>
@@ -9233,8 +9443,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_iframe_element` | — |
-| `align` | `@@dom_string` | — |
+| `element` | `@dom_html_iframe_element` | DOM object representing an HTML iframe element. † |
+| `align` | `@@dom_string` | Value of the DOM `align` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -9254,7 +9464,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_iframe_element.h:24](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_iframe_element.h#L24)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e9d2dc7bfb2ea65d"></a>
@@ -9287,6 +9497,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_iframe_element.c:199](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_iframe_element.c#L199) · [html_iframe_element.h:78](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_iframe_element.h#L78)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_93d4605cb708bae3"></a>
 ## `dom_html_iframe_element_get_frame_border`
@@ -9295,8 +9507,8 @@ Source: [html_iframe_element.c:199](https://github.com/netsurf-browser/libdom/bl
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_iframe_element` | — |
-| `frame_border` | `@@dom_string` | — |
+| `element` | `@dom_html_iframe_element` | DOM object representing an HTML iframe element. † |
+| `frame_border` | `@@dom_string` | Value of the DOM `frame_border` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -9316,7 +9528,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_iframe_element.h:18](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_iframe_element.h#L18)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_1447aa2fc6f5762b"></a>
@@ -9326,8 +9538,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_iframe_element` | — |
-| `height` | `@@dom_string` | — |
+| `element` | `@dom_html_iframe_element` | DOM object representing an HTML iframe element. † |
+| `height` | `@@dom_string` | Value of the DOM `height` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -9347,7 +9559,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_iframe_element.h:66](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_iframe_element.h#L66)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_810188a857e656bb"></a>
@@ -9357,8 +9569,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_iframe_element` | — |
-| `long_desc` | `@@dom_string` | — |
+| `ele` | `@dom_html_iframe_element` | DOM object representing an HTML iframe element. † |
+| `long_desc` | `@@dom_string` | Value of the DOM `long_desc` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -9378,7 +9590,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_iframe_element.h:33](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_iframe_element.h#L33)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_bd33570d632c5bb7"></a>
@@ -9388,8 +9600,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_iframe_element` | — |
-| `margin_height` | `@@dom_string` | — |
+| `element` | `@dom_html_iframe_element` | DOM object representing an HTML iframe element. † |
+| `margin_height` | `@@dom_string` | Value of the DOM `margin_height` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -9409,7 +9621,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_iframe_element.h:36](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_iframe_element.h#L36)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e4ad5a8355bccb5f"></a>
@@ -9419,8 +9631,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_iframe_element` | — |
-| `margin_width` | `@@dom_string` | — |
+| `element` | `@dom_html_iframe_element` | DOM object representing an HTML iframe element. † |
+| `margin_width` | `@@dom_string` | Value of the DOM `margin_width` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -9440,7 +9652,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_iframe_element.h:42](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_iframe_element.h#L42)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_bb5a418e38a6c4dc"></a>
@@ -9450,8 +9662,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_iframe_element` | — |
-| `name` | `@@dom_string` | — |
+| `element` | `@dom_html_iframe_element` | DOM object representing an HTML iframe element. † |
+| `name` | `@@dom_string` | Value of the DOM `name` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -9471,7 +9683,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_iframe_element.h:48](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_iframe_element.h#L48)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_88e8cb1cd59e35c6"></a>
@@ -9481,8 +9693,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_iframe_element` | — |
-| `scrolling` | `@@dom_string` | — |
+| `element` | `@dom_html_iframe_element` | DOM object representing an HTML iframe element. † |
+| `scrolling` | `@@dom_string` | Value of the DOM `scrolling` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -9502,7 +9714,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_iframe_element.h:54](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_iframe_element.h#L54)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_048b0649a5b819b4"></a>
@@ -9512,8 +9724,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_iframe_element` | — |
-| `src` | `@@dom_string` | — |
+| `element` | `@dom_html_iframe_element` | DOM object representing an HTML iframe element. † |
+| `src` | `@@dom_string` | Value of the DOM `src` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -9533,7 +9745,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_iframe_element.h:60](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_iframe_element.h#L60)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_c05700b3c33bb5db"></a>
@@ -9543,8 +9755,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_iframe_element` | — |
-| `width` | `@@dom_string` | — |
+| `element` | `@dom_html_iframe_element` | DOM object representing an HTML iframe element. † |
+| `width` | `@@dom_string` | Value of the DOM `width` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -9564,7 +9776,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_iframe_element.h:72](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_iframe_element.h#L72)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_a6359f6226d10801"></a>
@@ -9574,8 +9786,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_iframe_element` | — |
-| `align` | `@dom_string` | — |
+| `element` | `@dom_html_iframe_element` | DOM object representing an HTML iframe element. † |
+| `align` | `@dom_string` | Value assigned to the DOM `align` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -9595,7 +9807,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_iframe_element.h:27](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_iframe_element.h#L27)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_a1feda9872e30cb5"></a>
@@ -9605,8 +9817,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_iframe_element` | — |
-| `frame_border` | `@dom_string` | — |
+| `element` | `@dom_html_iframe_element` | DOM object representing an HTML iframe element. † |
+| `frame_border` | `@dom_string` | Value assigned to the DOM `frame_border` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -9626,7 +9838,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_iframe_element.h:21](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_iframe_element.h#L21)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_28f2d2b90243a398"></a>
@@ -9636,8 +9848,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_iframe_element` | — |
-| `height` | `@dom_string` | — |
+| `element` | `@dom_html_iframe_element` | DOM object representing an HTML iframe element. † |
+| `height` | `@dom_string` | Value assigned to the DOM `height` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -9657,7 +9869,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_iframe_element.h:69](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_iframe_element.h#L69)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_fe3c955b486c20e4"></a>
@@ -9667,8 +9879,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_iframe_element` | — |
-| `long_desc` | `@dom_string` | — |
+| `ele` | `@dom_html_iframe_element` | DOM object representing an HTML iframe element. † |
+| `long_desc` | `@dom_string` | Value assigned to the DOM `long_desc` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -9688,7 +9900,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_iframe_element.h:30](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_iframe_element.h#L30)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_a5b74775b0491fe4"></a>
@@ -9698,8 +9910,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_iframe_element` | — |
-| `margin_height` | `@dom_string` | — |
+| `element` | `@dom_html_iframe_element` | DOM object representing an HTML iframe element. † |
+| `margin_height` | `@dom_string` | Value assigned to the DOM `margin_height` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -9719,7 +9931,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_iframe_element.h:39](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_iframe_element.h#L39)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_64a5e0daeb352054"></a>
@@ -9729,8 +9941,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_iframe_element` | — |
-| `margin_width` | `@dom_string` | — |
+| `element` | `@dom_html_iframe_element` | DOM object representing an HTML iframe element. † |
+| `margin_width` | `@dom_string` | Value assigned to the DOM `margin_width` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -9750,7 +9962,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_iframe_element.h:45](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_iframe_element.h#L45)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_87781663236e25e8"></a>
@@ -9760,8 +9972,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_iframe_element` | — |
-| `name` | `@dom_string` | — |
+| `element` | `@dom_html_iframe_element` | DOM object representing an HTML iframe element. † |
+| `name` | `@dom_string` | Value assigned to the DOM `name` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -9781,7 +9993,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_iframe_element.h:51](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_iframe_element.h#L51)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_a3c3201529f8a0d5"></a>
@@ -9791,8 +10003,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_iframe_element` | — |
-| `scrolling` | `@dom_string` | — |
+| `element` | `@dom_html_iframe_element` | DOM object representing an HTML iframe element. † |
+| `scrolling` | `@dom_string` | Value assigned to the DOM `scrolling` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -9812,7 +10024,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_iframe_element.h:57](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_iframe_element.h#L57)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_70ef1e8a7c10e6b0"></a>
@@ -9822,8 +10034,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_iframe_element` | — |
-| `src` | `@dom_string` | — |
+| `element` | `@dom_html_iframe_element` | DOM object representing an HTML iframe element. † |
+| `src` | `@dom_string` | Value assigned to the DOM `src` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -9843,7 +10055,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_iframe_element.h:63](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_iframe_element.h#L63)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_027d2b6b63600135"></a>
@@ -9853,8 +10065,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_iframe_element` | — |
-| `width` | `@dom_string` | — |
+| `element` | `@dom_html_iframe_element` | DOM object representing an HTML iframe element. † |
+| `width` | `@dom_string` | Value assigned to the DOM `width` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -9874,7 +10086,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_iframe_element.h:75](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_iframe_element.h#L75)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_4e59ab68e8ad3d79"></a>
@@ -9884,8 +10096,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `image` | `@dom_html_image_element` | — |
-| `align` | `@@dom_string` | — |
+| `image` | `@dom_html_image_element` | DOM object representing an HTML img element. † |
+| `align` | `@@dom_string` | Value of the DOM `align` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -9905,7 +10117,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_image_element.h:26](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_image_element.h#L26)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_270ae065e89b3a5f"></a>
@@ -9915,8 +10127,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `image` | `@dom_html_image_element` | — |
-| `alt` | `@@dom_string` | — |
+| `image` | `@dom_html_image_element` | DOM object representing an HTML img element. † |
+| `alt` | `@@dom_string` | Value of the DOM `alt` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -9936,7 +10148,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_image_element.h:32](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_image_element.h#L32)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_d67268888aa1406d"></a>
@@ -9946,8 +10158,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `image` | `@dom_html_image_element` | — |
-| `border` | `@@dom_string` | — |
+| `image` | `@dom_html_image_element` | DOM object representing an HTML img element. † |
+| `border` | `@@dom_string` | Value of the DOM `border` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -9967,7 +10179,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_image_element.h:38](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_image_element.h#L38)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_c5dbd08a5802f8f0"></a>
@@ -9977,8 +10189,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `image` | `@dom_html_image_element` | — |
-| `height` | `@dom_ulong` | — |
+| `image` | `@dom_html_image_element` | DOM object representing an HTML img element. † |
+| `height` | `@dom_ulong` | Value of the DOM `height` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -9998,7 +10210,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_image_element.h:62](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_image_element.h#L62)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_70628f97947afbf0"></a>
@@ -10008,8 +10220,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `image` | `@dom_html_image_element` | — |
-| `hspace` | `@dom_ulong` | — |
+| `image` | `@dom_html_image_element` | DOM object representing an HTML img element. † |
+| `hspace` | `@dom_ulong` | Value of the DOM `hspace` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -10029,7 +10241,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_image_element.h:68](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_image_element.h#L68)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_6bfc9964ffe6aa22"></a>
@@ -10062,6 +10274,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_image_element.c:252](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_image_element.c#L252) · [html_image_element.h:86](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_image_element.h#L86)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_6a9bfbc1f91a6289"></a>
 ## `dom_html_image_element_get_long_desc`
@@ -10070,8 +10284,8 @@ Source: [html_image_element.c:252](https://github.com/netsurf-browser/libdom/blo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `image` | `@dom_html_image_element` | — |
-| `long_desc` | `@@dom_string` | — |
+| `image` | `@dom_html_image_element` | DOM object representing an HTML img element. † |
+| `long_desc` | `@@dom_string` | Value of the DOM `long_desc` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -10091,7 +10305,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_image_element.h:44](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_image_element.h#L44)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_1bcc6c8a1584e411"></a>
@@ -10101,8 +10315,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `image` | `@dom_html_image_element` | — |
-| `name` | `@@dom_string` | — |
+| `image` | `@dom_html_image_element` | DOM object representing an HTML img element. † |
+| `name` | `@@dom_string` | Value of the DOM `name` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -10122,7 +10336,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_image_element.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_image_element.h#L20)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_7fbd190f9ffd8440"></a>
@@ -10132,8 +10346,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `image` | `@dom_html_image_element` | — |
-| `src` | `@@dom_string` | — |
+| `image` | `@dom_html_image_element` | DOM object representing an HTML img element. † |
+| `src` | `@@dom_string` | Value of the DOM `src` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -10153,7 +10367,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_image_element.h:50](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_image_element.h#L50)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_2356923ddb028de1"></a>
@@ -10163,8 +10377,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `image` | `@dom_html_image_element` | — |
-| `use_map` | `@@dom_string` | — |
+| `image` | `@dom_html_image_element` | DOM object representing an HTML img element. † |
+| `use_map` | `@@dom_string` | Value of the DOM `use_map` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -10184,7 +10398,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_image_element.h:56](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_image_element.h#L56)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_657f2fa93ffc765c"></a>
@@ -10194,8 +10408,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `image` | `@dom_html_image_element` | — |
-| `vspace` | `@dom_ulong` | — |
+| `image` | `@dom_html_image_element` | DOM object representing an HTML img element. † |
+| `vspace` | `@dom_ulong` | Value of the DOM `vspace` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -10215,7 +10429,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_image_element.h:74](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_image_element.h#L74)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_3b29c50e550657ae"></a>
@@ -10225,8 +10439,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `image` | `@dom_html_image_element` | — |
-| `width` | `@dom_ulong` | — |
+| `image` | `@dom_html_image_element` | DOM object representing an HTML img element. † |
+| `width` | `@dom_ulong` | Value of the DOM `width` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -10246,7 +10460,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_image_element.h:80](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_image_element.h#L80)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e829e32044e877d7"></a>
@@ -10256,8 +10470,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `image` | `@dom_html_image_element` | — |
-| `align` | `@dom_string` | — |
+| `image` | `@dom_html_image_element` | DOM object representing an HTML img element. † |
+| `align` | `@dom_string` | Value assigned to the DOM `align` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -10277,7 +10491,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_image_element.h:29](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_image_element.h#L29)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_873a69dfdc8a3147"></a>
@@ -10287,8 +10501,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `image` | `@dom_html_image_element` | — |
-| `alt` | `@dom_string` | — |
+| `image` | `@dom_html_image_element` | DOM object representing an HTML img element. † |
+| `alt` | `@dom_string` | Value assigned to the DOM `alt` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -10308,7 +10522,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_image_element.h:35](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_image_element.h#L35)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_4c35775acd8e41df"></a>
@@ -10318,8 +10532,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `image` | `@dom_html_image_element` | — |
-| `border` | `@dom_string` | — |
+| `image` | `@dom_html_image_element` | DOM object representing an HTML img element. † |
+| `border` | `@dom_string` | Value assigned to the DOM `border` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -10339,7 +10553,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_image_element.h:41](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_image_element.h#L41)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_6271f66bb712f65f"></a>
@@ -10349,8 +10563,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `image` | `@dom_html_image_element` | — |
-| `height` | `dom_ulong` | — |
+| `image` | `@dom_html_image_element` | DOM object representing an HTML img element. † |
+| `height` | `dom_ulong` | Value assigned to the DOM `height` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -10370,7 +10584,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_image_element.h:65](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_image_element.h#L65)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_5f17c7e3146e84d0"></a>
@@ -10380,8 +10594,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `image` | `@dom_html_image_element` | — |
-| `hspace` | `dom_ulong` | — |
+| `image` | `@dom_html_image_element` | DOM object representing an HTML img element. † |
+| `hspace` | `dom_ulong` | Value assigned to the DOM `hspace` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -10401,7 +10615,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_image_element.h:71](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_image_element.h#L71)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_49c47008ed6c8ad9"></a>
@@ -10434,6 +10648,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_image_element.c:266](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_image_element.c#L266) · [html_image_element.h:89](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_image_element.h#L89)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_44fe7d51fb490555"></a>
 ## `dom_html_image_element_set_long_desc`
@@ -10442,8 +10658,8 @@ Source: [html_image_element.c:266](https://github.com/netsurf-browser/libdom/blo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `image` | `@dom_html_image_element` | — |
-| `long_desc` | `@dom_string` | — |
+| `image` | `@dom_html_image_element` | DOM object representing an HTML img element. † |
+| `long_desc` | `@dom_string` | Value assigned to the DOM `long_desc` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -10463,7 +10679,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_image_element.h:47](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_image_element.h#L47)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_52d897eb37042889"></a>
@@ -10473,8 +10689,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `image` | `@dom_html_image_element` | — |
-| `name` | `@dom_string` | — |
+| `image` | `@dom_html_image_element` | DOM object representing an HTML img element. † |
+| `name` | `@dom_string` | Value assigned to the DOM `name` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -10494,7 +10710,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_image_element.h:23](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_image_element.h#L23)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_0c360c6e7ccb9466"></a>
@@ -10504,8 +10720,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `image` | `@dom_html_image_element` | — |
-| `src` | `@dom_string` | — |
+| `image` | `@dom_html_image_element` | DOM object representing an HTML img element. † |
+| `src` | `@dom_string` | Value assigned to the DOM `src` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -10525,7 +10741,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_image_element.h:53](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_image_element.h#L53)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_ba920c62b60384cb"></a>
@@ -10535,8 +10751,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `image` | `@dom_html_image_element` | — |
-| `use_map` | `@dom_string` | — |
+| `image` | `@dom_html_image_element` | DOM object representing an HTML img element. † |
+| `use_map` | `@dom_string` | Value assigned to the DOM `use_map` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -10556,7 +10772,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_image_element.h:59](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_image_element.h#L59)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_b9fac7d69d80931e"></a>
@@ -10566,8 +10782,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `image` | `@dom_html_image_element` | — |
-| `vspace` | `dom_ulong` | — |
+| `image` | `@dom_html_image_element` | DOM object representing an HTML img element. † |
+| `vspace` | `dom_ulong` | Value assigned to the DOM `vspace` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -10587,7 +10803,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_image_element.h:77](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_image_element.h#L77)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_bf01553d280e449b"></a>
@@ -10597,8 +10813,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `image` | `@dom_html_image_element` | — |
-| `width` | `dom_ulong` | — |
+| `image` | `@dom_html_image_element` | DOM object representing an HTML img element. † |
+| `width` | `dom_ulong` | Value assigned to the DOM `width` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -10618,7 +10834,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_image_element.h:83](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_image_element.h#L83)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_55465c380e16d950"></a>
@@ -10650,6 +10866,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_input_element.c:463](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_input_element.c#L463) · [html_input_element.h:122](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L122)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_input_element_blur](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L122)
+
 
 <a id="method-capi_f5814ba39534c6c3"></a>
 ## `dom_html_input_element_click`
@@ -10679,6 +10897,8 @@ document\dom\libdom\dom_html_input_element_click(input_ele)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [html_input_element.c:523](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_input_element.c#L523) · [html_input_element.h:125](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L125)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_input_element_click](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L125)
 
 
 <a id="method-capi_6786063f49a1ee52"></a>
@@ -10710,6 +10930,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_input_element.c:483](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_input_element.c#L483) · [html_input_element.h:123](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L123)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_input_element_focus](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L123)
+
 
 <a id="method-capi_7ca57ad5a28fb272"></a>
 ## `dom_html_input_element_get_accept`
@@ -10718,8 +10940,8 @@ Source: [html_input_element.c:483](https://github.com/netsurf-browser/libdom/blo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `@dom_html_input_element` | — |
-| `accept` | `@@dom_string` | — |
+| `input` | `@dom_html_input_element` | DOM object representing an HTML input element. † |
+| `accept` | `@@dom_string` | Value of the DOM `accept` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -10739,7 +10961,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_input_element.h:35](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L35)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_input_element_get_accept](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L35)
 
 
 <a id="method-capi_7153e33a136344b7"></a>
@@ -10749,8 +10971,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `@dom_html_input_element` | — |
-| `access_key` | `@@dom_string` | — |
+| `input` | `@dom_html_input_element` | DOM object representing an HTML input element. † |
+| `access_key` | `@@dom_string` | Value of the DOM `access_key` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -10770,7 +10992,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_input_element.h:41](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L41)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_input_element_get_access_key](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L41)
 
 
 <a id="method-capi_390a8211bc3367d0"></a>
@@ -10780,8 +11002,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `@dom_html_input_element` | — |
-| `align` | `@@dom_string` | — |
+| `input` | `@dom_html_input_element` | DOM object representing an HTML input element. † |
+| `align` | `@@dom_string` | Value of the DOM `align` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -10801,7 +11023,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_input_element.h:47](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L47)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_input_element_get_align](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L47)
 
 
 <a id="method-capi_18f02fae6dd59242"></a>
@@ -10811,8 +11033,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `@dom_html_input_element` | — |
-| `alt` | `@@dom_string` | — |
+| `input` | `@dom_html_input_element` | DOM object representing an HTML input element. † |
+| `alt` | `@@dom_string` | Value of the DOM `alt` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -10832,7 +11054,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_input_element.h:53](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L53)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_input_element_get_alt](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L53)
 
 
 <a id="method-capi_382893322c54de57"></a>
@@ -10843,7 +11065,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `input` | `@dom_html_input_element` | The dom_html_input_element object |
-| `checked` | `@native_bool` | — |
+| `checked` | `@native_bool` | Value of the DOM `checked` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -10865,6 +11087,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_input_element.c:159](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_input_element.c#L159) · [html_input_element.h:59](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L59)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_input_element_get_checked](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L59)
+
 
 <a id="method-capi_6d67032cc2a46a01"></a>
 ## `dom_html_input_element_get_default_checked`
@@ -10874,7 +11098,7 @@ Source: [html_input_element.c:159](https://github.com/netsurf-browser/libdom/blo
 | Name | LMX type | Meaning |
 |---|---|---|
 | `input` | `@dom_html_input_element` | The dom_html_input_element object |
-| `default_checked` | `@native_bool` | — |
+| `default_checked` | `@native_bool` | Value of the DOM `default_checked` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -10896,6 +11120,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_input_element.c:232](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_input_element.c#L232) · [html_input_element.h:26](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L26)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_input_element_get_default_checked](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L26)
+
 
 <a id="method-capi_7fda0491e39f2897"></a>
 ## `dom_html_input_element_get_default_value`
@@ -10905,7 +11131,7 @@ Source: [html_input_element.c:232](https://github.com/netsurf-browser/libdom/blo
 | Name | LMX type | Meaning |
 |---|---|---|
 | `input` | `@dom_html_input_element` | The dom_html_input_element object |
-| `default_value` | `@@dom_string` | — |
+| `default_value` | `@@dom_string` | Value of the DOM `default_value` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -10926,6 +11152,8 @@ document\dom\libdom\dom_html_input_element_get_default_value(input_input input_d
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [html_input_element.c:192](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_input_element.c#L192) · [html_input_element.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L20)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_input_element_get_default_value](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L20)
 
 
 <a id="method-capi_2cd56a0038463e07"></a>
@@ -10958,6 +11186,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_input_element.c:103](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_input_element.c#L103) · [html_input_element.h:65](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L65)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_input_element_get_disabled](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L65)
+
 
 <a id="method-capi_0d3f24070fdf8bbb"></a>
 ## `dom_html_input_element_get_form`
@@ -10966,8 +11196,8 @@ Source: [html_input_element.c:103](https://github.com/netsurf-browser/libdom/blo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `@dom_html_input_element` | — |
-| `form` | `@@dom_html_form_element` | — |
+| `input` | `@dom_html_input_element` | DOM object representing an HTML input element. † |
+| `form` | `@@dom_html_form_element` | Value of the DOM `form` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -10987,7 +11217,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_input_element.h:32](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L32)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_input_element_get_form](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L32)
 
 
 <a id="method-capi_b8b4940db58b1269"></a>
@@ -10997,8 +11227,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `@dom_html_input_element` | — |
-| `max_length` | `@int32_t` | — |
+| `input` | `@dom_html_input_element` | DOM object representing an HTML input element. † |
+| `max_length` | `@int32_t` | Value of the DOM `max_length` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -11018,7 +11248,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_input_element.h:71](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L71)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_input_element_get_max_length](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L71)
 
 
 <a id="method-capi_e9c637c65ca4e62b"></a>
@@ -11028,8 +11258,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `@dom_html_input_element` | — |
-| `name` | `@@dom_string` | — |
+| `input` | `@dom_html_input_element` | DOM object representing an HTML input element. † |
+| `name` | `@@dom_string` | Value of the DOM `name` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -11049,7 +11279,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_input_element.h:77](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L77)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_input_element_get_name](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L77)
 
 
 <a id="method-capi_ede9d40d39a46322"></a>
@@ -11060,7 +11290,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `input` | `@dom_html_input_element` | The dom_html_input_element object |
-| `read_only` | `@native_bool` | — |
+| `read_only` | `@native_bool` | Value of the DOM `read_only` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -11082,6 +11312,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_input_element.c:131](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_input_element.c#L131) · [html_input_element.h:83](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L83)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_input_element_get_read_only](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L83)
+
 
 <a id="method-capi_ebd2ef10d7ef2f3d"></a>
 ## `dom_html_input_element_get_size`
@@ -11090,8 +11322,8 @@ Source: [html_input_element.c:131](https://github.com/netsurf-browser/libdom/blo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `@dom_html_input_element` | — |
-| `size` | `@dom_ulong` | — |
+| `input` | `@dom_html_input_element` | DOM object representing an HTML input element. † |
+| `size` | `@dom_ulong` | Value of the DOM `size` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -11111,7 +11343,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_input_element.h:89](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L89)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_input_element_get_size](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L89)
 
 
 <a id="method-capi_6c7d45c526673c73"></a>
@@ -11121,8 +11353,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `@dom_html_input_element` | — |
-| `src` | `@@dom_string` | — |
+| `input` | `@dom_html_input_element` | DOM object representing an HTML input element. † |
+| `src` | `@@dom_string` | Value of the DOM `src` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -11142,7 +11374,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_input_element.h:95](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L95)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_input_element_get_src](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L95)
 
 
 <a id="method-capi_722e2265af08847f"></a>
@@ -11152,8 +11384,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `@dom_html_input_element` | — |
-| `tab_index` | `@int32_t` | — |
+| `input` | `@dom_html_input_element` | DOM object representing an HTML input element. † |
+| `tab_index` | `@int32_t` | Value of the DOM `tab_index` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -11173,7 +11405,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_input_element.h:101](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L101)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_input_element_get_tab_index](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L101)
 
 
 <a id="method-capi_8455057e974dcab1"></a>
@@ -11183,8 +11415,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `@dom_html_input_element` | — |
-| `type` | `@@dom_string` | — |
+| `input` | `@dom_html_input_element` | DOM object representing an HTML input element. † |
+| `type` | `@@dom_string` | Value of the DOM `type` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -11204,7 +11436,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_input_element.h:107](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L107)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_input_element_get_type](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L107)
 
 
 <a id="method-capi_401414b6842cf83e"></a>
@@ -11214,8 +11446,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `@dom_html_input_element` | — |
-| `use_map` | `@@dom_string` | — |
+| `input` | `@dom_html_input_element` | DOM object representing an HTML input element. † |
+| `use_map` | `@@dom_string` | Value of the DOM `use_map` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -11235,7 +11467,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_input_element.h:110](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L110)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_input_element_get_use_map](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L110)
 
 
 <a id="method-capi_ef69e3801d2bf568"></a>
@@ -11245,8 +11477,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `@dom_html_input_element` | — |
-| `value` | `@@dom_string` | — |
+| `input` | `@dom_html_input_element` | DOM object representing an HTML input element. † |
+| `value` | `@@dom_string` | Value of the DOM `value` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -11266,7 +11498,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_input_element.h:116](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L116)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_input_element_get_value](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L116)
 
 
 <a id="method-capi_0cdcd96195f1c242"></a>
@@ -11298,6 +11530,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_input_element.c:503](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_input_element.c#L503) · [html_input_element.h:124](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L124)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_input_element_select](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L124)
+
 
 <a id="method-capi_676c5496b7514b67"></a>
 ## `dom_html_input_element_set_accept`
@@ -11306,8 +11540,8 @@ Source: [html_input_element.c:503](https://github.com/netsurf-browser/libdom/blo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `@dom_html_input_element` | — |
-| `accept` | `@dom_string` | — |
+| `input` | `@dom_html_input_element` | DOM object representing an HTML input element. † |
+| `accept` | `@dom_string` | Value assigned to the DOM `accept` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -11327,7 +11561,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_input_element.h:38](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L38)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_input_element_set_accept](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L38)
 
 
 <a id="method-capi_36d7faa55b8e6f22"></a>
@@ -11337,8 +11571,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `@dom_html_input_element` | — |
-| `access_key` | `@dom_string` | — |
+| `input` | `@dom_html_input_element` | DOM object representing an HTML input element. † |
+| `access_key` | `@dom_string` | Value assigned to the DOM `access_key` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -11358,7 +11592,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_input_element.h:44](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L44)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_input_element_set_access_key](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L44)
 
 
 <a id="method-capi_482d13d40748a60b"></a>
@@ -11368,8 +11602,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `@dom_html_input_element` | — |
-| `align` | `@dom_string` | — |
+| `input` | `@dom_html_input_element` | DOM object representing an HTML input element. † |
+| `align` | `@dom_string` | Value assigned to the DOM `align` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -11389,7 +11623,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_input_element.h:50](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L50)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_input_element_set_align](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L50)
 
 
 <a id="method-capi_6d966aa62c648f77"></a>
@@ -11399,8 +11633,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `@dom_html_input_element` | — |
-| `alt` | `@dom_string` | — |
+| `input` | `@dom_html_input_element` | DOM object representing an HTML input element. † |
+| `alt` | `@dom_string` | Value assigned to the DOM `alt` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -11420,7 +11654,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_input_element.h:56](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L56)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_input_element_set_alt](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L56)
 
 
 <a id="method-capi_2425e0d08692d18a"></a>
@@ -11431,7 +11665,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `input` | `@dom_html_input_element` | The dom_html_input_element object |
-| `checked` | `native_bool` | — |
+| `checked` | `native_bool` | Value assigned to the DOM `checked` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -11453,6 +11687,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_input_element.c:178](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_input_element.c#L178) · [html_input_element.h:62](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L62)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_input_element_set_checked](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L62)
+
 
 <a id="method-capi_2ec129e88aa6052e"></a>
 ## `dom_html_input_element_set_default_checked`
@@ -11462,7 +11698,7 @@ Source: [html_input_element.c:178](https://github.com/netsurf-browser/libdom/blo
 | Name | LMX type | Meaning |
 |---|---|---|
 | `input` | `@dom_html_input_element` | The dom_html_input_element object |
-| `default_checked` | `native_bool` | — |
+| `default_checked` | `native_bool` | Value assigned to the DOM `default_checked` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -11484,6 +11720,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_input_element.c:247](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_input_element.c#L247) · [html_input_element.h:29](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L29)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_input_element_set_default_checked](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L29)
+
 
 <a id="method-capi_8f4bc41b617746d9"></a>
 ## `dom_html_input_element_set_default_value`
@@ -11493,7 +11731,7 @@ Source: [html_input_element.c:247](https://github.com/netsurf-browser/libdom/blo
 | Name | LMX type | Meaning |
 |---|---|---|
 | `input` | `@dom_html_input_element` | The dom_html_input_element object |
-| `default_value` | `@dom_string` | — |
+| `default_value` | `@dom_string` | Value assigned to the DOM `default_value` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -11514,6 +11752,8 @@ document\dom\libdom\dom_html_input_element_set_default_value(input_input input_d
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [html_input_element.c:210](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_input_element.c#L210) · [html_input_element.h:23](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L23)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_input_element_set_default_value](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L23)
 
 
 <a id="method-capi_931ef66083aee89a"></a>
@@ -11546,6 +11786,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_input_element.c:117](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_input_element.c#L117) · [html_input_element.h:68](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L68)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_input_element_set_disabled](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L68)
+
 
 <a id="method-capi_4758bbbf1a5d2fb2"></a>
 ## `dom_html_input_element_set_max_length`
@@ -11554,8 +11796,8 @@ Source: [html_input_element.c:117](https://github.com/netsurf-browser/libdom/blo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `@dom_html_input_element` | — |
-| `max_length` | `uint32_t` | — |
+| `input` | `@dom_html_input_element` | DOM object representing an HTML input element. † |
+| `max_length` | `uint32_t` | Value assigned to the DOM `max_length` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -11575,7 +11817,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_input_element.h:74](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L74)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_input_element_set_max_length](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L74)
 
 
 <a id="method-capi_b902b24ebb479cfd"></a>
@@ -11585,8 +11827,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `@dom_html_input_element` | — |
-| `name` | `@dom_string` | — |
+| `input` | `@dom_html_input_element` | DOM object representing an HTML input element. † |
+| `name` | `@dom_string` | Value assigned to the DOM `name` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -11606,7 +11848,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_input_element.h:80](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L80)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_input_element_set_name](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L80)
 
 
 <a id="method-capi_33674863fbfd973e"></a>
@@ -11617,7 +11859,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `input` | `@dom_html_input_element` | The dom_html_input_element object |
-| `read_only` | `native_bool` | — |
+| `read_only` | `native_bool` | Value assigned to the DOM `read_only` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -11639,6 +11881,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_input_element.c:145](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_input_element.c#L145) · [html_input_element.h:86](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L86)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_input_element_set_read_only](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L86)
+
 
 <a id="method-capi_d638dec61d6b0114"></a>
 ## `dom_html_input_element_set_size`
@@ -11647,8 +11891,8 @@ Source: [html_input_element.c:145](https://github.com/netsurf-browser/libdom/blo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `@dom_html_input_element` | — |
-| `size` | `dom_ulong` | — |
+| `input` | `@dom_html_input_element` | DOM object representing an HTML input element. † |
+| `size` | `dom_ulong` | Value assigned to the DOM `size` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -11668,7 +11912,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_input_element.h:92](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L92)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_input_element_set_size](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L92)
 
 
 <a id="method-capi_8b69e9358d3491e7"></a>
@@ -11678,8 +11922,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `@dom_html_input_element` | — |
-| `src` | `@dom_string` | — |
+| `input` | `@dom_html_input_element` | DOM object representing an HTML input element. † |
+| `src` | `@dom_string` | Value assigned to the DOM `src` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -11699,7 +11943,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_input_element.h:98](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L98)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_input_element_set_src](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L98)
 
 
 <a id="method-capi_801c60260a23a4a3"></a>
@@ -11709,8 +11953,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `@dom_html_input_element` | — |
-| `tab_index` | `uint32_t` | — |
+| `input` | `@dom_html_input_element` | DOM object representing an HTML input element. † |
+| `tab_index` | `uint32_t` | Value assigned to the DOM `tab_index` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -11730,7 +11974,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_input_element.h:104](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L104)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_input_element_set_tab_index](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L104)
 
 
 <a id="method-capi_b16655879bbcc0ce"></a>
@@ -11740,8 +11984,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `@dom_html_input_element` | — |
-| `use_map` | `@dom_string` | — |
+| `input` | `@dom_html_input_element` | DOM object representing an HTML input element. † |
+| `use_map` | `@dom_string` | Value assigned to the DOM `use_map` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -11761,7 +12005,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_input_element.h:113](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L113)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_input_element_set_use_map](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L113)
 
 
 <a id="method-capi_3eeed90a8ad2a9a5"></a>
@@ -11771,8 +12015,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `@dom_html_input_element` | — |
-| `value` | `@dom_string` | — |
+| `input` | `@dom_html_input_element` | DOM object representing an HTML input element. † |
+| `value` | `@dom_string` | Value assigned to the DOM `value` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -11792,7 +12036,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_input_element.h:119](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L119)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_input_element_set_value](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L119)
 
 
 <a id="method-capi_47daf23bcb4b4c70"></a>
@@ -11825,6 +12069,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_isindex_element.c:188](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_isindex_element.c#L188) · [html_isindex_element.h:23](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_isindex_element.h#L23)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_9293c2578e0adf88"></a>
 ## `dom_html_isindex_element_get_prompt`
@@ -11833,8 +12079,8 @@ Source: [html_isindex_element.c:188](https://github.com/netsurf-browser/libdom/b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_isindex_element` | — |
-| `prompt` | `@@dom_string` | — |
+| `ele` | `@dom_html_isindex_element` | DOM object representing an HTML isindex element. † |
+| `prompt` | `@@dom_string` | Value of the DOM `prompt` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -11854,7 +12100,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_isindex_element.h:26](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_isindex_element.h#L26)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_f2f515a745ad74de"></a>
@@ -11864,8 +12110,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_isindex_element` | — |
-| `prompt` | `@dom_string` | — |
+| `ele` | `@dom_html_isindex_element` | DOM object representing an HTML isindex element. † |
+| `prompt` | `@dom_string` | Value assigned to the DOM `prompt` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -11885,7 +12131,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_isindex_element.h:29](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_isindex_element.h#L29)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_8be4cbea49bd8977"></a>
@@ -11895,8 +12141,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_label_element` | — |
-| `access_key` | `@@dom_string` | — |
+| `ele` | `@dom_html_label_element` | DOM object representing an HTML label element. † |
+| `access_key` | `@@dom_string` | Value of the DOM `access_key` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -11916,7 +12162,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_label_element.h:19](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_label_element.h#L19)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_b42e50bc2d8e7d76"></a>
@@ -11949,6 +12195,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_label_element.c:145](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_label_element.c#L145) · [html_label_element.h:29](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_label_element.h#L29)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_21dc87df11428144"></a>
 ## `dom_html_label_element_get_html_for`
@@ -11957,8 +12205,8 @@ Source: [html_label_element.c:145](https://github.com/netsurf-browser/libdom/blo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_label_element` | — |
-| `html_for` | `@@dom_string` | — |
+| `ele` | `@dom_html_label_element` | DOM object representing an HTML label element. † |
+| `html_for` | `@@dom_string` | Value of the DOM `html_for` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -11978,7 +12226,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_label_element.h:24](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_label_element.h#L24)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_726bcc992c9cba30"></a>
@@ -11988,8 +12236,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_label_element` | — |
-| `access_key` | `@dom_string` | — |
+| `ele` | `@dom_html_label_element` | DOM object representing an HTML label element. † |
+| `access_key` | `@dom_string` | Value assigned to the DOM `access_key` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -12009,7 +12257,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_label_element.h:21](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_label_element.h#L21)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_9665f8ece46a1e88"></a>
@@ -12019,8 +12267,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_label_element` | — |
-| `html_for` | `@dom_string` | — |
+| `ele` | `@dom_html_label_element` | DOM object representing an HTML label element. † |
+| `html_for` | `@dom_string` | Value assigned to the DOM `html_for` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -12040,7 +12288,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_label_element.h:26](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_label_element.h#L26)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_b409000bba9f9df5"></a>
@@ -12050,8 +12298,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_legend_element` | — |
-| `access_key` | `@@dom_string` | — |
+| `element` | `@dom_html_legend_element` | DOM object representing an HTML legend element. † |
+| `access_key` | `@@dom_string` | Value of the DOM `access_key` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -12071,7 +12319,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_legend_element.h:22](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_legend_element.h#L22)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e46ffbce9863e02a"></a>
@@ -12081,8 +12329,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_legend_element` | — |
-| `align` | `@@dom_string` | — |
+| `element` | `@dom_html_legend_element` | DOM object representing an HTML legend element. † |
+| `align` | `@@dom_string` | Value of the DOM `align` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -12102,7 +12350,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_legend_element.h:28](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_legend_element.h#L28)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_c64015770f9fc4ec"></a>
@@ -12135,6 +12383,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_legend_element.c:89](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_legend_element.c#L89) · [html_legend_element.h:19](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_legend_element.h#L19)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_70b2d557b411a381"></a>
 ## `dom_html_legend_element_set_access_key`
@@ -12143,8 +12393,8 @@ Source: [html_legend_element.c:89](https://github.com/netsurf-browser/libdom/blo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_legend_element` | — |
-| `access_key` | `@dom_string` | — |
+| `element` | `@dom_html_legend_element` | DOM object representing an HTML legend element. † |
+| `access_key` | `@dom_string` | Value assigned to the DOM `access_key` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -12164,7 +12414,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_legend_element.h:25](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_legend_element.h#L25)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_36d3b3942eee1b96"></a>
@@ -12174,8 +12424,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_legend_element` | — |
-| `align` | `@dom_string` | — |
+| `ele` | `@dom_html_legend_element` | DOM object representing an HTML legend element. † |
+| `align` | `@dom_string` | Value assigned to the DOM `align` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -12195,7 +12445,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_legend_element.h:31](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_legend_element.h#L31)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_bb6078bd07e44dbf"></a>
@@ -12205,8 +12455,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_li_element` | — |
-| `type` | `@@dom_string` | — |
+| `ele` | `@dom_html_li_element` | DOM object representing an HTML li element. † |
+| `type` | `@@dom_string` | Value of the DOM `type` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -12226,7 +12476,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_li_element.h:25](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_li_element.h#L25)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_0521480ab0582fd7"></a>
@@ -12237,7 +12487,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ele` | `@dom_html_li_element` | The dom_html_li_element object |
-| `value` | `@dom_long` | — |
+| `value` | `@dom_long` | Value of the DOM `value` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -12259,6 +12509,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_li_element.c:87](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_li_element.c#L87) · [html_li_element.h:19](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_li_element.h#L19)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_2cab307926b1f108"></a>
 ## `dom_html_li_element_set_type`
@@ -12267,8 +12519,8 @@ Source: [html_li_element.c:87](https://github.com/netsurf-browser/libdom/blob/e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_li_element` | — |
-| `type` | `@dom_string` | — |
+| `ele` | `@dom_html_li_element` | DOM object representing an HTML li element. † |
+| `type` | `@dom_string` | Value assigned to the DOM `type` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -12288,7 +12540,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_li_element.h:28](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_li_element.h#L28)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_0c1556691d23648a"></a>
@@ -12299,7 +12551,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ele` | `@dom_html_li_element` | The dom_html_li_element object |
-| `value` | `dom_long` | — |
+| `value` | `dom_long` | Value assigned to the DOM `value` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -12321,6 +12573,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_li_element.c:99](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_li_element.c#L99) · [html_li_element.h:22](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_li_element.h#L22)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_ceb51e58f3a0c9b8"></a>
 ## `dom_html_link_element_get_charset`
@@ -12329,8 +12583,8 @@ Source: [html_li_element.c:99](https://github.com/netsurf-browser/libdom/blob/e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_link_element` | — |
-| `charset` | `@@dom_string` | — |
+| `ele` | `@dom_html_link_element` | DOM object representing an HTML link element. † |
+| `charset` | `@@dom_string` | Value of the DOM `charset` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -12350,7 +12604,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_link_element.h:23](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_link_element.h#L23)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_7da1ed8c9cd5c8e6"></a>
@@ -12383,6 +12637,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_link_element.c:88](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_link_element.c#L88) · [html_link_element.h:17](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_link_element.h#L17)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_2a5d5be5f32e7f01"></a>
 ## `dom_html_link_element_get_href`
@@ -12391,8 +12647,8 @@ Source: [html_link_element.c:88](https://github.com/netsurf-browser/libdom/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_link_element` | — |
-| `href` | `@@dom_string` | — |
+| `ele` | `@dom_html_link_element` | DOM object representing an HTML link element. † |
+| `href` | `@@dom_string` | Value of the DOM `href` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -12412,7 +12668,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_link_element.h:29](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_link_element.h#L29)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_52919d4f14701941"></a>
@@ -12422,8 +12678,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_link_element` | — |
-| `hreflang` | `@@dom_string` | — |
+| `ele` | `@dom_html_link_element` | DOM object representing an HTML link element. † |
+| `hreflang` | `@@dom_string` | Value of the DOM `hreflang` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -12443,7 +12699,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_link_element.h:35](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_link_element.h#L35)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_aefe105bb496c3de"></a>
@@ -12453,8 +12709,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_link_element` | — |
-| `media` | `@@dom_string` | — |
+| `ele` | `@dom_html_link_element` | DOM object representing an HTML link element. † |
+| `media` | `@@dom_string` | Value of the DOM `media` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -12474,7 +12730,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_link_element.h:41](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_link_element.h#L41)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_5f480c82c7595279"></a>
@@ -12484,8 +12740,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_link_element` | — |
-| `rel` | `@@dom_string` | — |
+| `ele` | `@dom_html_link_element` | DOM object representing an HTML link element. † |
+| `rel` | `@@dom_string` | Value of the DOM `rel` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -12505,7 +12761,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_link_element.h:47](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_link_element.h#L47)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_75dbc5adb35feaef"></a>
@@ -12515,8 +12771,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_link_element` | — |
-| `rev` | `@@dom_string` | — |
+| `ele` | `@dom_html_link_element` | DOM object representing an HTML link element. † |
+| `rev` | `@@dom_string` | Value of the DOM `rev` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -12536,7 +12792,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_link_element.h:53](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_link_element.h#L53)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_c7125f17f4940eab"></a>
@@ -12546,8 +12802,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_link_element` | — |
-| `target` | `@@dom_string` | — |
+| `ele` | `@dom_html_link_element` | DOM object representing an HTML link element. † |
+| `target` | `@@dom_string` | Value of the DOM `target` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -12567,7 +12823,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_link_element.h:59](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_link_element.h#L59)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_4a1ce7a8f921027d"></a>
@@ -12577,8 +12833,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_link_element` | — |
-| `type` | `@@dom_string` | — |
+| `ele` | `@dom_html_link_element` | DOM object representing an HTML link element. † |
+| `type` | `@@dom_string` | Value of the DOM `type` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -12598,7 +12854,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_link_element.h:65](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_link_element.h#L65)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_abf16f58a7222a2f"></a>
@@ -12608,8 +12864,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_link_element` | — |
-| `charset` | `@dom_string` | — |
+| `ele` | `@dom_html_link_element` | DOM object representing an HTML link element. † |
+| `charset` | `@dom_string` | Value assigned to the DOM `charset` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -12629,7 +12885,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_link_element.h:26](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_link_element.h#L26)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_38a255db1e79acb2"></a>
@@ -12662,6 +12918,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_link_element.c:102](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_link_element.c#L102) · [html_link_element.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_link_element.h#L20)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_38a94e49a11de336"></a>
 ## `dom_html_link_element_set_href`
@@ -12670,8 +12928,8 @@ Source: [html_link_element.c:102](https://github.com/netsurf-browser/libdom/blob
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_link_element` | — |
-| `href` | `@dom_string` | — |
+| `ele` | `@dom_html_link_element` | DOM object representing an HTML link element. † |
+| `href` | `@dom_string` | Value assigned to the DOM `href` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -12691,7 +12949,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_link_element.h:32](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_link_element.h#L32)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_96ad213cb6e9453a"></a>
@@ -12701,8 +12959,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_link_element` | — |
-| `hreflang` | `@dom_string` | — |
+| `ele` | `@dom_html_link_element` | DOM object representing an HTML link element. † |
+| `hreflang` | `@dom_string` | Value assigned to the DOM `hreflang` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -12722,7 +12980,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_link_element.h:38](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_link_element.h#L38)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_f1cd2519116c12fe"></a>
@@ -12732,8 +12990,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_link_element` | — |
-| `media` | `@dom_string` | — |
+| `ele` | `@dom_html_link_element` | DOM object representing an HTML link element. † |
+| `media` | `@dom_string` | Value assigned to the DOM `media` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -12753,7 +13011,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_link_element.h:44](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_link_element.h#L44)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_9eb0e54bab615c21"></a>
@@ -12763,8 +13021,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_link_element` | — |
-| `rel` | `@dom_string` | — |
+| `ele` | `@dom_html_link_element` | DOM object representing an HTML link element. † |
+| `rel` | `@dom_string` | Value assigned to the DOM `rel` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -12784,7 +13042,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_link_element.h:50](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_link_element.h#L50)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_a32e0766f7960cad"></a>
@@ -12794,8 +13052,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_link_element` | — |
-| `rev` | `@dom_string` | — |
+| `ele` | `@dom_html_link_element` | DOM object representing an HTML link element. † |
+| `rev` | `@dom_string` | Value assigned to the DOM `rev` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -12815,7 +13073,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_link_element.h:56](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_link_element.h#L56)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_23b282b9bf008455"></a>
@@ -12825,8 +13083,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_link_element` | — |
-| `target` | `@dom_string` | — |
+| `ele` | `@dom_html_link_element` | DOM object representing an HTML link element. † |
+| `target` | `@dom_string` | Value assigned to the DOM `target` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -12846,7 +13104,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_link_element.h:62](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_link_element.h#L62)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_244a6647ebe9ec62"></a>
@@ -12856,8 +13114,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_link_element` | — |
-| `type` | `@dom_string` | — |
+| `ele` | `@dom_html_link_element` | DOM object representing an HTML link element. † |
+| `type` | `@dom_string` | Value assigned to the DOM `type` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -12877,7 +13135,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_link_element.h:68](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_link_element.h#L68)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_d0798b1968b3f98f"></a>
@@ -12910,6 +13168,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_map_element.c:205](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_map_element.c#L205) · [html_map_element.h:25](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_map_element.h#L25)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_6af88a98190ca9c8"></a>
 ## `dom_html_map_element_get_name`
@@ -12918,8 +13178,8 @@ Source: [html_map_element.c:205](https://github.com/netsurf-browser/libdom/blob/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_map_element` | — |
-| `name` | `@@dom_string` | — |
+| `ele` | `@dom_html_map_element` | DOM object representing an HTML map element. † |
+| `name` | `@@dom_string` | Value of the DOM `name` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -12939,7 +13199,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_map_element.h:19](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_map_element.h#L19)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_cea96c66c5894016"></a>
@@ -12949,8 +13209,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_map_element` | — |
-| `name` | `@dom_string` | — |
+| `ele` | `@dom_html_map_element` | DOM object representing an HTML map element. † |
+| `name` | `@dom_string` | Value assigned to the DOM `name` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -12970,7 +13230,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_map_element.h:22](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_map_element.h#L22)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_31025f73f526ada3"></a>
@@ -13003,6 +13263,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_menu_element.c:87](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_menu_element.c#L87) · [html_menu_element.h:17](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_menu_element.h#L17)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_6b3e802bbe7b39a0"></a>
 ## `dom_html_menu_element_set_compact`
@@ -13034,6 +13296,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_menu_element.c:101](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_menu_element.c#L101) · [html_menu_element.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_menu_element.h#L20)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_5af734f40497c23d"></a>
 ## `dom_html_meta_element_get_content`
@@ -13042,8 +13306,8 @@ Source: [html_menu_element.c:101](https://github.com/netsurf-browser/libdom/blob
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_meta_element` | — |
-| `content` | `@@dom_string` | — |
+| `ele` | `@dom_html_meta_element` | DOM object representing an HTML meta element. † |
+| `content` | `@@dom_string` | Value of the DOM `content` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -13063,7 +13327,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_meta_element.h:15](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_meta_element.h#L15)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_004bc4421db0f779"></a>
@@ -13073,8 +13337,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_meta_element` | — |
-| `http_equiv` | `@@dom_string` | — |
+| `ele` | `@dom_html_meta_element` | DOM object representing an HTML meta element. † |
+| `http_equiv` | `@@dom_string` | Value of the DOM `http_equiv` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -13094,7 +13358,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_meta_element.h:21](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_meta_element.h#L21)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_7cbdca6dab67646a"></a>
@@ -13104,8 +13368,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_meta_element` | — |
-| `name` | `@@dom_string` | — |
+| `ele` | `@dom_html_meta_element` | DOM object representing an HTML meta element. † |
+| `name` | `@@dom_string` | Value of the DOM `name` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -13125,7 +13389,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_meta_element.h:27](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_meta_element.h#L27)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_eb3171381a113d44"></a>
@@ -13135,8 +13399,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_meta_element` | — |
-| `scheme` | `@@dom_string` | — |
+| `ele` | `@dom_html_meta_element` | DOM object representing an HTML meta element. † |
+| `scheme` | `@@dom_string` | Value of the DOM `scheme` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -13156,7 +13420,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_meta_element.h:33](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_meta_element.h#L33)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_c119d16d02f9cb56"></a>
@@ -13166,8 +13430,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_meta_element` | — |
-| `content` | `@dom_string` | — |
+| `ele` | `@dom_html_meta_element` | DOM object representing an HTML meta element. † |
+| `content` | `@dom_string` | Value assigned to the DOM `content` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -13187,7 +13451,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_meta_element.h:18](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_meta_element.h#L18)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_64cab9d07cabad98"></a>
@@ -13197,8 +13461,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_meta_element` | — |
-| `http_equiv` | `@dom_string` | — |
+| `ele` | `@dom_html_meta_element` | DOM object representing an HTML meta element. † |
+| `http_equiv` | `@dom_string` | Value assigned to the DOM `http_equiv` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -13218,7 +13482,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_meta_element.h:24](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_meta_element.h#L24)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_25f46a2611f526b8"></a>
@@ -13228,8 +13492,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_meta_element` | — |
-| `name` | `@dom_string` | — |
+| `ele` | `@dom_html_meta_element` | DOM object representing an HTML meta element. † |
+| `name` | `@dom_string` | Value assigned to the DOM `name` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -13249,7 +13513,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_meta_element.h:30](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_meta_element.h#L30)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_6f8d1c4c5877f752"></a>
@@ -13259,8 +13523,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_meta_element` | — |
-| `scheme` | `@dom_string` | — |
+| `ele` | `@dom_html_meta_element` | DOM object representing an HTML meta element. † |
+| `scheme` | `@dom_string` | Value assigned to the DOM `scheme` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -13280,7 +13544,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_meta_element.h:36](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_meta_element.h#L36)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_83bb31acadd4ec2f"></a>
@@ -13290,8 +13554,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_mod_element` | — |
-| `cite` | `@@dom_string` | — |
+| `ele` | `@dom_html_mod_element` | DOM object representing an HTML ins/del element. † |
+| `cite` | `@@dom_string` | Value of the DOM `cite` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -13311,7 +13575,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_mod_element.h:17](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_mod_element.h#L17)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e19d3891d29e9588"></a>
@@ -13321,8 +13585,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_mod_element` | — |
-| `date_time` | `@@dom_string` | — |
+| `ele` | `@dom_html_mod_element` | DOM object representing an HTML ins/del element. † |
+| `date_time` | `@@dom_string` | Value of the DOM `date_time` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -13342,7 +13606,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_mod_element.h:23](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_mod_element.h#L23)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_b25532eca33301d4"></a>
@@ -13352,8 +13616,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_mod_element` | — |
-| `cite` | `@dom_string` | — |
+| `ele` | `@dom_html_mod_element` | DOM object representing an HTML ins/del element. † |
+| `cite` | `@dom_string` | Value assigned to the DOM `cite` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -13373,7 +13637,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_mod_element.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_mod_element.h#L20)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_c34e5c5b5f949d95"></a>
@@ -13383,8 +13647,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_mod_element` | — |
-| `date_time` | `@dom_string` | — |
+| `ele` | `@dom_html_mod_element` | DOM object representing an HTML ins/del element. † |
+| `date_time` | `@dom_string` | Value assigned to the DOM `date_time` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -13404,7 +13668,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_mod_element.h:26](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_mod_element.h#L26)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_a2842094c11291b9"></a>
@@ -13414,8 +13678,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `align` | `@@dom_string` | — |
+| `object` | `@dom_html_object_element` | DOM object representing an HTML object element. † |
+| `align` | `@@dom_string` | Value of the DOM `align` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -13435,7 +13699,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_object_element.h:30](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L30)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_object_element_get_align](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L30)
 
 
 <a id="method-capi_13be4bffc367081e"></a>
@@ -13445,8 +13709,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `archive` | `@@dom_string` | — |
+| `object` | `@dom_html_object_element` | DOM object representing an HTML object element. † |
+| `archive` | `@@dom_string` | Value of the DOM `archive` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -13466,7 +13730,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_object_element.h:36](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L36)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_object_element_get_archive](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L36)
 
 
 <a id="method-capi_398c693a057404de"></a>
@@ -13476,8 +13740,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `border` | `@@dom_string` | — |
+| `object` | `@dom_html_object_element` | DOM object representing an HTML object element. † |
+| `border` | `@@dom_string` | Value of the DOM `border` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -13497,7 +13761,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_object_element.h:42](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L42)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_object_element_get_border](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L42)
 
 
 <a id="method-capi_55ede9614fdf5094"></a>
@@ -13507,8 +13771,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `code` | `@@dom_string` | — |
+| `object` | `@dom_html_object_element` | DOM object representing an HTML object element. † |
+| `code` | `@@dom_string` | Value of the DOM `code` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -13528,7 +13792,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_object_element.h:24](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L24)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_object_element_get_code](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L24)
 
 
 <a id="method-capi_16950719823a6fa2"></a>
@@ -13538,8 +13802,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `code_base` | `@@dom_string` | — |
+| `object` | `@dom_html_object_element` | DOM object representing an HTML object element. † |
+| `code_base` | `@@dom_string` | Value of the DOM `code_base` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -13559,7 +13823,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_object_element.h:48](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L48)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_object_element_get_code_base](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L48)
 
 
 <a id="method-capi_17f4bd675617e476"></a>
@@ -13569,8 +13833,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `code_type` | `@@dom_string` | — |
+| `object` | `@dom_html_object_element` | DOM object representing an HTML object element. † |
+| `code_type` | `@@dom_string` | Value of the DOM `code_type` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -13590,7 +13854,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_object_element.h:54](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L54)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_object_element_get_code_type](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L54)
 
 
 <a id="method-capi_2be378bc177468d9"></a>
@@ -13600,7 +13864,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
+| `object` | `@dom_html_object_element` | DOM object representing an HTML object element. † |
 | `content_document` | `@@dom_document` | DOM document object: the document node and its document-wide URI, node-list and event state. |
 
 **LMX result type:** `dom_exception`.
@@ -13621,6 +13885,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_object_element.h:126](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L126) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_object_element_get_content_document](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L126)
+
 
 <a id="method-capi_0407533a87107d31"></a>
 ## `dom_html_object_element_get_data`
@@ -13629,8 +13895,8 @@ Source: [html_object_element.h:126](https://github.com/netsurf-browser/libdom/bl
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `data` | `@@dom_string` | — |
+| `object` | `@dom_html_object_element` | DOM object representing an HTML object element. † |
+| `data` | `@@dom_string` | Value of the DOM `data` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -13650,7 +13916,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_object_element.h:60](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L60)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_object_element_get_data](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L60)
 
 
 <a id="method-capi_c5c8ddff79c1b447"></a>
@@ -13660,8 +13926,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_object_element` | — |
-| `declare` | `@native_bool` | — |
+| `ele` | `@dom_html_object_element` | DOM object representing an HTML object element. † |
+| `declare` | `@native_bool` | Value of the DOM `declare` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -13681,7 +13947,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_object_element.h:66](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L66)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_object_element_get_declare](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L66)
 
 
 <a id="method-capi_63617727dbe9cafd"></a>
@@ -13691,8 +13957,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_object_element` | — |
-| `form` | `@@dom_html_form_element` | — |
+| `ele` | `@dom_html_object_element` | DOM object representing an HTML object element. † |
+| `form` | `@@dom_html_form_element` | Value of the DOM `form` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -13712,7 +13978,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_object_element.h:21](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L21)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_object_element_get_form](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L21)
 
 
 <a id="method-capi_3a60761464e4e066"></a>
@@ -13722,8 +13988,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `height` | `@@dom_string` | — |
+| `object` | `@dom_html_object_element` | DOM object representing an HTML object element. † |
+| `height` | `@@dom_string` | Value of the DOM `height` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -13743,7 +14009,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_object_element.h:72](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L72)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_object_element_get_height](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L72)
 
 
 <a id="method-capi_cfe511fbca34bd21"></a>
@@ -13753,8 +14019,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `hspace` | `@int32_t` | — |
+| `object` | `@dom_html_object_element` | DOM object representing an HTML object element. † |
+| `hspace` | `@int32_t` | Value of the DOM `hspace` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -13774,7 +14040,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_object_element.h:108](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L108)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_object_element_get_hspace](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L108)
 
 
 <a id="method-capi_f512721edaa8532e"></a>
@@ -13784,8 +14050,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `name` | `@@dom_string` | — |
+| `object` | `@dom_html_object_element` | DOM object representing an HTML object element. † |
+| `name` | `@@dom_string` | Value of the DOM `name` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -13805,7 +14071,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_object_element.h:78](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L78)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_object_element_get_name](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L78)
 
 
 <a id="method-capi_5c2c26b4e5336b81"></a>
@@ -13815,8 +14081,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `standby` | `@@dom_string` | — |
+| `object` | `@dom_html_object_element` | DOM object representing an HTML object element. † |
+| `standby` | `@@dom_string` | Value of the DOM `standby` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -13836,7 +14102,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_object_element.h:84](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L84)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_object_element_get_standby](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L84)
 
 
 <a id="method-capi_d49732ad2012a1c5"></a>
@@ -13846,8 +14112,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `tab_index` | `@int32_t` | — |
+| `object` | `@dom_html_object_element` | DOM object representing an HTML object element. † |
+| `tab_index` | `@int32_t` | Value of the DOM `tab_index` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -13867,7 +14133,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_object_element.h:114](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L114)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_object_element_get_tab_index](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L114)
 
 
 <a id="method-capi_259e17b97aa8432f"></a>
@@ -13877,8 +14143,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `type` | `@@dom_string` | — |
+| `object` | `@dom_html_object_element` | DOM object representing an HTML object element. † |
+| `type` | `@@dom_string` | Value of the DOM `type` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -13898,7 +14164,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_object_element.h:90](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L90)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_object_element_get_type](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L90)
 
 
 <a id="method-capi_fd53723288836a62"></a>
@@ -13908,8 +14174,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `use_map` | `@@dom_string` | — |
+| `object` | `@dom_html_object_element` | DOM object representing an HTML object element. † |
+| `use_map` | `@@dom_string` | Value of the DOM `use_map` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -13929,7 +14195,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_object_element.h:96](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L96)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_object_element_get_use_map](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L96)
 
 
 <a id="method-capi_545d02f402d0fe8f"></a>
@@ -13939,8 +14205,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `vspace` | `@int32_t` | — |
+| `object` | `@dom_html_object_element` | DOM object representing an HTML object element. † |
+| `vspace` | `@int32_t` | Value of the DOM `vspace` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -13960,7 +14226,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_object_element.h:120](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L120)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_object_element_get_vspace](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L120)
 
 
 <a id="method-capi_320991ecd1590978"></a>
@@ -13970,8 +14236,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `width` | `@@dom_string` | — |
+| `object` | `@dom_html_object_element` | DOM object representing an HTML object element. † |
+| `width` | `@@dom_string` | Value of the DOM `width` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -13991,7 +14257,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_object_element.h:102](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L102)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_object_element_get_width](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L102)
 
 
 <a id="method-capi_da5db566effda1d8"></a>
@@ -14001,8 +14267,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `align` | `@dom_string` | — |
+| `object` | `@dom_html_object_element` | DOM object representing an HTML object element. † |
+| `align` | `@dom_string` | Value assigned to the DOM `align` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -14022,7 +14288,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_object_element.h:33](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L33)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_object_element_set_align](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L33)
 
 
 <a id="method-capi_f4fb71d98ea3ce46"></a>
@@ -14032,8 +14298,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `archive` | `@dom_string` | — |
+| `object` | `@dom_html_object_element` | DOM object representing an HTML object element. † |
+| `archive` | `@dom_string` | Value assigned to the DOM `archive` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -14053,7 +14319,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_object_element.h:39](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L39)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_object_element_set_archive](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L39)
 
 
 <a id="method-capi_92469c796b6ff96d"></a>
@@ -14063,8 +14329,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `border` | `@dom_string` | — |
+| `object` | `@dom_html_object_element` | DOM object representing an HTML object element. † |
+| `border` | `@dom_string` | Value assigned to the DOM `border` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -14084,7 +14350,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_object_element.h:45](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L45)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_object_element_set_border](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L45)
 
 
 <a id="method-capi_a7215c826d99e40b"></a>
@@ -14094,8 +14360,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `code` | `@dom_string` | — |
+| `object` | `@dom_html_object_element` | DOM object representing an HTML object element. † |
+| `code` | `@dom_string` | Value assigned to the DOM `code` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -14115,7 +14381,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_object_element.h:27](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L27)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_object_element_set_code](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L27)
 
 
 <a id="method-capi_47f2b12cf3e0f2c4"></a>
@@ -14125,8 +14391,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `code_base` | `@dom_string` | — |
+| `object` | `@dom_html_object_element` | DOM object representing an HTML object element. † |
+| `code_base` | `@dom_string` | Value assigned to the DOM `code_base` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -14146,7 +14412,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_object_element.h:51](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L51)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_object_element_set_code_base](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L51)
 
 
 <a id="method-capi_8254ee7065b1c4ce"></a>
@@ -14156,8 +14422,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `code_type` | `@dom_string` | — |
+| `object` | `@dom_html_object_element` | DOM object representing an HTML object element. † |
+| `code_type` | `@dom_string` | Value assigned to the DOM `code_type` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -14177,7 +14443,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_object_element.h:57](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L57)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_object_element_set_code_type](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L57)
 
 
 <a id="method-capi_e40494dda87b8690"></a>
@@ -14187,8 +14453,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `data` | `@dom_string` | — |
+| `object` | `@dom_html_object_element` | DOM object representing an HTML object element. † |
+| `data` | `@dom_string` | Value assigned to the DOM `data` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -14208,7 +14474,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_object_element.h:63](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L63)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_object_element_set_data](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L63)
 
 
 <a id="method-capi_977989ab3a244f45"></a>
@@ -14218,8 +14484,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_object_element` | — |
-| `declare` | `native_bool` | — |
+| `ele` | `@dom_html_object_element` | DOM object representing an HTML object element. † |
+| `declare` | `native_bool` | Value assigned to the DOM `declare` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -14239,7 +14505,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_object_element.h:69](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L69)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_object_element_set_declare](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L69)
 
 
 <a id="method-capi_d66c1efe398f7950"></a>
@@ -14249,8 +14515,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `height` | `@dom_string` | — |
+| `object` | `@dom_html_object_element` | DOM object representing an HTML object element. † |
+| `height` | `@dom_string` | Value assigned to the DOM `height` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -14270,7 +14536,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_object_element.h:75](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L75)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_object_element_set_height](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L75)
 
 
 <a id="method-capi_6d43ed3cfdb9b044"></a>
@@ -14280,8 +14546,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `hspace` | `uint32_t` | — |
+| `object` | `@dom_html_object_element` | DOM object representing an HTML object element. † |
+| `hspace` | `uint32_t` | Value assigned to the DOM `hspace` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -14301,7 +14567,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_object_element.h:111](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L111)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_object_element_set_hspace](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L111)
 
 
 <a id="method-capi_ff4b325b906e02b8"></a>
@@ -14311,8 +14577,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `name` | `@dom_string` | — |
+| `object` | `@dom_html_object_element` | DOM object representing an HTML object element. † |
+| `name` | `@dom_string` | Value assigned to the DOM `name` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -14332,7 +14598,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_object_element.h:81](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L81)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_object_element_set_name](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L81)
 
 
 <a id="method-capi_0f72ad3ccabdab38"></a>
@@ -14342,8 +14608,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `standby` | `@dom_string` | — |
+| `object` | `@dom_html_object_element` | DOM object representing an HTML object element. † |
+| `standby` | `@dom_string` | Value assigned to the DOM `standby` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -14363,7 +14629,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_object_element.h:87](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L87)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_object_element_set_standby](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L87)
 
 
 <a id="method-capi_46c8aed4972cfabc"></a>
@@ -14373,8 +14639,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `tab_index` | `uint32_t` | — |
+| `object` | `@dom_html_object_element` | DOM object representing an HTML object element. † |
+| `tab_index` | `uint32_t` | Value assigned to the DOM `tab_index` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -14394,7 +14660,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_object_element.h:117](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L117)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_object_element_set_tab_index](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L117)
 
 
 <a id="method-capi_130cc9f7adec57be"></a>
@@ -14404,8 +14670,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `type` | `@dom_string` | — |
+| `object` | `@dom_html_object_element` | DOM object representing an HTML object element. † |
+| `type` | `@dom_string` | Value assigned to the DOM `type` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -14425,7 +14691,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_object_element.h:93](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L93)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_object_element_set_type](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L93)
 
 
 <a id="method-capi_6cdd4867e13fad46"></a>
@@ -14435,8 +14701,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `use_map` | `@dom_string` | — |
+| `object` | `@dom_html_object_element` | DOM object representing an HTML object element. † |
+| `use_map` | `@dom_string` | Value assigned to the DOM `use_map` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -14456,7 +14722,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_object_element.h:99](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L99)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_object_element_set_use_map](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L99)
 
 
 <a id="method-capi_e894325f432c4106"></a>
@@ -14466,8 +14732,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `vspace` | `uint32_t` | — |
+| `object` | `@dom_html_object_element` | DOM object representing an HTML object element. † |
+| `vspace` | `uint32_t` | Value assigned to the DOM `vspace` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -14487,7 +14753,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_object_element.h:123](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L123)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_object_element_set_vspace](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L123)
 
 
 <a id="method-capi_083c827596cc8a08"></a>
@@ -14497,8 +14763,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `width` | `@dom_string` | — |
+| `object` | `@dom_html_object_element` | DOM object representing an HTML object element. † |
+| `width` | `@dom_string` | Value assigned to the DOM `width` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -14518,7 +14784,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_object_element.h:105](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L105)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_html_object_element_set_width](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L105)
 
 
 <a id="method-capi_627845216757a3d8"></a>
@@ -14529,7 +14795,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ele` | `@dom_html_olist_element` | The dom_html_olist_element object |
-| `compact` | `@native_bool` | — |
+| `compact` | `@native_bool` | Value of the DOM `compact` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -14551,6 +14817,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_olist_element.c:87](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_olist_element.c#L87) · [html_olist_element.h:18](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_olist_element.h#L18)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_23a36ed829811be4"></a>
 ## `dom_html_olist_element_get_start`
@@ -14560,7 +14828,7 @@ Source: [html_olist_element.c:87](https://github.com/netsurf-browser/libdom/blob
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ele` | `@dom_html_olist_element` | The dom_html_olist_element object |
-| `start` | `@dom_long` | — |
+| `start` | `@dom_long` | Value of the DOM `start` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -14582,6 +14850,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_olist_element.c:111](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_olist_element.c#L111) · [html_olist_element.h:24](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_olist_element.h#L24)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_84c97fa240693846"></a>
 ## `dom_html_olist_element_get_type`
@@ -14590,8 +14860,8 @@ Source: [html_olist_element.c:111](https://github.com/netsurf-browser/libdom/blo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_olist_element` | — |
-| `type` | `@@dom_string` | — |
+| `ele` | `@dom_html_olist_element` | DOM object representing an HTML ol element. † |
+| `type` | `@@dom_string` | Value of the DOM `type` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -14611,7 +14881,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_olist_element.h:30](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_olist_element.h#L30)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_8608881e7ec0779b"></a>
@@ -14622,7 +14892,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ele` | `@dom_html_olist_element` | The dom_html_olist_element object |
-| `compact` | `native_bool` | — |
+| `compact` | `native_bool` | Value assigned to the DOM `compact` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -14644,6 +14914,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_olist_element.c:99](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_olist_element.c#L99) · [html_olist_element.h:21](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_olist_element.h#L21)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_8edcbe65c25e0f9e"></a>
 ## `dom_html_olist_element_set_start`
@@ -14653,7 +14925,7 @@ Source: [html_olist_element.c:99](https://github.com/netsurf-browser/libdom/blob
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ele` | `@dom_html_olist_element` | The dom_html_olist_element object |
-| `start` | `dom_long` | — |
+| `start` | `dom_long` | Value assigned to the DOM `start` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -14675,6 +14947,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_olist_element.c:123](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_olist_element.c#L123) · [html_olist_element.h:27](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_olist_element.h#L27)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_56028b3332958680"></a>
 ## `dom_html_olist_element_set_type`
@@ -14683,8 +14957,8 @@ Source: [html_olist_element.c:123](https://github.com/netsurf-browser/libdom/blo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_olist_element` | — |
-| `type` | `@dom_string` | — |
+| `ele` | `@dom_html_olist_element` | DOM object representing an HTML ol element. † |
+| `type` | `@dom_string` | Value assigned to the DOM `type` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -14704,7 +14978,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_olist_element.h:33](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_olist_element.h#L33)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_2809e42120f79bc3"></a>
@@ -14737,6 +15011,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_opt_group_element.c:90](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_opt_group_element.c#L90) · [html_opt_group_element.h:21](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_opt_group_element.h#L21)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_ddccbd493f1616c9"></a>
 ## `dom_html_opt_group_element_get_form`
@@ -14745,8 +15021,8 @@ Source: [html_opt_group_element.c:90](https://github.com/netsurf-browser/libdom/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `opt_group` | `@dom_html_opt_group_element` | — |
-| `form` | `@@dom_html_form_element` | — |
+| `opt_group` | `@dom_html_opt_group_element` | DOM object representing an HTML optgroup element. † |
+| `form` | `@@dom_html_form_element` | Value of the DOM `form` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -14760,7 +15036,7 @@ dom_exception dom_html_opt_group_element_get_form ( dom_html_opt_group_element *
 
 Source: [html_opt_group_element.h:18](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_opt_group_element.h#L18)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_4d80d1b6826934ae"></a>
@@ -14770,8 +15046,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `opt_group` | `@dom_html_opt_group_element` | — |
-| `label` | `@@dom_string` | — |
+| `opt_group` | `@dom_html_opt_group_element` | DOM object representing an HTML optgroup element. † |
+| `label` | `@@dom_string` | Value of the DOM `label` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -14791,7 +15067,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_opt_group_element.h:27](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_opt_group_element.h#L27)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_711d37fbaef524e9"></a>
@@ -14824,6 +15100,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_opt_group_element.c:104](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_opt_group_element.c#L104) · [html_opt_group_element.h:24](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_opt_group_element.h#L24)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_0900db0ebfb5e66d"></a>
 ## `dom_html_opt_group_element_set_label`
@@ -14832,8 +15110,8 @@ Source: [html_opt_group_element.c:104](https://github.com/netsurf-browser/libdom
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `opt_group` | `@dom_html_opt_group_element` | — |
-| `label` | `@dom_string` | — |
+| `opt_group` | `@dom_html_opt_group_element` | DOM object representing an HTML optgroup element. † |
+| `label` | `@dom_string` | Value assigned to the DOM `label` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -14853,7 +15131,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_opt_group_element.h:30](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_opt_group_element.h#L30)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_6064da74e61ddc54"></a>
@@ -14886,6 +15164,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_option_element.c:123](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_option_element.c#L123) · [html_option_element.h:21](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_option_element.h#L21)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_953bb1c777e43382"></a>
 ## `dom_html_option_element_get_disabled`
@@ -14917,6 +15197,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_option_element.c:274](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_option_element.c#L274) · [html_option_element.h:33](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_option_element.h#L33)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_28613e4d7584f674"></a>
 ## `dom_html_option_element_get_form`
@@ -14925,8 +15207,8 @@ Source: [html_option_element.c:274](https://github.com/netsurf-browser/libdom/bl
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `option` | `@dom_html_option_element` | — |
-| `form` | `@@dom_html_form_element` | — |
+| `option` | `@dom_html_option_element` | DOM object representing an HTML option element. † |
+| `form` | `@@dom_html_form_element` | Value of the DOM `form` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -14947,6 +15229,8 @@ document\dom\libdom\dom_html_option_element_get_form(input_option input_form)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [html_option_element.c:93](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_option_element.c#L93) · [html_option_element.h:18](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_option_element.h#L18)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_c5a177184d7d8e78"></a>
@@ -14979,6 +15263,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_option_element.c:248](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_option_element.c#L248) · [html_option_element.h:30](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_option_element.h#L30)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_f37746753c57f07e"></a>
 ## `dom_html_option_element_get_label`
@@ -15009,6 +15295,8 @@ document\dom\libdom\dom_html_option_element_get_label(input_option input_label)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [html_option_element.c:302](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_option_element.c#L302) · [html_option_element.h:39](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_option_element.h#L39)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_6e42eb4232eee980"></a>
@@ -15041,6 +15329,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_option_element.c:338](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_option_element.c#L338) · [html_option_element.h:45](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_option_element.h#L45)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_fc27b625ad228843"></a>
 ## `dom_html_option_element_get_text`
@@ -15071,6 +15361,8 @@ document\dom\libdom\dom_html_option_element_get_text(input_option input_text)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [html_option_element.c:234](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_option_element.c#L234) · [html_option_element.h:27](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_option_element.h#L27)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_ebb5b5fc905c9d34"></a>
@@ -15103,6 +15395,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_option_element.c:366](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_option_element.c#L366) · [html_option_element.h:51](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_option_element.h#L51)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_df040ba60c044e13"></a>
 ## `dom_html_option_element_set_default_selected`
@@ -15133,6 +15427,8 @@ document\dom\libdom\dom_html_option_element_set_default_selected(input_option in
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [html_option_element.c:138](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_option_element.c#L138) · [html_option_element.h:24](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_option_element.h#L24)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_fd1ee1bc775e5e4f"></a>
@@ -15165,6 +15461,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_option_element.c:288](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_option_element.c#L288) · [html_option_element.h:36](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_option_element.h#L36)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_a4eee432c9262df7"></a>
 ## `dom_html_option_element_set_label`
@@ -15195,6 +15493,8 @@ document\dom\libdom\dom_html_option_element_set_label(input_option input_label)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [html_option_element.c:320](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_option_element.c#L320) · [html_option_element.h:42](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_option_element.h#L42)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_19b85361600d53a0"></a>
@@ -15227,6 +15527,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_option_element.c:352](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_option_element.c#L352) · [html_option_element.h:48](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_option_element.h#L48)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_3e97334399bfadd4"></a>
 ## `dom_html_option_element_set_value`
@@ -15258,6 +15560,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_option_element.c:395](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_option_element.c#L395) · [html_option_element.h:54](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_option_element.h#L54)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_b9cd26c0e24f905c"></a>
 ## `dom_html_options_collection_get_length`
@@ -15288,6 +15592,8 @@ document\dom\libdom\dom_html_options_collection_get_length(input_col input_len)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [html_options_collection.c:90](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_options_collection.c#L90) · [html_options_collection.h:18](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_options_collection.h#L18)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_efc58562932d9a07"></a>
@@ -15321,6 +15627,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_options_collection.c:120](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_options_collection.c#L120) · [html_options_collection.h:22](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_options_collection.h#L22)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_01728e8500111ac8"></a>
 ## `dom_html_options_collection_named_item`
@@ -15353,6 +15661,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_options_collection.c:134](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_options_collection.c#L134) · [html_options_collection.h:25](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_options_collection.h#L25)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_d182eee94abb5bfe"></a>
 ## `dom_html_options_collection_ref`
@@ -15382,6 +15692,8 @@ document\dom\libdom\dom_html_options_collection_ref(input_col)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [html_options_collection.c:214](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_options_collection.c#L214) · [html_options_collection.h:29](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_options_collection.h#L29)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_f2f4baafd8a6c2be"></a>
@@ -15414,6 +15726,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_options_collection.c:103](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_options_collection.c#L103) · [html_options_collection.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_options_collection.h#L20)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_1c8e692e399103c1"></a>
 ## `dom_html_options_collection_unref`
@@ -15444,6 +15758,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_options_collection.c:227](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_options_collection.c#L227) · [html_options_collection.h:30](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_options_collection.h#L30)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_d331d9a9e74d1387"></a>
 ## `dom_html_paragraph_element_get_align`
@@ -15452,8 +15768,8 @@ Source: [html_options_collection.c:227](https://github.com/netsurf-browser/libdo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_paragraph_element` | — |
-| `align` | `@@dom_string` | — |
+| `element` | `@dom_html_paragraph_element` | DOM object representing an HTML p element. † |
+| `align` | `@@dom_string` | Value of the DOM `align` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -15473,7 +15789,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_paragraph_element.h:17](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_paragraph_element.h#L17)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_24853993c2922203"></a>
@@ -15483,8 +15799,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_paragraph_element` | — |
-| `align` | `@dom_string` | — |
+| `element` | `@dom_html_paragraph_element` | DOM object representing an HTML p element. † |
+| `align` | `@dom_string` | Value assigned to the DOM `align` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -15504,7 +15820,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_paragraph_element.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_paragraph_element.h#L20)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_686bb1682e00f2a2"></a>
@@ -15514,8 +15830,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_param_element` | — |
-| `name` | `@@dom_string` | — |
+| `element` | `@dom_html_param_element` | DOM object representing an HTML param element. † |
+| `name` | `@@dom_string` | Value of the DOM `name` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -15535,7 +15851,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_param_element.h:17](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_param_element.h#L17)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_c5e9f4f3c793d490"></a>
@@ -15545,8 +15861,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_param_element` | — |
-| `type` | `@@dom_string` | — |
+| `element` | `@dom_html_param_element` | DOM object representing an HTML param element. † |
+| `type` | `@@dom_string` | Value of the DOM `type` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -15566,7 +15882,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_param_element.h:23](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_param_element.h#L23)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_ff15db6b376d8f6f"></a>
@@ -15576,8 +15892,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_param_element` | — |
-| `value` | `@@dom_string` | — |
+| `ele` | `@dom_html_param_element` | DOM object representing an HTML param element. † |
+| `value` | `@@dom_string` | Value of the DOM `value` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -15597,7 +15913,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_param_element.h:29](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_param_element.h#L29)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e7bd58ba8e5fd4af"></a>
@@ -15607,8 +15923,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_param_element` | — |
-| `value_type` | `@@dom_string` | — |
+| `ele` | `@dom_html_param_element` | DOM object representing an HTML param element. † |
+| `value_type` | `@@dom_string` | Value of the DOM `value_type` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -15628,7 +15944,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_param_element.h:35](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_param_element.h#L35)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_1fa0071ee2ee6958"></a>
@@ -15638,8 +15954,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_param_element` | — |
-| `name` | `@dom_string` | — |
+| `element` | `@dom_html_param_element` | DOM object representing an HTML param element. † |
+| `name` | `@dom_string` | Value assigned to the DOM `name` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -15659,7 +15975,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_param_element.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_param_element.h#L20)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e4a15f00f5a709c0"></a>
@@ -15669,8 +15985,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_param_element` | — |
-| `type` | `@dom_string` | — |
+| `ele` | `@dom_html_param_element` | DOM object representing an HTML param element. † |
+| `type` | `@dom_string` | Value assigned to the DOM `type` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -15690,7 +16006,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_param_element.h:26](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_param_element.h#L26)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_2d0c4450e4a2e349"></a>
@@ -15700,8 +16016,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_param_element` | — |
-| `value` | `@dom_string` | — |
+| `ele` | `@dom_html_param_element` | DOM object representing an HTML param element. † |
+| `value` | `@dom_string` | Value assigned to the DOM `value` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -15721,7 +16037,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_param_element.h:32](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_param_element.h#L32)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_248a8758a30142cf"></a>
@@ -15731,8 +16047,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_param_element` | — |
-| `value_type` | `@dom_string` | — |
+| `ele` | `@dom_html_param_element` | DOM object representing an HTML param element. † |
+| `value_type` | `@dom_string` | Value assigned to the DOM `value_type` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -15752,7 +16068,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_param_element.h:38](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_param_element.h#L38)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_59e9bc499e30e9f1"></a>
@@ -15763,7 +16079,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `element` | `@dom_html_pre_element` | The dom_html_pre_element object |
-| `width` | `@dom_long` | — |
+| `width` | `@dom_long` | Value of the DOM `width` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -15785,6 +16101,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_pre_element.c:87](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_pre_element.c#L87) · [html_pre_element.h:19](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_pre_element.h#L19)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_8e8e71714324d2a8"></a>
 ## `dom_html_pre_element_set_width`
@@ -15794,7 +16112,7 @@ Source: [html_pre_element.c:87](https://github.com/netsurf-browser/libdom/blob/e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `element` | `@dom_html_pre_element` | The dom_html_pre_element object |
-| `width` | `dom_long` | — |
+| `width` | `dom_long` | Value assigned to the DOM `width` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -15816,6 +16134,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_pre_element.c:99](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_pre_element.c#L99) · [html_pre_element.h:22](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_pre_element.h#L22)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_bf03b70c1c4007fe"></a>
 ## `dom_html_quote_element_get_cite`
@@ -15824,8 +16144,8 @@ Source: [html_pre_element.c:99](https://github.com/netsurf-browser/libdom/blob/e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_quote_element` | — |
-| `cite` | `@@dom_string` | — |
+| `element` | `@dom_html_quote_element` | DOM object representing an HTML q/blockquote element. † |
+| `cite` | `@@dom_string` | Value of the DOM `cite` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -15845,7 +16165,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_quote_element.h:17](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_quote_element.h#L17)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_2e34944334faae38"></a>
@@ -15855,8 +16175,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_quote_element` | — |
-| `cite` | `@dom_string` | — |
+| `element` | `@dom_html_quote_element` | DOM object representing an HTML q/blockquote element. † |
+| `cite` | `@dom_string` | Value assigned to the DOM `cite` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -15876,7 +16196,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_quote_element.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_quote_element.h#L20)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_14d70a3053cc4998"></a>
@@ -15909,6 +16229,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_script_element.c:223](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_script_element.c#L223) · [html_script_element.h:39](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_script_element.h#L39)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_140eb60c24f406d1"></a>
 ## `dom_html_script_element_get_charset`
@@ -15917,8 +16239,8 @@ Source: [html_script_element.c:223](https://github.com/netsurf-browser/libdom/bl
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_script_element` | — |
-| `charset` | `@@dom_string` | — |
+| `ele` | `@dom_html_script_element` | DOM object representing an HTML script element. † |
+| `charset` | `@@dom_string` | Value of the DOM `charset` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -15938,7 +16260,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_script_element.h:63](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_script_element.h#L63)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_d91acd652e37defc"></a>
@@ -15971,6 +16293,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_script_element.c:195](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_script_element.c#L195) · [html_script_element.h:33](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_script_element.h#L33)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_50e8ebaebb4186e0"></a>
 ## `dom_html_script_element_get_event`
@@ -15979,8 +16303,8 @@ Source: [html_script_element.c:195](https://github.com/netsurf-browser/libdom/bl
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_script_element` | — |
-| `event` | `@@dom_string` | — |
+| `element` | `@dom_html_script_element` | DOM object representing an HTML script element. † |
+| `event` | `@@dom_string` | Value of the DOM `event` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -16000,7 +16324,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_script_element.h:57](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_script_element.h#L57)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: DOM event](https://en.wikipedia.org/wiki/DOM_event) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_0bebd2df0553fb1a"></a>
@@ -16033,6 +16357,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_script_element.c:279](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_script_element.c#L279) · [html_script_element.h:27](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_script_element.h#L27)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_2efbf7ca99e61e2e"></a>
 ## `dom_html_script_element_get_html_for`
@@ -16041,8 +16367,8 @@ Source: [html_script_element.c:279](https://github.com/netsurf-browser/libdom/bl
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_script_element` | — |
-| `html_for` | `@@dom_string` | — |
+| `element` | `@dom_html_script_element` | DOM object representing an HTML script element. † |
+| `html_for` | `@@dom_string` | Value of the DOM `html_for` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -16062,7 +16388,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_script_element.h:51](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_script_element.h#L51)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_c1a785346584cae6"></a>
@@ -16072,8 +16398,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_script_element` | — |
-| `src` | `@@dom_string` | — |
+| `ele` | `@dom_html_script_element` | DOM object representing an HTML script element. † |
+| `src` | `@@dom_string` | Value of the DOM `src` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -16093,7 +16419,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_script_element.h:69](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_script_element.h#L69)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_a18aef44e8a5188b"></a>
@@ -16126,6 +16452,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_script_element.c:251](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_script_element.c#L251) · [html_script_element.h:45](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_script_element.h#L45)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_35b32f9fbc35b974"></a>
 ## `dom_html_script_element_get_type`
@@ -16134,8 +16462,8 @@ Source: [html_script_element.c:251](https://github.com/netsurf-browser/libdom/bl
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_script_element` | — |
-| `type` | `@@dom_string` | — |
+| `ele` | `@dom_html_script_element` | DOM object representing an HTML script element. † |
+| `type` | `@@dom_string` | Value of the DOM `type` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -16155,7 +16483,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_script_element.h:75](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_script_element.h#L75)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_9d7db2515ec738fa"></a>
@@ -16188,6 +16516,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_script_element.c:237](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_script_element.c#L237) · [html_script_element.h:42](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_script_element.h#L42)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_31d803238e17a5d8"></a>
 ## `dom_html_script_element_set_charset`
@@ -16196,8 +16526,8 @@ Source: [html_script_element.c:237](https://github.com/netsurf-browser/libdom/bl
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_script_element` | — |
-| `charset` | `@dom_string` | — |
+| `ele` | `@dom_html_script_element` | DOM object representing an HTML script element. † |
+| `charset` | `@dom_string` | Value assigned to the DOM `charset` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -16217,7 +16547,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_script_element.h:66](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_script_element.h#L66)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_12478cd0f63b29a0"></a>
@@ -16250,6 +16580,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_script_element.c:209](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_script_element.c#L209) · [html_script_element.h:36](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_script_element.h#L36)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_09a5bb87eae0c804"></a>
 ## `dom_html_script_element_set_event`
@@ -16258,8 +16590,8 @@ Source: [html_script_element.c:209](https://github.com/netsurf-browser/libdom/bl
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_script_element` | — |
-| `event` | `@dom_string` | — |
+| `ele` | `@dom_html_script_element` | DOM object representing an HTML script element. † |
+| `event` | `@dom_string` | Value assigned to the DOM `event` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -16279,7 +16611,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_script_element.h:60](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_script_element.h#L60)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: DOM event](https://en.wikipedia.org/wiki/DOM_event) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_13bcd835af4136e3"></a>
@@ -16312,6 +16644,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_script_element.c:298](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_script_element.c#L298) · [html_script_element.h:30](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_script_element.h#L30)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_d8ec4c56e86144ff"></a>
 ## `dom_html_script_element_set_html_for`
@@ -16320,8 +16654,8 @@ Source: [html_script_element.c:298](https://github.com/netsurf-browser/libdom/bl
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_script_element` | — |
-| `html_for` | `@dom_string` | — |
+| `element` | `@dom_html_script_element` | DOM object representing an HTML script element. † |
+| `html_for` | `@dom_string` | Value assigned to the DOM `html_for` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -16341,7 +16675,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_script_element.h:54](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_script_element.h#L54)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e9d73bd2799da372"></a>
@@ -16351,8 +16685,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_script_element` | — |
-| `src` | `@dom_string` | — |
+| `ele` | `@dom_html_script_element` | DOM object representing an HTML script element. † |
+| `src` | `@dom_string` | Value assigned to the DOM `src` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -16372,7 +16706,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_script_element.h:72](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_script_element.h#L72)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_ed7a68525e8bfe1b"></a>
@@ -16405,6 +16739,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_script_element.c:265](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_script_element.c#L265) · [html_script_element.h:48](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_script_element.h#L48)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_8035f33ac346d87f"></a>
 ## `dom_html_script_element_set_type`
@@ -16413,8 +16749,8 @@ Source: [html_script_element.c:265](https://github.com/netsurf-browser/libdom/bl
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_script_element` | — |
-| `type` | `@dom_string` | — |
+| `ele` | `@dom_html_script_element` | DOM object representing an HTML script element. † |
+| `type` | `@dom_string` | Value assigned to the DOM `type` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -16434,7 +16770,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_script_element.h:78](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_script_element.h#L78)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_ae2fef6cdc3bf79b"></a>
@@ -16466,6 +16802,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_select_element.c:687](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_select_element.c#L687) · [html_select_element.h:84](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L84)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_bff1061d97c5f181"></a>
 ## `dom_html_select_element_focus`
@@ -16495,6 +16833,8 @@ document\dom\libdom\dom_html_select_element_focus(input_ele)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [html_select_element.c:707](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_select_element.c#L707) · [html_select_element.h:85](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L85)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_f6e2d958cf0e1ec0"></a>
@@ -16527,6 +16867,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_select_element.c:490](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_select_element.c#L490) · [html_select_element.h:50](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L50)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_2700b8990220d450"></a>
 ## `dom_html_select_element_get_form`
@@ -16557,6 +16899,8 @@ document\dom\libdom\dom_html_select_element_get_form(input_ele input_form)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [html_select_element.c:458](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_select_element.c#L458) · [html_select_element.h:40](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L40)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_7dab384888552642"></a>
@@ -16589,6 +16933,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_select_element.c:416](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_select_element.c#L416) · [html_select_element.h:35](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L35)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_8a40ba97213a57e3"></a>
 ## `dom_html_select_element_get_multiple`
@@ -16619,6 +16965,8 @@ document\dom\libdom\dom_html_select_element_get_multiple(input_ele input_multipl
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [html_select_element.c:518](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_select_element.c#L518) · [html_select_element.h:55](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L55)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_dbd2c5732153f61c"></a>
@@ -16651,6 +16999,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_select_element.c:546](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_select_element.c#L546) · [html_select_element.h:60](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L60)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_2db8606d1ad09627"></a>
 ## `dom_html_select_element_get_selected_index`
@@ -16681,6 +17031,8 @@ document\dom\libdom\dom_html_select_element_get_selected_index(input_ele input_i
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [html_select_element.c:199](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_select_element.c#L199) · [html_select_element.h:25](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L25)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_2f7aac0e6793d12e"></a>
@@ -16713,6 +17065,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_select_element.c:579](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_select_element.c#L579) · [html_select_element.h:65](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L65)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_9c3174129deb0c8f"></a>
 ## `dom_html_select_element_get_tab_index`
@@ -16743,6 +17097,8 @@ document\dom\libdom\dom_html_select_element_get_tab_index(input_ele input_tab_in
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [html_select_element.c:607](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_select_element.c#L607) · [html_select_element.h:70](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L70)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e4f5fb370fb547a6"></a>
@@ -16775,6 +17131,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_select_element.c:173](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_select_element.c#L173) · [html_select_element.h:22](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L22)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_7b009e187169dd64"></a>
 ## `dom_html_select_element_get_value`
@@ -16806,6 +17164,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_select_element.c:296](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_select_element.c#L296) · [html_select_element.h:30](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L30)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_f1c90ccabe7672af"></a>
 ## `dom_html_select_element_remove`
@@ -16814,7 +17174,7 @@ Source: [html_select_element.c:296](https://github.com/netsurf-browser/libdom/bl
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_select_element` | — |
+| `ele` | `@dom_html_select_element` | DOM object representing an HTML select element. † |
 | `index` | `int32_t` | — |
 
 **LMX result type:** `dom_exception`.
@@ -16835,7 +17195,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_select_element.h:82](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L82)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_313f2d68462bba87"></a>
@@ -16867,6 +17227,8 @@ document\dom\libdom\dom_html_select_element_set_disabled(input_ele input_disable
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [html_select_element.c:504](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_select_element.c#L504) · [html_select_element.h:52](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L52)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_9459654aa2d4df38"></a>
@@ -16901,6 +17263,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_select_element.c:440](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_select_element.c#L440) · [html_select_element.h:37](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L37)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_aca48347373e92de"></a>
 ## `dom_html_select_element_set_multiple`
@@ -16931,6 +17295,8 @@ document\dom\libdom\dom_html_select_element_set_multiple(input_ele input_multipl
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [html_select_element.c:532](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_select_element.c#L532) · [html_select_element.h:57](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L57)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_013cd27fd0d87091"></a>
@@ -16963,6 +17329,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_select_element.c:562](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_select_element.c#L562) · [html_select_element.h:62](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L62)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_687b7f7b915f167a"></a>
 ## `dom_html_select_element_set_selected_index`
@@ -16993,6 +17361,8 @@ document\dom\libdom\dom_html_select_element_set_selected_index(input_ele input_i
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [html_select_element.c:257](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_select_element.c#L257) · [html_select_element.h:27](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L27)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_3d4d14ddae1d214d"></a>
@@ -17025,6 +17395,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_select_element.c:593](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_select_element.c#L593) · [html_select_element.h:67](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L67)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_50893561f482bab5"></a>
 ## `dom_html_select_element_set_tab_index`
@@ -17055,6 +17427,8 @@ document\dom\libdom\dom_html_select_element_set_tab_index(input_ele input_tab_in
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [html_select_element.c:621](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_select_element.c#L621) · [html_select_element.h:72](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L72)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_63bb3f731f5c16d9"></a>
@@ -17087,6 +17461,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_select_element.c:356](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_select_element.c#L356) · [html_select_element.h:32](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L32)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_a953227ae1c3ade5"></a>
 ## `dom_html_style_element_get_disabled`
@@ -17118,6 +17494,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_style_element.c:186](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_style_element.c#L186) · [html_style_element.h:17](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_style_element.h#L17)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_ee8e0c707531e0a7"></a>
 ## `dom_html_style_element_get_media`
@@ -17126,8 +17504,8 @@ Source: [html_style_element.c:186](https://github.com/netsurf-browser/libdom/blo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_style_element` | — |
-| `media` | `@@dom_string` | — |
+| `ele` | `@dom_html_style_element` | DOM object representing an HTML style element. † |
+| `media` | `@@dom_string` | Value of the DOM `media` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -17147,7 +17525,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_style_element.h:23](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_style_element.h#L23)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_6dbfc8a4ece276c1"></a>
@@ -17157,8 +17535,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_style_element` | — |
-| `type` | `@@dom_string` | — |
+| `ele` | `@dom_html_style_element` | DOM object representing an HTML style element. † |
+| `type` | `@@dom_string` | Value of the DOM `type` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -17178,7 +17556,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_style_element.h:29](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_style_element.h#L29)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_a126254fad832068"></a>
@@ -17211,6 +17589,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_style_element.c:200](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_style_element.c#L200) · [html_style_element.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_style_element.h#L20)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_83a5eb617cd907ac"></a>
 ## `dom_html_style_element_set_media`
@@ -17219,8 +17599,8 @@ Source: [html_style_element.c:200](https://github.com/netsurf-browser/libdom/blo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_style_element` | — |
-| `media` | `@dom_string` | — |
+| `ele` | `@dom_html_style_element` | DOM object representing an HTML style element. † |
+| `media` | `@dom_string` | Value assigned to the DOM `media` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -17240,7 +17620,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_style_element.h:26](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_style_element.h#L26)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_89ed5f2db4086f3c"></a>
@@ -17250,8 +17630,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ele` | `@dom_html_style_element` | — |
-| `type` | `@dom_string` | — |
+| `ele` | `@dom_html_style_element` | DOM object representing an HTML style element. † |
+| `type` | `@dom_string` | Value assigned to the DOM `type` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -17271,7 +17651,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_style_element.h:32](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_style_element.h#L32)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_92c26a22fb15da4d"></a>
@@ -17281,8 +17661,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_table_caption_element` | — |
-| `align` | `@@dom_string` | — |
+| `element` | `@dom_html_table_caption_element` | DOM object representing an HTML caption element. † |
+| `align` | `@@dom_string` | Value of the DOM `align` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -17302,7 +17682,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablecaption_element.h:17](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecaption_element.h#L17)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_37ceaa49e088f954"></a>
@@ -17312,8 +17692,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `element` | `@dom_html_table_caption_element` | — |
-| `align` | `@dom_string` | — |
+| `element` | `@dom_html_table_caption_element` | DOM object representing an HTML caption element. † |
+| `align` | `@dom_string` | Value assigned to the DOM `align` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -17333,7 +17713,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablecaption_element.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecaption_element.h#L20)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_a7d350bfe7d4102a"></a>
@@ -17343,8 +17723,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table_cell` | `@dom_html_table_cell_element` | — |
-| `abbr` | `@@dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | DOM object representing an HTML td/th element. † |
+| `abbr` | `@@dom_string` | Value of the DOM `abbr` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -17364,7 +17744,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablecell_element.h:23](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L23)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_f4cdfb9873347d45"></a>
@@ -17374,8 +17754,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table_cell` | `@dom_html_table_cell_element` | — |
-| `align` | `@@dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | DOM object representing an HTML td/th element. † |
+| `align` | `@@dom_string` | Value of the DOM `align` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -17395,7 +17775,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablecell_element.h:29](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L29)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_bfe2b16d7c54f89e"></a>
@@ -17405,8 +17785,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table_cell` | `@dom_html_table_cell_element` | — |
-| `axis` | `@@dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | DOM object representing an HTML td/th element. † |
+| `axis` | `@@dom_string` | Value of the DOM `axis` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -17426,7 +17806,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablecell_element.h:35](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L35)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_17590f593e60a8ce"></a>
@@ -17436,8 +17816,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table_cell` | `@dom_html_table_cell_element` | — |
-| `bg_color` | `@@dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | DOM object representing an HTML td/th element. † |
+| `bg_color` | `@@dom_string` | Value of the DOM `bg_color` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -17457,7 +17837,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablecell_element.h:41](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L41)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_36bb363bc8925b74"></a>
@@ -17490,6 +17870,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablecell_element.c:200](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_tablecell_element.c#L200) · [html_tablecell_element.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L20)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_7f868f00aa2d40fb"></a>
 ## `dom_html_table_cell_element_get_ch`
@@ -17498,8 +17880,8 @@ Source: [html_tablecell_element.c:200](https://github.com/netsurf-browser/libdom
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table_cell` | `@dom_html_table_cell_element` | — |
-| `ch` | `@@dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | DOM object representing an HTML td/th element. † |
+| `ch` | `@@dom_string` | Value of the DOM `ch` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -17519,7 +17901,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablecell_element.h:47](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L47)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_bfce7067d6a52461"></a>
@@ -17529,8 +17911,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table_cell` | `@dom_html_table_cell_element` | — |
-| `ch_off` | `@@dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | DOM object representing an HTML td/th element. † |
+| `ch_off` | `@@dom_string` | Value of the DOM `ch_off` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -17550,7 +17932,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablecell_element.h:53](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L53)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_123dd34c02f75b50"></a>
@@ -17561,7 +17943,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `table_cell` | `@dom_html_table_cell_element` | The dom_html_table_cell_element object |
-| `col_span` | `@dom_ulong` | — |
+| `col_span` | `@dom_ulong` | Value of the DOM `col_span` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -17583,6 +17965,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablecell_element.c:259](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_tablecell_element.c#L259) · [html_tablecell_element.h:89](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L89)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_cde79d56d0761f98"></a>
 ## `dom_html_table_cell_element_get_headers`
@@ -17591,8 +17975,8 @@ Source: [html_tablecell_element.c:259](https://github.com/netsurf-browser/libdom
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table_cell` | `@dom_html_table_cell_element` | — |
-| `headers` | `@@dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | DOM object representing an HTML td/th element. † |
+| `headers` | `@@dom_string` | Value of the DOM `headers` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -17612,7 +17996,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablecell_element.h:59](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L59)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_54a6e7774694bb5b"></a>
@@ -17622,8 +18006,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table_cell` | `@dom_html_table_cell_element` | — |
-| `height` | `@@dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | DOM object representing an HTML td/th element. † |
+| `height` | `@@dom_string` | Value of the DOM `height` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -17643,7 +18027,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablecell_element.h:65](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L65)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_8f0d2eda9a8362ba"></a>
@@ -17676,6 +18060,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablecell_element.c:315](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_tablecell_element.c#L315) · [html_tablecell_element.h:101](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L101)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_2b2ddcda1f3bd3ea"></a>
 ## `dom_html_table_cell_element_get_row_span`
@@ -17685,7 +18071,7 @@ Source: [html_tablecell_element.c:315](https://github.com/netsurf-browser/libdom
 | Name | LMX type | Meaning |
 |---|---|---|
 | `table_cell` | `@dom_html_table_cell_element` | The dom_html_table_cell_element object |
-| `row_span` | `@dom_ulong` | — |
+| `row_span` | `@dom_ulong` | Value of the DOM `row_span` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -17707,6 +18093,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablecell_element.c:287](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_tablecell_element.c#L287) · [html_tablecell_element.h:95](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L95)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_81c0fa5bb5b7616e"></a>
 ## `dom_html_table_cell_element_get_scope`
@@ -17715,8 +18103,8 @@ Source: [html_tablecell_element.c:287](https://github.com/netsurf-browser/libdom
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table_cell` | `@dom_html_table_cell_element` | — |
-| `scope` | `@@dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | DOM object representing an HTML td/th element. † |
+| `scope` | `@@dom_string` | Value of the DOM `scope` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -17736,7 +18124,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablecell_element.h:71](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L71)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_951da6b1e9efd2ef"></a>
@@ -17746,8 +18134,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table_cell` | `@dom_html_table_cell_element` | — |
-| `v_align` | `@@dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | DOM object representing an HTML td/th element. † |
+| `v_align` | `@@dom_string` | Value of the DOM `v_align` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -17767,7 +18155,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablecell_element.h:77](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L77)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_86a09224c66186af"></a>
@@ -17777,8 +18165,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table_cell` | `@dom_html_table_cell_element` | — |
-| `width` | `@@dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | DOM object representing an HTML td/th element. † |
+| `width` | `@@dom_string` | Value of the DOM `width` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -17798,7 +18186,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablecell_element.h:83](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L83)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_16251a62351470e8"></a>
@@ -17808,8 +18196,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table_cell` | `@dom_html_table_cell_element` | — |
-| `abbr` | `@dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | DOM object representing an HTML td/th element. † |
+| `abbr` | `@dom_string` | Value assigned to the DOM `abbr` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -17829,7 +18217,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablecell_element.h:26](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L26)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_761932a50f00ae73"></a>
@@ -17839,8 +18227,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table_cell` | `@dom_html_table_cell_element` | — |
-| `align` | `@dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | DOM object representing an HTML td/th element. † |
+| `align` | `@dom_string` | Value assigned to the DOM `align` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -17860,7 +18248,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablecell_element.h:32](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L32)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_4b363352cd55f243"></a>
@@ -17870,8 +18258,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table_cell` | `@dom_html_table_cell_element` | — |
-| `axis` | `@dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | DOM object representing an HTML td/th element. † |
+| `axis` | `@dom_string` | Value assigned to the DOM `axis` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -17891,7 +18279,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablecell_element.h:38](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L38)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_cd55cbd896cf7ec8"></a>
@@ -17901,8 +18289,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table_cell` | `@dom_html_table_cell_element` | — |
-| `bg_color` | `@dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | DOM object representing an HTML td/th element. † |
+| `bg_color` | `@dom_string` | Value assigned to the DOM `bg_color` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -17922,7 +18310,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablecell_element.h:44](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L44)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_c10295c2f1675b29"></a>
@@ -17932,8 +18320,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table_cell` | `@dom_html_table_cell_element` | — |
-| `ch` | `@dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | DOM object representing an HTML td/th element. † |
+| `ch` | `@dom_string` | Value assigned to the DOM `ch` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -17953,7 +18341,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablecell_element.h:50](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L50)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_13906546941367b8"></a>
@@ -17963,8 +18351,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table_cell` | `@dom_html_table_cell_element` | — |
-| `ch_off` | `@dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | DOM object representing an HTML td/th element. † |
+| `ch_off` | `@dom_string` | Value assigned to the DOM `ch_off` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -17984,7 +18372,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablecell_element.h:56](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L56)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_159b4f81ac0ba10a"></a>
@@ -17995,7 +18383,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `table_cell` | `@dom_html_table_cell_element` | The dom_html_table_cell_element object |
-| `col_span` | `dom_ulong` | — |
+| `col_span` | `dom_ulong` | Value assigned to the DOM `col_span` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -18017,6 +18405,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablecell_element.c:273](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_tablecell_element.c#L273) · [html_tablecell_element.h:92](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L92)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_370080f7cec285e7"></a>
 ## `dom_html_table_cell_element_set_headers`
@@ -18025,8 +18415,8 @@ Source: [html_tablecell_element.c:273](https://github.com/netsurf-browser/libdom
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table_cell` | `@dom_html_table_cell_element` | — |
-| `headers` | `@dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | DOM object representing an HTML td/th element. † |
+| `headers` | `@dom_string` | Value assigned to the DOM `headers` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -18046,7 +18436,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablecell_element.h:62](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L62)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e85be3f2f20ce6e9"></a>
@@ -18056,8 +18446,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table_cell` | `@dom_html_table_cell_element` | — |
-| `height` | `@dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | DOM object representing an HTML td/th element. † |
+| `height` | `@dom_string` | Value assigned to the DOM `height` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -18077,7 +18467,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablecell_element.h:68](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L68)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_cf6e827514eb137c"></a>
@@ -18110,6 +18500,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablecell_element.c:329](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_tablecell_element.c#L329) · [html_tablecell_element.h:104](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L104)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_be8b498e7419e589"></a>
 ## `dom_html_table_cell_element_set_row_span`
@@ -18119,7 +18511,7 @@ Source: [html_tablecell_element.c:329](https://github.com/netsurf-browser/libdom
 | Name | LMX type | Meaning |
 |---|---|---|
 | `table_cell` | `@dom_html_table_cell_element` | The dom_html_table_cell_element object |
-| `row_span` | `dom_ulong` | — |
+| `row_span` | `dom_ulong` | Value assigned to the DOM `row_span` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -18141,6 +18533,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablecell_element.c:301](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_tablecell_element.c#L301) · [html_tablecell_element.h:98](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L98)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_df498e9ac430510c"></a>
 ## `dom_html_table_cell_element_set_scope`
@@ -18149,8 +18543,8 @@ Source: [html_tablecell_element.c:301](https://github.com/netsurf-browser/libdom
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table_cell` | `@dom_html_table_cell_element` | — |
-| `scope` | `@dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | DOM object representing an HTML td/th element. † |
+| `scope` | `@dom_string` | Value assigned to the DOM `scope` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -18170,7 +18564,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablecell_element.h:74](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L74)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_8297dd3719a733f4"></a>
@@ -18180,8 +18574,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table_cell` | `@dom_html_table_cell_element` | — |
-| `v_align` | `@dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | DOM object representing an HTML td/th element. † |
+| `v_align` | `@dom_string` | Value assigned to the DOM `v_align` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -18201,7 +18595,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablecell_element.h:80](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L80)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_0c29e0f4cf591fcf"></a>
@@ -18211,8 +18605,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table_cell` | `@dom_html_table_cell_element` | — |
-| `width` | `@dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | DOM object representing an HTML td/th element. † |
+| `width` | `@dom_string` | Value assigned to the DOM `width` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -18232,7 +18626,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablecell_element.h:86](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L86)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_cf086ae0d6395a37"></a>
@@ -18242,8 +18636,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table_col` | `@dom_html_table_col_element` | — |
-| `align` | `@@dom_string` | — |
+| `table_col` | `@dom_html_table_col_element` | DOM object representing an HTML col element. † |
+| `align` | `@@dom_string` | Value of the DOM `align` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -18263,7 +18657,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablecol_element.h:18](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecol_element.h#L18)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_c188e2f953473ffa"></a>
@@ -18273,8 +18667,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table_col` | `@dom_html_table_col_element` | — |
-| `ch` | `@@dom_string` | — |
+| `table_col` | `@dom_html_table_col_element` | DOM object representing an HTML col element. † |
+| `ch` | `@@dom_string` | Value of the DOM `ch` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -18294,7 +18688,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablecol_element.h:24](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecol_element.h#L24)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_d1a97c9144dca986"></a>
@@ -18304,8 +18698,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table_col` | `@dom_html_table_col_element` | — |
-| `ch_off` | `@@dom_string` | — |
+| `table_col` | `@dom_html_table_col_element` | DOM object representing an HTML col element. † |
+| `ch_off` | `@@dom_string` | Value of the DOM `ch_off` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -18325,7 +18719,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablecol_element.h:30](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecol_element.h#L30)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_4be38122f1e9ea17"></a>
@@ -18336,7 +18730,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `table_col` | `@dom_html_table_col_element` | The dom_html_table_col_element object |
-| `span` | `@int32_t` | — |
+| `span` | `@int32_t` | Value of the DOM `span` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -18358,6 +18752,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablecol_element.c:87](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_tablecol_element.c#L87) · [html_tablecol_element.h:48](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecol_element.h#L48)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_34a9e439966816da"></a>
 ## `dom_html_table_col_element_get_v_align`
@@ -18366,8 +18762,8 @@ Source: [html_tablecol_element.c:87](https://github.com/netsurf-browser/libdom/b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table_col` | `@dom_html_table_col_element` | — |
-| `v_align` | `@@dom_string` | — |
+| `table_col` | `@dom_html_table_col_element` | DOM object representing an HTML col element. † |
+| `v_align` | `@@dom_string` | Value of the DOM `v_align` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -18387,7 +18783,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablecol_element.h:36](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecol_element.h#L36)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_08845ddee151fd97"></a>
@@ -18397,8 +18793,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table_col` | `@dom_html_table_col_element` | — |
-| `width` | `@@dom_string` | — |
+| `table_col` | `@dom_html_table_col_element` | DOM object representing an HTML col element. † |
+| `width` | `@@dom_string` | Value of the DOM `width` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -18418,7 +18814,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablecol_element.h:42](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecol_element.h#L42)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_24f7aa8afa3d9984"></a>
@@ -18428,8 +18824,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table_col` | `@dom_html_table_col_element` | — |
-| `align` | `@dom_string` | — |
+| `table_col` | `@dom_html_table_col_element` | DOM object representing an HTML col element. † |
+| `align` | `@dom_string` | Value assigned to the DOM `align` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -18449,7 +18845,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablecol_element.h:21](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecol_element.h#L21)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_7138dffad50a6383"></a>
@@ -18459,8 +18855,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table_col` | `@dom_html_table_col_element` | — |
-| `ch` | `@dom_string` | — |
+| `table_col` | `@dom_html_table_col_element` | DOM object representing an HTML col element. † |
+| `ch` | `@dom_string` | Value assigned to the DOM `ch` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -18480,7 +18876,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablecol_element.h:27](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecol_element.h#L27)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_2b1e2d6f4ee2d606"></a>
@@ -18490,8 +18886,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table_col` | `@dom_html_table_col_element` | — |
-| `ch_off` | `@dom_string` | — |
+| `table_col` | `@dom_html_table_col_element` | DOM object representing an HTML col element. † |
+| `ch_off` | `@dom_string` | Value assigned to the DOM `ch_off` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -18511,7 +18907,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablecol_element.h:33](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecol_element.h#L33)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_35be6466d55cf723"></a>
@@ -18522,7 +18918,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `table_col` | `@dom_html_table_col_element` | The dom_html_table_col_element object |
-| `span` | `uint32_t` | — |
+| `span` | `uint32_t` | Value assigned to the DOM `span` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -18544,6 +18940,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablecol_element.c:99](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_tablecol_element.c#L99) · [html_tablecol_element.h:51](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecol_element.h#L51)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_7ae555027d82ab74"></a>
 ## `dom_html_table_col_element_set_v_align`
@@ -18552,8 +18950,8 @@ Source: [html_tablecol_element.c:99](https://github.com/netsurf-browser/libdom/b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table_col` | `@dom_html_table_col_element` | — |
-| `v_align` | `@dom_string` | — |
+| `table_col` | `@dom_html_table_col_element` | DOM object representing an HTML col element. † |
+| `v_align` | `@dom_string` | Value assigned to the DOM `v_align` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -18573,7 +18971,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablecol_element.h:39](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecol_element.h#L39)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_ee5c98835baa2ed1"></a>
@@ -18583,8 +18981,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table_col` | `@dom_html_table_col_element` | — |
-| `width` | `@dom_string` | — |
+| `table_col` | `@dom_html_table_col_element` | DOM object representing an HTML col element. † |
+| `width` | `@dom_string` | Value assigned to the DOM `width` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -18604,7 +19002,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablecol_element.h:45](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecol_element.h#L45)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_187f090cba1fc744"></a>
@@ -18637,6 +19035,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_table_element.c:445](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_table_element.c#L445) · [html_table_element.h:100](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L100)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_cb193551fd4a003f"></a>
 ## `dom_html_table_element_create_t_foot`
@@ -18667,6 +19067,8 @@ document\dom\libdom\dom_html_table_element_create_t_foot(input_element input_t_f
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [html_table_element.c:518](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_table_element.c#L518) · [html_table_element.h:114](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L114)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_0f8b6e8b5e9792ac"></a>
@@ -18699,6 +19101,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_table_element.c:594](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_table_element.c#L594) · [html_table_element.h:107](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L107)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_bc91010144783839"></a>
 ## `dom_html_table_element_delete_caption`
@@ -18728,6 +19132,8 @@ document\dom\libdom\dom_html_table_element_delete_caption(input_element)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [html_table_element.c:491](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_table_element.c#L491) · [html_table_element.h:104](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L104)
+
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_087ff465031dc21e"></a>
@@ -18760,6 +19166,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_table_element.c:903](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_table_element.c#L903) · [html_table_element.h:125](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L125)
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_980c7403605c795e"></a>
 ## `dom_html_table_element_delete_t_foot`
@@ -18789,6 +19197,8 @@ document\dom\libdom\dom_html_table_element_delete_t_foot(input_element)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [html_table_element.c:567](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_table_element.c#L567) · [html_table_element.h:118](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L118)
+
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_4e0dc51d82d56e0c"></a>
@@ -18820,6 +19230,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_table_element.c:644](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_table_element.c#L644) · [html_table_element.h:111](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L111)
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_b473a89a2c0656dc"></a>
 ## `dom_html_table_element_get_align`
@@ -18828,8 +19240,8 @@ Source: [html_table_element.c:644](https://github.com/netsurf-browser/libdom/blo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `@dom_html_table_element` | — |
-| `align` | `@@dom_string` | — |
+| `table` | `@dom_html_table_element` | DOM object representing an HTML table element. † |
+| `align` | `@@dom_string` | Value of the DOM `align` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -18849,7 +19261,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_table_element.h:46](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L46)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_fa1a17cafd19030d"></a>
@@ -18859,8 +19271,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `@dom_html_table_element` | — |
-| `bg_color` | `@@dom_string` | — |
+| `table` | `@dom_html_table_element` | DOM object representing an HTML table element. † |
+| `bg_color` | `@@dom_string` | Value of the DOM `bg_color` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -18880,7 +19292,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_table_element.h:52](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L52)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_90388615679fec09"></a>
@@ -18890,8 +19302,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `@dom_html_table_element` | — |
-| `border` | `@@dom_string` | — |
+| `table` | `@dom_html_table_element` | DOM object representing an HTML table element. † |
+| `border` | `@@dom_string` | Value of the DOM `border` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -18911,7 +19323,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_table_element.h:58](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L58)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_8d1da6617797d345"></a>
@@ -18922,7 +19334,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `element` | `@dom_html_table_element` | The dom_html_table_element object |
-| `caption` | `@@dom_html_table_caption_element` | — |
+| `caption` | `@@dom_html_table_caption_element` | Value of the DOM `caption` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -18944,6 +19356,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_table_element.c:200](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_table_element.c#L200) · [html_table_element.h:22](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L22)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_9fd8d3487d0075ad"></a>
 ## `dom_html_table_element_get_cell_padding`
@@ -18952,8 +19366,8 @@ Source: [html_table_element.c:200](https://github.com/netsurf-browser/libdom/blo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `@dom_html_table_element` | — |
-| `cell_padding` | `@@dom_string` | — |
+| `table` | `@dom_html_table_element` | DOM object representing an HTML table element. † |
+| `cell_padding` | `@@dom_string` | Value of the DOM `cell_padding` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -18973,7 +19387,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_table_element.h:64](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L64)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e271bbf4f3079bac"></a>
@@ -18983,8 +19397,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `@dom_html_table_element` | — |
-| `cell_spacing` | `@@dom_string` | — |
+| `table` | `@dom_html_table_element` | DOM object representing an HTML table element. † |
+| `cell_spacing` | `@@dom_string` | Value of the DOM `cell_spacing` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -19004,7 +19418,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_table_element.h:70](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L70)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_0bd4003bc448b5b9"></a>
@@ -19014,8 +19428,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `@dom_html_table_element` | — |
-| `frame` | `@@dom_string` | — |
+| `table` | `@dom_html_table_element` | DOM object representing an HTML table element. † |
+| `frame` | `@@dom_string` | Value of the DOM `frame` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -19035,7 +19449,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_table_element.h:76](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L76)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_35a323ac58e0482d"></a>
@@ -19068,6 +19482,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_table_element.c:394](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_table_element.c#L394) · [html_table_element.h:40](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L40)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_db010afe0722d046"></a>
 ## `dom_html_table_element_get_rules`
@@ -19076,8 +19492,8 @@ Source: [html_table_element.c:394](https://github.com/netsurf-browser/libdom/blo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `@dom_html_table_element` | — |
-| `rules` | `@@dom_string` | — |
+| `table` | `@dom_html_table_element` | DOM object representing an HTML table element. † |
+| `rules` | `@@dom_string` | Value of the DOM `rules` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -19097,7 +19513,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_table_element.h:82](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L82)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_8a2c8a5712c40c54"></a>
@@ -19107,8 +19523,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `@dom_html_table_element` | — |
-| `summary` | `@@dom_string` | — |
+| `table` | `@dom_html_table_element` | DOM object representing an HTML table element. † |
+| `summary` | `@@dom_string` | Value of the DOM `summary` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -19128,7 +19544,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_table_element.h:88](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L88)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_7a372078298c5183"></a>
@@ -19161,6 +19577,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_table_element.c:428](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_table_element.c#L428) · [html_table_element.h:43](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L43)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_3c9bc747b814e911"></a>
 ## `dom_html_table_element_get_t_foot`
@@ -19170,7 +19588,7 @@ Source: [html_table_element.c:428](https://github.com/netsurf-browser/libdom/blo
 | Name | LMX type | Meaning |
 |---|---|---|
 | `element` | `@dom_html_table_element` | The dom_html_table_element object |
-| `t_foot` | `@@dom_html_table_section_element` | — |
+| `t_foot` | `@@dom_html_table_section_element` | Value of the DOM `t_foot` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -19192,6 +19610,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_table_element.c:317](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_table_element.c#L317) · [html_table_element.h:34](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L34)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_ffcb674566d17226"></a>
 ## `dom_html_table_element_get_t_head`
@@ -19201,7 +19621,7 @@ Source: [html_table_element.c:317](https://github.com/netsurf-browser/libdom/blo
 | Name | LMX type | Meaning |
 |---|---|---|
 | `element` | `@dom_html_table_element` | The dom_html_table_element object |
-| `t_head` | `@@dom_html_table_section_element` | — |
+| `t_head` | `@@dom_html_table_section_element` | Value of the DOM `t_head` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -19223,6 +19643,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_table_element.c:259](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_table_element.c#L259) · [html_table_element.h:28](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L28)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_1f627f46348f578d"></a>
 ## `dom_html_table_element_get_width`
@@ -19231,8 +19653,8 @@ Source: [html_table_element.c:259](https://github.com/netsurf-browser/libdom/blo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `@dom_html_table_element` | — |
-| `width` | `@@dom_string` | — |
+| `table` | `@dom_html_table_element` | DOM object representing an HTML table element. † |
+| `width` | `@@dom_string` | Value of the DOM `width` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -19252,7 +19674,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_table_element.h:94](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L94)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_ff26a79e893e6a8b"></a>
@@ -19286,6 +19708,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_table_element.c:730](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_table_element.c#L730) · [html_table_element.h:121](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L121)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_9a401d3645173c02"></a>
 ## `dom_html_table_element_set_align`
@@ -19294,8 +19718,8 @@ Source: [html_table_element.c:730](https://github.com/netsurf-browser/libdom/blo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `@dom_html_table_element` | — |
-| `align` | `@dom_string` | — |
+| `table` | `@dom_html_table_element` | DOM object representing an HTML table element. † |
+| `align` | `@dom_string` | Value assigned to the DOM `align` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -19315,7 +19739,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_table_element.h:49](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L49)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_f174fe0a00aa70e8"></a>
@@ -19325,8 +19749,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `@dom_html_table_element` | — |
-| `bg_color` | `@dom_string` | — |
+| `table` | `@dom_html_table_element` | DOM object representing an HTML table element. † |
+| `bg_color` | `@dom_string` | Value assigned to the DOM `bg_color` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -19346,7 +19770,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_table_element.h:55](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L55)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_aa170241b3748787"></a>
@@ -19356,8 +19780,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `@dom_html_table_element` | — |
-| `border` | `@dom_string` | — |
+| `table` | `@dom_html_table_element` | DOM object representing an HTML table element. † |
+| `border` | `@dom_string` | Value assigned to the DOM `border` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -19377,7 +19801,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_table_element.h:61](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L61)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_3e7f265a2a9f1dc4"></a>
@@ -19388,7 +19812,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `element` | `@dom_html_table_element` | The dom_html_table_element object The dom_html_table_element object |
-| `caption` | `@dom_html_table_caption_element` | — |
+| `caption` | `@dom_html_table_caption_element` | Value assigned to the DOM `caption` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -19410,6 +19834,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_table_element.c:227](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_table_element.c#L227) · [html_table_element.h:25](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L25)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_e081becaa0e2ce3b"></a>
 ## `dom_html_table_element_set_cell_padding`
@@ -19418,8 +19844,8 @@ Source: [html_table_element.c:227](https://github.com/netsurf-browser/libdom/blo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `@dom_html_table_element` | — |
-| `cell_padding` | `@dom_string` | — |
+| `table` | `@dom_html_table_element` | DOM object representing an HTML table element. † |
+| `cell_padding` | `@dom_string` | Value assigned to the DOM `cell_padding` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -19439,7 +19865,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_table_element.h:67](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L67)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e7c9642e4723831b"></a>
@@ -19449,8 +19875,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `@dom_html_table_element` | — |
-| `cell_spacing` | `@dom_string` | — |
+| `table` | `@dom_html_table_element` | DOM object representing an HTML table element. † |
+| `cell_spacing` | `@dom_string` | Value assigned to the DOM `cell_spacing` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -19470,7 +19896,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_table_element.h:73](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L73)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_34592fcfe5e17ddf"></a>
@@ -19480,8 +19906,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `@dom_html_table_element` | — |
-| `frame` | `@dom_string` | — |
+| `table` | `@dom_html_table_element` | DOM object representing an HTML table element. † |
+| `frame` | `@dom_string` | Value assigned to the DOM `frame` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -19501,7 +19927,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_table_element.h:79](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L79)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_cb8e3b130c8d8b36"></a>
@@ -19511,8 +19937,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `@dom_html_table_element` | — |
-| `rules` | `@dom_string` | — |
+| `table` | `@dom_html_table_element` | DOM object representing an HTML table element. † |
+| `rules` | `@dom_string` | Value assigned to the DOM `rules` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -19532,7 +19958,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_table_element.h:85](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L85)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_8eda634145b9bc91"></a>
@@ -19542,8 +19968,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `@dom_html_table_element` | — |
-| `summary` | `@dom_string` | — |
+| `table` | `@dom_html_table_element` | DOM object representing an HTML table element. † |
+| `summary` | `@dom_string` | Value assigned to the DOM `summary` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -19563,7 +19989,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_table_element.h:91](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L91)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_5d850e5c0c7eb62e"></a>
@@ -19574,7 +20000,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `element` | `@dom_html_table_element` | The dom_html_table_element object |
-| `t_foot` | `@dom_html_table_section_element` | — |
+| `t_foot` | `@dom_html_table_section_element` | Value assigned to the DOM `t_foot` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -19596,6 +20022,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_table_element.c:344](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_table_element.c#L344) · [html_table_element.h:37](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L37)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_0e37df86724cf993"></a>
 ## `dom_html_table_element_set_t_head`
@@ -19605,7 +20033,7 @@ Source: [html_table_element.c:344](https://github.com/netsurf-browser/libdom/blo
 | Name | LMX type | Meaning |
 |---|---|---|
 | `element` | `@dom_html_table_element` | The dom_html_table_element object The dom_html_table_element object |
-| `t_head` | `@dom_html_table_section_element` | — |
+| `t_head` | `@dom_html_table_section_element` | Value assigned to the DOM `t_head` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -19627,6 +20055,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_table_element.c:285](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_table_element.c#L285) · [html_table_element.h:31](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L31)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_b730a65f92bf55cb"></a>
 ## `dom_html_table_element_set_width`
@@ -19635,8 +20065,8 @@ Source: [html_table_element.c:285](https://github.com/netsurf-browser/libdom/blo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `@dom_html_table_element` | — |
-| `width` | `@dom_string` | — |
+| `table` | `@dom_html_table_element` | DOM object representing an HTML table element. † |
+| `width` | `@dom_string` | Value assigned to the DOM `width` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -19656,7 +20086,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_table_element.h:97](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L97)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_efa90f303973d442"></a>
@@ -19689,6 +20119,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablerow_element.c:426](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_tablerow_element.c#L426) · [html_tablerow_element.h:60](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablerow_element.h#L60)
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_2703fab552c3eea1"></a>
 ## `dom_html_table_row_element_get_align`
@@ -19697,8 +20129,8 @@ Source: [html_tablerow_element.c:426](https://github.com/netsurf-browser/libdom/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `@dom_html_table_row_element` | — |
-| `align` | `@@dom_string` | — |
+| `table` | `@dom_html_table_row_element` | DOM object representing an HTML tr element. † |
+| `align` | `@@dom_string` | Value of the DOM `align` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -19718,7 +20150,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablerow_element.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablerow_element.h#L20)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_7c424fe25c67c51b"></a>
@@ -19728,8 +20160,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `@dom_html_table_row_element` | — |
-| `bg_color` | `@@dom_string` | — |
+| `table` | `@dom_html_table_row_element` | DOM object representing an HTML tr element. † |
+| `bg_color` | `@@dom_string` | Value of the DOM `bg_color` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -19749,7 +20181,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablerow_element.h:26](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablerow_element.h#L26)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_163e0611e5cfed46"></a>
@@ -19760,7 +20192,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `element` | `@dom_html_table_row_element` | The dom_html_table_element object |
-| `cells` | `@@dom_html_collection` | — |
+| `cells` | `@@dom_html_collection` | Value of the DOM `cells` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -19782,6 +20214,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablerow_element.c:343](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_tablerow_element.c#L343) · [html_tablerow_element.h:56](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablerow_element.h#L56)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_973a6ba63d42786e"></a>
 ## `dom_html_table_row_element_get_ch`
@@ -19790,8 +20224,8 @@ Source: [html_tablerow_element.c:343](https://github.com/netsurf-browser/libdom/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `@dom_html_table_row_element` | — |
-| `ch` | `@@dom_string` | — |
+| `table` | `@dom_html_table_row_element` | DOM object representing an HTML tr element. † |
+| `ch` | `@@dom_string` | Value of the DOM `ch` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -19811,7 +20245,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablerow_element.h:32](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablerow_element.h#L32)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_6d69ec8086a80cf5"></a>
@@ -19821,8 +20255,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `@dom_html_table_row_element` | — |
-| `ch_off` | `@@dom_string` | — |
+| `table` | `@dom_html_table_row_element` | DOM object representing an HTML tr element. † |
+| `ch_off` | `@@dom_string` | Value of the DOM `ch_off` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -19842,7 +20276,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablerow_element.h:38](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablerow_element.h#L38)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_50a83641e22ef8f6"></a>
@@ -19852,8 +20286,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `@dom_html_table_row_element` | — |
-| `index` | `@int32_t` | — |
+| `table` | `@dom_html_table_row_element` | DOM object representing an HTML tr element. † |
+| `index` | `@int32_t` | Value of the DOM `row_index` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -19875,6 +20309,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablerow_element.c:196](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_tablerow_element.c#L196) · [html_tablerow_element.h:50](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablerow_element.h#L50)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_30c67cd5cb2e7ed8"></a>
 ## `dom_html_table_row_element_get_section_row_index`
@@ -19883,8 +20319,8 @@ Source: [html_tablerow_element.c:196](https://github.com/netsurf-browser/libdom/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table_row` | `@dom_html_table_row_element` | — |
-| `section_row_index` | `@int32_t` | — |
+| `table_row` | `@dom_html_table_row_element` | DOM object representing an HTML tr element. † |
+| `section_row_index` | `@int32_t` | Value of the DOM `section_row_index` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -19906,6 +20342,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablerow_element.c:293](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_tablerow_element.c#L293) · [html_tablerow_element.h:53](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablerow_element.h#L53)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_5c15b3d51787e78c"></a>
 ## `dom_html_table_row_element_get_v_align`
@@ -19914,8 +20352,8 @@ Source: [html_tablerow_element.c:293](https://github.com/netsurf-browser/libdom/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `@dom_html_table_row_element` | — |
-| `v_align` | `@@dom_string` | — |
+| `table` | `@dom_html_table_row_element` | DOM object representing an HTML tr element. † |
+| `v_align` | `@@dom_string` | Value of the DOM `v_align` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -19935,7 +20373,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablerow_element.h:44](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablerow_element.h#L44)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_cddb5d3527342110"></a>
@@ -19969,6 +20407,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablerow_element.c:359](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_tablerow_element.c#L359) · [html_tablerow_element.h:64](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablerow_element.h#L64)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_39e3b69f1ab564c9"></a>
 ## `dom_html_table_row_element_set_align`
@@ -19977,8 +20417,8 @@ Source: [html_tablerow_element.c:359](https://github.com/netsurf-browser/libdom/
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `@dom_html_table_row_element` | — |
-| `align` | `@dom_string` | — |
+| `table` | `@dom_html_table_row_element` | DOM object representing an HTML tr element. † |
+| `align` | `@dom_string` | Value assigned to the DOM `align` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -19998,7 +20438,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablerow_element.h:23](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablerow_element.h#L23)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_23a87d7bcefc3f20"></a>
@@ -20008,8 +20448,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `@dom_html_table_row_element` | — |
-| `bg_color` | `@dom_string` | — |
+| `table` | `@dom_html_table_row_element` | DOM object representing an HTML tr element. † |
+| `bg_color` | `@dom_string` | Value assigned to the DOM `bg_color` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -20029,7 +20469,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablerow_element.h:29](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablerow_element.h#L29)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_6089a2411282165e"></a>
@@ -20039,8 +20479,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `@dom_html_table_row_element` | — |
-| `ch` | `@dom_string` | — |
+| `table` | `@dom_html_table_row_element` | DOM object representing an HTML tr element. † |
+| `ch` | `@dom_string` | Value assigned to the DOM `ch` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -20060,7 +20500,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablerow_element.h:35](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablerow_element.h#L35)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_cde6fcf4f5237469"></a>
@@ -20070,8 +20510,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `@dom_html_table_row_element` | — |
-| `ch_off` | `@dom_string` | — |
+| `table` | `@dom_html_table_row_element` | DOM object representing an HTML tr element. † |
+| `ch_off` | `@dom_string` | Value assigned to the DOM `ch_off` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -20091,7 +20531,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablerow_element.h:41](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablerow_element.h#L41)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_a3a978eaa11178fc"></a>
@@ -20101,8 +20541,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table` | `@dom_html_table_row_element` | — |
-| `v_align` | `@dom_string` | — |
+| `table` | `@dom_html_table_row_element` | DOM object representing an HTML tr element. † |
+| `v_align` | `@dom_string` | Value assigned to the DOM `v_align` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -20122,7 +20562,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablerow_element.h:47](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablerow_element.h#L47)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_4e3d4fee4b93ab51"></a>
@@ -20155,6 +20595,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablesection_element.c:290](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_tablesection_element.c#L290) · [html_tablesection_element.h:54](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablesection_element.h#L54)
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_20d7c17124f43f22"></a>
 ## `dom_html_table_section_element_get_align`
@@ -20163,8 +20605,8 @@ Source: [html_tablesection_element.c:290](https://github.com/netsurf-browser/lib
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table_section` | `@dom_html_table_section_element` | — |
-| `align` | `@@dom_string` | — |
+| `table_section` | `@dom_html_table_section_element` | DOM object representing an HTML thead/tbody/tfoot element. † |
+| `align` | `@@dom_string` | Value of the DOM `align` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -20184,7 +20626,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablesection_element.h:23](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablesection_element.h#L23)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_986b151785d76786"></a>
@@ -20194,8 +20636,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table_section` | `@dom_html_table_section_element` | — |
-| `ch` | `@@dom_string` | — |
+| `table_section` | `@dom_html_table_section_element` | DOM object representing an HTML thead/tbody/tfoot element. † |
+| `ch` | `@@dom_string` | Value of the DOM `ch` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -20215,7 +20657,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablesection_element.h:29](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablesection_element.h#L29)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_43d5d72ddba8fd81"></a>
@@ -20225,8 +20667,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table_section` | `@dom_html_table_section_element` | — |
-| `ch_off` | `@@dom_string` | — |
+| `table_section` | `@dom_html_table_section_element` | DOM object representing an HTML thead/tbody/tfoot element. † |
+| `ch_off` | `@@dom_string` | Value of the DOM `ch_off` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -20246,7 +20688,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablesection_element.h:35](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablesection_element.h#L35)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_93dd0a21d9ba0bc3"></a>
@@ -20279,6 +20721,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablesection_element.c:207](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_tablesection_element.c#L207) · [html_tablesection_element.h:47](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablesection_element.h#L47)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_8062387995cf464d"></a>
 ## `dom_html_table_section_element_get_v_align`
@@ -20287,8 +20731,8 @@ Source: [html_tablesection_element.c:207](https://github.com/netsurf-browser/lib
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table_section` | `@dom_html_table_section_element` | — |
-| `v_align` | `@@dom_string` | — |
+| `table_section` | `@dom_html_table_section_element` | DOM object representing an HTML thead/tbody/tfoot element. † |
+| `v_align` | `@@dom_string` | Value of the DOM `v_align` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -20308,7 +20752,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablesection_element.h:41](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablesection_element.h#L41)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e43615b82e8308ca"></a>
@@ -20342,6 +20786,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablesection_element.c:223](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_tablesection_element.c#L223) · [html_tablesection_element.h:50](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablesection_element.h#L50)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_bfed6a2cdfc1bd76"></a>
 ## `dom_html_table_section_element_set_align`
@@ -20350,8 +20796,8 @@ Source: [html_tablesection_element.c:223](https://github.com/netsurf-browser/lib
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table_section` | `@dom_html_table_section_element` | — |
-| `align` | `@dom_string` | — |
+| `table_section` | `@dom_html_table_section_element` | DOM object representing an HTML thead/tbody/tfoot element. † |
+| `align` | `@dom_string` | Value assigned to the DOM `align` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -20371,7 +20817,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablesection_element.h:26](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablesection_element.h#L26)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_73da1feecc841468"></a>
@@ -20381,8 +20827,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table_section` | `@dom_html_table_section_element` | — |
-| `ch` | `@dom_string` | — |
+| `table_section` | `@dom_html_table_section_element` | DOM object representing an HTML thead/tbody/tfoot element. † |
+| `ch` | `@dom_string` | Value assigned to the DOM `ch` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -20402,7 +20848,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablesection_element.h:32](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablesection_element.h#L32)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_97d0256dbb2d8e24"></a>
@@ -20412,8 +20858,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table_section` | `@dom_html_table_section_element` | — |
-| `ch_off` | `@dom_string` | — |
+| `table_section` | `@dom_html_table_section_element` | DOM object representing an HTML thead/tbody/tfoot element. † |
+| `ch_off` | `@dom_string` | Value assigned to the DOM `ch_off` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -20433,7 +20879,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablesection_element.h:38](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablesection_element.h#L38)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_a8f6ec26b6fe286b"></a>
@@ -20443,8 +20889,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `table_section` | `@dom_html_table_section_element` | — |
-| `v_align` | `@dom_string` | — |
+| `table_section` | `@dom_html_table_section_element` | DOM object representing an HTML thead/tbody/tfoot element. † |
+| `v_align` | `@dom_string` | Value assigned to the DOM `v_align` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -20464,7 +20910,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_tablesection_element.h:44](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablesection_element.h#L44)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_5834803e39f58b3d"></a>
@@ -20496,6 +20942,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_text_area_element.c:464](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_text_area_element.c#L464) · [html_text_area_element.h:78](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_text_area_element.h#L78)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_58fa931c5f79750b"></a>
 ## `dom_html_text_area_element_focus`
@@ -20526,6 +20974,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_text_area_element.c:484](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_text_area_element.c#L484) · [html_text_area_element.h:79](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_text_area_element.h#L79)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_3a4c98494b4f54d1"></a>
 ## `dom_html_text_area_element_get_access_key`
@@ -20534,8 +20984,8 @@ Source: [html_text_area_element.c:484](https://github.com/netsurf-browser/libdom
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `text_area` | `@dom_html_text_area_element` | — |
-| `access_key` | `@@dom_string` | — |
+| `text_area` | `@dom_html_text_area_element` | DOM object representing an HTML textarea element. † |
+| `access_key` | `@@dom_string` | Value of the DOM `access_key` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -20555,7 +21005,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_text_area_element.h:27](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_text_area_element.h#L27)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_c5b12ee2bdf69728"></a>
@@ -20565,8 +21015,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `text_area` | `@dom_html_text_area_element` | — |
-| `cols` | `@int32_t` | — |
+| `text_area` | `@dom_html_text_area_element` | DOM object representing an HTML textarea element. † |
+| `cols` | `@int32_t` | Value of the DOM `cols` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -20586,7 +21036,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_text_area_element.h:39](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_text_area_element.h#L39)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e6ccc14cba74d18b"></a>
@@ -20597,7 +21047,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `text_area` | `@dom_html_text_area_element` | The dom_html_text_area_element object |
-| `default_value` | `@@dom_string` | — |
+| `default_value` | `@@dom_string` | Value of the DOM `default_value` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -20618,6 +21068,8 @@ document\dom\libdom\dom_html_text_area_element_get_default_value(input_text_area
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [html_text_area_element.c:164](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_text_area_element.c#L164) · [html_text_area_element.h:18](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_text_area_element.h#L18)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_849548b24122d699"></a>
@@ -20650,6 +21102,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_text_area_element.c:108](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_text_area_element.c#L108) · [html_text_area_element.h:33](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_text_area_element.h#L33)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_e0f4f75a52870ea2"></a>
 ## `dom_html_text_area_element_get_form`
@@ -20658,8 +21112,8 @@ Source: [html_text_area_element.c:108](https://github.com/netsurf-browser/libdom
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `text_area` | `@dom_html_text_area_element` | — |
-| `form` | `@@dom_html_form_element` | — |
+| `text_area` | `@dom_html_text_area_element` | DOM object representing an HTML textarea element. † |
+| `form` | `@@dom_html_form_element` | Value of the DOM `form` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -20679,7 +21133,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_text_area_element.h:24](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_text_area_element.h#L24)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_2aadcf3288c98bc1"></a>
@@ -20689,8 +21143,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `text_area` | `@dom_html_text_area_element` | — |
-| `name` | `@@dom_string` | — |
+| `text_area` | `@dom_html_text_area_element` | DOM object representing an HTML textarea element. † |
+| `name` | `@@dom_string` | Value of the DOM `name` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -20710,7 +21164,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_text_area_element.h:51](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_text_area_element.h#L51)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_1dffd820ec8353b1"></a>
@@ -20721,7 +21175,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `text_area` | `@dom_html_text_area_element` | The dom_html_text_area_element object |
-| `read_only` | `@native_bool` | — |
+| `read_only` | `@native_bool` | Value of the DOM `read_only` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -20743,6 +21197,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_text_area_element.c:136](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_text_area_element.c#L136) · [html_text_area_element.h:57](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_text_area_element.h#L57)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_f87ca8e1ec325103"></a>
 ## `dom_html_text_area_element_get_rows`
@@ -20751,8 +21207,8 @@ Source: [html_text_area_element.c:136](https://github.com/netsurf-browser/libdom
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `text_area` | `@dom_html_text_area_element` | — |
-| `rows` | `@int32_t` | — |
+| `text_area` | `@dom_html_text_area_element` | DOM object representing an HTML textarea element. † |
+| `rows` | `@int32_t` | Value of the DOM `rows` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -20772,7 +21228,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_text_area_element.h:45](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_text_area_element.h#L45)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_9a15595e2059bbaa"></a>
@@ -20782,8 +21238,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `text_area` | `@dom_html_text_area_element` | — |
-| `tab_index` | `@int32_t` | — |
+| `text_area` | `@dom_html_text_area_element` | DOM object representing an HTML textarea element. † |
+| `tab_index` | `@int32_t` | Value of the DOM `tab_index` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -20803,7 +21259,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_text_area_element.h:63](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_text_area_element.h#L63)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_ff68915e4fa87800"></a>
@@ -20813,8 +21269,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `text_area` | `@dom_html_text_area_element` | — |
-| `type` | `@@dom_string` | — |
+| `text_area` | `@dom_html_text_area_element` | DOM object representing an HTML textarea element. † |
+| `type` | `@@dom_string` | Value of the DOM `type` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -20834,7 +21290,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_text_area_element.h:69](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_text_area_element.h#L69)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_08a066ac532aea5a"></a>
@@ -20845,7 +21301,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `text_area` | `@dom_html_text_area_element` | The dom_html_text_area_element object |
-| `value` | `@@dom_string` | — |
+| `value` | `@@dom_string` | Value of the DOM `value` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -20866,6 +21322,8 @@ document\dom\libdom\dom_html_text_area_element_get_value(input_text_area input_v
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [html_text_area_element.c:214](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_text_area_element.c#L214) · [html_text_area_element.h:72](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_text_area_element.h#L72)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_d1ba941f6b32a98c"></a>
@@ -20897,6 +21355,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_text_area_element.c:504](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_text_area_element.c#L504) · [html_text_area_element.h:80](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_text_area_element.h#L80)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_3ced66a9ef5ea515"></a>
 ## `dom_html_text_area_element_set_access_key`
@@ -20905,8 +21365,8 @@ Source: [html_text_area_element.c:504](https://github.com/netsurf-browser/libdom
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `text_area` | `@dom_html_text_area_element` | — |
-| `access_key` | `@dom_string` | — |
+| `text_area` | `@dom_html_text_area_element` | DOM object representing an HTML textarea element. † |
+| `access_key` | `@dom_string` | Value assigned to the DOM `access_key` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -20926,7 +21386,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_text_area_element.h:30](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_text_area_element.h#L30)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_2671760ae9a61793"></a>
@@ -20936,8 +21396,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `text_area` | `@dom_html_text_area_element` | — |
-| `cols` | `uint32_t` | — |
+| `text_area` | `@dom_html_text_area_element` | DOM object representing an HTML textarea element. † |
+| `cols` | `uint32_t` | Value assigned to the DOM `cols` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -20957,7 +21417,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_text_area_element.h:42](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_text_area_element.h#L42)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_ebf24f00a2147ff0"></a>
@@ -20968,7 +21428,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `text_area` | `@dom_html_text_area_element` | The dom_html_text_area_element object |
-| `default_value` | `@dom_string` | — |
+| `default_value` | `@dom_string` | Value assigned to the DOM `default_value` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -20989,6 +21449,8 @@ document\dom\libdom\dom_html_text_area_element_set_default_value(input_text_area
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [html_text_area_element.c:192](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_text_area_element.c#L192) · [html_text_area_element.h:21](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_text_area_element.h#L21)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_db061440ab21df20"></a>
@@ -21021,6 +21483,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_text_area_element.c:122](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_text_area_element.c#L122) · [html_text_area_element.h:36](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_text_area_element.h#L36)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_f5fd45fda6412908"></a>
 ## `dom_html_text_area_element_set_name`
@@ -21029,8 +21493,8 @@ Source: [html_text_area_element.c:122](https://github.com/netsurf-browser/libdom
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `text_area` | `@dom_html_text_area_element` | — |
-| `name` | `@dom_string` | — |
+| `text_area` | `@dom_html_text_area_element` | DOM object representing an HTML textarea element. † |
+| `name` | `@dom_string` | Value assigned to the DOM `name` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -21050,7 +21514,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_text_area_element.h:54](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_text_area_element.h#L54)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_9063d959d5bb97d8"></a>
@@ -21061,7 +21525,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `text_area` | `@dom_html_text_area_element` | The dom_html_text_area_element object |
-| `read_only` | `native_bool` | — |
+| `read_only` | `native_bool` | Value assigned to the DOM `read_only` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -21083,6 +21547,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_text_area_element.c:150](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_text_area_element.c#L150) · [html_text_area_element.h:60](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_text_area_element.h#L60)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_49fdcdefee9fc2d4"></a>
 ## `dom_html_text_area_element_set_rows`
@@ -21091,8 +21557,8 @@ Source: [html_text_area_element.c:150](https://github.com/netsurf-browser/libdom
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `text_area` | `@dom_html_text_area_element` | — |
-| `rows` | `uint32_t` | — |
+| `text_area` | `@dom_html_text_area_element` | DOM object representing an HTML textarea element. † |
+| `rows` | `uint32_t` | Value assigned to the DOM `rows` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -21112,7 +21578,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_text_area_element.h:48](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_text_area_element.h#L48)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_2b867f43a4314063"></a>
@@ -21122,8 +21588,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `text_area` | `@dom_html_text_area_element` | — |
-| `tab_index` | `uint32_t` | — |
+| `text_area` | `@dom_html_text_area_element` | DOM object representing an HTML textarea element. † |
+| `tab_index` | `uint32_t` | Value assigned to the DOM `tab_index` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -21143,7 +21609,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_text_area_element.h:66](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_text_area_element.h#L66)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_1193afdccb8e0d41"></a>
@@ -21154,7 +21620,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `text_area` | `@dom_html_text_area_element` | The dom_html_text_area_element object |
-| `value` | `@dom_string` | — |
+| `value` | `@dom_string` | Value assigned to the DOM `value` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -21175,6 +21641,8 @@ document\dom\libdom\dom_html_text_area_element_set_value(input_text_area input_v
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [html_text_area_element.c:247](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_text_area_element.c#L247) · [html_text_area_element.h:75](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_text_area_element.h#L75)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_69e11e43ba218a39"></a>
@@ -21207,6 +21675,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_title_element.c:150](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_title_element.c#L150) · [html_title_element.h:16](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_title_element.h#L16)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_7bc11c7bdbc4f44a"></a>
 ## `dom_html_title_element_set_text`
@@ -21238,6 +21708,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_title_element.c:163](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_title_element.c#L163) · [html_title_element.h:19](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_title_element.h#L19)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_5a21269799c0bc0f"></a>
 ## `dom_html_u_list_element_get_compact`
@@ -21247,7 +21719,7 @@ Source: [html_title_element.c:163](https://github.com/netsurf-browser/libdom/blo
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ele` | `@dom_html_u_list_element` | The dom_html_u_list_element object |
-| `compact` | `@native_bool` | — |
+| `compact` | `@native_bool` | Value of the DOM `compact` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -21269,6 +21741,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_ulist_element.c:87](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_ulist_element.c#L87) · [html_ulist_element.h:17](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_ulist_element.h#L17)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_0b4dad24fbf5bdd1"></a>
 ## `dom_html_u_list_element_get_type`
@@ -21278,7 +21752,7 @@ Source: [html_ulist_element.c:87](https://github.com/netsurf-browser/libdom/blob
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ele` | `@dom_html_u_list_element` | — |
-| `type` | `@@dom_string` | — |
+| `type` | `@@dom_string` | Value of the DOM `type` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -21298,7 +21772,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_ulist_element.h:23](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_ulist_element.h#L23)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_421dbc6c33a34347"></a>
@@ -21309,7 +21783,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ele` | `@dom_html_u_list_element` | The dom_html_u_list_element object |
-| `compact` | `native_bool` | — |
+| `compact` | `native_bool` | Value assigned to the DOM `compact` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -21331,6 +21805,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_ulist_element.c:99](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_ulist_element.c#L99) · [html_ulist_element.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_ulist_element.h#L20)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_99a536cc6e6a2cc9"></a>
 ## `dom_html_u_list_element_set_type`
@@ -21340,7 +21816,7 @@ Source: [html_ulist_element.c:99](https://github.com/netsurf-browser/libdom/blob
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ele` | `@dom_html_u_list_element` | — |
-| `type` | `@dom_string` | — |
+| `type` | `@dom_string` | Value assigned to the DOM `type` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -21360,7 +21836,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [html_ulist_element.h:26](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_ulist_element.h#L26)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_3c8fe2ca89d9eb33"></a>
@@ -21397,6 +21873,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [parser.c:868](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.c#L868) · [parser.h:73](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L73) · [parser.h:74](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L74)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_ab9d6a0f807683ea"></a>
 ## `dom_hubbub_parser_completed`
@@ -21431,6 +21909,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [parser.c:1031](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.c#L1031) · [parser.h:90](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L90) · [parser.h:91](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L91)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_22dd82d4acca2ccb"></a>
 ## `dom_hubbub_parser_create`
@@ -21463,6 +21943,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [parser.c:741](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.c#L741) · [parser.h:68](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L68) · [parser.h:69](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L69)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_0df3eae5fc69d9d3"></a>
 ## `dom_hubbub_parser_destroy`
@@ -21490,6 +21972,8 @@ document\dom\libdom\dom_hubbub_parser_destroy(input_parser)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [parser.c:992](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.c#L992) · [parser.h:79](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L79) · [parser.h:80](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L80)
+
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_bf9fbe7b242b8392"></a>
@@ -21524,6 +22008,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [parser.c:1055](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.c#L1055) · [parser.h:93](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L93) · [parser.h:94](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L94)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_c371a6fadd00e001"></a>
 ## `dom_hubbub_parser_insert_chunk`
@@ -21555,6 +22041,8 @@ document\dom\libdom\dom_hubbub_parser_insert_chunk(input_parser input_data input
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [parser.h:86](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L86) · [parser.h:87](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L87)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_b50c667beada9fea"></a>
@@ -21591,6 +22079,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [parser.c:1010](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.c#L1010) · [parser.h:82](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L82) · [parser.h:83](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L83)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_20f78fe091e31cbc"></a>
 ## `dom_hubbub_parser_pause`
@@ -21622,6 +22112,8 @@ document\dom\libdom\dom_hubbub_parser_pause(input_parser input_pause)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [parser.h:97](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L97) · [parser.h:105](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L105)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_f40c68b8b1831ab1"></a>
@@ -21679,6 +22171,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [implementation.c:123](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/implementation.c#L123) · [implementation.h:41](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/implementation.h#L41)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_4488c29556c01d7a"></a>
 ## `dom_implementation_create_document_type`
@@ -21722,6 +22216,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [implementation.c:41](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/implementation.c#L41) · [implementation.h:36](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/implementation.h#L36)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_a9a5c73b94d1466f"></a>
 ## `dom_implementation_get_feature`
@@ -21757,6 +22253,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [implementation.c:274](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/implementation.c#L274) · [implementation.h:49](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/implementation.h#L49)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_57c64d260f55ed06"></a>
 ## `dom_implementation_has_feature`
@@ -21789,6 +22287,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [implementation.c:21](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/implementation.c#L21) · [implementation.h:32](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/implementation.h#L32)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_a47c62e8957481e9"></a>
 ## `dom_namednodemap_get_length`
@@ -21797,8 +22297,8 @@ Source: [implementation.c:21](https://github.com/netsurf-browser/libdom/blob/e41
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `map` | `@struct_dom_namednodemap` | — |
-| `length` | `@dom_ulong` | — |
+| `map` | `@struct_dom_namednodemap` | DOM collection of nodes addressed by name. † |
+| `length` | `@dom_ulong` | Value of the DOM `length` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -21818,7 +22318,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [namednodemap.h:22](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/namednodemap.h#L22)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_67b8bb3e99d85297"></a>
@@ -21828,7 +22328,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `map` | `@struct_dom_namednodemap` | — |
+| `map` | `@struct_dom_namednodemap` | DOM collection of nodes addressed by name. † |
 
 ```c
 void dom_namednodemap_ref ( struct dom_namednodemap * map )
@@ -21846,7 +22346,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [namednodemap.h:19](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/namednodemap.h#L19)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_f7ff4f9866357609"></a>
@@ -21856,7 +22356,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `map` | `@struct_dom_namednodemap` | — |
+| `map` | `@struct_dom_namednodemap` | DOM collection of nodes addressed by name. † |
 
 ```c
 void dom_namednodemap_unref ( struct dom_namednodemap * map )
@@ -21874,7 +22374,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [namednodemap.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/namednodemap.h#L20)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e1105d10562346f1"></a>
@@ -21906,6 +22406,8 @@ This operation takes no arguments. Its native build profile and documented prere
 
 Source: [namespace.c:80](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/utils/namespace.c#L80) · [dom.h:121](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/dom.h#L121) · [dom.h:122](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/dom.h#L122)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_571e8ede95aa0197"></a>
 ## `dom_node_append_child`
@@ -21935,6 +22437,8 @@ document\dom\libdom\dom_node_append_child(input_node input_new_child input_resul
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [node.h:368](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L368) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_node_append_child](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L368)
 
 
 <a id="method-capi_b36efe0bf5e2dcb2"></a>
@@ -21966,6 +22470,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [node.h:389](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L389) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_node_clone_node](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L389)
+
 
 <a id="method-capi_56d8e780256e6cb9"></a>
 ## `dom_node_compare_document_position`
@@ -21996,6 +22502,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [node.h:466](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L466) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_node_compare_document_position](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L466)
+
 
 <a id="method-capi_1d040cdf9138fd55"></a>
 ## `dom_node_get_attributes`
@@ -22005,7 +22513,7 @@ Source: [node.h:466](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 | Name | LMX type | Meaning |
 |---|---|---|
 | `node` | `@struct_dom_node` | DOM tree node with a name/value, owning document and parent, child and sibling relationships. |
-| `result` | `@@struct_dom_namednodemap` | — |
+| `result` | `@@struct_dom_namednodemap` | Value of the DOM `attributes` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -22025,6 +22533,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [node.h:310](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L310) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_node_get_attributes](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L310)
+
 
 <a id="method-capi_57e039b328d099c5"></a>
 ## `dom_node_get_base`
@@ -22034,7 +22544,7 @@ Source: [node.h:310](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 | Name | LMX type | Meaning |
 |---|---|---|
 | `node` | `@struct_dom_node` | DOM tree node with a name/value, owning document and parent, child and sibling relationships. |
-| `result` | `@@dom_string` | — |
+| `result` | `@@dom_string` | Value of the DOM `base` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -22054,6 +22564,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [node.h:458](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L458) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_node_get_base](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L458)
+
 
 <a id="method-capi_080387c3722b13e5"></a>
 ## `dom_node_get_child_nodes`
@@ -22063,7 +22575,7 @@ Source: [node.h:458](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 | Name | LMX type | Meaning |
 |---|---|---|
 | `node` | `@struct_dom_node` | DOM tree node with a name/value, owning document and parent, child and sibling relationships. |
-| `result` | `@@struct_dom_nodelist` | — |
+| `result` | `@@struct_dom_nodelist` | Value of the DOM `child_nodes` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -22083,6 +22595,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [node.h:260](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L260) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_node_get_child_nodes](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L260)
+
 
 <a id="method-capi_fa8f78be67036c4d"></a>
 ## `dom_node_get_feature`
@@ -22092,9 +22606,9 @@ Source: [node.h:260](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 | Name | LMX type | Meaning |
 |---|---|---|
 | `node` | `@struct_dom_node` | DOM tree node with a name/value, owning document and parent, child and sibling relationships. |
-| `feature` | `@dom_string` | — |
-| `version` | `@dom_string` | — |
-| `result` | `@@` | — |
+| `feature` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
+| `version` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
+| `result` | `@@` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -22112,7 +22626,9 @@ document\dom\libdom\dom_node_get_feature(input_node input_feature input_version 
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [node.h:548](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L548) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
+Source: [node.h:548](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L548) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_node_get_feature](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L548)
 
 
 <a id="method-capi_0cb5052cd6af8d82"></a>
@@ -22143,6 +22659,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [node.h:269](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L269) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_node_get_first_child](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L269)
+
 
 <a id="method-capi_ab493a2295c1daad"></a>
 ## `dom_node_get_last_child`
@@ -22172,6 +22690,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [node.h:279](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L279) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_node_get_last_child](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L279)
+
 
 <a id="method-capi_1b6d881c26fa5589"></a>
 ## `dom_node_get_local_name`
@@ -22181,7 +22701,7 @@ Source: [node.h:279](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 | Name | LMX type | Meaning |
 |---|---|---|
 | `node` | `@struct_dom_node` | DOM tree node with a name/value, owning document and parent, child and sibling relationships. |
-| `result` | `@@dom_string` | — |
+| `result` | `@@dom_string` | Value of the DOM `local_name` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -22201,6 +22721,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [node.h:441](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L441) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_node_get_local_name](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L441)
+
 
 <a id="method-capi_e71047728b35284c"></a>
 ## `dom_node_get_namespace`
@@ -22210,7 +22732,7 @@ Source: [node.h:441](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 | Name | LMX type | Meaning |
 |---|---|---|
 | `node` | `@struct_dom_node` | DOM tree node with a name/value, owning document and parent, child and sibling relationships. |
-| `result` | `@@dom_string` | — |
+| `result` | `@@dom_string` | Value of the DOM `namespace` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -22229,6 +22751,8 @@ document\dom\libdom\dom_node_get_namespace(input_node input_result)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [node.h:417](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L417) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_node_get_namespace](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L417)
 
 
 <a id="method-capi_093a9868c9a72bb2"></a>
@@ -22259,6 +22783,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [node.h:300](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L300) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_node_get_next_sibling](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L300)
+
 
 <a id="method-capi_210eafb45f91a1c5"></a>
 ## `dom_node_get_node_name`
@@ -22268,7 +22794,7 @@ Source: [node.h:300](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 | Name | LMX type | Meaning |
 |---|---|---|
 | `node` | `@struct_dom_node` | DOM tree node with a name/value, owning document and parent, child and sibling relationships. |
-| `result` | `@@dom_string` | — |
+| `result` | `@@dom_string` | Value of the DOM `node_name` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -22290,6 +22816,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [node.h:213](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L213) · [node.h:215](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L215) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_node_get_node_name](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L215)
+
 
 <a id="method-capi_73715297532b9ccf"></a>
 ## `dom_node_get_node_type`
@@ -22299,7 +22827,7 @@ Source: [node.h:213](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 | Name | LMX type | Meaning |
 |---|---|---|
 | `node` | `@struct_dom_node` | DOM tree node with a name/value, owning document and parent, child and sibling relationships. |
-| `result` | `@dom_node_type` | — |
+| `result` | `@dom_node_type` | Value of the DOM `node_type` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -22319,6 +22847,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [node.h:241](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L241) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_node_get_node_type](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L241)
+
 
 <a id="method-capi_fa3cabe12f7f5788"></a>
 ## `dom_node_get_node_value`
@@ -22328,7 +22858,7 @@ Source: [node.h:241](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 | Name | LMX type | Meaning |
 |---|---|---|
 | `node` | `@struct_dom_node` | DOM tree node with a name/value, owning document and parent, child and sibling relationships. |
-| `result` | `@@dom_string` | — |
+| `result` | `@@dom_string` | Value of the DOM `node_value` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -22347,6 +22877,8 @@ document\dom\libdom\dom_node_get_node_value(input_node input_result)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [node.h:223](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L223) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_node_get_node_value](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L223)
 
 
 <a id="method-capi_b110d6b32efc671e"></a>
@@ -22377,6 +22909,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [node.h:319](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L319) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_node_get_owner_document](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L319)
+
 
 <a id="method-capi_5a25f8615153a5fe"></a>
 ## `dom_node_get_parent_node`
@@ -22406,6 +22940,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [node.h:250](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L250) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_node_get_parent_node](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L250)
+
 
 <a id="method-capi_1ee5cc551640cbcc"></a>
 ## `dom_node_get_prefix`
@@ -22415,7 +22951,7 @@ Source: [node.h:250](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 | Name | LMX type | Meaning |
 |---|---|---|
 | `node` | `@struct_dom_node` | DOM tree node with a name/value, owning document and parent, child and sibling relationships. |
-| `result` | `@@dom_string` | — |
+| `result` | `@@dom_string` | Value of the DOM `prefix` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -22434,6 +22970,8 @@ document\dom\libdom\dom_node_get_prefix(input_node input_result)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [node.h:425](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L425) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_node_get_prefix](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L425)
 
 
 <a id="method-capi_f8d9980dde4276ee"></a>
@@ -22464,6 +23002,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [node.h:289](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L289) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_node_get_previous_sibling](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L289)
+
 
 <a id="method-capi_b8c3e80beea1d95b"></a>
 ## `dom_node_get_text_content`
@@ -22473,7 +23013,7 @@ Source: [node.h:289](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 | Name | LMX type | Meaning |
 |---|---|---|
 | `node` | `@struct_dom_node` | DOM tree node with a name/value, owning document and parent, child and sibling relationships. |
-| `result` | `@@dom_string` | — |
+| `result` | `@@dom_string` | Value of the DOM `text_content` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -22493,6 +23033,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [node.h:479](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L479) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_node_get_text_content](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L479)
+
 
 <a id="method-capi_0693377e376b43fe"></a>
 ## `dom_node_get_user_data`
@@ -22502,8 +23044,8 @@ Source: [node.h:479](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 | Name | LMX type | Meaning |
 |---|---|---|
 | `node` | `@const_struct_dom_node` | DOM tree node with a name/value, owning document and parent, child and sibling relationships. |
-| `key` | `@const_dom_string` | — |
-| `result` | `@@` | — |
+| `key` | `@const_dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
+| `result` | `@@` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -22521,7 +23063,9 @@ document\dom\libdom\dom_node_get_user_data(input_node input_key input_result)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [node.h:570](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L570) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
+Source: [node.h:570](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L570) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_node_get_user_data](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L570)
 
 
 <a id="method-capi_c606949e6cd29336"></a>
@@ -22552,6 +23096,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [node.h:449](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L449) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_node_has_attributes](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L449)
+
 
 <a id="method-capi_08e217eec0ca2921"></a>
 ## `dom_node_has_child_nodes`
@@ -22580,6 +23126,8 @@ document\dom\libdom\dom_node_has_child_nodes(input_node input_result)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [node.h:380](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L380) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_node_has_child_nodes](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L380)
 
 
 <a id="method-capi_38b714e2c2f613c0"></a>
@@ -22612,6 +23160,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [node.h:328](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L328) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_node_insert_before](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L328)
+
 
 <a id="method-capi_6256046e78004e45"></a>
 ## `dom_node_is_default_namespace`
@@ -22621,7 +23171,7 @@ Source: [node.h:328](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 | Name | LMX type | Meaning |
 |---|---|---|
 | `node` | `@struct_dom_node` | DOM tree node with a name/value, owning document and parent, child and sibling relationships. |
-| `namespace` | `@dom_string` | — |
+| `namespace` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 | `result` | `@native_bool` | — |
 
 **LMX result type:** `dom_exception`.
@@ -22640,7 +23190,9 @@ document\dom\libdom\dom_node_is_default_namespace(input_node input_namespace inp
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [node.h:517](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L517) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
+Source: [node.h:517](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L517) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_node_is_default_namespace](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L517)
 
 
 <a id="method-capi_9d2b6275dd0e2497"></a>
@@ -22672,6 +23224,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [node.h:537](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L537) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_node_is_equal](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L537)
+
 
 <a id="method-capi_b39dfce6d99f001d"></a>
 ## `dom_node_is_same`
@@ -22702,6 +23256,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [node.h:497](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L497) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_node_is_same](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L497)
+
 
 <a id="method-capi_2c168c97ae03f719"></a>
 ## `dom_node_is_supported`
@@ -22711,8 +23267,8 @@ Source: [node.h:497](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 | Name | LMX type | Meaning |
 |---|---|---|
 | `node` | `@struct_dom_node` | DOM tree node with a name/value, owning document and parent, child and sibling relationships. |
-| `feature` | `@dom_string` | — |
-| `version` | `@dom_string` | — |
+| `feature` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
+| `version` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 | `result` | `@native_bool` | — |
 
 **LMX result type:** `dom_exception`.
@@ -22731,7 +23287,9 @@ document\dom\libdom\dom_node_is_supported(input_node input_feature input_version
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [node.h:406](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L406) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
+Source: [node.h:406](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L406) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_node_is_supported](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L406)
 
 
 <a id="method-capi_a94184cedc083eb4"></a>
@@ -22742,8 +23300,8 @@ Source: [node.h:406](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 | Name | LMX type | Meaning |
 |---|---|---|
 | `node` | `@struct_dom_node` | DOM tree node with a name/value, owning document and parent, child and sibling relationships. |
-| `prefix` | `@dom_string` | — |
-| `result` | `@@dom_string` | — |
+| `prefix` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
+| `result` | `@@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -22761,7 +23319,9 @@ document\dom\libdom\dom_node_lookup_namespace(input_node input_prefix input_resu
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [node.h:528](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L528) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
+Source: [node.h:528](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L528) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_node_lookup_namespace](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L528)
 
 
 <a id="method-capi_1b974f96c24c5b2f"></a>
@@ -22772,8 +23332,8 @@ Source: [node.h:528](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 | Name | LMX type | Meaning |
 |---|---|---|
 | `node` | `@struct_dom_node` | DOM tree node with a name/value, owning document and parent, child and sibling relationships. |
-| `namespace` | `@dom_string` | — |
-| `result` | `@@dom_string` | — |
+| `namespace` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
+| `result` | `@@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -22791,7 +23351,9 @@ document\dom\libdom\dom_node_lookup_prefix(input_node input_namespace input_resu
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [node.h:508](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L508) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
+Source: [node.h:508](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L508) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_node_lookup_prefix](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L508)
 
 
 <a id="method-capi_2fbd6617412bfa2e"></a>
@@ -22820,6 +23382,8 @@ document\dom\libdom\dom_node_normalize(input_node)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [node.h:399](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L399) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_node_normalize](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L399)
 
 
 <a id="method-capi_823b3836420dc3d7"></a>
@@ -22851,6 +23415,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [node.h:176](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L176) · [node.h:178](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L178) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_node_ref](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L178)
+
 
 <a id="method-capi_19e327571e16c6d6"></a>
 ## `dom_node_remove_child`
@@ -22880,6 +23446,8 @@ document\dom\libdom\dom_node_remove_child(input_node input_old_child input_resul
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [node.h:356](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L356) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_node_remove_child](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L356)
 
 
 <a id="method-capi_e02c5e957c94f6c1"></a>
@@ -22912,6 +23480,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [node.h:342](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L342) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_node_replace_child](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L342)
+
 
 <a id="method-capi_88cb3652d4196b50"></a>
 ## `dom_node_set_node_value`
@@ -22921,7 +23491,7 @@ Source: [node.h:342](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 | Name | LMX type | Meaning |
 |---|---|---|
 | `node` | `@struct_dom_node` | DOM tree node with a name/value, owning document and parent, child and sibling relationships. |
-| `value` | `@dom_string` | — |
+| `value` | `@dom_string` | Value assigned to the DOM `node_value` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -22941,6 +23511,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [node.h:232](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L232) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_node_set_node_value](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L232)
+
 
 <a id="method-capi_fdd8d890e9ca551b"></a>
 ## `dom_node_set_prefix`
@@ -22950,7 +23522,7 @@ Source: [node.h:232](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 | Name | LMX type | Meaning |
 |---|---|---|
 | `node` | `@struct_dom_node` | DOM tree node with a name/value, owning document and parent, child and sibling relationships. |
-| `prefix` | `@dom_string` | — |
+| `prefix` | `@dom_string` | Value assigned to the DOM `prefix` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -22970,6 +23542,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [node.h:433](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L433) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_node_set_prefix](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L433)
+
 
 <a id="method-capi_55e6c234f11bfffb"></a>
 ## `dom_node_set_text_content`
@@ -22979,7 +23553,7 @@ Source: [node.h:433](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 | Name | LMX type | Meaning |
 |---|---|---|
 | `node` | `@struct_dom_node` | DOM tree node with a name/value, owning document and parent, child and sibling relationships. |
-| `content` | `@dom_string` | — |
+| `content` | `@dom_string` | Value assigned to the DOM `text_content` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -22999,6 +23573,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [node.h:488](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L488) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_node_set_text_content](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L488)
+
 
 <a id="method-capi_97fea49bd15a7131"></a>
 ## `dom_node_set_user_data`
@@ -23008,7 +23584,7 @@ Source: [node.h:488](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 | Name | LMX type | Meaning |
 |---|---|---|
 | `node` | `@struct_dom_node` | DOM tree node with a name/value, owning document and parent, child and sibling relationships. |
-| `key` | `@dom_string` | — |
+| `key` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 | `data` | `@` | — |
 | `handler` | `dom_user_data_handler` | — |
 | `result` | `@@` | — |
@@ -23029,7 +23605,9 @@ document\dom\libdom\dom_node_set_user_data(input_node input_key input_data input
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [node.h:558](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L558) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
+Source: [node.h:558](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L558) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_node_set_user_data](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L558)
 
 
 <a id="method-capi_ade14346b2c68f1a"></a>
@@ -23059,6 +23637,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [node.h:188](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L188) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_node_try_destroy](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L188)
+
 
 <a id="method-capi_38cef618b3afd847"></a>
 ## `dom_node_unref`
@@ -23085,6 +23665,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [node.h:195](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L195) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom: dom_node_unref](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L195)
+
 
 <a id="method-capi_b5511ea8dacd187f"></a>
 ## `dom_nodelist_get_length`
@@ -23093,8 +23675,8 @@ Source: [node.h:195](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `list` | `@struct_dom_nodelist` | — |
-| `length` | `@uint32_t` | — |
+| `list` | `@struct_dom_nodelist` | Ordered collection of DOM nodes. † |
+| `length` | `@uint32_t` | Value of the DOM `length` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -23114,7 +23696,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [nodelist.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/nodelist.h#L20)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_4acd69265d3223a8"></a>
@@ -23124,7 +23706,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `list` | `@struct_dom_nodelist` | — |
+| `list` | `@struct_dom_nodelist` | Ordered collection of DOM nodes. † |
 
 ```c
 void dom_nodelist_ref ( struct dom_nodelist * list )
@@ -23142,7 +23724,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [nodelist.h:17](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/nodelist.h#L17)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_aa536c721f5306ff"></a>
@@ -23152,7 +23734,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `list` | `@struct_dom_nodelist` | — |
+| `list` | `@struct_dom_nodelist` | Ordered collection of DOM nodes. † |
 
 ```c
 void dom_nodelist_unref ( struct dom_nodelist * list )
@@ -23170,7 +23752,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [nodelist.h:18](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/nodelist.h#L18)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_d1441c5225c1e03f"></a>
@@ -23180,7 +23762,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `@dom_string` | — |
+| `str` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 | `index` | `uint32_t` | The position of the charater |
 | `ch` | `@uint32_t` | The UCS4 character |
 
@@ -23204,7 +23786,9 @@ document\dom\libdom\dom_string_at(input_str input_index input_ch)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [string.c:486](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L486) · [string.h:81](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L81) · [string.h:84](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L84)
+Source: [string.c:486](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L486) · [string.h:81](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L81) · [string.h:84](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L84) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_faf6f2a2f9a6c60e"></a>
@@ -23236,6 +23820,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [string.c:906](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L906) · [string.h:78](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L78) · [string.h:79](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L79)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_f84968ec22e590a1"></a>
 ## `dom_string_caseless_isequal`
@@ -23266,6 +23852,8 @@ document\dom\libdom\dom_string_caseless_isequal(input_s1 input_s2)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [string.c:247](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L247) · [string.h:55](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L55) · [string.h:56](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L56)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_d6c081f872517652"></a>
@@ -23302,6 +23890,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [string.c:335](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L335) · [string.h:60](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L60) · [string.h:61](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L61)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_af30744b5e0f119f"></a>
 ## `dom_string_concat`
@@ -23336,6 +23926,8 @@ document\dom\libdom\dom_string_concat(input_s1 input_s2 input_result)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [string.c:533](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L533) · [string.h:87](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L87) · [string.h:88](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L88)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_cc2e0c17fd035f7c"></a>
@@ -23375,6 +23967,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [string.c:75](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L75) · [string.h:43](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L43) · [string.h:44](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L44)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_cdab38d0e4071443"></a>
 ## `dom_string_create_interned`
@@ -23413,6 +24007,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [string.c:123](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L123) · [string.h:46](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L46)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_e3d8eec69efbb889"></a>
 ## `dom_string_data`
@@ -23443,6 +24039,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [string.c:887](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L887) · [string.h:71](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L71) · [string.h:76](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L76)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_bc4cc39fb54a9833"></a>
 ## `dom_string_destroy`
@@ -23451,7 +24049,7 @@ Source: [string.c:887](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `@dom_string` | — |
+| `str` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 
 ```c
 void dom_string_destroy ( dom_string * str )
@@ -23469,7 +24067,9 @@ document\dom\libdom\dom_string_destroy(input_str)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [string.h:32](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L32) · [string.h:33](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L33)
+Source: [string.h:32](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L32) · [string.h:33](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L33) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_d7c906152f506317"></a>
@@ -23501,6 +24101,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [string.c:844](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L844) · [string.h:113](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L113) · [string.h:114](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L114)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_07ca2307c14f2321"></a>
 ## `dom_string_index`
@@ -23531,6 +24133,8 @@ document\dom\libdom\dom_string_index(input_str input_chr)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [string.c:384](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L384) · [string.h:63](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L63) · [string.h:64](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L64)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_113604229fad01e0"></a>
@@ -23570,6 +24174,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [string.c:647](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L647) · [string.h:95](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L95) · [string.h:96](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L96)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_95246c1e7b569256"></a>
 ## `dom_string_intern`
@@ -23603,6 +24209,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [string.c:166](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L166) · [string.h:49](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L49) · [string.h:50](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L50)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_456e4765f59dd6fd"></a>
 ## `dom_string_isequal`
@@ -23634,6 +24242,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [string.c:200](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L200) · [string.h:53](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L53) · [string.h:54](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L54)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_5d0f532024de640c"></a>
 ## `dom_string_length`
@@ -23663,6 +24273,8 @@ document\dom\libdom\dom_string_length(input_str)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [string.c:463](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L463) · [string.h:68](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L68) · [string.h:69](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L69)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_f696c731d25c8f1e"></a>
@@ -23699,6 +24311,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [string.c:300](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L300) · [string.h:58](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L58) · [string.h:59](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L59)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_00e39f5757f8ffa0"></a>
 ## `dom_string_ref`
@@ -23707,7 +24321,7 @@ Source: [string.c:300](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `@dom_string` | — |
+| `str` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 
 **LMX result type:** `@dom_string`.
 
@@ -23727,7 +24341,9 @@ document\dom\libdom\dom_string_ref(input_str)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [string.h:24](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L24) · [string.h:25](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L25)
+Source: [string.h:24](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L24) · [string.h:25](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L25) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e879e4f0e423a822"></a>
@@ -23766,6 +24382,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [string.c:741](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L741) · [string.h:100](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L100) · [string.h:101](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L101)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_2777e29a91c328b2"></a>
 ## `dom_string_rindex`
@@ -23796,6 +24414,8 @@ document\dom\libdom\dom_string_rindex(input_str input_chr)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [string.c:421](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L421) · [string.h:65](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L65) · [string.h:66](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L66)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_02a86612b8add1fc"></a>
@@ -23833,6 +24453,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [string.c:588](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L588) · [string.h:91](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L91) · [string.h:92](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L92)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_0f06760317d0337b"></a>
 ## `dom_string_tolower`
@@ -23841,7 +24463,7 @@ Source: [string.c:588](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `source` | `@dom_string` | — |
+| `source` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 | `ascii_only` | `native_bool` | Whether to only convert [a-z] to [A-Z] |
 | `lower` | `@@dom_string` | Result pointer for lowercase string.  Caller owns ref |
 
@@ -23867,7 +24489,9 @@ document\dom\libdom\dom_string_tolower(input_source input_ascii_only input_lower
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [string.c:966](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L966) · [string.h:109](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L109) · [string.h:110](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L110)
+Source: [string.c:966](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L966) · [string.h:109](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L109) · [string.h:110](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L110) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_48bd23621b97dfda"></a>
@@ -23877,7 +24501,7 @@ Source: [string.c:966](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `source` | `@dom_string` | — |
+| `source` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 | `ascii_only` | `native_bool` | Whether to only convert [a-z] to [A-Z] |
 | `upper` | `@@dom_string` | Result pointer for uppercase string.  Caller owns ref |
 
@@ -23903,7 +24527,9 @@ document\dom\libdom\dom_string_toupper(input_source input_ascii_only input_upper
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [string.c:920](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L920) · [string.h:105](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L105) · [string.h:106](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L106)
+Source: [string.c:920](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L920) · [string.h:105](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L105) · [string.h:106](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L106) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_fa4f38dd0dab1857"></a>
@@ -23913,7 +24539,7 @@ Source: [string.c:920](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `@dom_string` | — |
+| `str` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 
 ```c
 static inline void dom_string_unref ( dom_string * str )
@@ -23931,7 +24557,9 @@ document\dom\libdom\dom_string_unref(input_str)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [string.h:35](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L35) · [string.h:36](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L36)
+Source: [string.h:35](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L35) · [string.h:36](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L36) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_3f378121215aeb05"></a>
@@ -23942,7 +24570,7 @@ Source: [string.h:35](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `text` | `@struct_dom_text` | — |
-| `result` | `@native_bool` | — |
+| `result` | `@native_bool` | Value of the DOM `is_element_content_whitespace` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -23962,7 +24590,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [text.h:42](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/text.h#L42)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_7c86af1b45672283"></a>
@@ -23973,7 +24601,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `text` | `@struct_dom_text` | — |
-| `result` | `@@dom_string` | — |
+| `result` | `@@dom_string` | Value of the DOM `whole_text` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -23993,7 +24621,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [text.h:53](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/text.h#L53)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_a8d42cd875f5abd9"></a>
@@ -24004,7 +24632,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `text` | `@struct_dom_text` | — |
-| `content` | `@dom_string` | — |
+| `content` | `@dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 | `result` | `@@struct_dom_text` | — |
 
 **LMX result type:** `dom_exception`.
@@ -24023,9 +24651,9 @@ document\dom\libdom\dom_text_replace_whole_text(input_text input_content input_r
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [text.h:61](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/text.h#L61)
+Source: [text.h:61](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/text.h#L61) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_d04e245d860c7aed"></a>
@@ -24059,6 +24687,8 @@ Source: [text.h:33](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_f3345fb6d84dfe3b"></a>
 ## `dom_tokenlist_add`
@@ -24067,8 +24697,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `list` | `@struct_dom_tokenlist` | — |
-| `value` | `@struct_dom_string` | — |
+| `list` | `@struct_dom_tokenlist` | List of tokens in a DOM attribute. † |
+| `value` | `@struct_dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -24086,9 +24716,9 @@ document\dom\libdom\dom_tokenlist_add(input_list input_value)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tokenlist.h:39](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/tokenlist.h#L39)
+Source: [tokenlist.h:39](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/tokenlist.h#L39) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_3e428d7161f9f2d4"></a>
@@ -24098,8 +24728,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `list` | `@struct_dom_tokenlist` | — |
-| `value` | `@struct_dom_string` | — |
+| `list` | `@struct_dom_tokenlist` | List of tokens in a DOM attribute. † |
+| `value` | `@struct_dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 | `contains` | `@native_bool` | — |
 
 **LMX result type:** `dom_exception`.
@@ -24118,9 +24748,9 @@ document\dom\libdom\dom_tokenlist_contains(input_list input_value input_contains
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tokenlist.h:37](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/tokenlist.h#L37)
+Source: [tokenlist.h:37](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/tokenlist.h#L37) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_9686a29f5088d874"></a>
@@ -24131,8 +24761,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ele` | `@struct_dom_element` | DOM element node with its attributes, namespace-related identifiers and class list. |
-| `attr` | `@struct_dom_string` | — |
-| `list` | `@@dom_tokenlist` | — |
+| `attr` | `@struct_dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
+| `list` | `@@dom_tokenlist` | List of tokens in a DOM attribute. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -24150,7 +24780,9 @@ document\dom\libdom\dom_tokenlist_create(input_ele input_attr input_list)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tokenlist.h:21](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/tokenlist.h#L21) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
+Source: [tokenlist.h:21](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/tokenlist.h#L21) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_83bfb8584b05765b"></a>
@@ -24160,8 +24792,8 @@ Source: [tokenlist.h:21](https://github.com/netsurf-browser/libdom/blob/e4150b65
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `list` | `@struct_dom_tokenlist` | — |
-| `length` | `@uint32_t` | — |
+| `list` | `@struct_dom_tokenlist` | List of tokens in a DOM attribute. † |
+| `length` | `@uint32_t` | Value of the DOM `length` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -24181,7 +24813,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tokenlist.h:23](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/tokenlist.h#L23)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_b730f70316d7ff2d"></a>
@@ -24191,8 +24823,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `list` | `@struct_dom_tokenlist` | — |
-| `value` | `@@struct_dom_string` | — |
+| `list` | `@struct_dom_tokenlist` | List of tokens in a DOM attribute. † |
+| `value` | `@@struct_dom_string` | Value of the DOM `value` property retrieved by this operation. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -24212,7 +24844,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tokenlist.h:31](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/tokenlist.h#L31)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_530eef5206da1e52"></a>
@@ -24222,7 +24854,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `list` | `@struct_dom_tokenlist` | — |
+| `list` | `@struct_dom_tokenlist` | List of tokens in a DOM attribute. † |
 
 ```c
 void dom_tokenlist_ref ( struct dom_tokenlist * list )
@@ -24240,7 +24872,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tokenlist.h:18](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/tokenlist.h#L18)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_ac9ab0a116bb9364"></a>
@@ -24250,8 +24882,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `list` | `@struct_dom_tokenlist` | — |
-| `value` | `@struct_dom_string` | — |
+| `list` | `@struct_dom_tokenlist` | List of tokens in a DOM attribute. † |
+| `value` | `@struct_dom_string` | Reference-counted DOM character string, stored as string data or as an interned string. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -24269,9 +24901,9 @@ document\dom\libdom\dom_tokenlist_remove(input_list input_value)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tokenlist.h:41](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/tokenlist.h#L41)
+Source: [tokenlist.h:41](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/tokenlist.h#L41) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_d5388a42dd20bc23"></a>
@@ -24281,8 +24913,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `list` | `@struct_dom_tokenlist` | — |
-| `value` | `@struct_dom_string` | — |
+| `list` | `@struct_dom_tokenlist` | List of tokens in a DOM attribute. † |
+| `value` | `@struct_dom_string` | Value assigned to the DOM `value` property. † |
 
 **LMX result type:** `dom_exception`.
 
@@ -24302,7 +24934,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tokenlist.h:34](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/tokenlist.h#L34)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_14d39661644dd59e"></a>
@@ -24312,7 +24944,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `list` | `@struct_dom_tokenlist` | — |
+| `list` | `@struct_dom_tokenlist` | List of tokens in a DOM attribute. † |
 
 ```c
 void dom_tokenlist_unref ( struct dom_tokenlist * list )
@@ -24330,7 +24962,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tokenlist.h:19](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/tokenlist.h#L19)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_76fc9df448c63c6b"></a>
@@ -24363,6 +24995,8 @@ document\dom\libdom\dom_xml_parser_completed(input_parser)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [expat_xmlparser.c:598](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/xml/expat_xmlparser.c#L598) · [xmlparser.h:31](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/xml/xmlparser.h#L31) · [xmlparser.h:32](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/xml/xmlparser.h#L32)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_0540ac296697a9b0"></a>
@@ -24400,6 +25034,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [expat_xmlparser.c:466](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/xml/expat_xmlparser.c#L466) · [xmlparser.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/xml/xmlparser.h#L20) · [xmlparser.h:21](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/xml/xmlparser.h#L21)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_0b769c88be061e49"></a>
 ## `dom_xml_parser_destroy`
@@ -24427,6 +25063,8 @@ document\dom\libdom\dom_xml_parser_destroy(input_parser)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [expat_xmlparser.c:560](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/xml/expat_xmlparser.c#L560) · [xmlparser.h:24](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/xml/xmlparser.h#L24) · [xmlparser.h:25](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/xml/xmlparser.h#L25)
+
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_44c49a2d77b62056"></a>
@@ -24459,6 +25097,8 @@ document\dom\libdom\dom_xml_parser_parse_chunk(input_parser input_data input_len
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [expat_xmlparser.c:575](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/xml/expat_xmlparser.c#L575) · [xmlparser.h:27](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/xml/xmlparser.h#L27) · [xmlparser.h:28](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/xml/xmlparser.h#L28)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_8a40613bca4daeaf"></a>
@@ -24494,3 +25134,5 @@ document\dom\libdom\libdom_treewalk(input_mask input_cb input_root input_pw)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [walk.c:49](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/utils/walk.c#L49) · [walk.h:50](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/walk.h#L50) · [walk.h:59](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/walk.h#L59)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)

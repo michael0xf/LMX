@@ -48,6 +48,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_128e6e0a854da17b).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: correct_convolutional_encode](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L73)
+
 - [`code\channel\correct_convolutional_encode_len`](../../docs/core_catalog/bindings/code.lm2#L310)
 
   correct_convolutional_encode_len возвращает количество *bit* в msg_len заданного размера в *byte*. Чтобы преобразовать полученную длину в byte, сохраните результат длины по модулю 8. Если оно не равно нулю, то длина в byte равна длине/8 + 1. . Если оно равно нулю, то длина равна просто длине/8.
@@ -64,6 +66,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_7417b0b7eb49a01f).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: correct_convolutional_encode_len](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L60)
+
 - [`code\channel\correct_convolutional_sse_encode`](../../docs/core_catalog/bindings/code.lm2#L341)
 
   **Форма вызова [`correct_convolutional_sse_encode`](../../docs/core_catalog/bindings/code.lm2#L341):**
@@ -78,6 +82,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_dac08bc78825b8dd).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: correct_convolutional_sse_encode](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct-sse.h#L20)
+
 - [`code\channel\correct_convolutional_sse_encode_len`](../../docs/core_catalog/bindings/code.lm2#L369)
 
   **Форма вызова [`correct_convolutional_sse_encode_len`](../../docs/core_catalog/bindings/code.lm2#L369):**
@@ -91,6 +97,8 @@
   Источник: [correct-sse.h:18](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct-sse.h#L18)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_35a518dcb32ca340).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: correct_convolutional_sse_encode_len](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct-sse.h#L18)
 
 - [`code\channel\correct_reed_solomon_encode`](../../docs/core_catalog/bindings/code.lm2#L429)
 
@@ -108,6 +116,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_320400d09ffa620f).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: correct_reed_solomon_encode](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L217)
+
 - [`code\channel\encode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L118)
 
   **Форма вызова [`encode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L118):**
@@ -121,6 +131,8 @@
   Источник: [fec_shim.h:12](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L12)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_8dc624226f7b146c).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: encode_rs_char](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L12)
 
 - [`code\channel\parity`](../../docs/core_catalog/bindings/code.lm2#L553)
 
@@ -145,6 +157,8 @@
   Источник: [fec_shim.h:64](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L64) · [fec_shim.h:65](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L65)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_3a3fdd65c233230c).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: parity](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L65)
 
 <a id="example-capi_3a3fdd65c233230c"></a>
 ### Пример: `code\channel\parity`
@@ -209,6 +223,8 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_993620d9b9309b06).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: correct_convolutional_decode](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L99)
+
 - [`code\channel\correct_convolutional_decode_soft`](../../docs/core_catalog/bindings/code.lm2#L295)
 
   correct_convolutional_decode_soft использует данный instance conv для декодирования блока, закодированного correct_convolutional_encode, а затем модулированного/демодулированного в битовые символы 8. Эта function ожидает, что 1 сопоставлен с 255, а 0 — с 0. Стертый символ должен быть установлен на 128. Декодированное сообщение может содержать ошибки.
@@ -225,6 +241,8 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_0798ab870cb95668).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: correct_convolutional_decode_soft](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L123)
+
 - [`code\channel\correct_convolutional_sse_decode`](../../docs/core_catalog/bindings/code.lm2#L326)
 
   **Форма вызова [`correct_convolutional_sse_decode`](../../docs/core_catalog/bindings/code.lm2#L326):**
@@ -239,6 +257,8 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_62ba1c366a2693ac).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: correct_convolutional_sse_decode](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct-sse.h#L23)
+
 - [`code\channel\correct_convolutional_sse_decode_soft`](../../docs/core_catalog/bindings/code.lm2#L357)
 
   **Форма вызова [`correct_convolutional_sse_decode_soft`](../../docs/core_catalog/bindings/code.lm2#L357):**
@@ -252,6 +272,8 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
   Источник: [correct-sse.h:26](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct-sse.h#L26)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_6c101c1e93ca8fc8).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: correct_convolutional_sse_decode_soft](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct-sse.h#L26)
 
 - [`code\channel\correct_reed_solomon_decode`](../../docs/core_catalog/bindings/code.lm2#L411)
 
@@ -269,6 +291,8 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_bb61b7190aef74af).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: correct_reed_solomon_decode](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L235)
+
 - [`code\channel\correct_reed_solomon_decode_with_erasures`](../../docs/core_catalog/bindings/code.lm2#L393)
 
   correct_reed_solomon_decode_with_erasures использует instance rs для декодирования payload из блока, содержащего byte payload и четности. Кроме того, пользователь может предоставить index byte, которые предположительно повреждены. Эта информация об удалении обычно предоставляется демодулирующим или приемным устройством. Эта function может восстанавливаться с некоторыми дополнительными ошибками помимо стираний.
@@ -285,6 +309,8 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_4e1e5b57421ba93e).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: correct_reed_solomon_decode_with_erasures](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L265)
+
 - [`code\channel\decode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L198)
 
   **Форма вызова [`decode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L198):**
@@ -298,6 +324,8 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
   Источник: [fec_shim.h:13](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L13)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_5ca74bd1b5fba838).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: decode_rs_char](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L13)
 
 <a id="purpose-configuration"></a>
 ## Параметры кода и рабочая память
@@ -329,6 +357,8 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_9c69bf27d8d6e854).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: chainback_viterbi27](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L43)
+
 - [`code\channel\chainback_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L222)
 
   **Форма вызова [`chainback_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L222):**
@@ -342,6 +372,8 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
   Источник: [fec_shim.h:49](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L49)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_56e18e9879de279c).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: chainback_viterbi29](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L49)
 
 - [`code\channel\chainback_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L230)
 
@@ -357,6 +389,8 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_973feced513ef94f).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: chainback_viterbi39](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L55)
+
 - [`code\channel\chainback_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L238)
 
   **Форма вызова [`chainback_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L238):**
@@ -370,6 +404,8 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
   Источник: [fec_shim.h:61](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L61)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_33f36c148b5822b4).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: chainback_viterbi615](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L61)
 
 - [`code\channel\delete_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L496)
 
@@ -385,6 +421,8 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_6f40a0da46ff3025).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: delete_viterbi27](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L44)
+
 - [`code\channel\delete_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L501)
 
   **Форма вызова [`delete_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L501):**
@@ -398,6 +436,8 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
   Источник: [fec_shim.h:50](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L50)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_f0bd3dfb5c9cf168).
+
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: delete_viterbi29](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L50)
 
 - [`code\channel\delete_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L506)
 
@@ -413,6 +453,8 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_ed6311cb1c6231d6).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: delete_viterbi39](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L56)
+
 - [`code\channel\delete_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L511)
 
   **Форма вызова [`delete_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L511):**
@@ -426,6 +468,8 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
   Источник: [fec_shim.h:62](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L62)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_825b0d1b5f0746b8).
+
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: delete_viterbi615](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L62)
 
 - [`code\channel\update_viterbi27_blk`](../../docs/core_catalog/bindings/code.lm2#L162)
 
@@ -441,6 +485,8 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_06465746ed8393b4).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: update_viterbi27_blk](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L42)
+
 - [`code\channel\update_viterbi29_blk`](../../docs/core_catalog/bindings/code.lm2#L169)
 
   **Форма вызова [`update_viterbi29_blk`](../../docs/core_catalog/bindings/code.lm2#L169):**
@@ -454,6 +500,8 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
   Источник: [fec_shim.h:48](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L48)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_08298eab287c426a).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: update_viterbi29_blk](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L48)
 
 - [`code\channel\update_viterbi39_blk`](../../docs/core_catalog/bindings/code.lm2#L176)
 
@@ -469,6 +517,8 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_bfc2c1072983a795).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: update_viterbi39_blk](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L54)
+
 - [`code\channel\update_viterbi615_blk`](../../docs/core_catalog/bindings/code.lm2#L183)
 
   **Форма вызова [`update_viterbi615_blk`](../../docs/core_catalog/bindings/code.lm2#L183):**
@@ -482,6 +532,8 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
   Источник: [fec_shim.h:60](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L60)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_6fa3f67d6947da85).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: update_viterbi615_blk](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L60)
 
 ### Подготовка и сброс состояния
 
@@ -510,6 +562,8 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_054767d4a3f7c150).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: create_viterbi27](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L40)
+
 - [`code\channel\create_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L72)
 
   Курс 1/2, k = 9
@@ -525,6 +579,8 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
   Источник: [fec_shim.c:185](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/src/fec_shim.c#L185) · [fec_shim.h:46](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L46)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_5c6d0b1cc6364c3d).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: create_viterbi29](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L46)
 
 - [`code\channel\create_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L78)
 
@@ -542,6 +598,8 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_90329349fc535a03).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: create_viterbi39](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L52)
+
 - [`code\channel\create_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L84)
 
   Курс 1/6, k = 15
@@ -557,6 +615,8 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
   Источник: [fec_shim.c:233](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/src/fec_shim.c#L233) · [fec_shim.h:58](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L58)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_5919f728de22d7df).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: create_viterbi615](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L58)
 
 - [`code\channel\init_rs_char`](../../docs/core_catalog/bindings/code.lm2#L105)
 
@@ -574,6 +634,8 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_2368c531b6f44f28).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: init_rs_char](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L9)
+
 - [`code\channel\init_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L130)
 
   **Форма вызова [`init_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L130):**
@@ -587,6 +649,8 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
   Источник: [fec_shim.h:41](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L41)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_e62b8c064b548fa2).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: init_viterbi27](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L41)
 
 - [`code\channel\init_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L136)
 
@@ -602,6 +666,8 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_0923d6291774812a).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: init_viterbi29](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L47)
+
 - [`code\channel\init_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L142)
 
   **Форма вызова [`init_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L142):**
@@ -616,6 +682,8 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_8b8212a2a0056eef).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: init_viterbi39](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L53)
+
 - [`code\channel\init_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L148)
 
   **Форма вызова [`init_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L148):**
@@ -629,6 +697,8 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
   Источник: [fec_shim.h:59](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L59)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_2ea9799492b5ed67).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: init_viterbi615](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L59)
 
 - [`code\channel\correct_convolutional_create`](../../docs/core_catalog/bindings/code.lm2#L446)
 
@@ -646,6 +716,8 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_474805c5f9d651f6).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: correct_convolutional_create](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L44)
+
 - [`code\channel\correct_convolutional_sse_create`](../../docs/core_catalog/bindings/code.lm2#L461)
 
   SSE версии сверточного кодера/декодера libcorrect. Эти instance не следует использовать с function, отличными от sse, а instance, отличные от sse, не следует использовать с function sse.
@@ -662,6 +734,8 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_3679d2f31b1c9741).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: correct_convolutional_sse_create](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct-sse.h#L13)
+
 - [`code\channel\correct_reed_solomon_create`](../../docs/core_catalog/bindings/code.lm2#L479)
 
   correct_reed_solomon_create выделяет и инициализирует кодер/декодер для данного кода коррекции ошибок Рида-Соломона. Размер блока должен составлять 255 byte с 8-битовыми символами.
@@ -677,6 +751,8 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
   Источник: [correct.h:183](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L183) · [correct.h:198](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L198)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_97379cf98839f8c8).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: correct_reed_solomon_create](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L198)
 
 ### Завершение и освобождение
 
@@ -698,6 +774,8 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_79473fa948ada8b0).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: free_rs_char](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L11)
+
 - [`code\channel\correct_convolutional_destroy`](../../docs/core_catalog/bindings/code.lm2#L522)
 
   correct_convolutional_destroy освобождает все ресурсы, связанные с конв. Этот pointer не следует использовать для дальнейших вызовов после вызова уничтожения.
@@ -714,6 +792,8 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_b1249244e2976ccc).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: correct_convolutional_destroy](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L51)
+
 - [`code\channel\correct_convolutional_sse_destroy`](../../docs/core_catalog/bindings/code.lm2#L531)
 
   **Форма вызова [`correct_convolutional_sse_destroy`](../../docs/core_catalog/bindings/code.lm2#L531):**
@@ -727,6 +807,8 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
   Источник: [correct-sse.h:16](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct-sse.h#L16)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_055b0252dade3088).
+
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: correct_convolutional_sse_destroy](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct-sse.h#L16)
 
 - [`code\channel\correct_reed_solomon_destroy`](../../docs/core_catalog/bindings/code.lm2#L542)
 
@@ -743,5 +825,7 @@ C99Help_channel_codes_libcorrect\Examples\usage\run()
   Источник: [correct.h:270](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L270) · [correct.h:274](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L274)
 
   [Полная справка](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.ru.md#method-capi_b72530ca8e8be5f3).
+
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Корректирующий код](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9_%D0%BA%D0%BE%D0%B4) · [Репозиторий: libcorrect: correct_reed_solomon_destroy](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L274)
 
 [Все группы операторов](../operators.ru.md)

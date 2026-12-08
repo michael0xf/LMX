@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_493263fca773885a"></a>
 ## `kad_1minus`
 
@@ -13,7 +15,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@kad_node_t` | — |
+| `x` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -33,7 +35,9 @@ ml\kann\kad_1minus(input_x)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [kautodiff.h:180](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L180) · [kautodiff.h:180](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L180)
+Source: [kautodiff.h:180](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L180)
+
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_1minus](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L180)
 
 
 <a id="method-capi_80dab22db0aeaf31"></a>
@@ -43,8 +47,8 @@ Source: [kautodiff.h:180](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@kad_node_t` | — |
-| `y` | `@kad_node_t` | — |
+| `x` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
+| `y` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -66,6 +70,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kautodiff.h:147](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L147) · [kautodiff.h:148](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L148)
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_add](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L148)
+
 
 <a id="method-capi_6fc5b2ad9b567664"></a>
 ## `kad_avg`
@@ -75,7 +81,7 @@ Source: [kautodiff.h:147](https://github.com/attractivechaos/kann/blob/e260712e4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | — |
-| `x` | `@@kad_node_t` | — |
+| `x` | `@@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -97,6 +103,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kautodiff.h:187](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L187) · [kautodiff.h:188](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L188)
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_avg](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L188)
+
 
 <a id="method-capi_0d27fe4c69897794"></a>
 ## `kad_avg1d`
@@ -105,7 +113,7 @@ Source: [kautodiff.h:187](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@kad_node_t` | — |
+| `x` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 | `kernel_size` | `int` | — |
 | `stride` | `int` | — |
 | `pad` | `int` | — |
@@ -128,7 +136,9 @@ ml\kann\kad_avg1d(input_x input_kernel_size input_stride input_pad)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [kautodiff.h:169](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L169) · [kautodiff.h:169](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L169)
+Source: [kautodiff.h:169](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L169)
+
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_avg1d](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L169)
 
 
 <a id="method-capi_1f4d7d8662a7a2f8"></a>
@@ -138,8 +148,8 @@ Source: [kautodiff.h:169](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@kad_node_t` | — |
-| `y` | `@kad_node_t` | — |
+| `x` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
+| `y` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -159,7 +169,9 @@ ml\kann\kad_ce_bin(input_x input_y)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [kautodiff.h:158](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L158) · [kautodiff.h:158](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L158)
+Source: [kautodiff.h:158](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L158)
+
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_ce_bin](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L158)
 
 
 <a id="method-capi_d1db985db8c3b958"></a>
@@ -169,8 +181,8 @@ Source: [kautodiff.h:158](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@kad_node_t` | — |
-| `y` | `@kad_node_t` | — |
+| `x` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
+| `y` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -190,7 +202,9 @@ ml\kann\kad_ce_bin_neg(input_x input_y)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [kautodiff.h:159](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L159) · [kautodiff.h:159](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L159)
+Source: [kautodiff.h:159](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L159)
+
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_ce_bin_neg](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L159)
 
 
 <a id="method-capi_a3b11324a4cc9e7e"></a>
@@ -200,8 +214,8 @@ Source: [kautodiff.h:159](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@kad_node_t` | — |
-| `y` | `@kad_node_t` | — |
+| `x` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
+| `y` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -221,7 +235,9 @@ ml\kann\kad_ce_multi(input_x input_y)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [kautodiff.h:157](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L157) · [kautodiff.h:157](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L157)
+Source: [kautodiff.h:157](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L157)
+
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_ce_multi](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L157)
 
 
 <a id="method-capi_9d3550c78423a741"></a>
@@ -231,9 +247,9 @@ Source: [kautodiff.h:157](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pred` | `@kad_node_t` | — |
-| `truth` | `@kad_node_t` | — |
-| `weight` | `@kad_node_t` | — |
+| `pred` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
+| `truth` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
+| `weight` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -253,7 +269,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kautodiff.h:160](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L160)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_ce_multi_weighted](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L160)
 
 
 <a id="method-capi_aae615381212e700"></a>
@@ -264,7 +280,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | — |
-| `a` | `@@kad_node_t` | — |
+| `a` | `@@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 | `from` | `int` | — |
 
 ```c
@@ -283,7 +299,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kautodiff.h:224](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L224)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Backpropagation](https://en.wikipedia.org/wiki/Backpropagation) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_check_grad](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L224)
 
 
 <a id="method-capi_1c6ca95c37cb29f1"></a>
@@ -294,7 +310,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | — |
-| `v` | `@@kad_node_t` | — |
+| `v` | `@@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 | `batch_size` | `int` | — |
 
 **LMX result type:** `@@kad_node_t`.
@@ -315,7 +331,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kautodiff.h:140](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L140)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_clone](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L140)
 
 
 <a id="method-capi_95a3f31afcb314b8"></a>
@@ -325,8 +341,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@kad_node_t` | — |
-| `y` | `@kad_node_t` | — |
+| `x` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
+| `y` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -346,7 +362,9 @@ ml\kann\kad_cmul(input_x input_y)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [kautodiff.h:153](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L153) · [kautodiff.h:153](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L153)
+Source: [kautodiff.h:153](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L153)
+
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_cmul](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L153)
 
 
 <a id="method-capi_7e95130378a9b29c"></a>
@@ -358,7 +376,7 @@ Source: [kautodiff.h:153](https://github.com/attractivechaos/kann/blob/e260712e4
 |---|---|---|
 | `n_node` | `@int` | — |
 | `n_roots` | `int` | — |
-| `varargs` | `[]lmx` | — |
+| `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
@@ -374,7 +392,9 @@ an alternative API to above
 
 **Call form `kad_compile`:** variadic arguments require a finite typed specialization
 
-Source: [kautodiff.h:100](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L100) · [kautodiff.h:100](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L100)
+Source: [kautodiff.h:100](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L100)
+
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_compile](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L100)
 
 
 <a id="method-capi_edcf4e1e498559b6"></a>
@@ -410,6 +430,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kautodiff.c:431](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.c#L431) · [kautodiff.h:89](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L89) · [kautodiff.h:98](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L98)
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_compile_array](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L98)
+
 
 <a id="method-capi_e381295b3ef30304"></a>
 ## `kad_concat`
@@ -420,7 +442,7 @@ Source: [kautodiff.c:431](https://github.com/attractivechaos/kann/blob/e260712e4
 |---|---|---|
 | `axis` | `int` | — |
 | `n` | `int` | — |
-| `varargs` | `[]lmx` | — |
+| `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
@@ -436,7 +458,9 @@ concatenate on the axis-th dimension
 
 **Call form `kad_concat`:** variadic arguments require a finite typed specialization
 
-Source: [kautodiff.h:199](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L199) · [kautodiff.h:199](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L199)
+Source: [kautodiff.h:199](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L199)
+
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_concat](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L199)
 
 
 <a id="method-capi_4f0228f3ef56b3f1"></a>
@@ -448,7 +472,7 @@ Source: [kautodiff.h:199](https://github.com/attractivechaos/kann/blob/e260712e4
 |---|---|---|
 | `axis` | `int` | — |
 | `n` | `int` | — |
-| `p` | `@@kad_node_t` | — |
+| `p` | `@@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -468,7 +492,9 @@ ml\kann\kad_concat_array(input_axis input_n input_p)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [kautodiff.h:200](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L200) · [kautodiff.h:200](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L200)
+Source: [kautodiff.h:200](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L200)
+
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_concat_array](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L200)
 
 
 <a id="method-capi_146cd3b48f3751fd"></a>
@@ -480,7 +506,7 @@ Source: [kautodiff.h:200](https://github.com/attractivechaos/kann/blob/e260712e4
 |---|---|---|
 | `x` | `@float` | — |
 | `n_d` | `int` | — |
-| `varargs` | `[]lmx` | — |
+| `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
@@ -496,7 +522,9 @@ a constant; no gradients computed; not unrolled
 
 **Call form `kad_const`:** variadic arguments require a finite typed specialization
 
-Source: [kautodiff.h:144](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L144) · [kautodiff.h:144](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L144)
+Source: [kautodiff.h:144](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L144)
+
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_const](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L144)
 
 
 <a id="method-capi_7b3d5a05d701bded"></a>
@@ -506,8 +534,8 @@ Source: [kautodiff.h:144](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@kad_node_t` | — |
-| `w` | `@kad_node_t` | — |
+| `x` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
+| `w` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 | `stride` | `int` | — |
 | `pad` | `int` | — |
 
@@ -529,7 +557,9 @@ ml\kann\kad_conv1d(input_x input_w input_stride input_pad)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [kautodiff.h:167](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L167) · [kautodiff.h:167](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L167)
+Source: [kautodiff.h:167](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L167)
+
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_conv1d](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L167)
 
 
 <a id="method-capi_8a9b2a5916660091"></a>
@@ -539,8 +569,8 @@ Source: [kautodiff.h:167](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@kad_node_t` | — |
-| `w` | `@kad_node_t` | — |
+| `x` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
+| `w` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 | `r_stride` | `int` | — |
 | `c_stride` | `int` | — |
 | `r_pad` | `int` | — |
@@ -564,7 +594,9 @@ ml\kann\kad_conv2d(input_x input_w input_r_stride input_c_stride input_r_pad inp
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [kautodiff.h:165](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L165) · [kautodiff.h:165](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L165)
+Source: [kautodiff.h:165](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L165)
+
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_conv2d](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L165)
 
 
 <a id="method-capi_7acc2c90845727a8"></a>
@@ -575,7 +607,7 @@ Source: [kautodiff.h:165](https://github.com/attractivechaos/kann/blob/e260712e4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | — |
-| `a` | `@@kad_node_t` | — |
+| `a` | `@@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 
 ```c
 void kad_delete ( int n , kad_node_t * * a )
@@ -597,7 +629,9 @@ ml\kann\kad_delete(input_n input_a)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [kautodiff.c:496](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.c#L496) · [kautodiff.h:101](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L101) · [kautodiff.h:101](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L101)
+Source: [kautodiff.c:496](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.c#L496) · [kautodiff.h:101](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L101)
+
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_delete](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L101)
 
 
 <a id="method-capi_183edfa08931b8ec"></a>
@@ -629,6 +663,8 @@ Source: [kautodiff.h:217](https://github.com/attractivechaos/kann/blob/e260712e4
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_drand](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L217)
+
 
 <a id="method-capi_8ed8aa4bf8d2484a"></a>
 ## `kad_drand_normal`
@@ -659,6 +695,8 @@ Source: [kautodiff.h:218](https://github.com/attractivechaos/kann/blob/e260712e4
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_drand_normal](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L218)
+
 
 <a id="method-capi_8e7c0206ace0253f"></a>
 ## `kad_dropout`
@@ -667,8 +705,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@kad_node_t` | — |
-| `r` | `@kad_node_t` | — |
+| `x` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
+| `r` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -690,7 +728,9 @@ ml\kann\kad_dropout(input_x input_r)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [kautodiff.c:273](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.c#L273) · [kautodiff.h:171](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L171) · [kautodiff.h:171](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L171)
+Source: [kautodiff.c:273](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.c#L273) · [kautodiff.h:171](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L171)
+
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_dropout](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L171)
 
 
 <a id="method-capi_c064cb719c5aec17"></a>
@@ -725,6 +765,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kautodiff.h:103](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L103) · [kautodiff.h:113](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L113)
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_eval_at](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L113)
+
 
 <a id="method-capi_537e70060657cbbf"></a>
 ## `kad_eval_marked`
@@ -734,7 +776,7 @@ Source: [kautodiff.h:103](https://github.com/attractivechaos/kann/blob/e260712e4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | — |
-| `a` | `@@kad_node_t` | — |
+| `a` | `@@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 
 ```c
 void kad_eval_marked ( int n , kad_node_t * * a )
@@ -752,7 +794,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kautodiff.h:115](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L115)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_eval_marked](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L115)
 
 
 <a id="method-capi_e09e074b7201c279"></a>
@@ -762,7 +804,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@kad_node_t` | — |
+| `x` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -782,7 +824,9 @@ ml\kann\kad_exp(input_x)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [kautodiff.h:181](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L181) · [kautodiff.h:181](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L181)
+Source: [kautodiff.h:181](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L181)
+
+**Further reading:** [DevDocs: exp (related C operation)](https://devdocs.io/c/numeric/math/exp) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_exp](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L181)
 
 
 <a id="method-capi_e4fc1ecd376b769e"></a>
@@ -793,7 +837,7 @@ Source: [kautodiff.h:181](https://github.com/attractivechaos/kann/blob/e260712e4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n_d` | `int` | — |
-| `varargs` | `[]lmx` | — |
+| `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
@@ -809,7 +853,9 @@ an input/output; no gradients computed; unrolled
 
 **Call form `kad_feed`:** variadic arguments require a finite typed specialization
 
-Source: [kautodiff.h:145](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L145) · [kautodiff.h:145](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L145)
+Source: [kautodiff.h:145](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L145)
+
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_feed](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L145)
 
 
 <a id="method-capi_bf54fd4d9e028445"></a>
@@ -841,6 +887,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kautodiff.h:118](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L118) · [kautodiff.h:125](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L125)
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Backpropagation](https://en.wikipedia.org/wiki/Backpropagation) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_grad](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L125)
+
 
 <a id="method-capi_7ad113e4ebee4519"></a>
 ## `kad_len`
@@ -849,7 +897,7 @@ Source: [kautodiff.h:118](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@const_kad_node_t` | — |
+| `p` | `@const_kad_node_t` | Node in the automatic-differentiation computation graph. † |
 
 **LMX result type:** `int`.
 
@@ -869,7 +917,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kautodiff.h:239](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L239)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_len](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L239)
 
 
 <a id="method-capi_1e57c1dc4f7e1a5d"></a>
@@ -879,7 +927,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fp` | `@FILE` | — |
+| `fp` | `@FILE` | C file stream used by the operation. † |
 | `_n_node` | `@int` | — |
 
 **LMX result type:** `@@kad_node_t`.
@@ -900,7 +948,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kautodiff.h:211](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L211)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_load](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L211)
 
 
 <a id="method-capi_72358cb238599186"></a>
@@ -910,7 +958,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@kad_node_t` | — |
+| `x` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -930,7 +978,9 @@ ml\kann\kad_log(input_x)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [kautodiff.h:182](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L182) · [kautodiff.h:182](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L182)
+Source: [kautodiff.h:182](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L182)
+
+**Further reading:** [DevDocs: log (related C operation)](https://devdocs.io/c/numeric/math/log) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_log](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L182)
 
 
 <a id="method-capi_16dff0fed62da5a2"></a>
@@ -940,8 +990,8 @@ Source: [kautodiff.h:182](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@kad_node_t` | — |
-| `y` | `@kad_node_t` | — |
+| `x` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
+| `y` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -961,7 +1011,9 @@ ml\kann\kad_matmul(input_x input_y)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [kautodiff.h:152](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L152) · [kautodiff.h:152](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L152)
+Source: [kautodiff.h:152](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L152)
+
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_matmul](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L152)
 
 
 <a id="method-capi_817b4b6b9a439cb7"></a>
@@ -972,7 +1024,7 @@ Source: [kautodiff.h:152](https://github.com/attractivechaos/kann/blob/e260712e4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | — |
-| `x` | `@@kad_node_t` | — |
+| `x` | `@@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -992,7 +1044,9 @@ ml\kann\kad_max(input_n input_x)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [kautodiff.h:189](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L189) · [kautodiff.h:189](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L189)
+Source: [kautodiff.h:189](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L189)
+
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_max](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L189)
 
 
 <a id="method-capi_555b84f912adce3d"></a>
@@ -1002,7 +1056,7 @@ Source: [kautodiff.h:189](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@kad_node_t` | — |
+| `x` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 | `kernel_size` | `int` | — |
 | `stride` | `int` | — |
 | `pad` | `int` | — |
@@ -1025,7 +1079,9 @@ ml\kann\kad_max1d(input_x input_kernel_size input_stride input_pad)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [kautodiff.h:168](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L168) · [kautodiff.h:168](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L168)
+Source: [kautodiff.h:168](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L168)
+
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_max1d](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L168)
 
 
 <a id="method-capi_b7b6ab957e334eed"></a>
@@ -1035,7 +1091,7 @@ Source: [kautodiff.h:168](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@kad_node_t` | — |
+| `x` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 | `kernel_h` | `int` | — |
 | `kernel_w` | `int` | — |
 | `r_stride` | `int` | — |
@@ -1061,7 +1117,9 @@ ml\kann\kad_max2d(input_x input_kernel_h input_kernel_w input_r_stride input_c_s
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [kautodiff.h:166](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L166) · [kautodiff.h:166](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L166)
+Source: [kautodiff.h:166](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L166)
+
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_max2d](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L166)
 
 
 <a id="method-capi_397d0229a9f7e297"></a>
@@ -1071,8 +1129,8 @@ Source: [kautodiff.h:166](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@kad_node_t` | — |
-| `y` | `@kad_node_t` | — |
+| `x` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
+| `y` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -1094,6 +1152,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kautodiff.h:155](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L155) · [kautodiff.h:156](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L156)
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_mse](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L156)
+
 
 <a id="method-capi_ce1f500ab4ff820d"></a>
 ## `kad_mul`
@@ -1102,8 +1162,8 @@ Source: [kautodiff.h:155](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@kad_node_t` | — |
-| `y` | `@kad_node_t` | — |
+| `x` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
+| `y` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -1123,7 +1183,9 @@ ml\kann\kad_mul(input_x input_y)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [kautodiff.h:150](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L150) · [kautodiff.h:150](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L150)
+Source: [kautodiff.h:150](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L150)
+
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_mul](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L150)
 
 
 <a id="method-capi_b3accdba75eb3d12"></a>
@@ -1134,7 +1196,7 @@ Source: [kautodiff.h:150](https://github.com/attractivechaos/kann/blob/e260712e4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n_v` | `int` | — |
-| `v` | `@@kad_node_t` | — |
+| `v` | `@@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 
 **LMX result type:** `int`.
 
@@ -1154,7 +1216,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kautodiff.h:138](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L138)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_n_pivots](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L138)
 
 
 <a id="method-capi_dccb406a03bf0fe2"></a>
@@ -1164,9 +1226,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fp` | `@FILE` | — |
+| `fp` | `@FILE` | C file stream used by the operation. † |
 | `n` | `int` | — |
-| `v` | `@@kad_node_t` | — |
+| `v` | `@@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 
 ```c
 void kad_print_graph ( FILE * fp , int n , kad_node_t * * v )
@@ -1184,7 +1246,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kautodiff.h:223](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L223)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_print_graph](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L223)
 
 
 <a id="method-capi_54617fea29b749fb"></a>
@@ -1216,6 +1278,8 @@ Source: [kautodiff.h:216](https://github.com/attractivechaos/kann/blob/e260712e4
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_rand](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L216)
+
 
 <a id="method-capi_b47aaf864360e49c"></a>
 ## `kad_reduce_mean`
@@ -1224,7 +1288,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@kad_node_t` | — |
+| `x` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 | `axis` | `int` | — |
 
 **LMX result type:** `@kad_node_t`.
@@ -1245,7 +1309,9 @@ ml\kann\kad_reduce_mean(input_x input_axis)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [kautodiff.h:195](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L195) · [kautodiff.h:195](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L195)
+Source: [kautodiff.h:195](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L195)
+
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_reduce_mean](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L195)
 
 
 <a id="method-capi_5fdf576e49f0284d"></a>
@@ -1255,7 +1321,7 @@ Source: [kautodiff.h:195](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@kad_node_t` | — |
+| `x` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 | `axis` | `int` | — |
 
 **LMX result type:** `@kad_node_t`.
@@ -1278,6 +1344,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kautodiff.h:193](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L193) · [kautodiff.h:194](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L194)
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_reduce_sum](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L194)
+
 
 <a id="method-capi_e3ace1753ea180a3"></a>
 ## `kad_relu`
@@ -1286,7 +1354,7 @@ Source: [kautodiff.h:193](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@kad_node_t` | — |
+| `x` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -1306,7 +1374,9 @@ ml\kann\kad_relu(input_x)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [kautodiff.h:178](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L178) · [kautodiff.h:178](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L178)
+Source: [kautodiff.h:178](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L178)
+
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [Repository: kann: kad_relu](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L178)
 
 
 <a id="method-capi_4073921fff24b830"></a>
@@ -1316,7 +1386,7 @@ Source: [kautodiff.h:178](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@kad_node_t` | — |
+| `x` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 | `n_d` | `int` | — |
 | `d` | `@int` | — |
 
@@ -1338,7 +1408,9 @@ ml\kann\kad_reshape(input_x input_n_d input_d)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [kautodiff.h:201](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L201) · [kautodiff.h:201](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L201)
+Source: [kautodiff.h:201](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L201)
+
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_reshape](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L201)
 
 
 <a id="method-capi_533806aa41edf27e"></a>
@@ -1348,7 +1420,7 @@ Source: [kautodiff.h:201](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@kad_node_t` | — |
+| `x` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 | `axis` | `int` | — |
 
 **LMX result type:** `@kad_node_t`.
@@ -1369,7 +1441,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kautodiff.h:202](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L202)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_reverse](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L202)
 
 
 <a id="method-capi_7ebca89b3babe0f7"></a>
@@ -1399,6 +1471,8 @@ This operation takes no arguments. Its native build profile and documented prere
 
 Source: [kautodiff.h:213](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L213) · [kautodiff.h:214](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L214)
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_rng](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L214)
+
 
 <a id="method-capi_b54805fbdc7aaa3a"></a>
 ## `kad_sample_normal`
@@ -1407,7 +1481,7 @@ Source: [kautodiff.h:213](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@kad_node_t` | — |
+| `x` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -1427,7 +1501,9 @@ ml\kann\kad_sample_normal(input_x)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [kautodiff.h:172](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L172) · [kautodiff.h:172](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L172)
+Source: [kautodiff.h:172](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L172)
+
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_sample_normal](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L172)
 
 
 <a id="method-capi_8ca04975c53f90b0"></a>
@@ -1437,9 +1513,9 @@ Source: [kautodiff.h:172](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fp` | `@FILE` | — |
-| `n_node` | `int` | — |
-| `node` | `@@kad_node_t` | — |
+| `fp` | `@FILE` | C file stream used by the operation. † |
+| `n_node` | `int` | Number of entries in `node`. † |
+| `node` | `@@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 
 **LMX result type:** `int`.
 
@@ -1460,6 +1536,8 @@ ml\kann\kad_save(input_fp input_n_node input_node)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [kautodiff.h:209](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L209) · [kautodiff.h:210](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L210)
+
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_save](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L210)
 
 
 <a id="method-capi_f5acc2ba3448dc12"></a>
@@ -1492,6 +1570,8 @@ Source: [kautodiff.h:219](https://github.com/attractivechaos/kann/blob/e260712e4
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_saxpy](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L219)
+
 
 <a id="method-capi_9edc40f460c113ad"></a>
 ## `kad_select`
@@ -1501,7 +1581,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | — |
-| `x` | `@@kad_node_t` | — |
+| `x` | `@@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 | `which` | `int` | — |
 
 **LMX result type:** `@kad_node_t`.
@@ -1522,7 +1602,9 @@ ml\kann\kad_select(input_n input_x input_which)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [kautodiff.h:191](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L191) · [kautodiff.h:191](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L191)
+Source: [kautodiff.h:191](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L191)
+
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_select](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L191)
 
 
 <a id="method-capi_eef0bca8b0e898ae"></a>
@@ -1532,7 +1614,7 @@ Source: [kautodiff.h:191](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@kad_node_t` | — |
+| `x` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -1552,7 +1634,9 @@ ml\kann\kad_sigm(input_x)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [kautodiff.h:176](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L176) · [kautodiff.h:176](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L176)
+Source: [kautodiff.h:176](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L176)
+
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_sigm](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L176)
 
 
 <a id="method-capi_bd040247e2c7073a"></a>
@@ -1562,7 +1646,7 @@ Source: [kautodiff.h:176](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@kad_node_t` | — |
+| `x` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -1582,7 +1666,9 @@ ml\kann\kad_sin(input_x)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [kautodiff.h:183](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L183) · [kautodiff.h:183](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L183)
+Source: [kautodiff.h:183](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L183)
+
+**Further reading:** [DevDocs: sin (related C operation)](https://devdocs.io/c/numeric/math/sin) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_sin](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L183)
 
 
 <a id="method-capi_487e691987a71e0b"></a>
@@ -1593,7 +1679,7 @@ Source: [kautodiff.h:183](https://github.com/attractivechaos/kann/blob/e260712e4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | — |
-| `v` | `@kad_node_t_ptr_const` | — |
+| `v` | `@kad_node_t_ptr_const` | Node in the automatic-differentiation computation graph. † |
 
 **LMX result type:** `int`.
 
@@ -1613,7 +1699,9 @@ ml\kann\kad_size_const(input_n input_v)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [kautodiff.h:207](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L207) · [kautodiff.h:207](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L207)
+Source: [kautodiff.h:207](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L207)
+
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_size_const](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L207)
 
 
 <a id="method-capi_227a6b14a1d4413d"></a>
@@ -1624,7 +1712,7 @@ Source: [kautodiff.h:207](https://github.com/attractivechaos/kann/blob/e260712e4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | — |
-| `v` | `@kad_node_t_ptr_const` | — |
+| `v` | `@kad_node_t_ptr_const` | Node in the automatic-differentiation computation graph. † |
 
 **LMX result type:** `int`.
 
@@ -1646,6 +1734,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kautodiff.h:205](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L205) · [kautodiff.h:206](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L206)
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_size_var](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L206)
+
 
 <a id="method-capi_dd6ecbf6637bcea5"></a>
 ## `kad_slice`
@@ -1654,7 +1744,7 @@ Source: [kautodiff.h:205](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@kad_node_t` | — |
+| `x` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 | `axis` | `int` | — |
 | `start` | `int` | — |
 | `end` | `int` | — |
@@ -1681,6 +1771,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kautodiff.c:291](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.c#L291) · [kautodiff.h:197](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L197) · [kautodiff.h:198](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L198)
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_slice](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L198)
+
 
 <a id="method-capi_fb101f6e5bfe5032"></a>
 ## `kad_softmax`
@@ -1689,7 +1781,7 @@ Source: [kautodiff.c:291](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@kad_node_t` | — |
+| `x` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -1709,7 +1801,9 @@ ml\kann\kad_softmax(input_x)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [kautodiff.h:179](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L179) · [kautodiff.h:179](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L179)
+Source: [kautodiff.h:179](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L179)
+
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Softmax function](https://en.wikipedia.org/wiki/Softmax_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_softmax](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L179)
 
 
 <a id="method-capi_9124310967e14942"></a>
@@ -1719,7 +1813,7 @@ Source: [kautodiff.h:179](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@kad_node_t` | — |
+| `x` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -1741,6 +1835,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kautodiff.h:174](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L174) · [kautodiff.h:175](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L175)
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_square](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L175)
+
 
 <a id="method-capi_851fa6042ed5b2f6"></a>
 ## `kad_srand`
@@ -1750,7 +1846,7 @@ Source: [kautodiff.h:174](https://github.com/attractivechaos/kann/blob/e260712e4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `d` | `@` | — |
-| `seed` | `uint64_t` | — |
+| `seed` | `uint64_t` | Seed used to initialize the pseudorandom-number state. † |
 
 ```c
 void kad_srand ( void * d , uint64_t seed )
@@ -1768,7 +1864,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kautodiff.h:215](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L215)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_srand](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L215)
 
 
 <a id="method-capi_d2bdf71a24b82150"></a>
@@ -1779,7 +1875,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | — |
-| `x` | `@@kad_node_t` | — |
+| `x` | `@@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -1799,7 +1895,9 @@ ml\kann\kad_stack(input_n input_x)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [kautodiff.h:190](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L190) · [kautodiff.h:190](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L190)
+Source: [kautodiff.h:190](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L190)
+
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_stack](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L190)
 
 
 <a id="method-capi_6b5aa5f227feafa6"></a>
@@ -1809,7 +1907,7 @@ Source: [kautodiff.h:190](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@kad_node_t` | — |
+| `x` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -1829,7 +1927,9 @@ ml\kann\kad_stdnorm(input_x)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [kautodiff.h:185](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L185) · [kautodiff.h:185](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L185)
+Source: [kautodiff.h:185](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L185)
+
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_stdnorm](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L185)
 
 
 <a id="method-capi_1bba56aa1b23597c"></a>
@@ -1839,8 +1939,8 @@ Source: [kautodiff.h:185](https://github.com/attractivechaos/kann/blob/e260712e4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@kad_node_t` | — |
-| `y` | `@kad_node_t` | — |
+| `x` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
+| `y` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -1860,7 +1960,9 @@ ml\kann\kad_sub(input_x input_y)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [kautodiff.h:149](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L149) · [kautodiff.h:149](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L149)
+Source: [kautodiff.h:149](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L149)
+
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_sub](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L149)
 
 
 <a id="method-capi_d11d46cdc06bf60e"></a>
@@ -1871,7 +1973,7 @@ Source: [kautodiff.h:149](https://github.com/attractivechaos/kann/blob/e260712e4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | — |
-| `p` | `@@kad_node_t` | — |
+| `p` | `@@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -1891,7 +1993,9 @@ ml\kann\kad_switch(input_n input_p)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [kautodiff.h:203](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L203) · [kautodiff.h:203](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L203)
+Source: [kautodiff.h:203](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L203)
+
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_switch](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L203)
 
 
 <a id="method-capi_bbe56b2d98652970"></a>
@@ -1902,7 +2006,7 @@ Source: [kautodiff.h:203](https://github.com/attractivechaos/kann/blob/e260712e4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | — |
-| `v` | `@@kad_node_t` | — |
+| `v` | `@@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 | `batch_size` | `int` | — |
 
 **LMX result type:** `int`.
@@ -1923,7 +2027,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kautodiff.h:116](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L116)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_sync_dim](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L116)
 
 
 <a id="method-capi_93e5cb805bbdc6a6"></a>
@@ -1933,7 +2037,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@kad_node_t` | — |
+| `x` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -1953,7 +2057,9 @@ ml\kann\kad_tanh(input_x)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [kautodiff.h:177](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L177) · [kautodiff.h:177](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L177)
+Source: [kautodiff.h:177](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L177)
+
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_tanh](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L177)
 
 
 <a id="method-capi_19befc21ee3d9778"></a>
@@ -1984,6 +2090,8 @@ ml\kann\kad_trap_fe()
 This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 Source: [kautodiff.c:2358](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.c#L2358) · [kautodiff.h:221](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L221) · [kautodiff.h:222](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L222)
+
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_trap_fe](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L222)
 
 
 <a id="method-capi_d66a0ee11268cb80"></a>
@@ -2018,6 +2126,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kautodiff.h:127](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L127) · [kautodiff.h:137](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L137)
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_unroll](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L137)
+
 
 <a id="method-capi_4955583869d30c7f"></a>
 ## `kad_var`
@@ -2029,7 +2139,7 @@ Source: [kautodiff.h:127](https://github.com/attractivechaos/kann/blob/e260712e4
 | `x` | `@float` | — |
 | `g` | `@float` | — |
 | `n_d` | `int` | — |
-| `varargs` | `[]lmx` | — |
+| `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
@@ -2046,6 +2156,8 @@ define a variable, a constant or a feed (placeholder in TensorFlow)
 **Call form `kad_var`:** variadic arguments require a finite typed specialization
 
 Source: [kautodiff.h:142](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L142) · [kautodiff.h:143](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L143)
+
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_var](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L143)
 
 
 <a id="method-capi_08c8ddbefc4d01b5"></a>
@@ -2085,6 +2197,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kann.c:795](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.c#L795) · [kann.h:190](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L190) · [kann.h:201](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L201)
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_RMSprop](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L201)
+
 
 <a id="method-capi_b195ba9b508e75b0"></a>
 ## `kann_apply1`
@@ -2093,7 +2207,7 @@ Source: [kann.c:795](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@kann_t` | — |
+| `a` | `@kann_t` | Neural-network model managed by KANN. † |
 | `x` | `@float` | — |
 
 **LMX result type:** `const_float_ptr`.
@@ -2114,7 +2228,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kann.h:237](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L237)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_apply1](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L237)
 
 
 <a id="method-capi_e213f6a3d82e06a9"></a>
@@ -2124,7 +2238,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@kann_t` | — |
+| `a` | `@kann_t` | Neural-network model managed by KANN. † |
 | `x` | `@float` | — |
 | `ext_flag` | `int` | — |
 | `ext_label` | `int` | — |
@@ -2147,7 +2261,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kann.h:236](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L236)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_apply1_to](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L236)
 
 
 <a id="method-capi_20ff420784bebd54"></a>
@@ -2157,7 +2271,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `@const_kann_t` | — |
+| `ann` | `@const_kann_t` | Neural-network model managed by KANN. † |
 | `base` | `@int` | — |
 
 **LMX result type:** `int`.
@@ -2178,7 +2292,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kann.h:137](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L137)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_class_error](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L137)
 
 
 <a id="method-capi_8fb2804d47c5dcac"></a>
@@ -2188,7 +2302,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@kann_t` | — |
+| `a` | `@kann_t` | Neural-network model managed by KANN. † |
 | `batch_size` | `int` | — |
 
 **LMX result type:** `@kann_t`.
@@ -2209,7 +2323,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kann.h:95](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L95)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_clone](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L95)
 
 
 <a id="method-capi_82c432d9de452161"></a>
@@ -2244,6 +2358,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kann.h:139](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L139) · [kann.h:149](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L149)
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_copy_mt](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L149)
+
 
 <a id="method-capi_1fe190d17f88d382"></a>
 ## `kann_cost`
@@ -2276,6 +2392,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kann.h:124](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L124) · [kann.h:133](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L133)
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_cost](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L133)
+
 
 <a id="method-capi_bff9290feda377d8"></a>
 ## `kann_cost_fnn1`
@@ -2284,7 +2402,7 @@ Source: [kann.h:124](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@kann_t` | — |
+| `a` | `@kann_t` | Neural-network model managed by KANN. † |
 | `n` | `int` | — |
 | `x` | `@@float` | — |
 | `y` | `@@float` | — |
@@ -2307,7 +2425,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kann.h:235](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L235)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_cost_fnn1](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L235)
 
 
 <a id="method-capi_95ad82ede1496f22"></a>
@@ -2336,6 +2454,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [kann_data.h:16](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann_extra/kann_data.h#L16)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_data_free](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann_extra/kann_data.h#L16)
 
 
 <a id="method-capi_415712e1bf7c85a7"></a>
@@ -2367,6 +2487,8 @@ Source: [kann_data.h:15](https://github.com/attractivechaos/kann/blob/e260712e41
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_data_read](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann_extra/kann_data.h#L15)
+
 
 <a id="method-capi_7b2e99f701e84da9"></a>
 ## `kann_delete`
@@ -2375,7 +2497,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@kann_t` | — |
+| `a` | `@kann_t` | Neural-network model managed by KANN. † |
 
 ```c
 void kann_delete ( kann_t * a )
@@ -2393,7 +2515,9 @@ ml\kann\kann_delete(input_a)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [kann.h:96](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L96) · [kann.h:96](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L96)
+Source: [kann.h:96](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L96)
+
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_delete](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L96)
 
 
 <a id="method-capi_60df097b606fae6b"></a>
@@ -2403,7 +2527,7 @@ Source: [kann.h:96](https://github.com/attractivechaos/kann/blob/e260712e414e1fa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@kann_t` | — |
+| `a` | `@kann_t` | Neural-network model managed by KANN. † |
 
 ```c
 void kann_delete_unrolled ( kann_t * a )
@@ -2421,7 +2545,9 @@ ml\kann\kann_delete_unrolled(input_a)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [kann.h:97](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L97) · [kann.h:97](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L97)
+Source: [kann.h:97](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L97)
+
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_delete_unrolled](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L97)
 
 
 <a id="method-capi_fefcdd6be914f756"></a>
@@ -2431,7 +2557,7 @@ Source: [kann.h:97](https://github.com/attractivechaos/kann/blob/e260712e414e1fa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@kann_t` | — |
+| `a` | `@kann_t` | Neural-network model managed by KANN. † |
 | `ext_flag` | `uint32_t` | — |
 | `ext_label` | `int` | — |
 
@@ -2453,7 +2579,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kann.h:135](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L135)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_eval](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L135)
 
 
 <a id="method-capi_56a585a92fab5895"></a>
@@ -2463,7 +2589,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@kann_t` | — |
+| `a` | `@kann_t` | Neural-network model managed by KANN. † |
 
 **LMX result type:** `int`.
 
@@ -2483,7 +2609,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kann.h:136](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L136)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_eval_out](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L136)
 
 
 <a id="method-capi_643c4425eaf59884"></a>
@@ -2518,6 +2644,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kann.h:112](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L112) · [kann.h:122](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L122)
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_feed_bind](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L122)
+
 
 <a id="method-capi_52b5d97be6564da2"></a>
 ## `kann_feed_dim`
@@ -2549,6 +2677,8 @@ ml\kann\kann_feed_dim(input_a input_ext_flag input_ext_label)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [kann.h:162](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L162) · [kann.h:171](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L171)
+
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_feed_dim](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L171)
 
 
 <a id="method-capi_983d53368a84e5ba"></a>
@@ -2582,6 +2712,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kann.h:151](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L151) · [kann.h:160](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L160)
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_find](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L160)
+
 
 <a id="method-capi_bbe4ad8e3bc846f9"></a>
 ## `kann_grad_clip`
@@ -2614,6 +2746,8 @@ Source: [kann.h:204](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Backpropagation](https://en.wikipedia.org/wiki/Backpropagation) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_grad_clip](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L204)
+
 
 <a id="method-capi_ebe1036791aff840"></a>
 ## `kann_layer_conv1d`
@@ -2622,7 +2756,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `in` | `@kad_node_t` | — |
+| `in` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 | `n_flt` | `int` | — |
 | `k_size` | `int` | — |
 | `stride` | `int` | — |
@@ -2646,7 +2780,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kann.h:215](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L215)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_layer_conv1d](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L215)
 
 
 <a id="method-capi_7d31f94c2ec246a4"></a>
@@ -2656,7 +2790,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `in` | `@kad_node_t` | — |
+| `in` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 | `n_flt` | `int` | — |
 | `k_rows` | `int` | — |
 | `k_cols` | `int` | — |
@@ -2683,7 +2817,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kann.h:214](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L214)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_layer_conv2d](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L214)
 
 
 <a id="method-capi_b375eb2557b3da84"></a>
@@ -2693,7 +2827,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@kad_node_t` | — |
+| `t` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 | `n_out` | `int` | — |
 | `cost_type` | `int` | — |
 
@@ -2715,7 +2849,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kann.h:216](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L216)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_layer_cost](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L216)
 
 
 <a id="method-capi_5937fef36b75437e"></a>
@@ -2725,7 +2859,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `in` | `@kad_node_t` | — |
+| `in` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 | `n1` | `int` | — |
 
 **LMX result type:** `@kad_node_t`.
@@ -2746,7 +2880,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kann.h:208](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L208)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_layer_dense](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L208)
 
 
 <a id="method-capi_f1ef295ef8008cfc"></a>
@@ -2758,7 +2892,7 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `offset` | `@int` | — |
 | `par` | `@kad_node_p` | — |
-| `in` | `@kad_node_t` | — |
+| `in` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 | `n1` | `int` | — |
 
 **LMX result type:** `@kad_node_t`.
@@ -2779,7 +2913,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kann.h:226](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L226)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_layer_dense2](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L226)
 
 
 <a id="method-capi_9fa3884abd5fdc76"></a>
@@ -2789,7 +2923,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@kad_node_t` | — |
+| `t` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 | `r` | `float` | — |
 
 **LMX result type:** `@kad_node_t`.
@@ -2810,7 +2944,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kann.h:209](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L209)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_layer_dropout](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L209)
 
 
 <a id="method-capi_d785943dd9d0e262"></a>
@@ -2822,7 +2956,7 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `offset` | `@int` | — |
 | `par` | `@kad_node_p` | — |
-| `t` | `@kad_node_t` | — |
+| `t` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 | `r` | `float` | — |
 
 **LMX result type:** `@kad_node_t`.
@@ -2843,7 +2977,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kann.h:227](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L227)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_layer_dropout2](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L227)
 
 
 <a id="method-capi_ddaf17ea1b0d3ae3"></a>
@@ -2853,7 +2987,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `in` | `@kad_node_t` | — |
+| `in` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 | `n1` | `int` | — |
 | `rnn_flag` | `int` | — |
 
@@ -2875,7 +3009,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kann.h:213](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L213)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_layer_gru](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L213)
 
 
 <a id="method-capi_cd5a75817eead49e"></a>
@@ -2886,9 +3020,9 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `offset` | `@int` | — |
-| `par` | `@@kad_node_t` | — |
-| `in` | `@kad_node_t` | — |
-| `h0` | `@kad_node_t` | — |
+| `par` | `@@kad_node_t` | Node in the automatic-differentiation computation graph. † |
+| `in` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
+| `h0` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 | `rnn_flag` | `int` | — |
 
 **LMX result type:** `@kad_node_t`.
@@ -2909,7 +3043,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kann.h:230](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L230)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_layer_gru2](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L230)
 
 
 <a id="method-capi_3b7ed1a0529eb21b"></a>
@@ -2941,6 +3075,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kann.h:206](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L206) · [kann.h:207](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L207)
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_layer_input](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L207)
+
 
 <a id="method-capi_51ca3601f1e5b66a"></a>
 ## `kann_layer_layernorm`
@@ -2949,7 +3085,7 @@ Source: [kann.h:206](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `in` | `@kad_node_t` | — |
+| `in` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -2969,7 +3105,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kann.h:210](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L210)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_layer_layernorm](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L210)
 
 
 <a id="method-capi_a2070c4394c638ea"></a>
@@ -2980,8 +3116,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `offset` | `@int` | — |
-| `par` | `@@kad_node_t` | — |
-| `in` | `@kad_node_t` | — |
+| `par` | `@@kad_node_t` | Node in the automatic-differentiation computation graph. † |
+| `in` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 
 **LMX result type:** `@kad_node_t`.
 
@@ -3001,7 +3137,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kann.h:228](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L228)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_layer_layernorm2](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L228)
 
 
 <a id="method-capi_84523910109e65c8"></a>
@@ -3011,7 +3147,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `in` | `@kad_node_t` | — |
+| `in` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 | `n1` | `int` | — |
 | `rnn_flag` | `int` | — |
 
@@ -3033,7 +3169,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kann.h:212](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L212)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Long short-term memory](https://en.wikipedia.org/wiki/Long_short-term_memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_layer_lstm](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L212)
 
 
 <a id="method-capi_e9efbc4031a6bc95"></a>
@@ -3043,7 +3179,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `in` | `@kad_node_t` | — |
+| `in` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 | `n1` | `int` | — |
 | `rnn_flag` | `int` | — |
 
@@ -3065,7 +3201,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kann.h:211](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L211)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_layer_rnn](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L211)
 
 
 <a id="method-capi_1b39da2d0e0285b7"></a>
@@ -3076,9 +3212,9 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `offset` | `@int` | — |
-| `par` | `@@kad_node_t` | — |
-| `in` | `@kad_node_t` | — |
-| `h0` | `@kad_node_t` | — |
+| `par` | `@@kad_node_t` | Node in the automatic-differentiation computation graph. † |
+| `in` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
+| `h0` | `@kad_node_t` | Node in the automatic-differentiation computation graph. † |
 | `rnn_flag` | `int` | — |
 
 **LMX result type:** `@kad_node_t`.
@@ -3099,7 +3235,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kann.h:229](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L229)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_layer_rnn2](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L229)
 
 
 <a id="method-capi_5d66343a2574c3a1"></a>
@@ -3131,6 +3267,8 @@ Source: [kann.h:243](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_load](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L243)
+
 
 <a id="method-capi_faf96c02ae22a93f"></a>
 ## `kann_load_fp`
@@ -3139,7 +3277,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fp` | `@FILE` | — |
+| `fp` | `@FILE` | C file stream used by the operation. † |
 
 **LMX result type:** `@kann_t`.
 
@@ -3159,7 +3297,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kann.h:242](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L242)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_load_fp](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L242)
 
 
 <a id="method-capi_1745e1d1b7d64741"></a>
@@ -3195,6 +3333,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kann.h:99](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L99) · [kann.h:110](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L110)
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_mt](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L110)
+
 
 <a id="method-capi_bc4f64cd69969f61"></a>
 ## `kann_new`
@@ -3205,7 +3345,7 @@ Source: [kann.h:99](https://github.com/attractivechaos/kann/blob/e260712e414e1fa
 |---|---|---|
 | `cost` | `@kad_node_t` | cost node (must be a scalar, i.e. cost->n_d==0) |
 | `n_rest` | `int` | number of other nodes without predecessors |
-| `varargs` | `[]lmx` | — |
+| `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
@@ -3228,6 +3368,8 @@ primary cost node.
 **Call form `kann_new`:** variadic arguments require a finite typed specialization
 
 Source: [kann.h:69](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L69) · [kann.h:82](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L82)
+
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_new](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L82)
 
 
 <a id="method-capi_7c10c6d99eb153dc"></a>
@@ -3259,6 +3401,8 @@ Source: [kann.h:221](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_new_bias](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L221)
+
 
 <a id="method-capi_8698b6649c673b7d"></a>
 ## `kann_new_leaf`
@@ -3270,7 +3414,7 @@ The retained source has no individual prose comment for this declaration. The si
 | `flag` | `uint8_t` | — |
 | `x0_01` | `float` | — |
 | `n_d` | `int` | — |
-| `varargs` | `[]lmx` | — |
+| `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
@@ -3286,7 +3430,9 @@ flag can be KAD_CONST or KAD_VAR
 
 **Call form `kann_new_leaf`:** variadic arguments require a finite typed specialization
 
-Source: [kann.h:218](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L218) · [kann.h:218](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L218)
+Source: [kann.h:218](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L218)
+
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_new_leaf](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L218)
 
 
 <a id="method-capi_bd684aa8ac206336"></a>
@@ -3301,7 +3447,7 @@ Source: [kann.h:218](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 | `flag` | `uint8_t` | — |
 | `x0_01` | `float` | — |
 | `n_d` | `int` | — |
-| `varargs` | `[]lmx` | — |
+| `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
@@ -3317,7 +3463,7 @@ kad_node_t * kann_new_leaf2 ( int * offset , kad_node_p * par , uint8_t flag , f
 
 Source: [kann.h:225](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L225)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_new_leaf2](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L225)
 
 
 <a id="method-capi_2d3c75130d9276bc"></a>
@@ -3350,6 +3496,8 @@ Source: [kann.h:219](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_new_scalar](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L219)
+
 
 <a id="method-capi_14cc94c50803edbc"></a>
 ## `kann_new_weight`
@@ -3380,6 +3528,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [kann.h:220](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L220)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_new_weight](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L220)
 
 
 <a id="method-capi_871b7681e5076004"></a>
@@ -3412,6 +3562,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [kann.h:223](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L223)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_new_weight_conv1d](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L223)
 
 
 <a id="method-capi_cfa57dfb5e831ff7"></a>
@@ -3446,6 +3598,8 @@ Source: [kann.h:222](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_new_weight_conv2d](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L222)
+
 
 <a id="method-capi_9a5589fb03d23b7d"></a>
 ## `kann_rnn_end`
@@ -3454,7 +3608,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@kann_t` | — |
+| `a` | `@kann_t` | Neural-network model managed by KANN. † |
 
 ```c
 void kann_rnn_end ( kann_t * a )
@@ -3472,7 +3626,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kann.h:180](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L180)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_rnn_end](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L180)
 
 
 <a id="method-capi_93e9f7f09fae7151"></a>
@@ -3502,6 +3656,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kann.h:173](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L173) · [kann.h:178](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L178)
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_rnn_start](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L178)
+
 
 <a id="method-capi_a1e473139a105e9e"></a>
 ## `kann_save`
@@ -3511,7 +3667,7 @@ Source: [kann.h:173](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `fn` | `const_char_ptr` | — |
-| `ann` | `@kann_t` | — |
+| `ann` | `@kann_t` | Neural-network model managed by KANN. † |
 
 ```c
 void kann_save ( const char * fn , kann_t * ann )
@@ -3529,7 +3685,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kann.h:241](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L241)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_save](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L241)
 
 
 <a id="method-capi_e91d8b60c0874fc6"></a>
@@ -3539,8 +3695,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fp` | `@FILE` | — |
-| `ann` | `@kann_t` | — |
+| `fp` | `@FILE` | C file stream used by the operation. † |
+| `ann` | `@kann_t` | Neural-network model managed by KANN. † |
 
 ```c
 void kann_save_fp ( FILE * fp , kann_t * ann )
@@ -3563,6 +3719,8 @@ ml\kann\kann_save_fp(input_fp input_ann)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [kann.c:473](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.c#L473) · [kann.h:239](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L239) · [kann.h:240](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L240)
+
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_save_fp](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L240)
 
 
 <a id="method-capi_3889aab2e4cf754a"></a>
@@ -3593,6 +3751,8 @@ Source: [kann.h:203](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_shuffle](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L203)
+
 
 <a id="method-capi_13efd091c3c24235"></a>
 ## `kann_switch`
@@ -3622,6 +3782,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kann.h:182](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L182) · [kann.h:188](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L188)
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_switch](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L188)
+
 
 <a id="method-capi_a12f82b2fd77319c"></a>
 ## `kann_train_fnn1`
@@ -3630,7 +3792,7 @@ Source: [kann.h:182](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `@kann_t` | — |
+| `ann` | `@kann_t` | Neural-network model managed by KANN. † |
 | `lr` | `float` | — |
 | `mini_size` | `int` | — |
 | `max_epoch` | `int` | — |
@@ -3658,7 +3820,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kann.h:234](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L234)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Backpropagation](https://en.wikipedia.org/wiki/Backpropagation) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_train_fnn1](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L234)
 
 
 <a id="method-capi_768441b83edb91f6"></a>
@@ -3668,7 +3830,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `@kann_t` | — |
+| `ann` | `@kann_t` | Neural-network model managed by KANN. † |
 | `lr` | `float` | — |
 | `mini_size` | `int` | — |
 | `max_epoch` | `int` | — |
@@ -3703,6 +3865,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kann.c:850](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.c#L850) · [kann.h:232](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L232) · [kann.h:233](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L233)
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Backpropagation](https://en.wikipedia.org/wiki/Backpropagation) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_train_fnn1b](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L233)
+
 
 <a id="method-capi_2d2a5a75d2d58227"></a>
 ## `kann_unroll`
@@ -3712,7 +3876,7 @@ Source: [kann.c:850](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@kann_t` | network |
-| `varargs` | `[]lmx` | — |
+| `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
@@ -3730,6 +3894,8 @@ Unroll an RNN
 
 Source: [kann.h:84](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L84) · [kann.h:92](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L92)
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_unroll](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L92)
+
 
 <a id="method-capi_80de6ae90386b4fc"></a>
 ## `kann_unroll_array`
@@ -3738,7 +3904,7 @@ Source: [kann.h:84](https://github.com/attractivechaos/kann/blob/e260712e414e1fa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@kann_t` | — |
+| `a` | `@kann_t` | Neural-network model managed by KANN. † |
 | `len` | `@int` | — |
 
 **LMX result type:** `@kann_t`.
@@ -3759,4 +3925,4 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [kann.h:94](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L94)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_unroll_array](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L94)

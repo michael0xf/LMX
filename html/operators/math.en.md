@@ -121,6 +121,8 @@ SqrtExampleClient:
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_e6aa6da07e327a33).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 <a id="purpose-comparison"></a>
 ## Comparison and number classification
 
@@ -150,6 +152,8 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ed9461aaa7f3b238).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_copysign](https://wiki.libsdl.org/SDL3/SDL_copysign) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\copysignf`](../../docs/core_catalog/bindings/math.lm2#L38158)
 
   Copy the sign of one floating-point value to another.
@@ -169,6 +173,8 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1034248652ff335d).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_copysignf](https://wiki.libsdl.org/SDL3/SDL_copysignf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\isinf`](../../docs/core_catalog/bindings/math.lm2#L37945)
 
   Return whether the value is infinity.
@@ -186,6 +192,8 @@ Comparison establishes the order of values; classification checks properties suc
   Source: [SDL_stdinc.h:5195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5195) · [SDL_stdinc.h:5207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5207)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_afb5d42bf1013bce).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_isinf](https://wiki.libsdl.org/SDL3/SDL_isinf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`math\isinff`](../../docs/core_catalog/bindings/math.lm2#L38127)
 
@@ -205,6 +213,8 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ac31f8a0580bfdb9).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_isinff](https://wiki.libsdl.org/SDL3/SDL_isinff) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\isnan`](../../docs/core_catalog/bindings/math.lm2#L37952)
 
   Return whether the value is NaN.
@@ -222,6 +232,8 @@ Comparison establishes the order of values; classification checks properties suc
   Source: [SDL_stdinc.h:5223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5223) · [SDL_stdinc.h:5235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5235)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_44585ec9065a82ba).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_isnan](https://wiki.libsdl.org/SDL3/SDL_isnan) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`math\isnanf`](../../docs/core_catalog/bindings/math.lm2#L38134)
 
@@ -241,6 +253,8 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_436f4a655c5e9282).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_isnanf](https://wiki.libsdl.org/SDL3/SDL_isnanf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\isfinite`](../../docs/core_catalog/bindings/math.lm2#L487)
 
   **Call shape [`lmx_cephes_isfinite`](../../docs/core_catalog/bindings/math.lm2#L487):**
@@ -254,6 +268,8 @@ Comparison establishes the order of values; classification checks properties suc
   Source: [lmx_cephes.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L91)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_df723c3806466f09).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\cephes\isnan`](../../docs/core_catalog/bindings/math.lm2#L492)
 
@@ -269,6 +285,8 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_fb1d2f31c3d08586).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\signbit`](../../docs/core_catalog/bindings/math.lm2#L497)
 
   **Call shape [`lmx_cephes_signbit`](../../docs/core_catalog/bindings/math.lm2#L497):**
@@ -282,6 +300,8 @@ Comparison establishes the order of values; classification checks properties suc
   Source: [lmx_cephes.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L129)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_48b8519ef3f82eda).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 <a id="purpose-arithmetic"></a>
 ## Arithmetic
@@ -311,6 +331,8 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5fb4d4a0b7cbe300).
 
+  **Further reading:** [DevDocs: abs (related C operation)](https://devdocs.io/c/numeric/math/abs) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_abs](https://wiki.libsdl.org/SDL3/SDL_abs) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\fabs`](../../docs/core_catalog/bindings/math.lm2#L37878)
 
   Compute the absolute value of `x`
@@ -328,6 +350,8 @@ Comparison establishes the order of values; classification checks properties suc
   Source: [SDL_stdinc.h:4979](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4979) · [SDL_stdinc.h:4998](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4998)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e6199f465e4bc162).
+
+  **Further reading:** [DevDocs: fabs (related C operation)](https://devdocs.io/c/numeric/math/fabs) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_fabs](https://wiki.libsdl.org/SDL3/SDL_fabs) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`math\fabsf`](../../docs/core_catalog/bindings/math.lm2#L38060)
 
@@ -347,6 +371,8 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_db8f72160ab1d118).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_fabsf](https://wiki.libsdl.org/SDL3/SDL_fabsf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\fmod`](../../docs/core_catalog/bindings/math.lm2#L37984)
 
   Return the floating-point remainder of `x / y`
@@ -364,6 +390,8 @@ Comparison establishes the order of values; classification checks properties suc
   Source: [SDL_stdinc.h:5135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5135) · [SDL_stdinc.h:5163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5163)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_611bc1b2246ea11b).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_fmod](https://wiki.libsdl.org/SDL3/SDL_fmod) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`math\fmodf`](../../docs/core_catalog/bindings/math.lm2#L38166)
 
@@ -383,6 +411,8 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_967f83e3c689939f).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_fmodf](https://wiki.libsdl.org/SDL3/SDL_fmodf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\modf`](../../docs/core_catalog/bindings/math.lm2#L38228)
 
   Split `x` into integer and fractional parts
@@ -400,6 +430,8 @@ Comparison establishes the order of values; classification checks properties suc
   Source: [SDL_stdinc.h:5370](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5370) · [SDL_stdinc.h:5388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5388)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8e8bcaf8eb46d4bb).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_modf](https://wiki.libsdl.org/SDL3/SDL_modf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`math\modff`](../../docs/core_catalog/bindings/math.lm2#L38256)
 
@@ -419,6 +451,8 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_261d3eec35aceebd).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_modff](https://wiki.libsdl.org/SDL3/SDL_modff) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\cephes\fabs`](../../docs/core_catalog/bindings/math.lm2#L338)
 
   **Call shape [`lmx_cephes_fabs`](../../docs/core_catalog/bindings/math.lm2#L338):**
@@ -432,6 +466,8 @@ Comparison establishes the order of values; classification checks properties suc
   Source: [lmx_cephes.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L69)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_2603c5b1ed9f2fc2).
+
+  **Further reading:** [DevDocs: fabs (related C operation)](https://devdocs.io/c/numeric/math/fabs) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\incbet`](../../docs/core_catalog/bindings/math.lm2#L59)
 
@@ -447,6 +483,8 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_be93f7badc87f7dd).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\incbi`](../../docs/core_catalog/bindings/math.lm2#L72)
 
   **Call shape [`lmx_cephes_incbi`](../../docs/core_catalog/bindings/math.lm2#L72):**
@@ -460,6 +498,8 @@ Comparison establishes the order of values; classification checks properties suc
   Source: [lmx_cephes.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L90)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_58112c544d8114ce).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\lmx_ea_abs`](../../docs/core_catalog/bindings/math.lm2#L1327)
 
@@ -483,6 +523,8 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_611d815c6d5a9e84).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+
 - [`math\lmx_ea_div`](../../docs/core_catalog/bindings/math.lm2#L1318)
 
   **Call shape [`lmx_ea_div`](../../docs/core_catalog/bindings/math.lm2#L1318):**
@@ -496,6 +538,8 @@ Comparison establishes the order of values; classification checks properties suc
   Source: [lmx_ea_libc.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L68)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_7a9c6b5ec7388ce2).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 - [`math\lmx_ea_fabs`](../../docs/core_catalog/bindings/math.lm2#L1286)
 
@@ -511,6 +555,8 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_81358cc9833f4734).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+
 - [`math\lmx_ea_fabsf`](../../docs/core_catalog/bindings/math.lm2#L1296)
 
   **Call shape [`lmx_ea_fabsf`](../../docs/core_catalog/bindings/math.lm2#L1296):**
@@ -524,6 +570,8 @@ Comparison establishes the order of values; classification checks properties suc
   Source: [lmx_ea_libc.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L80)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_deabe52783243778).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 - [`math\lmx_ea_imaxabs`](../../docs/core_catalog/bindings/math.lm2#L1353)
 
@@ -539,6 +587,8 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_d2948e57fe591eb2).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+
 - [`math\lmx_ea_imaxdiv`](../../docs/core_catalog/bindings/math.lm2#L1344)
 
   **Call shape [`lmx_ea_imaxdiv`](../../docs/core_catalog/bindings/math.lm2#L1344):**
@@ -552,6 +602,8 @@ Comparison establishes the order of values; classification checks properties suc
   Source: [lmx_ea_libc.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L71)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_23d06dff8a7bf394).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 - [`math\lmx_ea_labs`](../../docs/core_catalog/bindings/math.lm2#L1374)
 
@@ -567,6 +619,8 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_b72175bf5ca4bcf3).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+
 - [`math\lmx_ea_ldiv`](../../docs/core_catalog/bindings/math.lm2#L1365)
 
   **Call shape [`lmx_ea_ldiv`](../../docs/core_catalog/bindings/math.lm2#L1365):**
@@ -580,6 +634,8 @@ Comparison establishes the order of values; classification checks properties suc
   Source: [lmx_ea_libc.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L69)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_5988ffbe970a835a).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 - [`math\lmx_ea_llabs`](../../docs/core_catalog/bindings/math.lm2#L1404)
 
@@ -595,6 +651,8 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_50165eb495cd789e).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+
 - [`math\lmx_ea_lldiv`](../../docs/core_catalog/bindings/math.lm2#L1395)
 
   **Call shape [`lmx_ea_lldiv`](../../docs/core_catalog/bindings/math.lm2#L1395):**
@@ -608,6 +666,8 @@ Comparison establishes the order of values; classification checks properties suc
   Source: [lmx_ea_libc.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L70)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_8d958d9728488890).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 <a id="example-capi_611d815c6d5a9e84"></a>
 ### Example: `math\lmx_ea_abs`
@@ -658,6 +718,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_26e10e247ede6e87).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_HasExactlyOneBitSet32](https://wiki.libsdl.org/SDL3/SDL_HasExactlyOneBitSet32) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\MostSignificantBitIndex32`](../../docs/core_catalog/bindings/math.lm2#L37813)
 
   Get the index of the most significant (set) bit in a 32-bit number.
@@ -676,6 +738,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_df7ad6531c06b3bc).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_MostSignificantBitIndex32](https://wiki.libsdl.org/SDL3/SDL_MostSignificantBitIndex32) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\lmx_ea_fls`](../../docs/core_catalog/bindings/math.lm2#L1332)
 
   **Call shape [`lmx_ea_fls`](../../docs/core_catalog/bindings/math.lm2#L1332):**
@@ -689,6 +753,8 @@ Test execution status: `NOT_RUN`.
   Source: [lmx_ea_libc.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L77)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_f11f474f4e7dff2e).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 - [`math\lmx_ea_flsl`](../../docs/core_catalog/bindings/math.lm2#L1383)
 
@@ -704,6 +770,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_2d108501493de904).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+
 - [`math\lmx_ea_flsll`](../../docs/core_catalog/bindings/math.lm2#L1413)
 
   **Call shape [`lmx_ea_flsll`](../../docs/core_catalog/bindings/math.lm2#L1413):**
@@ -717,6 +785,8 @@ Test execution status: `NOT_RUN`.
   Source: [lmx_ea_libc.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L79)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_e92da7a5a91c5453).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 <a id="purpose-rounding"></a>
 ## Rounding and precision
@@ -746,6 +816,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_917272fa6c63ad0c).
 
+  **Further reading:** [DevDocs: ceil (related C operation)](https://devdocs.io/c/numeric/math/ceil) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_ceil](https://wiki.libsdl.org/SDL3/SDL_ceil) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\ceilf`](../../docs/core_catalog/bindings/math.lm2#L38039)
 
   Compute the ceiling of `x`.
@@ -763,6 +835,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [SDL_stdinc.h:4779](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4779) · [SDL_stdinc.h:4805](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4805)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_faf8650655693c2e).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_ceilf](https://wiki.libsdl.org/SDL3/SDL_ceilf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`math\floor`](../../docs/core_catalog/bindings/math.lm2#L37885)
 
@@ -782,6 +856,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b9f89a07fda81d6d).
 
+  **Further reading:** [DevDocs: floor (related C operation)](https://devdocs.io/c/numeric/math/floor) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_floor](https://wiki.libsdl.org/SDL3/SDL_floor) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\floorf`](../../docs/core_catalog/bindings/math.lm2#L38067)
 
   Compute the floor of `x`.
@@ -799,6 +875,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [SDL_stdinc.h:5049](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5049) · [SDL_stdinc.h:5075](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5075)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5b112b4894c72a85).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_floorf](https://wiki.libsdl.org/SDL3/SDL_floorf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`math\lround`](../../docs/core_catalog/bindings/math.lm2#L37963)
 
@@ -818,6 +896,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_29c63771af579090).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_lround](https://wiki.libsdl.org/SDL3/SDL_lround) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\lroundf`](../../docs/core_catalog/bindings/math.lm2#L38145)
 
   Round `x` to the nearest integer representable as a long
@@ -835,6 +915,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [SDL_stdinc.h:5561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5561) · [SDL_stdinc.h:5588](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5588)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6dbbb5349e84ecf1).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_lroundf](https://wiki.libsdl.org/SDL3/SDL_lroundf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`math\round`](../../docs/core_catalog/bindings/math.lm2#L37906)
 
@@ -854,6 +936,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b0647afa0df71da8).
 
+  **Further reading:** [DevDocs: round (related C operation)](https://devdocs.io/c/numeric/math/round) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_round](https://wiki.libsdl.org/SDL3/SDL_round) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\roundf`](../../docs/core_catalog/bindings/math.lm2#L38088)
 
   Round `x` to the nearest integer.
@@ -871,6 +955,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [SDL_stdinc.h:5503](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5503) · [SDL_stdinc.h:5530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5530)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d8fcd70bc14a5757).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_roundf](https://wiki.libsdl.org/SDL3/SDL_roundf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`math\scalbn`](../../docs/core_catalog/bindings/math.lm2#L38214)
 
@@ -890,6 +976,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_93f288959ec9b25e).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_scalbn](https://wiki.libsdl.org/SDL3/SDL_scalbn) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\scalbnf`](../../docs/core_catalog/bindings/math.lm2#L38242)
 
   Scale `x` by an integer power of two.
@@ -907,6 +995,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [SDL_stdinc.h:5615](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5615) · [SDL_stdinc.h:5638](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5638)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2d49cf4bb74b9998).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_scalbnf](https://wiki.libsdl.org/SDL3/SDL_scalbnf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`math\trunc`](../../docs/core_catalog/bindings/math.lm2#L37934)
 
@@ -926,6 +1016,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_eddaa15f2df2010e).
 
+  **Further reading:** [DevDocs: trunc (related C operation)](https://devdocs.io/c/numeric/math/trunc) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_trunc](https://wiki.libsdl.org/SDL3/SDL_trunc) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\truncf`](../../docs/core_catalog/bindings/math.lm2#L38116)
 
   Truncate `x` to an integer.
@@ -944,6 +1036,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e3da1f4c6885b59d).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_truncf](https://wiki.libsdl.org/SDL3/SDL_truncf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\cephes\ceil`](../../docs/core_catalog/bindings/math.lm2#L278)
 
   **Call shape [`lmx_cephes_ceil`](../../docs/core_catalog/bindings/math.lm2#L278):**
@@ -957,6 +1051,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [lmx_cephes.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L38)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_33f193c05b17ea37).
+
+  **Further reading:** [DevDocs: ceil (related C operation)](https://devdocs.io/c/numeric/math/ceil) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\cephes\floor`](../../docs/core_catalog/bindings/math.lm2#L343)
 
@@ -972,6 +1068,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_4865d2fab3cdfd57).
 
+  **Further reading:** [DevDocs: floor (related C operation)](https://devdocs.io/c/numeric/math/floor) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\frexp`](../../docs/core_catalog/bindings/math.lm2#L705)
 
   **Call shape [`lmx_cephes_frexp`](../../docs/core_catalog/bindings/math.lm2#L705):**
@@ -985,6 +1083,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [lmx_cephes.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L74)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_0fe0ddce9b8a55e6).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\ldexp`](../../docs/core_catalog/bindings/math.lm2#L630)
 
@@ -1000,6 +1100,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_5a478906bb005183).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\cephes\round`](../../docs/core_catalog/bindings/math.lm2#L433)
 
   **Call shape [`lmx_cephes_round`](../../docs/core_catalog/bindings/math.lm2#L433):**
@@ -1013,6 +1115,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [lmx_cephes.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L128)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_3290dcc3350c1ec6).
+
+  **Further reading:** [DevDocs: round (related C operation)](https://devdocs.io/c/numeric/math/round) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 <a id="purpose-trigonometry"></a>
 ## Trigonometric functions
@@ -1041,6 +1145,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ee6b6391b1d342b7).
 
+  **Further reading:** [DevDocs: acos (related C operation)](https://devdocs.io/c/numeric/math/acos) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_acos](https://wiki.libsdl.org/SDL3/SDL_acos) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\acosf`](../../docs/core_catalog/bindings/math.lm2#L38018)
 
   Compute the arc cosine of `x`.
@@ -1058,6 +1164,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [SDL_stdinc.h:4525](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4525) · [SDL_stdinc.h:4553](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4553)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_17363e900b48ad1f).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_acosf](https://wiki.libsdl.org/SDL3/SDL_acosf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`math\asin`](../../docs/core_catalog/bindings/math.lm2#L37843)
 
@@ -1077,6 +1185,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ff02207003697789).
 
+  **Further reading:** [DevDocs: asin (related C operation)](https://devdocs.io/c/numeric/math/asin) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_asin](https://wiki.libsdl.org/SDL3/SDL_asin) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\asinf`](../../docs/core_catalog/bindings/math.lm2#L38025)
 
   Compute the arc sine of `x`.
@@ -1095,6 +1205,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e628fb9435d7ed95).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_asinf](https://wiki.libsdl.org/SDL3/SDL_asinf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\atan`](../../docs/core_catalog/bindings/math.lm2#L37850)
 
   Compute the arc tangent of `x`.
@@ -1112,6 +1224,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [SDL_stdlib.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/stdlib/SDL_stdlib.c#L23) · [SDL_stdinc.h:4615](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4615)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8373998da5266bba).
+
+  **Further reading:** [DevDocs: atan (related C operation)](https://devdocs.io/c/numeric/math/atan) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_atan](https://wiki.libsdl.org/SDL3/SDL_atan) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`math\atan2`](../../docs/core_catalog/bindings/math.lm2#L38006)
 
@@ -1132,6 +1246,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7c1b6e066586510d).
 
+  **Further reading:** [DevDocs: atan2 (related C operation)](https://devdocs.io/c/numeric/math/atan2) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_atan2](https://wiki.libsdl.org/SDL3/SDL_atan2) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\atan2f`](../../docs/core_catalog/bindings/math.lm2#L38188)
 
   Compute the arc tangent of `y / x`, using the signs of x and y to adjust the result's quadrant.
@@ -1151,6 +1267,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9df00d4294977000).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_atan2f](https://wiki.libsdl.org/SDL3/SDL_atan2f) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\atanf`](../../docs/core_catalog/bindings/math.lm2#L38032)
 
   Compute the arc tangent of `x`.
@@ -1168,6 +1286,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [SDL_stdinc.h:4647](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4647) · [SDL_stdinc.h:4677](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4677)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0d7cca72ee289d82).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_atanf](https://wiki.libsdl.org/SDL3/SDL_atanf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`math\cos`](../../docs/core_catalog/bindings/math.lm2#L37864)
 
@@ -1187,6 +1307,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_05ceb9666eb3abe4).
 
+  **Further reading:** [DevDocs: cos (related C operation)](https://devdocs.io/c/numeric/math/cos) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_cos](https://wiki.libsdl.org/SDL3/SDL_cos) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\cosf`](../../docs/core_catalog/bindings/math.lm2#L38046)
 
   Compute the cosine of `x`.
@@ -1204,6 +1326,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [SDL_stdinc.h:4887](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4887) · [SDL_stdinc.h:4913](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4913)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8fe87ea73a1263b8).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_cosf](https://wiki.libsdl.org/SDL3/SDL_cosf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`math\sin`](../../docs/core_catalog/bindings/math.lm2#L37913)
 
@@ -1223,6 +1347,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b173df46fb211d1f).
 
+  **Further reading:** [DevDocs: sin (related C operation)](https://devdocs.io/c/numeric/math/sin) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_sin](https://wiki.libsdl.org/SDL3/SDL_sin) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\sinf`](../../docs/core_catalog/bindings/math.lm2#L38095)
 
   Compute the sine of `x`.
@@ -1240,6 +1366,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [SDL_stdinc.h:5668](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5668) · [SDL_stdinc.h:5694](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5694)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d7b4214873e771f1).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_sinf](https://wiki.libsdl.org/SDL3/SDL_sinf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`math\tan`](../../docs/core_catalog/bindings/math.lm2#L37927)
 
@@ -1259,6 +1387,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_256735740e1c4b47).
 
+  **Further reading:** [DevDocs: tan (related C operation)](https://devdocs.io/c/numeric/math/tan) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_tan](https://wiki.libsdl.org/SDL3/SDL_tan) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\tanf`](../../docs/core_catalog/bindings/math.lm2#L38109)
 
   Compute the tangent of `x`.
@@ -1277,6 +1407,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6c20da37238de5b1).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_tanf](https://wiki.libsdl.org/SDL3/SDL_tanf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\cephes\acos`](../../docs/core_catalog/bindings/math.lm2#L248)
 
   **Call shape [`lmx_cephes_acos`](../../docs/core_catalog/bindings/math.lm2#L248):**
@@ -1290,6 +1422,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [lmx_cephes.h:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L12)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_d0f76abc823ccaa5).
+
+  **Further reading:** [DevDocs: acos (related C operation)](https://devdocs.io/c/numeric/math/acos) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\acosh`](../../docs/core_catalog/bindings/math.lm2#L253)
 
@@ -1305,6 +1439,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_35a9f3429093c77c).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\cephes\asin`](../../docs/core_catalog/bindings/math.lm2#L258)
 
   **Call shape [`lmx_cephes_asin`](../../docs/core_catalog/bindings/math.lm2#L258):**
@@ -1318,6 +1454,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [lmx_cephes.h:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L15)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_23f162730a07fe23).
+
+  **Further reading:** [DevDocs: asin (related C operation)](https://devdocs.io/c/numeric/math/asin) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\asinh`](../../docs/core_catalog/bindings/math.lm2#L506)
 
@@ -1333,6 +1471,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_4145cc15c4127cb7).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\cephes\atan`](../../docs/core_catalog/bindings/math.lm2#L263)
 
   **Call shape [`lmx_cephes_atan`](../../docs/core_catalog/bindings/math.lm2#L263):**
@@ -1346,6 +1486,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [lmx_cephes.h:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L17)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_a40fe436376db8ab).
+
+  **Further reading:** [DevDocs: atan (related C operation)](https://devdocs.io/c/numeric/math/atan) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\cephes\atan2`](../../docs/core_catalog/bindings/math.lm2#L552)
 
@@ -1361,6 +1503,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_24adec162d878b0d).
 
+  **Further reading:** [DevDocs: atan2 (related C operation)](https://devdocs.io/c/numeric/math/atan2) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\atanh`](../../docs/core_catalog/bindings/math.lm2#L268)
 
   **Call shape [`lmx_cephes_atanh`](../../docs/core_catalog/bindings/math.lm2#L268):**
@@ -1374,6 +1518,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [lmx_cephes.h:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L19)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_978f960de1e59f21).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\cephes\cos`](../../docs/core_catalog/bindings/math.lm2#L283)
 
@@ -1389,6 +1535,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_103ea02e017b27e8).
 
+  **Further reading:** [DevDocs: cos (related C operation)](https://devdocs.io/c/numeric/math/cos) · [Wikipedia: Trigonometric functions](https://en.wikipedia.org/wiki/Trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\cosdg`](../../docs/core_catalog/bindings/math.lm2#L288)
 
   **Call shape [`lmx_cephes_cosdg`](../../docs/core_catalog/bindings/math.lm2#L288):**
@@ -1402,6 +1550,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [lmx_cephes.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L49)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_3b1a44b875dcf302).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\cosh`](../../docs/core_catalog/bindings/math.lm2#L293)
 
@@ -1417,6 +1567,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_762e6f1f1531a4a1).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Hyperbolic functions](https://en.wikipedia.org/wiki/Hyperbolic_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\cosm1`](../../docs/core_catalog/bindings/math.lm2#L298)
 
   **Call shape [`lmx_cephes_cosm1`](../../docs/core_catalog/bindings/math.lm2#L298):**
@@ -1430,6 +1582,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [lmx_cephes.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L51)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_800edf20ab65f556).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\cot`](../../docs/core_catalog/bindings/math.lm2#L303)
 
@@ -1445,6 +1599,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_20613088699937fa).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\cotdg`](../../docs/core_catalog/bindings/math.lm2#L308)
 
   **Call shape [`lmx_cephes_cotdg`](../../docs/core_catalog/bindings/math.lm2#L308):**
@@ -1458,6 +1614,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [lmx_cephes.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L53)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_ac1e6f999e920703).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\hypot`](../../docs/core_catalog/bindings/math.lm2#L517)
 
@@ -1473,6 +1631,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_20a89ab2d387434d).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\radian`](../../docs/core_catalog/bindings/math.lm2#L196)
 
   **Call shape [`lmx_cephes_radian`](../../docs/core_catalog/bindings/math.lm2#L196):**
@@ -1486,6 +1646,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [lmx_cephes.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L127)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_b34f901217b6203d).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\cephes\sin`](../../docs/core_catalog/bindings/math.lm2#L438)
 
@@ -1501,6 +1663,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_094c01a96c8b3ba0).
 
+  **Further reading:** [DevDocs: sin (related C operation)](https://devdocs.io/c/numeric/math/sin) · [Wikipedia: Trigonometric functions](https://en.wikipedia.org/wiki/Trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\sindg`](../../docs/core_catalog/bindings/math.lm2#L443)
 
   **Call shape [`lmx_cephes_sindg`](../../docs/core_catalog/bindings/math.lm2#L443):**
@@ -1514,6 +1678,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [lmx_cephes.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L131)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_e5fb67267e74e3fb).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\sinh`](../../docs/core_catalog/bindings/math.lm2#L448)
 
@@ -1529,6 +1695,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_e158425d03ad201f).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Hyperbolic functions](https://en.wikipedia.org/wiki/Hyperbolic_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\cephes\tan`](../../docs/core_catalog/bindings/math.lm2#L458)
 
   **Call shape [`lmx_cephes_tan`](../../docs/core_catalog/bindings/math.lm2#L458):**
@@ -1542,6 +1710,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [lmx_cephes.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L139)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_3ae68267f3453f3f).
+
+  **Further reading:** [DevDocs: tan (related C operation)](https://devdocs.io/c/numeric/math/tan) · [Wikipedia: Trigonometric functions](https://en.wikipedia.org/wiki/Trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\tandg`](../../docs/core_catalog/bindings/math.lm2#L463)
 
@@ -1557,6 +1727,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_7997c922227d0171).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\tanh`](../../docs/core_catalog/bindings/math.lm2#L468)
 
   **Call shape [`lmx_cephes_tanh`](../../docs/core_catalog/bindings/math.lm2#L468):**
@@ -1570,6 +1742,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [lmx_cephes.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L141)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_3f7b99dcac384602).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Hyperbolic functions](https://en.wikipedia.org/wiki/Hyperbolic_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 <a id="purpose-transcendental"></a>
 ## Powers, roots and special functions
@@ -1600,6 +1774,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1a35528d0998d0fe).
 
+  **Further reading:** [DevDocs: exp (related C operation)](https://devdocs.io/c/numeric/math/exp) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_exp](https://wiki.libsdl.org/SDL3/SDL_exp) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\expf`](../../docs/core_catalog/bindings/math.lm2#L38053)
 
   Compute the exponential of `x`.
@@ -1617,6 +1793,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [SDL_stdinc.h:4947](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4947) · [SDL_stdinc.h:4977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4977)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_662b52111ee7bb69).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_expf](https://wiki.libsdl.org/SDL3/SDL_expf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`math\log`](../../docs/core_catalog/bindings/math.lm2#L37892)
 
@@ -1636,6 +1814,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_825ccdf3542c4810).
 
+  **Further reading:** [DevDocs: log (related C operation)](https://devdocs.io/c/numeric/math/log) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_log](https://wiki.libsdl.org/SDL3/SDL_log) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\log10`](../../docs/core_catalog/bindings/math.lm2#L37899)
 
   Compute the base-10 logarithm of `x`.
@@ -1653,6 +1833,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [SDL_stdinc.h:5310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5310) · [SDL_stdinc.h:5338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5338)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_eb6c2e16ee969c36).
+
+  **Further reading:** [DevDocs: log10 (related C operation)](https://devdocs.io/c/numeric/math/log10) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_log10](https://wiki.libsdl.org/SDL3/SDL_log10) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`math\log10f`](../../docs/core_catalog/bindings/math.lm2#L38074)
 
@@ -1672,6 +1854,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_517d3d24100297d0).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_log10f](https://wiki.libsdl.org/SDL3/SDL_log10f) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\logf`](../../docs/core_catalog/bindings/math.lm2#L38081)
 
   Compute the natural logarithm of `x`.
@@ -1689,6 +1873,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [SDL_stdinc.h:5281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5281) · [SDL_stdinc.h:5308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5308)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_80a7b2204e2fa6c8).
+
+  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_logf](https://wiki.libsdl.org/SDL3/SDL_logf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`math\pow`](../../docs/core_catalog/bindings/math.lm2#L37992)
 
@@ -1708,6 +1894,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5c9cb8ccd0e102ae).
 
+  **Further reading:** [DevDocs: pow (related C operation)](https://devdocs.io/c/numeric/math/pow) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_pow](https://wiki.libsdl.org/SDL3/SDL_pow) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\powf`](../../docs/core_catalog/bindings/math.lm2#L38174)
 
   Raise `x` to the power `y`
@@ -1725,6 +1913,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [SDL_stdinc.h:5442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5442) · [SDL_stdinc.h:5472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5472)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cb339d9740740de7).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_powf](https://wiki.libsdl.org/SDL3/SDL_powf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`math\size_add_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L38272)
 
@@ -1744,6 +1934,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8e49291e35864a44).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_size_add_check_overflow](https://wiki.libsdl.org/SDL3/SDL_size_add_check_overflow) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\size_add_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L38281)
 
   This needs to be wrapped in an inline rather than being a direct #define, the same as the call to __builtin_mul_overflow() above.
@@ -1759,6 +1951,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [SDL_stdinc.h:6145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L6145) · [SDL_stdinc.h:6147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L6147)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dcd709730f631ad8).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`math\size_mul_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L38290)
 
@@ -1778,6 +1972,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9b3c71e9704cbe86).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_size_mul_check_overflow](https://wiki.libsdl.org/SDL3/SDL_size_mul_check_overflow) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\size_mul_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L38299)
 
   This needs to be wrapped in an inline rather than being a direct #define, because __builtin_mul_overflow() is type-generic, but we want to be consistent about interpreting a and b as size_t.
@@ -1793,6 +1989,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [SDL_stdinc.h:6106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L6106) · [SDL_stdinc.h:6109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L6109)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0cdbe3944ea49f52).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`math\sqrt`](../../docs/core_catalog/bindings/math.lm2#L37920)
 
@@ -1820,6 +2018,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7cd9ed001749fd0e).
 
+  **Further reading:** [DevDocs: sqrt (related C operation)](https://devdocs.io/c/numeric/math/sqrt) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_sqrt](https://wiki.libsdl.org/SDL3/SDL_sqrt) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\sqrtf`](../../docs/core_catalog/bindings/math.lm2#L38102)
 
   Compute the square root of `x`.
@@ -1838,6 +2038,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_187058960e793da9).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_sqrtf](https://wiki.libsdl.org/SDL3/SDL_sqrtf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\airy`](../../docs/core_catalog/bindings/math.lm2#L693)
 
   **Call shape [`lmx_cephes_airy`](../../docs/core_catalog/bindings/math.lm2#L693):**
@@ -1851,6 +2053,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [lmx_cephes.h:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L14)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_4471672649e43562).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\beta`](../../docs/core_catalog/bindings/math.lm2#L83)
 
@@ -1866,6 +2070,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_3d4cb6851988156f).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\cbrt`](../../docs/core_catalog/bindings/math.lm2#L273)
 
   **Call shape [`lmx_cephes_cbrt`](../../docs/core_catalog/bindings/math.lm2#L273):**
@@ -1879,6 +2085,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [lmx_cephes.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L33)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_86d2aa733a3ead84).
+
+  **Further reading:** [DevDocs: cbrt (related C operation)](https://devdocs.io/c/numeric/math/cbrt) · [Wikipedia: Nth root](https://en.wikipedia.org/wiki/Nth_root) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\erf`](../../docs/core_catalog/bindings/math.lm2#L313)
 
@@ -1902,6 +2110,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_24f08cafb8396540).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\erfc`](../../docs/core_catalog/bindings/math.lm2#L30)
 
   **Call shape [`lmx_cephes_erfc`](../../docs/core_catalog/bindings/math.lm2#L30):**
@@ -1915,6 +2125,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [lmx_cephes.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L63)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_2244a9b566f386bc).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\cephes\exp`](../../docs/core_catalog/bindings/math.lm2#L318)
 
@@ -1930,6 +2142,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_3a27dd670e4aa6a9).
 
+  **Further reading:** [DevDocs: exp (related C operation)](https://devdocs.io/c/numeric/math/exp) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\exp10`](../../docs/core_catalog/bindings/math.lm2#L323)
 
   **Call shape [`lmx_cephes_exp10`](../../docs/core_catalog/bindings/math.lm2#L323):**
@@ -1943,6 +2157,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [lmx_cephes.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L65)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_97202826a3bde671).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\exp2`](../../docs/core_catalog/bindings/math.lm2#L328)
 
@@ -1958,6 +2174,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_c88e9af4ff5e26f6).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\expm1`](../../docs/core_catalog/bindings/math.lm2#L333)
 
   **Call shape [`lmx_cephes_expm1`](../../docs/core_catalog/bindings/math.lm2#L333):**
@@ -1971,6 +2189,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [lmx_cephes.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L67)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_967acf6696dc27a8).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\expx2`](../../docs/core_catalog/bindings/math.lm2#L641)
 
@@ -1986,6 +2206,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_0bbde0c5eb7d50c6).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\gamma`](../../docs/core_catalog/bindings/math.lm2#L348)
 
   **Call shape [`lmx_cephes_gamma`](../../docs/core_catalog/bindings/math.lm2#L348):**
@@ -1999,6 +2221,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [lmx_cephes.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L75)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_6bf54a6c5d8fab87).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\hyp2f0`](../../docs/core_catalog/bindings/math.lm2#L607)
 
@@ -2014,6 +2238,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_c15fae9fbbe95bd2).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\hyp2f1`](../../docs/core_catalog/bindings/math.lm2#L104)
 
   **Call shape [`lmx_cephes_hyp2f1`](../../docs/core_catalog/bindings/math.lm2#L104):**
@@ -2027,6 +2253,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [lmx_cephes.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L79)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_50287f84c7eb321c).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\hyperg`](../../docs/core_catalog/bindings/math.lm2#L138)
 
@@ -2042,6 +2270,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_2ab82dd99bb7d232).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\i0`](../../docs/core_catalog/bindings/math.lm2#L353)
 
   **Call shape [`lmx_cephes_i0`](../../docs/core_catalog/bindings/math.lm2#L353):**
@@ -2055,6 +2285,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [lmx_cephes.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L82)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_7b69cf027ab912fc).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\i0e`](../../docs/core_catalog/bindings/math.lm2#L358)
 
@@ -2070,6 +2302,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_59ef14d2fa826279).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\i1`](../../docs/core_catalog/bindings/math.lm2#L363)
 
   **Call shape [`lmx_cephes_i1`](../../docs/core_catalog/bindings/math.lm2#L363):**
@@ -2083,6 +2317,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [lmx_cephes.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L84)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_b394033154b56874).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\i1e`](../../docs/core_catalog/bindings/math.lm2#L368)
 
@@ -2098,6 +2334,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_f40f329e00ddff66).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\igam`](../../docs/core_catalog/bindings/math.lm2#L149)
 
   **Call shape [`lmx_cephes_igam`](../../docs/core_catalog/bindings/math.lm2#L149):**
@@ -2111,6 +2349,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [lmx_cephes.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L86)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_ed9f71827176b4eb).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\igamc`](../../docs/core_catalog/bindings/math.lm2#L155)
 
@@ -2126,6 +2366,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_ff5664c65ac90418).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\igami`](../../docs/core_catalog/bindings/math.lm2#L46)
 
   **Call shape [`lmx_cephes_igami`](../../docs/core_catalog/bindings/math.lm2#L46):**
@@ -2139,6 +2381,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [lmx_cephes.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L88)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_30214e8682b4a6d1).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\iv`](../../docs/core_catalog/bindings/math.lm2#L227)
 
@@ -2154,6 +2398,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_4c2d3f6dc47dd96f).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\j0`](../../docs/core_catalog/bindings/math.lm2#L373)
 
   **Call shape [`lmx_cephes_j0`](../../docs/core_catalog/bindings/math.lm2#L373):**
@@ -2167,6 +2413,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [lmx_cephes.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L94)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_616cc384f435c862).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\j1`](../../docs/core_catalog/bindings/math.lm2#L378)
 
@@ -2182,6 +2430,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_fde57f70be327a65).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\jn`](../../docs/core_catalog/bindings/math.lm2#L800)
 
   **Call shape [`lmx_cephes_jn`](../../docs/core_catalog/bindings/math.lm2#L800):**
@@ -2195,6 +2445,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [lmx_cephes.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L96)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_017328047092df67).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\jv`](../../docs/core_catalog/bindings/math.lm2#L207)
 
@@ -2210,6 +2462,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_fbe34eb57b8fec77).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\k0`](../../docs/core_catalog/bindings/math.lm2#L383)
 
   **Call shape [`lmx_cephes_k0`](../../docs/core_catalog/bindings/math.lm2#L383):**
@@ -2223,6 +2477,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [lmx_cephes.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L98)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_8a8f219dc59e0f23).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\k0e`](../../docs/core_catalog/bindings/math.lm2#L388)
 
@@ -2238,6 +2494,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_7783b2f99901ada6).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\k1`](../../docs/core_catalog/bindings/math.lm2#L393)
 
   **Call shape [`lmx_cephes_k1`](../../docs/core_catalog/bindings/math.lm2#L393):**
@@ -2251,6 +2509,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [lmx_cephes.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L100)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_082329147ff27dab).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\k1e`](../../docs/core_catalog/bindings/math.lm2#L398)
 
@@ -2266,6 +2526,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_fe3606bfbf803200).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\kn`](../../docs/core_catalog/bindings/math.lm2#L778)
 
   **Call shape [`lmx_cephes_kn`](../../docs/core_catalog/bindings/math.lm2#L778):**
@@ -2279,6 +2541,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [lmx_cephes.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L102)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_1f8627eb51453e62).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\lbeta`](../../docs/core_catalog/bindings/math.lm2#L89)
 
@@ -2294,6 +2558,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_c9fb036b4deff8fa).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\lgam`](../../docs/core_catalog/bindings/math.lm2#L403)
 
   **Call shape [`lmx_cephes_lgam`](../../docs/core_catalog/bindings/math.lm2#L403):**
@@ -2307,6 +2573,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [lmx_cephes.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L107)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_80a79e8e9c782b07).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\cephes\log`](../../docs/core_catalog/bindings/math.lm2#L408)
 
@@ -2322,6 +2590,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_b3a357fa97b30a34).
 
+  **Further reading:** [DevDocs: log (related C operation)](https://devdocs.io/c/numeric/math/log) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\cephes\log10`](../../docs/core_catalog/bindings/math.lm2#L413)
 
   **Call shape [`lmx_cephes_log10`](../../docs/core_catalog/bindings/math.lm2#L413):**
@@ -2335,6 +2605,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [lmx_cephes.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L109)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_edf5bff2e4c2e8d0).
+
+  **Further reading:** [DevDocs: log10 (related C operation)](https://devdocs.io/c/numeric/math/log10) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\log1p`](../../docs/core_catalog/bindings/math.lm2#L418)
 
@@ -2350,6 +2622,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_ac06760dd65e0edb).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\log2`](../../docs/core_catalog/bindings/math.lm2#L423)
 
   **Call shape [`lmx_cephes_log2`](../../docs/core_catalog/bindings/math.lm2#L423):**
@@ -2363,6 +2637,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [lmx_cephes.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L111)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_8e816e1b7f7cfe00).
+
+  **Further reading:** [DevDocs: log2 (related C operation)](https://devdocs.io/c/numeric/math/log2) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\onef2`](../../docs/core_catalog/bindings/math.lm2#L580)
 
@@ -2378,6 +2654,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_3887f01ee3306290).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\cephes\pow`](../../docs/core_catalog/bindings/math.lm2#L523)
 
   **Call shape [`lmx_cephes_pow`](../../docs/core_catalog/bindings/math.lm2#L523):**
@@ -2391,6 +2669,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [lmx_cephes.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L124)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_e6847b79377ea5d9).
+
+  **Further reading:** [DevDocs: pow (related C operation)](https://devdocs.io/c/numeric/math/pow) · [Wikipedia: Exponentiation](https://en.wikipedia.org/wiki/Exponentiation) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\powi`](../../docs/core_catalog/bindings/math.lm2#L619)
 
@@ -2406,6 +2686,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_3e15da4c096424a9).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Exponentiation](https://en.wikipedia.org/wiki/Exponentiation) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\psi`](../../docs/core_catalog/bindings/math.lm2#L428)
 
   **Call shape [`lmx_cephes_psi`](../../docs/core_catalog/bindings/math.lm2#L428):**
@@ -2419,6 +2701,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [lmx_cephes.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L126)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_9c1524978f2145f9).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\cephes\sqrt`](../../docs/core_catalog/bindings/math.lm2#L453)
 
@@ -2434,6 +2718,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_ea061486af6a4996).
 
+  **Further reading:** [DevDocs: sqrt (related C operation)](https://devdocs.io/c/numeric/math/sqrt) · [Wikipedia: Nth root](https://en.wikipedia.org/wiki/Nth_root) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\threef0`](../../docs/core_catalog/bindings/math.lm2#L589)
 
   **Call shape [`lmx_cephes_threef0`](../../docs/core_catalog/bindings/math.lm2#L589):**
@@ -2447,6 +2733,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [lmx_cephes.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L142)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_b682b2a0c3c3a97c).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\y0`](../../docs/core_catalog/bindings/math.lm2#L473)
 
@@ -2462,6 +2750,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_85e7ada6e657044e).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\y1`](../../docs/core_catalog/bindings/math.lm2#L478)
 
   **Call shape [`lmx_cephes_y1`](../../docs/core_catalog/bindings/math.lm2#L478):**
@@ -2475,6 +2765,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [lmx_cephes.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L144)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_978dd0d6fe5fa5f7).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\yn`](../../docs/core_catalog/bindings/math.lm2#L806)
 
@@ -2490,6 +2782,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_a8eb03180ce9191b).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\yv`](../../docs/core_catalog/bindings/math.lm2#L239)
 
   **Call shape [`lmx_cephes_yv`](../../docs/core_catalog/bindings/math.lm2#L239):**
@@ -2503,6 +2797,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Source: [lmx_cephes.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L146)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_8c7bbe4f67ddc74f).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 <a id="example-capi_7cd9ed001749fd0e"></a>
 ### Example: `math\sqrt`
@@ -2584,6 +2880,8 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_c97bb84f7b8a882e).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\cacos`](../../docs/core_catalog/bindings/math.lm2#L1000)
 
   **Call shape [`lmx_cephes_cacos`](../../docs/core_catalog/bindings/math.lm2#L1000):**
@@ -2597,6 +2895,8 @@ Complex operations process real and imaginary parts together. Magnitude returns 
   Source: [lmx_cephes.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L26)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_4b1dc55e36f737b4).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\cacosh`](../../docs/core_catalog/bindings/math.lm2#L1006)
 
@@ -2612,6 +2912,8 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_039f19eaace562ba).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\cadd`](../../docs/core_catalog/bindings/math.lm2#L948)
 
   **Call shape [`lmx_cephes_cadd`](../../docs/core_catalog/bindings/math.lm2#L948):**
@@ -2625,6 +2927,8 @@ Complex operations process real and imaginary parts together. Magnitude returns 
   Source: [lmx_cephes.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L28)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_1891ff982e551417).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\casin`](../../docs/core_catalog/bindings/math.lm2#L1012)
 
@@ -2640,6 +2944,8 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_a4023a9b571e4acf).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\casinh`](../../docs/core_catalog/bindings/math.lm2#L1018)
 
   **Call shape [`lmx_cephes_casinh`](../../docs/core_catalog/bindings/math.lm2#L1018):**
@@ -2653,6 +2959,8 @@ Complex operations process real and imaginary parts together. Magnitude returns 
   Source: [lmx_cephes.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L30)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_8db993ade65f90c8).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\catan`](../../docs/core_catalog/bindings/math.lm2#L1024)
 
@@ -2668,6 +2976,8 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_780145de0f7f77a2).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\catanh`](../../docs/core_catalog/bindings/math.lm2#L1030)
 
   **Call shape [`lmx_cephes_catanh`](../../docs/core_catalog/bindings/math.lm2#L1030):**
@@ -2681,6 +2991,8 @@ Complex operations process real and imaginary parts together. Magnitude returns 
   Source: [lmx_cephes.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L32)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_9d6ff6c332ef7299).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\ccos`](../../docs/core_catalog/bindings/math.lm2#L1036)
 
@@ -2696,6 +3008,8 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_9f23fa66d705619d).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Trigonometric functions](https://en.wikipedia.org/wiki/Trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\ccosh`](../../docs/core_catalog/bindings/math.lm2#L1042)
 
   **Call shape [`lmx_cephes_ccosh`](../../docs/core_catalog/bindings/math.lm2#L1042):**
@@ -2709,6 +3023,8 @@ Complex operations process real and imaginary parts together. Magnitude returns 
   Source: [lmx_cephes.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L35)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_f4edcf6aa4e1abbb).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Hyperbolic functions](https://en.wikipedia.org/wiki/Hyperbolic_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\ccot`](../../docs/core_catalog/bindings/math.lm2#L1048)
 
@@ -2724,6 +3040,8 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_21d837b2e725e75e).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\cdiv`](../../docs/core_catalog/bindings/math.lm2#L955)
 
   **Call shape [`lmx_cephes_cdiv`](../../docs/core_catalog/bindings/math.lm2#L955):**
@@ -2737,6 +3055,8 @@ Complex operations process real and imaginary parts together. Magnitude returns 
   Source: [lmx_cephes.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L37)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_849cbfc54ee1a1ad).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\cexp`](../../docs/core_catalog/bindings/math.lm2#L1054)
 
@@ -2752,6 +3072,8 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_64ce623adcbb719c).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\clog`](../../docs/core_catalog/bindings/math.lm2#L1060)
 
   **Call shape [`lmx_cephes_clog`](../../docs/core_catalog/bindings/math.lm2#L1060):**
@@ -2765,6 +3087,8 @@ Complex operations process real and imaginary parts together. Magnitude returns 
   Source: [lmx_cephes.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L44)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_1bd2a7b9cb6cd14d).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\cmov`](../../docs/core_catalog/bindings/math.lm2#L917)
 
@@ -2780,6 +3104,8 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_b0d7f99d1ecf9620).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\cmul`](../../docs/core_catalog/bindings/math.lm2#L962)
 
   **Call shape [`lmx_cephes_cmul`](../../docs/core_catalog/bindings/math.lm2#L962):**
@@ -2793,6 +3119,8 @@ Complex operations process real and imaginary parts together. Magnitude returns 
   Source: [lmx_cephes.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L46)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_4a7215282768c204).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\cneg`](../../docs/core_catalog/bindings/math.lm2#L936)
 
@@ -2808,6 +3136,8 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_38193f032414c977).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\cpow`](../../docs/core_catalog/bindings/math.lm2#L981)
 
   **Call shape [`lmx_cephes_cpow`](../../docs/core_catalog/bindings/math.lm2#L981):**
@@ -2821,6 +3151,8 @@ Complex operations process real and imaginary parts together. Magnitude returns 
   Source: [lmx_cephes.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L54)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_2cdb10261f5d1854).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Exponentiation](https://en.wikipedia.org/wiki/Exponentiation) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\csin`](../../docs/core_catalog/bindings/math.lm2#L1066)
 
@@ -2836,6 +3168,8 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_27e9f2e9c2935760).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Trigonometric functions](https://en.wikipedia.org/wiki/Trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\csinh`](../../docs/core_catalog/bindings/math.lm2#L1072)
 
   **Call shape [`lmx_cephes_csinh`](../../docs/core_catalog/bindings/math.lm2#L1072):**
@@ -2849,6 +3183,8 @@ Complex operations process real and imaginary parts together. Magnitude returns 
   Source: [lmx_cephes.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L56)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_87b33880182eb270).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Hyperbolic functions](https://en.wikipedia.org/wiki/Hyperbolic_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\csqrt`](../../docs/core_catalog/bindings/math.lm2#L1078)
 
@@ -2864,6 +3200,8 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_fa5883bd46bf232c).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Nth root](https://en.wikipedia.org/wiki/Nth_root) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\csub`](../../docs/core_catalog/bindings/math.lm2#L969)
 
   **Call shape [`lmx_cephes_csub`](../../docs/core_catalog/bindings/math.lm2#L969):**
@@ -2877,6 +3215,8 @@ Complex operations process real and imaginary parts together. Magnitude returns 
   Source: [lmx_cephes.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L58)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_476aee6ffab92ca6).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\ctan`](../../docs/core_catalog/bindings/math.lm2#L1084)
 
@@ -2892,6 +3232,8 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_a0e696bf7526bb41).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Trigonometric functions](https://en.wikipedia.org/wiki/Trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\ctanh`](../../docs/core_catalog/bindings/math.lm2#L1090)
 
   **Call shape [`lmx_cephes_ctanh`](../../docs/core_catalog/bindings/math.lm2#L1090):**
@@ -2905,6 +3247,8 @@ Complex operations process real and imaginary parts together. Magnitude returns 
   Source: [lmx_cephes.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L60)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_d851703cf6a9eb23).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Hyperbolic functions](https://en.wikipedia.org/wiki/Hyperbolic_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 <a id="purpose-polynomials"></a>
 ## Polynomial evaluation
@@ -2931,6 +3275,8 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_66074631b0733a60).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\p1evl`](../../docs/core_catalog/bindings/math.lm2#L668)
 
   **Call shape [`lmx_cephes_p1evl`](../../docs/core_catalog/bindings/math.lm2#L668):**
@@ -2945,6 +3291,8 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_a055bd6490b30c33).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\polevl`](../../docs/core_catalog/bindings/math.lm2#L675)
 
   **Call shape [`lmx_cephes_polevl`](../../docs/core_catalog/bindings/math.lm2#L675):**
@@ -2958,6 +3306,8 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   Source: [lmx_cephes.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L123)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_36c7d9582c3b9667).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 <a id="purpose-random"></a>
 ## Random numbers and distributions
@@ -2982,6 +3332,8 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_944098d887a1b712).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\bdtrc`](../../docs/core_catalog/bindings/math.lm2#L860)
 
   **Call shape [`lmx_cephes_bdtrc`](../../docs/core_catalog/bindings/math.lm2#L860):**
@@ -2995,6 +3347,8 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   Source: [lmx_cephes.h:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L21)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_cade60fb8ada0294).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\bdtri`](../../docs/core_catalog/bindings/math.lm2#L894)
 
@@ -3010,6 +3364,8 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_b89a6ce7ab3a785c).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\btdtr`](../../docs/core_catalog/bindings/math.lm2#L117)
 
   **Call shape [`lmx_cephes_btdtr`](../../docs/core_catalog/bindings/math.lm2#L117):**
@@ -3023,6 +3379,8 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   Source: [lmx_cephes.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L24)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_97ca91320d4524d0).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\chdtr`](../../docs/core_catalog/bindings/math.lm2#L166)
 
@@ -3038,6 +3396,8 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_4b624741c193ecc4).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\chdtrc`](../../docs/core_catalog/bindings/math.lm2#L172)
 
   **Call shape [`lmx_cephes_chdtrc`](../../docs/core_catalog/bindings/math.lm2#L172):**
@@ -3051,6 +3411,8 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   Source: [lmx_cephes.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L42)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_7bd4717bd33137aa).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\chdtri`](../../docs/core_catalog/bindings/math.lm2#L183)
 
@@ -3066,6 +3428,8 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_604d86165337f9ca).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\drand`](../../docs/core_catalog/bindings/math.lm2#L927)
 
   **Call shape [`lmx_cephes_drand`](../../docs/core_catalog/bindings/math.lm2#L927):**
@@ -3079,6 +3443,8 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   Source: [lmx_cephes.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L61)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_abc34594e0e81356).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\fdtr`](../../docs/core_catalog/bindings/math.lm2#L820)
 
@@ -3094,6 +3460,8 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_c453e31f54c0feda).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\fdtrc`](../../docs/core_catalog/bindings/math.lm2#L827)
 
   **Call shape [`lmx_cephes_fdtrc`](../../docs/core_catalog/bindings/math.lm2#L827):**
@@ -3107,6 +3475,8 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   Source: [lmx_cephes.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L71)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_996fbef5919c8956).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\fdtri`](../../docs/core_catalog/bindings/math.lm2#L840)
 
@@ -3122,6 +3492,8 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_dcae7805832092b5).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\gdtr`](../../docs/core_catalog/bindings/math.lm2#L124)
 
   **Call shape [`lmx_cephes_gdtr`](../../docs/core_catalog/bindings/math.lm2#L124):**
@@ -3135,6 +3507,8 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   Source: [lmx_cephes.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L76)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_41ebe945bc9f9968).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\gdtrc`](../../docs/core_catalog/bindings/math.lm2#L131)
 
@@ -3150,6 +3524,8 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_566a23eb87d7595d).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\kolmogi`](../../docs/core_catalog/bindings/math.lm2#L216)
 
   **Call shape [`lmx_cephes_kolmogi`](../../docs/core_catalog/bindings/math.lm2#L216):**
@@ -3163,6 +3539,8 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   Source: [lmx_cephes.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L103)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_8d0c572c6f8a0a5f).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\kolmogorov`](../../docs/core_catalog/bindings/math.lm2#L532)
 
@@ -3178,6 +3556,8 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_352d21b2df962a7b).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\nbdtr`](../../docs/core_catalog/bindings/math.lm2#L867)
 
   **Call shape [`lmx_cephes_nbdtr`](../../docs/core_catalog/bindings/math.lm2#L867):**
@@ -3191,6 +3571,8 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   Source: [lmx_cephes.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L113)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_ea507ad91d925964).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\nbdtrc`](../../docs/core_catalog/bindings/math.lm2#L874)
 
@@ -3206,6 +3588,8 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_7807d590b7e6205e).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\nbdtri`](../../docs/core_catalog/bindings/math.lm2#L881)
 
   **Call shape [`lmx_cephes_nbdtri`](../../docs/core_catalog/bindings/math.lm2#L881):**
@@ -3219,6 +3603,8 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   Source: [lmx_cephes.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L115)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_b073c73baa3ee385).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\ndtr`](../../docs/core_catalog/bindings/math.lm2#L35)
 
@@ -3234,6 +3620,8 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_b6c2d7ef91645c69).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\ndtri`](../../docs/core_catalog/bindings/math.lm2#L541)
 
   **Call shape [`lmx_cephes_ndtri`](../../docs/core_catalog/bindings/math.lm2#L541):**
@@ -3247,6 +3635,8 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   Source: [lmx_cephes.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L117)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_f95e398fdfa64a9a).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\pdtr`](../../docs/core_catalog/bindings/math.lm2#L717)
 
@@ -3262,6 +3652,8 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_16fdb4ea79d2f459).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\pdtrc`](../../docs/core_catalog/bindings/math.lm2#L723)
 
   **Call shape [`lmx_cephes_pdtrc`](../../docs/core_catalog/bindings/math.lm2#L723):**
@@ -3275,6 +3667,8 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   Source: [lmx_cephes.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L121)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_091c70c14424b659).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\pdtri`](../../docs/core_catalog/bindings/math.lm2#L756)
 
@@ -3290,6 +3684,8 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_a5ad1332305dd793).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\smirnov`](../../docs/core_catalog/bindings/math.lm2#L767)
 
   **Call shape [`lmx_cephes_smirnov`](../../docs/core_catalog/bindings/math.lm2#L767):**
@@ -3303,6 +3699,8 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   Source: [lmx_cephes.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L133)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_a81ee6f87fe5c0a3).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\smirnovi`](../../docs/core_catalog/bindings/math.lm2#L789)
 
@@ -3318,6 +3716,8 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_63f7fc0bed4fb38b).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\stdtr`](../../docs/core_catalog/bindings/math.lm2#L745)
 
   **Call shape [`lmx_cephes_stdtr`](../../docs/core_catalog/bindings/math.lm2#L745):**
@@ -3332,6 +3732,8 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_bf6f05ddc57f5e64).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\stdtri`](../../docs/core_catalog/bindings/math.lm2#L734)
 
   **Call shape [`lmx_cephes_stdtri`](../../docs/core_catalog/bindings/math.lm2#L734):**
@@ -3345,6 +3747,8 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   Source: [lmx_cephes.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L137)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_e26c6f443f5d18d0).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 <a id="purpose-noise"></a>
 ## Procedural noise
@@ -3370,6 +3774,8 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_f1c35c9c4e3f33b4).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Perlin noise](https://en.wikipedia.org/wiki/Perlin_noise) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 - [`math\stb_perlin_noise3`](../../docs/core_catalog/bindings/math.lm2#L40162)
 
   **Call shape [`stb_perlin_noise3`](../../docs/core_catalog/bindings/math.lm2#L40162):**
@@ -3383,6 +3789,8 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   Source: [stb_perlin.h:111](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_perlin.h#L111)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_43db81fc6c524cbf).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Perlin noise](https://en.wikipedia.org/wiki/Perlin_noise) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 - [`math\stb_perlin_noise3_derivatives`](../../docs/core_catalog/bindings/math.lm2#L40212)
 
@@ -3398,6 +3806,8 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_31e77bc04acc5963).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Perlin noise](https://en.wikipedia.org/wiki/Perlin_noise) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 - [`math\stb_perlin_noise3_seed`](../../docs/core_catalog/bindings/math.lm2#L40184)
 
   **Call shape [`stb_perlin_noise3_seed`](../../docs/core_catalog/bindings/math.lm2#L40184):**
@@ -3411,6 +3821,8 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   Source: [stb_perlin.h:117](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_perlin.h#L117)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_1ce1760ce1111811).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Perlin noise](https://en.wikipedia.org/wiki/Perlin_noise) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 - [`math\stb_perlin_noise3_wrap_nonpow2`](../../docs/core_catalog/bindings/math.lm2#L40234)
 
@@ -3426,6 +3838,8 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_83d6ee6775c718ed).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Perlin noise](https://en.wikipedia.org/wiki/Perlin_noise) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 - [`math\stb_perlin_ridge_noise3`](../../docs/core_catalog/bindings/math.lm2#L40112)
 
   **Call shape [`stb_perlin_ridge_noise3`](../../docs/core_catalog/bindings/math.lm2#L40112):**
@@ -3440,6 +3854,8 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_6193233e15f55521).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Perlin noise](https://en.wikipedia.org/wiki/Perlin_noise) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 - [`math\stb_perlin_turbulence_noise3`](../../docs/core_catalog/bindings/math.lm2#L40142)
 
   **Call shape [`stb_perlin_turbulence_noise3`](../../docs/core_catalog/bindings/math.lm2#L40142):**
@@ -3453,6 +3869,8 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   Source: [stb_perlin.h:122](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_perlin.h#L122)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_8740dbae905613df).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Perlin noise](https://en.wikipedia.org/wiki/Perlin_noise) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 <a id="purpose-context"></a>
 ## Contexts, memory and diagnostics
@@ -3472,6 +3890,8 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   Source: [lmx_cephes.h:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L112)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_2a187df77e099022).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
 <a id="base-operators"></a>
 ## Basic mathematical operators

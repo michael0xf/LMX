@@ -46,6 +46,8 @@ The context retains the algorithm and key between successive message chunks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_c0ba52ce84984f2c).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_auth_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7287)
 
   **Call shape [`crypto_auth_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7287):**
@@ -59,6 +61,8 @@ The context retains the algorithm and key between successive message chunks.
   Source: [crypto_auth.h:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth.h#L18)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_26e022e0ce201d66).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_auth_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7337)
 
@@ -74,6 +78,8 @@ The context retains the algorithm and key between successive message chunks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_f957b926af37c02a).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_auth_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9206)
 
   **Call shape [`crypto_auth_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9206):**
@@ -87,6 +93,8 @@ The context retains the algorithm and key between successive message chunks.
   Source: [crypto_auth.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth.h#L39) · [crypto_auth.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/crypto_auth.c#L37)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_e85cab647dfbc680).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_auth_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6999)
 
@@ -102,6 +110,8 @@ The context retains the algorithm and key between successive message chunks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_4bb59685766adba9).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_auth_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3146)
 
   **Call shape [`crypto_auth_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3146):**
@@ -115,6 +125,8 @@ The context retains the algorithm and key between successive message chunks.
   Source: [crypto_auth.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth.h#L34) · [crypto_auth.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/crypto_auth.c#L31)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_7f6a07b9818f271c).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\mbedtls_aes_cmac_prf_128`](../../docs/core_catalog/bindings/crypto.lm2#L13002)
 
@@ -133,6 +145,8 @@ The context retains the algorithm and key between successive message chunks.
   Source: [cmac.c:384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/cmac.c#L384) · [cmac.h:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cmac.h#L203)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8ac0e16b86dc86be).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Encryption Standard](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_cipher_auth_decrypt_ext`](../../docs/core_catalog/bindings/crypto.lm2#L17094)
 
@@ -156,6 +170,8 @@ The context retains the algorithm and key between successive message chunks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b2f92cea7a075354).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_cipher_auth_encrypt_ext`](../../docs/core_catalog/bindings/crypto.lm2#L17122)
 
   The authenticated encryption (AEAD/NIST_KW) function.
@@ -177,6 +193,8 @@ The context retains the algorithm and key between successive message chunks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2568bde1fa3abe31).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_cipher_cmac`](../../docs/core_catalog/bindings/crypto.lm2#L14630)
 
   This function calculates the full generic CMAC on the input buffer with the provided key.
@@ -196,6 +214,8 @@ The context retains the algorithm and key between successive message chunks.
   Source: [cmac.h:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cmac.h#L170) · [cmac.h:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cmac.h#L197)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3d2e7a726cbf5b01).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_cipher_cmac_finish`](../../docs/core_catalog/bindings/crypto.lm2#L17247)
 
@@ -217,6 +237,8 @@ The context retains the algorithm and key between successive message chunks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c189ed6174dc8454).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_cipher_cmac_reset`](../../docs/core_catalog/bindings/crypto.lm2#L24574)
 
   This function starts a new CMAC operation with the same key as the previous one.
@@ -237,6 +259,8 @@ The context retains the algorithm and key between successive message chunks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f06f5bab4ac9b320).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_cipher_cmac_starts`](../../docs/core_catalog/bindings/crypto.lm2#L17034)
 
   This function starts a new CMAC computation by setting the CMAC key, and preparing to authenticate the input data. It must be called with an initialized cipher context.
@@ -255,6 +279,8 @@ The context retains the algorithm and key between successive message chunks.
   Source: [cmac.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cmac.h#L75) · [cmac.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cmac.h#L105)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9eb517507d8b4c2a).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_cipher_cmac_update`](../../docs/core_catalog/bindings/crypto.lm2#L16998)
 
@@ -276,6 +302,8 @@ The context retains the algorithm and key between successive message chunks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_527e85bc2a9c7fe6).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_cmac_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11548)
 
   The CMAC checkup routine.
@@ -294,6 +322,8 @@ The context retains the algorithm and key between successive message chunks.
   Source: [cmac.h:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cmac.h#L226) · [cmac.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cmac.h#L239)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_cf99d7e45cabf378).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\psa_mac_abort`](../../docs/core_catalog/bindings/crypto.lm2#L25357)
 
@@ -340,6 +370,8 @@ The context retains the algorithm and key between successive message chunks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f82cf22b2ca924a1).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\psa_mac_compute`](../../docs/core_catalog/bindings/crypto.lm2#L13772)
 
   Calculate the MAC (message authentication code) of a message.
@@ -374,6 +406,8 @@ The context retains the algorithm and key between successive message chunks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3d47e92e105ed2d4).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\psa_mac_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L23267)
 
   Return an initial value for a MAC operation object.
@@ -389,6 +423,8 @@ The context retains the algorithm and key between successive message chunks.
   Source: [crypto.h:1311](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1311) · [crypto.h:1313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1313)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_36314240f19bb551).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\psa_mac_update`](../../docs/core_catalog/bindings/crypto.lm2#L21953)
 
@@ -439,6 +475,8 @@ The context retains the algorithm and key between successive message chunks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1593997f40b2bd65).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\psa_mac_verify`](../../docs/core_catalog/bindings/crypto.lm2#L13675)
 
   Calculate the MAC of a message and compare it with a reference value.
@@ -475,6 +513,8 @@ The context retains the algorithm and key between successive message chunks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c03a37f58005a0d3).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\psa_mac_verify_finish`](../../docs/core_catalog/bindings/crypto.lm2#L21974)
 
   Finish the calculation of the MAC of a message and compare it with an expected value.
@@ -507,6 +547,8 @@ The context retains the algorithm and key between successive message chunks.
   Source: [crypto.h:1519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1519) · [crypto.h:1557](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1557)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_20e39c52d33234c2).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\psa_mac_verify_setup`](../../docs/core_catalog/bindings/crypto.lm2#L22017)
 
@@ -542,6 +584,8 @@ The context retains the algorithm and key between successive message chunks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b0252a0d38180575).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 ### HMAC
 
 HMAC combines a key with a selected hash function and supports one-shot or streaming computation.
@@ -569,6 +613,8 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_15608a5ff450979b).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_auth_hmacsha256_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7292)
 
   **Call shape [`crypto_auth_hmacsha256_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7292):**
@@ -582,6 +628,8 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
   Source: [crypto_auth_hmacsha256.h:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha256.h#L17)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_bb479689fe7f751f).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_auth_hmacsha256_final`](../../docs/core_catalog/bindings/crypto.lm2#L3316)
 
@@ -597,6 +645,8 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_8eefc3d4e6e8e138).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_auth_hmacsha256_init`](../../docs/core_catalog/bindings/crypto.lm2#L3288)
 
   **Call shape [`crypto_auth_hmacsha256_init`](../../docs/core_catalog/bindings/crypto.lm2#L3288):**
@@ -610,6 +660,8 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
   Source: [crypto_auth_hmacsha256.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha256.h#L47) · [auth_hmacsha256.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/hmacsha256/auth_hmacsha256.c#L38)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_5c57e05a076ff78e).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_auth_hmacsha256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7297)
 
@@ -625,6 +677,8 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_0e083b2c7e1c12b4).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_auth_hmacsha256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9226)
 
   **Call shape [`crypto_auth_hmacsha256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9226):**
@@ -638,6 +692,8 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
   Source: [crypto_auth_hmacsha256.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha256.h#L63) · [auth_hmacsha256.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/hmacsha256/auth_hmacsha256.c#L31)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_af1b42114e9ab769).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_auth_hmacsha256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7302)
 
@@ -653,6 +709,8 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_96b912fbd8710d7d).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_auth_hmacsha256_update`](../../docs/core_catalog/bindings/crypto.lm2#L3303)
 
   **Call shape [`crypto_auth_hmacsha256_update`](../../docs/core_catalog/bindings/crypto.lm2#L3303):**
@@ -666,6 +724,8 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
   Source: [crypto_auth_hmacsha256.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha256.h#L52) · [auth_hmacsha256.c:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/hmacsha256/auth_hmacsha256.c#L77)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_af8d29ede30e8ba5).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_auth_hmacsha256_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3117)
 
@@ -681,6 +741,8 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d46596dc5f5c23c9).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_auth_hmacsha512`](../../docs/core_catalog/bindings/crypto.lm2#L4789)
 
   **Call shape [`crypto_auth_hmacsha512`](../../docs/core_catalog/bindings/crypto.lm2#L4789):**
@@ -694,6 +756,8 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
   Source: [crypto_auth_hmacsha512.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha512.h#L24) · [auth_hmacsha512.c:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/hmacsha512/auth_hmacsha512.c#L101)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_194eab06bed6c0fb).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_auth_hmacsha512256`](../../docs/core_catalog/bindings/crypto.lm2#L4799)
 
@@ -709,6 +773,8 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_154adb4b3bae77f3).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_auth_hmacsha512256_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7307)
 
   **Call shape [`crypto_auth_hmacsha512256_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7307):**
@@ -722,6 +788,8 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
   Source: [crypto_auth_hmacsha512256.h:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha512256.h#L17)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_91dbbb81c5de9ef4).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_auth_hmacsha512256_final`](../../docs/core_catalog/bindings/crypto.lm2#L3360)
 
@@ -737,6 +805,8 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d4274a469239859c).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_auth_hmacsha512256_init`](../../docs/core_catalog/bindings/crypto.lm2#L3331)
 
   **Call shape [`crypto_auth_hmacsha512256_init`](../../docs/core_catalog/bindings/crypto.lm2#L3331):**
@@ -750,6 +820,8 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
   Source: [crypto_auth_hmacsha512256.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha512256.h#L44) · [auth_hmacsha512256.c:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/hmacsha512256/auth_hmacsha512256.c#L39)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_8eaaff07c0867f23).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_auth_hmacsha512256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7312)
 
@@ -765,6 +837,8 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_035a9201a5bde98b).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_auth_hmacsha512256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9246)
 
   **Call shape [`crypto_auth_hmacsha512256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9246):**
@@ -778,6 +852,8 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
   Source: [crypto_auth_hmacsha512256.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha512256.h#L58) · [auth_hmacsha512256.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/hmacsha512256/auth_hmacsha512256.c#L31)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_0b8db7c5fdf895ec).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_auth_hmacsha512256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7317)
 
@@ -793,6 +869,8 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_24b60472dcd94627).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_auth_hmacsha512256_update`](../../docs/core_catalog/bindings/crypto.lm2#L3346)
 
   **Call shape [`crypto_auth_hmacsha512256_update`](../../docs/core_catalog/bindings/crypto.lm2#L3346):**
@@ -806,6 +884,8 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
   Source: [crypto_auth_hmacsha512256.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha512256.h#L49) · [auth_hmacsha512256.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/hmacsha512256/auth_hmacsha512256.c#L47)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_6d401919d355cdf1).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_auth_hmacsha512256_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3127)
 
@@ -821,6 +901,8 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_ec45865cab411620).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_auth_hmacsha512_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7322)
 
   **Call shape [`crypto_auth_hmacsha512_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7322):**
@@ -834,6 +916,8 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
   Source: [crypto_auth_hmacsha512.h:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha512.h#L17)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_a8f4657e08dbc7f9).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_auth_hmacsha512_final`](../../docs/core_catalog/bindings/crypto.lm2#L3403)
 
@@ -849,6 +933,8 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_a896eb390c4b60af).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_auth_hmacsha512_init`](../../docs/core_catalog/bindings/crypto.lm2#L3375)
 
   **Call shape [`crypto_auth_hmacsha512_init`](../../docs/core_catalog/bindings/crypto.lm2#L3375):**
@@ -862,6 +948,8 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
   Source: [crypto_auth_hmacsha512.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha512.h#L47) · [auth_hmacsha512.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/hmacsha512/auth_hmacsha512.c#L38)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_f4e15ae7dbe53b0c).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_auth_hmacsha512_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7327)
 
@@ -877,6 +965,8 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_710cae41e80c3892).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_auth_hmacsha512_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9266)
 
   **Call shape [`crypto_auth_hmacsha512_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9266):**
@@ -890,6 +980,8 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
   Source: [crypto_auth_hmacsha512.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha512.h#L61) · [auth_hmacsha512.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/hmacsha512/auth_hmacsha512.c#L31)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_0cf75ed2c27946a2).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_auth_hmacsha512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7332)
 
@@ -905,6 +997,8 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_f57a9f719c7bf6bb).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_auth_hmacsha512_update`](../../docs/core_catalog/bindings/crypto.lm2#L3390)
 
   **Call shape [`crypto_auth_hmacsha512_update`](../../docs/core_catalog/bindings/crypto.lm2#L3390):**
@@ -919,6 +1013,8 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_ccfb3e0fc234ed0f).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_auth_hmacsha512_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3137)
 
   **Call shape [`crypto_auth_hmacsha512_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3137):**
@@ -932,6 +1028,8 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
   Source: [crypto_auth_hmacsha512.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha512.h#L30) · [auth_hmacsha512.c:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/hmacsha512/auth_hmacsha512.c#L114)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_5854a33ab64cf428).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\mbedtls_hmac_drbg_free`](../../docs/core_catalog/bindings/crypto.lm2#L24863)
 
@@ -949,6 +1047,8 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_642521a4a248e004).
 
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_hmac_drbg_init`](../../docs/core_catalog/bindings/crypto.lm2#L24869)
 
   HMAC_DRBG context initialization.
@@ -964,6 +1064,8 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
   Source: [hmac_drbg.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/hmac_drbg.c#L30) · [hmac_drbg.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/hmac_drbg.h#L104)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9acee963d3abc690).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_hmac_drbg_random`](../../docs/core_catalog/bindings/crypto.lm2#L14221)
 
@@ -985,6 +1087,8 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
   Source: [hmac_drbg.c:379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/hmac_drbg.c#L379) · [hmac_drbg.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/hmac_drbg.h#L365)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_11ee9e8f76f7bb68).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_hmac_drbg_random_with_add`](../../docs/core_catalog/bindings/crypto.lm2#L14292)
 
@@ -1008,6 +1112,8 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7b10f9e2222587a8).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_hmac_drbg_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L18954)
 
   This function reseeds the HMAC_DRBG context, that is extracts data from the entropy source.
@@ -1027,6 +1133,8 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
   Source: [hmac_drbg.c:207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/hmac_drbg.c#L207) · [hmac_drbg.h:288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/hmac_drbg.h#L288)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6672c5538fe5ed9a).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_hmac_drbg_seed`](../../docs/core_catalog/bindings/crypto.lm2#L19024)
 
@@ -1052,6 +1160,8 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_52d7173a2eee6814).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_hmac_drbg_seed_buf`](../../docs/core_catalog/bindings/crypto.lm2#L18996)
 
   Simplified HMAC_DRBG initialisation (for use with deterministic ECDSA)
@@ -1074,6 +1184,8 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_622c34d0b93c5147).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_hmac_drbg_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11590)
 
   The HMAC_DRBG Checkup routine.
@@ -1093,6 +1205,8 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3d7c399fec9194fc).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_hmac_drbg_set_entropy_len`](../../docs/core_catalog/bindings/crypto.lm2#L19036)
 
   This function sets the amount of entropy grabbed on each seed or reseed.
@@ -1108,6 +1222,8 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
   Source: [hmac_drbg.c:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/hmac_drbg.c#L286) · [hmac_drbg.h:241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/hmac_drbg.h#L241)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_02abfda5a54db2d6).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_hmac_drbg_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L18977)
 
@@ -1125,6 +1241,8 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_cf65ad5013bf240c).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_hmac_drbg_set_reseed_interval`](../../docs/core_catalog/bindings/crypto.lm2#L18966)
 
   Set the reseed interval.
@@ -1140,6 +1258,8 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
   Source: [hmac_drbg.c:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/hmac_drbg.c#L294) · [hmac_drbg.h:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/hmac_drbg.h#L253)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c89cea180accd91d).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_hmac_drbg_update`](../../docs/core_catalog/bindings/crypto.lm2#L18935)
 
@@ -1159,6 +1279,8 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
   Source: [hmac_drbg.c:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/hmac_drbg.c#L40) · [hmac_drbg.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/hmac_drbg.h#L268)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a3bc0eac37987444).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_hmac_drbg_update_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L18909)
 
@@ -1183,6 +1305,8 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_85b8bc38cef8c5fa).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_hmac_drbg_write_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L18918)
 
   This function writes a seed file.
@@ -1204,6 +1328,8 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8f65459252632033).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_md_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L15029)
 
   This function calculates the full generic HMAC on the input buffer with the provided key.
@@ -1223,6 +1349,8 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
   Source: [md.h:495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L495) · [md.h:518](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L518)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_4e22a7d0ca1d07b0).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_md_hmac_finish`](../../docs/core_catalog/bindings/crypto.lm2#L19297)
 
@@ -1264,6 +1392,8 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9ee75deb1aa92996).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_md_hmac_reset`](../../docs/core_catalog/bindings/crypto.lm2#L24940)
 
   This function prepares to authenticate a new message with the same key as the previous HMAC operation.
@@ -1303,6 +1433,8 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
   Source: [md.h:477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L477) · [md.h:493](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L493)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1dd67acf25fc10d3).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_md_hmac_starts`](../../docs/core_catalog/bindings/crypto.lm2#L19215)
 
@@ -1344,6 +1476,8 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f11d89508e881d6d).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_md_hmac_update`](../../docs/core_catalog/bindings/crypto.lm2#L19191)
 
   This function feeds an input buffer into an ongoing HMAC computation.
@@ -1384,6 +1518,8 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_38720656d901e7d3).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_oid_get_md_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L14546)
 
   Translate hmac algorithm OID into md_type
@@ -1401,6 +1537,8 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
   Source: [oid.h:643](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L643) · [oid.h:651](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L651)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c070e91e68a2af3b).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 ### Poly1305 and one-time authenticators
 
@@ -1427,6 +1565,8 @@ Authentication and verification use a key and the exact message byte sequence.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_3e0a08d902c238b9).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_onetimeauth_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7991)
 
   **Call shape [`crypto_onetimeauth_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7991):**
@@ -1440,6 +1580,8 @@ Authentication and verification use a key and the exact message byte sequence.
   Source: [crypto_onetimeauth.h:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_onetimeauth.h#L23)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_0a742400fb68cc48).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_onetimeauth_final`](../../docs/core_catalog/bindings/crypto.lm2#L3794)
 
@@ -1455,6 +1597,8 @@ Authentication and verification use a key and the exact message byte sequence.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_32d7ceed00ce6a7d).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_onetimeauth_init`](../../docs/core_catalog/bindings/crypto.lm2#L3767)
 
   **Call shape [`crypto_onetimeauth_init`](../../docs/core_catalog/bindings/crypto.lm2#L3767):**
@@ -1468,6 +1612,8 @@ Authentication and verification use a key and the exact message byte sequence.
   Source: [crypto_onetimeauth.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_onetimeauth.h#L44) · [crypto_onetimeauth.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_onetimeauth/crypto_onetimeauth.c#L38)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d6461aa8bc98b8aa).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_onetimeauth_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7996)
 
@@ -1483,6 +1629,8 @@ Authentication and verification use a key and the exact message byte sequence.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_31b504a35716f19b).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_onetimeauth_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9627)
 
   **Call shape [`crypto_onetimeauth_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9627):**
@@ -1496,6 +1644,8 @@ Authentication and verification use a key and the exact message byte sequence.
   Source: [crypto_onetimeauth.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_onetimeauth.h#L58) · [crypto_onetimeauth.c:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_onetimeauth/crypto_onetimeauth.c#L68)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_70e827b411095391).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_onetimeauth_poly1305`](../../docs/core_catalog/bindings/crypto.lm2#L4819)
 
@@ -1511,6 +1661,8 @@ Authentication and verification use a key and the exact message byte sequence.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_6fba656353272e5c).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Poly1305](https://en.wikipedia.org/wiki/Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_onetimeauth_poly1305_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L8001)
 
   **Call shape [`crypto_onetimeauth_poly1305_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L8001):**
@@ -1524,6 +1676,8 @@ Authentication and verification use a key and the exact message byte sequence.
   Source: [crypto_onetimeauth_poly1305.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_onetimeauth_poly1305.h#L28)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_3ac714b5a1391fe1).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Poly1305](https://en.wikipedia.org/wiki/Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_onetimeauth_poly1305_final`](../../docs/core_catalog/bindings/crypto.lm2#L3753)
 
@@ -1539,6 +1693,8 @@ Authentication and verification use a key and the exact message byte sequence.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_5a32bbdb92e5f34a).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Poly1305](https://en.wikipedia.org/wiki/Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_onetimeauth_poly1305_init`](../../docs/core_catalog/bindings/crypto.lm2#L3724)
 
   **Call shape [`crypto_onetimeauth_poly1305_init`](../../docs/core_catalog/bindings/crypto.lm2#L3724):**
@@ -1552,6 +1708,8 @@ Authentication and verification use a key and the exact message byte sequence.
   Source: [crypto_onetimeauth_poly1305.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_onetimeauth_poly1305.h#L49) · [onetimeauth_poly1305.c:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_onetimeauth/poly1305/onetimeauth_poly1305.c#L34)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_33704822936188a7).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Poly1305](https://en.wikipedia.org/wiki/Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_onetimeauth_poly1305_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L8006)
 
@@ -1567,6 +1725,8 @@ Authentication and verification use a key and the exact message byte sequence.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_46921b4e2afd74a5).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Poly1305](https://en.wikipedia.org/wiki/Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_onetimeauth_poly1305_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9647)
 
   **Call shape [`crypto_onetimeauth_poly1305_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9647):**
@@ -1580,6 +1740,8 @@ Authentication and verification use a key and the exact message byte sequence.
   Source: [crypto_onetimeauth_poly1305.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_onetimeauth_poly1305.h#L65) · [onetimeauth_poly1305.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_onetimeauth/poly1305/onetimeauth_poly1305.c#L73)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_25cf44e617415305).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Poly1305](https://en.wikipedia.org/wiki/Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_onetimeauth_poly1305_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L8011)
 
@@ -1595,6 +1757,8 @@ Authentication and verification use a key and the exact message byte sequence.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_9a10a8278da76c41).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Poly1305](https://en.wikipedia.org/wiki/Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_onetimeauth_poly1305_update`](../../docs/core_catalog/bindings/crypto.lm2#L3739)
 
   **Call shape [`crypto_onetimeauth_poly1305_update`](../../docs/core_catalog/bindings/crypto.lm2#L3739):**
@@ -1608,6 +1772,8 @@ Authentication and verification use a key and the exact message byte sequence.
   Source: [crypto_onetimeauth_poly1305.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_onetimeauth_poly1305.h#L54) · [onetimeauth_poly1305.c:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_onetimeauth/poly1305/onetimeauth_poly1305.c#L41)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_a68eb2f1f134d535).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Poly1305](https://en.wikipedia.org/wiki/Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_onetimeauth_poly1305_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3156)
 
@@ -1623,6 +1789,8 @@ Authentication and verification use a key and the exact message byte sequence.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_55b5aa61e2facc05).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Poly1305](https://en.wikipedia.org/wiki/Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_onetimeauth_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L7034)
 
   **Call shape [`crypto_onetimeauth_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L7034):**
@@ -1636,6 +1804,8 @@ Authentication and verification use a key and the exact message byte sequence.
   Source: [crypto_onetimeauth.h:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_onetimeauth.h#L31)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_96d99ddd863829df).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_onetimeauth_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L8016)
 
@@ -1651,6 +1821,8 @@ Authentication and verification use a key and the exact message byte sequence.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_7552414123145dd1).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_onetimeauth_update`](../../docs/core_catalog/bindings/crypto.lm2#L3781)
 
   **Call shape [`crypto_onetimeauth_update`](../../docs/core_catalog/bindings/crypto.lm2#L3781):**
@@ -1665,6 +1837,8 @@ Authentication and verification use a key and the exact message byte sequence.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_19ad26f4909f76bb).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\crypto_onetimeauth_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3166)
 
   **Call shape [`crypto_onetimeauth_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3166):**
@@ -1678,6 +1852,8 @@ Authentication and verification use a key and the exact message byte sequence.
   Source: [crypto_onetimeauth.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_onetimeauth.h#L39) · [crypto_onetimeauth.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_onetimeauth/crypto_onetimeauth.c#L31)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_0d7a4634071b7538).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\crypto_poly1305`](../../docs/core_catalog/bindings/crypto.lm2#L27666)
 
@@ -1695,6 +1871,8 @@ Authentication and verification use a key and the exact message byte sequence.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_e42d998e7a39d1a6).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Poly1305](https://en.wikipedia.org/wiki/Poly1305) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Repository: monocypher: crypto_poly1305](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L284)
+
 - [`crypto\crypto_poly1305_final`](../../docs/core_catalog/bindings/crypto.lm2#L27368)
 
   **Call shape [`crypto_poly1305_final`](../../docs/core_catalog/bindings/crypto.lm2#L27368):**
@@ -1708,6 +1886,8 @@ Authentication and verification use a key and the exact message byte sequence.
   Source: [monocypher.h:302](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L302)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_3d051ae3f26dc6ff).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Poly1305](https://en.wikipedia.org/wiki/Poly1305) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Repository: monocypher: crypto_poly1305_final](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L302)
 
 - [`crypto\crypto_poly1305_init`](../../docs/core_catalog/bindings/crypto.lm2#L27344)
 
@@ -1723,6 +1903,8 @@ Authentication and verification use a key and the exact message byte sequence.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_b62de33bdd3f09f5).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Poly1305](https://en.wikipedia.org/wiki/Poly1305) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Repository: monocypher: crypto_poly1305_init](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L299)
+
 - [`crypto\crypto_poly1305_update`](../../docs/core_catalog/bindings/crypto.lm2#L27357)
 
   **Call shape [`crypto_poly1305_update`](../../docs/core_catalog/bindings/crypto.lm2#L27357):**
@@ -1736,6 +1918,8 @@ Authentication and verification use a key and the exact message byte sequence.
   Source: [monocypher.h:300](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L300)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_1d5b01688ef6eb2c).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Poly1305](https://en.wikipedia.org/wiki/Poly1305) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Repository: monocypher: crypto_poly1305_update](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L300)
 
 - [`crypto\mbedtls_poly1305_finish`](../../docs/core_catalog/bindings/crypto.lm2#L20294)
 
@@ -1756,6 +1940,8 @@ Authentication and verification use a key and the exact message byte sequence.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_eef6f051b9d161c1).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Poly1305](https://en.wikipedia.org/wiki/Poly1305) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_poly1305_free`](../../docs/core_catalog/bindings/crypto.lm2#L25107)
 
   This function releases and clears the specified Poly1305 context.
@@ -1772,6 +1958,8 @@ Authentication and verification use a key and the exact message byte sequence.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0c40006b117257cf).
 
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Poly1305](https://en.wikipedia.org/wiki/Poly1305) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_poly1305_init`](../../docs/core_catalog/bindings/crypto.lm2#L25113)
 
   This function initializes the specified Poly1305 context.
@@ -1787,6 +1975,8 @@ Authentication and verification use a key and the exact message byte sequence.
   Source: [poly1305.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/poly1305.h#L51) · [poly1305.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/poly1305.h#L66)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_16f372a2e768825b).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Poly1305](https://en.wikipedia.org/wiki/Poly1305) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_poly1305_mac`](../../docs/core_catalog/bindings/crypto.lm2#L12980)
 
@@ -1807,6 +1997,8 @@ Authentication and verification use a key and the exact message byte sequence.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d2b29457685d772b).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Poly1305](https://en.wikipedia.org/wiki/Poly1305) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_poly1305_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11632)
 
   The Poly1305 checkup routine.
@@ -1825,6 +2017,8 @@ Authentication and verification use a key and the exact message byte sequence.
   Source: [poly1305.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/poly1305.h#L155) · [poly1305.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/poly1305.h#L161)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0595337b25e050f6).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Poly1305](https://en.wikipedia.org/wiki/Poly1305) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_poly1305_starts`](../../docs/core_catalog/bindings/crypto.lm2#L20261)
 
@@ -1845,6 +2039,8 @@ Authentication and verification use a key and the exact message byte sequence.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ebfd5a517c50cc22).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Poly1305](https://en.wikipedia.org/wiki/Poly1305) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_poly1305_update`](../../docs/core_catalog/bindings/crypto.lm2#L20278)
 
   This functions feeds an input buffer into an ongoing Poly1305 computation.
@@ -1863,5 +2059,7 @@ Authentication and verification use a key and the exact message byte sequence.
   Source: [poly1305.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/poly1305.h#L94) · [poly1305.h:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/poly1305.h#L112)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_90682d3302d605bb).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Poly1305](https://en.wikipedia.org/wiki/Poly1305) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 [All operator groups](../operators.en.md) · [Cryptography](crypto.en.md)

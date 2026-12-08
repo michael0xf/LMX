@@ -56,6 +56,8 @@ H5TB represents an HDF5 table as records with named fields. Read the whole table
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ca358577df2c63d6).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data type](https://en.wikipedia.org/wiki/Data_type) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\table\H5TBAget_title`](../../docs/core_catalog/bindings/document.lm2#L107007)
 
   -------------------------------------------------------------------------- H5TBget_title() returns the title of the table identified by `loc_id` in a buffer `table_title.`
@@ -79,6 +81,8 @@ H5TB represents an HDF5 table as records with named fields. Read the whole table
   Source: [H5TB.c:2808](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TB.c#L2808) · [H5TBpublic.h:705](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TBpublic.h#L705)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_922e0df6f22b67f8).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data type](https://en.wikipedia.org/wiki/Data_type) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\table\H5TBdelete_field`](../../docs/core_catalog/bindings/document.lm2#L106581)
 
@@ -104,6 +108,8 @@ H5TB represents an HDF5 table as records with named fields. Read the whole table
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b5aebd550a1f3dde).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data type](https://en.wikipedia.org/wiki/Data_type) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\table\H5TBget_field_info`](../../docs/core_catalog/bindings/document.lm2#L106561)
 
   -------------------------------------------------------------------------- H5TBget_field_info() gets information about a dataset named `dset_name` attached to the object specified by the identifier `loc_id.`
@@ -127,6 +133,8 @@ H5TB represents an HDF5 table as records with named fields. Read the whole table
   Source: [H5TB.c:2977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TB.c#L2977) · [H5TBpublic.h:493](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TBpublic.h#L493)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_e449f75908d025a9).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data type](https://en.wikipedia.org/wiki/Data_type) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\table\H5TBget_table_info`](../../docs/core_catalog/bindings/document.lm2#L106965)
 
@@ -152,6 +160,8 @@ H5TB represents an HDF5 table as records with named fields. Read the whole table
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c9e6b3eaf3ba7654).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data type](https://en.wikipedia.org/wiki/Data_type) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\table\H5TBinsert_field`](../../docs/core_catalog/bindings/document.lm2#L106609)
 
   -------------------------------------------------------------------------- H5TBinsert_field() inserts a new field named `field_name` into the table `dset_name.` Note: this function requires the table to be re-created and rewritten in its entirety, and this can result in some unused space in the file, and can also take a great deal of time if the table is large.
@@ -175,6 +185,8 @@ H5TB represents an HDF5 table as records with named fields. Read the whole table
   Source: [H5TB.c:1928](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TB.c#L1928) · [H5TBpublic.h:647](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TBpublic.h#L647)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_62b79a00ec5250d1).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data type](https://en.wikipedia.org/wiki/Data_type) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\table\H5TBread_fields_index`](../../docs/core_catalog/bindings/document.lm2#L106751)
 
@@ -200,6 +212,8 @@ H5TB represents an HDF5 table as records with named fields. Read the whole table
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_6aaf18747b6e8cbf).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data type](https://en.wikipedia.org/wiki/Data_type) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\table\H5TBread_fields_name`](../../docs/core_catalog/bindings/document.lm2#L106640)
 
   -------------------------------------------------------------------------- H5TBread_fields_name() reads the fields identified by `field_names` from a dataset named `dset_name` attached to the object specified by the identifier `loc_id.`
@@ -223,6 +237,8 @@ H5TB represents an HDF5 table as records with named fields. Read the whole table
   Source: [H5TB.c:840](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TB.c#L840) · [H5TBpublic.h:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TBpublic.h#L358)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_e8fd141e0202b2ae).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data type](https://en.wikipedia.org/wiki/Data_type) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\table\H5TBread_records`](../../docs/core_catalog/bindings/document.lm2#L106917)
 
@@ -248,6 +264,8 @@ H5TB represents an HDF5 table as records with named fields. Read the whole table
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_62bcf05ec8209220).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data type](https://en.wikipedia.org/wiki/Data_type) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\table\H5TBread_table`](../../docs/core_catalog/bindings/document.lm2#L106991)
 
   -------------------------------------------------------------------------- H5TBread_table() reads a table named dset_name attached to the object specified by the identifier `loc_id.`
@@ -271,6 +289,8 @@ H5TB represents an HDF5 table as records with named fields. Read the whole table
   Source: [H5TB.c:709](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TB.c#L709) · [H5TBpublic.h:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TBpublic.h#L327)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d9610425e9a03995).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data type](https://en.wikipedia.org/wiki/Data_type) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 <a id="purpose-writing"></a>
 ## Writing data
@@ -308,6 +328,8 @@ Overwriting records preserves table structure and replaces data from a specified
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9075c7fb5f39c955).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data type](https://en.wikipedia.org/wiki/Data_type) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\table\H5TBwrite_fields_index`](../../docs/core_catalog/bindings/document.lm2#L106785)
 
   -------------------------------------------------------------------------- field_index array. H5TBwrite_fields_index() overwrites one or several fields specified by `field_index` with a buffer `buf` from a dataset named `dset_name` attached to the object specified by the identifier `loc_id.`
@@ -332,6 +354,8 @@ Overwriting records preserves table structure and replaces data from a specified
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_e313e7de1973f7b3).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data type](https://en.wikipedia.org/wiki/Data_type) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\table\H5TBwrite_fields_name`](../../docs/core_catalog/bindings/document.lm2#L106672)
 
   -------------------------------------------------------------------------- H5TBwrite_fields_name() overwrites one or several fields specified by `field_names` with data in `buf` from a dataset named `dset_name` attached to the object specified by the identifier `loc_id.`
@@ -355,6 +379,8 @@ Overwriting records preserves table structure and replaces data from a specified
   Source: [H5TB.c:389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TB.c#L389) · [H5TBpublic.h:246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TBpublic.h#L246)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_83cc1476aa59ffaf).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data type](https://en.wikipedia.org/wiki/Data_type) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 <a id="purpose-configuration"></a>
 ## Creating and modifying records
@@ -392,6 +418,8 @@ Creation defines fields and initial records. Appending, insertion and deletion c
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_4e8afa64ba4396b9).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data type](https://en.wikipedia.org/wiki/Data_type) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\table\H5TBappend_records`](../../docs/core_catalog/bindings/document.lm2#L106945)
 
   -------------------------------------------------------------------------- H5TBappend_records() adds records to the end of the table named `dset_name` attached to the object specified by the identifier `loc_id.` The dataset is extended to hold the new records.
@@ -415,6 +443,8 @@ Creation defines fields and initial records. Appending, insertion and deletion c
   Source: [H5TB.c:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TB.c#L240) · [H5TBpublic.h:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TBpublic.h#L181)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_62f4506d51860708).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data type](https://en.wikipedia.org/wiki/Data_type) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\table\H5TBcombine_tables`](../../docs/core_catalog/bindings/document.lm2#L106696)
 
@@ -440,6 +470,8 @@ Creation defines fields and initial records. Appending, insertion and deletion c
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_075453d797ecb596).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data type](https://en.wikipedia.org/wiki/Data_type) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\table\H5TBdelete_record`](../../docs/core_catalog/bindings/document.lm2#L106806)
 
   -------------------------------------------------------------------------- H5TBdelete_record() deletes nrecords number of records starting from `start` from the middle of the table `dset_name` ("pulling up" all the records after it).
@@ -461,6 +493,8 @@ Creation defines fields and initial records. Appending, insertion and deletion c
   Source: [H5TB.c:1147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TB.c#L1147) · [H5TBpublic.h:536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TBpublic.h#L536)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_14386abbf30561c6).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data type](https://en.wikipedia.org/wiki/Data_type) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 - [`document\table\H5TBinsert_record`](../../docs/core_catalog/bindings/document.lm2#L106889)
 
@@ -486,6 +520,8 @@ Creation defines fields and initial records. Appending, insertion and deletion c
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_22f3e9d5099115f0).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data type](https://en.wikipedia.org/wiki/Data_type) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
+
 - [`document\table\H5TBmake_table`](../../docs/core_catalog/bindings/document.lm2#L106532)
 
   -------------------------------------------------------------------------- H5TBmake_table() creates and writes a dataset named dset_name attached to the object specified by the identifier loc_id.
@@ -506,5 +542,7 @@ Creation defines fields and initial records. Appending, insertion and deletion c
   Source: [H5TB.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TB.c#L38) · [H5TBpublic.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TBpublic.h#L130)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_30f69b296f4d21c5).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data type](https://en.wikipedia.org/wiki/Data_type) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
 [All operator groups](../operators.en.md)

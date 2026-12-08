@@ -50,6 +50,8 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a8fa03a87f232825).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_asn1_free_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L24472)
 
   Free a mbedtls_asn1_named_data entry
@@ -65,6 +67,8 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
   Source: [asn1.h:599](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L599) · [asn1.h:611](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L611)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6d5bea8b242b2231).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_asn1_free_named_data_list`](../../docs/core_catalog/bindings/crypto.lm2#L25432)
 
@@ -82,6 +86,8 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8c9b7fd7edc29831).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_asn1_free_named_data_list_shallow`](../../docs/core_catalog/bindings/crypto.lm2#L24482)
 
   Free all shallow entries in a mbedtls_asn1_named_data list, but do not free internal pointer targets.
@@ -97,6 +103,8 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
   Source: [asn1.h:624](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L624) · [asn1.h:631](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L631)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_314a74a07d10da9f).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_asn1_get_alg`](../../docs/core_catalog/bindings/crypto.lm2#L22749)
 
@@ -116,6 +124,8 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d28b87d7ef15a641).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_asn1_get_alg_null`](../../docs/core_catalog/bindings/crypto.lm2#L22728)
 
   Retrieve an AlgorithmIdentifier ASN.1 sequence with NULL or no params. Updates the pointer to immediately behind the full AlgorithmIdentifier.
@@ -133,6 +143,8 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
   Source: [asn1.h:566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L566) · [asn1.h:581](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L581)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7df1da18cc68ac4f).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_asn1_get_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L22710)
 
@@ -156,6 +168,8 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d5bef2acae08c78a).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_asn1_get_bitstring_null`](../../docs/core_catalog/bindings/crypto.lm2#L22831)
 
   Retrieve a bitstring ASN.1 tag without unused bits and its value. Updates the pointer to the beginning of the bit/octet string.
@@ -178,6 +192,8 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_26dcec48bcc7861b).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_asn1_get_bool`](../../docs/core_catalog/bindings/crypto.lm2#L22670)
 
   Retrieve a boolean ASN.1 tag and its value. Updates the pointer to immediately behind the full tag.
@@ -197,6 +213,8 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
   Source: [asn1.h:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L251) · [asn1.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L266)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ec2361df68e763cb).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_asn1_get_enum`](../../docs/core_catalog/bindings/crypto.lm2#L22681)
 
@@ -220,6 +238,8 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_52b2099bf364df6c).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_asn1_get_int`](../../docs/core_catalog/bindings/crypto.lm2#L22692)
 
   Retrieve an integer ASN.1 tag and its value. Updates the pointer to immediately behind the full tag.
@@ -242,6 +262,8 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a9de755443b8945e).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_asn1_get_len`](../../docs/core_catalog/bindings/crypto.lm2#L22843)
 
   Get the length of an ASN.1 element. Updates the pointer to immediately behind the length.
@@ -262,6 +284,8 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
   Source: [asn1parse.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/asn1parse.c#L25) · [asn1.h:202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L202)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e01732b891deb179).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_asn1_get_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L22796)
 
@@ -285,6 +309,8 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
   Source: [asn1.h:523](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L523) · [asn1.h:541](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L541)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d9b893ab901685d9).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_asn1_get_sequence_of`](../../docs/core_catalog/bindings/crypto.lm2#L22777)
 
@@ -312,6 +338,8 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a0161113dae0d593).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_asn1_get_tag`](../../docs/core_catalog/bindings/crypto.lm2#L22866)
 
   Get the tag and length of the element. Check for the requested tag. Updates the pointer to immediately behind the tag and length.
@@ -335,6 +363,8 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_abd6a5a53c27d32c).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_asn1_sequence_free`](../../docs/core_catalog/bindings/crypto.lm2#L24493)
 
   Free a heap-allocated linked list presentation of an ASN.1 sequence, including the first element.
@@ -350,6 +380,8 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
   Source: [asn1.h:405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L405) · [asn1.h:426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L426)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1b5ccad93a494b8b).
+
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_asn1_store_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L22406)
 
@@ -369,6 +401,8 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
   Source: [asn1write.h:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L358) · [asn1write.h:379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L379)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_019bd70f1832308e).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_asn1_traverse_sequence_of`](../../docs/core_catalog/bindings/crypto.lm2#L22939)
 
@@ -397,6 +431,8 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
   Source: [asn1parse.c:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/asn1parse.c#L216) · [asn1.h:428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L428)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_bf390e65ba85e87c).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 ### ASN.1 writing
 
@@ -431,6 +467,8 @@ The result is the byte count written or a negative error code. The next call con
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_209ce75bffb2db15).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_asn1_write_algorithm_identifier_ext`](../../docs/core_catalog/bindings/crypto.lm2#L22521)
 
   Write an AlgorithmIdentifier sequence in ASN.1 format.
@@ -449,6 +487,8 @@ The result is the byte count written or a negative error code. The next call con
   Source: [asn1write.h:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L158) · [asn1write.h:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L174)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1dd86e00f0e62aa6).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_asn1_write_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L22539)
 
@@ -469,6 +509,8 @@ The result is the byte count written or a negative error code. The next call con
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_049f00d9df764666).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_asn1_write_bool`](../../docs/core_catalog/bindings/crypto.lm2#L22592)
 
   Write a boolean tag (#MBEDTLS_ASN1_BOOLEAN) and value in ASN.1 format.
@@ -487,6 +529,8 @@ The result is the byte count written or a negative error code. The next call con
   Source: [asn1write.h:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L179) · [asn1write.h:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L192)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2a42ad638c5939c7).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_asn1_write_enum`](../../docs/core_catalog/bindings/crypto.lm2#L22607)
 
@@ -507,6 +551,8 @@ The result is the byte count written or a negative error code. The next call con
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8d7b893fdf773e2e).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_asn1_write_ia5_string`](../../docs/core_catalog/bindings/crypto.lm2#L22456)
 
   Write a string in ASN.1 format using the IA5String string encoding tag (#MBEDTLS_ASN1_IA5_STRING).
@@ -525,6 +571,8 @@ The result is the byte count written or a negative error code. The next call con
   Source: [asn1write.h:284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L284) · [asn1write.h:299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L299)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_bc81f94eac8ec4fa).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_asn1_write_int`](../../docs/core_catalog/bindings/crypto.lm2#L22616)
 
@@ -545,6 +593,8 @@ The result is the byte count written or a negative error code. The next call con
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7fe02abff3278861).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_asn1_write_len`](../../docs/core_catalog/bindings/crypto.lm2#L22882)
 
   Write a length field in ASN.1 format.
@@ -563,6 +613,8 @@ The result is the byte count written or a negative error code. The next call con
   Source: [asn1write.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L41) · [asn1write.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L53)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b433f1b00a1f97c1).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_asn1_write_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L22653)
 
@@ -583,6 +635,8 @@ The result is the byte count written or a negative error code. The next call con
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_74b5929925d2d9f2).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_asn1_write_named_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L22549)
 
   This function writes a named bitstring tag (#MBEDTLS_ASN1_BIT_STRING) and value in ASN.1 format.
@@ -601,6 +655,8 @@ The result is the byte count written or a negative error code. The next call con
   Source: [asn1write.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L319) · [asn1write.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L336)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6367514b60f3be5b).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_asn1_write_null`](../../docs/core_catalog/bindings/crypto.lm2#L22420)
 
@@ -621,6 +677,8 @@ The result is the byte count written or a negative error code. The next call con
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_02463a0423024ea2).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_asn1_write_octet_string`](../../docs/core_catalog/bindings/crypto.lm2#L22566)
 
   Write an octet string tag (#MBEDTLS_ASN1_OCTET_STRING) and value in ASN.1 format.
@@ -639,6 +697,8 @@ The result is the byte count written or a negative error code. The next call con
   Source: [asn1write.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L341) · [asn1write.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L355)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1ad0aa28cd5ed4d8).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_asn1_write_oid`](../../docs/core_catalog/bindings/crypto.lm2#L22438)
 
@@ -659,6 +719,8 @@ The result is the byte count written or a negative error code. The next call con
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7d5ac4e3b7fb8c0e).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_asn1_write_printable_string`](../../docs/core_catalog/bindings/crypto.lm2#L22467)
 
   Write a string in ASN.1 format using the PrintableString string encoding tag (#MBEDTLS_ASN1_PRINTABLE_STRING).
@@ -677,6 +739,8 @@ The result is the byte count written or a negative error code. The next call con
   Source: [asn1write.h:247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L247) · [asn1write.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L262)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8ed550740c13c556).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_asn1_write_raw_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L22576)
 
@@ -697,6 +761,8 @@ The result is the byte count written or a negative error code. The next call con
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b970276e9e5e49fc).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_asn1_write_tag`](../../docs/core_catalog/bindings/crypto.lm2#L22898)
 
   Write an ASN.1 tag in ASN.1 format.
@@ -715,6 +781,8 @@ The result is the byte count written or a negative error code. The next call con
   Source: [asn1write.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L55) · [asn1write.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L67)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d8682c79d2e058ea).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_asn1_write_tagged_string`](../../docs/core_catalog/bindings/crypto.lm2#L22637)
 
@@ -735,6 +803,8 @@ The result is the byte count written or a negative error code. The next call con
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ac3214a2165f23fc).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_asn1_write_utf8_string`](../../docs/core_catalog/bindings/crypto.lm2#L22478)
 
   Write a UTF8 string in ASN.1 format using the UTF8String string encoding tag (#MBEDTLS_ASN1_UTF8_STRING).
@@ -753,6 +823,8 @@ The result is the byte count written or a negative error code. The next call con
   Source: [asn1write.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L266) · [asn1write.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L281)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9aa234c4e33397a8).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 ### Text and binary representations
 
@@ -790,6 +862,8 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_64f8e213c87f1545).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_base64_encode`](../../docs/core_catalog/bindings/crypto.lm2#L23069)
 
   Encode a buffer into base64 format
@@ -813,6 +887,8 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_55baa4e72d26a738).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_base64_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11513)
 
   Checkup routine
@@ -830,6 +906,8 @@ Conversions change the byte representation; the output buffer must hold the enco
   Source: [base64.c:274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/base64.c#L274) · [base64.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/base64.h#L69)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8a9257ac33190176).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_oid_from_numeric_string`](../../docs/core_catalog/bindings/crypto.lm2#L16303)
 
@@ -853,6 +931,8 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6364a6c70bd7babd).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_oid_get_attr_short_name`](../../docs/core_catalog/bindings/crypto.lm2#L14411)
 
   Translate an X.509 attribute type OID into the short name (e.g. the OID for an X520 Common Name into "CN")
@@ -870,6 +950,8 @@ Conversions change the byte representation; the output buffer must hold the enco
   Source: [oid.h:527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L527) · [oid.h:536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L536)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f77a47511e6dec68).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_oid_get_certificate_policies`](../../docs/core_catalog/bindings/crypto.lm2#L14382)
 
@@ -889,6 +971,8 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_552f12b1117706bb).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: X.509](https://en.wikipedia.org/wiki/X.509) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_oid_get_ec_grp`](../../docs/core_catalog/bindings/crypto.lm2#L14510)
 
   Translate NamedCurve OID into an EC group identifier
@@ -906,6 +990,8 @@ Conversions change the byte representation; the output buffer must hold the enco
   Source: [oid.h:561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L561) · [oid.h:569](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L569)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_84c1ec87d474201e).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_oid_get_ec_grp_algid`](../../docs/core_catalog/bindings/crypto.lm2#L14519)
 
@@ -925,6 +1011,8 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c112fb61b8a173cc).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_oid_get_md_alg`](../../docs/core_catalog/bindings/crypto.lm2#L14533)
 
   Translate hash algorithm OID into md_type
@@ -942,6 +1030,8 @@ Conversions change the byte representation; the output buffer must hold the enco
   Source: [oid.h:653](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L653) · [oid.h:661](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L661)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9aa8dd7ed681759c).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_oid_get_numeric_string`](../../docs/core_catalog/bindings/crypto.lm2#L14368)
 
@@ -962,6 +1052,8 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_24e946bc69923319).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_oid_get_oid_by_ec_grp`](../../docs/core_catalog/bindings/crypto.lm2#L13186)
 
   Translate EC group identifier into NamedCurve OID
@@ -979,6 +1071,8 @@ Conversions change the byte representation; the output buffer must hold the enco
   Source: [oid.h:571](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L571) · [oid.h:580](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L580)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_bba7b195d54f33b3).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_oid_get_oid_by_ec_grp_algid`](../../docs/core_catalog/bindings/crypto.lm2#L13195)
 
@@ -998,6 +1092,8 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_823b45cb8a8dc5d8).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_oid_get_oid_by_md`](../../docs/core_catalog/bindings/crypto.lm2#L13289)
 
   Translate md_type into hash algorithm OID
@@ -1015,6 +1111,8 @@ Conversions change the byte representation; the output buffer must hold the enco
   Source: [oid.h:685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L685) · [oid.h:694](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L694)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7245eba0c6310acc).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_oid_get_oid_by_pk_alg`](../../docs/core_catalog/bindings/crypto.lm2#L13331)
 
@@ -1034,6 +1132,8 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b6ff0a4e7c60f98d).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_oid_get_oid_by_sig_alg`](../../docs/core_catalog/bindings/crypto.lm2#L13377)
 
   Translate md_type and pk_type into SignatureAlgorithm OID
@@ -1051,6 +1151,8 @@ Conversions change the byte representation; the output buffer must hold the enco
   Source: [oid.h:630](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L630) · [oid.h:640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L640)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6cacabb1ef3a6150).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_oid_get_pk_alg`](../../docs/core_catalog/bindings/crypto.lm2#L14592)
 
@@ -1070,6 +1172,8 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1029407d261dba81).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_oid_get_sig_alg`](../../docs/core_catalog/bindings/crypto.lm2#L14578)
 
   Translate SignatureAlgorithm OID into md_type and pk_type
@@ -1087,6 +1191,8 @@ Conversions change the byte representation; the output buffer must hold the enco
   Source: [oid.h:608](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L608) · [oid.h:617](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/oid.h#L617)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_313c34db2456f6d7).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_oid_get_sig_alg_desc`](../../docs/core_catalog/bindings/crypto.lm2#L14398)
 
@@ -1106,6 +1212,8 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_78797d337e9797a4).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_oid_get_x509_ext_type`](../../docs/core_catalog/bindings/crypto.lm2#L14482)
 
   Translate an X.509 extension OID into local values
@@ -1124,6 +1232,8 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_93f804da50dfeef5).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: X.509](https://en.wikipedia.org/wiki/X.509) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_pem_free`](../../docs/core_catalog/bindings/crypto.lm2#L25018)
 
   PEM context memory freeing
@@ -1139,6 +1249,8 @@ Conversions change the byte representation; the output buffer must hold the enco
   Source: [pem.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pem.h#L116) · [pem.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pem.h#L121)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_73f196956a5fb40e).
+
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_pem_get_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L19908)
 
@@ -1158,6 +1270,8 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_91ea9cf608d93a84).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\mbedtls_pem_init`](../../docs/core_catalog/bindings/crypto.lm2#L25024)
 
   PEM context setup
@@ -1173,6 +1287,8 @@ Conversions change the byte representation; the output buffer must hold the enco
   Source: [pem.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pem.h#L59) · [pem.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pem.h#L64)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a6b3b118aa44d6e0).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_pem_read_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L19893)
 
@@ -1191,6 +1307,8 @@ Conversions change the byte representation; the output buffer must hold the enco
   Source: [pem.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pem.h#L66) · [pem.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pem.h#L92)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e9563e1b47771793).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
 - [`crypto\mbedtls_pem_write_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L12900)
 
@@ -1214,6 +1332,8 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_71fd5396efe61912).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+
 - [`crypto\base642bin`](../../docs/core_catalog/bindings/crypto.lm2#L6493)
 
   **Call shape [`sodium_base642bin`](../../docs/core_catalog/bindings/crypto.lm2#L6493):**
@@ -1227,6 +1347,8 @@ Conversions change the byte representation; the output buffer must hold the enco
   Source: [utils.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L98)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_c6f8421c3e9b7cc4).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Base64](https://en.wikipedia.org/wiki/Base64) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\base64_encoded_len`](../../docs/core_catalog/bindings/crypto.lm2#L3070)
 
@@ -1242,6 +1364,8 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_877015e106ee25e7).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Base64](https://en.wikipedia.org/wiki/Base64) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\bin2base64`](../../docs/core_catalog/bindings/crypto.lm2#L2988)
 
   **Call shape [`sodium_bin2base64`](../../docs/core_catalog/bindings/crypto.lm2#L2988):**
@@ -1255,6 +1379,8 @@ Conversions change the byte representation; the output buffer must hold the enco
   Source: [utils.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L94)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_81e4990d27c77c73).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Base64](https://en.wikipedia.org/wiki/Base64) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\bin2hex`](../../docs/core_catalog/bindings/crypto.lm2#L2970)
 
@@ -1272,6 +1398,8 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_7ee23b0a0163d6d9).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\bin2ip`](../../docs/core_catalog/bindings/crypto.lm2#L3245)
 
   **Call shape [`sodium_bin2ip`](../../docs/core_catalog/bindings/crypto.lm2#L3245):**
@@ -1285,6 +1413,8 @@ Conversions change the byte representation; the output buffer must hold the enco
   Source: [utils.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L107)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_67d48b9107110418).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 - [`crypto\hex2bin`](../../docs/core_catalog/bindings/crypto.lm2#L6469)
 
@@ -1300,6 +1430,8 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_c902136004ea86d1).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 - [`crypto\ip2bin`](../../docs/core_catalog/bindings/crypto.lm2#L6447)
 
   **Call shape [`sodium_ip2bin`](../../docs/core_catalog/bindings/crypto.lm2#L6447):**
@@ -1313,5 +1445,7 @@ Conversions change the byte representation; the output buffer must hold the enco
   Source: [utils.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L103)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_2d54bcb671634013).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 [All operator groups](../operators.en.md) · [Cryptography](crypto.en.md)

@@ -33,8 +33,8 @@ for their original inputs and must not be relabelled as runs of new sources.
 
 `build_method_help.py` renders both English and Russian full help from
 `bindings/help/index.json.gz`, the binding contracts, current adapter sources,
-component metadata, `bindings/method_help.ru.json` and the optional argument
-supplement described below. Run from the project root:
+component metadata, `bindings/method_help.ru.json`, the argument supplement and
+the retained external-reading catalogue described below. Run from the project root:
 
 ```sh
 python docs/core_catalog/tools/build_method_help.py --catalog-root docs/core_catalog --generate
@@ -45,8 +45,10 @@ The argument table uses the exact LMX type from the adapter DATA after checking
 the C-parameter mapping, names and order. Source type resolutions preserve the
 original C spelling and link the resolved type to its header and implementation.
 C `...` is one ordinary `[]lmx` array argument. The [type registry](../types/README.en.md#type-registry)
-records native and library implementations. An argument with no documented
-meaning displays `—`. Each call-shape heading links the
+records native and library implementations. Reviewed meanings inferred from a
+parameter name, its exact C type and the operation's context carry `†`; a short
+legend explains the mark at the beginning of each affected full-reference page.
+An argument whose purpose remains unresolved displays `—`. Each call-shape heading links the
 native symbol to the first body declaration beside its DATA. The renderer checks
 the current adapter hash and body line before producing either language edition.
 
@@ -70,6 +72,49 @@ python tools/build_site_index.py
 The refresh prints method, page, example and link counts and checks the Pages
 publication allowlist. The final command updates the site index and sitemap,
 including new type-reference pages. It does not rebuild adapter bodies or native profiles.
+
+## External reading beside each function
+
+`bindings/external_references.json` maps every component and reviewed symbol
+family to related concepts and its actual upstream source. The companion
+`bindings/external_reference_indexes.json.gz` retains the DevDocs entries,
+official-documentation matches and upstream-file proofs used by the resolver.
+`external_references.py` adds the same ordered links to both full and compact
+method cards. Rendering is offline; the generator records both input hashes.
+
+Each card starts with a matching DevDocs entry when one is available. Otherwise
+it uses an explicitly labelled related C concept or operation from the retained
+DevDocs C index. A similarly named package in another language is not accepted
+as documentation for the native library. Wikipedia links cover the library's
+subject and more specific concepts selected by its function family. The final
+link leads to the actual upstream repository or, for authors who distribute
+sources without a public VCS, the author's source distribution.
+
+The Russian edition uses the exact article's Russian counterpart when a
+successful Wikipedia language-links query confirms one. If that counterpart
+does not exist, the exact English article remains in the Russian card with
+`(англ.)`. Broader articles are additional links in **both** editions; they never
+replace the exact article. The retained topic metadata records the language-link
+evidence, including a confirmed absence of a Russian counterpart.
+
+Source-line links into an upstream repository require the same SHA-256 as the
+retained C source and a valid line number. A repository root remains a valid
+fallback when those bytes cannot be matched. Official function-documentation
+links require a retained index entry. Reading links are separate from the
+declarations and argument evidence that define the binding contract.
+
+```sh
+python docs/core_catalog/tools/external_references.py --root docs/core_catalog --check
+python docs/core_catalog/tools/build_method_help.py --catalog-root docs/core_catalog --generate
+python tools/build_site_index.py --refresh-adapter-help
+python tools/build_site_index.py
+```
+
+The external-reference check validates routes against the retained indexes,
+component coverage, Wikipedia language decisions and the final upstream link.
+It does not claim that every remote URL has been fetched again. A changed
+upstream metadata identity requires review of its component mapping before
+generation continues.
 
 ## Source-backed argument types
 
@@ -137,8 +182,11 @@ python docs/core_catalog/tools/argument_documentation.py --project-root . --outp
 ```
 
 This also writes `source-proposal-coverage.json`. The collector requires evidence
-that associates the text with the named parameter; an API name alone is not an
-argument description. Review the proposal before admitting it to the supplement.
+that associates the text with the named parameter. This prose extractor does
+not treat an API name alone as source documentation. The separate interpretation
+collectors below can use names together with exact types and function context;
+they keep that evidence category explicit. Review each proposal before admitting
+it to the supplement.
 
 The following collectors extend that source evidence. Each accepts
 `--project-root . --output PATH` and writes a proposal for review:
@@ -222,6 +270,40 @@ adding the new batch. A translation or explanation can be replaced only under
 the same method signature and exact C parameter contract. Prepared configuration
 and context values may be described by their documented contents; their pointer
 type alone does not establish an operation's ownership or transfer direction.
+
+`argument_miniaudio_semantics.py` supplies reviewed roles for the miniaudio
+families, including the contents of graph nodes and configuration objects.
+`argument_inferred_semantics.py` applies the bilingual rules in
+`argument_inference_roles.json` to other components. Proposals retain the exact
+C contract and a checked source-file hash at the pinned revision. The miniaudio
+collector also matches the complete original header declaration. Where a header
+has anonymous `argN` parameters, an implementation name is usable only after the
+full ordered parameter types match; conflicting definitions are left unresolved.
+The native parameter names and adapter DATA are preserved.
+
+```sh
+python docs/core_catalog/tools/argument_miniaudio_semantics.py \
+  --output build2/argument-help/miniaudio-proposal.json
+python docs/core_catalog/tools/argument_inferred_semantics.py \
+  --output-dir build2/argument-help/inferred
+python docs/core_catalog/tools/build_argument_help.py \
+  --catalog-root docs/core_catalog \
+  --proposal build2/argument-help/miniaudio-proposal.json \
+  --proposal build2/argument-help/inferred/proposal.json \
+  --merge-existing --report build2/argument-help/inference-admission.json
+```
+
+These proposals contain both reviewed language editions. For a shallow checkout,
+fetch the exact `source_revision` recorded in `method_help_sources.json` before
+rerunning the source collectors. Review their reports and unresolved rows before
+the supplement merge, then regenerate the full and compact help as above.
+
+Interpretation categories begin with `inferred_`. The renderer marks these
+meanings with `†` and coverage counts them separately from source prose.
+`arguments_with_meaning` includes every displayed meaning;
+`arguments_with_inferred_meaning` identifies this reviewed subset. Descriptions
+explain the value's role or information contents. An ordinal label, the word
+"pointer", or a guessed transfer direction is not a substitute for a meaning.
 
 ## Refreshing readable types
 

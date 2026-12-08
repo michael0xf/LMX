@@ -44,6 +44,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_5a02ce0175e4c020).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\sql\dbd_get_row`](../../docs/core_catalog/bindings/db.lm2#L21660)
 
   apr_dbd_get_row: get a row from a result set
@@ -62,6 +64,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_4f118a40cefee3cf).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\sql\column_blob`](../../docs/core_catalog/bindings/db.lm2#L27898)
 
   * CAPI3REF: Result Values From A Query * KEYWORDS: {column access functions} * METHOD: sqlite3_stmt * * Summary: * <table border=0 cellpadding=0 cellspacing=0> * <tr><td> sqlite3_column_blob <td>→<td>BLOB result * <tr><td> sqlite3_column_double <td>→<td>REAL result * <tr><td> sqlite3_column_int <td>→<td>32-bit INTEGER result * <tr><td> sqlite3_column_int64 <td>→<td>64-bit INTEGER result * <tr><td> sqlite3_column_text <td>→<td>UTF-8 TEXT result * <tr><td> sqlite3_column_text16 <td>→<td>UTF-16 TEXT result * <tr><td> sqlite3_column_value <td>→<td>The result as an * [sqlite3_value|unprotected sqlite3_value] object. * <tr><td> <td> <td> * <tr><td> sqlite3_column_bytes <td>→<td>Size of a BLOB * or a UTF-8 TEXT result in bytes * <tr><td> sqlite3_column_bytes16 * <td>→ <td>Size of UTF-16 * TEXT in bytes * <tr><td> sqlite3_column_type <td>→<td>Default * datatype of the result * </table> * * Details: * * ^These routines return information about a single column of the current * result row of a query. ^In every case the first argument is a pointer * to the [prepared statement] that is being evaluated (the [sqlite3_stmt*] * that was returned from [sqlite3_prepare_v2()] or one of its variants) * and the second argument is the index of the column for which information * should be returned. ^The leftmost column of the result set has the index 0. * ^The number of columns in the result can be determined using * [sqlite3_column_count()]. * * If the SQL statement does not currently point to a valid row, or if the * column index is out of range, the result is undefined. * These routines may only be called when the most recent call to * [sqlite3_step()] has returned [SQLITE_ROW] and neither * [sqlite3_reset()] nor [sqlite3_finalize()] have been called subsequently. * If any of these routines are called after [sqlite3_reset()] or * [sqlite3_finalize()] or after [sqlite3_step()] has returned * something other than [SQLITE_ROW], the results are undefined. * If [sqlite3_step()] or [sqlite3_reset()] or [sqlite3_finalize()] * are called from a different thread while any of these routines * are pending, then the results are undefined. * * The first six interfaces (_blob, _double, _int, _int64, _text, and _text16) * each return the value of a result column in a specific data format. If * the result column is not initially in the requested format (for example, * if the query returns an integer but the sqlite3_column_text() interface * is used to extract the value) then an automatic type conversion is performed. * * ^The sqlite3_column_type() routine returns the * [SQLITE_INTEGER | datatype code] for the initial data type * of the result column. ^The returned value is one of [SQLITE_INTEGER], * [SQLITE_FLOAT], [SQLITE_TEXT], [SQLITE_BLOB], or [SQLITE_NULL]. * The return value of sqlite3_column_type() can be used to decide which * of the first six interface should be used to extract the column value. * The value returned by sqlite3_column_type() is only meaningful if no * automatic type conversions have occurred for the value in question. * After a type conversion, the result of calling sqlite3_column_type() * is undefined, though harmless. Future * versions of SQLite may change the behavior of sqlite3_column_type() * following a type conversion. * * If the result is a BLOB or a TEXT string, then the sqlite3_column_bytes() * or sqlite3_column_bytes16() interfaces can be used to determine the size * of that BLOB or string. * * ^If the result is a BLOB or UTF-8 string then the sqlite3_column_bytes() * routine returns the number of bytes in that BLOB or string. * ^If the result is a UTF-16 string, then sqlite3_column_bytes() converts * the string to UTF-8 and then returns the number of bytes. * ^If the result is a numeric value then sqlite3_column_bytes() uses * [sqlite3_snprintf()] to convert that value to a UTF-8 string and returns * the number of bytes in that string. * ^If the result is NULL, then sqlite3_column_bytes() returns zero. * * ^If the result is a BLOB or UTF-16 string then the sqlite3_column_bytes16() * routine returns the number of bytes in that BLOB or string. * ^If the result is a UTF-8 string, then sqlite3_column_bytes16() converts * the string to UTF-16 and then returns the number of bytes. * ^If the result is a numeric value then sqlite3_column_bytes16() uses * [sqlite3_snprintf()] to convert that value to a UTF-16 string and returns * the number of bytes in that string. * ^If the result is NULL, then sqlite3_column_bytes16() returns zero. * * ^The values returned by [sqlite3_column_bytes()] and * [sqlite3_column_bytes16()] do not include the zero terminators at the end * of the string. ^For clarity: the values returned by * [sqlite3_column_bytes()] and [sqlite3_column_bytes16()] are the number of * bytes in the string, not the number of characters. * * ^Strings returned by sqlite3_column_text() and sqlite3_column_text16(), * even empty strings, are always zero-terminated. ^The return * value from sqlite3_column_blob() for a zero-length BLOB is a NULL pointer. * * ^Strings returned by sqlite3_column_text16() always have the endianness * which is native to the platform, regardless of the text encoding set * for the database. * * Warning: ^The object returned by [sqlite3_column_value()] is an * [unprotected sqlite3_value] object. In a multithreaded environment, * an unprotected sqlite3_value object may only be used safely with * [sqlite3_bind_value()] and [sqlite3_result_value()]. * If the [unprotected sqlite3_value] object returned by * [sqlite3_column_value()] is used in any other way, including calls * to routines like [sqlite3_value_int()], [sqlite3_value_text()], * or [sqlite3_value_bytes()], the behavior is not threadsafe. * Hence, the sqlite3_column_value() interface * is normally only useful within the implementation of * [application-defined SQL functions] or [virtual tables], not within * top-level application code. * * These routines may attempt to convert the datatype of the result. * ^For example, if the internal representation is FLOAT and a text result * is requested, [sqlite3_snprintf()] is used internally to perform the * conversion automatically. ^(The following table details the conversions * that are applied: * * * <table border="1"> * <tr><th> Internal Type <th> Requested Type <th> Conversion * * <tr><td> NULL <td> INTEGER <td> Result is 0 * <tr><td> NULL <td> FLOAT <td> Result is 0.0 * <tr><td> NULL <td> TEXT <td> Result is a NULL pointer * <tr><td> NULL <td> BLOB <td> Result is a NULL pointer * <tr><td> INTEGER <td> FLOAT <td> Convert from integer to float * <tr><td> INTEGER <td> TEXT <td> ASCII rendering of the integer * <tr><td> INTEGER <td> BLOB <td> Same as INTEGER->TEXT * <tr><td> FLOAT <td> INTEGER <td> [CAST] to INTEGER * <tr><td> FLOAT <td> TEXT <td> ASCII rendering of the float * <tr><td> FLOAT <td> BLOB <td> [CAST] to BLOB * <tr><td> TEXT <td> INTEGER <td> [CAST] to INTEGER * <tr><td> TEXT <td> FLOAT <td> [CAST] to REAL * <tr><td> TEXT <td> BLOB <td> No change * <tr><td> BLOB <td> INTEGER <td> [CAST] to INTEGER * <tr><td> BLOB <td> FLOAT <td> [CAST] to REAL * <tr><td> BLOB <td> TEXT <td> [CAST] to TEXT, ensure zero terminator * </table> * )^ * * Note that when type conversions occur, pointers returned by prior * calls to sqlite3_column_blob(), sqlite3_column_text(), and/or * sqlite3_column_text16() may be invalidated. * Type conversions and pointer invalidations might occur * in the following cases: * * <ul> * <li> The initial content is a BLOB and sqlite3_column_text() or * sqlite3_column_text16() is called. A zero-terminator might * need to be added to the string.</li> * <li> The initial content is UTF-8 text and sqlite3_column_bytes16() or * sqlite3_column_text16() is called. The content must be converted * to UTF-16.</li> * <li> The initial content is UTF-16 text and sqlite3_column_bytes() or * sqlite3_column_text() is called. The content must be converted * to UTF-8.</li> * </ul> * * ^Conversions between UTF-16be and UTF-16le are always done in place and do * not invalidate a prior pointer, though of course the content of the buffer * that the prior pointer references will have been modified. Other kinds * of conversion are done in place when it is possible, but sometimes they * are not possible and in those cases prior pointers are invalidated. * * The safest policy is to invoke these routines * in one of the following ways: * * <ul> * <li>sqlite3_column_text() followed by sqlite3_column_bytes()</li> * <li>sqlite3_column_blob() followed by sqlite3_column_bytes()</li> * <li>sqlite3_column_text16() followed by sqlite3_column_bytes16()</li> * </ul> * * In other words, you should call sqlite3_column_text(), * sqlite3_column_blob(), or sqlite3_column_text16() first to force the result * into the desired format, then invoke sqlite3_column_bytes() or * sqlite3_column_bytes16() to find the size of the result. Do not mix calls * to sqlite3_column_text() or sqlite3_column_blob() with calls to * sqlite3_column_bytes16(), and do not mix calls to sqlite3_column_text16() * with calls to sqlite3_column_bytes(). * * ^The pointers returned are valid until a type conversion occurs as * described above, or until [sqlite3_step()] or [sqlite3_reset()] or * [sqlite3_finalize()] is called. ^The memory space used to hold strings * and BLOBs is freed automatically. Do not pass the pointers returned * from [sqlite3_column_blob()], [sqlite3_column_text()], etc. into * [sqlite3_free()]. * * As long as the input parameters are correct, these routines will only * fail if an out-of-memory error occurs during a format conversion. * Only the following subset of interfaces are subject to out-of-memory * errors: * * <ul> * <li> sqlite3_column_blob() * <li> sqlite3_column_text() * <li> sqlite3_column_text16() * <li> sqlite3_column_bytes() * <li> sqlite3_column_bytes16() * </ul> * * If an out-of-memory error occurs, then the return value from these * routines is the same as if the column had contained an SQL NULL value. * Valid SQL NULL returns can be distinguished from out-of-memory errors * by invoking the [sqlite3_errcode()] immediately after the suspect * return value is obtained and before any * other SQLite interface is called on the same [database connection].
@@ -78,6 +82,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_72d4037724e2cd70).
 
+  **Further reading:** [DevDocs: sqlite3_column_blob](https://devdocs.io/sqlite/c3ref/column_blob) · [Wikipedia: Object storage](https://en.wikipedia.org/wiki/Object_storage) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_column_blob](https://www.sqlite.org/c3ref/column_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\column_bytes`](../../docs/core_catalog/bindings/db.lm2#L27929)
 
   **Call shape [`sqlite3_column_bytes`](../../docs/core_catalog/bindings/db.lm2#L27929):**
@@ -92,6 +98,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_47549e91edd3301f).
 
+  **Further reading:** [DevDocs: sqlite3_column_bytes](https://devdocs.io/sqlite/c3ref/column_blob) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_column_bytes](https://www.sqlite.org/c3ref/column_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\column_bytes16`](../../docs/core_catalog/bindings/db.lm2#L27936)
 
   **Call shape [`sqlite3_column_bytes16`](../../docs/core_catalog/bindings/db.lm2#L27936):**
@@ -105,6 +113,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [sqlite3.h:5637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5637) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3ca2f579b2a1b6dd).
+
+  **Further reading:** [DevDocs: sqlite3_column_bytes16](https://devdocs.io/sqlite/c3ref/column_blob) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_column_bytes16](https://www.sqlite.org/c3ref/column_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\column_count`](../../docs/core_catalog/bindings/db.lm2#L29438)
 
@@ -122,6 +132,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ffb29a2550f6ac79).
 
+  **Further reading:** [DevDocs: sqlite3_column_count](https://devdocs.io/sqlite/c3ref/column_count) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_column_count](https://www.sqlite.org/c3ref/column_count.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\column_database_name`](../../docs/core_catalog/bindings/db.lm2#L27797)
 
   * CAPI3REF: Source Of Data In A Query Result * METHOD: sqlite3_stmt * * ^These routines provide a means to determine the database, table, and * table column that is the origin of a particular result column in a * [SELECT] statement. * ^The name of the database or table or column can be returned as * either a UTF-8 or UTF-16 string. ^The _database_ routines return * the database name, the _table_ routines return the table name, and * the origin_ routines return the column name. * ^The returned string is valid until the [prepared statement] is destroyed * using [sqlite3_finalize()] or until the statement is automatically * reprepared by the first call to [sqlite3_step()] for a particular run * or until the same information is requested * again in a different encoding. * * ^The names returned are the original un-aliased names of the * database, table, and column. * * ^The first argument to these interfaces is a [prepared statement]. * ^These functions return information about the Nth result column returned by * the statement, where N is the second function argument. * ^The left-most column is column 0 for these routines. * * ^If the Nth column returned by the statement is an expression or * subquery and is not a column value, then all of these functions return * NULL. ^These routines might also return NULL if a memory allocation error * occurs. ^Otherwise, they return the name of the attached database, table, * or column that query result column was extracted from. * * ^As with all other SQLite APIs, those whose names end with "16" return * UTF-16 encoded strings and the other functions return UTF-8. * * ^These APIs are only available if the library was compiled with the * [SQLITE_ENABLE_COLUMN_METADATA] C-preprocessor symbol. * * If two or more threads call one or more * [sqlite3_column_database_name | column metadata interfaces] * for the same [prepared statement] and result column * at the same time then the results are undefined.
@@ -138,6 +150,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_80834bdae9546cd0).
 
+  **Further reading:** [DevDocs: sqlite3_column_database_name](https://devdocs.io/sqlite/c3ref/column_database_name) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_column_database_name](https://www.sqlite.org/c3ref/column_database_name.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\column_database_name16`](../../docs/core_catalog/bindings/db.lm2#L27838)
 
   **Call shape [`sqlite3_column_database_name16`](../../docs/core_catalog/bindings/db.lm2#L27838):**
@@ -151,6 +165,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [sqlite3.h:5240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5240) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_f46bbc5c8435d8e3).
+
+  **Further reading:** [DevDocs: sqlite3_column_database_name16](https://devdocs.io/sqlite/c3ref/column_database_name) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_column_database_name16](https://www.sqlite.org/c3ref/column_database_name.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\column_decltype`](../../docs/core_catalog/bindings/db.lm2#L27807)
 
@@ -168,6 +184,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_cc85dc3763be6b5b).
 
+  **Further reading:** [DevDocs: sqlite3_column_decltype](https://devdocs.io/sqlite/c3ref/column_decltype) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_column_decltype](https://www.sqlite.org/c3ref/column_decltype.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\column_decltype16`](../../docs/core_catalog/bindings/db.lm2#L27845)
 
   **Call shape [`sqlite3_column_decltype16`](../../docs/core_catalog/bindings/db.lm2#L27845):**
@@ -181,6 +199,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [sqlite3.h:5277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5277) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_636d869264849513).
+
+  **Further reading:** [DevDocs: sqlite3_column_decltype16](https://devdocs.io/sqlite/c3ref/column_decltype) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_column_decltype16](https://www.sqlite.org/c3ref/column_decltype.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\column_double`](../../docs/core_catalog/bindings/db.lm2#L27917)
 
@@ -196,6 +216,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_57cbf18afd047b90).
 
+  **Further reading:** [DevDocs: sqlite3_column_double](https://devdocs.io/sqlite/c3ref/column_blob) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_column_double](https://www.sqlite.org/c3ref/column_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\column_int`](../../docs/core_catalog/bindings/db.lm2#L27943)
 
   **Call shape [`sqlite3_column_int`](../../docs/core_catalog/bindings/db.lm2#L27943):**
@@ -210,6 +232,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_61418369c7dc0b0e).
 
+  **Further reading:** [DevDocs: sqlite3_column_int](https://devdocs.io/sqlite/c3ref/column_blob) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_column_int](https://www.sqlite.org/c3ref/column_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\column_int64`](../../docs/core_catalog/bindings/db.lm2#L27974)
 
   **Call shape [`sqlite3_column_int64`](../../docs/core_catalog/bindings/db.lm2#L27974):**
@@ -223,6 +247,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [sqlite3.h:5632](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5632) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_e0efa67849c4d3f5).
+
+  **Further reading:** [DevDocs: sqlite3_column_int64](https://devdocs.io/sqlite/c3ref/column_blob) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_column_int64](https://www.sqlite.org/c3ref/column_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\column_name`](../../docs/core_catalog/bindings/db.lm2#L27759)
 
@@ -240,6 +266,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_b7a814dfb32052f7).
 
+  **Further reading:** [DevDocs: sqlite3_column_name](https://devdocs.io/sqlite/c3ref/column_name) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_column_name](https://www.sqlite.org/c3ref/column_name.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\column_name16`](../../docs/core_catalog/bindings/db.lm2#L27771)
 
   **Call shape [`sqlite3_column_name16`](../../docs/core_catalog/bindings/db.lm2#L27771):**
@@ -253,6 +281,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [sqlite3.h:5195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5195) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_0990cd1c1bfae190).
+
+  **Further reading:** [DevDocs: sqlite3_column_name16](https://devdocs.io/sqlite/c3ref/column_name) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_column_name16](https://www.sqlite.org/c3ref/column_name.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\column_origin_name`](../../docs/core_catalog/bindings/db.lm2#L27817)
 
@@ -270,6 +300,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_6b89285cac853d1b).
 
+  **Further reading:** [DevDocs: sqlite3_column_origin_name](https://devdocs.io/sqlite/c3ref/column_database_name) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_column_origin_name](https://www.sqlite.org/c3ref/column_database_name.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\column_origin_name16`](../../docs/core_catalog/bindings/db.lm2#L27852)
 
   **Call shape [`sqlite3_column_origin_name16`](../../docs/core_catalog/bindings/db.lm2#L27852):**
@@ -283,6 +315,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [sqlite3.h:5244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5244) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3b6eb13f739f0b31).
+
+  **Further reading:** [DevDocs: sqlite3_column_origin_name16](https://devdocs.io/sqlite/c3ref/column_database_name) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_column_origin_name16](https://www.sqlite.org/c3ref/column_database_name.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\column_table_name`](../../docs/core_catalog/bindings/db.lm2#L27826)
 
@@ -300,6 +334,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_0c950e0eba145f54).
 
+  **Further reading:** [DevDocs: sqlite3_column_table_name](https://devdocs.io/sqlite/c3ref/column_database_name) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_column_table_name](https://www.sqlite.org/c3ref/column_database_name.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\column_table_name16`](../../docs/core_catalog/bindings/db.lm2#L27859)
 
   **Call shape [`sqlite3_column_table_name16`](../../docs/core_catalog/bindings/db.lm2#L27859):**
@@ -313,6 +349,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [sqlite3.h:5242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5242) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_06d442d90f15b0a0).
+
+  **Further reading:** [DevDocs: sqlite3_column_table_name16](https://devdocs.io/sqlite/c3ref/column_database_name) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_column_table_name16](https://www.sqlite.org/c3ref/column_database_name.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\column_text`](../../docs/core_catalog/bindings/db.lm2#L27883)
 
@@ -328,6 +366,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_e7c2168a0941e6f9).
 
+  **Further reading:** [DevDocs: sqlite3_column_text](https://devdocs.io/sqlite/c3ref/column_blob) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_column_text](https://www.sqlite.org/c3ref/column_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\column_text16`](../../docs/core_catalog/bindings/db.lm2#L27905)
 
   **Call shape [`sqlite3_column_text16`](../../docs/core_catalog/bindings/db.lm2#L27905):**
@@ -341,6 +381,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [sqlite3.h:5634](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5634) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_84d4fe72f863306f).
+
+  **Further reading:** [DevDocs: sqlite3_column_text16](https://devdocs.io/sqlite/c3ref/column_blob) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_column_text16](https://www.sqlite.org/c3ref/column_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\column_type`](../../docs/core_catalog/bindings/db.lm2#L27950)
 
@@ -356,6 +398,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_752d4f8105100099).
 
+  **Further reading:** [DevDocs: sqlite3_column_type](https://devdocs.io/sqlite/c3ref/column_blob) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_column_type](https://www.sqlite.org/c3ref/column_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\column_value`](../../docs/core_catalog/bindings/db.lm2#L27962)
 
   **Call shape [`sqlite3_column_value`](../../docs/core_catalog/bindings/db.lm2#L27962):**
@@ -369,6 +413,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [sqlite3.h:5635](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5635) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_d7c6ba696860c3e9).
+
+  **Further reading:** [DevDocs: sqlite3_column_value](https://devdocs.io/sqlite/c3ref/column_blob) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_column_value](https://www.sqlite.org/c3ref/column_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 ### Argument values
 
@@ -392,6 +438,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_4c9fc04ef8337d24).
 
+  **Further reading:** [DevDocs: sqlite3_value_blob](https://devdocs.io/sqlite/c3ref/value_blob) · [Wikipedia: Object storage](https://en.wikipedia.org/wiki/Object_storage) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_value_blob](https://www.sqlite.org/c3ref/value_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\value_bytes`](../../docs/core_catalog/bindings/db.lm2#L29616)
 
   **Call shape [`sqlite3_value_bytes`](../../docs/core_catalog/bindings/db.lm2#L29616):**
@@ -405,6 +453,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [sqlite3.h:6194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6194) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_0c830145bc50ce2a).
+
+  **Further reading:** [DevDocs: sqlite3_value_bytes](https://devdocs.io/sqlite/c3ref/value_blob) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_value_bytes](https://www.sqlite.org/c3ref/value_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\value_bytes16`](../../docs/core_catalog/bindings/db.lm2#L29622)
 
@@ -420,6 +470,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a58f462c3bb15762).
 
+  **Further reading:** [DevDocs: sqlite3_value_bytes16](https://devdocs.io/sqlite/c3ref/value_blob) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_value_bytes16](https://www.sqlite.org/c3ref/value_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\value_double`](../../docs/core_catalog/bindings/db.lm2#L29606)
 
   **Call shape [`sqlite3_value_double`](../../docs/core_catalog/bindings/db.lm2#L29606):**
@@ -433,6 +485,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [sqlite3.h:6186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6186) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a1acf6f09bd68eb6).
+
+  **Further reading:** [DevDocs: sqlite3_value_double](https://devdocs.io/sqlite/c3ref/value_blob) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_value_double](https://www.sqlite.org/c3ref/value_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\value_dup`](../../docs/core_catalog/bindings/db.lm2#L28735)
 
@@ -450,6 +504,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_4ca5611a12b0ba61).
 
+  **Further reading:** [DevDocs: sqlite3_value_dup](https://devdocs.io/sqlite/c3ref/value_dup) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_value_dup](https://www.sqlite.org/c3ref/value_dup.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\value_encoding`](../../docs/core_catalog/bindings/db.lm2#L29632)
 
   * CAPI3REF: Report the internal text encoding state of an sqlite3_value object * METHOD: sqlite3_value * * ^(The sqlite3_value_encoding(X) interface returns one of [SQLITE_UTF8], * [SQLITE_UTF16BE], or [SQLITE_UTF16LE] according to the current text encoding * of the value X, assuming that X has type TEXT.)^ If sqlite3_value_type(X) * returns something other than SQLITE_TEXT, then the return value from * sqlite3_value_encoding(X) is meaningless. ^Calls to * [sqlite3_value_text(X)], [sqlite3_value_text16(X)], * [sqlite3_value_text16be(X)], * [sqlite3_value_text16le(X)], [sqlite3_value_bytes(X)], or * [sqlite3_value_bytes16(X)] might change the encoding of the value X and * thus change the return from subsequent calls to sqlite3_value_encoding(X). * * This routine is intended for used by applications that test and validate * the SQLite implementation. This routine is inquiring about the opaque * internal state of an [sqlite3_value] object. Ordinary applications should * not need to know what the internal state of an sqlite3_value object is and * hence should not need to use this interface.
@@ -465,6 +521,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [sqlite3.h:6201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6201) · [sqlite3.h:6222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6222)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_b4afd1ddbac6dbd2).
+
+  **Further reading:** [DevDocs: sqlite3_value_encoding](https://devdocs.io/sqlite/c3ref/value_encoding) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_value_encoding](https://www.sqlite.org/c3ref/value_encoding.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\value_free`](../../docs/core_catalog/bindings/db.lm2#L29703)
 
@@ -482,6 +540,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_11d9f3296cb4a257).
 
+  **Further reading:** [DevDocs: sqlite3_value_free](https://devdocs.io/sqlite/c3ref/value_dup) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_value_free](https://www.sqlite.org/c3ref/value_dup.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\value_int`](../../docs/core_catalog/bindings/db.lm2#L29645)
 
   **Call shape [`sqlite3_value_int`](../../docs/core_catalog/bindings/db.lm2#L29645):**
@@ -496,6 +556,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3dad42fb439d7633).
 
+  **Further reading:** [DevDocs: sqlite3_value_int](https://devdocs.io/sqlite/c3ref/value_blob) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_value_int](https://www.sqlite.org/c3ref/value_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\value_int64`](../../docs/core_catalog/bindings/db.lm2#L29679)
 
   **Call shape [`sqlite3_value_int64`](../../docs/core_catalog/bindings/db.lm2#L29679):**
@@ -509,6 +571,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [sqlite3.h:6188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6188) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_63574890f61e7beb).
+
+  **Further reading:** [DevDocs: sqlite3_value_int64](https://devdocs.io/sqlite/c3ref/value_blob) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_value_int64](https://www.sqlite.org/c3ref/value_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\value_nochange`](../../docs/core_catalog/bindings/db.lm2#L29652)
 
@@ -526,6 +590,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_07db8a901037274f).
 
+  **Further reading:** [DevDocs: sqlite3_value_nochange](https://devdocs.io/sqlite/c3ref/value_blob) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_value_nochange](https://www.sqlite.org/c3ref/value_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\value_numeric_type`](../../docs/core_catalog/bindings/db.lm2#L29661)
 
   * Try to convert the type of a function argument or a result column * into a numeric representation. Use either INTEGER or REAL whichever * is appropriate. But only do the conversion if it is possible without * loss of information and return the revised type of the argument.
@@ -542,6 +608,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_dd480cc699a0199e).
 
+  **Further reading:** [DevDocs: sqlite3_value_numeric_type](https://devdocs.io/sqlite/c3ref/value_blob) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_value_numeric_type](https://www.sqlite.org/c3ref/value_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\value_pointer`](../../docs/core_catalog/bindings/db.lm2#L28402)
 
   **Call shape [`sqlite3_value_pointer`](../../docs/core_catalog/bindings/db.lm2#L28402):**
@@ -555,6 +623,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [sqlite3.h:6189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6189) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_d59e308493721553).
+
+  **Further reading:** [DevDocs: sqlite3_value_pointer](https://devdocs.io/sqlite/c3ref/value_blob) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_value_pointer](https://www.sqlite.org/c3ref/value_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\value_subtype`](../../docs/core_catalog/bindings/db.lm2#L29693)
 
@@ -572,6 +642,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_f77a4460e4219f95).
 
+  **Further reading:** [DevDocs: sqlite3_value_subtype](https://devdocs.io/sqlite/c3ref/value_subtype) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_value_subtype](https://www.sqlite.org/c3ref/value_subtype.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\value_text`](../../docs/core_catalog/bindings/db.lm2#L29564)
 
   **Call shape [`sqlite3_value_text`](../../docs/core_catalog/bindings/db.lm2#L29564):**
@@ -585,6 +657,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [sqlite3.h:6190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6190) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3f4c3b5618e1b1bf).
+
+  **Further reading:** [DevDocs: sqlite3_value_text](https://devdocs.io/sqlite/c3ref/value_blob) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_value_text](https://www.sqlite.org/c3ref/value_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\value_text16`](../../docs/core_catalog/bindings/db.lm2#L29584)
 
@@ -600,6 +674,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_563ec99176610652).
 
+  **Further reading:** [DevDocs: sqlite3_value_text16](https://devdocs.io/sqlite/c3ref/value_blob) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_value_text16](https://www.sqlite.org/c3ref/value_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\value_text16be`](../../docs/core_catalog/bindings/db.lm2#L29590)
 
   **Call shape [`sqlite3_value_text16be`](../../docs/core_catalog/bindings/db.lm2#L29590):**
@@ -614,6 +690,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3b94f300e3207312).
 
+  **Further reading:** [DevDocs: sqlite3_value_text16be](https://devdocs.io/sqlite/c3ref/value_blob) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_value_text16be](https://www.sqlite.org/c3ref/value_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\value_text16le`](../../docs/core_catalog/bindings/db.lm2#L29596)
 
   **Call shape [`sqlite3_value_text16le`](../../docs/core_catalog/bindings/db.lm2#L29596):**
@@ -627,6 +705,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [sqlite3.h:6192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6192) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_8bde025371599ded).
+
+  **Further reading:** [DevDocs: sqlite3_value_text16le](https://devdocs.io/sqlite/c3ref/value_blob) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_value_text16le](https://www.sqlite.org/c3ref/value_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\value_type`](../../docs/core_catalog/bindings/db.lm2#L29669)
 
@@ -643,6 +723,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [sqlite3.c:93491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L93491) · [sqlite3.h:6196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6196)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3d7f745a6a009229).
+
+  **Further reading:** [DevDocs: sqlite3_value_type](https://devdocs.io/sqlite/c3ref/value_blob) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_value_type](https://www.sqlite.org/c3ref/value_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 ### User-defined function results
 
@@ -666,6 +748,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_97b75aca47855b00).
 
+  **Further reading:** [DevDocs: sqlite3_result_blob](https://devdocs.io/sqlite/c3ref/result_blob) · [Wikipedia: Object storage](https://en.wikipedia.org/wiki/Object_storage) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_result_blob](https://www.sqlite.org/c3ref/result_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\result_blob64`](../../docs/core_catalog/bindings/db.lm2#L26631)
 
   **Call shape [`sqlite3_result_blob64`](../../docs/core_catalog/bindings/db.lm2#L26631):**
@@ -679,6 +763,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [sqlite3.h:6637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6637) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_c4dc7955837f23dd).
+
+  **Further reading:** [DevDocs: sqlite3_result_blob64](https://devdocs.io/sqlite/c3ref/result_blob) · [Wikipedia: Object storage](https://en.wikipedia.org/wiki/Object_storage) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_result_blob64](https://www.sqlite.org/c3ref/result_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\result_double`](../../docs/core_catalog/bindings/db.lm2#L26643)
 
@@ -694,6 +780,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_e80c9462b33f7e85).
 
+  **Further reading:** [DevDocs: sqlite3_result_double](https://devdocs.io/sqlite/c3ref/result_blob) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_result_double](https://www.sqlite.org/c3ref/result_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\result_error`](../../docs/core_catalog/bindings/db.lm2#L26499)
 
   **Call shape [`sqlite3_result_error`](../../docs/core_catalog/bindings/db.lm2#L26499):**
@@ -707,6 +795,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [sqlite3.h:6640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6640) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_eb92d97ee242a7e3).
+
+  **Further reading:** [DevDocs: sqlite3_result_error](https://devdocs.io/sqlite/c3ref/result_blob) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_result_error](https://www.sqlite.org/c3ref/result_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\result_error16`](../../docs/core_catalog/bindings/db.lm2#L26547)
 
@@ -722,6 +812,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_815b51400445b5c3).
 
+  **Further reading:** [DevDocs: sqlite3_result_error16](https://devdocs.io/sqlite/c3ref/result_blob) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_result_error16](https://www.sqlite.org/c3ref/result_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\result_error_code`](../../docs/core_catalog/bindings/db.lm2#L26671)
 
   **Call shape [`sqlite3_result_error_code`](../../docs/core_catalog/bindings/db.lm2#L26671):**
@@ -735,6 +827,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [sqlite3.h:6644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6644) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_91c316ac1b1f8588).
+
+  **Further reading:** [DevDocs: sqlite3_result_error_code](https://devdocs.io/sqlite/c3ref/result_blob) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_result_error_code](https://www.sqlite.org/c3ref/result_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\result_error_nomem`](../../docs/core_catalog/bindings/db.lm2#L29148)
 
@@ -752,6 +846,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_e95fc2f7a48d9282).
 
+  **Further reading:** [DevDocs: sqlite3_result_error_nomem](https://devdocs.io/sqlite/c3ref/result_blob) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_result_error_nomem](https://www.sqlite.org/c3ref/result_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\result_error_toobig`](../../docs/core_catalog/bindings/db.lm2#L29155)
 
   Cause the SQL function to raise an SQLITE_TOOBIG error.
@@ -768,6 +864,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_2b8baec4749031d4).
 
+  **Further reading:** [DevDocs: sqlite3_result_error_toobig](https://devdocs.io/sqlite/c3ref/result_blob) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_result_error_toobig](https://www.sqlite.org/c3ref/result_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\result_int`](../../docs/core_catalog/bindings/db.lm2#L26678)
 
   **Call shape [`sqlite3_result_int`](../../docs/core_catalog/bindings/db.lm2#L26678):**
@@ -781,6 +879,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [sqlite3.h:6645](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6645) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_d9f2317a210f83df).
+
+  **Further reading:** [DevDocs: sqlite3_result_int](https://devdocs.io/sqlite/c3ref/result_blob) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_result_int](https://www.sqlite.org/c3ref/result_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\result_int64`](../../docs/core_catalog/bindings/db.lm2#L26783)
 
@@ -796,6 +896,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_eefb2f9a65d30cdd).
 
+  **Further reading:** [DevDocs: sqlite3_result_int64](https://devdocs.io/sqlite/c3ref/result_blob) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_result_int64](https://www.sqlite.org/c3ref/result_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\result_null`](../../docs/core_catalog/bindings/db.lm2#L29161)
 
   **Call shape [`sqlite3_result_null`](../../docs/core_catalog/bindings/db.lm2#L29161):**
@@ -810,6 +912,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_fb631344c350c435).
 
+  **Further reading:** [DevDocs: sqlite3_result_null](https://devdocs.io/sqlite/c3ref/result_blob) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_result_null](https://www.sqlite.org/c3ref/result_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\result_pointer`](../../docs/core_catalog/bindings/db.lm2#L26741)
 
   **Call shape [`sqlite3_result_pointer`](../../docs/core_catalog/bindings/db.lm2#L26741):**
@@ -823,6 +927,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [sqlite3.h:6655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6655) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_e1dbb4c8e0ebc9d5).
+
+  **Further reading:** [DevDocs: sqlite3_result_pointer](https://devdocs.io/sqlite/c3ref/result_blob) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_result_pointer](https://www.sqlite.org/c3ref/result_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\result_str`](../../docs/core_catalog/bindings/db.lm2#L26758)
 
@@ -840,6 +946,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_60e6226144e2e614).
 
+  **Further reading:** [DevDocs: sqlite3_result_str](https://devdocs.io/sqlite/c3ref/result_str) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_result_str](https://www.sqlite.org/c3ref/result_str.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\result_subtype`](../../docs/core_catalog/bindings/db.lm2#L26811)
 
   * CAPI3REF: Setting The Subtype Of An SQL Function * METHOD: sqlite3_context * * The sqlite3_result_subtype(C,T) function causes the subtype of * the result from the [application-defined SQL function] with * [sqlite3_context] C to be the value T. Only the lower 8 bits * of the subtype T are preserved in current versions of SQLite; * higher order bits are discarded. * The number of subtype bytes preserved by SQLite might increase * in future releases of SQLite. * * Every [application-defined SQL function] that invokes this interface * should include the [SQLITE_RESULT_SUBTYPE] property in its * text encoding argument when the SQL function is * [sqlite3_create_function|registered]. If the [SQLITE_RESULT_SUBTYPE] * property is omitted from the function that invokes sqlite3_result_subtype(), * then in some cases the sqlite3_result_subtype() might fail to set * the result subtype. * * If SQLite is compiled with -DSQLITE_STRICT_SUBTYPE=1, then any * SQL function that invokes the sqlite3_result_subtype() interface * and that does not have the SQLITE_RESULT_SUBTYPE property will raise * an error. Future versions of SQLite might enable -DSQLITE_STRICT_SUBTYPE=1 * by default.
@@ -856,6 +964,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3c72d569345577f0).
 
+  **Further reading:** [DevDocs: sqlite3_result_subtype](https://devdocs.io/sqlite/c3ref/result_subtype) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_result_subtype](https://www.sqlite.org/c3ref/result_subtype.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\result_text`](../../docs/core_catalog/bindings/db.lm2#L26515)
 
   **Call shape [`sqlite3_result_text`](../../docs/core_catalog/bindings/db.lm2#L26515):**
@@ -869,6 +979,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [sqlite3.h:6648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6648) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_5993a485730327d5).
+
+  **Further reading:** [DevDocs: sqlite3_result_text](https://devdocs.io/sqlite/c3ref/result_blob) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_result_text](https://www.sqlite.org/c3ref/result_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\result_text16`](../../docs/core_catalog/bindings/db.lm2#L26583)
 
@@ -884,6 +996,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_b6044a90577f927a).
 
+  **Further reading:** [DevDocs: sqlite3_result_text16](https://devdocs.io/sqlite/c3ref/result_blob) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_result_text16](https://www.sqlite.org/c3ref/result_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\result_text16be`](../../docs/core_catalog/bindings/db.lm2#L26599)
 
   **Call shape [`sqlite3_result_text16be`](../../docs/core_catalog/bindings/db.lm2#L26599):**
@@ -897,6 +1011,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [sqlite3.h:6653](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6653) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_8bfd08efd7f91f57).
+
+  **Further reading:** [DevDocs: sqlite3_result_text16be](https://devdocs.io/sqlite/c3ref/result_blob) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_result_text16be](https://www.sqlite.org/c3ref/result_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\result_text16le`](../../docs/core_catalog/bindings/db.lm2#L26615)
 
@@ -912,6 +1028,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_26242570c46250e7).
 
+  **Further reading:** [DevDocs: sqlite3_result_text16le](https://devdocs.io/sqlite/c3ref/result_blob) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_result_text16le](https://www.sqlite.org/c3ref/result_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\result_text64`](../../docs/core_catalog/bindings/db.lm2#L26533)
 
   **Call shape [`sqlite3_result_text64`](../../docs/core_catalog/bindings/db.lm2#L26533):**
@@ -925,6 +1043,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [sqlite3.h:6649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6649) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ed09d4166cbbe12d).
+
+  **Further reading:** [DevDocs: sqlite3_result_text64](https://devdocs.io/sqlite/c3ref/result_blob) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_result_text64](https://www.sqlite.org/c3ref/result_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\result_value`](../../docs/core_catalog/bindings/db.lm2#L26771)
 
@@ -940,6 +1060,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_75620c0757c9efb1).
 
+  **Further reading:** [DevDocs: sqlite3_result_value](https://devdocs.io/sqlite/c3ref/result_blob) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_result_value](https://www.sqlite.org/c3ref/result_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\result_zeroblob`](../../docs/core_catalog/bindings/db.lm2#L26705)
 
   **Call shape [`sqlite3_result_zeroblob`](../../docs/core_catalog/bindings/db.lm2#L26705):**
@@ -954,6 +1076,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_54f85e86632c5950).
 
+  **Further reading:** [DevDocs: sqlite3_result_zeroblob](https://devdocs.io/sqlite/c3ref/result_blob) · [Wikipedia: Object storage](https://en.wikipedia.org/wiki/Object_storage) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_result_zeroblob](https://www.sqlite.org/c3ref/result_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\result_zeroblob64`](../../docs/core_catalog/bindings/db.lm2#L26796)
 
   **Call shape [`sqlite3_result_zeroblob64`](../../docs/core_catalog/bindings/db.lm2#L26796):**
@@ -967,6 +1091,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [sqlite3.h:6657](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6657) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_85a128e7395bffbf).
+
+  **Further reading:** [DevDocs: sqlite3_result_zeroblob64](https://devdocs.io/sqlite/c3ref/result_blob) · [Wikipedia: Object storage](https://en.wikipedia.org/wiki/Object_storage) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_result_zeroblob64](https://www.sqlite.org/c3ref/result_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 ### Query-result objects
 
@@ -990,6 +1116,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [libpq-fe.h:591](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L591)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_f8a2286951973cb0).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQbinaryTuples](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQclear`](../../docs/core_catalog/bindings/db.lm2#L24111)
 
@@ -1027,6 +1155,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_90fbffab2fd99ea4).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQclear](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQcmdStatus`](../../docs/core_catalog/bindings/db.lm2#L24095)
 
   **Call shape [`PQcmdStatus`](../../docs/core_catalog/bindings/db.lm2#L24095):**
@@ -1040,6 +1170,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [libpq-fe.h:600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L600)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_e34dd28f18bfbe2f).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQcmdStatus](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-NONSELECT) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQcmdTuples`](../../docs/core_catalog/bindings/db.lm2#L24102)
 
@@ -1057,6 +1189,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_7847128c5218b21a).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQcmdTuples](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-NONSELECT) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQcopyResult`](../../docs/core_catalog/bindings/db.lm2#L23656)
 
   PQcopyResult
@@ -1073,6 +1207,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_22661bdf1b8e0445).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQcopyResult](https://www.postgresql.org/docs/18/libpq-misc.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQfformat`](../../docs/core_catalog/bindings/db.lm2#L23591)
 
   **Call shape [`PQfformat`](../../docs/core_catalog/bindings/db.lm2#L23591):**
@@ -1086,6 +1222,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [libpq-fe.h:596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L596)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_a917453df7ad9830).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQfformat](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQfireResultCreateEvents`](../../docs/core_catalog/bindings/db.lm2#L23331)
 
@@ -1103,6 +1241,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_52ce87fc84ba364c).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQfireResultCreateEvents](https://www.postgresql.org/docs/18/libpq-misc.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQfmod`](../../docs/core_catalog/bindings/db.lm2#L23597)
 
   **Call shape [`PQfmod`](../../docs/core_catalog/bindings/db.lm2#L23597):**
@@ -1116,6 +1256,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [libpq-fe.h:599](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L599)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_10e0f223877bcad8).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQfmod](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQfname`](../../docs/core_catalog/bindings/db.lm2#L23621)
 
@@ -1153,6 +1295,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_19121871f8b2c522).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQfname](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQfnumber`](../../docs/core_catalog/bindings/db.lm2#L23562)
 
   PQfnumber: find column number given column name
@@ -1189,6 +1333,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_4678cef32a8d0a90).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQfnumber](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQfsize`](../../docs/core_catalog/bindings/db.lm2#L23603)
 
   **Call shape [`PQfsize`](../../docs/core_catalog/bindings/db.lm2#L23603):**
@@ -1203,6 +1349,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_60d272bf93404955).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQfsize](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQftype`](../../docs/core_catalog/bindings/db.lm2#L23580)
 
   **Call shape [`PQftype`](../../docs/core_catalog/bindings/db.lm2#L23580):**
@@ -1216,6 +1364,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [libpq-fe.h:597](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L597)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_14b0434ee9d70c48).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQftype](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQgetisnull`](../../docs/core_catalog/bindings/db.lm2#L23671)
 
@@ -1232,6 +1382,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [fe-exec.c:3928](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L3928) · [libpq-fe.h:606](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L606)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_90da7a1ea658bc17).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQgetisnull](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQgetlength`](../../docs/core_catalog/bindings/db.lm2#L23679)
 
@@ -1269,6 +1421,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_7901027b43865f89).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQgetlength](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQgetvalue`](../../docs/core_catalog/bindings/db.lm2#L23693)
 
   PQgetvalue: return the value of field 'field_num' of row 'tup_num'
@@ -1305,6 +1459,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_71f5881f91148b30).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQgetvalue](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQmakeEmptyPGresult`](../../docs/core_catalog/bindings/db.lm2#L22546)
 
   Create and manipulate PGresults
@@ -1320,6 +1476,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [fe-exec.c:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L149) · [libpq-fe.h:635](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L635)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_5efa0868403e3496).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQmakeEmptyPGresult](https://www.postgresql.org/docs/18/libpq-misc.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQnfields`](../../docs/core_catalog/bindings/db.lm2#L24324)
 
@@ -1355,6 +1513,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_8d25bcfd3a33d199).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQnfields](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQntuples`](../../docs/core_catalog/bindings/db.lm2#L24335)
 
   **Upstream usage excerpt:**
@@ -1389,6 +1549,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_71abeabd8e94a5cd).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQntuples](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQresultAlloc`](../../docs/core_catalog/bindings/db.lm2#L23466)
 
   pqResultAlloc - exported routine to allocate local storage in a PGresult.
@@ -1405,6 +1567,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_6599626b902f959a).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQresultAlloc](https://www.postgresql.org/docs/18/libpq-misc.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQresultErrorField`](../../docs/core_catalog/bindings/db.lm2#L23632)
 
   **Call shape [`PQresultErrorField`](../../docs/core_catalog/bindings/db.lm2#L23632):**
@@ -1419,6 +1583,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_086dd6fd63d07323).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQresultErrorField](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQresultErrorMessage`](../../docs/core_catalog/bindings/db.lm2#L24350)
 
   **Call shape [`PQresultErrorMessage`](../../docs/core_catalog/bindings/db.lm2#L24350):**
@@ -1432,6 +1598,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [libpq-fe.h:584](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L584)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_d426753168b4a60d).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQresultErrorMessage](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQresultInstanceData`](../../docs/core_catalog/bindings/db.lm2#L23535)
 
@@ -1449,6 +1617,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_f33a274741a4c5ab).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQresultInstanceData](https://www.postgresql.org/docs/18/libpq-events.html#LIBPQ-EVENTS-FUNCS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQresultMemorySize`](../../docs/core_catalog/bindings/db.lm2#L24360)
 
   PQresultMemorySize - Returns total space allocated for the PGresult.
@@ -1465,6 +1635,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_0c74532658c20014).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQresultMemorySize](https://www.postgresql.org/docs/18/libpq-misc.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQresultSetInstanceData`](../../docs/core_catalog/bindings/db.lm2#L23417)
 
   Sets the PGresult instance data for the provided proc to data.
@@ -1480,6 +1652,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [libpq-events.c:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-events.c#L137) · [libpq-events.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-events.h#L81)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_25ba80f8b21d591c).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQresultSetInstanceData](https://www.postgresql.org/docs/18/libpq-events.html#LIBPQ-EVENTS-FUNCS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQresultStatus`](../../docs/core_catalog/bindings/db.lm2#L24300)
 
@@ -1517,6 +1691,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_7caee68362a66b3e).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQresultStatus](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQresultVerboseErrorMessage`](../../docs/core_catalog/bindings/db.lm2#L23549)
 
   **Call shape [`PQresultVerboseErrorMessage`](../../docs/core_catalog/bindings/db.lm2#L23549):**
@@ -1530,6 +1706,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [libpq-fe.h:585](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L585)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_db30008ed106c43f).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQresultVerboseErrorMessage](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQsetvalue`](../../docs/core_catalog/bindings/db.lm2#L23438)
 
@@ -1546,6 +1724,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [fe-exec.c:445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L445) · [libpq-fe.h:641](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L641)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_a60a9700a3175403).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsetvalue](https://www.postgresql.org/docs/18/libpq-misc.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\dbd_datum_get`](../../docs/core_catalog/bindings/db.lm2#L21492)
 
@@ -1565,6 +1745,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_cd8bef857be86de5).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\sql\dbd_num_cols`](../../docs/core_catalog/bindings/db.lm2#L21432)
 
   apr_dbd_num_cols: get the number of columns in a results set
@@ -1583,6 +1765,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_82aed1ebad0c77a3).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\sql\dbd_num_tuples`](../../docs/core_catalog/bindings/db.lm2#L21440)
 
   apr_dbd_num_tuples: get the number of rows in a results set of a synchronous select
@@ -1600,6 +1784,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [apr_dbd.h:299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L299) · [apr_dbd.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L306)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_d5a16780e10b13f9).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
 ### Receiving and delivering results
 
@@ -1625,6 +1811,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_264f89bca91ebd31).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQgetAuthDataHook](https://www.postgresql.org/docs/18/libpq-oauth.html#LIBPQ-OAUTH-AUTHDATA-HOOKS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQgetCancel`](../../docs/core_catalog/bindings/db.lm2#L24023)
 
   request a cancel structure
@@ -1640,6 +1828,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [fe-cancel.c:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-cancel.c#L358) · [libpq-fe.h:386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L386)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_a1ffc3e6b9f7ebc7).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQgetCancel](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-DEPRECATED) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQgetCopyData`](../../docs/core_catalog/bindings/db.lm2#L23402)
 
@@ -1657,6 +1847,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_3454c7dc13dfc011).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQgetCopyData](https://www.postgresql.org/docs/18/libpq-copy.html#LIBPQ-COPY-RECEIVE) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQgetCurrentTimeUSec`](../../docs/core_catalog/bindings/db.lm2#L23778)
 
   Get current time in the form PQsocketPoll wants
@@ -1672,6 +1864,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [fe-misc.c:1372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-misc.c#L1372) · [libpq-fe.h:715](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L715)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_7d4abc4afccf6035).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQgetCurrentTimeUSec](https://www.postgresql.org/docs/18/libpq-misc.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQgetResult`](../../docs/core_catalog/bindings/db.lm2#L24054)
 
@@ -1689,6 +1883,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_9b5cc8aa80d5d156).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQgetResult](https://www.postgresql.org/docs/18/libpq-async.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQgetSSLKeyPassHook_OpenSSL`](../../docs/core_catalog/bindings/db.lm2#L23748)
 
   Dummy versions of OpenSSL key password hook functions, when built without OpenSSL.
@@ -1705,6 +1901,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_1387c16ef3c109e8).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQgetSSLKeyPassHook_OpenSSL](https://www.postgresql.org/docs/18/libpq-connect.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQgetgssctx`](../../docs/core_catalog/bindings/db.lm2#L24006)
 
   Returns GSSAPI context if GSSAPI is in use
@@ -1720,6 +1918,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [libpq-fe.h:443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L443) · [libpq-fe.h:444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L444)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_7e52e6cdc3070775).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQgetline`](../../docs/core_catalog/bindings/db.lm2#L23387)
 
@@ -1743,6 +1943,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [fe-exec.c:2847](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2847) · [libpq-fe.h:551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L551)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_1b0657429fc20bba).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQgetline](https://www.postgresql.org/docs/18/libpq-copy.html#LIBPQ-COPY-DEPRECATED) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQgetlineAsync`](../../docs/core_catalog/bindings/db.lm2#L23370)
 
@@ -1772,6 +1974,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_d9e4b02283e316a6).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQgetlineAsync](https://www.postgresql.org/docs/18/libpq-copy.html#LIBPQ-COPY-DEPRECATED) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQgetssl`](../../docs/core_catalog/bindings/db.lm2#L24013)
 
   Get the OpenSSL structure associated with a connection. Returns NULL for unencrypted connections or if any other TLS library is in use.
@@ -1787,6 +1991,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [libpq-fe.h:430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L430) · [libpq-fe.h:432](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L432)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_65f9a6d1b0e37570).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQgetssl](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQoidStatus`](../../docs/core_catalog/bindings/db.lm2#L24345)
 
@@ -1804,6 +2010,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_b9e0d4879b63ac42).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQoidStatus](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-NONSELECT) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQoidValue`](../../docs/core_catalog/bindings/db.lm2#L24310)
 
   new and improved
@@ -1819,6 +2027,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [fe-exec.c:3818](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L3818) · [libpq-fe.h:602](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L602)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_1b8dba7f43977f57).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQoidValue](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-NONSELECT) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQsetChunkedRowsMode`](../../docs/core_catalog/bindings/db.lm2#L23130)
 
@@ -1836,6 +2046,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_27d2dc7177d1c7fd).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsetChunkedRowsMode](https://www.postgresql.org/docs/18/libpq-single-row-mode.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQsetResultAttrs`](../../docs/core_catalog/bindings/db.lm2#L23453)
 
   PQsetResultAttrs
@@ -1851,6 +2063,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [fe-exec.c:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L240) · [libpq-fe.h:638](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L638)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_7d50885762e6316c).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsetResultAttrs](https://www.postgresql.org/docs/18/libpq-misc.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQsetSingleRowMode`](../../docs/core_catalog/bindings/db.lm2#L23990)
 
@@ -1868,6 +2082,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_08731f9fe29d51bf).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsetSingleRowMode](https://www.postgresql.org/docs/18/libpq-single-row-mode.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\blob_bytes`](../../docs/core_catalog/bindings/db.lm2#L29045)
 
   * CAPI3REF: Return The Size Of An Open BLOB * METHOD: sqlite3_blob * * ^Returns the size in bytes of the BLOB accessible via the * successfully opened [BLOB handle] in its only argument. ^The * incremental blob I/O routines can only read or overwrite existing * blob content; they cannot change the size of a blob. * * This routine only works on a [BLOB handle] which has been created * by a prior successful call to [sqlite3_blob_open()] and which has not * been closed by [sqlite3_blob_close()]. Passing any other pointer in * to this routine results in undefined and probably undesirable behavior.
@@ -1883,6 +2099,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [sqlite3.c:106335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L106335) · [sqlite3.h:8278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8278)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_d1176af1cb7e4ccb).
+
+  **Further reading:** [DevDocs: sqlite3_blob_bytes](https://devdocs.io/sqlite/c3ref/blob_bytes) · [Wikipedia: Object storage](https://en.wikipedia.org/wiki/Object_storage) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_blob_bytes](https://www.sqlite.org/c3ref/blob_bytes.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\blob_close`](../../docs/core_catalog/bindings/db.lm2#L29053)
 
@@ -1900,6 +2118,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_6b6977c05caba9d1).
 
+  **Further reading:** [DevDocs: sqlite3_blob_close](https://devdocs.io/sqlite/c3ref/blob_close) · [Wikipedia: Object storage](https://en.wikipedia.org/wiki/Object_storage) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_blob_close](https://www.sqlite.org/c3ref/blob_close.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\blob_open`](../../docs/core_catalog/bindings/db.lm2#L25858)
 
   * CAPI3REF: Open A BLOB For Incremental I/O * METHOD: sqlite3 * CONSTRUCTOR: sqlite3_blob * * ^(This interfaces opens a [BLOB handle | handle] to the BLOB located * in row iRow, column zColumn, table zTable in database zDb; * in other words, the same BLOB that would be selected by: * * * SELECT zColumn FROM zDb.zTable WHERE [rowid] = iRow; * )^ * * ^(Parameter zDb is not the filename that contains the database, but * rather the symbolic name of the database. For attached databases, this is * the name that appears after the AS keyword in the [ATTACH] statement. * For the main database file, the database name is "main". For TEMP * tables, the database name is "temp".)^ * * ^If the flags parameter is non-zero, then the BLOB is opened for read * and write access. ^If the flags parameter is zero, the BLOB is opened for * read-only access. * * ^(On success, [SQLITE_OK] is returned and the new [BLOB handle] is stored * in *ppBlob. Otherwise an [error code] is returned and, unless the error * code is SQLITE_MISUSE, *ppBlob is set to NULL.)^ ^This means that, provided * the API is not misused, it is always safe to call [sqlite3_blob_close()] * on *ppBlob after this function returns. * * This function fails with SQLITE_ERROR if any of the following are true: * <ul> * <li> ^(Database zDb does not exist)^, * <li> ^(Table zTable does not exist within database zDb)^, * <li> ^(Table zTable is a WITHOUT ROWID table)^, * <li> ^(Column zColumn does not exist)^, * <li> ^(Row iRow is not present in the table)^, * <li> ^(The specified column of row iRow contains a value that is not * a TEXT or BLOB value)^, * <li> ^(Column zColumn is part of an index, PRIMARY KEY or UNIQUE * constraint and the blob is being opened for read/write access)^, * <li> ^([foreign key constraints | Foreign key constraints] are enabled, * column zColumn is part of a [child key] definition and the blob is * being opened for read/write access)^. * </ul> * * ^Unless it returns SQLITE_MISUSE, this function sets the * [database connection] error code and message accessible via * [sqlite3_errcode()] and [sqlite3_errmsg()] and related functions. * * A BLOB referenced by sqlite3_blob_open() may be read using the * [sqlite3_blob_read()] interface and modified by using * [sqlite3_blob_write()]. The [BLOB handle] can be moved to a * different row of the same table using the [sqlite3_blob_reopen()] * interface. However, the column, table, or database of a [BLOB handle] * cannot be changed after the [BLOB handle] is opened. * * ^(If the row that a BLOB handle points to is modified by an * [UPDATE], [DELETE], or by [ON CONFLICT] side-effects * then the BLOB handle is marked as "expired". * This is true if any column of the row is changed, even a column * other than the one the BLOB handle is open on.)^ * ^Calls to [sqlite3_blob_read()] and [sqlite3_blob_write()] for * an expired BLOB handle fail with a return code of [SQLITE_ABORT]. * ^(Changes written into a BLOB prior to the BLOB expiring are not * rolled back by the expiration of the BLOB. Such changes will eventually * commit if the transaction continues to completion.)^ * * ^Use the [sqlite3_blob_bytes()] interface to determine the size of * the opened blob. ^The size of a blob may not be changed by this * interface. Use the [UPDATE] SQL command to change the size of a * blob. * * ^The [sqlite3_bind_zeroblob()] and [sqlite3_result_zeroblob()] interfaces * and the built-in [zeroblob] SQL function may be used to create a * zero-filled blob to read or write using the incremental-blob interface. * * To avoid a resource leak, every open [BLOB handle] should eventually * be released by a call to [sqlite3_blob_close()]. * * See also: [sqlite3_blob_close()], * [sqlite3_blob_reopen()], [sqlite3_blob_read()], * [sqlite3_blob_bytes()], [sqlite3_blob_write()].
@@ -1915,6 +2135,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [sqlite3.h:8137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8137) · [sqlite3.h:8220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8220)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_26bbe51009b5a8bb).
+
+  **Further reading:** [DevDocs: sqlite3_blob_open](https://devdocs.io/sqlite/c3ref/blob_open) · [Wikipedia: Object storage](https://en.wikipedia.org/wiki/Object_storage) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_blob_open](https://www.sqlite.org/c3ref/blob_open.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\blob_read`](../../docs/core_catalog/bindings/db.lm2#L25330)
 
@@ -1932,6 +2154,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_01a859bea9f72ea4).
 
+  **Further reading:** [DevDocs: sqlite3_blob_read](https://devdocs.io/sqlite/c3ref/blob_read) · [Wikipedia: Object storage](https://en.wikipedia.org/wiki/Object_storage) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_blob_read](https://www.sqlite.org/c3ref/blob_read.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\blob_reopen`](../../docs/core_catalog/bindings/db.lm2#L25346)
 
   * CAPI3REF: Move a BLOB Handle to a New Row * METHOD: sqlite3_blob * * ^This function is used to move an existing [BLOB handle] so that it points * to a different row of the same database table. ^The new row is identified * by the rowid value passed as the second argument. Only the row can be * changed. ^The database, table and column on which the blob handle is open * remain the same. Moving an existing [BLOB handle] to a new row is * faster than closing the existing handle and opening a new one. * * ^(The new row must meet the same criteria as for [sqlite3_blob_open()] - * it must exist and there must be either a blob or text value stored in * the nominated column.)^ ^If the new row is not present in the table, or if * it does not contain a blob or text value, or if another error occurs, an * SQLite error code is returned and the blob handle is considered aborted. * ^All subsequent calls to [sqlite3_blob_read()], [sqlite3_blob_write()] or * [sqlite3_blob_reopen()] on an aborted blob handle immediately return * SQLITE_ABORT. ^Calling [sqlite3_blob_bytes()] on an aborted blob handle * always returns zero. * * ^This function sets the database handle error code and message.
@@ -1947,6 +2171,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [sqlite3.c:106346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L106346) · [sqlite3.h:8230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8230)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_880ee2c404ece78f).
+
+  **Further reading:** [DevDocs: sqlite3_blob_reopen](https://devdocs.io/sqlite/c3ref/blob_reopen) · [Wikipedia: Object storage](https://en.wikipedia.org/wiki/Object_storage) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_blob_reopen](https://www.sqlite.org/c3ref/blob_reopen.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\blob_write`](../../docs/core_catalog/bindings/db.lm2#L25310)
 
@@ -1964,6 +2190,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_415e9e9544fde71e).
 
+  **Further reading:** [DevDocs: sqlite3_blob_write](https://devdocs.io/sqlite/c3ref/blob_write) · [Wikipedia: Object storage](https://en.wikipedia.org/wiki/Object_storage) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_blob_write](https://www.sqlite.org/c3ref/blob_write.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\changes`](../../docs/core_catalog/bindings/db.lm2#L28808)
 
   * CAPI3REF: Count The Number Of Rows Modified * METHOD: sqlite3 * * ^These functions return the number of rows modified, inserted or * deleted by the most recently completed INSERT, UPDATE or DELETE * statement on the database connection specified by the only parameter. * The two functions are identical except for the type of the return value * and that if the number of rows modified by the most recent INSERT, UPDATE, * or DELETE is greater than the maximum value supported by type "int", then * the return value of sqlite3_changes() is undefined. ^Executing any other * type of SQL statement does not modify the value returned by these functions. * For the purposes of this interface, a CREATE TABLE AS SELECT statement * does not count as an INSERT, UPDATE or DELETE statement and hence the rows * added to the new table by the CREATE TABLE AS SELECT statement are not * counted. * * ^Only changes made directly by the INSERT, UPDATE or DELETE statement are * considered - auxiliary changes caused by [CREATE TRIGGER | triggers], * [foreign key actions] or [REPLACE] constraint resolution are not counted. * * Changes to a view that are intercepted by * [INSTEAD OF trigger | INSTEAD OF triggers] are not counted. ^The value * returned by sqlite3_changes() immediately after an INSERT, UPDATE or * DELETE statement run on a view is always zero. Only changes made to real * tables are counted. * * Things are more complicated if the sqlite3_changes() function is * executed while a trigger program is running. This may happen if the * program uses the [changes() SQL function], or if some other callback * function invokes sqlite3_changes() directly. Essentially: * * <ul> * <li> ^(Before entering a trigger program the value returned by * sqlite3_changes() function is saved. After the trigger program * has finished, the original value is restored.)^ * * <li> ^(Within a trigger program each INSERT, UPDATE and DELETE * statement sets the value returned by sqlite3_changes() * upon completion as normal. Of course, this value will not include * any changes performed by sub-triggers, as the sqlite3_changes() * value will be saved and restored after each sub-trigger has run.)^ * </ul> * * ^This means that if the changes() SQL function (or similar) is used * by the first INSERT, UPDATE or DELETE statement within a trigger, it * returns the value as set when the calling statement began executing. * ^If it is used by the second or subsequent such statement within a trigger * program, the value returned reflects the number of rows modified by the * previous INSERT, UPDATE or DELETE statement within the same trigger. * * If a separate thread makes changes on the same database connection * while [sqlite3_changes()] is running then the value returned * is unpredictable and not meaningful. * * See also: * <ul> * <li> the [sqlite3_total_changes()] interface * <li> the [count_changes pragma] * <li> the [changes() SQL function] * <li> the [data_version pragma] * </ul>
@@ -1979,6 +2207,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [sqlite3.h:2807](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L2807) · [sqlite3.h:2870](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L2870)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_4665cd5c4b862c8b).
+
+  **Further reading:** [DevDocs: sqlite3_changes](https://devdocs.io/sqlite/c3ref/changes) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_changes](https://www.sqlite.org/c3ref/changes.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\changes64`](../../docs/core_catalog/bindings/db.lm2#L28952)
 
@@ -1996,6 +2226,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_1a440178baf1549a).
 
+  **Further reading:** [DevDocs: sqlite3_changes64](https://devdocs.io/sqlite/c3ref/changes) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_changes64](https://www.sqlite.org/c3ref/changes.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\data_count`](../../docs/core_catalog/bindings/db.lm2#L29447)
 
   * CAPI3REF: Number of columns in a result set * METHOD: sqlite3_stmt * * ^The sqlite3_data_count(P) interface returns the number of columns in the * current row of the result set of [prepared statement] P. * ^If prepared statement P does not have results ready to return * (via calls to the [sqlite3_column_int | sqlite3_column()] family of * interfaces) then sqlite3_data_count(P) returns 0. * ^The sqlite3_data_count(P) routine also returns 0 if P is a NULL pointer. * ^The sqlite3_data_count(P) routine returns 0 if the previous call to * [sqlite3_step](P) returned [SQLITE_DONE]. ^The sqlite3_data_count(P) * will return non-zero if previous call to [sqlite3_step](P) returned * [SQLITE_ROW], except in the case of the [PRAGMA incremental_vacuum] * where it always returns zero since each step of that multi-step * pragma returns 0 columns of data. * * See also: [sqlite3_column_count()]
@@ -2011,6 +2243,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [sqlite3.c:94583](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L94583) · [sqlite3.h:5363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5363)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a92a59cf42644af1).
+
+  **Further reading:** [DevDocs: sqlite3_data_count](https://devdocs.io/sqlite/c3ref/data_count) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_data_count](https://www.sqlite.org/c3ref/data_count.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\extended_result_codes`](../../docs/core_catalog/bindings/db.lm2#L26894)
 
@@ -2028,6 +2262,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_42322fc334fe8ea4).
 
+  **Further reading:** [DevDocs: sqlite3_extended_result_codes](https://devdocs.io/sqlite/c3ref/extended_result_codes) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_extended_result_codes](https://www.sqlite.org/c3ref/extended_result_codes.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\last_insert_rowid`](../../docs/core_catalog/bindings/db.lm2#L28962)
 
   * CAPI3REF: Last Insert Rowid * METHOD: sqlite3 * * ^Each entry in most SQLite tables (except for [WITHOUT ROWID] tables) * has a unique 64-bit signed * integer key called the [ROWID | "rowid"]. ^The rowid is always available * as an undeclared column named ROWID, OID, or _ROWID_ as long as those * names are not also used by explicitly declared columns. ^If * the table has a column of type [INTEGER PRIMARY KEY] then that column * is another alias for the rowid. * * ^The sqlite3_last_insert_rowid(D) interface usually returns the [rowid] of * the most recent successful [INSERT] into a rowid table or [virtual table] * on database connection D. ^Inserts into [WITHOUT ROWID] tables are not * recorded. ^If no successful [INSERT]s into rowid tables have ever occurred * on the database connection D, then sqlite3_last_insert_rowid(D) returns * zero. * * As well as being set automatically as rows are inserted into database * tables, the value returned by this function may be set explicitly by * [sqlite3_set_last_insert_rowid()] * * Some virtual table implementations may INSERT rows into rowid tables as * part of committing a transaction (e.g. to flush data accumulated in memory * to disk). In this case subsequent calls to this function return the rowid * associated with these internal INSERT operations, which leads to * unintuitive results. Virtual table implementations that do write to rowid * tables in this way can avoid this problem by restoring the original * rowid value using [sqlite3_set_last_insert_rowid()] before returning * control to the user. * * ^(If an [INSERT] occurs within a trigger then this routine will * return the [rowid] of the inserted row as long as the trigger is * running. Once the trigger program ends, the value returned * by this routine reverts to what it was before the trigger was fired.)^ * * ^An [INSERT] that fails due to a constraint violation is not a * successful [INSERT] and does not change the value returned by this * routine. ^Thus INSERT OR FAIL, INSERT OR IGNORE, INSERT OR ROLLBACK, * and INSERT OR ABORT make no changes to the return value of this * routine when their insertion fails. ^(When INSERT OR REPLACE * encounters a constraint violation, it does not fail. The * INSERT continues to completion after deleting rows that caused * the constraint problem so INSERT OR REPLACE will always change * the return value of this interface.)^ * * ^For the purposes of this routine, an [INSERT] is considered to * be successful even if it is subsequently rolled back. * * This function is accessible to SQL statements via the * [last_insert_rowid() SQL function]. * * If a separate thread performs a new [INSERT] on the same * database connection while the [sqlite3_last_insert_rowid()] * function is running and thus changes the last insert [rowid], * then the value returned by [sqlite3_last_insert_rowid()] is * unpredictable and might not equal either the old or the new * last insert [rowid].
@@ -2043,6 +2279,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [sqlite3.c:189481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L189481) · [sqlite3.h:2735](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L2735)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_02f9f96f8b777502).
+
+  **Further reading:** [DevDocs: sqlite3_last_insert_rowid](https://devdocs.io/sqlite/c3ref/last_insert_rowid) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_last_insert_rowid](https://www.sqlite.org/c3ref/last_insert_rowid.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\preupdate_blobwrite`](../../docs/core_catalog/bindings/db.lm2#L28868)
 
@@ -2060,6 +2298,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ddfbf9f3d5b9cbc2).
 
+  **Further reading:** [DevDocs: sqlite3_preupdate_blobwrite](https://devdocs.io/sqlite/c3ref/preupdate_blobwrite) · [Wikipedia: Object storage](https://en.wikipedia.org/wiki/Object_storage) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_preupdate_blobwrite](https://www.sqlite.org/c3ref/preupdate_blobwrite.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\set_last_insert_rowid`](../../docs/core_catalog/bindings/db.lm2#L27508)
 
   * CAPI3REF: Set the Last Insert Rowid value. * METHOD: sqlite3 * * The sqlite3_set_last_insert_rowid(D, R) method allows the application to * set the value returned by calling sqlite3_last_insert_rowid(D) to R * without inserting a row into the database.
@@ -2075,6 +2315,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [sqlite3.c:189498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L189498) · [sqlite3.h:2797](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L2797)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_d88ef21591525e84).
+
+  **Further reading:** [DevDocs: sqlite3_set_last_insert_rowid](https://devdocs.io/sqlite/c3ref/set_last_insert_rowid) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_set_last_insert_rowid](https://www.sqlite.org/c3ref/set_last_insert_rowid.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\str_value`](../../docs/core_catalog/bindings/db.lm2#L29539)
 
@@ -2092,6 +2334,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_cb53f788c683bfe2).
 
+  **Further reading:** [DevDocs: sqlite3_str_value](https://devdocs.io/sqlite/c3ref/str_errcode) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_str_value](https://www.sqlite.org/c3ref/str_errcode.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\table_column_metadata`](../../docs/core_catalog/bindings/db.lm2#L25831)
 
   * CAPI3REF: Extract Metadata About A Column Of A Table * METHOD: sqlite3 * * ^(The sqlite3_table_column_metadata(X,D,T,C,....) routine returns * information about column C of table T in database D * on [database connection] X.)^ ^The sqlite3_table_column_metadata() * interface returns SQLITE_OK and fills in the non-NULL pointers in * the final five arguments with appropriate values if the specified * column exists. ^The sqlite3_table_column_metadata() interface returns * SQLITE_ERROR if the specified column does not exist. * ^If the column-name parameter to sqlite3_table_column_metadata() is a * NULL pointer, then this routine simply checks for the existence of the * table and returns SQLITE_OK if the table exists and SQLITE_ERROR if it * does not. If the table name parameter T in a call to * sqlite3_table_column_metadata(X,D,T,C,...) is NULL then the result is * undefined behavior. * * ^The column is identified by the second, third and fourth parameters to * this function. ^(The second parameter is either the name of the database * (i.e. "main", "temp", or an attached database) containing the specified * table or NULL.)^ ^If it is NULL, then all attached databases are searched * for the table using the same algorithm used by the database engine to * resolve unqualified table references. * * ^The third and fourth parameters to this function are the table and column * name of the desired column, respectively. * * ^Metadata is returned by writing to the memory locations passed as the 5th * and subsequent parameters to this function. ^Any of these arguments may be * NULL, in which case the corresponding element of metadata is omitted. * * ^( * <table border="1"> * <tr><th> Parameter <th> Output Type <th> Description * * <tr><td> 5th <td> const char* <td> Data type * <tr><td> 6th <td> const char* <td> Name of default collation sequence * <tr><td> 7th <td> int <td> True if column has a NOT NULL constraint * <tr><td> 8th <td> int <td> True if column is part of the PRIMARY KEY * <tr><td> 9th <td> int <td> True if column is [AUTOINCREMENT] * </table> * )^ * * ^The memory pointed to by the character pointers returned for the * declaration type and collation sequence is valid until the next * call to any SQLite API function. * * ^If the specified table is actually a view, an [error code] is returned. * * ^If the specified column is "rowid", "oid" or "_rowid_" and the table * is not a [WITHOUT ROWID] table and an * [INTEGER PRIMARY KEY] column has been explicitly declared, then the output * parameters are set for the explicitly declared column. ^(If there is no * [INTEGER PRIMARY KEY] column, then the outputs * for the [rowid] are set as follows: * * * data type: "INTEGER" * collation sequence: "BINARY" * not null: 0 * primary key: 1 * auto increment: 0 * )^ * * ^This function causes all database schemas to be read from disk and * parsed, if that has not already been done, and returns an error if * any errors are encountered while loading the schema.
@@ -2107,6 +2351,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [sqlite3.h:7498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7498) · [sqlite3.h:7567](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7567)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a6263351cbaf2f47).
+
+  **Further reading:** [DevDocs: sqlite3_table_column_metadata](https://devdocs.io/sqlite/c3ref/table_column_metadata) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_table_column_metadata](https://www.sqlite.org/c3ref/table_column_metadata.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\total_changes`](../../docs/core_catalog/bindings/db.lm2#L28905)
 
@@ -2124,6 +2370,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_0b410960c3b003dc).
 
+  **Further reading:** [DevDocs: sqlite3_total_changes](https://devdocs.io/sqlite/c3ref/total_changes) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_total_changes](https://www.sqlite.org/c3ref/total_changes.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\total_changes64`](../../docs/core_catalog/bindings/db.lm2#L28969)
 
   * Return the number of changes since the database handle was opened.
@@ -2139,6 +2387,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [sqlite3.c:189534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L189534) · [sqlite3.h:2913](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L2913)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_5057742a6b982903).
+
+  **Further reading:** [DevDocs: sqlite3_total_changes64](https://devdocs.io/sqlite/c3ref/total_changes) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_total_changes64](https://www.sqlite.org/c3ref/total_changes.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\vtab_rhs_value`](../../docs/core_catalog/bindings/db.lm2#L26862)
 
@@ -2156,6 +2406,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_c4479588bfbd832e).
 
+  **Further reading:** [DevDocs: sqlite3_vtab_rhs_value](https://devdocs.io/sqlite/c3ref/vtab_rhs_value) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_vtab_rhs_value](https://www.sqlite.org/c3ref/vtab_rhs_value.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3changegroup_change_blob`](../../docs/core_catalog/bindings/db.lm2#L25427)
 
   * CAPI3REF: Add a blob to a changegroup * * This function is similar to sqlite3changegroup_change_int64(). It configures * the currently accumulated change with a blob value instead of a 64-bit * integer. Parameter pVal points to a buffer containing the blob. Parameter * nVal is the size of the blob in bytes.
@@ -2171,6 +2423,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [sqlite3.c:242569](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242569) · [sqlite3.h:13614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13614)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_498376190cb29b1e).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Object storage](https://en.wikipedia.org/wiki/Object_storage) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3changeset_apply`](../../docs/core_catalog/bindings/db.lm2#L27072)
 
@@ -2188,6 +2442,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a391710a1a3d9a07).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3changeset_apply_strm`](../../docs/core_catalog/bindings/db.lm2#L27673)
 
   * CAPI3REF: Streaming Versions of API functions. * * The six streaming API xxx_strm() functions serve similar purposes to the * corresponding non-streaming API functions: * * <table border=1 style="margin-left:8ex;margin-right:8ex"> * <tr><th>Streaming function<th>Non-streaming equivalent</th> * <tr><td>sqlite3changeset_apply_strm<td>[sqlite3changeset_apply] * <tr><td>sqlite3changeset_apply_strm_v2<td>[sqlite3changeset_apply_v2] * <tr><td>sqlite3changeset_concat_strm<td>[sqlite3changeset_concat] * <tr><td>sqlite3changeset_invert_strm<td>[sqlite3changeset_invert] * <tr><td>sqlite3changeset_start_strm<td>[sqlite3changeset_start] * <tr><td>sqlite3session_changeset_strm<td>[sqlite3session_changeset] * <tr><td>sqlite3session_patchset_strm<td>[sqlite3session_patchset] * </table> * * Non-streaming functions that accept changesets (or patchsets) as input * require that the entire changeset be stored in a single buffer in memory. * Similarly, those that return a changeset or patchset do so by returning * a pointer to a single large buffer allocated using sqlite3_malloc(). * Normally this is convenient. However, if an application running in a * low-memory environment is required to handle very large changesets, the * large contiguous memory allocations required can become onerous. * * In order to avoid this problem, instead of a single large buffer, input * is passed to a streaming API functions by way of a callback function that * the sessions module invokes to incrementally request input data as it is * required. In all cases, a pair of API function parameters such as * * * int nChangeset, * void *pChangeset, * * * Is replaced by: * * * int (*xInput)(void *pIn, void *pData, int *pnData), * void *pIn, * * * Each time the xInput callback is invoked by the sessions module, the first * argument passed is a copy of the supplied pIn context pointer. The second * argument, pData, points to a buffer (*pnData) bytes in size. Assuming no * error occurs the xInput method should copy up to (*pnData) bytes of data * into the buffer and set (*pnData) to the actual number of bytes copied * before returning SQLITE_OK. If the input is completely exhausted, (*pnData) * should be set to zero to indicate this. Or, if an error occurs, an SQLite * error code should be returned. In all cases, if an xInput callback returns * an error, all processing is abandoned and the streaming API function * returns a copy of the error code to the caller. * * In the case of sqlite3changeset_start_strm(), the xInput callback may be * invoked by the sessions module at any point during the lifetime of the * iterator. If such an xInput callback returns an error, the iterator enters * an error state, whereby all subsequent calls to iterator functions * immediately fail with the same error code as returned by xInput. * * Similarly, streaming API functions that return changesets (or patchsets) * return them in chunks by way of a callback function instead of via a * pointer to a single large buffer. In this case, a pair of parameters such * as: * * * int *pnChangeset, * void **ppChangeset, * * * Is replaced by: * * * int (*xOutput)(void *pOut, const void *pData, int nData), * void *pOut * * * The xOutput callback is invoked zero or more times to return data to * the application. The first parameter passed to each call is a copy of the * pOut pointer supplied by the application. The second parameter, pData, * points to a buffer nData bytes in size containing the chunk of output * data being returned. If the xOutput callback successfully processes the * supplied data, it should return SQLITE_OK to indicate success. Otherwise, * it should return some other SQLite error code. In this case processing * is immediately abandoned and the streaming API function returns a copy * of the xOutput error code to the application. * * The sessions module never invokes an xOutput callback with the third * parameter set to a value less than or equal to zero. Other than this, * no guarantees are made as to the size of the chunks of data returned.
@@ -2204,6 +2460,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_fb4bab4136f11582).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3changeset_apply_v2`](../../docs/core_catalog/bindings/db.lm2#L27022)
 
   **Call shape [`sqlite3changeset_apply_v2`](../../docs/core_catalog/bindings/db.lm2#L27022):**
@@ -2217,6 +2475,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [sqlite3.h:12882](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12882) · [sqlite3.c:13204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13204)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_9715fb4863f9bb44).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3changeset_apply_v2_strm`](../../docs/core_catalog/bindings/db.lm2#L27699)
 
@@ -2232,6 +2492,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_b9b94555b853dfc4).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3changeset_apply_v3`](../../docs/core_catalog/bindings/db.lm2#L27048)
 
   **Call shape [`sqlite3changeset_apply_v3`](../../docs/core_catalog/bindings/db.lm2#L27048):**
@@ -2246,6 +2508,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_72c0973cb270bed6).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3changeset_apply_v3_strm`](../../docs/core_catalog/bindings/db.lm2#L27725)
 
   **Call shape [`sqlite3changeset_apply_v3_strm`](../../docs/core_catalog/bindings/db.lm2#L27725):**
@@ -2259,6 +2523,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [sqlite3.h:13347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13347) · [sqlite3.c:13669](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13669)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_595edb9f3f6503cf).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3changeset_concat`](../../docs/core_catalog/bindings/db.lm2#L25131)
 
@@ -2276,6 +2542,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a5b97924f2735d66).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3changeset_concat_strm`](../../docs/core_catalog/bindings/db.lm2#L28534)
 
   * Streaming version of sqlite3changeset_concat().
@@ -2291,6 +2559,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [sqlite3.c:241991](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L241991) · [sqlite3.h:13364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13364)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_40efc865792e0cf3).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3changeset_conflict`](../../docs/core_catalog/bindings/db.lm2#L25640)
 
@@ -2308,6 +2578,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_f3e87d405b3a6145).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3changeset_finalize`](../../docs/core_catalog/bindings/db.lm2#L29077)
 
   * CAPI3REF: Finalize A Changeset Iterator * METHOD: sqlite3_changeset_iter * * This function is used to finalize an iterator allocated with * [sqlite3changeset_start()]. * * This function should only be called on iterators created using the * [sqlite3changeset_start()] function. If an application calls this * function with an iterator passed to a conflict-handler by * [sqlite3changeset_apply()], [SQLITE_MISUSE] is immediately returned and the * call has no effect. * * If an error was encountered within a call to an sqlite3changeset_xxx() * function (for example an [SQLITE_CORRUPT] in [sqlite3changeset_next()] or an * [SQLITE_NOMEM] in [sqlite3changeset_new()]) then an error code corresponding * to that error is returned by this function. Otherwise, SQLITE_OK is * returned. This is to allow the following pattern (pseudo-code): * * * sqlite3changeset_start(); * while( SQLITE_ROW==sqlite3changeset_next() ){ * // Do something with change. * } * rc = sqlite3changeset_finalize(); * if( rc!=SQLITE_OK ){ * // An error has occurred * } *
@@ -2323,6 +2595,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [sqlite3.c:239203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L239203) · [sqlite3.h:12375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12375)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_0aed3cbcfdb4f057).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3changeset_fk_conflicts`](../../docs/core_catalog/bindings/db.lm2#L25678)
 
@@ -2340,6 +2614,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_8c73455c3306ad9a).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3changeset_invert`](../../docs/core_catalog/bindings/db.lm2#L25078)
 
   * CAPI3REF: Invert A Changeset * * This function is used to "invert" a changeset object. Applying an inverted * changeset to a database reverses the effects of applying the uninverted * changeset. Specifically: * * <ul> * <li> Each DELETE change is changed to an INSERT, and * <li> Each INSERT change is changed to a DELETE, and * <li> For each UPDATE change, the old.* and new.* values are exchanged. * </ul> * * This function does not change the order in which changes appear within * the changeset. It merely reverses the sense of each individual change. * * If successful, a pointer to a buffer containing the inverted changeset * is stored in *ppOut, the size of the same buffer is stored in *pnOut, and * SQLITE_OK is returned. If an error occurs, both *pnOut and *ppOut are * zeroed and an SQLite error code returned. * * It is the responsibility of the caller to eventually call sqlite3_free() * on the *ppOut pointer to free the buffer allocation following a successful * call to this function. * * WARNING/TODO: This function currently assumes that the input is a valid * changeset. If it is not, the results are undefined.
@@ -2355,6 +2631,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [sqlite3.h:12407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12407) · [sqlite3.h:12435](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12435)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_96d4744114fe1b7c).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3changeset_invert_strm`](../../docs/core_catalog/bindings/db.lm2#L28551)
 
@@ -2372,6 +2650,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_093543dbe7a05d04).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3changeset_new`](../../docs/core_catalog/bindings/db.lm2#L25651)
 
   * CAPI3REF: Obtain new.* Values From A Changeset Iterator * METHOD: sqlite3_changeset_iter * * The pIter argument passed to this function may either be an iterator * passed to a conflict-handler by [sqlite3changeset_apply()], or an iterator * created by [sqlite3changeset_start()]. In the latter case, the most recent * call to [sqlite3changeset_next()] must have returned SQLITE_ROW. * Furthermore, it may only be called if the type of change that the iterator * currently points to is either [SQLITE_UPDATE] or [SQLITE_INSERT]. Otherwise, * this function returns [SQLITE_MISUSE] and sets *ppValue to NULL. * * Argument iVal must be greater than or equal to 0, and less than the number * of columns in the table affected by the current change. Otherwise, * [SQLITE_RANGE] is returned and *ppValue is set to NULL. * * If successful, this function sets *ppValue to point to a protected * sqlite3_value object containing the iVal'th value from the vector of * new row values stored as part of the UPDATE or INSERT change and * returns SQLITE_OK. If the change is an UPDATE and does not include * a new value for the requested column, *ppValue is set to NULL and * SQLITE_OK returned. The name of the function comes from the fact that * this is similar to the "new.*" columns available to update or delete * triggers. * * If some other error occurs (e.g. an OOM condition), an SQLite error code * is returned and *ppValue is set to NULL.
@@ -2387,6 +2667,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [sqlite3.h:12296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12296) · [sqlite3.h:12324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12324)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_0d910832d2763d2b).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3changeset_next`](../../docs/core_catalog/bindings/db.lm2#L29086)
 
@@ -2404,6 +2686,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_4cdd98d5f127deb5).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3changeset_old`](../../docs/core_catalog/bindings/db.lm2#L25662)
 
   * CAPI3REF: Obtain old.* Values From A Changeset Iterator * METHOD: sqlite3_changeset_iter * * The pIter argument passed to this function may either be an iterator * passed to a conflict-handler by [sqlite3changeset_apply()], or an iterator * created by [sqlite3changeset_start()]. In the latter case, the most recent * call to [sqlite3changeset_next()] must have returned SQLITE_ROW. * Furthermore, it may only be called if the type of change that the iterator * currently points to is either [SQLITE_DELETE] or [SQLITE_UPDATE]. Otherwise, * this function returns [SQLITE_MISUSE] and sets *ppValue to NULL. * * Argument iVal must be greater than or equal to 0, and less than the number * of columns in the table affected by the current change. Otherwise, * [SQLITE_RANGE] is returned and *ppValue is set to NULL. * * If successful, this function sets *ppValue to point to a protected * sqlite3_value object containing the iVal'th value from the vector of * original row values stored as part of the UPDATE or DELETE change and * returns SQLITE_OK. The name of the function comes from the fact that this * is similar to the "old.*" columns available to update or delete triggers. * * If some other error occurs (e.g. an OOM condition), an SQLite error code * is returned and *ppValue is set to NULL.
@@ -2419,6 +2703,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [sqlite3.h:12265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12265) · [sqlite3.h:12290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12290)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_2f9dc49f665bcca0).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3changeset_op`](../../docs/core_catalog/bindings/db.lm2#L25622)
 
@@ -2436,6 +2722,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_f38f3cbff0d2debf).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3changeset_pk`](../../docs/core_catalog/bindings/db.lm2#L25695)
 
   * CAPI3REF: Obtain The Primary Key Definition Of A Table * METHOD: sqlite3_changeset_iter * * For each modified table, a changeset includes the following: * * <ul> * <li> The number of columns in the table, and * <li> Which of those columns make up the tables PRIMARY KEY. * </ul> * * This function is used to find which columns comprise the PRIMARY KEY of * the table modified by the change that iterator pIter currently points to. * If successful, *pabPK is set to point to an array of nCol entries, where * nCol is the number of columns in the table. Elements of *pabPK are set to * 0x01 if the corresponding column is part of the tables primary key, or * 0x00 if it is not. * * If argument pnCol is not NULL, then *pnCol is set to the number of columns * in the table. * * If this function is called when the iterator does not point to a valid * entry, SQLITE_MISUSE is returned and the output variables zeroed. Otherwise, * SQLITE_OK is returned and the output variables populated as described * above.
@@ -2451,6 +2739,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [sqlite3.h:12233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12233) · [sqlite3.h:12259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12259)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_5af7c2d3301e164d).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3changeset_start`](../../docs/core_catalog/bindings/db.lm2#L25232)
 
@@ -2468,6 +2758,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a616881b876f3ef7).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3changeset_start_strm`](../../docs/core_catalog/bindings/db.lm2#L25262)
 
   **Call shape [`sqlite3changeset_start_strm`](../../docs/core_catalog/bindings/db.lm2#L25262):**
@@ -2481,6 +2773,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [sqlite3.h:13378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13378) · [sqlite3.c:238509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L238509)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_74ecb37d53d2478e).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3changeset_start_v2`](../../docs/core_catalog/bindings/db.lm2#L25248)
 
@@ -2496,6 +2790,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_7beb97cc4d50636a).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3changeset_start_v2_strm`](../../docs/core_catalog/bindings/db.lm2#L25278)
 
   **Call shape [`sqlite3changeset_start_v2_strm`](../../docs/core_catalog/bindings/db.lm2#L25278):**
@@ -2509,6 +2805,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [sqlite3.h:13383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13383) · [sqlite3.c:238516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L238516)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_59fcfe3a3f1a6abd).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3session_changeset`](../../docs/core_catalog/bindings/db.lm2#L27372)
 
@@ -2526,6 +2824,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_089aeb07975260ce).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3session_changeset_size`](../../docs/core_catalog/bindings/db.lm2#L29260)
 
   * CAPI3REF: Return An Upper-limit For The Size Of The Changeset * METHOD: sqlite3_session * * By default, this function always returns 0. For it to return * a useful result, the sqlite3_session object must have been configured * to enable this API using sqlite3session_object_config() with the * SQLITE_SESSION_OBJCONFIG_SIZE verb. * * When enabled, this function returns an upper limit, in bytes, for the size * of the changeset that might be produced if sqlite3session_changeset() were * called. The final changeset size might be equal to or smaller than the * size in bytes returned by this function.
@@ -2542,6 +2842,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a1d51bebcc7916a6).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3session_changeset_strm`](../../docs/core_catalog/bindings/db.lm2#L27404)
 
   * Streaming version of sqlite3session_changeset().
@@ -2557,5 +2859,7 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Source: [sqlite3.c:238309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L238309) · [sqlite3.h:13389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13389)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_8a43cb2b277f5b6a).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 [All operator groups](../operators.en.md) · [SQL databases](db-sql.en.md)

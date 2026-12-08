@@ -45,6 +45,8 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 
   [Full method reference](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_e5b083b5177ef7f8).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Simplified perturbations models](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Wikipedia: Orbital mechanics](https://en.wikipedia.org/wiki/Orbital_mechanics) · [Repository: sgp4: dpper](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L251)
+
 - [`orbit\dscom`](../../docs/core_catalog/bindings/orbit.lm2#L148)
 
   -----------------------------------------------------------------------------
@@ -60,6 +62,8 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
   Source: [SGP4.c:263](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L263) · [SGP4.h:260](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L260)
 
   [Full method reference](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_9b9904d9db6a9cfc).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Simplified perturbations models](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Wikipedia: Orbital mechanics](https://en.wikipedia.org/wiki/Orbital_mechanics) · [Repository: sgp4: dscom](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L260)
 
 - [`orbit\dsinit`](../../docs/core_catalog/bindings/orbit.lm2#L162)
 
@@ -77,6 +81,8 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 
   [Full method reference](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_fb4d76cc4ddbd5fc).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Simplified perturbations models](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Wikipedia: Orbital mechanics](https://en.wikipedia.org/wiki/Orbital_mechanics) · [Repository: sgp4: dsinit](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L263)
+
 - [`orbit\dspace`](../../docs/core_catalog/bindings/orbit.lm2#L185)
 
   -----------------------------------------------------------------------------
@@ -93,6 +99,8 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 
   [Full method reference](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_3ed810363f5a1837).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Simplified perturbations models](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Wikipedia: Orbital mechanics](https://en.wikipedia.org/wiki/Orbital_mechanics) · [Repository: sgp4: dspace](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L265)
+
 - [`orbit\getgravconst`](../../docs/core_catalog/bindings/orbit.lm2#L221)
 
   -----------------------------------------------------------------------------
@@ -108,6 +116,8 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
   Source: [SGP4.c:1829](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L1829) · [SGP4.h:273](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L273)
 
   [Full method reference](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_335838512bf0a658).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Simplified perturbations models](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Wikipedia: Orbital mechanics](https://en.wikipedia.org/wiki/Orbital_mechanics) · [Repository: sgp4: getgravconst](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L273)
 
 - [`orbit\gstime`](../../docs/core_catalog/bindings/orbit.lm2#L33)
 
@@ -133,6 +143,8 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 
   [Full method reference](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_321d925afa0ec545).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Simplified perturbations models](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Wikipedia: Orbital mechanics](https://en.wikipedia.org/wiki/Orbital_mechanics) · [Repository: sgp4: gstime](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L275)
+
 - [`orbit\initl`](../../docs/core_catalog/bindings/orbit.lm2#L174)
 
   -----------------------------------------------------------------------------
@@ -148,6 +160,8 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
   Source: [SGP4.c:1013](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L1013) · [SGP4.h:267](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L267)
 
   [Full method reference](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_c8c3fa1d86f6a2b3).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Simplified perturbations models](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Wikipedia: Orbital mechanics](https://en.wikipedia.org/wiki/Orbital_mechanics) · [Repository: sgp4: initl](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L267)
 
 - [`orbit\jday`](../../docs/core_catalog/bindings/orbit.lm2#L209)
 
@@ -165,6 +179,8 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 
   [Full method reference](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_66143cc0ee8ca1e7).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Simplified perturbations models](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Wikipedia: Orbital mechanics](https://en.wikipedia.org/wiki/Orbital_mechanics) · [Repository: sgp4: jday](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L277)
+
 - [`orbit\sgp4_call`](../../docs/core_catalog/bindings/orbit.lm2#L238)
 
   -----------------------------------------------------------------------------
@@ -181,6 +197,8 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 
   [Full method reference](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_8d2e944f9c998fbb).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Simplified perturbations models](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Wikipedia: Orbital mechanics](https://en.wikipedia.org/wiki/Orbital_mechanics) · [Repository: sgp4: sgp4](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L271)
+
 - [`orbit\sgp4init`](../../docs/core_catalog/bindings/orbit.lm2#L46)
 
   -----------------------------------------------------------------------------
@@ -196,6 +214,8 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
   Source: [SGP4.c:1129](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L1129) · [SGP4.h:269](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L269)
 
   [Full method reference](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_e57a6d2055f8f964).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Simplified perturbations models](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Wikipedia: Orbital mechanics](https://en.wikipedia.org/wiki/Orbital_mechanics) · [Repository: sgp4: sgp4init](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L269)
 
 <a id="example-capi_321d925afa0ec545"></a>
 ### Example: `orbit\gstime`
@@ -251,6 +271,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_140d403250088d3c).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Simplified perturbations models](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Wikipedia: Orbital mechanics](https://en.wikipedia.org/wiki/Orbital_mechanics) · [Repository: sgp4: getRV](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/TLE.h#L34)
+
 - [`orbit\getRVForDate`](../../docs/core_catalog/bindings/orbit.lm2#L280)
 
   **Call shape [`getRVForDate`](../../docs/core_catalog/bindings/orbit.lm2#L280):**
@@ -264,6 +286,8 @@ Test execution status: `NOT_RUN`.
   Source: [TLE.h:32](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/TLE.h#L32)
 
   [Full method reference](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_11f80119cd8d76ac).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Simplified perturbations models](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Wikipedia: Orbital mechanics](https://en.wikipedia.org/wiki/Orbital_mechanics) · [Repository: sgp4: getRVForDate](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/TLE.h#L32)
 
 - [`orbit\parseEpoch`](../../docs/core_catalog/bindings/orbit.lm2#L250)
 
@@ -279,6 +303,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_0a7762e8915ff483).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Simplified perturbations models](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Wikipedia: Orbital mechanics](https://en.wikipedia.org/wiki/Orbital_mechanics) · [Repository: sgp4: parseEpoch](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/TLE.h#L30)
+
 - [`orbit\parseLines`](../../docs/core_catalog/bindings/orbit.lm2#L293)
 
   **Call shape [`parseLines`](../../docs/core_catalog/bindings/orbit.lm2#L293):**
@@ -292,5 +318,7 @@ Test execution status: `NOT_RUN`.
   Source: [TLE.h:28](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/TLE.h#L28)
 
   [Full method reference](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_d70ec05929b7d3cb).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Simplified perturbations models](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Wikipedia: Orbital mechanics](https://en.wikipedia.org/wiki/Orbital_mechanics) · [Repository: sgp4: parseLines](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/TLE.h#L28)
 
 [All operator groups](../operators.en.md)

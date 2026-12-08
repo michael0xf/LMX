@@ -45,6 +45,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#method-capi_51dcaf983d581812).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: cute_png](https://github.com/RandyGaul/cute_headers)
+
 <a id="family-tiles-connect"></a>
 ### Cell connectivity
 
@@ -72,6 +74,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_9c40e5826bd2e1d6).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 - [`image\stbcc_grid_sizeof`](../../docs/core_catalog/bindings/image.lm2#L79518)
 
   ///////////////////////////////////////////////////////////////////////////////////////
@@ -87,6 +91,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
   Source: [stb_connected_components.h:95](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L95) · [stb_connected_components.h:101](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L101)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_f4f68748e9e2c5b4).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 - [`image\stbcc_init_grid`](../../docs/core_catalog/bindings/image.lm2#L78413)
 
@@ -104,6 +110,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_467a2d02c0bdd49f).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 - [`image\stbcc_query_grid_node_connection`](../../docs/core_catalog/bindings/image.lm2#L78397)
 
   query if two grid squares are reachable from each other
@@ -119,6 +127,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
   Source: [stb_connected_components.h:116](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L116) · [stb_connected_components.h:117](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L117)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_10bfab31d13a94a6).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 - [`image\stbcc_update_batch_begin`](../../docs/core_catalog/bindings/image.lm2#L79639)
 
@@ -136,6 +146,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_487151b028e10e0b).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 - [`image\stbcc_update_batch_end`](../../docs/core_catalog/bindings/image.lm2#L79644)
 
   **Call shape [`stbcc_update_batch_end`](../../docs/core_catalog/bindings/image.lm2#L79644):**
@@ -149,6 +161,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
   Source: [stb_connected_components.h:128](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L128)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_bec6d8d551a229a3).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 - [`image\stbcc_update_grid`](../../docs/core_catalog/bindings/image.lm2#L78378)
 
@@ -166,6 +180,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_becf28a738447ad2).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 - [`image\stbcc_query_grid_open`](../../docs/core_catalog/bindings/image.lm2#L78347)
 
   query the grid data structure for whether a given square is open or not
@@ -181,6 +197,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
   Source: [stb_connected_components.h:130](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L130) · [stb_connected_components.h:131](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L131)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_f782f266dbbe23e2).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 <a id="family-tiles-tiles"></a>
 ### Creating and using tiles
@@ -209,6 +227,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_1a428404bb9918e3).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 - [`image\stbhw_free_tileset`](../../docs/core_catalog/bindings/image.lm2#L79654)
 
   free a tileset built by stbhw_build_tileset_from_image
@@ -224,6 +244,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
   Source: [stb_herringbone_wang_tile.h:186](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_herringbone_wang_tile.h#L186) · [stb_herringbone_wang_tile.h:187](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_herringbone_wang_tile.h#L187)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_88cde5c564e536f0).
+
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 - [`image\stbhw_generate_image`](../../docs/core_catalog/bindings/image.lm2#L78469)
 
@@ -241,6 +263,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_8db19f06df79f425).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 - [`image\stbhw_get_last_error`](../../docs/core_catalog/bindings/image.lm2#L79481)
 
   returns description of last error produced by any function (not thread-safe)
@@ -256,6 +280,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
   Source: [stb_herringbone_wang_tile.h:176](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_herringbone_wang_tile.h#L176) · [stb_herringbone_wang_tile.h:177](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_herringbone_wang_tile.h#L177)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_cacd7946fdd106cd).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 - [`image\stbhw_get_template_size`](../../docs/core_catalog/bindings/image.lm2#L78427)
 
@@ -273,6 +299,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_0853a51ca9ccf512).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 - [`image\stbhw_make_template`](../../docs/core_catalog/bindings/image.lm2#L78446)
 
   generates a template image, assuming data is 3*w*h bytes long, RGB format
@@ -288,6 +316,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
   Source: [stb_herringbone_wang_tile.h:250](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_herringbone_wang_tile.h#L250) · [stb_herringbone_wang_tile.h:251](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_herringbone_wang_tile.h#L251)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_d6e525df10f9f125).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 <a id="family-tiles-voxel"></a>
 ### Voxel blocks and meshes
@@ -319,6 +349,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_c23a3aa620f90f15).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 - [`image\stbvox_get_buffer_size_per_quad`](../../docs/core_catalog/bindings/image.lm2#L79310)
 
   Returns the number of buffers needed per mesh as described above.
@@ -334,6 +366,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
   Source: [stb_voxel_render.h:389](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L389) · [stb_voxel_render.h:391](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L391)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_cad5b81aac518059).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 - [`image\stbvox_get_fragment_shader`](../../docs/core_catalog/bindings/image.lm2#L79495)
 
@@ -351,6 +385,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_9323da8a4d91dc5f).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 - [`image\stbvox_get_input_description`](../../docs/core_catalog/bindings/image.lm2#L79721)
 
   Selects which mesh the mesher will output to (see previous function) if the input doesn't specify a per-voxel selector. (I doubt this is useful, but it's here just in case.)
@@ -366,6 +402,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
   Source: [stb_voxel_render.h:398](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L398) · [stb_voxel_render.h:402](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L402)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_47a5add2bf4f4318).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 - [`image\stbvox_get_quad_count`](../../docs/core_catalog/bindings/image.lm2#L79284)
 
@@ -383,6 +421,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_894c56fd76f583d9).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 - [`image\stbvox_get_transform`](../../docs/core_catalog/bindings/image.lm2#L79268)
 
   Returns the bounds for the mesh in global coordinates. Use this for e.g. frustum culling the mesh. @BUG: this just uses the values from stbvox_set_input_range(), so if you build by appending multiple values, this will be wrong, and you need to set stbvox_set_input_range() to the full size. Someday this will switch to tracking the actual bounds of the *mesh*, though.
@@ -399,6 +439,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_33173954bd4faaad).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 - [`image\stbvox_get_uniform_info`](../../docs/core_catalog/bindings/image.lm2#L79402)
 
   **Call shape [`stbvox_get_uniform_info`](../../docs/core_catalog/bindings/image.lm2#L79402):**
@@ -412,6 +454,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
   Source: [stb_voxel_render.h:532](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L532)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_4e6ed1e86da81520).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 - [`image\stbvox_get_vertex_shader`](../../docs/core_catalog/bindings/image.lm2#L79509)
 
@@ -429,6 +473,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_f74867018c1588ee).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 - [`image\stbvox_init_mesh_maker`](../../docs/core_catalog/bindings/image.lm2#L79701)
 
   ///////////////////////////////////////////////////////////////////////////
@@ -444,6 +490,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
   Source: [stb_voxel_render.h:247](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L247) · [stb_voxel_render.h:358](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L358)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_96928e739589ca31).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 - [`image\stbvox_make_mesh`](../../docs/core_catalog/bindings/image.lm2#L79691)
 
@@ -461,6 +509,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_48c07bffc0480c33).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 - [`image\stbvox_reset_buffers`](../../docs/core_catalog/bindings/image.lm2#L79710)
 
   Returns the 'transform' data for the shader uniforms. It is your job to set this to the shader before drawing the mesh. It is the only uniform that needs to change per-mesh. Note that it is not a 3x3 matrix, but rather a scale to decode fixed point numbers as floats, a translate from relative to global space, and a special translation for texture coordinate generation that avoids floating-point precision issues. @TODO: currently we add the global translation to the vertex, than multiply by modelview, but this means if camera location and vertex are far from the origin, we lose precision. Need to make a special modelview with the translation (or some of it) factored out to avoid this.
@@ -476,6 +526,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
   Source: [stb_voxel_render.h:493](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L493) · [stb_voxel_render.h:505](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L505)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_352cb68408eab05c).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 - [`image\stbvox_set_buffer`](../../docs/core_catalog/bindings/image.lm2#L79390)
 
@@ -493,6 +545,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_1ff5891f545ded51).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 - [`image\stbvox_set_default_mesh`](../../docs/core_catalog/bindings/image.lm2#L79298)
 
   Returns how much of a given buffer will get used per quad. This allows you to choose correct relative sizes for each buffer, although the values are fixed based on the configuration you've selected at compile time, and the details are described in stbvox_set_buffer.
@@ -508,6 +562,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
   Source: [stb_voxel_render.h:392](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L392) · [stb_voxel_render.h:397](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L397)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_e807f3f0c7e7629b).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 - [`image\stbvox_set_input_range`](../../docs/core_catalog/bindings/image.lm2#L79370)
 
@@ -525,6 +581,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_8bb6498540afc200).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 - [`image\stbvox_set_input_stride`](../../docs/core_catalog/bindings/image.lm2#L79327)
 
   This function call returns a pointer to the stbvox_input_description part of stbvox_mesh_maker (which you should otherwise treat as opaque). You zero this structure, then fill out the relevant pointers to the data describing your voxel object/world.
@@ -541,6 +599,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_5f1ff31e3abe52cd).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 - [`image\stbvox_set_mesh_coordinates`](../../docs/core_catalog/bindings/image.lm2#L79346)
 
   Returns the number of quads in the mesh currently generated by mm. This is the sum of all consecutive stbvox_make_mesh runs appending to the same buffer. 'mesh' distinguishes between the multiple user meshes available via 'selector' or stbvox_set_default_mesh.
@@ -556,6 +616,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
   Source: [stb_voxel_render.h:465](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L465) · [stb_voxel_render.h:480](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L480)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_7a680001d3816fa5).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 <a id="family-tiles-editor"></a>
 ### Tile-map editing
@@ -584,6 +646,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_715d3351c35f2904).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 - [`image\stbte_clear_map`](../../docs/core_catalog/bindings/image.lm2#L79664)
 
   set the dimensions of the level, overrides previous stbte_create_map() values or anything the user has changed
@@ -599,6 +663,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
   Source: [stb_tilemap_editor.h:467](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L467) · [stb_tilemap_editor.h:470](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L470)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_dabac9fe3dccbdce).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 - [`image\stbte_create_map`](../../docs/core_catalog/bindings/image.lm2#L77320)
 
@@ -616,6 +682,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_511292a4e83e5d18).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 - [`image\stbte_define_tile`](../../docs/core_catalog/bindings/image.lm2#L79238)
 
   create an editable tilemap map_x : dimensions of map horizontally (user can change this in editor), <= STBTE_MAX_TILEMAP_X map_y : dimensions of map vertically (user can change this in editor) <= STBTE_MAX_TILEMAP_Y map_layers : number of layers to use (fixed), <= STBTE_MAX_LAYERS spacing_x : initial horizontal distance between left edges of map tiles in stb_tilemap_editor pixels spacing_y : initial vertical distance between top edges of map tiles in stb_tilemap_editor pixels max_tiles : maximum number of tiles that can defined
@@ -631,6 +699,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
   Source: [stb_tilemap_editor.h:368](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L368) · [stb_tilemap_editor.h:378](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L378)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_4fb3a4259d2c5406).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 - [`image\stbte_draw`](../../docs/core_catalog/bindings/image.lm2#L79670)
 
@@ -648,6 +718,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_806236b1268dae8d).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 - [`image\stbte_get_dimensions`](../../docs/core_catalog/bindings/image.lm2#L79207)
 
   /////////////
@@ -663,6 +735,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
   Source: [stb_tilemap_editor.h:440](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L440) · [stb_tilemap_editor.h:451](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L451)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_a7605ed409c7cf0d).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 - [`image\stbte_get_link`](../../docs/core_catalog/bindings/image.lm2#L79193)
 
@@ -680,6 +754,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_af3317934b98a7f6).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 - [`image\stbte_get_properties`](../../docs/core_catalog/bindings/image.lm2#L79035)
 
   returns an array of shorts that is 'map_layers' in length. each short is either one of the tile_id values from define_tile, or STBTE_EMPTY.
@@ -695,6 +771,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
   Source: [stb_tilemap_editor.h:455](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L455) · [stb_tilemap_editor.h:458](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L458)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_4a0d48d8520c0ff9).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 - [`image\stbte_get_tile`](../../docs/core_catalog/bindings/image.lm2#L79049)
 
@@ -712,6 +790,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_2c4cadb7c10b5f9c).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 - [`image\stbte_mouse_button`](../../docs/core_catalog/bindings/image.lm2#L79155)
 
   **Call shape [`stbte_mouse_button`](../../docs/core_catalog/bindings/image.lm2#L79155):**
@@ -725,6 +805,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
   Source: [stb_tilemap_editor.h:411](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L411)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_5fc3b37f804d5b6f).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 - [`image\stbte_mouse_move`](../../docs/core_catalog/bindings/image.lm2#L79134)
 
@@ -742,6 +824,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_4d8c6aeb7b46cccf).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 - [`image\stbte_mouse_sdl`](../../docs/core_catalog/bindings/image.lm2#L78968)
 
   /////////
@@ -758,6 +842,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_f6f9ee0790aaa186).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 - [`image\stbte_mouse_wheel`](../../docs/core_catalog/bindings/image.lm2#L79064)
 
   **Call shape [`stbte_mouse_wheel`](../../docs/core_catalog/bindings/image.lm2#L79064):**
@@ -771,6 +857,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
   Source: [stb_tilemap_editor.h:412](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L412)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_6d06964fb6fff5d4).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 - [`image\stbte_set_background_tile`](../../docs/core_catalog/bindings/image.lm2#L79219)
 
@@ -788,6 +876,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_9588c99fd0c14ae8).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 - [`image\stbte_set_dimensions`](../../docs/core_catalog/bindings/image.lm2#L79020)
 
   returns an array of map_layers shorts. each short is either one of the tile_id values from define_tile, or STBTE_EMPTY
@@ -803,6 +893,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
   Source: [stb_tilemap_editor.h:1200](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L1200) · [stb_tilemap_editor.h:466](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L466)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_ec07c5eec417aa7c).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 - [`image\stbte_set_display`](../../docs/core_catalog/bindings/image.lm2#L77388)
 
@@ -820,6 +912,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_4df59943f9f126f7).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 - [`image\stbte_set_layername`](../../docs/core_catalog/bindings/image.lm2#L79005)
 
   call this to set the spacing of map tiles and the spacing of palette tiles. if you rescale your display, call it again (e.g. you can implement map zooming yourself)
@@ -835,6 +929,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
   Source: [stb_tilemap_editor.h:498](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L498) · [stb_tilemap_editor.h:501](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L501)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_d7c89bc5cab91b33).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 - [`image\stbte_set_link`](../../docs/core_catalog/bindings/image.lm2#L79117)
 
@@ -852,6 +948,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_1191b307ec9adde5).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 - [`image\stbte_set_property`](../../docs/core_catalog/bindings/image.lm2#L79082)
 
   tile is your tile_id from define_tile, or STBTE_EMPTY
@@ -867,6 +965,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
   Source: [stb_tilemap_editor.h:475](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L475) · [stb_tilemap_editor.h:477](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L477)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_e09398c2769cea36).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 - [`image\stbte_set_sidewidths`](../../docs/core_catalog/bindings/image.lm2#L77300)
 
@@ -884,6 +984,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_eeac7db476c9d225).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 - [`image\stbte_set_spacing`](../../docs/core_catalog/bindings/image.lm2#L79100)
 
   call this once to set the left & right side widths. don't call it again since the user can change it
@@ -899,6 +1001,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
   Source: [stb_tilemap_editor.h:494](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L494) · [stb_tilemap_editor.h:497](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L497)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_05f69fb1070ac321).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 - [`image\stbte_set_tile`](../../docs/core_catalog/bindings/image.lm2#L79174)
 
@@ -916,6 +1020,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_8b7857ec52df51c1).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 - [`image\stbte_tick`](../../docs/core_catalog/bindings/image.lm2#L78990)
 
   **Call shape [`stbte_tick`](../../docs/core_catalog/bindings/image.lm2#L78990):**
@@ -929,5 +1035,7 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
   Source: [stb_tilemap_editor.h:398](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L398)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_a6f92922be9c6daf).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 [All operator groups](../operators.en.md) · [Images](image.en.md)

@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_f91225f3e3679465"></a>
 ## `codepage_decode`
 
@@ -36,6 +38,8 @@ document\sheet\libxls\codepage_decode(input_s input_len input_pWB)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [xlstool.c:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/src/xlstool.c#L325) · [xlstool.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L42)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
 
 
 <a id="method-capi_4d6e3214891075f1"></a>
@@ -70,6 +74,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xlstool.c:391](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/src/xlstool.c#L391) · [xlstool.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L45)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
+
 
 <a id="method-capi_01b131cd2962fa7a"></a>
 ## `transcode_utf16_to_utf8`
@@ -100,6 +106,8 @@ document\sheet\libxls\transcode_utf16_to_utf8(input_s input_len)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [xlstool.c:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/src/xlstool.c#L352) · [xlstool.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L44)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
 
 
 <a id="method-capi_be2c6a85a71d6ef9"></a>
@@ -133,6 +141,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xlstool.c:360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/src/xlstool.c#L360) · [xlstool.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L43)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
+
 
 <a id="method-capi_7c4fafdf5f185b00"></a>
 ## `verbose`
@@ -141,7 +151,7 @@ Source: [xlstool.c:360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `@char` | — |
+| `str` | `@char` | Character data processed by this text operation. † |
 
 ```c
 void verbose ( char * str )
@@ -160,6 +170,8 @@ document\sheet\libxls\verbose(input_str)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [xlstool.c:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/src/xlstool.c#L140) · [xlstool.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L40)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
 
 
 <a id="method-capi_98e5bc973eafaddd"></a>
@@ -190,6 +202,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [xls.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L69)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
 
 
 <a id="method-capi_1f58092a9bb2c740"></a>
@@ -223,6 +237,8 @@ Source: [xls.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
+
 
 <a id="method-capi_d67d553341954d94"></a>
 ## `xls_close_WB`
@@ -250,6 +266,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [xls.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L80)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
 
 
 <a id="method-capi_1821ddb66162cc4a"></a>
@@ -279,6 +297,8 @@ Source: [xls.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
+
 
 <a id="method-capi_bea9aa3ea4ae67f0"></a>
 ## `xls_close_summaryInfo`
@@ -306,6 +326,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [xls.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L90)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
 
 
 <a id="method-capi_d84bf9d1ce5965e3"></a>
@@ -336,6 +358,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [xlstool.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L56)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
 
 
 <a id="method-capi_ae34785fdcd44863"></a>
@@ -368,6 +392,8 @@ Source: [xlstool.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
+
 
 <a id="method-capi_2cacd2a0f64e557d"></a>
 ## `xls_getError`
@@ -398,6 +424,8 @@ Source: [xls.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
+
 
 <a id="method-capi_30011475b41714eb"></a>
 ## `xls_getVersion`
@@ -425,6 +453,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [xls.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L66)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
 
 
 <a id="method-capi_ebc55cf8cb3dc39b"></a>
@@ -456,6 +486,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [xls.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L86)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
 
 
 <a id="method-capi_6cfd47a35de98340"></a>
@@ -489,6 +521,8 @@ Source: [xlstool.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
+
 
 <a id="method-capi_522df0bb30c79432"></a>
 ## `xls_open`
@@ -520,6 +554,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xls.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L82) · [xls.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L83)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
+
 
 <a id="method-capi_fd9de24b3fa4b246"></a>
 ## `xls_open_buffer`
@@ -529,7 +565,7 @@ Source: [xls.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 | Name | LMX type | Meaning |
 |---|---|---|
 | `data` | `const_uchar_ptr` | — |
-| `data_len` | `size_t` | — |
+| `data_len` | `size_t` | Length or extent of the data referenced by `data`. † |
 | `charset` | `const_char_ptr` | — |
 | `outError` | `@xls_error_t` | — |
 
@@ -551,7 +587,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xls.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L78)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
 
 
 <a id="method-capi_c3173d4f986fb965"></a>
@@ -585,6 +621,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xls.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L75) · [xls.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L77) · [xls.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L76)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
+
 
 <a id="method-capi_cb8934b986ec8584"></a>
 ## `xls_parseWorkBook`
@@ -615,6 +653,8 @@ Source: [xls.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
+
 
 <a id="method-capi_3dc46c6009dda7cf"></a>
 ## `xls_parseWorkSheet`
@@ -644,6 +684,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [xls.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L73)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
 
 
 <a id="method-capi_57b635c37b2d674b"></a>
@@ -676,6 +718,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xls.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L92) · [xls.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L93)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
+
 
 <a id="method-capi_4a03f59f5356a653"></a>
 ## `xls_set_formula_hander`
@@ -703,6 +747,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [xls.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L70)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
 
 
 <a id="method-capi_8a0df3afbdacee4a"></a>
@@ -732,6 +778,8 @@ Source: [xlstool.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
+
 
 <a id="method-capi_b918a3a435f86934"></a>
 ## `xls_showBookInfo`
@@ -759,6 +807,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [xlstool.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L48)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
 
 
 <a id="method-capi_c7c4829f272a522e"></a>
@@ -788,6 +838,8 @@ Source: [xlstool.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
+
 
 <a id="method-capi_51680f100faddefa"></a>
 ## `xls_showColinfo`
@@ -815,6 +867,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [xlstool.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L50)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
 
 
 <a id="method-capi_350c63804c7d8663"></a>
@@ -844,6 +898,8 @@ Source: [xlstool.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
+
 
 <a id="method-capi_61d28ee1b1af92fa"></a>
 ## `xls_showFormat`
@@ -871,6 +927,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [xlstool.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L54)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
 
 
 <a id="method-capi_b1c61a26b91b3cbd"></a>
@@ -900,6 +958,8 @@ Source: [xlstool.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
+
 
 <a id="method-capi_dedeebe76c3fb80a"></a>
 ## `xls_showXF`
@@ -927,6 +987,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [xlstool.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L53)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
 
 
 <a id="method-capi_530214781561285b"></a>
@@ -957,3 +1019,5 @@ document\sheet\libxls\xls_summaryInfo(input_pWB)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [xls.c:1757](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/src/xls.c#L1757) · [xls.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L89)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)

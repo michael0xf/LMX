@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_d2d973366e726240"></a>
 ## `bf_acos`
 
@@ -13,9 +15,9 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bf_t` | — |
-| `a` | `@const_bf_t` | — |
-| `prec` | `limb_t` | — |
+| `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
+| `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
+| `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
 | `flags` | `bf_flags_t` | — |
 
 **LMX result type:** `int`.
@@ -36,7 +38,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:414](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L414)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: acos (related C operation)](https://devdocs.io/c/numeric/math/acos) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_40fbf3b4bdad0bea"></a>
@@ -46,10 +48,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bf_t` | — |
-| `a` | `@const_bf_t` | — |
-| `b` | `@const_bf_t` | — |
-| `prec` | `limb_t` | — |
+| `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
+| `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
+| `b` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
+| `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
 | `flags` | `bf_flags_t` | — |
 
 **LMX result type:** `int`.
@@ -70,7 +72,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L282)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_11151dd089183532"></a>
@@ -80,10 +82,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bf_t` | — |
-| `a` | `@const_bf_t` | — |
+| `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
+| `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 | `b1` | `int64_t` | — |
-| `prec` | `limb_t` | — |
+| `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
 | `flags` | `bf_flags_t` | — |
 
 **LMX result type:** `int`.
@@ -104,7 +106,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L284)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_4f5d4530d6164277"></a>
@@ -114,9 +116,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bf_t` | — |
-| `a` | `@const_bf_t` | — |
-| `prec` | `limb_t` | — |
+| `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
+| `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
+| `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
 | `flags` | `bf_flags_t` | — |
 
 **LMX result type:** `int`.
@@ -137,7 +139,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L413)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: asin (related C operation)](https://devdocs.io/c/numeric/math/asin) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_222a546fd2c86a66"></a>
@@ -147,9 +149,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bf_t` | — |
-| `a` | `@const_bf_t` | — |
-| `prec` | `limb_t` | — |
+| `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
+| `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
+| `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
 | `flags` | `bf_flags_t` | — |
 
 **LMX result type:** `int`.
@@ -170,7 +172,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:410](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L410)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: atan (related C operation)](https://devdocs.io/c/numeric/math/atan) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_c922f0bed533db98"></a>
@@ -180,10 +182,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bf_t` | — |
-| `y` | `@const_bf_t` | — |
-| `x` | `@const_bf_t` | — |
-| `prec` | `limb_t` | — |
+| `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
+| `y` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
+| `x` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
+| `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
 | `flags` | `bf_flags_t` | — |
 
 **LMX result type:** `int`.
@@ -204,7 +206,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L411)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: atan2 (related C operation)](https://devdocs.io/c/numeric/math/atan2) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_9f888009c89e55f5"></a>
@@ -214,11 +216,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@bf_t` | — |
-| `str` | `const_char_ptr` | — |
+| `a` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
+| `str` | `const_char_ptr` | Character data processed by this text operation. † |
 | `pnext` | `const_char_ptr_ptr` | — |
-| `radix` | `int` | — |
-| `prec` | `limb_t` | — |
+| `radix` | `int` | Numeral-system base used for numeric conversion. † |
+| `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
 | `flags` | `bf_flags_t` | — |
 
 **LMX result type:** `int`.
@@ -241,6 +243,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L315) · [libbf.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L318)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_9b76c8a8c91e5e13"></a>
 ## `bf_atof2`
@@ -249,12 +253,12 @@ Source: [libbf.h:315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bf_t` | — |
+| `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
 | `pexponent` | `@slimb_t` | — |
-| `str` | `const_char_ptr` | — |
+| `str` | `const_char_ptr` | Character data processed by this text operation. † |
 | `pnext` | `const_char_ptr_ptr` | — |
-| `radix` | `int` | — |
-| `prec` | `limb_t` | — |
+| `radix` | `int` | Numeral-system base used for numeric conversion. † |
+| `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
 | `flags` | `bf_flags_t` | — |
 
 **LMX result type:** `int`.
@@ -284,6 +288,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.c:3148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L3148) · [libbf.h:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L320) · [libbf.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L322)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_1f94194f44ff425d"></a>
 ## `bf_can_round`
@@ -292,9 +298,9 @@ Source: [libbf.c:3148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@const_bf_t` | — |
-| `prec` | `slimb_t` | — |
-| `rnd_mode` | `bf_rnd_t` | — |
+| `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
+| `prec` | `slimb_t` | Requested arithmetic precision for the operation. † |
+| `rnd_mode` | `bf_rnd_t` | Rounding mode for the numeric result. † |
 | `k` | `slimb_t` | — |
 
 **LMX result type:** `int`.
@@ -317,6 +323,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.c:647](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L647) · [libbf.h:387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L387)
 
+**Further reading:** [DevDocs: round (related C operation)](https://devdocs.io/c/numeric/math/round) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_47bbd9dc90a56774"></a>
 ## `bf_clear_cache`
@@ -325,7 +333,7 @@ Source: [libbf.c:647](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@bf_context_t` | — |
+| `s` | `@bf_context_t` | LibBF arithmetic context providing allocation and shared arithmetic state. † |
 
 ```c
 void bf_clear_cache ( bf_context_t * s )
@@ -345,6 +353,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L197) · [libbf.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L198)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_da0b7b16007e4fd2"></a>
 ## `bf_cmp`
@@ -353,8 +363,8 @@ Source: [libbf.h:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@const_bf_t` | — |
-| `b` | `@const_bf_t` | — |
+| `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
+| `b` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 
 **LMX result type:** `int`.
 
@@ -376,6 +386,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.c:803](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L803) · [libbf.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L266)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_72d483ccc0f6925a"></a>
 ## `bf_cmp_eq`
@@ -384,8 +396,8 @@ Source: [libbf.c:803](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@const_bf_t` | — |
-| `b` | `@const_bf_t` | — |
+| `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
+| `b` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 
 **LMX result type:** `int`.
 
@@ -405,7 +417,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L267)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_6e56743d98b2dc2f"></a>
@@ -415,8 +427,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@const_bf_t` | — |
-| `b` | `@const_bf_t` | — |
+| `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
+| `b` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 
 **LMX result type:** `int`.
 
@@ -438,6 +450,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.c:781](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L781) · [libbf.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L265)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_e0ed8d93d89cac66"></a>
 ## `bf_cmp_le`
@@ -446,8 +460,8 @@ Source: [libbf.c:781](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@const_bf_t` | — |
-| `b` | `@const_bf_t` | — |
+| `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
+| `b` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 
 **LMX result type:** `int`.
 
@@ -467,7 +481,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L272)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_18388a5dd92e3c90"></a>
@@ -477,8 +491,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@const_bf_t` | — |
-| `b` | `@const_bf_t` | — |
+| `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
+| `b` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 
 **LMX result type:** `int`.
 
@@ -498,7 +512,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L277)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_d932f4d8cc7c673e"></a>
@@ -508,8 +522,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@const_bf_t` | — |
-| `b` | `@const_bf_t` | — |
+| `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
+| `b` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 
 **LMX result type:** `int`.
 
@@ -531,6 +545,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.c:754](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L754) · [libbf.h:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L264)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_276b1f570ec2f057"></a>
 ## `bf_const_log2`
@@ -539,8 +555,8 @@ Source: [libbf.c:754](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `T` | `@bf_t` | — |
-| `prec` | `limb_t` | — |
+| `T` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
+| `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
 | `flags` | `bf_flags_t` | — |
 
 **LMX result type:** `int`.
@@ -563,6 +579,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L400) · [libbf.h:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L401)
 
+**Further reading:** [DevDocs: log2 (related C operation)](https://devdocs.io/c/numeric/math/log2) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_2b78612ef40998b3"></a>
 ## `bf_const_pi`
@@ -571,8 +589,8 @@ Source: [libbf.h:400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `T` | `@bf_t` | — |
-| `prec` | `limb_t` | — |
+| `T` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
+| `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
 | `flags` | `bf_flags_t` | — |
 
 **LMX result type:** `int`.
@@ -593,7 +611,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L402)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_4ed51b1f7bfdc6a8"></a>
@@ -603,7 +621,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@bf_context_t` | — |
+| `s` | `@bf_context_t` | LibBF arithmetic context providing allocation and shared arithmetic state. † |
 
 ```c
 void bf_context_end ( bf_context_t * s )
@@ -621,7 +639,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L196)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_6ff60e60e0353b1c"></a>
@@ -631,7 +649,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@bf_context_t` | — |
+| `s` | `@bf_context_t` | LibBF arithmetic context providing allocation and shared arithmetic state. † |
 | `realloc_func` | `@bf_realloc_func_t` | — |
 | `realloc_opaque` | `@` | — |
 
@@ -651,7 +669,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L194)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_2c50a2d45866896e"></a>
@@ -661,9 +679,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bf_t` | — |
-| `a` | `@const_bf_t` | — |
-| `prec` | `limb_t` | — |
+| `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
+| `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
+| `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
 | `flags` | `bf_flags_t` | — |
 
 **LMX result type:** `int`.
@@ -684,7 +702,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L407)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: cos (related C operation)](https://devdocs.io/c/numeric/math/cos) · [Wikipedia: Trigonometric functions](https://en.wikipedia.org/wiki/Trigonometric_functions) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_487d280ed8a51e14"></a>
@@ -694,7 +712,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bf_t` | — |
+| `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
 
 ```c
 static inline void bf_delete ( bf_t * r )
@@ -712,7 +730,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L220)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_b8f10be2d77b158a"></a>
@@ -722,10 +740,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bf_t` | — |
-| `a` | `@const_bf_t` | — |
-| `b` | `@const_bf_t` | — |
-| `prec` | `limb_t` | — |
+| `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
+| `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
+| `b` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
+| `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
 | `flags` | `bf_flags_t` | — |
 
 **LMX result type:** `int`.
@@ -746,7 +764,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L290)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_1035c68376448cbb"></a>
@@ -756,13 +774,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `@bf_t` | — |
-| `r` | `@bf_t` | — |
-| `a` | `@const_bf_t` | — |
-| `b` | `@const_bf_t` | — |
-| `prec` | `limb_t` | — |
+| `q` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
+| `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
+| `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
+| `b` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
+| `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
 | `flags` | `bf_flags_t` | — |
-| `rnd_mode` | `int` | — |
+| `rnd_mode` | `int` | Rounding mode for the numeric result. † |
 
 **LMX result type:** `int`.
 
@@ -790,6 +808,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.c:1743](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L1743) · [libbf.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L292)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_9bf952830b155e9c"></a>
 ## `bf_exp`
@@ -798,9 +818,9 @@ Source: [libbf.c:1743](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bf_t` | — |
-| `a` | `@const_bf_t` | — |
-| `prec` | `limb_t` | — |
+| `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
+| `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
+| `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
 | `flags` | `bf_flags_t` | — |
 
 **LMX result type:** `int`.
@@ -821,7 +841,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L403)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: exp (related C operation)](https://devdocs.io/c/numeric/math/exp) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_a915f313b72729a0"></a>
@@ -831,7 +851,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@bf_context_t` | — |
+| `s` | `@bf_context_t` | LibBF arithmetic context providing allocation and shared arithmetic state. † |
 | `ptr` | `@` | — |
 
 ```c
@@ -850,7 +870,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L211)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_0572138ef2b679cb"></a>
@@ -861,9 +881,9 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `plen` | `@size_t` | — |
-| `a` | `@const_bf_t` | — |
-| `radix` | `int` | — |
-| `prec` | `limb_t` | — |
+| `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
+| `radix` | `int` | Numeral-system base used for numeric conversion. † |
+| `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
 | `flags` | `bf_flags_t` | — |
 
 **LMX result type:** `@char`.
@@ -885,6 +905,8 @@ number\real\libbf\ftoa(input_plen input_a input_radix input_prec input_flags)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [libbf.h:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L368) · [libbf.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L372)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_c6f7119684b5d039"></a>
@@ -916,6 +938,8 @@ Source: [libbf.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_db382467ffe60684"></a>
 ## `bf_get_exp_min`
@@ -924,7 +948,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@const_bf_t` | — |
+| `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 
 **LMX result type:** `slimb_t`.
 
@@ -945,6 +969,8 @@ number\real\libbf\get_exp_min(input_a)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [libbf.c:1637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L1637) · [libbf.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L303)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_191ddf7f12270312"></a>
@@ -978,6 +1004,8 @@ Source: [libbf.h:385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_89460ca5a3853585"></a>
 ## `bf_get_float64`
@@ -986,9 +1014,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@const_bf_t` | — |
+| `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 | `pres` | `@double` | — |
-| `rnd_mode` | `bf_rnd_t` | — |
+| `rnd_mode` | `bf_rnd_t` | Rounding mode for the numeric result. † |
 
 **LMX result type:** `int`.
 
@@ -1008,7 +1036,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L261)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_b9755024318ed55b"></a>
@@ -1019,7 +1047,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pres` | `@int` | — |
-| `a` | `@const_bf_t` | — |
+| `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 | `flags` | `int` | — |
 
 **LMX result type:** `int`.
@@ -1045,6 +1073,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.c:2550](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L2550) · [libbf.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L375) · [libbf.h:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L377)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_26de958ce1107171"></a>
 ## `bf_get_int64`
@@ -1054,7 +1084,7 @@ Source: [libbf.c:2550](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pres` | `@int64_t` | — |
-| `a` | `@const_bf_t` | — |
+| `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 | `flags` | `int` | — |
 
 **LMX result type:** `int`.
@@ -1077,6 +1107,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.c:2594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L2594) · [libbf.h:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L378)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_b8dfab4e78b286c6"></a>
 ## `bf_get_uint64`
@@ -1086,7 +1118,7 @@ Source: [libbf.c:2594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pres` | `@uint64_t` | — |
-| `a` | `@const_bf_t` | — |
+| `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 
 **LMX result type:** `int`.
 
@@ -1108,6 +1140,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.c:2655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L2655) · [libbf.h:379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L379)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_7f930b09ea096b4e"></a>
 ## `bf_init`
@@ -1116,8 +1150,8 @@ Source: [libbf.c:2655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@bf_context_t` | — |
-| `r` | `@bf_t` | — |
+| `s` | `@bf_context_t` | LibBF arithmetic context providing allocation and shared arithmetic state. † |
+| `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
 
 ```c
 void bf_init ( bf_context_t * s , bf_t * r )
@@ -1135,7 +1169,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L218)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_858e9215d96658f9"></a>
@@ -1145,7 +1179,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@const_bf_t` | — |
+| `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 
 **LMX result type:** `int`.
 
@@ -1165,7 +1199,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L234)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_b7b6b7def5381422"></a>
@@ -1175,7 +1209,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@const_bf_t` | — |
+| `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 
 **LMX result type:** `int`.
 
@@ -1195,7 +1229,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L239)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_68347bd44ec60f0b"></a>
@@ -1205,7 +1239,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@const_bf_t` | — |
+| `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 
 **LMX result type:** `int`.
 
@@ -1225,7 +1259,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L244)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_345ed07460974413"></a>
@@ -1257,6 +1291,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.c:1949](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L1949) · [libbf.h:398](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L398)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Nth root](https://en.wikipedia.org/wiki/Nth_root) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_4d061f477eb79022"></a>
 ## `bf_log`
@@ -1265,9 +1301,9 @@ Source: [libbf.c:1949](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bf_t` | — |
-| `a` | `@const_bf_t` | — |
-| `prec` | `limb_t` | — |
+| `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
+| `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
+| `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
 | `flags` | `bf_flags_t` | — |
 
 **LMX result type:** `int`.
@@ -1288,7 +1324,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L404)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: log (related C operation)](https://devdocs.io/c/numeric/math/log) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_6cba8d131c3a6d77"></a>
@@ -1298,9 +1334,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bf_t` | — |
-| `a` | `@const_bf_t` | — |
-| `b` | `@const_bf_t` | — |
+| `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
+| `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
+| `b` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 
 **LMX result type:** `int`.
 
@@ -1322,6 +1358,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.c:2439](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L2439) · [libbf.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L306)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_bb593c1ff96d9cfd"></a>
 ## `bf_logic_or`
@@ -1330,9 +1368,9 @@ Source: [libbf.c:2439](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bf_t` | — |
-| `a` | `@const_bf_t` | — |
-| `b` | `@const_bf_t` | — |
+| `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
+| `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
+| `b` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 
 **LMX result type:** `int`.
 
@@ -1354,6 +1392,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.c:2427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L2427) · [libbf.h:304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L304)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_a4d27fb2ccb12955"></a>
 ## `bf_logic_xor`
@@ -1362,9 +1402,9 @@ Source: [libbf.c:2427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bf_t` | — |
-| `a` | `@const_bf_t` | — |
-| `b` | `@const_bf_t` | — |
+| `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
+| `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
+| `b` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 
 **LMX result type:** `int`.
 
@@ -1386,6 +1426,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.c:2433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L2433) · [libbf.h:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L305)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_a9cb5a4804cd5372"></a>
 ## `bf_malloc`
@@ -1394,7 +1436,7 @@ Source: [libbf.c:2433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@bf_context_t` | — |
+| `s` | `@bf_context_t` | LibBF arithmetic context providing allocation and shared arithmetic state. † |
 | `size` | `size_t` | — |
 
 **LMX result type:** `@`.
@@ -1416,6 +1458,8 @@ number\real\libbf\malloc(input_s input_size)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [libbf.h:205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L205) · [libbf.h:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L206)
+
+**Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_5f942455c6375ec8"></a>
@@ -1448,6 +1492,8 @@ Source: [libbf.h:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_016aac46c700d1ac"></a>
 ## `bf_memcpy`
@@ -1456,8 +1502,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bf_t` | — |
-| `a` | `@const_bf_t` | — |
+| `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
+| `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 
 ```c
 static inline void bf_memcpy ( bf_t * r , const bf_t * a )
@@ -1475,7 +1521,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L249)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: memcpy (related C operation)](https://devdocs.io/c/string/byte/memcpy) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_ceea2093a7c26836"></a>
@@ -1508,6 +1554,8 @@ Source: [libbf.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_adc5f17dcd68908d"></a>
 ## `bf_move`
@@ -1516,8 +1564,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bf_t` | — |
-| `a` | `@bf_t` | — |
+| `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
+| `a` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
 
 ```c
 void bf_move ( bf_t * r , bf_t * a )
@@ -1537,6 +1585,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.c:317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L317) · [libbf.h:260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L260)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_b8b79c72bfa05c6e"></a>
 ## `bf_mul`
@@ -1545,10 +1595,10 @@ Source: [libbf.c:317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bf_t` | — |
-| `a` | `@const_bf_t` | — |
-| `b` | `@const_bf_t` | — |
-| `prec` | `limb_t` | — |
+| `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
+| `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
+| `b` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
+| `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
 | `flags` | `bf_flags_t` | — |
 
 **LMX result type:** `int`.
@@ -1569,7 +1619,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L285)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_30083e3c852a611f"></a>
@@ -1579,9 +1629,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bf_t` | — |
+| `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
 | `e` | `slimb_t` | — |
-| `prec` | `limb_t` | — |
+| `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
 | `flags` | `bf_flags_t` | — |
 
 **LMX result type:** `int`.
@@ -1604,6 +1654,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.c:1624](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L1624) · [libbf.h:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L289)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_20ae7197e6d55e04"></a>
 ## `bf_mul_log2_radix`
@@ -1613,7 +1665,7 @@ Source: [libbf.c:1624](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a1` | `slimb_t` | — |
-| `radix` | `uint` | — |
+| `radix` | `uint` | Numeral-system base used for numeric conversion. † |
 | `is_inv` | `int` | — |
 | `is_ceil1` | `int` | — |
 
@@ -1637,6 +1689,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.c:3331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L3331) · [libbf.h:388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L388)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_f8d9dbe3a5deb830"></a>
 ## `bf_mul_pow_radix`
@@ -1645,11 +1699,11 @@ Source: [libbf.c:3331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bf_t` | — |
-| `T` | `@const_bf_t` | — |
-| `radix` | `limb_t` | — |
+| `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
+| `T` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
+| `radix` | `limb_t` | Numeral-system base used for numeric conversion. † |
 | `expn` | `slimb_t` | — |
-| `prec` | `limb_t` | — |
+| `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
 | `flags` | `bf_flags_t` | — |
 
 **LMX result type:** `int`.
@@ -1672,6 +1726,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.c:2774](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L2774) · [libbf.h:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L325)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponentiation](https://en.wikipedia.org/wiki/Exponentiation) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_1c0a505e70244aa1"></a>
 ## `bf_mul_si`
@@ -1680,10 +1736,10 @@ Source: [libbf.c:2774](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bf_t` | — |
-| `a` | `@const_bf_t` | — |
+| `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
+| `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 | `b1` | `int64_t` | — |
-| `prec` | `limb_t` | — |
+| `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
 | `flags` | `bf_flags_t` | — |
 
 **LMX result type:** `int`.
@@ -1704,7 +1760,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L287)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_692e7d836ebc10c9"></a>
@@ -1714,10 +1770,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bf_t` | — |
-| `a` | `@const_bf_t` | — |
+| `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
+| `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 | `b1` | `uint64_t` | — |
-| `prec` | `limb_t` | — |
+| `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
 | `flags` | `bf_flags_t` | — |
 
 **LMX result type:** `int`.
@@ -1738,7 +1794,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L286)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_3757aac35f030522"></a>
@@ -1748,7 +1804,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bf_t` | — |
+| `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
 
 ```c
 static inline void bf_neg ( bf_t * r )
@@ -1766,7 +1822,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L229)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_af2ec6c129d47d06"></a>
@@ -1776,7 +1832,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bf_t` | — |
+| `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
 | `prec1` | `limb_t` | — |
 | `flags` | `bf_flags_t` | — |
 
@@ -1800,6 +1856,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.c:609](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L609) · [libbf.h:386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L386)
 
+**Further reading:** [DevDocs: round (related C operation)](https://devdocs.io/c/numeric/math/round) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_0182f6ab12e9f336"></a>
 ## `bf_pow`
@@ -1808,10 +1866,10 @@ Source: [libbf.c:609](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bf_t` | — |
-| `x` | `@const_bf_t` | — |
-| `y` | `@const_bf_t` | — |
-| `prec` | `limb_t` | — |
+| `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
+| `x` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
+| `y` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
+| `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
 | `flags` | `bf_flags_t` | — |
 
 **LMX result type:** `int`.
@@ -1834,6 +1892,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.c:4652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L4652) · [libbf.h:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L406)
 
+**Further reading:** [DevDocs: pow (related C operation)](https://devdocs.io/c/numeric/math/pow) · [Wikipedia: Exponentiation](https://en.wikipedia.org/wiki/Exponentiation) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_e0f2b0069ed0f28b"></a>
 ## `bf_print_str`
@@ -1842,8 +1902,8 @@ Source: [libbf.c:4652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const_char_ptr` | — |
-| `a` | `@const_bf_t` | — |
+| `str` | `const_char_ptr` | Character data processed by this text operation. † |
+| `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 
 ```c
 void bf_print_str ( const char * str , const bf_t * a )
@@ -1863,6 +1923,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.c:729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L729) · [libbf.h:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L383)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_de97c4bb9a40f8dc"></a>
 ## `bf_realloc`
@@ -1871,7 +1933,7 @@ Source: [libbf.c:729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@bf_context_t` | — |
+| `s` | `@bf_context_t` | LibBF arithmetic context providing allocation and shared arithmetic state. † |
 | `ptr` | `@` | — |
 | `size` | `size_t` | — |
 
@@ -1893,7 +1955,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L200)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: realloc (related C operation)](https://devdocs.io/c/memory/realloc) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_2f8afe2a7c6198aa"></a>
@@ -1903,12 +1965,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bf_t` | — |
-| `a` | `@const_bf_t` | — |
-| `b` | `@const_bf_t` | — |
-| `prec` | `limb_t` | — |
+| `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
+| `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
+| `b` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
+| `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
 | `flags` | `bf_flags_t` | — |
-| `rnd_mode` | `int` | — |
+| `rnd_mode` | `int` | Rounding mode for the numeric result. † |
 
 **LMX result type:** `int`.
 
@@ -1928,7 +1990,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L294)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_8a660ec350654cc7"></a>
@@ -1939,12 +2001,12 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pq` | `@slimb_t` | — |
-| `r` | `@bf_t` | — |
-| `a` | `@const_bf_t` | — |
-| `b` | `@const_bf_t` | — |
-| `prec` | `limb_t` | — |
+| `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
+| `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
+| `b` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
+| `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
 | `flags` | `bf_flags_t` | — |
-| `rnd_mode` | `int` | — |
+| `rnd_mode` | `int` | Rounding mode for the numeric result. † |
 
 **LMX result type:** `int`.
 
@@ -1964,7 +2026,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L296)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_0817dbcfc406c738"></a>
@@ -1974,7 +2036,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bf_t` | — |
+| `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
 | `len` | `limb_t` | — |
 
 **LMX result type:** `int`.
@@ -1997,6 +2059,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.c:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L211) · [libbf.h:384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L384)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_75fbac45f1fa7937"></a>
 ## `bf_rint`
@@ -2005,8 +2069,8 @@ Source: [libbf.c:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bf_t` | — |
-| `rnd_mode` | `int` | — |
+| `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
+| `rnd_mode` | `int` | Rounding mode for the numeric result. † |
 
 **LMX result type:** `int`.
 
@@ -2030,6 +2094,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.c:2317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L2317) · [libbf.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L298) · [libbf.h:299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L299)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_91408160fff3fef6"></a>
 ## `bf_round`
@@ -2038,8 +2104,8 @@ Source: [libbf.c:2317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bf_t` | — |
-| `prec` | `limb_t` | — |
+| `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
+| `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
 | `flags` | `bf_flags_t` | — |
 
 **LMX result type:** `int`.
@@ -2062,6 +2128,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.c:684](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L684) · [libbf.h:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L300)
 
+**Further reading:** [DevDocs: round (related C operation)](https://devdocs.io/c/numeric/math/round) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_543d821aaf9341eb"></a>
 ## `bf_set`
@@ -2070,8 +2138,8 @@ Source: [libbf.c:684](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bf_t` | — |
-| `a` | `@const_bf_t` | — |
+| `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
+| `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 
 **LMX result type:** `int`.
 
@@ -2092,6 +2160,8 @@ number\real\libbf\set(input_r input_a)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [libbf.c:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L302) · [libbf.h:259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L259)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_0ea20f78ba9de14b"></a>
@@ -2123,6 +2193,8 @@ Source: [libbf.h:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_0542aec3f2a72265"></a>
 ## `bf_set_float64`
@@ -2131,7 +2203,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@bf_t` | — |
+| `a` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
 | `d` | `double` | — |
 
 **LMX result type:** `int`.
@@ -2152,7 +2224,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L262)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_81af920de0f98e69"></a>
@@ -2162,7 +2234,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bf_t` | — |
+| `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
 | `is_neg` | `int` | — |
 
 ```c
@@ -2181,7 +2253,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L258)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_5dc00a71ef0d0230"></a>
@@ -2191,7 +2263,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bf_t` | — |
+| `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
 
 ```c
 void bf_set_nan ( bf_t * r )
@@ -2209,7 +2281,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L256)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_ebccf2b4e5b03801"></a>
@@ -2219,7 +2291,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bf_t` | — |
+| `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
 | `a` | `int64_t` | — |
 
 **LMX result type:** `int`.
@@ -2242,6 +2314,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.c:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L267) · [libbf.h:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L255)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_e05ec20c7410f2ac"></a>
 ## `bf_set_ui`
@@ -2250,7 +2324,7 @@ Source: [libbf.c:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bf_t` | — |
+| `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
 | `a` | `uint64_t` | — |
 
 **LMX result type:** `int`.
@@ -2273,6 +2347,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.c:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L226) · [libbf.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L254)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_efc90be011d59ffa"></a>
 ## `bf_set_zero`
@@ -2281,7 +2357,7 @@ Source: [libbf.c:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bf_t` | — |
+| `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
 | `is_neg` | `int` | — |
 
 ```c
@@ -2300,7 +2376,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L257)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_9bb0678881715dc8"></a>
@@ -2310,9 +2386,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bf_t` | — |
-| `a` | `@const_bf_t` | — |
-| `prec` | `limb_t` | — |
+| `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
+| `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
+| `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
 | `flags` | `bf_flags_t` | — |
 
 **LMX result type:** `int`.
@@ -2333,7 +2409,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L408)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: sin (related C operation)](https://devdocs.io/c/numeric/math/sin) · [Wikipedia: Trigonometric functions](https://en.wikipedia.org/wiki/Trigonometric_functions) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_44c211ab62339d27"></a>
@@ -2343,9 +2419,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bf_t` | — |
-| `a` | `@const_bf_t` | — |
-| `prec` | `limb_t` | — |
+| `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
+| `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
+| `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
 | `flags` | `bf_flags_t` | — |
 
 **LMX result type:** `int`.
@@ -2366,7 +2442,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L302)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: sqrt (related C operation)](https://devdocs.io/c/numeric/math/sqrt) · [Wikipedia: Nth root](https://en.wikipedia.org/wiki/Nth_root) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_959def0550091688"></a>
@@ -2376,9 +2452,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bf_t` | — |
-| `rem1` | `@bf_t` | — |
-| `a` | `@const_bf_t` | — |
+| `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
+| `rem1` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
+| `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
 
 **LMX result type:** `int`.
 
@@ -2400,6 +2476,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.c:2089](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L2089) · [libbf.h:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L301)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Nth root](https://en.wikipedia.org/wiki/Nth_root) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_a57b85c5788a183e"></a>
 ## `bf_sub`
@@ -2408,10 +2486,10 @@ Source: [libbf.c:2089](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bf_t` | — |
-| `a` | `@const_bf_t` | — |
-| `b` | `@const_bf_t` | — |
-| `prec` | `limb_t` | — |
+| `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
+| `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
+| `b` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
+| `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
 | `flags` | `bf_flags_t` | — |
 
 **LMX result type:** `int`.
@@ -2432,7 +2510,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L283)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_09b1affb58faf55d"></a>
@@ -2442,9 +2520,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bf_t` | — |
-| `a` | `@const_bf_t` | — |
-| `prec` | `limb_t` | — |
+| `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
+| `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
+| `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
 | `flags` | `bf_flags_t` | — |
 
 **LMX result type:** `int`.
@@ -2465,7 +2543,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:409](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L409)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: tan (related C operation)](https://devdocs.io/c/numeric/math/tan) · [Wikipedia: Trigonometric functions](https://en.wikipedia.org/wiki/Trigonometric_functions) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_b935cc3e8bb22c57"></a>
@@ -2475,10 +2553,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bfdec_t` | — |
-| `a` | `@const_bfdec_t` | — |
-| `b` | `@const_bfdec_t` | — |
-| `prec` | `limb_t` | — |
+| `r` | `@bfdec_t` | Arbitrary-precision decimal floating-point value. † |
+| `a` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
+| `b` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
+| `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
 | `flags` | `bf_flags_t` | — |
 
 **LMX result type:** `int`.
@@ -2499,7 +2577,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L500)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_4f2f6e001edf7d6d"></a>
@@ -2509,10 +2587,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bfdec_t` | — |
-| `a` | `@const_bfdec_t` | — |
+| `r` | `@bfdec_t` | Arbitrary-precision decimal floating-point value. † |
+| `a` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
 | `b1` | `int64_t` | — |
-| `prec` | `limb_t` | — |
+| `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
 | `flags` | `bf_flags_t` | — |
 
 **LMX result type:** `int`.
@@ -2533,7 +2611,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:504](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L504)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_0a9fc8a04ca610a5"></a>
@@ -2543,10 +2621,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bfdec_t` | — |
-| `str` | `const_char_ptr` | — |
+| `r` | `@bfdec_t` | Arbitrary-precision decimal floating-point value. † |
+| `str` | `const_char_ptr` | Character data processed by this text operation. † |
 | `pnext` | `const_char_ptr_ptr` | — |
-| `prec` | `limb_t` | — |
+| `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
 | `flags` | `bf_flags_t` | — |
 
 **LMX result type:** `int`.
@@ -2567,7 +2645,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:523](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L523)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_68748a2e4fed1df8"></a>
@@ -2577,8 +2655,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@const_bfdec_t` | — |
-| `b` | `@const_bfdec_t` | — |
+| `a` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
+| `b` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
 
 **LMX result type:** `int`.
 
@@ -2598,7 +2676,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:483](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L483)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_daef5b9c45617055"></a>
@@ -2608,8 +2686,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@const_bfdec_t` | — |
-| `b` | `@const_bfdec_t` | — |
+| `a` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
+| `b` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
 
 **LMX result type:** `int`.
 
@@ -2629,7 +2707,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L487)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_c96fa220e2ed13c5"></a>
@@ -2639,8 +2717,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@const_bfdec_t` | — |
-| `b` | `@const_bfdec_t` | — |
+| `a` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
+| `b` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
 
 **LMX result type:** `int`.
 
@@ -2660,7 +2738,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:479](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L479)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_9ff606d07da55da3"></a>
@@ -2670,8 +2748,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@const_bfdec_t` | — |
-| `b` | `@const_bfdec_t` | — |
+| `a` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
+| `b` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
 
 **LMX result type:** `int`.
 
@@ -2691,7 +2769,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L491)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_7c021c27ea610efb"></a>
@@ -2701,8 +2779,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@const_bfdec_t` | — |
-| `b` | `@const_bfdec_t` | — |
+| `a` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
+| `b` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
 
 **LMX result type:** `int`.
 
@@ -2722,7 +2800,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L495)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_0eee2c75869d4b56"></a>
@@ -2732,8 +2810,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@const_bfdec_t` | — |
-| `b` | `@const_bfdec_t` | — |
+| `a` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
+| `b` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
 
 **LMX result type:** `int`.
 
@@ -2753,7 +2831,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L475)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_cf1e4849947b38bf"></a>
@@ -2763,7 +2841,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bfdec_t` | — |
+| `r` | `@bfdec_t` | Arbitrary-precision decimal floating-point value. † |
 
 ```c
 static inline void bfdec_delete ( bfdec_t * r )
@@ -2781,7 +2859,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L422)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_6dd19e96cf628012"></a>
@@ -2791,10 +2869,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bfdec_t` | — |
-| `a` | `@const_bfdec_t` | — |
-| `b` | `@const_bfdec_t` | — |
-| `prec` | `limb_t` | — |
+| `r` | `@bfdec_t` | Arbitrary-precision decimal floating-point value. † |
+| `a` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
+| `b` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
+| `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
 | `flags` | `bf_flags_t` | — |
 
 **LMX result type:** `int`.
@@ -2815,7 +2893,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L510)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_edd2de0aa5e8c2c8"></a>
@@ -2825,13 +2903,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `@bfdec_t` | — |
-| `r` | `@bfdec_t` | — |
-| `a` | `@const_bfdec_t` | — |
-| `b` | `@const_bfdec_t` | — |
-| `prec` | `limb_t` | — |
+| `q` | `@bfdec_t` | Arbitrary-precision decimal floating-point value. † |
+| `r` | `@bfdec_t` | Arbitrary-precision decimal floating-point value. † |
+| `a` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
+| `b` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
+| `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
 | `flags` | `bf_flags_t` | — |
-| `rnd_mode` | `int` | — |
+| `rnd_mode` | `int` | Rounding mode for the numeric result. † |
 
 **LMX result type:** `int`.
 
@@ -2859,6 +2937,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.c:6923](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L6923) · [libbf.h:512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L512)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_8cde6e90baae9fd4"></a>
 ## `bfdec_from_f`
@@ -2867,9 +2947,9 @@ Source: [libbf.c:6923](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bfdec_t` | — |
-| `a` | `@const_bf_t` | — |
-| `prec` | `limb_t` | — |
+| `r` | `@bfdec_t` | Arbitrary-precision decimal floating-point value. † |
+| `a` | `@const_bf_t` | Arbitrary-precision binary floating-point value. † |
+| `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
 | `flags` | `bf_flags_t` | — |
 
 **LMX result type:** `int`.
@@ -2892,6 +2972,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.c:7242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L7242) · [libbf.h:526](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L526)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_5e8f3d6fcfbc7438"></a>
 ## `bfdec_ftoa`
@@ -2901,8 +2983,8 @@ Source: [libbf.c:7242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `plen` | `@size_t` | — |
-| `a` | `@const_bfdec_t` | — |
-| `prec` | `limb_t` | — |
+| `a` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
+| `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
 | `flags` | `bf_flags_t` | — |
 
 **LMX result type:** `@char`.
@@ -2923,7 +3005,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L522)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_bbefd6dc01cb1250"></a>
@@ -2934,7 +3016,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pres` | `@int` | — |
-| `a` | `@const_bfdec_t` | — |
+| `a` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
 
 **LMX result type:** `int`.
 
@@ -2956,6 +3038,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.c:7136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L7136) · [libbf.h:519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L519)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_260405adae2be8c3"></a>
 ## `bfdec_init`
@@ -2964,8 +3048,8 @@ Source: [libbf.c:7136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@bf_context_t` | — |
-| `r` | `@bfdec_t` | — |
+| `s` | `@bf_context_t` | LibBF arithmetic context providing allocation and shared arithmetic state. † |
+| `r` | `@bfdec_t` | Arbitrary-precision decimal floating-point value. † |
 
 ```c
 static inline void bfdec_init ( bf_context_t * s , bfdec_t * r )
@@ -2985,6 +3069,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:416](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L416) · [libbf.h:418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L418)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_1c24b4caa6fbd56d"></a>
 ## `bfdec_is_finite`
@@ -2993,7 +3079,7 @@ Source: [libbf.h:416](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@const_bfdec_t` | — |
+| `a` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
 
 **LMX result type:** `int`.
 
@@ -3013,7 +3099,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:432](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L432)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_99e98c85bda73cb1"></a>
@@ -3023,7 +3109,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@const_bfdec_t` | — |
+| `a` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
 
 **LMX result type:** `int`.
 
@@ -3043,7 +3129,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L437)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_63cae543134b0467"></a>
@@ -3053,7 +3139,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@const_bfdec_t` | — |
+| `a` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
 
 **LMX result type:** `int`.
 
@@ -3073,7 +3159,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L442)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_cc9862ef86beeb78"></a>
@@ -3083,8 +3169,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bfdec_t` | — |
-| `a` | `@const_bfdec_t` | — |
+| `r` | `@bfdec_t` | Arbitrary-precision decimal floating-point value. † |
+| `a` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
 
 ```c
 static inline void bfdec_memcpy ( bfdec_t * r , const bfdec_t * a )
@@ -3102,7 +3188,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L447)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: memcpy (related C operation)](https://devdocs.io/c/string/byte/memcpy) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_479c50cc8742a857"></a>
@@ -3112,8 +3198,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bfdec_t` | — |
-| `a` | `@bfdec_t` | — |
+| `r` | `@bfdec_t` | Arbitrary-precision decimal floating-point value. † |
+| `a` | `@bfdec_t` | Arbitrary-precision decimal floating-point value. † |
 
 ```c
 static inline void bfdec_move ( bfdec_t * r , bfdec_t * a )
@@ -3131,7 +3217,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L471)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_f0bdfa54c8acb96c"></a>
@@ -3141,10 +3227,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bfdec_t` | — |
-| `a` | `@const_bfdec_t` | — |
-| `b` | `@const_bfdec_t` | — |
-| `prec` | `limb_t` | — |
+| `r` | `@bfdec_t` | Arbitrary-precision decimal floating-point value. † |
+| `a` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
+| `b` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
+| `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
 | `flags` | `bf_flags_t` | — |
 
 **LMX result type:** `int`.
@@ -3165,7 +3251,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:506](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L506)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_8d9f06075530acf5"></a>
@@ -3175,10 +3261,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bfdec_t` | — |
-| `a` | `@const_bfdec_t` | — |
+| `r` | `@bfdec_t` | Arbitrary-precision decimal floating-point value. † |
+| `a` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
 | `b1` | `int64_t` | — |
-| `prec` | `limb_t` | — |
+| `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
 | `flags` | `bf_flags_t` | — |
 
 **LMX result type:** `int`.
@@ -3199,7 +3285,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L508)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_ec0d3338f87c168e"></a>
@@ -3209,7 +3295,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bfdec_t` | — |
+| `r` | `@bfdec_t` | Arbitrary-precision decimal floating-point value. † |
 
 ```c
 static inline void bfdec_neg ( bfdec_t * r )
@@ -3227,7 +3313,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L427)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_2b573dc88d5868fd"></a>
@@ -3237,7 +3323,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bfdec_t` | — |
+| `r` | `@bfdec_t` | Arbitrary-precision decimal floating-point value. † |
 | `prec1` | `limb_t` | — |
 | `flags` | `bf_flags_t` | — |
 
@@ -3261,6 +3347,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.c:6508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L6508) · [libbf.h:535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L535)
 
+**Further reading:** [DevDocs: round (related C operation)](https://devdocs.io/c/numeric/math/round) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_e451b242b811ff66"></a>
 ## `bfdec_pow_ui`
@@ -3269,8 +3357,8 @@ Source: [libbf.c:6508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bfdec_t` | — |
-| `a` | `@const_bfdec_t` | — |
+| `r` | `@bfdec_t` | Arbitrary-precision decimal floating-point value. † |
+| `a` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
 | `b` | `limb_t` | — |
 
 **LMX result type:** `int`.
@@ -3293,6 +3381,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.c:7185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L7185) · [libbf.h:520](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L520)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponentiation](https://en.wikipedia.org/wiki/Exponentiation) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_d518c77c391450a3"></a>
 ## `bfdec_print_str`
@@ -3301,8 +3391,8 @@ Source: [libbf.c:7185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const_char_ptr` | — |
-| `a` | `@const_bfdec_t` | — |
+| `str` | `const_char_ptr` | Character data processed by this text operation. † |
+| `a` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
 
 ```c
 void bfdec_print_str ( const char * str , const bfdec_t * a )
@@ -3322,6 +3412,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.c:6251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L6251) · [libbf.h:530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L530)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_5db9bb540f23fe41"></a>
 ## `bfdec_rem`
@@ -3330,12 +3422,12 @@ Source: [libbf.c:6251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bfdec_t` | — |
-| `a` | `@const_bfdec_t` | — |
-| `b` | `@const_bfdec_t` | — |
-| `prec` | `limb_t` | — |
+| `r` | `@bfdec_t` | Arbitrary-precision decimal floating-point value. † |
+| `a` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
+| `b` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
+| `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
 | `flags` | `bf_flags_t` | — |
-| `rnd_mode` | `int` | — |
+| `rnd_mode` | `int` | Rounding mode for the numeric result. † |
 
 **LMX result type:** `int`.
 
@@ -3355,7 +3447,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L514)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_420dd0ba183f77a4"></a>
@@ -3365,7 +3457,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bfdec_t` | — |
+| `r` | `@bfdec_t` | Arbitrary-precision decimal floating-point value. † |
 | `len` | `limb_t` | — |
 
 **LMX result type:** `int`.
@@ -3386,7 +3478,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L531)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_a50ce035e8b8625f"></a>
@@ -3396,8 +3488,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bfdec_t` | — |
-| `rnd_mode` | `int` | — |
+| `r` | `@bfdec_t` | Arbitrary-precision decimal floating-point value. † |
+| `rnd_mode` | `int` | Rounding mode for the numeric result. † |
 
 **LMX result type:** `int`.
 
@@ -3419,6 +3511,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.c:7048](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L7048) · [libbf.h:516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L516)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_4e67051435674471"></a>
 ## `bfdec_round`
@@ -3427,8 +3521,8 @@ Source: [libbf.c:7048](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bfdec_t` | — |
-| `prec` | `limb_t` | — |
+| `r` | `@bfdec_t` | Arbitrary-precision decimal floating-point value. † |
+| `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
 | `flags` | `bf_flags_t` | — |
 
 **LMX result type:** `int`.
@@ -3451,6 +3545,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.c:6500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L6500) · [libbf.h:518](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L518)
 
+**Further reading:** [DevDocs: round (related C operation)](https://devdocs.io/c/numeric/math/round) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_3e68d59ab265b450"></a>
 ## `bfdec_set`
@@ -3459,8 +3555,8 @@ Source: [libbf.c:6500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bfdec_t` | — |
-| `a` | `@const_bfdec_t` | — |
+| `r` | `@bfdec_t` | Arbitrary-precision decimal floating-point value. † |
+| `a` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
 
 **LMX result type:** `int`.
 
@@ -3480,7 +3576,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L467)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_d223ca9914128778"></a>
@@ -3490,7 +3586,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bfdec_t` | — |
+| `r` | `@bfdec_t` | Arbitrary-precision decimal floating-point value. † |
 | `is_neg` | `int` | — |
 
 ```c
@@ -3509,7 +3605,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L463)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_9dac58158323e931"></a>
@@ -3519,7 +3615,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bfdec_t` | — |
+| `r` | `@bfdec_t` | Arbitrary-precision decimal floating-point value. † |
 
 ```c
 static inline void bfdec_set_nan ( bfdec_t * r )
@@ -3537,7 +3633,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L455)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_7991ddc3b763cefa"></a>
@@ -3547,7 +3643,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bfdec_t` | — |
+| `r` | `@bfdec_t` | Arbitrary-precision decimal floating-point value. † |
 | `a` | `int64_t` | — |
 
 **LMX result type:** `int`.
@@ -3568,7 +3664,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L453)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_cf16cf534f9875f5"></a>
@@ -3578,7 +3674,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bfdec_t` | — |
+| `r` | `@bfdec_t` | Arbitrary-precision decimal floating-point value. † |
 | `a` | `uint64_t` | — |
 
 **LMX result type:** `int`.
@@ -3599,7 +3695,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L452)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_84db3940ff82e735"></a>
@@ -3609,7 +3705,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bfdec_t` | — |
+| `r` | `@bfdec_t` | Arbitrary-precision decimal floating-point value. † |
 | `is_neg` | `int` | — |
 
 ```c
@@ -3628,7 +3724,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L459)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_a9964ff9e4118428"></a>
@@ -3638,9 +3734,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bfdec_t` | — |
-| `a` | `@const_bfdec_t` | — |
-| `prec` | `limb_t` | — |
+| `r` | `@bfdec_t` | Arbitrary-precision decimal floating-point value. † |
+| `a` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
+| `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
 | `flags` | `bf_flags_t` | — |
 
 **LMX result type:** `int`.
@@ -3661,7 +3757,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:517](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L517)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: sqrt (related C operation)](https://devdocs.io/c/numeric/math/sqrt) · [Wikipedia: Nth root](https://en.wikipedia.org/wiki/Nth_root) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_4d2a7af96201d181"></a>
@@ -3671,10 +3767,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bfdec_t` | — |
-| `a` | `@const_bfdec_t` | — |
-| `b` | `@const_bfdec_t` | — |
-| `prec` | `limb_t` | — |
+| `r` | `@bfdec_t` | Arbitrary-precision decimal floating-point value. † |
+| `a` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
+| `b` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
+| `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
 | `flags` | `bf_flags_t` | — |
 
 **LMX result type:** `int`.
@@ -3695,7 +3791,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L502)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_4fba6d3872f296b5"></a>
@@ -3705,9 +3801,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@bf_t` | — |
-| `a` | `@const_bfdec_t` | — |
-| `prec` | `limb_t` | — |
+| `r` | `@bf_t` | Arbitrary-precision binary floating-point value. † |
+| `a` | `@const_bfdec_t` | Arbitrary-precision decimal floating-point value. † |
+| `prec` | `limb_t` | Requested arithmetic precision for the operation. † |
 | `flags` | `bf_flags_t` | — |
 
 **LMX result type:** `int`.
@@ -3729,6 +3825,8 @@ number\real\libbf\bfdec_to_f(input_r input_a input_prec input_flags)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [libbf.c:7216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L7216) · [libbf.h:525](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L525)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_50ad8168b6ceb3ba"></a>
@@ -3762,6 +3860,8 @@ Source: [cutils.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_a78e57fb2a55e230"></a>
 ## `clz32`
@@ -3791,6 +3891,8 @@ number\real\libbf\clz32(input_a)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [cutils.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L87) · [cutils.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L88)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_94c0b73bb37c7b47"></a>
@@ -3822,6 +3924,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cutils.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L93) · [cutils.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L94)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_aa932435fa2a5e51"></a>
 ## `ctz32`
@@ -3851,6 +3955,8 @@ number\real\libbf\ctz32(input_a)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [cutils.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L99) · [cutils.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L100)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_94c5bffbfa030b78"></a>
@@ -3882,6 +3988,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cutils.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L105) · [cutils.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L106)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_daeafcb0e886021c"></a>
 ## `dbuf_error`
@@ -3890,7 +3998,7 @@ Source: [cutils.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@DynBuf` | — |
+| `s` | `@DynBuf` | Growable byte buffer and its allocation state. † |
 
 **LMX result type:** `BOOL`.
 
@@ -3910,7 +4018,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cutils.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L168)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_24734d37f4d63c22"></a>
@@ -3920,7 +4028,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@DynBuf` | — |
+| `s` | `@DynBuf` | Growable byte buffer and its allocation state. † |
 
 ```c
 void dbuf_free ( DynBuf * s )
@@ -3938,7 +4046,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cutils.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L167)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_b6e8d4bacefbee34"></a>
@@ -3948,7 +4056,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@DynBuf` | — |
+| `s` | `@DynBuf` | Growable byte buffer and its allocation state. † |
 
 ```c
 void dbuf_init ( DynBuf * s )
@@ -3966,7 +4074,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cutils.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L150)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_37d4e8eb69b291fe"></a>
@@ -3976,8 +4084,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@DynBuf` | — |
-| `opaque` | `@` | — |
+| `s` | `@DynBuf` | Growable byte buffer and its allocation state. † |
+| `opaque` | `@` | Application-defined context associated with this operation or object. † |
 | `realloc_func` | `@DynBufReallocFunc` | — |
 
 ```c
@@ -3996,7 +4104,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cutils.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L151)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_cc04122f1d3d5c9e"></a>
@@ -4006,9 +4114,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@DynBuf` | — |
-| `fmt` | `const_char_ptr` | — |
-| `varargs` | `[]lmx` | — |
+| `s` | `@DynBuf` | Growable byte buffer and its allocation state. † |
+| `fmt` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
+| `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
@@ -4022,7 +4130,7 @@ int __attribute__ ( ( format ( printf , 2 , 3 ) ) ) dbuf_printf ( DynBuf * s , c
 
 Source: [cutils.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L165)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_db5f88b4de481195"></a>
@@ -4032,7 +4140,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@DynBuf` | — |
+| `s` | `@DynBuf` | Growable byte buffer and its allocation state. † |
 | `data` | `const_uint8_t_ptr` | — |
 | `len` | `size_t` | — |
 
@@ -4054,7 +4162,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cutils.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L154)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_d587c69df2190991"></a>
@@ -4064,7 +4172,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@DynBuf` | — |
+| `s` | `@DynBuf` | Growable byte buffer and its allocation state. † |
 | `val` | `uint16_t` | — |
 
 **LMX result type:** `int`.
@@ -4085,7 +4193,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cutils.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L161)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_9d21cf271e0c05b3"></a>
@@ -4095,7 +4203,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@DynBuf` | — |
+| `s` | `@DynBuf` | Growable byte buffer and its allocation state. † |
 | `val` | `uint32_t` | — |
 
 **LMX result type:** `int`.
@@ -4116,7 +4224,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cutils.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L157)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_4db99230635cbedd"></a>
@@ -4126,7 +4234,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@DynBuf` | — |
+| `s` | `@DynBuf` | Growable byte buffer and its allocation state. † |
 | `c` | `uint8_t` | — |
 
 **LMX result type:** `int`.
@@ -4147,7 +4255,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cutils.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L155)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_f5a681b15b72a573"></a>
@@ -4157,8 +4265,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@DynBuf` | — |
-| `str` | `const_char_ptr` | — |
+| `s` | `@DynBuf` | Growable byte buffer and its allocation state. † |
+| `str` | `const_char_ptr` | Character data processed by this text operation. † |
 
 **LMX result type:** `int`.
 
@@ -4178,7 +4286,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cutils.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L156)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_ba894702a7d1b1cf"></a>
@@ -4188,7 +4296,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@DynBuf` | — |
+| `s` | `@DynBuf` | Growable byte buffer and its allocation state. † |
 | `new_size` | `size_t` | — |
 
 **LMX result type:** `int`.
@@ -4211,6 +4319,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cutils.c:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.c#L160) · [cutils.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L152)
 
+**Further reading:** [DevDocs: realloc (related C operation)](https://devdocs.io/c/memory/realloc) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_089d2c3ccf35cb00"></a>
 ## `dbuf_write`
@@ -4219,7 +4329,7 @@ Source: [cutils.c:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@DynBuf` | — |
+| `s` | `@DynBuf` | Growable byte buffer and its allocation state. † |
 | `offset` | `size_t` | — |
 | `data` | `const_uint8_t_ptr` | — |
 | `len` | `size_t` | — |
@@ -4242,7 +4352,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cutils.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L153)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_b2b9719a77e881b7"></a>
@@ -4274,6 +4384,8 @@ Source: [cutils.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_a1bf1a3f0c71b441"></a>
 ## `get_u32`
@@ -4303,6 +4415,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [cutils.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L119)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_e2197016912d4fff"></a>
@@ -4335,6 +4449,8 @@ Source: [cutils.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_5b4d32ac5267f622"></a>
 ## `min_int`
@@ -4365,6 +4481,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [cutils.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L69)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_8312182933c41b88"></a>
@@ -4400,6 +4518,8 @@ Source: [libbf.h:393](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_f6eec8629a9d1111"></a>
 ## `mp_add_ui`
@@ -4432,6 +4552,8 @@ Source: [libbf.h:395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_cdfa10d0667a4a68"></a>
 ## `mp_mul`
@@ -4440,12 +4562,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@bf_context_t` | — |
+| `s` | `@bf_context_t` | LibBF arithmetic context providing allocation and shared arithmetic state. † |
 | `result` | `@limb_t` | — |
 | `op1` | `@const_limb_t` | — |
-| `op1_size` | `limb_t` | — |
+| `op1_size` | `limb_t` | Length or extent of the data referenced by `op1`. † |
 | `op2` | `@const_limb_t` | — |
-| `op2_size` | `limb_t` | — |
+| `op2_size` | `limb_t` | Length or extent of the data referenced by `op2`. † |
 
 **LMX result type:** `int`.
 
@@ -4467,6 +4589,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.c:1193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L1193) · [libbf.h:390](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L390)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_5bbfe1a319d1ffab"></a>
 ## `mp_print_str`
@@ -4475,7 +4599,7 @@ Source: [libbf.c:1193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const_char_ptr` | — |
+| `str` | `const_char_ptr` | Character data processed by this text operation. † |
 | `tab` | `@const_limb_t` | — |
 | `n` | `limb_t` | — |
 
@@ -4497,6 +4621,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.h:381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L381) · [libbf.h:382](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L382)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_e648f88c0ca0576a"></a>
 ## `mp_recip`
@@ -4505,7 +4631,7 @@ Source: [libbf.h:381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@bf_context_t` | — |
+| `s` | `@bf_context_t` | LibBF arithmetic context providing allocation and shared arithmetic state. † |
 | `tabr` | `@limb_t` | — |
 | `taba` | `@const_limb_t` | — |
 | `n` | `limb_t` | — |
@@ -4533,6 +4659,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.c:1362](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L1362) · [libbf.h:397](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L397)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_f9f1ec93d6bc034e"></a>
 ## `mp_sqrtrem`
@@ -4541,7 +4669,7 @@ Source: [libbf.c:1362](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@bf_context_t` | — |
+| `s` | `@bf_context_t` | LibBF arithmetic context providing allocation and shared arithmetic state. † |
 | `tabs` | `@limb_t` | — |
 | `taba` | `@limb_t` | — |
 | `n` | `limb_t` | — |
@@ -4566,6 +4694,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libbf.c:2067](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L2067) · [libbf.h:396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L396)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Nth root](https://en.wikipedia.org/wiki/Nth_root) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_4700be90f5073a78"></a>
 ## `pstrcat`
@@ -4575,7 +4705,7 @@ Source: [libbf.c:2067](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `buf` | `@char` | — |
-| `buf_size` | `int` | — |
+| `buf_size` | `int` | Length or extent of the data referenced by `buf`. † |
 | `s` | `const_char_ptr` | — |
 
 **LMX result type:** `@char`.
@@ -4598,6 +4728,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cutils.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.c#L47) · [cutils.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L58)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_4b70cc672378faa6"></a>
 ## `pstrcpy`
@@ -4607,8 +4739,8 @@ Source: [cutils.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `buf` | `@char` | — |
-| `buf_size` | `int` | — |
-| `str` | `const_char_ptr` | — |
+| `buf_size` | `int` | Length or extent of the data referenced by `buf`. † |
+| `str` | `const_char_ptr` | Character data processed by this text operation. † |
 
 ```c
 void pstrcpy ( char * buf , int buf_size , const char * str )
@@ -4626,7 +4758,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cutils.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L57)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_1de74354ee1a02fa"></a>
@@ -4657,6 +4789,8 @@ Source: [cutils.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_f06e09c4c96a910f"></a>
 ## `put_u32`
@@ -4686,6 +4820,8 @@ Source: [cutils.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_e4216f6ad082ba4b"></a>
 ## `strstart`
@@ -4694,7 +4830,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const_char_ptr` | — |
+| `str` | `const_char_ptr` | Character data processed by this text operation. † |
 | `val` | `const_char_ptr` | — |
 | `ptr` | `const_char_ptr_ptr` | — |
 
@@ -4716,7 +4852,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cutils.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L59)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
 
 <a id="method-capi_d828f607eb066697"></a>
@@ -4750,6 +4886,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cutils.c:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.c#L102) · [cutils.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L176)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+
 
 <a id="method-capi_d7e23a9e8940c7b4"></a>
 ## `unicode_to_utf8`
@@ -4780,3 +4918,5 @@ number\real\libbf\unicode_to_utf8(input_buf input_c)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [cutils.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.c#L73) · [cutils.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L175)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)

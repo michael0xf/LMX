@@ -47,6 +47,8 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_ec41f61be4d8bbee).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_begin_panel_ex](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L293)
+
 - [`ui\mu_end_panel`](../../docs/core_catalog/bindings/ui.lm2#L767)
 
   **Call shape [`mu_end_panel`](../../docs/core_catalog/bindings/ui.lm2#L767):**
@@ -60,6 +62,8 @@ Layout rules distribute available space among subsequent widgets.
   Source: [microui.h:294](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L294)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_534a833699627fa8).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_end_panel](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L294)
 
 - [`ui\mu_layout_begin_column`](../../docs/core_catalog/bindings/ui.lm2#L792)
 
@@ -75,6 +79,8 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_d64874a26056620f).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_layout_begin_column](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L258)
+
 - [`ui\mu_layout_end_column`](../../docs/core_catalog/bindings/ui.lm2#L797)
 
   **Call shape [`mu_layout_end_column`](../../docs/core_catalog/bindings/ui.lm2#L797):**
@@ -88,6 +94,8 @@ Layout rules distribute available space among subsequent widgets.
   Source: [microui.h:259](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L259)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_69e944b2876d0f5c).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_layout_end_column](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L259)
 
 - [`ui\mu_layout_height`](../../docs/core_catalog/bindings/ui.lm2#L237)
 
@@ -103,6 +111,8 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_fa663b6afbd37dc8).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_layout_height](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L257)
+
 - [`ui\mu_layout_next`](../../docs/core_catalog/bindings/ui.lm2#L740)
 
   **Call shape [`mu_layout_next`](../../docs/core_catalog/bindings/ui.lm2#L740):**
@@ -116,6 +126,8 @@ Layout rules distribute available space among subsequent widgets.
   Source: [microui.h:261](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L261)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_9de6aa3e7a91dd8d).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_layout_next](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L261)
 
 - [`ui\mu_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L278)
 
@@ -131,6 +143,8 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_d0157644497f8dfb).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_layout_row](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L255)
+
 - [`ui\mu_layout_set_next`](../../docs/core_catalog/bindings/ui.lm2#L467)
 
   **Call shape [`mu_layout_set_next`](../../docs/core_catalog/bindings/ui.lm2#L467):**
@@ -145,6 +159,8 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_dcddca99f811ef86).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_layout_set_next](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L260)
+
 - [`ui\mu_layout_width`](../../docs/core_catalog/bindings/ui.lm2#L263)
 
   **Call shape [`mu_layout_width`](../../docs/core_catalog/bindings/ui.lm2#L263):**
@@ -158,6 +174,8 @@ Layout rules distribute available space among subsequent widgets.
   Source: [microui.h:256](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L256)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_bbe8a353d1a86430).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_layout_width](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L256)
 
 - [`ui\nk_layout_ratio_from_pixel`](../../docs/core_catalog/bindings/ui.lm2#L2213)
 
@@ -177,6 +195,8 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_c93a3845fd63d1c1).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: nuklear: nk_layout_ratio_from_pixel](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2503)
+
 - [`ui\nk_layout_reset_min_row_height`](../../docs/core_catalog/bindings/ui.lm2#L8869)
 
   Reset the currently used minimum row height back to `font_height + text_padding + padding` ```c void nk_layout_reset_min_row_height(struct nk_context*); ```
@@ -192,6 +212,8 @@ Layout rules distribute available space among subsequent widgets.
   Source: [nuklear.h:2466](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2466) · [nuklear.h:2474](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2474)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_0dc5b9531e1e6563).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: nuklear: nk_layout_reset_min_row_height](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2474)
 
 - [`ui\nk_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L5280)
 
@@ -229,6 +251,8 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_8c322fbaed76900a).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: nuklear: nk_layout_row](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2591)
+
 - [`ui\nk_layout_row_begin`](../../docs/core_catalog/bindings/ui.lm2#L5260)
 
   Starts a new dynamic or fixed row with given height and columns.
@@ -264,6 +288,8 @@ Layout rules distribute available space among subsequent widgets.
   Source: [nuklear.h:2538](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2538) · [nuklear.h:2551](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2551)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_64c50adda544caa5).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: nuklear: nk_layout_row_begin](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2551)
 
 - [`ui\nk_layout_row_dynamic`](../../docs/core_catalog/bindings/ui.lm2#L5865)
 
@@ -301,6 +327,8 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_9ab58dae79083606).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: nuklear: nk_layout_row_dynamic](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2519)
+
 - [`ui\nk_layout_row_end`](../../docs/core_catalog/bindings/ui.lm2#L8876)
 
   Finished previously started row
@@ -336,6 +364,8 @@ Layout rules distribute available space among subsequent widgets.
   Source: [nuklear.h:2566](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2566) · [nuklear.h:2576](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2576)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_483b2ca832fbd497).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: nuklear: nk_layout_row_end](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2576)
 
 - [`ui\nk_layout_row_push`](../../docs/core_catalog/bindings/ui.lm2#L5774)
 
@@ -373,6 +403,8 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_e924f453a39a8dcf).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: nuklear: nk_layout_row_push](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2564)
+
 - [`ui\nk_layout_row_static`](../../docs/core_catalog/bindings/ui.lm2#L5883)
 
   Sets current row layout to fill @cols number of widgets in row with same @item_width horizontal size. Once called all subsequent widget calls greater than @cols will allocate a new row with same layout.
@@ -408,6 +440,8 @@ Layout rules distribute available space among subsequent widgets.
   Source: [nuklear.h:2521](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2521) · [nuklear.h:2536](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2536)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_d61d31e1c212e3d2).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: nuklear: nk_layout_row_static](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2536)
 
 - [`ui\nk_layout_row_template_begin`](../../docs/core_catalog/bindings/ui.lm2#L5761)
 
@@ -445,6 +479,8 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_aedf8f97e4515b68).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: nuklear: nk_layout_row_template_begin](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2605)
+
 - [`ui\nk_layout_row_template_end`](../../docs/core_catalog/bindings/ui.lm2#L8884)
 
   # # nk_layout_row_template_end Marks the end of the row template ```c void nk_layout_row_template_end(struct nk_context*); ```
@@ -480,6 +516,8 @@ Layout rules distribute available space among subsequent widgets.
   Source: [nuklear.h:2649](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2649) · [nuklear.h:2660](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2660)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_f38025e5bebf887d).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: nuklear: nk_layout_row_template_end](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2660)
 
 - [`ui\nk_layout_row_template_push_dynamic`](../../docs/core_catalog/bindings/ui.lm2#L8892)
 
@@ -517,6 +555,8 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_96d583d0b18f9b8a).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: nuklear: nk_layout_row_template_push_dynamic](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2619)
+
 - [`ui\nk_layout_row_template_push_static`](../../docs/core_catalog/bindings/ui.lm2#L5799)
 
   # # nk_layout_row_template_push_static Adds a static column that does not grow and will always have the same size ```c void nk_layout_row_template_push_static(struct nk_context*, float width); ```
@@ -552,6 +592,8 @@ Layout rules distribute available space among subsequent widgets.
   Source: [nuklear.h:2635](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2635) · [nuklear.h:2647](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2647)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_5e47731525dc6e69).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: nuklear: nk_layout_row_template_push_static](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2647)
 
 - [`ui\nk_layout_row_template_push_variable`](../../docs/core_catalog/bindings/ui.lm2#L5748)
 
@@ -589,6 +631,8 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_4a052d8a50d0914a).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: nuklear: nk_layout_row_template_push_variable](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2633)
+
 - [`ui\nk_layout_set_min_row_height`](../../docs/core_catalog/bindings/ui.lm2#L5735)
 
   Sets the currently used minimum row height.
@@ -604,6 +648,8 @@ Layout rules distribute available space among subsequent widgets.
   Source: [nuklear.h:2452](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2452) · [nuklear.h:2464](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2464)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_2b39f40fca9905e4).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: nuklear: nk_layout_set_min_row_height](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2464)
 
 - [`ui\nk_layout_space_begin`](../../docs/core_catalog/bindings/ui.lm2#L5244)
 
@@ -640,6 +686,8 @@ Layout rules distribute available space among subsequent widgets.
   Source: [nuklear.h:2662](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2662) · [nuklear.h:2676](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2676)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_f3ec732a44bcf670).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: nuklear: nk_layout_space_begin](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2676)
 
 - [`ui\nk_layout_space_bounds`](../../docs/core_catalog/bindings/ui.lm2#L8559)
 
@@ -679,6 +727,8 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_e36226d25a3be3ff).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: nuklear: nk_layout_space_bounds](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2718)
+
 - [`ui\nk_layout_space_end`](../../docs/core_catalog/bindings/ui.lm2#L8899)
 
   # # nk_layout_space_end Marks the end of the layout space ```c void nk_layout_space_end(struct nk_context*); ```
@@ -714,6 +764,8 @@ Layout rules distribute available space among subsequent widgets.
   Source: [nuklear.h:2692](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2692) · [nuklear.h:2703](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2703)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_9371993d4c5c4296).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: nuklear: nk_layout_space_end](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2703)
 
 - [`ui\nk_layout_space_push`](../../docs/core_catalog/bindings/ui.lm2#L7155)
 
@@ -751,6 +803,8 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_a9695fa654c36aa6).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: nuklear: nk_layout_space_push](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2690)
+
 - [`ui\nk_layout_space_to_local`](../../docs/core_catalog/bindings/ui.lm2#L2354)
 
   # # nk_layout_space_to_local Converts vector from layout space into screen space ```c struct nk_vec2 nk_layout_space_to_local(struct nk_context*, struct nk_vec2); ```
@@ -768,6 +822,8 @@ Layout rules distribute available space among subsequent widgets.
   Source: [nuklear.h:2736](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2736) · [nuklear.h:2750](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2750)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_337d25efc26bb5b1).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: nuklear: nk_layout_space_to_local](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2750)
 
 - [`ui\nk_layout_space_to_screen`](../../docs/core_catalog/bindings/ui.lm2#L2364)
 
@@ -807,6 +863,8 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_c5538d4193524ca5).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: nuklear: nk_layout_space_to_screen](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2734)
+
 - [`ui\nk_layout_widget_bounds`](../../docs/core_catalog/bindings/ui.lm2#L8567)
 
   Returns the width of the next row allocate by one of the layouting functions
@@ -825,6 +883,8 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_b92f234577a874cc).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: nuklear: nk_layout_widget_bounds](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2488)
+
 - [`ui\nk_push_scissor`](../../docs/core_catalog/bindings/ui.lm2#L3220)
 
   **Call shape [`nk_push_scissor`](../../docs/core_catalog/bindings/ui.lm2#L3220):**
@@ -838,6 +898,8 @@ Layout rules distribute available space among subsequent widgets.
   Source: [nuklear.h:4918](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4918) · [nuklear.h:4888](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L4888)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_f052dc2bc48cc29e).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: nuklear: nk_push_scissor](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4918)
 
 - [`ui\nk_spacer`](../../docs/core_catalog/bindings/ui.lm2#L8997)
 
@@ -854,6 +916,8 @@ Layout rules distribute available space among subsequent widgets.
   Source: [nuklear.h:2784](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2784) · [nuklear.h:2796](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2796)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_ef408c5dbef63637).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: nuklear: nk_spacer](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2796)
 
 - [`ui\nk_spacing`](../../docs/core_catalog/bindings/ui.lm2#L5937)
 
@@ -889,6 +953,8 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_fe7314f11e816f4e).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: nuklear: nk_spacing](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3335)
+
 - [`ui\nk_widget_bounds`](../../docs/core_catalog/bindings/ui.lm2#L8449)
 
   **Upstream usage excerpt:**
@@ -923,6 +989,8 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_f82a5e7873553b85).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: nuklear: nk_widget_bounds](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3327)
+
 - [`ui\nk_widget_position`](../../docs/core_catalog/bindings/ui.lm2#L8459)
 
   **Call shape [`nk_widget_position`](../../docs/core_catalog/bindings/ui.lm2#L8459):**
@@ -937,6 +1005,8 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_38b1d80646c68ca9).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: nuklear: nk_widget_position](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3328)
+
 - [`ui\nk_widget_size`](../../docs/core_catalog/bindings/ui.lm2#L8465)
 
   **Call shape [`nk_widget_size`](../../docs/core_catalog/bindings/ui.lm2#L8465):**
@@ -950,6 +1020,8 @@ Layout rules distribute available space among subsequent widgets.
   Source: [nuklear.h:3329](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3329) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_5c324c5388a17c3c).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: nuklear: nk_widget_size](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3329)
 
 - [`ui\nk_window_get_bounds`](../../docs/core_catalog/bindings/ui.lm2#L8575)
 
@@ -991,6 +1063,8 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_e626cb3cee8535f9).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: nuklear: nk_window_get_bounds](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1635)
+
 - [`ui\nk_window_get_content_region_size`](../../docs/core_catalog/bindings/ui.lm2#L8615)
 
   # # nk_window_get_content_region_size
@@ -1011,6 +1085,8 @@ Layout rules distribute available space among subsequent widgets.
   Source: [nuklear.h:1796](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1796) · [nuklear.h:1814](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1814)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_cf18c435182968e4).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: nuklear: nk_window_get_content_region_size](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1814)
 
 - [`ui\nk_window_get_panel`](../../docs/core_catalog/bindings/ui.lm2#L8546)
 
@@ -1052,6 +1128,8 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_c526e77ab4497639).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: nuklear: nk_window_get_panel](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1731)
+
 - [`ui\nk_window_get_position`](../../docs/core_catalog/bindings/ui.lm2#L8622)
 
   # # nk_window_get_position
@@ -1071,6 +1149,8 @@ Layout rules distribute available space among subsequent widgets.
   Source: [nuklear.h:1637](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1637) · [nuklear.h:1654](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1654)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_7b960735a66dcc12).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: nuklear: nk_window_get_position](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1654)
 
 - [`ui\nk_window_get_size`](../../docs/core_catalog/bindings/ui.lm2#L8630)
 
@@ -1092,6 +1172,8 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_101be88a5c4fdcf0).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: nuklear: nk_window_get_size](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1673)
+
 - [`ui\nk_window_set_bounds`](../../docs/core_catalog/bindings/ui.lm2#L4906)
 
   # # nk_window_set_bounds Updates position and size of window with passed in name ```c void nk_window_set_bounds(struct nk_context*, const char *name, struct nk_rect bounds); ```
@@ -1107,6 +1189,8 @@ Layout rules distribute available space among subsequent widgets.
   Source: [nuklear.h:1990](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1990) · [nuklear.h:2004](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2004)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_a3e72a3af5d11adc).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: nuklear: nk_window_set_bounds](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2004)
 
 - [`ui\nk_window_set_position`](../../docs/core_catalog/bindings/ui.lm2#L4992)
 
@@ -1124,6 +1208,8 @@ Layout rules distribute available space among subsequent widgets.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_ea9cbae9607ba08c).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: nuklear: nk_window_set_position](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2020)
+
 - [`ui\nk_window_set_size`](../../docs/core_catalog/bindings/ui.lm2#L5006)
 
   # # nk_window_set_size Updates size of window with passed in name ```c void nk_window_set_size(struct nk_context*, const char *name, struct nk_vec2); ```
@@ -1139,6 +1225,8 @@ Layout rules distribute available space among subsequent widgets.
   Source: [nuklear.h:2022](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2022) · [nuklear.h:2036](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2036)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_01ccb98dda8c1abc).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: nuklear: nk_window_set_size](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2036)
 
 ### Clipping and scrolling
 
@@ -1166,6 +1254,8 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_05763b940ffc14fe).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_check_clip](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L230)
+
 - [`ui\mu_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L315)
 
   **Call shape [`mu_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L315):**
@@ -1180,6 +1270,8 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_02fc9a66167c1c0b).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_input_scroll](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L242)
+
 - [`ui\mu_set_clip`](../../docs/core_catalog/bindings/ui.lm2#L454)
 
   **Call shape [`mu_set_clip`](../../docs/core_catalog/bindings/ui.lm2#L454):**
@@ -1193,6 +1285,8 @@ Clipping bounds and scroll offsets determine the visible part of the content.
   Source: [microui.h:249](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L249)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_237fcdcb8275707e).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: microui: mu_set_clip](https://github.com/rxi/microui/blob/0850aba860959c3e75fb3e97120ca92957f9d057/src/microui.h#L249)
 
 - [`ui\nk_group_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L4783)
 
@@ -1209,6 +1303,8 @@ Clipping bounds and scroll offsets determine the visible part of the content.
   Source: [nuklear.h:2985](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2985) · [nuklear.h:2999](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2999)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_eefeb4575f6b0fd7).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: nuklear: nk_group_get_scroll](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2999)
 
 - [`ui\nk_group_scrolled_begin`](../../docs/core_catalog/bindings/ui.lm2#L6772)
 
@@ -1228,6 +1324,8 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_81bce14f63f5e337).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: nuklear: nk_group_scrolled_begin](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2970)
+
 - [`ui\nk_group_scrolled_end`](../../docs/core_catalog/bindings/ui.lm2#L8846)
 
   # # nk_group_scrolled_end Ends a widget group after calling nk_group_scrolled_offset_begin or nk_group_scrolled_begin. ```c void nk_group_scrolled_end(struct nk_context*); ```
@@ -1243,6 +1341,8 @@ Clipping bounds and scroll offsets determine the visible part of the content.
   Source: [nuklear.h:2972](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2972) · [nuklear.h:2983](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2983)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_45c6dd959d26dcf9).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: nuklear: nk_group_scrolled_end](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2983)
 
 - [`ui\nk_group_scrolled_offset_begin`](../../docs/core_catalog/bindings/ui.lm2#L6647)
 
@@ -1262,6 +1362,8 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_f4373d9ab0a3625d).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: nuklear: nk_group_scrolled_offset_begin](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2951)
+
 - [`ui\nk_group_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L4694)
 
   # # nk_group_set_scroll Sets the scroll position of the given group. ```c void nk_group_set_scroll(struct nk_context*, const char *id, nk_uint x_offset, nk_uint y_offset); ```
@@ -1277,6 +1379,8 @@ Clipping bounds and scroll offsets determine the visible part of the content.
   Source: [nuklear.h:3001](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3001) · [nuklear.h:3015](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3015)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_441e904cfc04e35a).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: nuklear: nk_group_set_scroll](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3015)
 
 - [`ui\nk_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L7167)
 
@@ -1294,6 +1398,8 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_a5ea3929d14bdd72).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: nuklear: nk_input_scroll](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L906)
+
 - [`ui\nk_popup_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L2256)
 
   **Call shape [`nk_popup_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L2256):**
@@ -1308,6 +1414,8 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_b7b46ecc70909937).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: nuklear: nk_popup_get_scroll](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3783)
+
 - [`ui\nk_popup_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L6236)
 
   **Call shape [`nk_popup_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L6236):**
@@ -1321,6 +1429,8 @@ Clipping bounds and scroll offsets determine the visible part of the content.
   Source: [nuklear.h:3784](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3784) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_3a89a06565b455d3).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: nuklear: nk_popup_set_scroll](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3784)
 
 - [`ui\nk_window_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L2269)
 
@@ -1338,6 +1448,8 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_bca3f8c9d8469224).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: nuklear: nk_window_get_scroll](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1851)
+
 - [`ui\nk_window_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L6249)
 
   # # nk_window_set_scroll Sets the scroll offset for the current window
@@ -1353,6 +1465,8 @@ Clipping bounds and scroll offsets determine the visible part of the content.
   Source: [nuklear.h:2053](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2053) · [nuklear.h:2069](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2069)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_493d51c4b21bc0a8).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: nuklear: nk_window_set_scroll](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2069)
 
 <a id="example-capi_05763b940ffc14fe"></a>
 #### Call template: `ui\mu_check_clip`

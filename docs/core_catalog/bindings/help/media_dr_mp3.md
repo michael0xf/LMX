@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_ffb82c47e638cc0a"></a>
 ## `drmp3_bind_seek_table`
 
@@ -13,7 +15,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMP3` | `@drmp3` | — |
+| `pMP3` | `@drmp3` | MP3 audio decoder and its current stream state. † |
 | `seekPointCount` | `drmp3_uint32` | — |
 | `pSeekPoints` | `@drmp3_seek_point` | — |
 
@@ -42,6 +44,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_mp3.h:544](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L544) · [dr_mp3.h:552](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L552)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_bind_seek_table](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L552)
+
 
 <a id="method-capi_02b6cd57bf5d28c2"></a>
 ## `drmp3_calculate_seek_points`
@@ -50,7 +54,7 @@ Source: [dr_mp3.h:544](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMP3` | `@drmp3` | — |
+| `pMP3` | `@drmp3` | MP3 audio decoder and its current stream state. † |
 | `pSeekPointCount` | `@drmp3_uint32` | — |
 | `pSeekPoints` | `@drmp3_seek_point` | — |
 
@@ -79,6 +83,8 @@ audio\dr_mp3\drmp3_calculate_seek_points(input_pMP3 input_pSeekPointCount input_
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [dr_mp3.h:533](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L533) · [dr_mp3.h:542](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L542)
+
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_calculate_seek_points](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L542)
 
 
 <a id="method-capi_dca02f86a9ac18f9"></a>
@@ -109,6 +115,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_mp3.h:578](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L578) · [dr_mp3.h:581](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L581)
 
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_free](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L581)
+
 
 <a id="method-capi_5b23779478a1ccfb"></a>
 ## `drmp3_get_mp3_and_pcm_frame_count`
@@ -117,7 +125,7 @@ Source: [dr_mp3.h:578](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMP3` | `@drmp3` | — |
+| `pMP3` | `@drmp3` | MP3 audio decoder and its current stream state. † |
 | `pMP3FrameCount` | `@drmp3_uint64` | — |
 | `pPCMFrameCount` | `@drmp3_uint64` | — |
 
@@ -143,6 +151,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_mp3.h:525](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L525) · [dr_mp3.h:531](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L531)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_get_mp3_and_pcm_frame_count](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L531)
+
 
 <a id="method-capi_3af2fcdadc405762"></a>
 ## `drmp3_get_mp3_frame_count`
@@ -151,7 +161,7 @@ Source: [dr_mp3.h:525](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMP3` | `@drmp3` | — |
+| `pMP3` | `@drmp3` | MP3 audio decoder and its current stream state. † |
 
 **LMX result type:** `drmp3_uint64`.
 
@@ -173,6 +183,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_mp3.h:519](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L519) · [dr_mp3.h:523](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L523)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_get_mp3_frame_count](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L523)
+
 
 <a id="method-capi_d184673810071299"></a>
 ## `drmp3_get_pcm_frame_count`
@@ -181,7 +193,7 @@ Source: [dr_mp3.h:519](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMP3` | `@drmp3` | — |
+| `pMP3` | `@drmp3` | MP3 audio decoder and its current stream state. † |
 
 **LMX result type:** `drmp3_uint64`.
 
@@ -203,6 +215,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_mp3.h:513](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L513) · [dr_mp3.h:517](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L517)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_get_pcm_frame_count](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L517)
+
 
 <a id="method-capi_e085bfdfad662f72"></a>
 ## `drmp3_init`
@@ -211,12 +225,12 @@ Source: [dr_mp3.h:513](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMP3` | `@drmp3` | — |
+| `pMP3` | `@drmp3` | MP3 audio decoder and its current stream state. † |
 | `onRead` | `drmp3_read_proc` | — |
 | `onSeek` | `drmp3_seek_proc` | — |
 | `onTell` | `drmp3_tell_proc` | — |
 | `onMeta` | `drmp3_meta_proc` | — |
-| `pUserData` | `@` | — |
+| `pUserData` | `@` | Application-defined context associated with this operation or object. † |
 | `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
 
 **LMX result type:** `drmp3_bool32`.
@@ -250,6 +264,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_mp3.h:445](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L445) · [dr_mp3.h:459](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L459)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_init](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L459)
+
 
 <a id="method-capi_4e5b4cd0e49f2b71"></a>
 ## `drmp3_init_file`
@@ -258,7 +274,7 @@ Source: [dr_mp3.h:445](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMP3` | `@drmp3` | — |
+| `pMP3` | `@drmp3` | MP3 audio decoder and its current stream state. † |
 | `pFilePath` | `const_char_ptr` | — |
 | `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
 
@@ -280,7 +296,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_mp3.h:483](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L483)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_init_file](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L483)
 
 
 <a id="method-capi_e2badf4fd026a58a"></a>
@@ -290,7 +306,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMP3` | `@drmp3` | — |
+| `pMP3` | `@drmp3` | MP3 audio decoder and its current stream state. † |
 | `pFilePath` | `const_wchar_t_ptr` | — |
 | `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
 
@@ -312,7 +328,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_mp3.h:484](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L484)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_init_file_w](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L484)
 
 
 <a id="method-capi_3c59bd94c51fe71e"></a>
@@ -322,7 +338,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMP3` | `@drmp3` | — |
+| `pMP3` | `@drmp3` | MP3 audio decoder and its current stream state. † |
 | `pFilePath` | `const_char_ptr` | — |
 | `onMeta` | `drmp3_meta_proc` | — |
 | `pUserDataMeta` | `@` | — |
@@ -352,6 +368,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_mp3.h:473](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L473) · [dr_mp3.h:480](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L480)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_init_file_with_metadata](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L480)
+
 
 <a id="method-capi_f2e026c539af0c54"></a>
 ## `drmp3_init_file_with_metadata_w`
@@ -360,7 +378,7 @@ Source: [dr_mp3.h:473](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMP3` | `@drmp3` | — |
+| `pMP3` | `@drmp3` | MP3 audio decoder and its current stream state. † |
 | `pFilePath` | `const_wchar_t_ptr` | — |
 | `onMeta` | `drmp3_meta_proc` | — |
 | `pUserDataMeta` | `@` | — |
@@ -384,7 +402,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_mp3.h:481](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L481)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_init_file_with_metadata_w](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L481)
 
 
 <a id="method-capi_71510c3f6821670c"></a>
@@ -394,7 +412,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMP3` | `@drmp3` | — |
+| `pMP3` | `@drmp3` | MP3 audio decoder and its current stream state. † |
 | `pData` | `const_void_ptr` | — |
 | `dataSize` | `size_t` | — |
 | `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
@@ -417,7 +435,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_mp3.h:470](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L470)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_init_memory](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L470)
 
 
 <a id="method-capi_dbbf5f7627f74072"></a>
@@ -427,7 +445,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMP3` | `@drmp3` | — |
+| `pMP3` | `@drmp3` | MP3 audio decoder and its current stream state. † |
 | `pData` | `const_void_ptr` | — |
 | `dataSize` | `size_t` | — |
 | `onMeta` | `drmp3_meta_proc` | — |
@@ -458,6 +476,8 @@ audio\dr_mp3\drmp3_init_memory_with_metadata(input_pMP3 input_pData input_dataSi
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [dr_mp3.h:461](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L461) · [dr_mp3.h:469](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L469)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_init_memory_with_metadata](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L469)
 
 
 <a id="method-capi_72b8288581f542a9"></a>
@@ -490,6 +510,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_mp3.h:573](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L573) · [dr_mp3.h:576](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L576)
 
+**Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_malloc](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L576)
+
 
 <a id="method-capi_a73287fd983ed9d4"></a>
 ## `drmp3_open_and_read_pcm_frames_f32`
@@ -501,7 +523,7 @@ Source: [dr_mp3.h:573](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 | `onRead` | `drmp3_read_proc` | — |
 | `onSeek` | `drmp3_seek_proc` | — |
 | `onTell` | `drmp3_tell_proc` | — |
-| `pUserData` | `@` | — |
+| `pUserData` | `@` | Application-defined context associated with this operation or object. † |
 | `pConfig` | `@drmp3_config` | — |
 | `pTotalFrameCount` | `@drmp3_uint64` | — |
 | `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
@@ -530,6 +552,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_mp3.h:555](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L555) · [dr_mp3.h:562](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L562)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_open_and_read_pcm_frames_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L562)
+
 
 <a id="method-capi_467d2b60e547912c"></a>
 ## `drmp3_open_and_read_pcm_frames_s16`
@@ -541,7 +565,7 @@ Source: [dr_mp3.h:555](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 | `onRead` | `drmp3_read_proc` | — |
 | `onSeek` | `drmp3_seek_proc` | — |
 | `onTell` | `drmp3_tell_proc` | — |
-| `pUserData` | `@` | — |
+| `pUserData` | `@` | Application-defined context associated with this operation or object. † |
 | `pConfig` | `@drmp3_config` | — |
 | `pTotalFrameCount` | `@drmp3_uint64` | — |
 | `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
@@ -564,7 +588,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_mp3.h:563](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L563)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_open_and_read_pcm_frames_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L563)
 
 
 <a id="method-capi_3b890ca4e6169b3e"></a>
@@ -599,6 +623,8 @@ Source: [dr_mp3.h:569](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_open_file_and_read_pcm_frames_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L569)
+
 
 <a id="method-capi_fb5ea65dcbaa74b6"></a>
 ## `drmp3_open_file_and_read_pcm_frames_s16`
@@ -631,6 +657,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [dr_mp3.h:570](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L570)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_open_file_and_read_pcm_frames_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L570)
 
 
 <a id="method-capi_96123dd58c6e46f8"></a>
@@ -666,6 +694,8 @@ Source: [dr_mp3.h:565](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_open_memory_and_read_pcm_frames_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L565)
+
 
 <a id="method-capi_6f5de296d84f8864"></a>
 ## `drmp3_open_memory_and_read_pcm_frames_s16`
@@ -700,6 +730,8 @@ Source: [dr_mp3.h:566](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_open_memory_and_read_pcm_frames_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L566)
+
 
 <a id="method-capi_fceecda4040169b4"></a>
 ## `drmp3_read_pcm_frames_f32`
@@ -708,7 +740,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMP3` | `@drmp3` | — |
+| `pMP3` | `@drmp3` | MP3 audio decoder and its current stream state. † |
 | `framesToRead` | `drmp3_uint64` | — |
 | `pBufferOut` | `@float` | — |
 
@@ -734,6 +766,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_mp3.h:492](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L492) · [dr_mp3.h:497](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L497)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_read_pcm_frames_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L497)
+
 
 <a id="method-capi_3ebdcf0c906fed1a"></a>
 ## `drmp3_read_pcm_frames_s16`
@@ -742,7 +776,7 @@ Source: [dr_mp3.h:492](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMP3` | `@drmp3` | — |
+| `pMP3` | `@drmp3` | MP3 audio decoder and its current stream state. † |
 | `framesToRead` | `drmp3_uint64` | — |
 | `pBufferOut` | `@drmp3_int16` | — |
 
@@ -768,6 +802,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_mp3.h:499](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L499) · [dr_mp3.h:504](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L504)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_read_pcm_frames_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L504)
+
 
 <a id="method-capi_1b35f3dee35d54f1"></a>
 ## `drmp3_seek_to_pcm_frame`
@@ -776,7 +812,7 @@ Source: [dr_mp3.h:499](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMP3` | `@drmp3` | — |
+| `pMP3` | `@drmp3` | MP3 audio decoder and its current stream state. † |
 | `frameIndex` | `drmp3_uint64` | — |
 
 **LMX result type:** `drmp3_bool32`.
@@ -801,6 +837,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_mp3.h:506](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L506) · [dr_mp3.h:511](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L511)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_seek_to_pcm_frame](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L511)
+
 
 <a id="method-capi_a101fa4df106c49e"></a>
 ## `drmp3_uninit`
@@ -809,7 +847,7 @@ Source: [dr_mp3.h:506](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMP3` | `@drmp3` | — |
+| `pMP3` | `@drmp3` | MP3 audio decoder and its current stream state. † |
 
 ```c
 DRMP3_API void drmp3_uninit ( drmp3 * pMP3 )
@@ -828,6 +866,8 @@ audio\dr_mp3\drmp3_uninit(input_pMP3)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [dr_mp3.h:487](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L487) · [dr_mp3.h:490](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L490)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_uninit](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L490)
 
 
 <a id="method-capi_9d5683221e476793"></a>
@@ -859,6 +899,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_mp3.h:238](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L238) · [dr_mp3.h:241](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L241)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_version](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L241)
+
 
 <a id="method-capi_03e76879a2152b91"></a>
 ## `drmp3_version_string`
@@ -886,6 +928,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [dr_mp3.h:242](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L242)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_version_string](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L242)
 
 
 <a id="method-capi_decf731eafcbadf0"></a>
@@ -921,6 +965,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_mp3.h:308](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L308) · [dr_mp3.h:309](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L309)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3dec_decode_frame](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L309)
+
 
 <a id="method-capi_bca8f284b0f812cd"></a>
 ## `drmp3dec_f32_to_s16`
@@ -951,6 +997,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_mp3.h:311](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L311) · [dr_mp3.h:312](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L312)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3dec_f32_to_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L312)
+
 
 <a id="method-capi_bd4b77ae672c761d"></a>
 ## `drmp3dec_init`
@@ -978,3 +1026,5 @@ audio\dr_mp3\drmp3dec_init(input_dec)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [dr_mp3.h:305](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L305) · [dr_mp3.h:306](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L306)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3dec_init](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L306)

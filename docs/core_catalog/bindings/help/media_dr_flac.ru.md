@@ -6,6 +6,8 @@
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
+† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+
 <a id="method-capi_fd74c21c47a41fe2"></a>
 ## `drflac_close`
 
@@ -50,6 +52,8 @@ audio\dr_flac\drflac_close(input_pFlac)
 
 Источник: [dr_flac.h:877](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L877) · [dr_flac.h:903](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L903) · [dr_flac.h:883](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L883)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: FLAC](https://ru.wikipedia.org/wiki/FLAC) · [Репозиторий: dr_flac: drflac_close](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L903)
+
 
 <a id="method-capi_b8ac4e94f7c1f22e"></a>
 ## `drflac_free`
@@ -81,6 +85,8 @@ audio\dr_flac\drflac_free(input_p input_pAllocationCallbacks)
 
 Источник: [dr_flac.h:1201](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1201) · [dr_flac.h:1206](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1206)
 
+**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: FLAC](https://ru.wikipedia.org/wiki/FLAC) · [Репозиторий: dr_flac: drflac_free](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1206)
+
 
 <a id="method-capi_9a30ab5a82f773fb"></a>
 ## `drflac_init_cuesheet_track_iterator`
@@ -111,6 +117,8 @@ audio\dr_flac\drflac_init_cuesheet_track_iterator(input_pIter input_trackCount i
 
 Источник: [dr_flac.h:1255](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1255) · [dr_flac.h:1259](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1259)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: FLAC](https://ru.wikipedia.org/wiki/FLAC) · [Репозиторий: dr_flac: drflac_init_cuesheet_track_iterator](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1259)
+
 
 <a id="method-capi_af1c823c0d985232"></a>
 ## `drflac_init_vorbis_comment_iterator`
@@ -140,6 +148,8 @@ audio\dr_flac\drflac_init_vorbis_comment_iterator(input_pIter input_commentCount
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [dr_flac.h:1216](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1216) · [dr_flac.h:1220](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1220)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: FLAC](https://ru.wikipedia.org/wiki/FLAC) · [Репозиторий: dr_flac: drflac_init_vorbis_comment_iterator](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1220)
 
 
 <a id="method-capi_a992fafae4402adf"></a>
@@ -172,6 +182,8 @@ audio\dr_flac\drflac_next_cuesheet_track(input_pIter input_pCuesheetTrack)
 
 Источник: [dr_flac.h:1261](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1261) · [dr_flac.h:1262](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1262)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: FLAC](https://ru.wikipedia.org/wiki/FLAC) · [Репозиторий: dr_flac: drflac_next_cuesheet_track](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1262)
+
 
 <a id="method-capi_f8b08c531ffee621"></a>
 ## `drflac_next_vorbis_comment`
@@ -202,6 +214,8 @@ audio\dr_flac\drflac_next_vorbis_comment(input_pIter input_pCommentLengthOut)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [dr_flac.h:1222](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1222) · [dr_flac.h:1226](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1226)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: FLAC](https://ru.wikipedia.org/wiki/FLAC) · [Репозиторий: dr_flac: drflac_next_vorbis_comment](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1226)
 
 
 <a id="method-capi_e55c01161d8af916"></a>
@@ -273,6 +287,8 @@ audio\dr_flac\drflac_open(input_onRead input_onSeek input_onTell input_pUserData
 
 Источник: [dr_flac.h:710](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L710) · [dr_flac.h:761](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L761) · [dr_flac.h:716](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L716) · [dr_flac.h:719](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L719) · [dr_flac.h:722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L722) · [dr_flac.h:728](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L728) · [dr_flac.h:725](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L725)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: FLAC](https://ru.wikipedia.org/wiki/FLAC) · [Репозиторий: dr_flac: drflac_open](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L761)
+
 
 <a id="method-capi_89b4dc8f781f88b4"></a>
 ## `drflac_open_and_read_pcm_frames_f32`
@@ -284,7 +300,7 @@ audio\dr_flac\drflac_open(input_onRead input_onSeek input_onTell input_pUserData
 | `onRead` | `drflac_read_proc` | — |
 | `onSeek` | `drflac_seek_proc` | — |
 | `onTell` | `drflac_tell_proc` | — |
-| `pUserData` | `@` | — |
+| `pUserData` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 | `channels` | `@uint` | — |
 | `sampleRate` | `@uint` | — |
 | `totalPCMFrameCount` | `@drflac_uint64` | — |
@@ -310,6 +326,8 @@ audio\dr_flac\drflac_open_and_read_pcm_frames_f32(input_onRead input_onSeek inpu
 
 Источник: [dr_flac.h:1178](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1178) · [dr_flac.h:1179](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1179)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: FLAC](https://ru.wikipedia.org/wiki/FLAC) · [Репозиторий: dr_flac: drflac_open_and_read_pcm_frames_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1179)
+
 
 <a id="method-capi_1100b14cd28755b1"></a>
 ## `drflac_open_and_read_pcm_frames_s16`
@@ -321,7 +339,7 @@ audio\dr_flac\drflac_open_and_read_pcm_frames_f32(input_onRead input_onSeek inpu
 | `onRead` | `drflac_read_proc` | — |
 | `onSeek` | `drflac_seek_proc` | — |
 | `onTell` | `drflac_tell_proc` | — |
-| `pUserData` | `@` | — |
+| `pUserData` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 | `channels` | `@uint` | — |
 | `sampleRate` | `@uint` | — |
 | `totalPCMFrameCount` | `@drflac_uint64` | — |
@@ -347,6 +365,8 @@ audio\dr_flac\drflac_open_and_read_pcm_frames_s16(input_onRead input_onSeek inpu
 
 Источник: [dr_flac.h:1175](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1175) · [dr_flac.h:1176](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1176)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: FLAC](https://ru.wikipedia.org/wiki/FLAC) · [Репозиторий: dr_flac: drflac_open_and_read_pcm_frames_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1176)
+
 
 <a id="method-capi_d0eded0a34f584ee"></a>
 ## `drflac_open_and_read_pcm_frames_s32`
@@ -358,7 +378,7 @@ audio\dr_flac\drflac_open_and_read_pcm_frames_s16(input_onRead input_onSeek inpu
 | `onRead` | `drflac_read_proc` | — |
 | `onSeek` | `drflac_seek_proc` | — |
 | `onTell` | `drflac_tell_proc` | — |
-| `pUserData` | `@` | — |
+| `pUserData` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 | `channels` | `@uint` | — |
 | `sampleRate` | `@uint` | — |
 | `totalPCMFrameCount` | `@drflac_uint64` | — |
@@ -389,6 +409,8 @@ audio\dr_flac\drflac_open_and_read_pcm_frames_s32(input_onRead input_onSeek inpu
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [dr_flac.h:1161](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1161) · [dr_flac.h:1173](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1173)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: FLAC](https://ru.wikipedia.org/wiki/FLAC) · [Репозиторий: dr_flac: drflac_open_and_read_pcm_frames_s32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1173)
 
 
 <a id="method-capi_541b7bb70ab5f213"></a>
@@ -441,6 +463,8 @@ audio\dr_flac\drflac_open_file(input_pFileName input_pAllocationCallbacks)
 
 Источник: [dr_flac.h:1014](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1014) · [dr_flac.h:1049](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1049) · [dr_flac.h:1023](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L1023) · [dr_flac.h:1020](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L1020)
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: FLAC](https://ru.wikipedia.org/wiki/FLAC) · [Репозиторий: dr_flac: drflac_open_file](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1049)
+
 
 <a id="method-capi_7aaf991770aa51a3"></a>
 ## `drflac_open_file_and_read_pcm_frames_f32`
@@ -449,7 +473,7 @@ audio\dr_flac\drflac_open_file(input_pFileName input_pAllocationCallbacks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `const_char_ptr` | — |
+| `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 | `channels` | `@uint` | — |
 | `sampleRate` | `@uint` | — |
 | `totalPCMFrameCount` | `@drflac_uint64` | — |
@@ -475,6 +499,8 @@ audio\dr_flac\drflac_open_file_and_read_pcm_frames_f32(input_filename input_chan
 
 Источник: [dr_flac.h:1188](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1188) · [dr_flac.h:1189](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1189)
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: FLAC](https://ru.wikipedia.org/wiki/FLAC) · [Репозиторий: dr_flac: drflac_open_file_and_read_pcm_frames_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1189)
+
 
 <a id="method-capi_154eaa19d93be1fa"></a>
 ## `drflac_open_file_and_read_pcm_frames_s16`
@@ -483,7 +509,7 @@ audio\dr_flac\drflac_open_file_and_read_pcm_frames_f32(input_filename input_chan
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `const_char_ptr` | — |
+| `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 | `channels` | `@uint` | — |
 | `sampleRate` | `@uint` | — |
 | `totalPCMFrameCount` | `@drflac_uint64` | — |
@@ -509,6 +535,8 @@ audio\dr_flac\drflac_open_file_and_read_pcm_frames_s16(input_filename input_chan
 
 Источник: [dr_flac.h:1185](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1185) · [dr_flac.h:1186](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1186)
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: FLAC](https://ru.wikipedia.org/wiki/FLAC) · [Репозиторий: dr_flac: drflac_open_file_and_read_pcm_frames_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1186)
+
 
 <a id="method-capi_494f31faa603ddb6"></a>
 ## `drflac_open_file_and_read_pcm_frames_s32`
@@ -517,7 +545,7 @@ audio\dr_flac\drflac_open_file_and_read_pcm_frames_s16(input_filename input_chan
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `const_char_ptr` | — |
+| `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 | `channels` | `@uint` | — |
 | `sampleRate` | `@uint` | — |
 | `totalPCMFrameCount` | `@drflac_uint64` | — |
@@ -542,6 +570,8 @@ audio\dr_flac\drflac_open_file_and_read_pcm_frames_s32(input_filename input_chan
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [dr_flac.h:1182](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1182) · [dr_flac.h:1183](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1183)
+
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: FLAC](https://ru.wikipedia.org/wiki/FLAC) · [Репозиторий: dr_flac: drflac_open_file_and_read_pcm_frames_s32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1183)
 
 
 <a id="method-capi_346e0280b5c335c6"></a>
@@ -573,6 +603,8 @@ audio\dr_flac\drflac_open_file_w(input_pFileName input_pAllocationCallbacks)
 Источник: [dr_flac.h:1050](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1050)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: FLAC](https://ru.wikipedia.org/wiki/FLAC) · [Репозиторий: dr_flac: drflac_open_file_w](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1050)
 
 
 <a id="method-capi_c8ef8cb4e9b58217"></a>
@@ -630,6 +662,8 @@ audio\dr_flac\drflac_open_file_with_metadata(input_pFileName input_onMeta input_
 
 Источник: [dr_flac.h:1052](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1052) · [dr_flac.h:1085](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1085) · [dr_flac.h:1064](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L1064) · [dr_flac.h:1061](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L1061) · [dr_flac.h:1058](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L1058) · [dr_flac.h:1067](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L1067)
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: FLAC](https://ru.wikipedia.org/wiki/FLAC) · [Репозиторий: dr_flac: drflac_open_file_with_metadata](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1085)
+
 
 <a id="method-capi_a1f14027539b1d43"></a>
 ## `drflac_open_file_with_metadata_w`
@@ -640,7 +674,7 @@ audio\dr_flac\drflac_open_file_with_metadata(input_pFileName input_onMeta input_
 |---|---|---|
 | `pFileName` | `const_wchar_t_ptr` | — |
 | `onMeta` | `drflac_meta_proc` | — |
-| `pUserData` | `@` | — |
+| `pUserData` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 | `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | — |
 
 **Тип результата LMX:** `@drflac`.
@@ -661,7 +695,7 @@ audio\dr_flac\drflac_open_file_with_metadata_w(input_pFileName input_onMeta inpu
 
 Источник: [dr_flac.h:1086](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1086)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: FLAC](https://ru.wikipedia.org/wiki/FLAC) · [Репозиторий: dr_flac: drflac_open_file_with_metadata_w](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1086)
 
 
 <a id="method-capi_69054cdaa7adc713"></a>
@@ -715,6 +749,8 @@ audio\dr_flac\drflac_open_memory(input_pData input_dataSize input_pAllocationCal
 
 Источник: [dr_flac.h:1089](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1089) · [dr_flac.h:1120](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1120) · [dr_flac.h:1098](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L1098) · [dr_flac.h:1101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L1101) · [dr_flac.h:1095](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L1095)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: FLAC](https://ru.wikipedia.org/wiki/FLAC) · [Репозиторий: dr_flac: drflac_open_memory](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1120)
+
 
 <a id="method-capi_0aaa806ba95cd1a4"></a>
 ## `drflac_open_memory_and_read_pcm_frames_f32`
@@ -724,7 +760,7 @@ audio\dr_flac\drflac_open_memory(input_pData input_dataSize input_pAllocationCal
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `data` | `const_void_ptr` | — |
-| `dataSize` | `size_t` | — |
+| `dataSize` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
 | `channels` | `@uint` | — |
 | `sampleRate` | `@uint` | — |
 | `totalPCMFrameCount` | `@drflac_uint64` | — |
@@ -750,6 +786,8 @@ audio\dr_flac\drflac_open_memory_and_read_pcm_frames_f32(input_data input_dataSi
 
 Источник: [dr_flac.h:1198](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1198) · [dr_flac.h:1199](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1199)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: FLAC](https://ru.wikipedia.org/wiki/FLAC) · [Репозиторий: dr_flac: drflac_open_memory_and_read_pcm_frames_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1199)
+
 
 <a id="method-capi_379b9e7fbd87a999"></a>
 ## `drflac_open_memory_and_read_pcm_frames_s16`
@@ -759,7 +797,7 @@ audio\dr_flac\drflac_open_memory_and_read_pcm_frames_f32(input_data input_dataSi
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `data` | `const_void_ptr` | — |
-| `dataSize` | `size_t` | — |
+| `dataSize` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
 | `channels` | `@uint` | — |
 | `sampleRate` | `@uint` | — |
 | `totalPCMFrameCount` | `@drflac_uint64` | — |
@@ -785,6 +823,8 @@ audio\dr_flac\drflac_open_memory_and_read_pcm_frames_s16(input_data input_dataSi
 
 Источник: [dr_flac.h:1195](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1195) · [dr_flac.h:1196](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1196)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: FLAC](https://ru.wikipedia.org/wiki/FLAC) · [Репозиторий: dr_flac: drflac_open_memory_and_read_pcm_frames_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1196)
+
 
 <a id="method-capi_4675971f7bda25b4"></a>
 ## `drflac_open_memory_and_read_pcm_frames_s32`
@@ -794,7 +834,7 @@ audio\dr_flac\drflac_open_memory_and_read_pcm_frames_s16(input_data input_dataSi
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `data` | `const_void_ptr` | — |
-| `dataSize` | `size_t` | — |
+| `dataSize` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
 | `channels` | `@uint` | — |
 | `sampleRate` | `@uint` | — |
 | `totalPCMFrameCount` | `@drflac_uint64` | — |
@@ -819,6 +859,8 @@ audio\dr_flac\drflac_open_memory_and_read_pcm_frames_s32(input_data input_dataSi
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [dr_flac.h:1192](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1192) · [dr_flac.h:1193](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1193)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: FLAC](https://ru.wikipedia.org/wiki/FLAC) · [Репозиторий: dr_flac: drflac_open_memory_and_read_pcm_frames_s32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1193)
 
 
 <a id="method-capi_5d7ff0d83c29226a"></a>
@@ -877,6 +919,8 @@ audio\dr_flac\drflac_open_memory_with_metadata(input_pData input_dataSize input_
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [dr_flac.h:1122](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1122) · [dr_flac.h:1155](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1155) · [dr_flac.h:1131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L1131) · [dr_flac.h:1134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L1134) · [dr_flac.h:1140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L1140) · [dr_flac.h:1128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L1128) · [dr_flac.h:1137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L1137)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: FLAC](https://ru.wikipedia.org/wiki/FLAC) · [Репозиторий: dr_flac: drflac_open_memory_with_metadata](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1155)
 
 
 <a id="method-capi_c6d3b855e5f36436"></a>
@@ -940,6 +984,8 @@ audio\dr_flac\drflac_open_relaxed(input_onRead input_onSeek input_onTell input_c
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [dr_flac.h:763](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L763) · [dr_flac.h:805](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L805) · [dr_flac.h:778](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L778) · [dr_flac.h:769](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L769) · [dr_flac.h:772](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L772) · [dr_flac.h:775](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L775) · [dr_flac.h:784](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L784) · [dr_flac.h:781](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L781)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: FLAC](https://ru.wikipedia.org/wiki/FLAC) · [Репозиторий: dr_flac: drflac_open_relaxed](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L805)
 
 
 <a id="method-capi_9705b14678078375"></a>
@@ -1016,6 +1062,8 @@ audio\dr_flac\drflac_open_with_metadata(input_onRead input_onSeek input_onTell i
 
 Источник: [dr_flac.h:807](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L807) · [dr_flac.h:865](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L865) · [dr_flac.h:822](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L822) · [dr_flac.h:813](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L813) · [dr_flac.h:816](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L816) · [dr_flac.h:819](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L819) · [dr_flac.h:828](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L828) · [dr_flac.h:825](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L825)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: FLAC](https://ru.wikipedia.org/wiki/FLAC) · [Репозиторий: dr_flac: drflac_open_with_metadata](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L865)
+
 
 <a id="method-capi_5c14b0e462217f26"></a>
 ## `drflac_open_with_metadata_relaxed`
@@ -1029,7 +1077,7 @@ audio\dr_flac\drflac_open_with_metadata(input_onRead input_onSeek input_onTell i
 | `onTell` | `drflac_tell_proc` | — |
 | `onMeta` | `drflac_meta_proc` | — |
 | `container` | `drflac_container` | — |
-| `pUserData` | `@` | — |
+| `pUserData` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 | `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | — |
 
 **Тип результата LMX:** `@drflac`.
@@ -1055,6 +1103,8 @@ audio\dr_flac\drflac_open_with_metadata_relaxed(input_onRead input_onSeek input_
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [dr_flac.h:867](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L867) · [dr_flac.h:875](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L875)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: FLAC](https://ru.wikipedia.org/wiki/FLAC) · [Репозиторий: dr_flac: drflac_open_with_metadata_relaxed](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L875)
 
 
 <a id="method-capi_3be7058dbe806c2e"></a>
@@ -1105,6 +1155,8 @@ audio\dr_flac\drflac_read_pcm_frames_f32(input_pFlac input_framesToRead input_pB
 
 Источник: [dr_flac.h:963](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L963) · [dr_flac.h:990](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L990) · [dr_flac.h:972](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L972) · [dr_flac.h:975](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L975) · [dr_flac.h:969](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L969)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: FLAC](https://ru.wikipedia.org/wiki/FLAC) · [Репозиторий: dr_flac: drflac_read_pcm_frames_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L990)
+
 
 <a id="method-capi_155ab251e562252f"></a>
 ## `drflac_read_pcm_frames_s16`
@@ -1154,6 +1206,8 @@ audio\dr_flac\drflac_read_pcm_frames_s16(input_pFlac input_framesToRead input_pB
 
 Источник: [dr_flac.h:934](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L934) · [dr_flac.h:961](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L961) · [dr_flac.h:943](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L943) · [dr_flac.h:946](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L946) · [dr_flac.h:940](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L940)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: FLAC](https://ru.wikipedia.org/wiki/FLAC) · [Репозиторий: dr_flac: drflac_read_pcm_frames_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L961)
+
 
 <a id="method-capi_693467a90ba19824"></a>
 ## `drflac_read_pcm_frames_s32`
@@ -1201,6 +1255,8 @@ audio\dr_flac\drflac_read_pcm_frames_s32(input_pFlac input_framesToRead input_pB
 
 Источник: [dr_flac.h:906](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L906) · [dr_flac.h:931](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L931) · [dr_flac.h:915](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L915) · [dr_flac.h:918](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L918) · [dr_flac.h:912](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L912)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: FLAC](https://ru.wikipedia.org/wiki/FLAC) · [Репозиторий: dr_flac: drflac_read_pcm_frames_s32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L931)
+
 
 <a id="method-capi_f08afdc52770e901"></a>
 ## `drflac_seek_to_pcm_frame`
@@ -1242,6 +1298,8 @@ audio\dr_flac\drflac_seek_to_pcm_frame(input_pFlac input_pcmFrameIndex)
 
 Источник: [dr_flac.h:992](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L992) · [dr_flac.h:1009](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1009) · [dr_flac.h:998](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L998) · [dr_flac.h:1001](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L1001)
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: FLAC](https://ru.wikipedia.org/wiki/FLAC) · [Репозиторий: dr_flac: drflac_seek_to_pcm_frame](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1009)
+
 
 <a id="method-capi_6c7fa1baa53efea3"></a>
 ## `drflac_version`
@@ -1272,6 +1330,8 @@ audio\dr_flac\drflac_version(input_pMajor input_pMinor input_pRevision)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: FLAC](https://ru.wikipedia.org/wiki/FLAC) · [Репозиторий: dr_flac: drflac_version](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L215)
+
 
 <a id="method-capi_c0e6c38a3e9ff2aa"></a>
 ## `drflac_version_string`
@@ -1299,3 +1359,5 @@ audio\dr_flac\drflac_version_string()
 Источник: [dr_flac.h:216](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L216)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: FLAC](https://ru.wikipedia.org/wiki/FLAC) · [Репозиторий: dr_flac: drflac_version_string](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L216)

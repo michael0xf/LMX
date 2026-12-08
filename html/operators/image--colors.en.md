@@ -63,6 +63,8 @@ Red:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7dda4db35d658cee).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_CreatePalette](https://wiki.libsdl.org/SDL3/SDL_CreatePalette) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\CreateSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L76422)
 
   Create a palette and associate it with a surface.
@@ -83,6 +85,8 @@ Red:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d04bb859fa5eb67b).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_CreateSurfacePalette](https://wiki.libsdl.org/SDL3/SDL_CreateSurfacePalette) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\DestroyPalette`](../../docs/core_catalog/bindings/image.lm2#L76331)
 
   Free a palette created with SDL_CreatePalette().
@@ -98,6 +102,8 @@ Red:
   Source: [SDL_pixels.h:1283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pixels.h#L1283) · [SDL_pixels.h:1295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pixels.h#L1295)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4959884ef39a8f6f).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_DestroyPalette](https://wiki.libsdl.org/SDL3/SDL_DestroyPalette) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`image\GetSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L76429)
 
@@ -118,6 +124,8 @@ Red:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6b04dc56627df119).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetSurfacePalette](https://wiki.libsdl.org/SDL3/SDL_GetSurfacePalette) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\SetPaletteColors`](../../docs/core_catalog/bindings/image.lm2#L75405)
 
   Set a range of colors in a palette.
@@ -136,6 +144,8 @@ Red:
   Source: [SDL_pixels.h:1266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pixels.h#L1266) · [SDL_pixels.h:1281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pixels.h#L1281)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dc593b0ce3b0ddad).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetPaletteColors](https://wiki.libsdl.org/SDL3/SDL_SetPaletteColors) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`image\SetSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L75823)
 
@@ -156,6 +166,8 @@ Red:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_eaf1c6c6cb2a0346).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetSurfacePalette](https://wiki.libsdl.org/SDL3/SDL_SetSurfacePalette) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\cp_depallete_indexed_image`](../../docs/core_catalog/bindings/image.lm2#L2586)
 
   converts paletted image into a standard RGBA image call free on cp_image_t::pix when done
@@ -171,6 +183,8 @@ Red:
   Source: [cute_png.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L185) · [cute_png.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L187)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#method-capi_97f6352b0124b7f7).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: cute_png](https://github.com/RandyGaul/cute_headers)
 
 - [`image\lodepng_has_palette_alpha`](../../docs/core_catalog/bindings/image.lm2#L72839)
 
@@ -188,6 +202,8 @@ Red:
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_6e0d2b2b7b32df77).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_has_palette_alpha](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L452)
+
 - [`image\lodepng_is_palette_type`](../../docs/core_catalog/bindings/image.lm2#L72857)
 
   has it got a palette? (only colortype 3)
@@ -203,6 +219,8 @@ Red:
   Source: [lodepng.h:448](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L448) · [lodepng.h:449](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L449)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_e83b982bac299758).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_is_palette_type](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L449)
 
 - [`image\lodepng_palette_add`](../../docs/core_catalog/bindings/image.lm2#L72143)
 
@@ -220,6 +238,8 @@ Red:
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_88412c455afefd04).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_palette_add](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L436)
+
 - [`image\lodepng_palette_clear`](../../docs/core_catalog/bindings/image.lm2#L72704)
 
   **Call shape [`lodepng_palette_clear`](../../docs/core_catalog/bindings/image.lm2#L72704):**
@@ -233,6 +253,8 @@ Red:
   Source: [lodepng.h:434](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L434)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_ac0d0dc6a5142870).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_palette_clear](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L434)
 
 <a id="family-colors-layout"></a>
 ### Channels and pixel formats
@@ -265,6 +287,8 @@ Red:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_26c17346633e4a81).
 
+  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetMasksForPixelFormat](https://wiki.libsdl.org/SDL3/SDL_GetMasksForPixelFormat) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\GetPixelFormatDetails`](../../docs/core_catalog/bindings/image.lm2#L74976)
 
   Create an SDL_PixelFormatDetails structure corresponding to a pixel format.
@@ -283,6 +307,8 @@ Red:
   Source: [SDL_pixels.h:1229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pixels.h#L1229) · [SDL_pixels.h:1244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pixels.h#L1244)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e495d56dd825924f).
+
+  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetPixelFormatDetails](https://wiki.libsdl.org/SDL3/SDL_GetPixelFormatDetails) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`image\GetPixelFormatForMasks`](../../docs/core_catalog/bindings/image.lm2#L75230)
 
@@ -303,6 +329,8 @@ Red:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a43aebb44abde1e0).
 
+  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetPixelFormatForMasks](https://wiki.libsdl.org/SDL3/SDL_GetPixelFormatForMasks) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\GetPixelFormatName`](../../docs/core_catalog/bindings/image.lm2#L74964)
 
   Get the human readable name of a pixel format.
@@ -322,6 +350,8 @@ Red:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_008137ac04619b58).
 
+  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetPixelFormatName](https://wiki.libsdl.org/SDL3/SDL_GetPixelFormatName) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\lodepng_color_mode_cleanup`](../../docs/core_catalog/bindings/image.lm2#L72693)
 
   **Call shape [`lodepng_color_mode_cleanup`](../../docs/core_catalog/bindings/image.lm2#L72693):**
@@ -335,6 +365,8 @@ Red:
   Source: [lodepng.h:428](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L428)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_fc57ef08b0f98dba).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_color_mode_cleanup](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L428)
 
 - [`image\lodepng_color_mode_copy`](../../docs/core_catalog/bindings/image.lm2#L72124)
 
@@ -352,6 +384,8 @@ Red:
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_18d4416629671d8e).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_color_mode_copy](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L430)
+
 - [`image\lodepng_color_mode_init`](../../docs/core_catalog/bindings/image.lm2#L72699)
 
   init, cleanup and copy functions to use with this struct
@@ -367,6 +401,8 @@ Red:
   Source: [lodepng.h:426](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L426) · [lodepng.h:427](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L427)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_55414170957336cc).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_color_mode_init](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L427)
 
 - [`image\lodepng_color_mode_make`](../../docs/core_catalog/bindings/image.lm2#L71994)
 
@@ -384,6 +420,8 @@ Red:
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_e327dbdff60bc235).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_color_mode_make](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L432)
+
 - [`image\lodepng_get_bpp`](../../docs/core_catalog/bindings/image.lm2#L72825)
 
   get the total amount of bits per pixel, based on colortype and bitdepth in the struct
@@ -399,6 +437,8 @@ Red:
   Source: [lodepng.h:439](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L439) · [lodepng.h:440](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L440)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_40c443e47b01356f).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_get_bpp](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L440)
 
 - [`image\lodepng_get_channels`](../../docs/core_catalog/bindings/image.lm2#L72832)
 
@@ -416,6 +456,8 @@ Red:
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_37cb345e892fbf98).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_get_channels](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L443)
+
 - [`image\lodepng_get_raw_size`](../../docs/core_catalog/bindings/image.lm2#L72684)
 
   Returns the byte size of a raw image buffer with given width, height and color mode
@@ -431,6 +473,8 @@ Red:
   Source: [lodepng.h:461](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L461) · [lodepng.h:462](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L462)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_0038fb10a1c85897).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_get_raw_size](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L462)
 
 <a id="example-capi_40c443e47b01356f"></a>
 #### Call template: `image\lodepng_get_bpp`
@@ -501,6 +545,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fe149d9bb052e4a7).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_ConvertPixels](https://wiki.libsdl.org/SDL3/SDL_ConvertPixels) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\ConvertPixelsAndColorspace`](../../docs/core_catalog/bindings/image.lm2#L75281)
 
   Copy a block of pixels of one format and colorspace to another format and colorspace.
@@ -519,6 +565,8 @@ Test execution status: `NOT_RUN`.
   Source: [SDL_surface.h:1175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1175) · [SDL_surface.h:1206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1206)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a81003e6ab2cf3c9).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_ConvertPixelsAndColorspace](https://wiki.libsdl.org/SDL3/SDL_ConvertPixelsAndColorspace) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`image\ConvertSurface`](../../docs/core_catalog/bindings/image.lm2#L75462)
 
@@ -539,6 +587,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8ce4c5477724a807).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_ConvertSurface](https://wiki.libsdl.org/SDL3/SDL_ConvertSurface) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\ConvertSurfaceAndColorspace`](../../docs/core_catalog/bindings/image.lm2#L75483)
 
   Copy an existing surface to a new surface of the specified format and colorspace.
@@ -558,6 +608,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_283ca5c4b407141f).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_ConvertSurfaceAndColorspace](https://wiki.libsdl.org/SDL3/SDL_ConvertSurfaceAndColorspace) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\GetRGB`](../../docs/core_catalog/bindings/image.lm2#L75209)
 
   Get RGB values from a pixel in the specified format.
@@ -574,6 +626,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8f68912f09d1ab75).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetRGB](https://wiki.libsdl.org/SDL3/SDL_GetRGB) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\GetRGBA`](../../docs/core_catalog/bindings/image.lm2#L75189)
 
   Get RGBA values from a pixel in the specified format.
@@ -589,6 +643,8 @@ Test execution status: `NOT_RUN`.
   Source: [SDL_pixels.h:1402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pixels.h#L1402) · [SDL_pixels.h:1432](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pixels.h#L1432)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_826202c117b8e394).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetRGBA](https://wiki.libsdl.org/SDL3/SDL_GetRGBA) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`image\GetSurfaceAlphaMod`](../../docs/core_catalog/bindings/image.lm2#L75865)
 
@@ -609,6 +665,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0e652e8a40cc5f4f).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetSurfaceAlphaMod](https://wiki.libsdl.org/SDL3/SDL_GetSurfaceAlphaMod) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\MapRGB`](../../docs/core_catalog/bindings/image.lm2#L76210)
 
   Map an RGB triple to an opaque pixel value for a given pixel format.
@@ -626,6 +684,8 @@ Test execution status: `NOT_RUN`.
   Source: [SDL_pixels.c:1348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/video/SDL_pixels.c#L1348) · [SDL_pixels.h:1297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pixels.h#L1297)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4b8f5135dfe28497).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_MapRGB](https://wiki.libsdl.org/SDL3/SDL_MapRGB) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`image\MapRGBA`](../../docs/core_catalog/bindings/image.lm2#L76232)
 
@@ -645,6 +705,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6d3f241d5ad0b7d0).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_MapRGBA](https://wiki.libsdl.org/SDL3/SDL_MapRGBA) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\MapSurfaceRGB`](../../docs/core_catalog/bindings/image.lm2#L75515)
 
   Map an RGB triple to an opaque pixel value for a surface.
@@ -663,6 +725,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9e602f718773fd47).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_MapSurfaceRGB](https://wiki.libsdl.org/SDL3/SDL_MapSurfaceRGB) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\MapSurfaceRGBA`](../../docs/core_catalog/bindings/image.lm2#L75552)
 
   Map an RGBA quadruple to a pixel value for a surface.
@@ -680,6 +744,8 @@ Test execution status: `NOT_RUN`.
   Source: [SDL_surface.h:1623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1623) · [SDL_surface.h:1655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1655)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_79d8e5a08e1d55f9).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_MapSurfaceRGBA](https://wiki.libsdl.org/SDL3/SDL_MapSurfaceRGBA) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`image\PremultiplyAlpha`](../../docs/core_catalog/bindings/image.lm2#L75336)
 
@@ -700,6 +766,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b87bf489a29ced97).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_PremultiplyAlpha](https://wiki.libsdl.org/SDL3/SDL_PremultiplyAlpha) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\PremultiplySurfaceAlpha`](../../docs/core_catalog/bindings/image.lm2#L75754)
 
   Premultiply the alpha in a surface.
@@ -718,6 +786,8 @@ Test execution status: `NOT_RUN`.
   Source: [SDL_surface.h:1234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1234) · [SDL_surface.h:1250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1250)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_04f73bf5d9c2c249).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_PremultiplySurfaceAlpha](https://wiki.libsdl.org/SDL3/SDL_PremultiplySurfaceAlpha) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`image\SetSurfaceAlphaMod`](../../docs/core_catalog/bindings/image.lm2#L75497)
 
@@ -738,6 +808,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_61457c8ba6505295).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetSurfaceAlphaMod](https://wiki.libsdl.org/SDL3/SDL_SetSurfaceAlphaMod) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\SharpYuvComputeConversionMatrix`](../../docs/core_catalog/bindings/image.lm2#L70466)
 
   Fills in 'matrix' for the given YUVColorSpace.
@@ -753,6 +825,8 @@ Test execution status: `NOT_RUN`.
   Source: [sharpyuv_csp.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv_csp.h#L37) · [sharpyuv_csp.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv_csp.h#L38)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_17429466862cc877).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 - [`image\SharpYuvConvert`](../../docs/core_catalog/bindings/image.lm2#L69821)
 
@@ -770,6 +844,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_aa936809a761bd06).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 - [`image\SharpYuvConvertWithOptions`](../../docs/core_catalog/bindings/image.lm2#L69861)
 
   **Call shape [`SharpYuvConvertWithOptions`](../../docs/core_catalog/bindings/image.lm2#L69861):**
@@ -783,6 +859,8 @@ Test execution status: `NOT_RUN`.
   Source: [sharpyuv.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L168)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_a3f16b6895972261).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 - [`image\SharpYuvGetConversionMatrix`](../../docs/core_catalog/bindings/image.lm2#L68662)
 
@@ -800,6 +878,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_5306b2a0a522c21d).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 - [`image\SharpYuvGetVersion`](../../docs/core_catalog/bindings/image.lm2#L71056)
 
   Returns the library's version number, packed in hexadecimal. See SHARPYUV_VERSION.
@@ -815,6 +895,8 @@ Test execution status: `NOT_RUN`.
   Source: [sharpyuv.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L64) · [sharpyuv.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L66)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_923c374bd2f7b612).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 - [`image\SharpYuvOptionsInit`](../../docs/core_catalog/bindings/image.lm2#L70480)
 
@@ -832,6 +914,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_59aa25eea6cdbcaa).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 - [`image\SharpYuvOptionsInitInternal`](../../docs/core_catalog/bindings/image.lm2#L70495)
 
   Internal, version-checked, entry point
@@ -847,6 +931,8 @@ Test execution status: `NOT_RUN`.
   Source: [sharpyuv.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L156) · [sharpyuv.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L157)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_ec3ae1364141ef06).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 - [`image\cp_premultiply`](../../docs/core_catalog/bindings/image.lm2#L2575)
 
@@ -864,6 +950,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#method-capi_1a750512c208ee2c).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: cute_png](https://github.com/RandyGaul/cute_headers)
+
 - [`image\lodepng_can_have_alpha`](../../docs/core_catalog/bindings/image.lm2#L72819)
 
   Check if the given color info indicates the possibility of having non-opaque pixels in the PNG image. Returns true if the image can have translucent or invisible pixels (it still be opaque if it doesn't use such pixels). Returns false if the image can only have opaque pixels. In detail, it returns true only if it's a color type with alpha, or has a palette with non-opaque values, or if "key_defined" is true.
@@ -879,6 +967,8 @@ Test execution status: `NOT_RUN`.
   Source: [lodepng.h:453](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L453) · [lodepng.h:460](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L460)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_c16e3d5f567de123).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_can_have_alpha](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L460)
 
 - [`image\lodepng_convert`](../../docs/core_catalog/bindings/image.lm2#L72616)
 
@@ -896,6 +986,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_332d60c1ae3fab47).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_convert](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L807)
+
 - [`image\lodepng_is_alpha_type`](../../docs/core_catalog/bindings/image.lm2#L72845)
 
   has it got an alpha channel? (only colortype 2 or 6)
@@ -911,6 +1003,8 @@ Test execution status: `NOT_RUN`.
   Source: [lodepng.h:446](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L446) · [lodepng.h:447](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L447)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_30f6ba5737c95875).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_is_alpha_type](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L447)
 
 - [`image\stbi_convert_iphone_png_to_rgb`](../../docs/core_catalog/bindings/image.lm2#L77244)
 
@@ -928,6 +1022,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_0648a58f911d6bc7).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_convert_iphone_png_to_rgb](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L579)
+
 - [`image\stbi_convert_wchar_to_utf8`](../../docs/core_catalog/bindings/image.lm2#L78273)
 
   **Call shape [`stbi_convert_wchar_to_utf8`](../../docs/core_catalog/bindings/image.lm2#L78273):**
@@ -941,6 +1037,8 @@ Test execution status: `NOT_RUN`.
   Source: [stb_image.h:479](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L479)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_da7cb34b0f3634d0).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_convert_wchar_to_utf8](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L479)
 
 - [`image\stbi_hdr_to_ldr_gamma`](../../docs/core_catalog/bindings/image.lm2#L77216)
 
@@ -956,6 +1054,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_b1abc6016d0def3c).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_hdr_to_ldr_gamma](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L510)
+
 - [`image\stbi_ldr_to_hdr_gamma`](../../docs/core_catalog/bindings/image.lm2#L77221)
 
   **Call shape [`stbi_ldr_to_hdr_gamma`](../../docs/core_catalog/bindings/image.lm2#L77221):**
@@ -969,6 +1069,8 @@ Test execution status: `NOT_RUN`.
   Source: [stb_image.h:515](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L515)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_e788f47e5c5540ce).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_ldr_to_hdr_gamma](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L515)
 
 - [`image\stbvox_get_fragment_shader_alpha_only`](../../docs/core_catalog/bindings/image.lm2#L79502)
 
@@ -986,6 +1088,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_6e1739c7604a1c10).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 - [`image\tpng_get_rgba`](../../docs/core_catalog/bindings/image.lm2#L83306)
 
   Returns a raw data buffer containing 32-bit RGBA data buffer. Must be freed.
@@ -1002,6 +1106,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_tpng.md#method-capi_fccffc9fb2add23b).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: tpng: tpng_get_rgba](https://github.com/jcorks/tPNG/blob/6fed937e35b17fb888f9b14461a55641dac972be/tpng.h#L45)
+
 - [`image\stbi_convert_iphone_png_to_rgb_thread`](../../docs/core_catalog/bindings/image.lm2#L77249)
 
   **Call shape [`stbi_convert_iphone_png_to_rgb_thread`](../../docs/core_catalog/bindings/image.lm2#L77249):**
@@ -1015,6 +1121,8 @@ Test execution status: `NOT_RUN`.
   Source: [stb_image.h:588](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L588)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_69a41aa08169ad1b).
+
+  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_convert_iphone_png_to_rgb_thread](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L588)
 
 <a id="example-capi_fccffc9fb2add23b"></a>
 #### Call template: `image\tpng_get_rgba`
@@ -1088,6 +1196,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e5e96ff883299726).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetSurfaceColorKey](https://wiki.libsdl.org/SDL3/SDL_GetSurfaceColorKey) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\GetSurfaceColorMod`](../../docs/core_catalog/bindings/image.lm2#L75883)
 
   Get the additional color value multiplied into blit operations.
@@ -1106,6 +1216,8 @@ Test execution status: `NOT_RUN`.
   Source: [SDL_surface.h:863](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L863) · [SDL_surface.h:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L881)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6939738bc43bed99).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetSurfaceColorMod](https://wiki.libsdl.org/SDL3/SDL_GetSurfaceColorMod) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`image\GetSurfaceColorspace`](../../docs/core_catalog/bindings/image.lm2#L76367)
 
@@ -1126,6 +1238,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6c3ab4c95a4639b4).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetSurfaceColorspace](https://wiki.libsdl.org/SDL3/SDL_GetSurfaceColorspace) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\SetSurfaceColorKey`](../../docs/core_catalog/bindings/image.lm2#L75770)
 
   Set the color key (transparent pixel) in a surface.
@@ -1144,6 +1258,8 @@ Test execution status: `NOT_RUN`.
   Source: [SDL_surface.h:770](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L770) · [SDL_surface.h:795](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L795)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_083bae8c26e20b08).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetSurfaceColorKey](https://wiki.libsdl.org/SDL3/SDL_SetSurfaceColorKey) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`image\SetSurfaceColorMod`](../../docs/core_catalog/bindings/image.lm2#L75532)
 
@@ -1164,6 +1280,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e859034e21feb6a8).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetSurfaceColorMod](https://wiki.libsdl.org/SDL3/SDL_SetSurfaceColorMod) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\SetSurfaceColorspace`](../../docs/core_catalog/bindings/image.lm2#L75433)
 
   Set the colorspace used by a surface.
@@ -1183,6 +1301,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_aebb3ef3ec4d3d37).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetSurfaceColorspace](https://wiki.libsdl.org/SDL3/SDL_SetSurfaceColorspace) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\SurfaceHasColorKey`](../../docs/core_catalog/bindings/image.lm2#L76403)
 
   Returns whether the surface has a color key.
@@ -1200,6 +1320,8 @@ Test execution status: `NOT_RUN`.
   Source: [SDL_surface.h:797](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L797) · [SDL_surface.h:812](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L812)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3ca8508bb4e2012a).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SurfaceHasColorKey](https://wiki.libsdl.org/SDL3/SDL_SurfaceHasColorKey) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 <a id="family-colors-statistics"></a>
 ### Color composition and image statistics
@@ -1226,6 +1348,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_9d4781193cb53721).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_color_stats_init](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L897)
+
 - [`image\lodepng_compute_color_stats`](../../docs/core_catalog/bindings/image.lm2#L72163)
 
   Get a LodePNGColorStats of the image. The stats must already have been inited. Returns error code (e.g. alloc fail) or 0 if ok.
@@ -1241,6 +1365,8 @@ Test execution status: `NOT_RUN`.
   Source: [lodepng.h:899](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L899) · [lodepng.h:901](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L901)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_e1ee1c6a5ff07ba3).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_compute_color_stats](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L901)
 
 - [`image\njIsColor`](../../docs/core_catalog/bindings/image.lm2#L73238)
 
@@ -1258,6 +1384,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nanojpeg.md#method-capi_782971db28315e2c).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: JPEG](https://en.wikipedia.org/wiki/JPEG) · [Repository: nanojpeg](https://svn.emphy.de/nanojpeg/!svn/bc/21/trunk/nanojpeg/)
+
 - [`image\lodepng_is_greyscale_type`](../../docs/core_catalog/bindings/image.lm2#L72851)
 
   is it a grayscale type? (only colortype 0 or 4)
@@ -1273,6 +1401,8 @@ Test execution status: `NOT_RUN`.
   Source: [lodepng.h:444](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L444) · [lodepng.h:445](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L445)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_d1be6f62220fd214).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_is_greyscale_type](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L445)
 
 <a id="family-colors-blend"></a>
 ### Color blending
@@ -1318,5 +1448,7 @@ Test execution status: `NOT_RUN`.
   Source: [olive.c:527](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L527) · [olive.c:418](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L418)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_olive.md#method-capi_b8fc14b5872f4673).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Rasterisation](https://en.wikipedia.org/wiki/Rasterisation) · [Repository: olive: olivec_blend_color](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L418)
 
 [All operator groups](../operators.en.md) · [Images](image.en.md)

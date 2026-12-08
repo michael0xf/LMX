@@ -6,6 +6,8 @@
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
+† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+
 <a id="method-capi_9b483bfca972ec7c"></a>
 ## `fast_obj_destroy`
 
@@ -33,6 +35,8 @@ image\scene\fast_obj\fast_obj_destroy(input_mesh)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Obj](https://ru.wikipedia.org/wiki/Obj) · [Репозиторий: fast_obj: fast_obj_destroy](https://github.com/thisistherk/fast_obj/blob/42629f744269e004907a6fb4f16c6c7f69acc586/fast_obj.h#L177)
+
 
 <a id="method-capi_41fe1c6e5be4d9fe"></a>
 ## `fast_obj_read`
@@ -41,7 +45,7 @@ image\scene\fast_obj\fast_obj_destroy(input_mesh)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `const_char_ptr` | — |
+| `path` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 
 **Тип результата LMX:** `@fastObjMesh`.
 
@@ -61,7 +65,7 @@ image\scene\fast_obj\fast_obj_read(input_path)
 
 Источник: [fast_obj.h:175](https://github.com/thisistherk/fast_obj/blob/42629f744269e004907a6fb4f16c6c7f69acc586/fast_obj.h#L175)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Obj](https://ru.wikipedia.org/wiki/Obj) · [Репозиторий: fast_obj: fast_obj_read](https://github.com/thisistherk/fast_obj/blob/42629f744269e004907a6fb4f16c6c7f69acc586/fast_obj.h#L175)
 
 
 <a id="method-capi_5849ffce6b154bdf"></a>
@@ -71,9 +75,9 @@ image\scene\fast_obj\fast_obj_read(input_path)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `const_char_ptr` | — |
+| `path` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 | `callbacks` | `@const_fastObjCallbacks` | — |
-| `user_data` | `@` | — |
+| `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 **Тип результата LMX:** `@fastObjMesh`.
 
@@ -93,4 +97,4 @@ image\scene\fast_obj\fast_obj_read_with_callbacks(input_path input_callbacks inp
 
 Источник: [fast_obj.h:176](https://github.com/thisistherk/fast_obj/blob/42629f744269e004907a6fb4f16c6c7f69acc586/fast_obj.h#L176)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Obj](https://ru.wikipedia.org/wiki/Obj) · [Репозиторий: fast_obj: fast_obj_read_with_callbacks](https://github.com/thisistherk/fast_obj/blob/42629f744269e004907a6fb4f16c6c7f69acc586/fast_obj.h#L176)

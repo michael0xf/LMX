@@ -45,6 +45,8 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_62bdea1956fd1b3b).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+
 - [`document\matrix\Mat_VarCalloc`](../../docs/core_catalog/bindings/document.lm2#L69867)
 
   MAT variable functions
@@ -60,6 +62,8 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   Source: [mat.c:1196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L1196) · [matio.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L285)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_23f1404b2baccebe).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
 - [`document\matrix\Mat_VarCreate`](../../docs/core_catalog/bindings/document.lm2#L69290)
 
@@ -94,6 +98,8 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_0bc89ff60791ba18).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+
 - [`document\matrix\Mat_VarCreateStruct`](../../docs/core_catalog/bindings/document.lm2#L69343)
 
   Creates a structure MATLAB variable with the given name and fields
@@ -111,6 +117,8 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   Source: [matvar_struct.c:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_struct.c#L80) · [matio.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L290)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_c3526c350f5e7f2a).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
 - [`document\matrix\Mat_VarCreateStruct2`](../../docs/core_catalog/bindings/document.lm2#L69323)
 
@@ -130,6 +138,8 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_73592af256724ed5).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+
 - [`document\matrix\Mat_VarDelete`](../../docs/core_catalog/bindings/document.lm2#L69628)
 
   Deletes a variable from a file
@@ -147,6 +157,8 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   Source: [mat.c:1589](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L1589) · [matio.h:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L295)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_237f5b0c5033445d).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
 - [`document\matrix\Mat_VarDuplicate`](../../docs/core_catalog/bindings/document.lm2#L69516)
 
@@ -166,6 +178,8 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_7208cb418400d258).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+
 - [`document\matrix\Mat_VarFree`](../../docs/core_catalog/bindings/document.lm2#L70016)
 
   Frees all the allocated memory associated with the structure
@@ -181,6 +195,8 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   Source: [mat.c:1976](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L1976) · [matio.h:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L297)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_d28005bff9ff7151).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
 - [`document\matrix\Mat_VarGetCell`](../../docs/core_catalog/bindings/document.lm2#L69529)
 
@@ -200,6 +216,8 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_791506cf277c7a8a).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+
 - [`document\matrix\Mat_VarGetCells`](../../docs/core_catalog/bindings/document.lm2#L69479)
 
   Indexes a cell array
@@ -217,6 +235,8 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   Source: [matvar_cell.c:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_cell.c#L42) · [matio.h:299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L299)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_239ec5a73ac5ce57).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
 - [`document\matrix\Mat_VarGetCellsLinear`](../../docs/core_catalog/bindings/document.lm2#L69559)
 
@@ -236,6 +256,8 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_cd8ffccbfb291340).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+
 - [`document\matrix\Mat_VarGetClassName`](../../docs/core_catalog/bindings/document.lm2#L69953)
 
   Returns the MCOS class name for an opaque/object variable
@@ -253,6 +275,8 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   Source: [mat.c:2642](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2642) · [matio.h:317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L317)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_04da0cb78b52aa8b).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
 - [`document\matrix\Mat_VarGetNumberOfFields`](../../docs/core_catalog/bindings/document.lm2#L69931)
 
@@ -272,6 +296,8 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_9c415487db8ccc25).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+
 - [`document\matrix\Mat_VarGetSize`](../../docs/core_catalog/bindings/document.lm2#L69920)
 
   Calculates the size of a matlab variable in bytes
@@ -289,6 +315,8 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   Source: [mat.c:2339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2339) · [matio.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L302)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_566426dd470ad09a).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
 - [`document\matrix\Mat_VarGetStructField`](../../docs/core_catalog/bindings/document.lm2#L69598)
 
@@ -308,6 +336,8 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_7a91f8e86d57b5b4).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+
 - [`document\matrix\Mat_VarGetStructFieldByIndex`](../../docs/core_catalog/bindings/document.lm2#L69614)
 
   Finds a field of a structure by the field's index
@@ -325,6 +355,8 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   Source: [matvar_struct.c:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_struct.c#L225) · [matio.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L306)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_1d71c3566bddee65).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
 - [`document\matrix\Mat_VarGetStructFieldByName`](../../docs/core_catalog/bindings/document.lm2#L69461)
 
@@ -344,6 +376,8 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_f2d2e7cebbf0bc28).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+
 - [`document\matrix\Mat_VarGetStructFieldnames`](../../docs/core_catalog/bindings/document.lm2#L69942)
 
   Returns the fieldnames of a structure variable
@@ -361,6 +395,8 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   Source: [matvar_struct.c:205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_struct.c#L205) · [matio.h:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L305)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_3f3a7e3d35995321).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
 - [`document\matrix\Mat_VarGetStructs`](../../docs/core_catalog/bindings/document.lm2#L69499)
 
@@ -380,6 +416,8 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_33d85b3493421b06).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+
 - [`document\matrix\Mat_VarGetStructsLinear`](../../docs/core_catalog/bindings/document.lm2#L69579)
 
   Indexes a structure
@@ -398,6 +436,8 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_177def12c9bebcc3).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+
 - [`document\matrix\Mat_VarPrint`](../../docs/core_catalog/bindings/document.lm2#L69541)
 
   Prints the variable information
@@ -413,6 +453,8 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   Source: [mat.c:2473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2473) · [matio.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L316)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_e2d36f969794f612).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
 - [`document\matrix\Mat_VarRead`](../../docs/core_catalog/bindings/document.lm2#L69641)
 
@@ -433,6 +475,8 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_bf36a80a4343004e).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+
 - [`document\matrix\Mat_VarReadData`](../../docs/core_catalog/bindings/document.lm2#L69746)
 
   Reads MAT variable data from a file
@@ -450,6 +494,8 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   Source: [mat.c:2661](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2661) · [matio.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L319)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_31f6e2ce10ae92fc).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
 - [`document\matrix\Mat_VarReadDataAll`](../../docs/core_catalog/bindings/document.lm2#L69688)
 
@@ -469,6 +515,8 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_f90828da1c2361cb).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+
 - [`document\matrix\Mat_VarReadDataLinear`](../../docs/core_catalog/bindings/document.lm2#L69768)
 
   Reads a subset of a MAT variable using a 1-D indexing
@@ -486,6 +534,8 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   Source: [mat.c:2739](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2739) · [matio.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L322)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_9873043966bb4106).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
 - [`document\matrix\Mat_VarReadInfo`](../../docs/core_catalog/bindings/document.lm2#L69649)
 
@@ -506,6 +556,8 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_b00ed6a7aa741087).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+
 - [`document\matrix\Mat_VarReadNext`](../../docs/core_catalog/bindings/document.lm2#L69998)
 
   Reads the next variable in a MAT file
@@ -524,6 +576,8 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   Source: [mat.c:2980](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2980) · [matio.h:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L325)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_220bffe162dc5319).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
 - [`document\matrix\Mat_VarReadNextInfo`](../../docs/core_catalog/bindings/document.lm2#L70005)
 
@@ -544,6 +598,8 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_a07a016d3b1b45d7).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+
 - [`document\matrix\Mat_VarReadNextInfoPredicate`](../../docs/core_catalog/bindings/document.lm2#L69665)
 
   Reads the information of the next variable in a filtered MAT file
@@ -562,6 +618,8 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   Source: [mat.c:2811](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2811) · [matio.h:328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L328)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_ffb737e24610a0ad).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
 - [`document\matrix\Mat_VarReadNextPredicate`](../../docs/core_catalog/bindings/document.lm2#L69674)
 
@@ -582,6 +640,8 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_66feeedd1079788b).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+
 - [`document\matrix\Mat_VarSetCell`](../../docs/core_catalog/bindings/document.lm2#L69830)
 
   Sets the element of the cell array at the specific index
@@ -601,6 +661,8 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_0af762344c187dc4).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+
 - [`document\matrix\Mat_VarSetStructFieldByIndex`](../../docs/core_catalog/bindings/document.lm2#L69848)
 
   Sets the structure field to the given variable
@@ -618,6 +680,8 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   Source: [matvar_struct.c:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_struct.c#L556) · [matio.h:331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L331)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_2316a516b93fd30b).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
 - [`document\matrix\Mat_VarSetStructFieldByName`](../../docs/core_catalog/bindings/document.lm2#L69814)
 
@@ -637,6 +701,8 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_910c71733fbca6f6).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+
 - [`document\matrix\Mat_VarWrite`](../../docs/core_catalog/bindings/document.lm2#L69705)
 
   Writes the given MAT variable to a MAT file
@@ -654,6 +720,8 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   Source: [mat.c:3088](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L3088) · [matio.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L335)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_a687c0f2eaeb2bc7).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
 - [`document\matrix\Mat_VarWriteAppend`](../../docs/core_catalog/bindings/document.lm2#L69724)
 
@@ -673,6 +741,8 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_f8f3ed7c2c0ac8c4).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+
 - [`document\matrix\Mat_VarWriteData`](../../docs/core_catalog/bindings/document.lm2#L69445)
 
   Writes the given data to the MAT variable
@@ -691,6 +761,8 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_dc8135c294f75046).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+
 - [`document\matrix\Mat_VarWriteInfo`](../../docs/core_catalog/bindings/document.lm2#L69423)
 
   Writes the given MAT variable to a MAT file
@@ -708,6 +780,8 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   Source: [mat.c:3041](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L3041) · [matio.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L338)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_8fe1b55b76e3e58b).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
 <a id="purpose-files"></a>
 ## Files and options
@@ -739,6 +813,8 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_4b7870784a51d670).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+
 - [`document\matrix\Mat_CalcSingleSubscript2`](../../docs/core_catalog/bindings/document.lm2#L69393)
 
   Calculate a single subscript from a set of subscript values
@@ -756,6 +832,8 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   Source: [mat.c:2211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2211) · [matio.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L344)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_1bb3065c6ee5943c).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
 - [`document\matrix\Mat_CalcSubscripts`](../../docs/core_catalog/bindings/document.lm2#L69375)
 
@@ -775,6 +853,8 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_8495062b4e612b53).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+
 - [`document\matrix\Mat_CalcSubscripts2`](../../docs/core_catalog/bindings/document.lm2#L69409)
 
   Calculate a set of subscript values from a single(linear) subscript
@@ -793,6 +873,8 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_08e99f1257bce819).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+
 - [`document\matrix\Mat_Close`](../../docs/core_catalog/bindings/document.lm2#L69980)
 
   Closes an open Matlab MAT file
@@ -810,6 +892,8 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   Source: [mat.c:919](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L919) · [matio.h:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L276)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_970060d7a2afaa63).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
 - [`document\matrix\Mat_CreateVer`](../../docs/core_catalog/bindings/document.lm2#L69261)
 
@@ -830,6 +914,8 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_892d5a89fbe4c2b6).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+
 - [`document\matrix\Mat_Critical`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_764572380f522dcf)
 
   **Call form `Mat_Critical`:** variadic arguments require a finite typed specialization
@@ -837,6 +923,8 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   Source: [matio.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L257) · [io.c:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/io.c#L377)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_764572380f522dcf).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
 - [`document\matrix\Mat_DebugMessage`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_92577a2fdaafba24)
 
@@ -846,6 +934,8 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_92577a2fdaafba24).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+
 - [`document\matrix\Mat_Error`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_726c9349a840d28c)
 
   **Call form `Mat_Error`:** variadic arguments require a finite typed specialization
@@ -853,6 +943,8 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   Source: [matio.h:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L258) · [io.c:394](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/io.c#L394)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_726c9349a840d28c).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
 - [`document\matrix\Mat_GetDir`](../../docs/core_catalog/bindings/document.lm2#L69782)
 
@@ -872,6 +964,8 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_7aace6b0c4141e69).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+
 - [`document\matrix\Mat_GetFileAccessMode`](../../docs/core_catalog/bindings/document.lm2#L69879)
 
   Gets the file access mode of the given MAT file
@@ -889,6 +983,8 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   Source: [mat.c:973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L973) · [matio.h:278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L278)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_628668d4fc2e7f43).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
 - [`document\matrix\Mat_GetFilename`](../../docs/core_catalog/bindings/document.lm2#L69901)
 
@@ -908,6 +1004,8 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_c40510c58bb2f1c4).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+
 - [`document\matrix\Mat_GetHeader`](../../docs/core_catalog/bindings/document.lm2#L69908)
 
   Gets the header for the given MAT file
@@ -926,6 +1024,8 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_5e27162d17a3dbe7).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+
 - [`document\matrix\Mat_GetLibraryVersion`](../../docs/core_catalog/bindings/document.lm2#L69968)
 
   Library function
@@ -941,6 +1041,8 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   Source: [mat.c:649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L649) · [matio.h:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L251)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_6e2028f0726b0831).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
 - [`document\matrix\Mat_GetVersion`](../../docs/core_catalog/bindings/document.lm2#L69890)
 
@@ -959,6 +1061,8 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   Source: [mat.c:1021](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L1021) · [matio.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L281)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_dac68f6e93d5db8a).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
 - [`document\matrix\Mat_Help`](../../docs/core_catalog/bindings/document.lm2#L69094)
 
@@ -985,6 +1089,8 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_14a09d69a1866858).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+
 - [`document\matrix\Mat_LogClose`](../../docs/core_catalog/bindings/document.lm2#L69858)
 
   Closes the logging system
@@ -1000,6 +1106,8 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   Source: [io.c:428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/io.c#L428) · [matio.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L262)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_145845907154d34d).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
 - [`document\matrix\Mat_LogInit`](../../docs/core_catalog/bindings/document.lm2#L69083)
 
@@ -1019,6 +1127,8 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_d8c13f6aae912530).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+
 - [`document\matrix\Mat_LogInitFunc`](../../docs/core_catalog/bindings/document.lm2#L69244)
 
   Initializes the logging system
@@ -1037,6 +1147,8 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_ccef6c225b427574).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+
 - [`document\matrix\Mat_Message`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_34106572540ce0cb)
 
   **Call form `Mat_Message`:** variadic arguments require a finite typed specialization
@@ -1044,6 +1156,8 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   Source: [matio.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L265) · [io.c:304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/io.c#L304)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_34106572540ce0cb).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
 - [`document\matrix\Mat_Open`](../../docs/core_catalog/bindings/document.lm2#L69305)
 
@@ -1064,6 +1178,8 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_a87a9710926dc74f).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+
 - [`document\matrix\Mat_Rewind`](../../docs/core_catalog/bindings/document.lm2#L69987)
 
   Rewinds a Matlab MAT file to the first variable
@@ -1082,6 +1198,8 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_e4a0fd5db1f648b0).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+
 - [`document\matrix\Mat_SetDebug`](../../docs/core_catalog/bindings/document.lm2#L69188)
 
   Set debug parameter
@@ -1098,6 +1216,8 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_455163f1ae540e99).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+
 - [`document\matrix\Mat_SetVerbose`](../../docs/core_catalog/bindings/document.lm2#L69200)
 
   io.c
@@ -1113,6 +1233,8 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   Source: [io.c:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/io.c#L268) · [matio.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L254)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_a48212b0db5c35bb).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
 - [`document\matrix\Mat_SizeOf`](../../docs/core_catalog/bindings/document.lm2#L69166)
 
@@ -1132,6 +1254,8 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_3ded817195ca9354).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+
 - [`document\matrix\Mat_SizeOfClass`](../../docs/core_catalog/bindings/document.lm2#L69178)
 
   Returns the size of a Matlab Class
@@ -1150,6 +1274,8 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_27196d4aa267f7d1).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+
 - [`document\matrix\Mat_VerbMessage`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_48e5e6df4d812756)
 
   **Call form `Mat_VerbMessage`:** variadic arguments require a finite typed specialization
@@ -1158,6 +1284,8 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_48e5e6df4d812756).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+
 - [`document\matrix\Mat_Warning`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_73704d8df1bc3a3e)
 
   **Call form `Mat_Warning`:** variadic arguments require a finite typed specialization
@@ -1165,6 +1293,8 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   Source: [matio.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L268) · [io.c:487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/io.c#L487)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_73704d8df1bc3a3e).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
 <a id="example-capi_4b7870784a51d670"></a>
 ### Call template: `document\matrix\Mat_CalcSingleSubscript`

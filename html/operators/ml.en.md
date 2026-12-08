@@ -87,6 +87,8 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_53abb74e81bf1a55).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\genann_copy`](../../docs/core_catalog/bindings/ml.lm2#L442)
 
   Returns a new copy of ann.
@@ -102,6 +104,8 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
   Source: [genann.h:82](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L82) · [genann.h:83](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L83)
 
   [Full method reference](../../docs/core_catalog/bindings/help/genann_genann.md#method-capi_2abeb2ab6b304ac7).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: genann: genann_copy](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L83)
 
 - [`ml\genann_init`](../../docs/core_catalog/bindings/ml.lm2#L312)
 
@@ -119,6 +123,8 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
   [Full method reference](../../docs/core_catalog/bindings/help/genann_genann.md#method-capi_43af6dcbdac5233e).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: genann: genann_init](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L74)
+
 - [`ml\hwc2chw_q7`](../../docs/core_catalog/bindings/ml.lm2#L4563)
 
   deprecated.
@@ -135,6 +141,8 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_2509e8fcef52db6d).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\kann_clone`](../../docs/core_catalog/bindings/ml.lm2#L1389)
 
   **Call shape [`kann_clone`](../../docs/core_catalog/bindings/ml.lm2#L1389):**
@@ -148,6 +156,8 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
   Source: [kann.h:95](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L95)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_8fb2804d47c5dcac).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_clone](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L95)
 
 - [`ml\kann_copy_mt`](../../docs/core_catalog/bindings/ml.lm2#L1429)
 
@@ -164,6 +174,8 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
   Source: [kann.h:139](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L139) · [kann.h:149](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L149)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_82c432d9de452161).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_copy_mt](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L149)
 
 - [`ml\kann_feed_bind`](../../docs/core_catalog/bindings/ml.lm2#L1530)
 
@@ -183,6 +195,8 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_643c4425eaf59884).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_feed_bind](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L122)
+
 - [`ml\kann_new`](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_bc4f64cd69969f61)
 
   Generate a network from a computational graph
@@ -194,6 +208,8 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
   Source: [kann.h:69](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L69) · [kann.h:82](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L82)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_bc4f64cd69969f61).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_new](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L82)
 
 - [`ml\kann_new_bias`](../../docs/core_catalog/bindings/ml.lm2#L565)
 
@@ -209,15 +225,19 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_7c10c6d99eb153dc).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_new_bias](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L221)
+
 - [`ml\kann_new_leaf`](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_8698b6649c673b7d)
 
   flag can be KAD_CONST or KAD_VAR
 
   **Call form `kann_new_leaf`:** variadic arguments require a finite typed specialization
 
-  Source: [kann.h:218](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L218) · [kann.h:218](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L218)
+  Source: [kann.h:218](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L218)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_8698b6649c673b7d).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_new_leaf](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L218)
 
 - [`ml\kann_new_leaf2`](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_bd684aa8ac206336)
 
@@ -226,6 +246,8 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
   Source: [kann.h:225](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L225)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_bd684aa8ac206336).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_new_leaf2](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L225)
 
 - [`ml\kann_new_scalar`](../../docs/core_catalog/bindings/ml.lm2#L1542)
 
@@ -241,6 +263,8 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_2d3c75130d9276bc).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_new_scalar](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L219)
+
 - [`ml\kann_new_weight`](../../docs/core_catalog/bindings/ml.lm2#L556)
 
   **Call shape [`kann_new_weight`](../../docs/core_catalog/bindings/ml.lm2#L556):**
@@ -254,6 +278,8 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
   Source: [kann.h:220](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L220)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_14cc94c50803edbc).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_new_weight](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L220)
 
 - [`ml\new_tensor`](../../docs/core_catalog/bindings/ml.lm2#L4591)
 
@@ -271,6 +297,8 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_a64702b7b31e4b9e).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\nnom_mem`](../../docs/core_catalog/bindings/ml.lm2#L7299)
 
   memory (malloc + memeset 0)
@@ -286,6 +314,8 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
   Source: [nnom.h:384](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L384) · [nnom.h:385](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L385)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_3074294852097c20).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: nnom_mem](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L385)
 
 - [`ml\nnom_mem_stat`](../../docs/core_catalog/bindings/ml.lm2#L6466)
 
@@ -303,6 +333,8 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_efba9a4bb5a511cf).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: nnom_mem_stat](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L388)
+
 - [`ml\tensor_chw2hwc_q7`](../../docs/core_catalog/bindings/ml.lm2#L7211)
 
   change format from CHW to HWC the shape of the data, input data, output data
@@ -318,6 +350,8 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
   Source: [nnom_tensor.c:181](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom_tensor.c#L181) · [nnom_tensor.h:42](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_tensor.h#L42)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_ab0516d24f265c71).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 - [`ml\tensor_cpy_attr`](../../docs/core_catalog/bindings/ml.lm2#L7200)
 
@@ -335,6 +369,8 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_b0639746a6f726cf).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\tensor_get_num_channel`](../../docs/core_catalog/bindings/ml.lm2#L7227)
 
   **Call shape [`tensor_get_num_channel`](../../docs/core_catalog/bindings/ml.lm2#L7227):**
@@ -348,6 +384,8 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
   Source: [nnom_tensor.h:33](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_tensor.h#L33)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_fb33e38e53a95107).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 - [`ml\tensor_hwc2chw_q7`](../../docs/core_catalog/bindings/ml.lm2#L7218)
 
@@ -365,6 +403,8 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_3c3cc09a99052b75).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\tensor_set_attr`](../../docs/core_catalog/bindings/ml.lm2#L5761)
 
   set tensor by pointer for tensor with quantized type NNOM_QTYPE_PER_AXIS
@@ -380,6 +420,8 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
   Source: [nnom_tensor.c:109](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom_tensor.c#L109) · [nnom_tensor.h:30](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_tensor.h#L30)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_4038f098f9a3f9d1).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 - [`ml\tensor_set_attr_v`](../../docs/core_catalog/bindings/ml.lm2#L5740)
 
@@ -397,6 +439,8 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_de13283095be87dd).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\tensor_size`](../../docs/core_catalog/bindings/ml.lm2#L7233)
 
   tensor size
@@ -413,6 +457,8 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_5cf3220627d37216).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\tensor_size_byte`](../../docs/core_catalog/bindings/ml.lm2#L7238)
 
   **Call shape [`tensor_size_byte`](../../docs/core_catalog/bindings/ml.lm2#L7238):**
@@ -426,6 +472,8 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
   Source: [nnom_tensor.h:35](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_tensor.h#L35)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_79ed823b5f4e47dd).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 <a id="family-allocate"></a>
 ### Storage preparation and release
@@ -449,6 +497,8 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_f90f53dae7d87561).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\genann_free`](../../docs/core_catalog/bindings/ml.lm2#L425)
 
   Frees the memory used by an ann.
@@ -465,6 +515,8 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
   [Full method reference](../../docs/core_catalog/bindings/help/genann_genann.md#method-capi_beec36282fb8680b).
 
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: genann: genann_free](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L86)
+
 - [`ml\kann_data_free`](../../docs/core_catalog/bindings/ml.lm2#L1786)
 
   **Call shape [`kann_data_free`](../../docs/core_catalog/bindings/ml.lm2#L1786):**
@@ -479,6 +531,8 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_95ad82ede1496f22).
 
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_data_free](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann_extra/kann_data.h#L16)
+
 - [`ml\kann_delete`](../../docs/core_catalog/bindings/ml.lm2#L1805)
 
   delete a network generated by kann_new() or kann_layer_final()
@@ -491,9 +545,11 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [kann.h:96](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L96) · [kann.h:96](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L96)
+  Source: [kann.h:96](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L96)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_7b2e99f701e84da9).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_delete](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L96)
 
 - [`ml\kann_delete_unrolled`](../../docs/core_catalog/bindings/ml.lm2#L1811)
 
@@ -507,9 +563,11 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [kann.h:97](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L97) · [kann.h:97](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L97)
+  Source: [kann.h:97](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L97)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_60df097b606fae6b).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_delete_unrolled](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L97)
 
 - [`ml\nnom_free`](../../docs/core_catalog/bindings/ml.lm2#L6495)
 
@@ -525,6 +583,8 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_0f1704c0b0e1a48c).
 
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: nnom_free](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L337)
+
 - [`ml\nnom_malloc`](../../docs/core_catalog/bindings/ml.lm2#L7293)
 
   **Call shape [`nnom_malloc`](../../docs/core_catalog/bindings/ml.lm2#L7293):**
@@ -538,6 +598,8 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
   Source: [nnom.h:336](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L336)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_cf61a397c316f11c).
+
+  **Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: nnom_malloc](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L336)
 
 - [`ml\simple_cell_free`](../../docs/core_catalog/bindings/ml.lm2#L7179)
 
@@ -553,6 +615,8 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_b71ac992b3b2e8f9).
 
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\xtfree`](../../docs/core_catalog/bindings/ml.lm2#L7696)
 
   **Call shape [`xtfree`](../../docs/core_catalog/bindings/ml.lm2#L7696):**
@@ -566,6 +630,8 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
   Source: [Tinn.h:38](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L38)
 
   [Full method reference](../../docs/core_catalog/bindings/help/micro_mlp_tinn.md#method-capi_d55539903135f7aa).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: tinn: xtfree](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L38)
 
 <a id="family-data"></a>
 ### Data and serialization
@@ -591,6 +657,8 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
   [Full method reference](../../docs/core_catalog/bindings/help/genann_genann.md#method-capi_1065de2c0e707572).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: genann: genann_read](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L77)
+
 - [`ml\genann_write`](../../docs/core_catalog/bindings/ml.lm2#L395)
 
   Saves the ann.
@@ -607,6 +675,8 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
   [Full method reference](../../docs/core_catalog/bindings/help/genann_genann.md#method-capi_00abdf2bd40c96b0).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: genann: genann_write](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L95)
+
 - [`ml\kann_data_read`](../../docs/core_catalog/bindings/ml.lm2#L477)
 
   **Call shape [`kann_data_read`](../../docs/core_catalog/bindings/ml.lm2#L477):**
@@ -620,6 +690,8 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
   Source: [kann_data.h:15](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann_extra/kann_data.h#L15)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_415712e1bf7c85a7).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_data_read](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann_extra/kann_data.h#L15)
 
 - [`ml\kann_load`](../../docs/core_catalog/bindings/ml.lm2#L486)
 
@@ -635,6 +707,8 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_5d66343a2574c3a1).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_load](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L243)
+
 - [`ml\kann_load_fp`](../../docs/core_catalog/bindings/ml.lm2#L1594)
 
   **Call shape [`kann_load_fp`](../../docs/core_catalog/bindings/ml.lm2#L1594):**
@@ -649,6 +723,8 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_faf96c02ae22a93f).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_load_fp](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L242)
+
 - [`ml\kann_save`](../../docs/core_catalog/bindings/ml.lm2#L626)
 
   **Call shape [`kann_save`](../../docs/core_catalog/bindings/ml.lm2#L626):**
@@ -662,6 +738,8 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
   Source: [kann.h:241](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L241)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_a1e473139a105e9e).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_save](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L241)
 
 - [`ml\kann_save_fp`](../../docs/core_catalog/bindings/ml.lm2#L935)
 
@@ -679,6 +757,8 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_e91d8b60c0874fc6).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_save_fp](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L240)
+
 - [`ml\xtload`](../../docs/core_catalog/bindings/ml.lm2#L7706)
 
   **Call shape [`xtload`](../../docs/core_catalog/bindings/ml.lm2#L7706):**
@@ -693,6 +773,8 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
   [Full method reference](../../docs/core_catalog/bindings/help/micro_mlp_tinn.md#method-capi_eca9a9b4dece9642).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: tinn: xtload](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L36)
+
 - [`ml\xtsave`](../../docs/core_catalog/bindings/ml.lm2#L7731)
 
   **Call shape [`xtsave`](../../docs/core_catalog/bindings/ml.lm2#L7731):**
@@ -706,6 +788,8 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
   Source: [Tinn.h:34](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L34)
 
   [Full method reference](../../docs/core_catalog/bindings/help/micro_mlp_tinn.md#method-capi_9fbc28e9544b86e3).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: tinn: xtsave](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L34)
 
 <a id="purpose-shape"></a>
 ## Shapes and axis permutations
@@ -739,6 +823,8 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_cd38bc96115c1273).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\Cropping`](../../docs/core_catalog/bindings/ml.lm2#L6283)
 
   Cropping layer
@@ -755,6 +841,8 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_774afaf17e7441c2).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\Flatten`](../../docs/core_catalog/bindings/ml.lm2#L6432)
 
   **Call shape [`Flatten`](../../docs/core_catalog/bindings/ml.lm2#L6432):**
@@ -768,6 +856,8 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
   Source: [nnom_flatten.h:40](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_flatten.h#L40)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_51337c7719d132d8).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 - [`ml\ZeroPadding`](../../docs/core_catalog/bindings/ml.lm2#L6289)
 
@@ -785,6 +875,8 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_40274caf359f8e2e).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\concat_build`](../../docs/core_catalog/bindings/ml.lm2#L6835)
 
   method
@@ -801,6 +893,8 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_4e8eafbeb45ef2ef).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\concat_run`](../../docs/core_catalog/bindings/ml.lm2#L6840)
 
   **Call shape [`concat_run`](../../docs/core_catalog/bindings/ml.lm2#L6840):**
@@ -814,6 +908,8 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
   Source: [nnom_concat.h:44](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_concat.h#L44)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_3577cf86ce9b28dc).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 - [`ml\concat_s`](../../docs/core_catalog/bindings/ml.lm2#L6506)
 
@@ -831,6 +927,8 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_ad8643fc0145c62b).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\cropping_build`](../../docs/core_catalog/bindings/ml.lm2#L6873)
 
   method
@@ -847,6 +945,8 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_15131f2ec5ae3064).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\cropping_run`](../../docs/core_catalog/bindings/ml.lm2#L6878)
 
   **Call shape [`cropping_run`](../../docs/core_catalog/bindings/ml.lm2#L6878):**
@@ -860,6 +960,8 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
   Source: [nnom_cropping.h:38](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_cropping.h#L38)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_b65e910468dec551).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 - [`ml\cropping_s`](../../docs/core_catalog/bindings/ml.lm2#L6540)
 
@@ -877,6 +979,8 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_ab820ce61400cb08).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\flatten_build`](../../docs/core_catalog/bindings/ml.lm2#L6923)
 
   method
@@ -893,6 +997,8 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_ec8152a0fb950fe3).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\flatten_run`](../../docs/core_catalog/bindings/ml.lm2#L6928)
 
   **Call shape [`flatten_run`](../../docs/core_catalog/bindings/ml.lm2#L6928):**
@@ -906,6 +1012,8 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
   Source: [nnom_flatten.h:36](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_flatten.h#L36)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_18270a31582363bd).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 - [`ml\flatten_s`](../../docs/core_catalog/bindings/ml.lm2#L6562)
 
@@ -923,6 +1031,8 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_8fd626948dd258df).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\local_cropping_CHW_q15`](../../docs/core_catalog/bindings/ml.lm2#L4833)
 
   **Call shape [`local_cropping_CHW_q15`](../../docs/core_catalog/bindings/ml.lm2#L4833):**
@@ -936,6 +1046,8 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
   Source: [nnom_local.h:800](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L800) · [nnom_local.h:800](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L800)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_5567691e640b7c7b).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_cropping_CHW_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L800)
 
 - [`ml\local_cropping_CHW_q7`](../../docs/core_catalog/bindings/ml.lm2#L5330)
 
@@ -951,6 +1063,8 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_662a5b23e56c19ef).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_cropping_CHW_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L341)
+
 - [`ml\local_cropping_HWC_q15`](../../docs/core_catalog/bindings/ml.lm2#L4848)
 
   **Call shape [`local_cropping_HWC_q15`](../../docs/core_catalog/bindings/ml.lm2#L4848):**
@@ -964,6 +1078,8 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
   Source: [nnom_local.h:788](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L788) · [nnom_local.h:788](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L788)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_766c3d1b6c398061).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_cropping_HWC_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L788)
 
 - [`ml\local_cropping_HWC_q7`](../../docs/core_catalog/bindings/ml.lm2#L5345)
 
@@ -979,6 +1095,8 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_a69114c43f0fb0a3).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_cropping_HWC_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L329)
+
 - [`ml\local_zero_padding_CHW_q15`](../../docs/core_catalog/bindings/ml.lm2#L4863)
 
   **Call shape [`local_zero_padding_CHW_q15`](../../docs/core_catalog/bindings/ml.lm2#L4863):**
@@ -992,6 +1110,8 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
   Source: [nnom_local.h:776](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L776) · [nnom_local.h:776](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L776)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_e5f9854b4ca84c6a).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_zero_padding_CHW_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L776)
 
 - [`ml\local_zero_padding_CHW_q7`](../../docs/core_catalog/bindings/ml.lm2#L5360)
 
@@ -1007,6 +1127,8 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_4c50973bce36f336).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_zero_padding_CHW_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L317)
+
 - [`ml\local_zero_padding_HWC_q15`](../../docs/core_catalog/bindings/ml.lm2#L4878)
 
   **Call shape [`local_zero_padding_HWC_q15`](../../docs/core_catalog/bindings/ml.lm2#L4878):**
@@ -1020,6 +1142,8 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
   Source: [nnom_local.h:764](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L764) · [nnom_local.h:764](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L764)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_443afb356b10bdfc).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_zero_padding_HWC_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L764)
 
 - [`ml\local_zero_padding_HWC_q7`](../../docs/core_catalog/bindings/ml.lm2#L5375)
 
@@ -1035,6 +1159,8 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_630f6b16dab37e85).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_zero_padding_HWC_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L305)
+
 - [`ml\reshape_build`](../../docs/core_catalog/bindings/ml.lm2#L6972)
 
   **Call shape [`reshape_build`](../../docs/core_catalog/bindings/ml.lm2#L6972):**
@@ -1049,6 +1175,8 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_520f62a5e1aca955).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\reshape_free`](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_c71e432e90c94d8a)
 
   **Call form `reshape_free`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
@@ -1056,6 +1184,8 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
   Source: [nnom_reshape.h:47](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_reshape.h#L47)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_c71e432e90c94d8a).
+
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 - [`ml\reshape_run`](../../docs/core_catalog/bindings/ml.lm2#L6978)
 
@@ -1073,6 +1203,8 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_ee4259afcffc6d5c).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\reshape_s`](../../docs/core_catalog/bindings/ml.lm2#L6688)
 
   API
@@ -1088,6 +1220,8 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
   Source: [nnom_reshape.h:49](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_reshape.h#L49) · [nnom_reshape.h:50](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_reshape.h#L50)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_be97084b8b6e6f7e).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 - [`ml\zero_padding_build`](../../docs/core_catalog/bindings/ml.lm2#L7039)
 
@@ -1105,6 +1239,8 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_d461d5fe332ab85e).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\zero_padding_run`](../../docs/core_catalog/bindings/ml.lm2#L7044)
 
   **Call shape [`zero_padding_run`](../../docs/core_catalog/bindings/ml.lm2#L7044):**
@@ -1118,6 +1254,8 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
   Source: [nnom_zero_padding.h:48](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_zero_padding.h#L48)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_aef3c1c3d0d1164b).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 - [`ml\zeropadding_s`](../../docs/core_catalog/bindings/ml.lm2#L6732)
 
@@ -1134,6 +1272,8 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
   Source: [nnom_zero_padding.h:42](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_zero_padding.h#L42) · [nnom_zero_padding.h:43](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_zero_padding.h#L43)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_7f33310a0587c26f).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 <a id="family-nn-pointwise-2"></a>
 ### Element-wise operations
@@ -1159,6 +1299,8 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_5175b80c9264e0ba).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_up_sampling_q15_CHW](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L632)
+
 - [`ml\local_up_sampling_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4751)
 
   **Call shape [`local_up_sampling_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4751):**
@@ -1173,6 +1315,8 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_cf06dbd33f931166).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_up_sampling_q15_HWC](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L621)
+
 - [`ml\local_up_sampling_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L5286)
 
   **Call shape [`local_up_sampling_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L5286):**
@@ -1186,6 +1330,8 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
   Source: [nnom_local.h:172](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L172) · [nnom_local.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L172)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_b8aac59256ded00d).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_up_sampling_q7_CHW](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L172)
 
 - [`ml\local_up_sampling_q7_HWC`](../../docs/core_catalog/bindings/ml.lm2#L5301)
 
@@ -1202,6 +1348,8 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
   Source: [nnom_local.h:160](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L160) · [nnom_local.h:161](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L161)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_681bd15372495969).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_up_sampling_q7_HWC](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L161)
 
 <a id="purpose-arithmetic"></a>
 ## Elementwise and matrix calculations
@@ -1230,6 +1378,8 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_bd3ce125abd069a8).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\Mult`](../../docs/core_catalog/bindings/ml.lm2#L4313)
 
   **Call shape [`Mult`](../../docs/core_catalog/bindings/ml.lm2#L4313):**
@@ -1243,6 +1393,8 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   Source: [nnom_matrix.h:57](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_matrix.h#L57)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_74ff5ca3067b0c2e).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 - [`ml\Sub`](../../docs/core_catalog/bindings/ml.lm2#L4318)
 
@@ -1258,6 +1410,8 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_462830a70a9a29d8).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\add_run`](../../docs/core_catalog/bindings/ml.lm2#L6819)
 
   **Call shape [`add_run`](../../docs/core_catalog/bindings/ml.lm2#L6819):**
@@ -1271,6 +1425,8 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   Source: [nnom_matrix.h:47](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_matrix.h#L47)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_cd9e5d4fa18598d3).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 - [`ml\add_s`](../../docs/core_catalog/bindings/ml.lm2#L6644)
 
@@ -1288,6 +1444,8 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_198fe1634901afc1).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\io_add_aux`](../../docs/core_catalog/bindings/ml.lm2#L6796)
 
   this function is to add a new IO to current inited IO input, the targeted IO that the new IO will be added to output , the new IO
@@ -1304,6 +1462,8 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_bb2833491776c71f).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\kann_layer_layernorm`](../../docs/core_catalog/bindings/ml.lm2#L1614)
 
   **Call shape [`kann_layer_layernorm`](../../docs/core_catalog/bindings/ml.lm2#L1614):**
@@ -1318,6 +1478,8 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_51ca3601f1e5b66a).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_layer_layernorm](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L210)
+
 - [`ml\kann_layer_layernorm2`](../../docs/core_catalog/bindings/ml.lm2#L1045)
 
   **Call shape [`kann_layer_layernorm2`](../../docs/core_catalog/bindings/ml.lm2#L1045):**
@@ -1331,6 +1493,8 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   Source: [kann.h:228](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L228)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_a2070c4394c638ea).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_layer_layernorm2](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L228)
 
 - [`ml\local_1_minor_z_q15`](../../docs/core_catalog/bindings/ml.lm2#L5883)
 
@@ -1348,6 +1512,8 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_e6e93ebbba0b6e9a).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_1_minor_z_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L887)
+
 - [`ml\local_add_q15`](../../docs/core_catalog/bindings/ml.lm2#L5847)
 
   add
@@ -1363,6 +1529,8 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   Source: [nnom_local.h:873](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L873) · [nnom_local.h:874](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L874)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_35ce1457cd6db1f8).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_add_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L874)
 
 - [`ml\local_add_q7`](../../docs/core_catalog/bindings/ml.lm2#L6022)
 
@@ -1380,6 +1548,8 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_25f0f68781d0f970).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_add_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L425)
+
 - [`ml\local_dot_q15`](../../docs/core_catalog/bindings/ml.lm2#L5047)
 
   **Call shape [`local_dot_q15`](../../docs/core_catalog/bindings/ml.lm2#L5047):**
@@ -1393,6 +1563,8 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   Source: [nnom_local.h:813](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L813) · [nnom_local.h:815](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L815)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_133c764da66c1ea2).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_dot_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L813)
 
 - [`ml\local_dot_q15_opt`](../../docs/core_catalog/bindings/ml.lm2#L5057)
 
@@ -1408,6 +1580,8 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_d189fe571d39b18f).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_dot_q15_opt](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L820)
+
 - [`ml\local_dot_q7`](../../docs/core_catalog/bindings/ml.lm2#L5541)
 
   **Call shape [`local_dot_q7`](../../docs/core_catalog/bindings/ml.lm2#L5541):**
@@ -1421,6 +1595,8 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   Source: [nnom_local.h:381](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L381) · [nnom_local.h:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L383)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_e465bd1f2dd310f1).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_dot_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L381)
 
 - [`ml\local_dot_q7_opt`](../../docs/core_catalog/bindings/ml.lm2#L5553)
 
@@ -1438,6 +1614,8 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_0066e4d819140266).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_dot_q7_opt](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L374)
+
 - [`ml\local_mult_q15`](../../docs/core_catalog/bindings/ml.lm2#L5857)
 
   matrix ops q15
@@ -1453,6 +1631,8 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   Source: [nnom_local_q15.c:1480](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/backends/nnom_local_q15.c#L1480) · [nnom_local.h:871](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L871)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_ab994b9a68ea22f5).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_mult_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L871)
 
 - [`ml\local_mult_q7`](../../docs/core_catalog/bindings/ml.lm2#L6032)
 
@@ -1470,6 +1650,8 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_12671a65615b7f43).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_mult_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L422)
+
 - [`ml\local_multiple_add_q15`](../../docs/core_catalog/bindings/ml.lm2#L5779)
 
   matrix operation Q15
@@ -1485,6 +1667,8 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   Source: [nnom_local.h:852](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L852) · [nnom_local.h:853](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L853)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_c3de18ac2dffebc1).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_multiple_add_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L853)
 
 - [`ml\local_multiple_add_q7`](../../docs/core_catalog/bindings/ml.lm2#L5954)
 
@@ -1502,6 +1686,8 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_e400495a2f4b932d).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_multiple_add_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L431)
+
 - [`ml\local_multiple_mult_q15`](../../docs/core_catalog/bindings/ml.lm2#L5788)
 
   **Call shape [`local_multiple_mult_q15`](../../docs/core_catalog/bindings/ml.lm2#L5788):**
@@ -1515,6 +1701,8 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   Source: [nnom_local.h:859](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L859)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_7b41d6f7cb8a8d1a).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_multiple_mult_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L859)
 
 - [`ml\local_multiple_mult_q7`](../../docs/core_catalog/bindings/ml.lm2#L5963)
 
@@ -1530,6 +1718,8 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_26ca8bca21f5b1b0).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_multiple_mult_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L437)
+
 - [`ml\local_multiple_sub_q15`](../../docs/core_catalog/bindings/ml.lm2#L5797)
 
   **Call shape [`local_multiple_sub_q15`](../../docs/core_catalog/bindings/ml.lm2#L5797):**
@@ -1544,6 +1734,8 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_a95edd4ff8d33653).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_multiple_sub_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L865)
+
 - [`ml\local_multiple_sub_q7`](../../docs/core_catalog/bindings/ml.lm2#L5972)
 
   **Call shape [`local_multiple_sub_q7`](../../docs/core_catalog/bindings/ml.lm2#L5972):**
@@ -1557,6 +1749,8 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   Source: [nnom_local.h:443](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L443)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_5a6a737658dea3b3).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_multiple_sub_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L443)
 
 - [`ml\local_sub_q15`](../../docs/core_catalog/bindings/ml.lm2#L5867)
 
@@ -1574,6 +1768,8 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_194e08b040fb2252).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_sub_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L877)
+
 - [`ml\local_sub_q7`](../../docs/core_catalog/bindings/ml.lm2#L6042)
 
   sub
@@ -1590,6 +1786,8 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_8674fc489d694411).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_sub_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L428)
+
 - [`ml\mult_run`](../../docs/core_catalog/bindings/ml.lm2#L6962)
 
   **Call shape [`mult_run`](../../docs/core_catalog/bindings/ml.lm2#L6962):**
@@ -1604,6 +1802,8 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_a827a95ea21df106).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\mult_s`](../../docs/core_catalog/bindings/ml.lm2#L6649)
 
   **Call shape [`mult_s`](../../docs/core_catalog/bindings/ml.lm2#L6649):**
@@ -1617,6 +1817,8 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   Source: [nnom_matrix.h:54](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_matrix.h#L54)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_ed91d9abe44bc978).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 - [`ml\prediction_summary`](../../docs/core_catalog/bindings/ml.lm2#L7124)
 
@@ -1634,6 +1836,8 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_046bd9d5bc5d9112).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\sub_run`](../../docs/core_catalog/bindings/ml.lm2#L7009)
 
   **Call shape [`sub_run`](../../docs/core_catalog/bindings/ml.lm2#L7009):**
@@ -1648,6 +1852,8 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_554a1cd4c69ddf83).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\sub_s`](../../docs/core_catalog/bindings/ml.lm2#L6654)
 
   **Call shape [`sub_s`](../../docs/core_catalog/bindings/ml.lm2#L6654):**
@@ -1661,6 +1867,8 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   Source: [nnom_matrix.h:53](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_matrix.h#L53)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_a134d4333d7a7cac).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 <a id="purpose-activation"></a>
 ## Activations
@@ -1695,6 +1903,8 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_57e713cb0d2363b0).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: Activation](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L73)
+
 - [`ml\AdvReLU`](../../docs/core_catalog/bindings/ml.lm2#L4267)
 
   **Call shape [`AdvReLU`](../../docs/core_catalog/bindings/ml.lm2#L4267):**
@@ -1708,6 +1918,8 @@ An activation transforms a neuron or layer output. During training, its derivati
   Source: [nnom_activation.h:76](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L76)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_96aa3375eee406f5).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [Repository: nnom: AdvReLU](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L76)
 
 - [`ml\LeakyReLU`](../../docs/core_catalog/bindings/ml.lm2#L4285)
 
@@ -1723,6 +1935,8 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_f0c6fb462b668c3f).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [Repository: nnom: LeakyReLU](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L75)
+
 - [`ml\ReLU`](../../docs/core_catalog/bindings/ml.lm2#L6452)
 
   **Call shape [`ReLU`](../../docs/core_catalog/bindings/ml.lm2#L6452):**
@@ -1736,6 +1950,8 @@ An activation transforms a neuron or layer output. During training, its derivati
   Source: [nnom_activation.h:74](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L74)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_81822521dc0bb300).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [Repository: nnom: ReLU](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L74)
 
 - [`ml\Sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L4352)
 
@@ -1751,6 +1967,8 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_631bb4434c300d55).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: Sigmoid](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L77)
+
 - [`ml\TanH`](../../docs/core_catalog/bindings/ml.lm2#L4357)
 
   **Call shape [`TanH`](../../docs/core_catalog/bindings/ml.lm2#L4357):**
@@ -1765,6 +1983,8 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_af9166d408ecf37e).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: TanH](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L78)
+
 - [`ml\act_adv_relu`](../../docs/core_catalog/bindings/ml.lm2#L4298)
 
   **Call shape [`act_adv_relu`](../../docs/core_catalog/bindings/ml.lm2#L4298):**
@@ -1778,6 +1998,8 @@ An activation transforms a neuron or layer output. During training, its derivati
   Source: [nnom_activation.h:83](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L83)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_ffc3592989af783c).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [Repository: nnom: act_adv_relu](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L83)
 
 - [`ml\act_get_dec_bit`](../../docs/core_catalog/bindings/ml.lm2#L4576)
 
@@ -1795,6 +2017,8 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_3a6ee1d1e020d8f3).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: act_get_dec_bit](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L90)
+
 - [`ml\act_hard_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L4328)
 
   **Call shape [`act_hard_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L4328):**
@@ -1808,6 +2032,8 @@ An activation transforms a neuron or layer output. During training, its derivati
   Source: [nnom_activation.h:87](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L87)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_5779c65283fd1d8d).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: act_hard_sigmoid](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L87)
 
 - [`ml\act_hard_tanh`](../../docs/core_catalog/bindings/ml.lm2#L4333)
 
@@ -1823,6 +2049,8 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_e78f1ca0ec9f4899).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: act_hard_tanh](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L86)
+
 - [`ml\act_leaky_relu`](../../docs/core_catalog/bindings/ml.lm2#L4276)
 
   **Call shape [`act_leaky_relu`](../../docs/core_catalog/bindings/ml.lm2#L4276):**
@@ -1836,6 +2064,8 @@ An activation transforms a neuron or layer output. During training, its derivati
   Source: [nnom_activation.h:82](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L82)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_070df2774fa92636).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [Repository: nnom: act_leaky_relu](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L82)
 
 - [`ml\act_relu`](../../docs/core_catalog/bindings/ml.lm2#L6419)
 
@@ -1853,6 +2083,8 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_50ec4b260ac8d5fc).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [Repository: nnom: act_relu](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L81)
+
 - [`ml\act_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L4338)
 
   **Call shape [`act_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L4338):**
@@ -1867,6 +2099,8 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_a2a55bc5bae98281).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: act_sigmoid](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L85)
+
 - [`ml\act_tanh`](../../docs/core_catalog/bindings/ml.lm2#L4343)
 
   **Call shape [`act_tanh`](../../docs/core_catalog/bindings/ml.lm2#L4343):**
@@ -1880,6 +2114,8 @@ An activation transforms a neuron or layer output. During training, its derivati
   Source: [nnom_activation.h:84](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L84)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_43e77e2491ef2a2c).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: act_tanh](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L84)
 
 - [`ml\act_tensor_run`](../../docs/core_catalog/bindings/ml.lm2#L5625)
 
@@ -1897,6 +2133,8 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_13f3e328c1d7bf1b).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: act_tensor_run](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L69)
+
 - [`ml\activation_function`](../../docs/core_catalog/bindings/ml.lm2#L72)
 
   **Call shape [`activation_function`](../../docs/core_catalog/bindings/ml.lm2#L72):**
@@ -1911,6 +2149,8 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.md#method-capi_4740df7b22b29d1d).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: afan_neural_network](https://github.com/afan0918/Neural-Network)
+
 - [`ml\activation_function_derivative`](../../docs/core_catalog/bindings/ml.lm2#L78)
 
   **Call shape [`activation_function_derivative`](../../docs/core_catalog/bindings/ml.lm2#L78):**
@@ -1924,6 +2164,8 @@ An activation transforms a neuron or layer output. During training, its derivati
   Source: [neural_network.h:53](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L53)
 
   [Full method reference](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.md#method-capi_2e329ad92dbc0d2c).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: afan_neural_network](https://github.com/afan0918/Neural-Network)
 
 - [`ml\activation_run`](../../docs/core_catalog/bindings/ml.lm2#L6814)
 
@@ -1941,6 +2183,8 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_914f42324f2871c1).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: activation_run](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L62)
+
 - [`ml\genann_act_linear`](../../docs/core_catalog/bindings/ml.lm2#L324)
 
   **Call shape [`genann_act_linear`](../../docs/core_catalog/bindings/ml.lm2#L324):**
@@ -1954,6 +2198,8 @@ An activation transforms a neuron or layer output. During training, its derivati
   Source: [genann.h:101](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L101)
 
   [Full method reference](../../docs/core_catalog/bindings/help/genann_genann.md#method-capi_44616543c9845426).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: genann: genann_act_linear](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L101)
 
 - [`ml\genann_act_relu`](../../docs/core_catalog/bindings/ml.lm2#L330)
 
@@ -1969,6 +2215,8 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/genann_genann.md#method-capi_2d8e8e01ac4b3902).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [Repository: genann: genann_act_relu](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L103)
+
 - [`ml\genann_act_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L336)
 
   **Call shape [`genann_act_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L336):**
@@ -1982,6 +2230,8 @@ An activation transforms a neuron or layer output. During training, its derivati
   Source: [genann.h:98](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L98)
 
   [Full method reference](../../docs/core_catalog/bindings/help/genann_genann.md#method-capi_4d937a0997541b3b).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: genann: genann_act_sigmoid](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L98)
 
 - [`ml\genann_act_sigmoid_cached`](../../docs/core_catalog/bindings/ml.lm2#L342)
 
@@ -1997,6 +2247,8 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/genann_genann.md#method-capi_bb1da0ca84abfe93).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: genann: genann_act_sigmoid_cached](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L99)
+
 - [`ml\genann_act_tanh`](../../docs/core_catalog/bindings/ml.lm2#L348)
 
   **Call shape [`genann_act_tanh`](../../docs/core_catalog/bindings/ml.lm2#L348):**
@@ -2010,6 +2262,8 @@ An activation transforms a neuron or layer output. During training, its derivati
   Source: [genann.h:102](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L102)
 
   [Full method reference](../../docs/core_catalog/bindings/help/genann_genann.md#method-capi_6160f40b0554ee01).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: genann: genann_act_tanh](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L102)
 
 - [`ml\genann_act_threshold`](../../docs/core_catalog/bindings/ml.lm2#L354)
 
@@ -2025,6 +2279,8 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/genann_genann.md#method-capi_e22b8ec1b9ecb5b1).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: genann: genann_act_threshold](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L100)
+
 - [`ml\genann_init_sigmoid_lookup`](../../docs/core_catalog/bindings/ml.lm2#L415)
 
   **Call shape [`genann_init_sigmoid_lookup`](../../docs/core_catalog/bindings/ml.lm2#L415):**
@@ -2038,6 +2294,8 @@ An activation transforms a neuron or layer output. During training, its derivati
   Source: [genann.h:97](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L97)
 
   [Full method reference](../../docs/core_catalog/bindings/help/genann_genann.md#method-capi_8a2901250e3e59f5).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: genann: genann_init_sigmoid_lookup](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L97)
 
 - [`ml\local_adv_relu_q15`](../../docs/core_catalog/bindings/ml.lm2#L5815)
 
@@ -2055,6 +2313,8 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_5662552879bc013e).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [Repository: nnom: local_adv_relu_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L894)
+
 - [`ml\local_adv_relu_q7`](../../docs/core_catalog/bindings/ml.lm2#L5990)
 
   alpha in q7 format with dec_bit=7 max and threshold has the same Q format with the activation
@@ -2070,6 +2330,8 @@ An activation transforms a neuron or layer output. During training, its derivati
   Source: [nnom_local.c:1518](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/backends/nnom_local.c#L1518) · [nnom_local.h:405](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L405)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_d6b156f6fa4bf2d5).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [Repository: nnom: local_adv_relu_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L407)
 
 - [`ml\local_hard_sigmoid_q15`](../../docs/core_catalog/bindings/ml.lm2#L5908)
 
@@ -2087,6 +2349,8 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_f4e2f9cb4d15b702).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_hard_sigmoid_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L890)
+
 - [`ml\local_hard_sigmoid_q7`](../../docs/core_catalog/bindings/ml.lm2#L6068)
 
   hard sigmoid, y=-1 if x < -2.5 y=1 if x > 2.5 otherwise y = 0.2 * x + 0.5 (y=0.20315 * x + 0.5)
@@ -2102,6 +2366,8 @@ An activation transforms a neuron or layer output. During training, its derivati
   Source: [nnom_local.c:1359](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/backends/nnom_local.c#L1359) · [nnom_local.h:409](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L409)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_dcf8fd45aefc8217).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_hard_sigmoid_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L413)
 
 - [`ml\local_hard_tanh_q15`](../../docs/core_catalog/bindings/ml.lm2#L5916)
 
@@ -2119,6 +2385,8 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_78619ad717deac22).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_hard_tanh_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L891)
+
 - [`ml\local_hard_tanh_q7`](../../docs/core_catalog/bindings/ml.lm2#L6076)
 
   hard tanh y=-1 if x < -1 y=1 if x > 1 otherwise y = x
@@ -2134,6 +2402,8 @@ An activation transforms a neuron or layer output. During training, its derivati
   Source: [nnom_local.c:1383](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/backends/nnom_local.c#L1383) · [nnom_local.h:415](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L415)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_cfb7cef443388be2).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_hard_tanh_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L419)
 
 - [`ml\local_leaky_relu_q15`](../../docs/core_catalog/bindings/ml.lm2#L5829)
 
@@ -2151,6 +2421,8 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_b2ed661f65366bdc).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [Repository: nnom: local_leaky_relu_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L893)
+
 - [`ml\local_leaky_relu_q7`](../../docs/core_catalog/bindings/ml.lm2#L6004)
 
   leaky relu
@@ -2167,6 +2439,8 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_dc063375ee6308c8).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [Repository: nnom: local_leaky_relu_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L403)
+
 - [`ml\local_relu_q15`](../../docs/core_catalog/bindings/ml.lm2#L5894)
 
   **Call shape [`local_relu_q15`](../../docs/core_catalog/bindings/ml.lm2#L5894):**
@@ -2180,6 +2454,8 @@ An activation transforms a neuron or layer output. During training, its derivati
   Source: [nnom_local.h:892](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L892)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_4ead1e2c9459960c).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [Repository: nnom: local_relu_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L892)
 
 - [`ml\local_relu_q7`](../../docs/core_catalog/bindings/ml.lm2#L6054)
 
@@ -2197,6 +2473,8 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_b200530f3662577b).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [Repository: nnom: local_relu_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L400)
+
 - [`ml\local_sigmoid_q15`](../../docs/core_catalog/bindings/ml.lm2#L5929)
 
   **Call shape [`local_sigmoid_q15`](../../docs/core_catalog/bindings/ml.lm2#L5929):**
@@ -2210,6 +2488,8 @@ An activation transforms a neuron or layer output. During training, its derivati
   Source: [nnom_local.h:895](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L895)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_65b0a0ed56fddd45).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_sigmoid_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L895)
 
 - [`ml\local_sigmoid_q7`](../../docs/core_catalog/bindings/ml.lm2#L6089)
 
@@ -2227,6 +2507,8 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_adc607277fd0289a).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_sigmoid_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L394)
+
 - [`ml\local_tanh_q15`](../../docs/core_catalog/bindings/ml.lm2#L5936)
 
   **Call shape [`local_tanh_q15`](../../docs/core_catalog/bindings/ml.lm2#L5936):**
@@ -2240,6 +2522,8 @@ An activation transforms a neuron or layer output. During training, its derivati
   Source: [nnom_local.h:896](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L896)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_847018e101398e20).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_tanh_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L896)
 
 - [`ml\local_tanh_q7`](../../docs/core_catalog/bindings/ml.lm2#L6097)
 
@@ -2256,6 +2540,8 @@ An activation transforms a neuron or layer output. During training, its derivati
   Source: [nnom_local.h:396](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L396) · [nnom_local.h:397](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L397)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_06fc2f1eed57e910).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_tanh_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L397)
 
 <a id="example-capi_44616543c9845426"></a>
 #### Call template: `ml\genann_act_linear`
@@ -2309,6 +2595,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_46c5bc5403c19c25).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Softmax function](https://en.wikipedia.org/wiki/Softmax_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\local_softmax_q15`](../../docs/core_catalog/bindings/ml.lm2#L5028)
 
   This softmax is a copy from ARM CMSIS implimentation as it was efficient and written in pure-C. original implementation: https://github.com/ARM-software/CMSIS_5/blob/develop/CMSIS/NN/Source/SoftmaxFunctions/arm_softmax_q15.c
@@ -2325,6 +2613,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_542cee777b1c4e32).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Softmax function](https://en.wikipedia.org/wiki/Softmax_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_softmax_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L889)
+
 - [`ml\local_softmax_q7`](../../docs/core_catalog/bindings/ml.lm2#L5522)
 
   **Call shape [`local_softmax_q7`](../../docs/core_catalog/bindings/ml.lm2#L5522):**
@@ -2339,6 +2629,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_c02dcdd3d953a14c).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Softmax function](https://en.wikipedia.org/wiki/Softmax_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_softmax_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L391)
+
 - [`ml\softmax_build`](../../docs/core_catalog/bindings/ml.lm2#L6998)
 
   **Call shape [`softmax_build`](../../docs/core_catalog/bindings/ml.lm2#L6998):**
@@ -2352,6 +2644,8 @@ Test execution status: `NOT_RUN`.
   Source: [nnom_softmax.h:37](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_softmax.h#L37)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_8769ba6aa8761aae).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Softmax function](https://en.wikipedia.org/wiki/Softmax_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 - [`ml\softmax_run`](../../docs/core_catalog/bindings/ml.lm2#L7004)
 
@@ -2369,6 +2663,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_a726d091757f257c).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Softmax function](https://en.wikipedia.org/wiki/Softmax_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\softmax_s`](../../docs/core_catalog/bindings/ml.lm2#L6710)
 
   API
@@ -2384,6 +2680,8 @@ Test execution status: `NOT_RUN`.
   Source: [nnom_softmax.h:39](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_softmax.h#L39) · [nnom_softmax.h:40](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_softmax.h#L40)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_894971cd637f7729).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Softmax function](https://en.wikipedia.org/wiki/Softmax_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 <a id="family-allocate-2"></a>
 ### Storage preparation and release
@@ -2406,6 +2704,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_3df1ce437298ca0d).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: act_delete](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L66)
+
 - [`ml\activation_free`](../../docs/core_catalog/bindings/ml.lm2#L6808)
 
   activation takes act instance which is created. therefore, it must be free when activation is deleted. this is the callback in layer->free
@@ -2421,6 +2721,8 @@ Test execution status: `NOT_RUN`.
   Source: [nnom_activation.c:123](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_activation.c#L123) · [nnom_activation.h:63](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L63)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_b56458dbcd3aa42c).
+
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: activation_free](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L63)
 
 <a id="purpose-convolution"></a>
 ## Convolution and pooling
@@ -2454,6 +2756,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_f4a4d356e5c989d2).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\Conv2D`](../../docs/core_catalog/bindings/ml.lm2#L6148)
 
   -- NN Constructers -- conv2d
@@ -2469,6 +2773,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [nnom_conv2d.c:105](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_conv2d.c#L105) · [nnom_layers.h:105](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L105)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_d1bac98886729aeb).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 - [`ml\Conv2DTrans`](../../docs/core_catalog/bindings/ml.lm2#L6160)
 
@@ -2486,6 +2792,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_d017fa14440f2d0e).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\DW_Conv2D`](../../docs/core_catalog/bindings/ml.lm2#L6182)
 
   depthwise_convolution
@@ -2502,6 +2810,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_84f445aaa4dd0370).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\GlobalAvgPool`](../../docs/core_catalog/bindings/ml.lm2#L6437)
 
   **Call shape [`GlobalAvgPool`](../../docs/core_catalog/bindings/ml.lm2#L6437):**
@@ -2515,6 +2825,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [nnom_global_pool.h:46](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_global_pool.h#L46)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_52283d103261f5b5).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 - [`ml\GlobalMaxPool`](../../docs/core_catalog/bindings/ml.lm2#L6442)
 
@@ -2530,6 +2842,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_e7bdd389c54ea719).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\GlobalSumPool`](../../docs/core_catalog/bindings/ml.lm2#L6447)
 
   **Call shape [`GlobalSumPool`](../../docs/core_catalog/bindings/ml.lm2#L6447):**
@@ -2543,6 +2857,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [nnom_global_pool.h:47](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_global_pool.h#L47)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_f5a472fcb20d0c81).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 - [`ml\MaxPool`](../../docs/core_catalog/bindings/ml.lm2#L4510)
 
@@ -2560,6 +2876,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_e883d751f3e36176).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\SumPool`](../../docs/core_catalog/bindings/ml.lm2#L4517)
 
   **Call shape [`SumPool`](../../docs/core_catalog/bindings/ml.lm2#L4517):**
@@ -2574,6 +2892,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_65ea572fc88567fb).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\avgpool_run`](../../docs/core_catalog/bindings/ml.lm2#L6829)
 
   **Call shape [`avgpool_run`](../../docs/core_catalog/bindings/ml.lm2#L6829):**
@@ -2587,6 +2907,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [nnom_avgpool.h:36](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_avgpool.h#L36)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_b4b6b3f2cea7c431).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 - [`ml\avgpool_s`](../../docs/core_catalog/bindings/ml.lm2#L6665)
 
@@ -2604,6 +2926,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_a7f1d37a6e29cf51).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\conv2d_run`](../../docs/core_catalog/bindings/ml.lm2#L6856)
 
   method
@@ -2619,6 +2943,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [nnom_conv2d.h:66](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_conv2d.h#L66) · [nnom_conv2d.h:67](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_conv2d.h#L67)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_a93424a245a88ca6).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 - [`ml\conv2d_s`](../../docs/core_catalog/bindings/ml.lm2#L6517)
 
@@ -2636,6 +2962,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_0d261bbe71c3ffac).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\conv2d_trans_run`](../../docs/core_catalog/bindings/ml.lm2#L6867)
 
   method
@@ -2651,6 +2979,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [nnom_conv2d_trans.h:36](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_conv2d_trans.h#L36) · [nnom_conv2d_trans.h:37](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_conv2d_trans.h#L37)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_5c9a262844cf3f2e).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 - [`ml\conv2d_trans_s`](../../docs/core_catalog/bindings/ml.lm2#L6523)
 
@@ -2668,6 +2998,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_9bd9e56452ec791a).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\dw_conv2d_run`](../../docs/core_catalog/bindings/ml.lm2#L6917)
 
   **Call shape [`dw_conv2d_run`](../../docs/core_catalog/bindings/ml.lm2#L6917):**
@@ -2681,6 +3013,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [nnom_dw_conv2d.h:33](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_dw_conv2d.h#L33)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_627b5df4b8d7471a).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 - [`ml\dw_conv2d_s`](../../docs/core_catalog/bindings/ml.lm2#L6529)
 
@@ -2698,6 +3032,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_107c8e98a8918a2e).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\global_avgpool_s`](../../docs/core_catalog/bindings/ml.lm2#L6572)
 
   **Call shape [`global_avgpool_s`](../../docs/core_catalog/bindings/ml.lm2#L6572):**
@@ -2711,6 +3047,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [nnom_global_pool.h:42](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_global_pool.h#L42)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_5913414ae700843a).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 - [`ml\global_maxpool_s`](../../docs/core_catalog/bindings/ml.lm2#L6578)
 
@@ -2728,6 +3066,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_d037d947e3ca8563).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\global_sumpool_s`](../../docs/core_catalog/bindings/ml.lm2#L6583)
 
   **Call shape [`global_sumpool_s`](../../docs/core_catalog/bindings/ml.lm2#L6583):**
@@ -2741,6 +3081,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [nnom_global_pool.h:43](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_global_pool.h#L43)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_916786ad1381f1d6).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 - [`ml\kann_new_weight_conv1d`](../../docs/core_catalog/bindings/ml.lm2#L545)
 
@@ -2756,6 +3098,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_871b7681e5076004).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_new_weight_conv1d](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L223)
+
 - [`ml\kann_new_weight_conv2d`](../../docs/core_catalog/bindings/ml.lm2#L532)
 
   **Call shape [`kann_new_weight_conv2d`](../../docs/core_catalog/bindings/ml.lm2#L532):**
@@ -2769,6 +3113,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [kann.h:222](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L222)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_cfa57dfb5e831ff7).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_new_weight_conv2d](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L222)
 
 - [`ml\local_avepool_q15_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4653)
 
@@ -2784,6 +3130,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_1bed58d69db1baf4).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_avepool_q15_CHW](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L543)
+
 - [`ml\local_avepool_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4672)
 
   **Call shape [`local_avepool_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4672):**
@@ -2798,6 +3146,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_5752fc759755568a).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_avepool_q15_HWC](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L527)
+
 - [`ml\local_avepool_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L5149)
 
   **Call shape [`local_avepool_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L5149):**
@@ -2811,6 +3161,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [nnom_local.h:83](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L83) · [nnom_local.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L83)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_f1fee081f3f8de6d).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_avepool_q7_CHW](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L83)
 
 - [`ml\local_avepool_q7_HWC`](../../docs/core_catalog/bindings/ml.lm2#L5169)
 
@@ -2828,6 +3180,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_fa7b98d5cce8863b).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_avepool_q7_HWC](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L67)
+
 - [`ml\local_conv_trans_HWC_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4488)
 
   **Call shape [`local_conv_trans_HWC_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4488):**
@@ -2841,6 +3195,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [nnom_local.h:692](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L692) · [nnom_local.h:707](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L707)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_d856c336749a3fe6).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_conv_trans_HWC_q15_nonsquare](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L692)
 
 - [`ml\local_conv_trans_HWC_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4437)
 
@@ -2856,6 +3212,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_a270b6ea6a5b79aa).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_conv_trans_HWC_q7_nonsquare](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L233)
+
 - [`ml\local_convolve_CHW_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4931)
 
   **Call shape [`local_convolve_CHW_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4931):**
@@ -2869,6 +3227,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [nnom_local.h:667](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L667) · [nnom_local.h:667](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L667)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_cfda8a7e6afdaeb4).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_convolve_CHW_q15_nonsquare](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L667)
 
 - [`ml\local_convolve_CHW_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L5428)
 
@@ -2884,6 +3244,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_efe2b540a0a51020).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_convolve_CHW_q7_nonsquare](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L208)
+
 - [`ml\local_convolve_HWC_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4958)
 
   **Call shape [`local_convolve_HWC_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4958):**
@@ -2897,6 +3259,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [nnom_local.h:643](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L643) · [nnom_local.h:643](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L643)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_aae3cce675cf2043).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_convolve_HWC_q15_nonsquare](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L643)
 
 - [`ml\local_convolve_HWC_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L5455)
 
@@ -2912,6 +3276,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_7a70ab1e9c57dd75).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_convolve_HWC_q7_nonsquare](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L183)
+
 - [`ml\local_depthwise_separable_conv_CHW_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4985)
 
   **Call shape [`local_depthwise_separable_conv_CHW_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4985):**
@@ -2925,6 +3291,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [nnom_local.h:739](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L739) · [nnom_local.h:739](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L739)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_d2897f108f255f7e).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_depthwise_separable_conv_CHW_q15_nonsquare](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L739)
 
 - [`ml\local_depthwise_separable_conv_CHW_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L5482)
 
@@ -2940,6 +3308,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_7fc4c3d2e3704bf6).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_depthwise_separable_conv_CHW_q7_nonsquare](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L280)
+
 - [`ml\local_depthwise_separable_conv_HWC_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L5012)
 
   **Call shape [`local_depthwise_separable_conv_HWC_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L5012):**
@@ -2953,6 +3323,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [nnom_local.h:714](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L714) · [nnom_local.h:714](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L714)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_21748bc3c4387762).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_depthwise_separable_conv_HWC_q15_nonsquare](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L714)
 
 - [`ml\local_depthwise_separable_conv_HWC_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L5509)
 
@@ -2968,6 +3340,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_f7c0467fd2f7dc53).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_depthwise_separable_conv_HWC_q7_nonsquare](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L255)
+
 - [`ml\local_maxpool_q15_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4786)
 
   **Call shape [`local_maxpool_q15_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4786):**
@@ -2981,6 +3355,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [nnom_local.h:574](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L574) · [nnom_local.h:574](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L574)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_408d82f162886641).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Repository: nnom: local_maxpool_q15_CHW](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L574)
 
 - [`ml\local_maxpool_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4804)
 
@@ -2996,6 +3372,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_f443cabe83bb9114).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Repository: nnom: local_maxpool_q15_HWC](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L559)
+
 - [`ml\local_maxpool_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L5204)
 
   **Call shape [`local_maxpool_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L5204):**
@@ -3009,6 +3387,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [nnom_local.h:115](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L115) · [nnom_local.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L115)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_4ffc1ce146e3a577).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Repository: nnom: local_maxpool_q7_CHW](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L115)
 
 - [`ml\local_maxpool_q7_HWC`](../../docs/core_catalog/bindings/ml.lm2#L5223)
 
@@ -3026,6 +3406,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_4adb7d56989960f2).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Repository: nnom: local_maxpool_q7_HWC](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L100)
+
 - [`ml\local_sumpool_q15_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4691)
 
   **Call shape [`local_sumpool_q15_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4691):**
@@ -3039,6 +3421,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [nnom_local.h:605](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L605) · [nnom_local.h:605](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L605)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_40b437190c6ce622).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_sumpool_q15_CHW](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L605)
 
 - [`ml\local_sumpool_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4710)
 
@@ -3054,6 +3438,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_7a90846fde5fd2d4).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_sumpool_q15_HWC](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L589)
+
 - [`ml\local_sumpool_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L5241)
 
   **Call shape [`local_sumpool_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L5241):**
@@ -3067,6 +3453,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [nnom_local.h:145](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L145) · [nnom_local.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L145)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_fc4cd25a95722229).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_sumpool_q7_CHW](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L145)
 
 - [`ml\local_sumpool_q7_HWC`](../../docs/core_catalog/bindings/ml.lm2#L5259)
 
@@ -3082,6 +3470,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_b060a1ac8c5c4e8b).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_sumpool_q7_HWC](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L130)
+
 - [`ml\maxpool_run`](../../docs/core_catalog/bindings/ml.lm2#L6957)
 
   **Call shape [`maxpool_run`](../../docs/core_catalog/bindings/ml.lm2#L6957):**
@@ -3095,6 +3485,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [nnom_maxpool.h:53](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_maxpool.h#L53)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_a5a2f23e1621dee7).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 - [`ml\maxpool_s`](../../docs/core_catalog/bindings/ml.lm2#L6671)
 
@@ -3112,6 +3504,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_0b65c94c7823725a).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\sumpool_run`](../../docs/core_catalog/bindings/ml.lm2#L7021)
 
   sum pooling, dynamic change Q format, must be used in the last layer before softmax in current version
@@ -3128,6 +3522,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_fdc32026d48dbc88).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\sumpool_s`](../../docs/core_catalog/bindings/ml.lm2#L6677)
 
   API
@@ -3143,6 +3539,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [nnom_sumpool.h:38](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_sumpool.h#L38) · [nnom_sumpool.h:39](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_sumpool.h#L39)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_9ef586fe6bf43d25).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 <a id="family-layer"></a>
 ### Layers and model execution
@@ -3167,6 +3565,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_b315f5ec8287d934).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\avgpooling_build`](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_700b76a322c16251)
 
   method
@@ -3176,6 +3576,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [nnom_avgpool.h:34](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_avgpool.h#L34) · [nnom_avgpool.h:35](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_avgpool.h#L35)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_700b76a322c16251).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 - [`ml\conv2d_build`](../../docs/core_catalog/bindings/ml.lm2#L6845)
 
@@ -3191,6 +3593,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_bc35a819feb51921).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\conv2d_trans_build`](../../docs/core_catalog/bindings/ml.lm2#L6861)
 
   **Call shape [`conv2d_trans_build`](../../docs/core_catalog/bindings/ml.lm2#L6861):**
@@ -3204,6 +3608,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [nnom_conv2d_trans.h:38](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_conv2d_trans.h#L38)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_8bd5c8a849d86c56).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 - [`ml\conv_output_length`](../../docs/core_catalog/bindings/ml.lm2#L6201)
 
@@ -3221,6 +3627,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_032f6e5c78f77aff).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\conv_trans_output_length`](../../docs/core_catalog/bindings/ml.lm2#L6211)
 
   utils
@@ -3236,6 +3644,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [nnom_conv2d_trans.c:49](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_conv2d_trans.c#L49) · [nnom_conv2d_trans.h:40](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_conv2d_trans.h#L40)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_5effbaa04c5f3e97).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 - [`ml\dw_conv2d_build`](../../docs/core_catalog/bindings/ml.lm2#L6912)
 
@@ -3253,6 +3663,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_6b140c4bff2eac4a).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\global_pool_build`](../../docs/core_catalog/bindings/ml.lm2#L6934)
 
   method
@@ -3269,6 +3681,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_905a1895b075a791).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\kann_layer_conv1d`](../../docs/core_catalog/bindings/ml.lm2#L1222)
 
   **Call shape [`kann_layer_conv1d`](../../docs/core_catalog/bindings/ml.lm2#L1222):**
@@ -3283,6 +3697,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_ebe1036791aff840).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_layer_conv1d](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L215)
+
 - [`ml\kann_layer_conv2d`](../../docs/core_catalog/bindings/ml.lm2#L1269)
 
   **Call shape [`kann_layer_conv2d`](../../docs/core_catalog/bindings/ml.lm2#L1269):**
@@ -3296,6 +3712,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [kann.h:214](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L214)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_7d31f94c2ec246a4).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_layer_conv2d](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L214)
 
 - [`ml\maxpool_build`](../../docs/core_catalog/bindings/ml.lm2#L6952)
 
@@ -3313,6 +3731,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_a220b2beb5d5ba6c).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\sumpool_build`](../../docs/core_catalog/bindings/ml.lm2#L7015)
 
   method
@@ -3328,6 +3748,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [nnom_sumpool.h:34](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_sumpool.h#L34) · [nnom_sumpool.h:35](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_sumpool.h#L35)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_d48fceb1a8b718ef).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 <a id="family-allocate-3"></a>
 ### Storage preparation and release
@@ -3347,6 +3769,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [nnom_conv2d.h:69](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_conv2d.h#L69)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_ca165b49f3865489).
+
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 <a id="purpose-recurrent"></a>
 ## Recurrent layers
@@ -3373,6 +3797,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_cead04f548dd7a16).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\gru_cell_free`](../../docs/core_catalog/bindings/ml.lm2#L7146)
 
   **Call shape [`gru_cell_free`](../../docs/core_catalog/bindings/ml.lm2#L7146):**
@@ -3387,6 +3813,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_4d6be1710260f93d).
 
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\gru_cell_run`](../../docs/core_catalog/bindings/ml.lm2#L7151)
 
   **Call shape [`gru_cell_run`](../../docs/core_catalog/bindings/ml.lm2#L7151):**
@@ -3400,6 +3828,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [nnom_gru_cell.h:54](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_gru_cell.h#L54)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_f6c4ee06d263f9bf).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 - [`ml\gru_cell_s`](../../docs/core_catalog/bindings/ml.lm2#L6594)
 
@@ -3417,6 +3847,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_2b8e9b65e34516af).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\kann_layer_gru`](../../docs/core_catalog/bindings/ml.lm2#L1135)
 
   **Call shape [`kann_layer_gru`](../../docs/core_catalog/bindings/ml.lm2#L1135):**
@@ -3430,6 +3862,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [kann.h:213](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L213)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_ddaf17ea1b0d3ae3).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_layer_gru](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L213)
 
 - [`ml\kann_layer_gru2`](../../docs/core_catalog/bindings/ml.lm2#L1063)
 
@@ -3445,6 +3879,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_cd5a75817eead49e).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_layer_gru2](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L230)
+
 - [`ml\kann_layer_lstm`](../../docs/core_catalog/bindings/ml.lm2#L1142)
 
   **Call shape [`kann_layer_lstm`](../../docs/core_catalog/bindings/ml.lm2#L1142):**
@@ -3458,6 +3894,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [kann.h:212](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L212)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_84523910109e65c8).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Long short-term memory](https://en.wikipedia.org/wiki/Long_short-term_memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_layer_lstm](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L212)
 
 - [`ml\kann_layer_rnn`](../../docs/core_catalog/bindings/ml.lm2#L1149)
 
@@ -3473,6 +3911,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_e9efbc4031a6bc95).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_layer_rnn](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L211)
+
 - [`ml\kann_layer_rnn2`](../../docs/core_catalog/bindings/ml.lm2#L1072)
 
   **Call shape [`kann_layer_rnn2`](../../docs/core_catalog/bindings/ml.lm2#L1072):**
@@ -3487,6 +3927,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_1b39da2d0e0285b7).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_layer_rnn2](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L229)
+
 - [`ml\kann_rnn_end`](../../docs/core_catalog/bindings/ml.lm2#L1816)
 
   **Call shape [`kann_rnn_end`](../../docs/core_catalog/bindings/ml.lm2#L1816):**
@@ -3500,6 +3942,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [kann.h:180](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L180)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_9a5589fb03d23b7d).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_rnn_end](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L180)
 
 - [`ml\kann_rnn_start`](../../docs/core_catalog/bindings/ml.lm2#L1822)
 
@@ -3517,6 +3961,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_93e9f7f09fae7151).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_rnn_start](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L178)
+
 - [`ml\lstm_cell_free`](../../docs/core_catalog/bindings/ml.lm2#L7156)
 
   **Call shape [`lstm_cell_free`](../../docs/core_catalog/bindings/ml.lm2#L7156):**
@@ -3530,6 +3976,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [nnom_lstm_cell.h:56](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_lstm_cell.h#L56)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_f44b3b92028ee8aa).
+
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Long short-term memory](https://en.wikipedia.org/wiki/Long_short-term_memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 - [`ml\lstm_cell_q7_q15_build`](../../docs/core_catalog/bindings/ml.lm2#L7162)
 
@@ -3547,6 +3995,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_bce640b5ca2ea43a).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Long short-term memory](https://en.wikipedia.org/wiki/Long_short-term_memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\lstm_cell_q7_q15_run`](../../docs/core_catalog/bindings/ml.lm2#L7168)
 
   Q7 input output Q7 weights Q15 states and intermediate buffer
@@ -3562,6 +4012,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [nnom_lstm_cell.c:118](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_lstm_cell.c#L118) · [nnom_lstm_cell.h:58](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_lstm_cell.h#L58)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_44b0f0afab157e7f).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Long short-term memory](https://en.wikipedia.org/wiki/Long_short-term_memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 - [`ml\lstm_cell_s`](../../docs/core_catalog/bindings/ml.lm2#L6633)
 
@@ -3579,6 +4031,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_235e70255d7117bf).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Long short-term memory](https://en.wikipedia.org/wiki/Long_short-term_memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\rnn_build`](../../docs/core_catalog/bindings/ml.lm2#L6983)
 
   **Call shape [`rnn_build`](../../docs/core_catalog/bindings/ml.lm2#L6983):**
@@ -3592,6 +4046,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [nnom_rnn.h:78](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_rnn.h#L78)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_5fe943347f07293d).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 - [`ml\rnn_free`](../../docs/core_catalog/bindings/ml.lm2#L6988)
 
@@ -3607,6 +4063,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_5db5e62420f1d8c5).
 
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\rnn_run`](../../docs/core_catalog/bindings/ml.lm2#L6993)
 
   **Call shape [`rnn_run`](../../docs/core_catalog/bindings/ml.lm2#L6993):**
@@ -3620,6 +4078,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [nnom_rnn.h:77](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_rnn.h#L77)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_9a63beb3031bf751).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 - [`ml\rnn_s`](../../docs/core_catalog/bindings/ml.lm2#L5719)
 
@@ -3636,6 +4096,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [nnom_rnn.c:26](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_rnn.c#L26) · [nnom_rnn.h:74](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_rnn.h#L74)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_3f3e7ecf1eef7dd3).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 <a id="purpose-model"></a>
 ## Model construction and execution
@@ -3666,6 +4128,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_879a6f3c3a9ac4b5).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\Dense`](../../docs/core_catalog/bindings/ml.lm2#L6112)
 
   fully connected, dense
@@ -3681,6 +4145,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [nnom_layers.h:118](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L118) · [nnom_dense.h:57](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_dense.h#L57)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_b5a683238367e985).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 - [`ml\Input`](../../docs/core_catalog/bindings/ml.lm2#L4530)
 
@@ -3698,6 +4164,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_b3305d4318f040dc).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\Output`](../../docs/core_catalog/bindings/ml.lm2#L4541)
 
   **Call shape [`Output`](../../docs/core_catalog/bindings/ml.lm2#L4541):**
@@ -3711,6 +4179,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [nnom_output.h:37](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_output.h#L37)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_7b968485d5f1165c).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 - [`ml\baselayer_s`](../../docs/core_catalog/bindings/ml.lm2#L6622)
 
@@ -3728,6 +4198,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_85e99524301a214e).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\check_model_version`](../../docs/core_catalog/bindings/ml.lm2#L7325)
 
   check version
@@ -3743,6 +4215,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [nnom.h:401](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L401) · [nnom.h:402](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L402)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_b59815fbe3f89038).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: check_model_version](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L402)
 
 - [`ml\default_build`](../../docs/core_catalog/bindings/ml.lm2#L6884)
 
@@ -3760,6 +4234,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_ec892534d84d7f2d).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\dense_build`](../../docs/core_catalog/bindings/ml.lm2#L6895)
 
   **Call shape [`dense_build`](../../docs/core_catalog/bindings/ml.lm2#L6895):**
@@ -3774,6 +4250,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_261d3653ea76cab2).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\dense_run`](../../docs/core_catalog/bindings/ml.lm2#L6906)
 
   **Call shape [`dense_run`](../../docs/core_catalog/bindings/ml.lm2#L6906):**
@@ -3787,6 +4265,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [nnom_dense.h:53](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_dense.h#L53)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_d88ace2fc91d6e4e).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 - [`ml\dense_s`](../../docs/core_catalog/bindings/ml.lm2#L6551)
 
@@ -3804,6 +4284,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_17718a848611767f).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\forward_propagation`](../../docs/core_catalog/bindings/ml.lm2#L131)
 
   **Call shape [`forward_propagation`](../../docs/core_catalog/bindings/ml.lm2#L131):**
@@ -3817,6 +4299,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [neural_network.h:50](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L50)
 
   [Full method reference](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.md#method-capi_ed0faad8871e1ca0).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: afan_neural_network](https://github.com/afan0918/Neural-Network)
 
 - [`ml\input_build`](../../docs/core_catalog/bindings/ml.lm2#L6940)
 
@@ -3834,6 +4318,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_eada87de9c55a63c).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\input_run`](../../docs/core_catalog/bindings/ml.lm2#L6946)
 
   run
@@ -3849,6 +4335,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [nnom_layers.h:151](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L151) · [nnom_input.h:46](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_input.h#L46)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_365637df43c4e0d0).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 - [`ml\input_s`](../../docs/core_catalog/bindings/ml.lm2#L6605)
 
@@ -3866,6 +4354,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_797ff6c24f1b6fac).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\kann_layer_dense`](../../docs/core_catalog/bindings/ml.lm2#L1096)
 
   **Call shape [`kann_layer_dense`](../../docs/core_catalog/bindings/ml.lm2#L1096):**
@@ -3879,6 +4369,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [kann.h:208](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L208)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_5937fef36b75437e).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_layer_dense](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L208)
 
 - [`ml\kann_layer_dense2`](../../docs/core_catalog/bindings/ml.lm2#L1031)
 
@@ -3894,6 +4386,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_f1ef295ef8008cfc).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_layer_dense2](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L226)
+
 - [`ml\kann_layer_dropout`](../../docs/core_catalog/bindings/ml.lm2#L1084)
 
   **Call shape [`kann_layer_dropout`](../../docs/core_catalog/bindings/ml.lm2#L1084):**
@@ -3908,6 +4402,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_9fa3884abd5fdc76).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_layer_dropout](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L209)
+
 - [`ml\kann_layer_dropout2`](../../docs/core_catalog/bindings/ml.lm2#L1015)
 
   **Call shape [`kann_layer_dropout2`](../../docs/core_catalog/bindings/ml.lm2#L1015):**
@@ -3921,6 +4417,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [kann.h:227](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L227)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_d785943dd9d0e262).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_layer_dropout2](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L227)
 
 - [`ml\kann_layer_input`](../../docs/core_catalog/bindings/ml.lm2#L517)
 
@@ -3938,6 +4436,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_3b7ed1a0529eb21b).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_layer_input](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L207)
+
 - [`ml\model_compile`](../../docs/core_catalog/bindings/ml.lm2#L5673)
 
   compile as functional model
@@ -3954,6 +4454,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_6f9957fd5ab7ac5b).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: model_compile](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L396)
+
 - [`ml\model_io_format`](../../docs/core_catalog/bindings/ml.lm2#L7091)
 
   **Call shape [`model_io_format`](../../docs/core_catalog/bindings/ml.lm2#L7091):**
@@ -3967,6 +4469,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [nnom_utils.h:85](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_utils.h#L85)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_4af639a35d49546d).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 - [`ml\model_run`](../../docs/core_catalog/bindings/ml.lm2#L7065)
 
@@ -3984,6 +4488,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_bfc2dba0cdc0c6c2).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: model_run](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L398)
+
 - [`ml\model_set_callback`](../../docs/core_catalog/bindings/ml.lm2#L5640)
 
   callback, called after each layer has finished the calculation. this callback must return NN_SUCCESS for continually run the model. otherwise, model will be returned with the ERROR code. this function return NN_LENGTH_ERROR if the callback is already set to other.
@@ -4000,6 +4506,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_cfe9fa3a0141f2d4).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: model_set_callback](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L407)
+
 - [`ml\model_stat`](../../docs/core_catalog/bindings/ml.lm2#L7096)
 
   **Call shape [`model_stat`](../../docs/core_catalog/bindings/ml.lm2#L7096):**
@@ -4013,6 +4521,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [nnom_utils.h:83](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_utils.h#L83)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_32bbf2f276fc0b62).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 - [`ml\new_model`](../../docs/core_catalog/bindings/ml.lm2#L7055)
 
@@ -4030,6 +4540,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_498bf0d217341b38).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: new_model](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L392)
+
 - [`ml\nnom_predict`](../../docs/core_catalog/bindings/ml.lm2#L5688)
 
   -------------------------------
@@ -4046,6 +4558,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_9bb8b97fe73956c4).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\output_build`](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_f75e4129521a3dce)
 
   method
@@ -4055,6 +4569,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [nnom_output.h:31](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_output.h#L31) · [nnom_output.h:32](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_output.h#L32)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_f75e4129521a3dce).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 - [`ml\output_run`](../../docs/core_catalog/bindings/ml.lm2#L6967)
 
@@ -4069,6 +4585,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [nnom_output.h:33](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_output.h#L33)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_a9a3ade886a2bd94).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 - [`ml\output_s`](../../docs/core_catalog/bindings/ml.lm2#L6611)
 
@@ -4086,6 +4604,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_ecbc3275ff6b24d8).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\prediction_create`](../../docs/core_catalog/bindings/ml.lm2#L5658)
 
   create a prediction input model, the buf pointer to the softwmax output (Temporary, this can be extract from model) the size of softmax output (the num of lable) the top k that wants to record.
@@ -4101,6 +4621,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [nnom_utils.c:60](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom_utils.c#L60) · [nnom_utils.h:47](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_utils.h#L47)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_b25a2c00478f9bf8).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 - [`ml\prediction_end`](../../docs/core_catalog/bindings/ml.lm2#L7112)
 
@@ -4118,6 +4640,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_3089477e869b9d37).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\prediction_matrix`](../../docs/core_catalog/bindings/ml.lm2#L7118)
 
   print matrix
@@ -4133,6 +4657,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [nnom_utils.h:66](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_utils.h#L66) · [nnom_utils.h:67](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_utils.h#L67)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_184b12dbf19edc84).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 - [`ml\prediction_run`](../../docs/core_catalog/bindings/ml.lm2#L5706)
 
@@ -4150,6 +4676,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_9d79686e9c412ecd).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\prediction_top_k`](../../docs/core_catalog/bindings/ml.lm2#L7130)
 
   print top-k
@@ -4166,6 +4694,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_ab902d08ea3043b2).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\xtpredict`](../../docs/core_catalog/bindings/ml.lm2#L7743)
 
   **Call shape [`xtpredict`](../../docs/core_catalog/bindings/ml.lm2#L7743):**
@@ -4179,6 +4709,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [Tinn.h:28](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L28)
 
   [Full method reference](../../docs/core_catalog/bindings/help/micro_mlp_tinn.md#method-capi_443aee4db27f1894).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: tinn: xtpredict](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L28)
 
 <a id="family-nn-pointwise-5"></a>
 ### Element-wise operations
@@ -4208,6 +4740,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_777da4b86c1089c7).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\border`](../../docs/core_catalog/bindings/ml.lm2#L7314)
 
   **Call shape [`border`](../../docs/core_catalog/bindings/ml.lm2#L7314):**
@@ -4221,6 +4755,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [nnom_layers.h:32](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L32)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_0a0a3d75f0798008).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 - [`ml\compute_error`](../../docs/core_catalog/bindings/ml.lm2#L60)
 
@@ -4244,6 +4780,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.md#method-capi_c55981e6d1e00d43).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: afan_neural_network](https://github.com/afan0918/Neural-Network)
+
 - [`ml\create_network`](../../docs/core_catalog/bindings/ml.lm2#L109)
 
   Created by afan on 2024/7/6.
@@ -4259,6 +4797,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [neural_network.c:1](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.c#L1) · [neural_network.h:47](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L47)
 
   [Full method reference](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.md#method-capi_f72c89f5c15a80d2).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: afan_neural_network](https://github.com/afan0918/Neural-Network)
 
 - [`ml\default_run`](../../docs/core_catalog/bindings/ml.lm2#L6890)
 
@@ -4276,6 +4816,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_ed2c8d1a532ba749).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\dilation`](../../docs/core_catalog/bindings/ml.lm2#L7258)
 
   **Call shape [`dilation`](../../docs/core_catalog/bindings/ml.lm2#L7258):**
@@ -4289,6 +4831,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [nnom_layers.h:31](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L31)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_2a1530d01bb3eea1).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 - [`ml\genann_run`](../../docs/core_catalog/bindings/ml.lm2#L367)
 
@@ -4306,6 +4850,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/genann_genann.md#method-capi_572c79736224574c).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: genann: genann_run](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L89)
+
 - [`ml\initialize_weights`](../../docs/core_catalog/bindings/ml.lm2#L144)
 
   **Call shape [`initialize_weights`](../../docs/core_catalog/bindings/ml.lm2#L144):**
@@ -4319,6 +4865,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [neural_network.h:49](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L49)
 
   [Full method reference](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.md#method-capi_6a8dea120ad65df6).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: afan_neural_network](https://github.com/afan0918/Neural-Network)
 
 - [`ml\io_init`](../../docs/core_catalog/bindings/ml.lm2#L4604)
 
@@ -4336,6 +4884,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_5b1bb39781799f1d).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\kann_eval`](../../docs/core_catalog/bindings/ml.lm2#L1512)
 
   **Call shape [`kann_eval`](../../docs/core_catalog/bindings/ml.lm2#L1512):**
@@ -4349,6 +4899,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [kann.h:135](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L135)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_fefcdd6be914f756).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_eval](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L135)
 
 - [`ml\kann_eval_out`](../../docs/core_catalog/bindings/ml.lm2#L1796)
 
@@ -4364,6 +4916,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_56a585a92fab5895).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_eval_out](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L136)
+
 - [`ml\kernel`](../../docs/core_catalog/bindings/ml.lm2#L7264)
 
   **Call shape [`kernel`](../../docs/core_catalog/bindings/ml.lm2#L7264):**
@@ -4377,6 +4931,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [nnom_layers.h:29](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L29)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_1556cf05071b30c1).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 - [`ml\local_fully_connected_mat_q7_vec_q15`](../../docs/core_catalog/bindings/ml.lm2#L5083)
 
@@ -4394,6 +4950,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_8afbdfa0d3fbb5bd).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_fully_connected_mat_q7_vec_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L830)
+
 - [`ml\local_fully_connected_mat_q7_vec_q15_opt`](../../docs/core_catalog/bindings/ml.lm2#L5096)
 
   **Call shape [`local_fully_connected_mat_q7_vec_q15_opt`](../../docs/core_catalog/bindings/ml.lm2#L5096):**
@@ -4407,6 +4965,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [nnom_local.h:842](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L842)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_68d40c0480e847a0).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_fully_connected_mat_q7_vec_q15_opt](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L842)
 
 - [`ml\local_fully_connected_q7`](../../docs/core_catalog/bindings/ml.lm2#L5578)
 
@@ -4422,6 +4982,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_2a6f974d7f1c7032).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_fully_connected_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L363)
+
 - [`ml\local_fully_connected_q7_opt`](../../docs/core_catalog/bindings/ml.lm2#L5591)
 
   **Call shape [`local_fully_connected_q7_opt`](../../docs/core_catalog/bindings/ml.lm2#L5591):**
@@ -4435,6 +4997,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [nnom_local.h:353](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L353) · [nnom_local.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L357)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_befe592940661307).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_fully_connected_q7_opt](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L353)
 
 - [`ml\sequencial_compile`](../../docs/core_catalog/bindings/ml.lm2#L7071)
 
@@ -4452,6 +5016,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_faa7662c5e79e3f4).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: sequencial_compile](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L394)
+
 - [`ml\simple_cell_run`](../../docs/core_catalog/bindings/ml.lm2#L7185)
 
   def call(self, inputs, states, training=None): prev_output = states[0] if nest.is_sequence(states) else states
@@ -4468,6 +5034,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_dc6075cbe9470eea).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\stride`](../../docs/core_catalog/bindings/ml.lm2#L7270)
 
   **Call shape [`stride`](../../docs/core_catalog/bindings/ml.lm2#L7270):**
@@ -4481,6 +5049,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [nnom_layers.h:30](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L30)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_6eac59a1f4032499).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 - [`ml\upsample_run`](../../docs/core_catalog/bindings/ml.lm2#L7033)
 
@@ -4497,6 +5067,8 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   Source: [nnom_upsample.c:87](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_upsample.c#L87) · [nnom_upsample.h:48](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_upsample.h#L48)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_43c8894fda28ba9b).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 <a id="example-capi_c55981e6d1e00d43"></a>
 #### Example: `ml\compute_error`
@@ -4560,6 +5132,8 @@ The source checks cover these cases:
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_20b4e6c59593f34b).
 
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\free_network`](../../docs/core_catalog/bindings/ml.lm2#L182)
 
   **Call shape [`free_network`](../../docs/core_catalog/bindings/ml.lm2#L182):**
@@ -4573,6 +5147,8 @@ The source checks cover these cases:
   Source: [neural_network.h:48](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L48)
 
   [Full method reference](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.md#method-capi_c8c0c1b569cb694b).
+
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: afan_neural_network](https://github.com/afan0918/Neural-Network)
 
 - [`ml\model_delete`](../../docs/core_catalog/bindings/ml.lm2#L7080)
 
@@ -4590,6 +5166,8 @@ The source checks cover these cases:
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_4189e7286b35f95d).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: model_delete](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L400)
+
 - [`ml\model_delete_callback`](../../docs/core_catalog/bindings/ml.lm2#L7086)
 
   delete callback.
@@ -4606,6 +5184,8 @@ The source checks cover these cases:
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_1c37a8f442aa98db).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: model_delete_callback](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L409)
+
 - [`ml\prediction_delete`](../../docs/core_catalog/bindings/ml.lm2#L7106)
 
   free all resources
@@ -4621,6 +5201,8 @@ The source checks cover these cases:
   Source: [nnom_utils.h:63](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_utils.h#L63) · [nnom_utils.h:64](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_utils.h#L64)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_212adfbffe9e46c0).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 <a id="family-data-2"></a>
 ### Data and serialization
@@ -4641,6 +5223,8 @@ The source checks cover these cases:
 
   [Full method reference](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.md#method-capi_6dd628d2b2abb103).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: afan_neural_network](https://github.com/afan0918/Neural-Network)
+
 - [`ml\save_network`](../../docs/core_catalog/bindings/ml.lm2#L120)
 
   **Call shape [`save_network`](../../docs/core_catalog/bindings/ml.lm2#L120):**
@@ -4654,6 +5238,8 @@ The source checks cover these cases:
   Source: [neural_network.h:57](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L57)
 
   [Full method reference](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.md#method-capi_f698e816fb4822c1).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: afan_neural_network](https://github.com/afan0918/Neural-Network)
 
 <a id="family-nn-shape-2"></a>
 ### Shape transformations
@@ -4679,6 +5265,8 @@ The source checks cover these cases:
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_273b1942fcbf1f15).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\shape_size`](../../docs/core_catalog/bindings/ml.lm2#L6743)
 
   nnom_qformat_t qformat(int8_t m, int8_t n);
@@ -4694,6 +5282,8 @@ The source checks cover these cases:
   Source: [nnom_layers.h:33](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L33) · [nnom_layers.h:34](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L34)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_dc6db9b05e593795).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 <a id="example-capi_dc6db9b05e593795"></a>
 #### Call template: `ml\shape_size`
@@ -4759,6 +5349,8 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
   [Full method reference](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.md#method-capi_e56fc63f281e8470).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: afan_neural_network](https://github.com/afan0918/Neural-Network)
+
 - [`ml\compute_loss`](../../docs/core_catalog/bindings/ml.lm2#L173)
 
   **Call shape [`compute_loss`](../../docs/core_catalog/bindings/ml.lm2#L173):**
@@ -4769,9 +5361,11 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [neural_network.h:54](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L54)
+  Source: [neural_network.h:54](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L54) · [neural_network.c:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/afan_neural_network/neural_network.c#L99)
 
   [Full method reference](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.md#method-capi_4c5c719b086d7fe8).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: afan_neural_network](https://github.com/afan0918/Neural-Network)
 
 - [`ml\compute_loss_derivative`](../../docs/core_catalog/bindings/ml.lm2#L92)
 
@@ -4786,6 +5380,8 @@ A forward pass evaluates the model, a loss function compares it with the target,
   Source: [neural_network.h:55](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L55)
 
   [Full method reference](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.md#method-capi_abaccd0c59cda47f).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: afan_neural_network](https://github.com/afan0918/Neural-Network)
 
 - [`ml\genann_train`](../../docs/core_catalog/bindings/ml.lm2#L383)
 
@@ -4803,6 +5399,8 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
   [Full method reference](../../docs/core_catalog/bindings/help/genann_genann.md#method-capi_eccad1895adfca02).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Backpropagation](https://en.wikipedia.org/wiki/Backpropagation) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: genann: genann_train](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L92)
+
 - [`ml\kann_train_fnn1`](../../docs/core_catalog/bindings/ml.lm2#L1348)
 
   **Call shape [`kann_train_fnn1`](../../docs/core_catalog/bindings/ml.lm2#L1348):**
@@ -4816,6 +5414,8 @@ A forward pass evaluates the model, a loss function compares it with the target,
   Source: [kann.h:234](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L234)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_a12f82b2fd77319c).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Backpropagation](https://en.wikipedia.org/wiki/Backpropagation) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_train_fnn1](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L234)
 
 - [`ml\kann_train_fnn1b`](../../docs/core_catalog/bindings/ml.lm2#L1377)
 
@@ -4833,6 +5433,8 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_768441b83edb91f6).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Backpropagation](https://en.wikipedia.org/wiki/Backpropagation) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_train_fnn1b](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L233)
+
 - [`ml\xttrain`](../../docs/core_catalog/bindings/ml.lm2#L7759)
 
   **Call shape [`xttrain`](../../docs/core_catalog/bindings/ml.lm2#L7759):**
@@ -4846,6 +5448,8 @@ A forward pass evaluates the model, a loss function compares it with the target,
   Source: [Tinn.h:30](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L30)
 
   [Full method reference](../../docs/core_catalog/bindings/help/micro_mlp_tinn.md#method-capi_4fb2d4d5251fa733).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Backpropagation](https://en.wikipedia.org/wiki/Backpropagation) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: tinn: xttrain](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L30)
 
 <a id="example-capi_4fb2d4d5251fa733"></a>
 #### Call template: `ml\xttrain`
@@ -4915,9 +5519,11 @@ Test execution status: `NOT_RUN`.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [kautodiff.h:180](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L180) · [kautodiff.h:180](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L180)
+  Source: [kautodiff.h:180](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L180)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_493263fca773885a).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_1minus](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L180)
 
 - [`ml\kad_add`](../../docs/core_catalog/bindings/ml.lm2#L1721)
 
@@ -4935,6 +5541,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_80dab22db0aeaf31).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_add](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L148)
+
 - [`ml\kad_avg`](../../docs/core_catalog/bindings/ml.lm2#L776)
 
   operators taking an indefinite number of operands (e.g. pooling)
@@ -4951,6 +5559,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_6fc5b2ad9b567664).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_avg](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L188)
+
 - [`ml\kad_avg1d`](../../docs/core_catalog/bindings/ml.lm2#L1195)
 
   1D average pooling
@@ -4963,9 +5573,11 @@ Test execution status: `NOT_RUN`.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [kautodiff.h:169](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L169) · [kautodiff.h:169](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L169)
+  Source: [kautodiff.h:169](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L169)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_0d27fe4c69897794).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_avg1d](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L169)
 
 - [`ml\kad_ce_bin`](../../docs/core_catalog/bindings/ml.lm2#L1728)
 
@@ -4979,9 +5591,11 @@ Test execution status: `NOT_RUN`.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [kautodiff.h:158](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L158) · [kautodiff.h:158](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L158)
+  Source: [kautodiff.h:158](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L158)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_1f4d7d8662a7a2f8).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_ce_bin](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L158)
 
 - [`ml\kad_ce_bin_neg`](../../docs/core_catalog/bindings/ml.lm2#L1735)
 
@@ -4995,9 +5609,11 @@ Test execution status: `NOT_RUN`.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [kautodiff.h:159](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L159) · [kautodiff.h:159](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L159)
+  Source: [kautodiff.h:159](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L159)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_d1db985db8c3b958).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_ce_bin_neg](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L159)
 
 - [`ml\kad_ce_multi`](../../docs/core_catalog/bindings/ml.lm2#L1742)
 
@@ -5011,9 +5627,11 @@ Test execution status: `NOT_RUN`.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [kautodiff.h:157](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L157) · [kautodiff.h:157](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L157)
+  Source: [kautodiff.h:157](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L157)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_a3b11324a4cc9e7e).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_ce_multi](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L157)
 
 - [`ml\kad_ce_multi_weighted`](../../docs/core_catalog/bindings/ml.lm2#L1627)
 
@@ -5029,6 +5647,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_9d3550c78423a741).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_ce_multi_weighted](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L160)
+
 - [`ml\kad_check_grad`](../../docs/core_catalog/bindings/ml.lm2#L818)
 
   **Call shape [`kad_check_grad`](../../docs/core_catalog/bindings/ml.lm2#L818):**
@@ -5042,6 +5662,8 @@ Test execution status: `NOT_RUN`.
   Source: [kautodiff.h:224](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L224)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_aae615381212e700).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Backpropagation](https://en.wikipedia.org/wiki/Backpropagation) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_check_grad](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L224)
 
 - [`ml\kad_clone`](../../docs/core_catalog/bindings/ml.lm2#L852)
 
@@ -5057,6 +5679,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_1c6ca95c37cb29f1).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_clone](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L140)
+
 - [`ml\kad_cmul`](../../docs/core_catalog/bindings/ml.lm2#L1749)
 
   f(x,y) = x * y^T (column-wise matrix product; i.e. y is transposed)
@@ -5069,9 +5693,11 @@ Test execution status: `NOT_RUN`.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [kautodiff.h:153](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L153) · [kautodiff.h:153](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L153)
+  Source: [kautodiff.h:153](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L153)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_95a3f31afcb314b8).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_cmul](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L153)
 
 - [`ml\kad_compile`](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_7e95130378a9b29c)
 
@@ -5079,9 +5705,11 @@ Test execution status: `NOT_RUN`.
 
   **Call form `kad_compile`:** variadic arguments require a finite typed specialization
 
-  Source: [kautodiff.h:100](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L100) · [kautodiff.h:100](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L100)
+  Source: [kautodiff.h:100](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L100)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_7e95130378a9b29c).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_compile](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L100)
 
 - [`ml\kad_compile_array`](../../docs/core_catalog/bindings/ml.lm2#L999)
 
@@ -5101,15 +5729,19 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_edcf4e1e498559b6).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_compile_array](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L98)
+
 - [`ml\kad_const`](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_146cd3b48f3751fd)
 
   a constant; no gradients computed; not unrolled
 
   **Call form `kad_const`:** variadic arguments require a finite typed specialization
 
-  Source: [kautodiff.h:144](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L144) · [kautodiff.h:144](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L144)
+  Source: [kautodiff.h:144](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L144)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_146cd3b48f3751fd).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_const](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L144)
 
 - [`ml\kad_conv1d`](../../docs/core_catalog/bindings/ml.lm2#L1301)
 
@@ -5123,9 +5755,11 @@ Test execution status: `NOT_RUN`.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [kautodiff.h:167](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L167) · [kautodiff.h:167](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L167)
+  Source: [kautodiff.h:167](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L167)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_7b3d5a05d701bded).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_conv1d](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L167)
 
 - [`ml\kad_conv2d`](../../docs/core_catalog/bindings/ml.lm2#L1322)
 
@@ -5139,9 +5773,11 @@ Test execution status: `NOT_RUN`.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [kautodiff.h:165](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L165) · [kautodiff.h:165](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L165)
+  Source: [kautodiff.h:165](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L165)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_8a9b2a5916660091).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_conv2d](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L165)
 
 - [`ml\kad_delete`](../../docs/core_catalog/bindings/ml.lm2#L746)
 
@@ -5159,6 +5795,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_7acc2c90845727a8).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_delete](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L101)
+
 - [`ml\kad_drand`](../../docs/core_catalog/bindings/ml.lm2#L1570)
 
   **Call shape [`kad_drand`](../../docs/core_catalog/bindings/ml.lm2#L1570):**
@@ -5173,6 +5811,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_183edfa08931b8ec).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_drand](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L217)
+
 - [`ml\kad_drand_normal`](../../docs/core_catalog/bindings/ml.lm2#L1575)
 
   **Call shape [`kad_drand_normal`](../../docs/core_catalog/bindings/ml.lm2#L1575):**
@@ -5186,6 +5826,8 @@ Test execution status: `NOT_RUN`.
   Source: [kautodiff.h:218](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L218)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_8ed8aa4bf8d2484a).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_drand_normal](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L218)
 
 - [`ml\kad_dropout`](../../docs/core_catalog/bindings/ml.lm2#L1709)
 
@@ -5202,6 +5844,8 @@ Test execution status: `NOT_RUN`.
   Source: [kautodiff.c:273](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.c#L273) · [kautodiff.h:171](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L171)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_8e7c0206ace0253f).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_dropout](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L171)
 
 - [`ml\kad_eval_at`](../../docs/core_catalog/bindings/ml.lm2#L806)
 
@@ -5222,6 +5866,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_c064cb719c5aec17).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_eval_at](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L113)
+
 - [`ml\kad_eval_marked`](../../docs/core_catalog/bindings/ml.lm2#L752)
 
   **Call shape [`kad_eval_marked`](../../docs/core_catalog/bindings/ml.lm2#L752):**
@@ -5236,6 +5882,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_537e70060657cbbf).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_eval_marked](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L115)
+
 - [`ml\kad_exp`](../../docs/core_catalog/bindings/ml.lm2#L1643)
 
   f(x) = exp(x)
@@ -5248,9 +5896,11 @@ Test execution status: `NOT_RUN`.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [kautodiff.h:181](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L181) · [kautodiff.h:181](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L181)
+  Source: [kautodiff.h:181](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L181)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_e09e074b7201c279).
+
+  **Further reading:** [DevDocs: exp (related C operation)](https://devdocs.io/c/numeric/math/exp) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_exp](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L181)
 
 - [`ml\kad_feed`](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_e4fc1ecd376b769e)
 
@@ -5258,9 +5908,11 @@ Test execution status: `NOT_RUN`.
 
   **Call form `kad_feed`:** variadic arguments require a finite typed specialization
 
-  Source: [kautodiff.h:145](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L145) · [kautodiff.h:145](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L145)
+  Source: [kautodiff.h:145](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L145)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_e4fc1ecd376b769e).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_feed](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L145)
 
 - [`ml\kad_grad`](../../docs/core_catalog/bindings/ml.lm2#L826)
 
@@ -5278,6 +5930,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_bf54fd4d9e028445).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Backpropagation](https://en.wikipedia.org/wiki/Backpropagation) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_grad](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L125)
+
 - [`ml\kad_len`](../../docs/core_catalog/bindings/ml.lm2#L1604)
 
   **Call shape [`kad_len`](../../docs/core_catalog/bindings/ml.lm2#L1604):**
@@ -5291,6 +5945,8 @@ Test execution status: `NOT_RUN`.
   Source: [kautodiff.h:239](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L239)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_7ad113e4ebee4519).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_len](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L239)
 
 - [`ml\kad_load`](../../docs/core_catalog/bindings/ml.lm2#L923)
 
@@ -5306,6 +5962,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_1e57c1dc4f7e1a5d).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_load](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L211)
+
 - [`ml\kad_log`](../../docs/core_catalog/bindings/ml.lm2#L1649)
 
   f(x) = log(x)
@@ -5318,9 +5976,11 @@ Test execution status: `NOT_RUN`.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [kautodiff.h:182](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L182) · [kautodiff.h:182](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L182)
+  Source: [kautodiff.h:182](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L182)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_72358cb238599186).
+
+  **Further reading:** [DevDocs: log (related C operation)](https://devdocs.io/c/numeric/math/log) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_log](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L182)
 
 - [`ml\kad_max1d`](../../docs/core_catalog/bindings/ml.lm2#L1204)
 
@@ -5334,9 +5994,11 @@ Test execution status: `NOT_RUN`.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [kautodiff.h:168](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L168) · [kautodiff.h:168](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L168)
+  Source: [kautodiff.h:168](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L168)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_555b84f912adce3d).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_max1d](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L168)
 
 - [`ml\kad_max2d`](../../docs/core_catalog/bindings/ml.lm2#L1245)
 
@@ -5350,9 +6012,11 @@ Test execution status: `NOT_RUN`.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [kautodiff.h:166](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L166) · [kautodiff.h:166](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L166)
+  Source: [kautodiff.h:166](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L166)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_b7b6ab957e334eed).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_max2d](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L166)
 
 - [`ml\kad_mse`](../../docs/core_catalog/bindings/ml.lm2#L1763)
 
@@ -5370,6 +6034,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_397d0229a9f7e297).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_mse](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L156)
+
 - [`ml\kad_mul`](../../docs/core_catalog/bindings/ml.lm2#L1770)
 
   f(x,y) = x * y (generalized element-wise product)
@@ -5382,9 +6048,11 @@ Test execution status: `NOT_RUN`.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [kautodiff.h:150](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L150) · [kautodiff.h:150](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L150)
+  Source: [kautodiff.h:150](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L150)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_ce1f500ab4ff820d).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_mul](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L150)
 
 - [`ml\kad_n_pivots`](../../docs/core_catalog/bindings/ml.lm2#L735)
 
@@ -5400,6 +6068,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_b3accdba75eb3d12).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_n_pivots](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L138)
+
 - [`ml\kad_print_graph`](../../docs/core_catalog/bindings/ml.lm2#L911)
 
   **Call shape [`kad_print_graph`](../../docs/core_catalog/bindings/ml.lm2#L911):**
@@ -5413,6 +6083,8 @@ Test execution status: `NOT_RUN`.
   Source: [kautodiff.h:223](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L223)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_dccb406a03bf0fe2).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_print_graph](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L223)
 
 - [`ml\kad_rand`](../../docs/core_catalog/bindings/ml.lm2#L1584)
 
@@ -5428,6 +6100,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_54617fea29b749fb).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_rand](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L216)
+
 - [`ml\kad_relu`](../../docs/core_catalog/bindings/ml.lm2#L1655)
 
   f(x) = max{0,x} (element-wise rectifier, aka ReLU)
@@ -5440,9 +6114,11 @@ Test execution status: `NOT_RUN`.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [kautodiff.h:178](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L178) · [kautodiff.h:178](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L178)
+  Source: [kautodiff.h:178](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L178)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_e3ace1753ea180a3).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [Repository: kann: kad_relu](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L178)
 
 - [`ml\kad_reverse`](../../docs/core_catalog/bindings/ml.lm2#L1121)
 
@@ -5457,6 +6133,8 @@ Test execution status: `NOT_RUN`.
   Source: [kautodiff.h:202](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L202)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_533806aa41edf27e).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_reverse](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L202)
 
 - [`ml\kad_rng`](../../docs/core_catalog/bindings/ml.lm2#L1552)
 
@@ -5474,6 +6152,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_7ebca89b3babe0f7).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_rng](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L214)
+
 - [`ml\kad_sample_normal`](../../docs/core_catalog/bindings/ml.lm2#L1661)
 
   f(x) = x * r, where r is drawn from a standard normal distribution
@@ -5486,9 +6166,11 @@ Test execution status: `NOT_RUN`.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [kautodiff.h:172](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L172) · [kautodiff.h:172](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L172)
+  Source: [kautodiff.h:172](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L172)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_b54805fbdc7aaa3a).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_sample_normal](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L172)
 
 - [`ml\kad_save`](../../docs/core_catalog/bindings/ml.lm2#L899)
 
@@ -5506,6 +6188,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_8ca04975c53f90b0).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_save](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L210)
+
 - [`ml\kad_saxpy`](../../docs/core_catalog/bindings/ml.lm2#L677)
 
   **Call shape [`kad_saxpy`](../../docs/core_catalog/bindings/ml.lm2#L677):**
@@ -5520,6 +6204,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_f5acc2ba3448dc12).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_saxpy](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L219)
+
 - [`ml\kad_select`](../../docs/core_catalog/bindings/ml.lm2#L866)
 
   f(x_1,...,x_n;i) = x_i (select pooling; -1 for the last)
@@ -5532,9 +6218,11 @@ Test execution status: `NOT_RUN`.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [kautodiff.h:191](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L191) · [kautodiff.h:191](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L191)
+  Source: [kautodiff.h:191](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L191)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_9edc40f460c113ad).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_select](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L191)
 
 - [`ml\kad_sigm`](../../docs/core_catalog/bindings/ml.lm2#L1667)
 
@@ -5548,9 +6236,11 @@ Test execution status: `NOT_RUN`.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [kautodiff.h:176](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L176) · [kautodiff.h:176](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L176)
+  Source: [kautodiff.h:176](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L176)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_eef0bca8b0e898ae).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_sigm](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L176)
 
 - [`ml\kad_sin`](../../docs/core_catalog/bindings/ml.lm2#L1673)
 
@@ -5564,9 +6254,11 @@ Test execution status: `NOT_RUN`.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [kautodiff.h:183](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L183) · [kautodiff.h:183](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L183)
+  Source: [kautodiff.h:183](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L183)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_bd040247e2c7073a).
+
+  **Further reading:** [DevDocs: sin (related C operation)](https://devdocs.io/c/numeric/math/sin) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_sin](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L183)
 
 - [`ml\kad_size_const`](../../docs/core_catalog/bindings/ml.lm2#L716)
 
@@ -5580,9 +6272,11 @@ Test execution status: `NOT_RUN`.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [kautodiff.h:207](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L207) · [kautodiff.h:207](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L207)
+  Source: [kautodiff.h:207](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L207)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_487e691987a71e0b).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_size_const](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L207)
 
 - [`ml\kad_size_var`](../../docs/core_catalog/bindings/ml.lm2#L723)
 
@@ -5600,6 +6294,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_227a6b14a1d4413d).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_size_var](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L206)
+
 - [`ml\kad_square`](../../docs/core_catalog/bindings/ml.lm2#L1685)
 
   operators taking one operand
@@ -5616,6 +6312,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_9124310967e14942).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_square](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L175)
+
 - [`ml\kad_srand`](../../docs/core_catalog/bindings/ml.lm2#L946)
 
   **Call shape [`kad_srand`](../../docs/core_catalog/bindings/ml.lm2#L946):**
@@ -5630,6 +6328,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_851fa6042ed5b2f6).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_srand](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L215)
+
 - [`ml\kad_stack`](../../docs/core_catalog/bindings/ml.lm2#L790)
 
   f(x_1,...,x_n) = [x_1,...,x_n] (stack pooling)
@@ -5642,9 +6342,11 @@ Test execution status: `NOT_RUN`.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [kautodiff.h:190](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L190) · [kautodiff.h:190](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L190)
+  Source: [kautodiff.h:190](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L190)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_d2bdf71a24b82150).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_stack](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L190)
 
 - [`ml\kad_stdnorm`](../../docs/core_catalog/bindings/ml.lm2#L1691)
 
@@ -5658,9 +6360,11 @@ Test execution status: `NOT_RUN`.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [kautodiff.h:185](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L185) · [kautodiff.h:185](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L185)
+  Source: [kautodiff.h:185](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L185)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_6b5aa5f227feafa6).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_stdnorm](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L185)
 
 - [`ml\kad_sub`](../../docs/core_catalog/bindings/ml.lm2#L1777)
 
@@ -5674,9 +6378,11 @@ Test execution status: `NOT_RUN`.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [kautodiff.h:149](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L149) · [kautodiff.h:149](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L149)
+  Source: [kautodiff.h:149](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L149)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_1bba56aa1b23597c).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_sub](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L149)
 
 - [`ml\kad_switch`](../../docs/core_catalog/bindings/ml.lm2#L764)
 
@@ -5690,9 +6396,11 @@ Test execution status: `NOT_RUN`.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [kautodiff.h:203](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L203) · [kautodiff.h:203](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L203)
+  Source: [kautodiff.h:203](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L203)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_d11d46cdc06bf60e).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_switch](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L203)
 
 - [`ml\kad_sync_dim`](../../docs/core_catalog/bindings/ml.lm2#L839)
 
@@ -5708,6 +6416,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_bbe56b2d98652970).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_sync_dim](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L116)
+
 - [`ml\kad_tanh`](../../docs/core_catalog/bindings/ml.lm2#L1697)
 
   f(x) = (1-exp(-2x)) / (1+exp(-2x)) (element-wise tanh)
@@ -5720,9 +6430,11 @@ Test execution status: `NOT_RUN`.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [kautodiff.h:177](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L177) · [kautodiff.h:177](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L177)
+  Source: [kautodiff.h:177](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L177)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_93e5cb805bbdc6a6).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_tanh](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L177)
 
 - [`ml\kad_trap_fe`](../../docs/core_catalog/bindings/ml.lm2#L1560)
 
@@ -5739,6 +6451,8 @@ Test execution status: `NOT_RUN`.
   Source: [kautodiff.c:2358](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.c#L2358) · [kautodiff.h:221](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L221)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_19befc21ee3d9778).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_trap_fe](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L222)
 
 - [`ml\kad_unroll`](../../docs/core_catalog/bindings/ml.lm2#L884)
 
@@ -5758,6 +6472,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_d66a0ee11268cb80).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_unroll](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L137)
+
 - [`ml\kad_var`](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_4955583869d30c7f)
 
   define a variable, a constant or a feed (placeholder in TensorFlow)
@@ -5767,6 +6483,8 @@ Test execution status: `NOT_RUN`.
   Source: [kautodiff.h:142](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L142) · [kautodiff.h:143](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L143)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_4955583869d30c7f).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_var](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L143)
 
 <a id="example-capi_7ad113e4ebee4519"></a>
 #### Call template: `ml\kad_len`
@@ -5811,9 +6529,11 @@ Test execution status: `NOT_RUN`.
 
   **Call form `kad_concat`:** variadic arguments require a finite typed specialization
 
-  Source: [kautodiff.h:199](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L199) · [kautodiff.h:199](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L199)
+  Source: [kautodiff.h:199](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L199)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_e381295b3ef30304).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_concat](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L199)
 
 - [`ml\kad_concat_array`](../../docs/core_catalog/bindings/ml.lm2#L692)
 
@@ -5827,9 +6547,11 @@ Test execution status: `NOT_RUN`.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [kautodiff.h:200](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L200) · [kautodiff.h:200](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L200)
+  Source: [kautodiff.h:200](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L200)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_4f0228f3ef56b3f1).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_concat_array](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L200)
 
 - [`ml\kad_reshape`](../../docs/core_catalog/bindings/ml.lm2#L1284)
 
@@ -5843,9 +6565,11 @@ Test execution status: `NOT_RUN`.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [kautodiff.h:201](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L201) · [kautodiff.h:201](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L201)
+  Source: [kautodiff.h:201](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L201)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_4073921fff24b830).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_reshape](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L201)
 
 - [`ml\kad_slice`](../../docs/core_catalog/bindings/ml.lm2#L1179)
 
@@ -5862,6 +6586,8 @@ Test execution status: `NOT_RUN`.
   Source: [kautodiff.c:291](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.c#L291) · [kautodiff.h:197](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L197)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_dd6ecbf6637bcea5).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_slice](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L198)
 
 <a id="family-nn-matrix"></a>
 ### Matrix products
@@ -5880,9 +6606,11 @@ Test execution status: `NOT_RUN`.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [kautodiff.h:152](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L152) · [kautodiff.h:152](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L152)
+  Source: [kautodiff.h:152](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L152)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_16dff0fed62da5a2).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_matmul](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L152)
 
 <a id="family-nn-reduce"></a>
 ### Axis reductions
@@ -5904,9 +6632,11 @@ Test execution status: `NOT_RUN`.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [kautodiff.h:189](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L189) · [kautodiff.h:189](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L189)
+  Source: [kautodiff.h:189](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L189)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_817b4b6b9a439cb7).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_max](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L189)
 
 - [`ml\kad_reduce_mean`](../../docs/core_catalog/bindings/ml.lm2#L1108)
 
@@ -5920,9 +6650,11 @@ Test execution status: `NOT_RUN`.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [kautodiff.h:195](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L195) · [kautodiff.h:195](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L195)
+  Source: [kautodiff.h:195](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L195)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_b47aaf864360e49c).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_reduce_mean](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L195)
 
 - [`ml\kad_reduce_sum`](../../docs/core_catalog/bindings/ml.lm2#L1115)
 
@@ -5939,6 +6671,8 @@ Test execution status: `NOT_RUN`.
   Source: [kautodiff.h:193](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L193) · [kautodiff.h:194](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L194)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_5fdf576e49f0284d).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_reduce_sum](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L194)
 
 <a id="family-nn-normalize-2"></a>
 ### Normalization
@@ -5957,9 +6691,11 @@ Test execution status: `NOT_RUN`.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [kautodiff.h:179](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L179) · [kautodiff.h:179](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L179)
+  Source: [kautodiff.h:179](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L179)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_fb101f6e5bfe5032).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Softmax function](https://en.wikipedia.org/wiki/Softmax_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kad_softmax](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L179)
 
 <a id="family-nn-pointwise-6"></a>
 ### Element-wise operations
@@ -5988,6 +6724,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_1fe190d17f88d382).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_cost](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L133)
+
 - [`ml\kann_cost_fnn1`](../../docs/core_catalog/bindings/ml.lm2#L1458)
 
   **Call shape [`kann_cost_fnn1`](../../docs/core_catalog/bindings/ml.lm2#L1458):**
@@ -6002,6 +6740,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_bff9290feda377d8).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_cost_fnn1](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L235)
+
 - [`ml\kann_grad_clip`](../../docs/core_catalog/bindings/ml.lm2#L640)
 
   **Call shape [`kann_grad_clip`](../../docs/core_catalog/bindings/ml.lm2#L640):**
@@ -6015,6 +6755,8 @@ Test execution status: `NOT_RUN`.
   Source: [kann.h:204](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L204)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_bbe4ad8e3bc846f9).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Backpropagation](https://en.wikipedia.org/wiki/Backpropagation) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_grad_clip](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L204)
 
 <a id="family-layer-3"></a>
 ### Layers and model execution
@@ -6034,6 +6776,8 @@ Test execution status: `NOT_RUN`.
   Source: [kann.h:216](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L216)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_b375eb2557b3da84).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_layer_cost](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L216)
 
 <a id="purpose-utilities"></a>
 ## Parameters and support operations
@@ -6062,6 +6806,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_26eaaf041b5be505).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\genann_randomize`](../../docs/core_catalog/bindings/ml.lm2#L431)
 
   Sets weights randomly. Called by init.
@@ -6077,6 +6823,8 @@ Test execution status: `NOT_RUN`.
   Source: [genann.h:79](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L79) · [genann.h:80](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L80)
 
   [Full method reference](../../docs/core_catalog/bindings/help/genann_genann.md#method-capi_2b9e20c496f495a8).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: genann: genann_randomize](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L80)
 
 - [`ml\kann_RMSprop`](../../docs/core_catalog/bindings/ml.lm2#L662)
 
@@ -6094,6 +6842,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_08c8ddbefc4d01b5).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_RMSprop](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L201)
+
 - [`ml\kann_apply1`](../../docs/core_catalog/bindings/ml.lm2#L1470)
 
   **Call shape [`kann_apply1`](../../docs/core_catalog/bindings/ml.lm2#L1470):**
@@ -6107,6 +6857,8 @@ Test execution status: `NOT_RUN`.
   Source: [kann.h:237](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L237)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_b195ba9b508e75b0).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_apply1](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L237)
 
 - [`ml\kann_apply1_to`](../../docs/core_catalog/bindings/ml.lm2#L1486)
 
@@ -6122,6 +6874,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_e213f6a3d82e06a9).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_apply1_to](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L236)
+
 - [`ml\kann_class_error`](../../docs/core_catalog/bindings/ml.lm2#L958)
 
   **Call shape [`kann_class_error`](../../docs/core_catalog/bindings/ml.lm2#L958):**
@@ -6135,6 +6889,8 @@ Test execution status: `NOT_RUN`.
   Source: [kann.h:137](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L137)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_20ff420784bebd54).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_class_error](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L137)
 
 - [`ml\kann_feed_dim`](../../docs/core_catalog/bindings/ml.lm2#L974)
 
@@ -6154,6 +6910,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_52b5d97be6564da2).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_feed_dim](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L171)
+
 - [`ml\kann_find`](../../docs/core_catalog/bindings/ml.lm2#L983)
 
   Find a node
@@ -6172,6 +6930,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_983d53368a84e5ba).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_find](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L160)
+
 - [`ml\kann_mt`](../../docs/core_catalog/bindings/ml.lm2#L1442)
 
   Enable/disable multi-threading (requiring pthread)
@@ -6188,6 +6948,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_1745e1d1b7d64741).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_mt](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L110)
+
 - [`ml\kann_shuffle`](../../docs/core_catalog/bindings/ml.lm2#L703)
 
   **Call shape [`kann_shuffle`](../../docs/core_catalog/bindings/ml.lm2#L703):**
@@ -6201,6 +6963,8 @@ Test execution status: `NOT_RUN`.
   Source: [kann.h:203](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L203)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_3889aab2e4cf754a).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_shuffle](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L203)
 
 - [`ml\kann_switch`](../../docs/core_catalog/bindings/ml.lm2#L1400)
 
@@ -6218,6 +6982,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_13efd091c3c24235).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_switch](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L188)
+
 - [`ml\kann_unroll`](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_2d2a5a75d2d58227)
 
   Unroll an RNN
@@ -6229,6 +6995,8 @@ Test execution status: `NOT_RUN`.
   Source: [kann.h:84](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L84) · [kann.h:92](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L92)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_2d2a5a75d2d58227).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_unroll](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L92)
 
 - [`ml\kann_unroll_array`](../../docs/core_catalog/bindings/ml.lm2#L1498)
 
@@ -6243,6 +7011,8 @@ Test execution status: `NOT_RUN`.
   Source: [kann.h:94](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L94)
 
   [Full method reference](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_80de6ae90386b4fc).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: kann: kann_unroll_array](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L94)
 
 - [`ml\local_q15_to_q7`](../../docs/core_catalog/bindings/ml.lm2#L5112)
 
@@ -6260,6 +7030,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_af565c87001dd118).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_q15_to_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L884)
+
 - [`ml\local_q7_to_q15`](../../docs/core_catalog/bindings/ml.lm2#L5604)
 
   **Call shape [`local_q7_to_q15`](../../docs/core_catalog/bindings/ml.lm2#L5604):**
@@ -6273,6 +7045,8 @@ Test execution status: `NOT_RUN`.
   Source: [nnom_local.h:881](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L881)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_909686fa87dd70c8).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_q7_to_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L881)
 
 - [`ml\local_q7_to_q15_no_shift`](../../docs/core_catalog/bindings/ml.lm2#L5612)
 
@@ -6290,6 +7064,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_6a90022faed36907).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_q7_to_q15_no_shift](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L880)
+
 - [`ml\nnom_alignto`](../../docs/core_catalog/bindings/ml.lm2#L6125)
 
   utils
@@ -6305,6 +7081,8 @@ Test execution status: `NOT_RUN`.
   Source: [nnom.h:379](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L379) · [nnom.h:380](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L380)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_b0bda159d97e663a).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: nnom_alignto](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L380)
 
 - [`ml\nnom_hook_length`](../../docs/core_catalog/bindings/ml.lm2#L6774)
 
@@ -6322,6 +7100,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_eccb218bda9e84a6).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: nnom_hook_length](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L382)
+
 - [`ml\nnom_io_length`](../../docs/core_catalog/bindings/ml.lm2#L6785)
 
   return the length of the io lists
@@ -6337,6 +7117,8 @@ Test execution status: `NOT_RUN`.
   Source: [nnom.c:456](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom.c#L456) · [nnom.h:381](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L381)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_7a49946b58b65c95).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: nnom_io_length](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L381)
 
 - [`ml\nnom_set_static_buf`](../../docs/core_catalog/bindings/ml.lm2#L4616)
 
@@ -6354,6 +7136,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_6f2c772ed5a15183).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: nnom_set_static_buf](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L335)
+
 - [`ml\simple_cell_build`](../../docs/core_catalog/bindings/ml.lm2#L7174)
 
   the state buffer and computational buffer shape of the cell
@@ -6369,6 +7153,8 @@ Test execution status: `NOT_RUN`.
   Source: [nnom_simple_cell.c:62](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_simple_cell.c#L62) · [nnom_simple_cell.h:78](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_simple_cell.h#L78)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_7fcc9a41c9868f98).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 - [`ml\simple_cell_s`](../../docs/core_catalog/bindings/ml.lm2#L6699)
 
@@ -6386,6 +7172,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_a159e879889e6ce9).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\upsample_build`](../../docs/core_catalog/bindings/ml.lm2#L7027)
 
   Methods
@@ -6401,6 +7189,8 @@ Test execution status: `NOT_RUN`.
   Source: [nnom_upsample.h:46](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_upsample.h#L46) · [nnom_upsample.h:47](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_upsample.h#L47)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_1046bf3cd132517e).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
 - [`ml\upsample_s`](../../docs/core_catalog/bindings/ml.lm2#L6721)
 
@@ -6418,6 +7208,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_c07555b84e2f3e15).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
+
 - [`ml\xtbuild`](../../docs/core_catalog/bindings/ml.lm2#L7720)
 
   **Call shape [`xtbuild`](../../docs/core_catalog/bindings/ml.lm2#L7720):**
@@ -6431,6 +7223,8 @@ Test execution status: `NOT_RUN`.
   Source: [Tinn.h:32](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L32)
 
   [Full method reference](../../docs/core_catalog/bindings/help/micro_mlp_tinn.md#method-capi_dc5efa89fe030619).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: tinn: xtbuild](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L32)
 
 - [`ml\xtprint`](../../docs/core_catalog/bindings/ml.lm2#L7771)
 
@@ -6447,5 +7241,7 @@ Test execution status: `NOT_RUN`.
   Source: [Tinn.c:169](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.c#L169) · [Tinn.h:40](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L40)
 
   [Full method reference](../../docs/core_catalog/bindings/help/micro_mlp_tinn.md#method-capi_6e5e534ece637e10).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: tinn: xtprint](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L40)
 
 [All operator groups](../operators.en.md)

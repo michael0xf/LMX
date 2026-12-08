@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_50ba181697b2e286"></a>
 ## `drwav_alaw_to_f32`
 
@@ -34,6 +36,8 @@ audio\dr_wav\drwav_alaw_to_f32(input_pOut input_pIn input_sampleCount)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [dr_wav.h:1193](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1193) · [dr_wav.h:1194](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1194)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_alaw_to_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1194)
 
 
 <a id="method-capi_ab16f5d45c205097"></a>
@@ -65,6 +69,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1158](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1158) · [dr_wav.h:1159](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1159)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_alaw_to_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1159)
+
 
 <a id="method-capi_f88f3b8907790d75"></a>
 ## `drwav_alaw_to_s32`
@@ -94,6 +100,8 @@ audio\dr_wav\drwav_alaw_to_s32(input_pOut input_pIn input_sampleCount)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [dr_wav.h:1228](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1228) · [dr_wav.h:1229](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1229)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_alaw_to_s32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1229)
 
 
 <a id="method-capi_a879fc2356f232b2"></a>
@@ -125,6 +133,8 @@ Source: [dr_wav.h:1337](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_bytes_to_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1337)
+
 
 <a id="method-capi_019ad58396e9b129"></a>
 ## `drwav_bytes_to_s16`
@@ -154,6 +164,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [dr_wav.h:1332](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1332)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_bytes_to_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1332)
 
 
 <a id="method-capi_d3ac8e0380cf3b81"></a>
@@ -185,6 +197,8 @@ Source: [dr_wav.h:1334](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_bytes_to_s32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1334)
+
 
 <a id="method-capi_282be5d5b487e620"></a>
 ## `drwav_bytes_to_s64`
@@ -214,6 +228,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [dr_wav.h:1336](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1336)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_bytes_to_s64](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1336)
 
 
 <a id="method-capi_2a94760335a88863"></a>
@@ -245,6 +261,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1330](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1330) · [dr_wav.h:1331](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1331)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_bytes_to_u16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1331)
+
 
 <a id="method-capi_b21078314434359a"></a>
 ## `drwav_bytes_to_u32`
@@ -274,6 +292,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [dr_wav.h:1333](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1333)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_bytes_to_u32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1333)
 
 
 <a id="method-capi_a30e011ce2be5874"></a>
@@ -305,6 +325,8 @@ Source: [dr_wav.h:1335](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_bytes_to_u64](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1335)
+
 
 <a id="method-capi_5cb3d4533bf79bda"></a>
 ## `drwav_f32_to_s16`
@@ -334,6 +356,8 @@ audio\dr_wav\drwav_f32_to_s16(input_pOut input_pIn input_sampleCount)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [dr_wav.h:1152](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1152) · [dr_wav.h:1153](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1153)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_f32_to_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1153)
 
 
 <a id="method-capi_57774f7e9170ec67"></a>
@@ -365,6 +389,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1222](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1222) · [dr_wav.h:1223](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1223)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_f32_to_s32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1223)
+
 
 <a id="method-capi_489b6061adc0fe7f"></a>
 ## `drwav_f64_to_f32`
@@ -394,6 +420,8 @@ audio\dr_wav\drwav_f64_to_f32(input_pOut input_pIn input_sampleCount)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [dr_wav.h:1190](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1190) · [dr_wav.h:1191](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1191)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_f64_to_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1191)
 
 
 <a id="method-capi_68c40252bc7395a7"></a>
@@ -425,6 +453,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1155](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1155) · [dr_wav.h:1156](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1156)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_f64_to_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1156)
+
 
 <a id="method-capi_d1769036ef2fabe2"></a>
 ## `drwav_f64_to_s32`
@@ -455,6 +485,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1225](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1225) · [dr_wav.h:1226](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1226)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_f64_to_s32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1226)
+
 
 <a id="method-capi_889c7ea4839bccac"></a>
 ## `drwav_fmt_get_format`
@@ -484,6 +516,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [dr_wav.h:381](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L381)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_fmt_get_format](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L381)
 
 
 <a id="method-capi_001fdb51ec9c13d9"></a>
@@ -516,6 +550,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1342](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1342) · [dr_wav.h:1343](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1343)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_fourcc_equal](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1343)
+
 
 <a id="method-capi_4a4b1f85831acf7e"></a>
 ## `drwav_free`
@@ -525,7 +561,7 @@ Source: [dr_wav.h:1342](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 ```c
 DRWAV_API void drwav_free ( void * p , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -545,6 +581,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1327](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1327) · [dr_wav.h:1328](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1328)
 
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_free](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1328)
+
 
 <a id="method-capi_68d4c98938a7aa04"></a>
 ## `drwav_get_cursor_in_pcm_frames`
@@ -553,7 +591,7 @@ Source: [dr_wav.h:1327](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
 | `pCursor` | `@drwav_uint64` | — |
 
 **LMX result type:** `drwav_result`.
@@ -576,6 +614,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1097](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1097) · [dr_wav.h:1100](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1100)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_get_cursor_in_pcm_frames](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1100)
+
 
 <a id="method-capi_f215a85078f5a346"></a>
 ## `drwav_get_length_in_pcm_frames`
@@ -584,7 +624,7 @@ Source: [dr_wav.h:1097](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
 | `pLength` | `@drwav_uint64` | — |
 
 **LMX result type:** `drwav_result`.
@@ -606,6 +646,8 @@ audio\dr_wav\drwav_get_length_in_pcm_frames(input_pWav input_pLength)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [dr_wav.h:1102](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1102) · [dr_wav.h:1105](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1105)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_get_length_in_pcm_frames](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1105)
 
 
 <a id="method-capi_38e735d69d31ee59"></a>
@@ -638,6 +680,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1339](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1339) · [dr_wav.h:1340](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1340)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_guid_equal](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1340)
+
 
 <a id="method-capi_bf92eed806b5b001"></a>
 ## `drwav_init`
@@ -646,12 +690,12 @@ Source: [dr_wav.h:1339](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
 | `onRead` | `drwav_read_proc` | — |
 | `onSeek` | `drwav_seek_proc` | — |
 | `onTell` | `drwav_tell_proc` | — |
-| `pUserData` | `@` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pUserData` | `@` | Application-defined context associated with this operation or object. † |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `drwav_bool32`.
 
@@ -699,6 +743,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:967](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L967) · [dr_wav.h:996](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L996)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_init](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L996)
+
 
 <a id="method-capi_664a01799b441110"></a>
 ## `drwav_init_ex`
@@ -707,7 +753,7 @@ Source: [dr_wav.h:967](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
 | `onRead` | `drwav_read_proc` | — |
 | `onSeek` | `drwav_seek_proc` | — |
 | `onTell` | `drwav_tell_proc` | — |
@@ -715,7 +761,7 @@ Source: [dr_wav.h:967](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 | `pReadSeekTellUserData` | `@` | — |
 | `pChunkUserData` | `@` | — |
 | `flags` | `drwav_uint32` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `drwav_bool32`.
 
@@ -735,7 +781,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:997](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L997)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_init_ex](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L997)
 
 
 <a id="method-capi_1d78958808f43284"></a>
@@ -745,9 +791,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@drwav` | — |
-| `filename` | `const_char_ptr` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
+| `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `drwav_bool32`.
 
@@ -773,6 +819,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1240](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1240) · [dr_wav.h:1247](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1247)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_init_file](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1247)
+
 
 <a id="method-capi_bdb4ba251bae1f39"></a>
 ## `drwav_init_file_ex`
@@ -781,12 +829,12 @@ Source: [dr_wav.h:1240](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@drwav` | — |
-| `filename` | `const_char_ptr` | — |
+| `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
+| `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 | `onChunk` | `drwav_chunk_proc` | — |
 | `pChunkUserData` | `@` | — |
 | `flags` | `drwav_uint32` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `drwav_bool32`.
 
@@ -806,7 +854,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1248](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1248)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_init_file_ex](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1248)
 
 
 <a id="method-capi_0dbcb2b914e434eb"></a>
@@ -816,12 +864,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
 | `filename` | `const_wchar_t_ptr` | — |
 | `onChunk` | `drwav_chunk_proc` | — |
 | `pChunkUserData` | `@` | — |
 | `flags` | `drwav_uint32` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `drwav_bool32`.
 
@@ -841,7 +889,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1250](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1250)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_init_file_ex_w](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1250)
 
 
 <a id="method-capi_ae6952e90e5b4c19"></a>
@@ -851,9 +899,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
 | `filename` | `const_wchar_t_ptr` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `drwav_bool32`.
 
@@ -873,7 +921,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1249](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1249)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_init_file_w](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1249)
 
 
 <a id="method-capi_2f4312725931e61f"></a>
@@ -883,10 +931,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@drwav` | — |
-| `filename` | `const_char_ptr` | — |
+| `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
+| `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 | `flags` | `drwav_uint32` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `drwav_bool32`.
 
@@ -906,7 +954,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1251](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1251)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_init_file_with_metadata](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1251)
 
 
 <a id="method-capi_bc9efb2203fd2538"></a>
@@ -916,10 +964,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
 | `filename` | `const_wchar_t_ptr` | — |
 | `flags` | `drwav_uint32` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `drwav_bool32`.
 
@@ -939,7 +987,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1252](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1252)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_init_file_with_metadata_w](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1252)
 
 
 <a id="method-capi_db60c6ab041f16ff"></a>
@@ -949,10 +997,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@drwav` | — |
-| `filename` | `const_char_ptr` | — |
+| `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
+| `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 | `pFormat` | `@const_drwav_data_format` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `drwav_bool32`.
 
@@ -978,6 +1026,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1255](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1255) · [dr_wav.h:1262](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1262)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_init_file_write](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1262)
+
 
 <a id="method-capi_ac9ae8dcf2e64baf"></a>
 ## `drwav_init_file_write_sequential`
@@ -986,11 +1036,11 @@ Source: [dr_wav.h:1255](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@drwav` | — |
-| `filename` | `const_char_ptr` | — |
+| `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
+| `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 | `pFormat` | `@const_drwav_data_format` | — |
 | `totalSampleCount` | `drwav_uint64` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `drwav_bool32`.
 
@@ -1010,7 +1060,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1263](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1263)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_init_file_write_sequential](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1263)
 
 
 <a id="method-capi_12e57dc248a5d080"></a>
@@ -1020,11 +1070,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@drwav` | — |
-| `filename` | `const_char_ptr` | — |
+| `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
+| `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 | `pFormat` | `@const_drwav_data_format` | — |
 | `totalPCMFrameCount` | `drwav_uint64` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `drwav_bool32`.
 
@@ -1044,7 +1094,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1264](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1264)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_init_file_write_sequential_pcm_frames](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1264)
 
 
 <a id="method-capi_1d82ea451ad3ce6c"></a>
@@ -1054,11 +1104,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
 | `filename` | `const_wchar_t_ptr` | — |
 | `pFormat` | `@const_drwav_data_format` | — |
 | `totalPCMFrameCount` | `drwav_uint64` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `drwav_bool32`.
 
@@ -1078,7 +1128,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1267](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1267)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_init_file_write_sequential_pcm_frames_w](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1267)
 
 
 <a id="method-capi_25c77a1b7346429d"></a>
@@ -1088,11 +1138,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
 | `filename` | `const_wchar_t_ptr` | — |
 | `pFormat` | `@const_drwav_data_format` | — |
 | `totalSampleCount` | `drwav_uint64` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `drwav_bool32`.
 
@@ -1112,7 +1162,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1266](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1266)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_init_file_write_sequential_w](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1266)
 
 
 <a id="method-capi_0b03cdc1bd25015b"></a>
@@ -1122,10 +1172,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
 | `filename` | `const_wchar_t_ptr` | — |
 | `pFormat` | `@const_drwav_data_format` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `drwav_bool32`.
 
@@ -1145,7 +1195,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1265](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1265)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_init_file_write_w](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1265)
 
 
 <a id="method-capi_6ed06742887fccb8"></a>
@@ -1155,10 +1205,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
 | `data` | `const_void_ptr` | — |
-| `dataSize` | `size_t` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `dataSize` | `size_t` | Length or extent of the data referenced by `data`. † |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `drwav_bool32`.
 
@@ -1185,6 +1235,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1270](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1270) · [dr_wav.h:1278](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1278)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_init_memory](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1278)
+
 
 <a id="method-capi_9bb5d557a237e455"></a>
 ## `drwav_init_memory_ex`
@@ -1193,13 +1245,13 @@ Source: [dr_wav.h:1270](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
 | `data` | `const_void_ptr` | — |
-| `dataSize` | `size_t` | — |
+| `dataSize` | `size_t` | Length or extent of the data referenced by `data`. † |
 | `onChunk` | `drwav_chunk_proc` | — |
 | `pChunkUserData` | `@` | — |
 | `flags` | `drwav_uint32` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `drwav_bool32`.
 
@@ -1219,7 +1271,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1279](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1279)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_init_memory_ex](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1279)
 
 
 <a id="method-capi_f3e6635e89d45395"></a>
@@ -1229,11 +1281,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
 | `data` | `const_void_ptr` | — |
-| `dataSize` | `size_t` | — |
+| `dataSize` | `size_t` | Length or extent of the data referenced by `data`. † |
 | `flags` | `drwav_uint32` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `drwav_bool32`.
 
@@ -1253,7 +1305,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1280](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1280)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_init_memory_with_metadata](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1280)
 
 
 <a id="method-capi_f98514bfe0f9373f"></a>
@@ -1263,11 +1315,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
 | `ppData` | `@@` | — |
 | `pDataSize` | `@size_t` | — |
 | `pFormat` | `@const_drwav_data_format` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `drwav_bool32`.
 
@@ -1294,6 +1346,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1282](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1282) · [dr_wav.h:1290](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1290)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_init_memory_write](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1290)
+
 
 <a id="method-capi_73d71d2acb2d9525"></a>
 ## `drwav_init_memory_write_sequential`
@@ -1302,12 +1356,12 @@ Source: [dr_wav.h:1282](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
 | `ppData` | `@@` | — |
 | `pDataSize` | `@size_t` | — |
 | `pFormat` | `@const_drwav_data_format` | — |
 | `totalSampleCount` | `drwav_uint64` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `drwav_bool32`.
 
@@ -1327,7 +1381,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1291](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1291)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_init_memory_write_sequential](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1291)
 
 
 <a id="method-capi_7ab3db6729362b0e"></a>
@@ -1337,12 +1391,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
 | `ppData` | `@@` | — |
 | `pDataSize` | `@size_t` | — |
 | `pFormat` | `@const_drwav_data_format` | — |
 | `totalPCMFrameCount` | `drwav_uint64` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `drwav_bool32`.
 
@@ -1362,7 +1416,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1292](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1292)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_init_memory_write_sequential_pcm_frames](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1292)
 
 
 <a id="method-capi_a4d5473131f1a8f2"></a>
@@ -1372,13 +1426,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
 | `onRead` | `drwav_read_proc` | — |
 | `onSeek` | `drwav_seek_proc` | — |
 | `onTell` | `drwav_tell_proc` | — |
-| `pUserData` | `@` | — |
+| `pUserData` | `@` | Application-defined context associated with this operation or object. † |
 | `flags` | `drwav_uint32` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `drwav_bool32`.
 
@@ -1398,7 +1452,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:998](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L998)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_init_with_metadata](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L998)
 
 
 <a id="method-capi_1f882198d69d8dd6"></a>
@@ -1408,12 +1462,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
 | `pFormat` | `@const_drwav_data_format` | — |
 | `onWrite` | `drwav_write_proc` | — |
 | `onSeek` | `drwav_seek_proc` | — |
-| `pUserData` | `@` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pUserData` | `@` | Application-defined context associated with this operation or object. † |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `drwav_bool32`.
 
@@ -1452,6 +1506,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1000](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1000) · [dr_wav.h:1020](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1020)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_init_write](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1020)
+
 
 <a id="method-capi_4a9606290c578405"></a>
 ## `drwav_init_write_sequential`
@@ -1460,12 +1516,12 @@ Source: [dr_wav.h:1000](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
 | `pFormat` | `@const_drwav_data_format` | — |
 | `totalSampleCount` | `drwav_uint64` | — |
 | `onWrite` | `drwav_write_proc` | — |
-| `pUserData` | `@` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pUserData` | `@` | Application-defined context associated with this operation or object. † |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `drwav_bool32`.
 
@@ -1485,7 +1541,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1021](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1021)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_init_write_sequential](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1021)
 
 
 <a id="method-capi_5d348bbd54e12a2c"></a>
@@ -1495,12 +1551,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
 | `pFormat` | `@const_drwav_data_format` | — |
 | `totalPCMFrameCount` | `drwav_uint64` | — |
 | `onWrite` | `drwav_write_proc` | — |
-| `pUserData` | `@` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pUserData` | `@` | Application-defined context associated with this operation or object. † |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `drwav_bool32`.
 
@@ -1520,7 +1576,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1022](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1022)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_init_write_sequential_pcm_frames](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1022)
 
 
 <a id="method-capi_645be2f8bc53cf30"></a>
@@ -1530,12 +1586,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
 | `pFormat` | `@const_drwav_data_format` | — |
 | `onWrite` | `drwav_write_proc` | — |
 | `onSeek` | `drwav_seek_proc` | — |
-| `pUserData` | `@` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pUserData` | `@` | Application-defined context associated with this operation or object. † |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 | `pMetadata` | `@drwav_metadata` | — |
 | `metadataCount` | `drwav_uint32` | — |
 
@@ -1557,7 +1613,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1023](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1023)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_init_write_with_metadata](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1023)
 
 
 <a id="method-capi_d109876f7a7ed32f"></a>
@@ -1567,7 +1623,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `@float` | — |
+| `pOut` | `@float` | Storage for the result produced by the operation. † |
 | `pIn` | `@const_drwav_uint8` | — |
 | `sampleCount` | `size_t` | — |
 
@@ -1588,6 +1644,8 @@ audio\dr_wav\drwav_mulaw_to_f32(input_pOut input_pIn input_sampleCount)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [dr_wav.h:1196](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1196) · [dr_wav.h:1197](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1197)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_mulaw_to_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1197)
 
 
 <a id="method-capi_76893a747d24d299"></a>
@@ -1619,6 +1677,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1161](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1161) · [dr_wav.h:1162](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1162)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_mulaw_to_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1162)
+
 
 <a id="method-capi_aa01665184b3d8e7"></a>
 ## `drwav_mulaw_to_s32`
@@ -1649,6 +1709,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1231](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1231) · [dr_wav.h:1232](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1232)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_mulaw_to_s32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1232)
+
 
 <a id="method-capi_f5fcd4760cf15ddf"></a>
 ## `drwav_open_and_read_pcm_frames_f32`
@@ -1660,11 +1722,11 @@ Source: [dr_wav.h:1231](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 | `onRead` | `drwav_read_proc` | — |
 | `onSeek` | `drwav_seek_proc` | — |
 | `onTell` | `drwav_tell_proc` | — |
-| `pUserData` | `@` | — |
+| `pUserData` | `@` | Application-defined context associated with this operation or object. † |
 | `channelsOut` | `@uint` | — |
 | `sampleRateOut` | `@uint` | — |
 | `totalFrameCountOut` | `@drwav_uint64` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `@float`.
 
@@ -1684,7 +1746,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1302](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1302)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_open_and_read_pcm_frames_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1302)
 
 
 <a id="method-capi_77ff4621b798a080"></a>
@@ -1697,11 +1759,11 @@ The retained source has no individual prose comment for this declaration. The si
 | `onRead` | `drwav_read_proc` | — |
 | `onSeek` | `drwav_seek_proc` | — |
 | `onTell` | `drwav_tell_proc` | — |
-| `pUserData` | `@` | — |
+| `pUserData` | `@` | Application-defined context associated with this operation or object. † |
 | `channelsOut` | `@uint` | — |
 | `sampleRateOut` | `@uint` | — |
 | `totalFrameCountOut` | `@drwav_uint64` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `@drwav_int16`.
 
@@ -1725,6 +1787,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1296](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1296) · [dr_wav.h:1301](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1301)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_open_and_read_pcm_frames_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1301)
+
 
 <a id="method-capi_167eb6d7fe93afa5"></a>
 ## `drwav_open_and_read_pcm_frames_s32`
@@ -1736,11 +1800,11 @@ Source: [dr_wav.h:1296](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 | `onRead` | `drwav_read_proc` | — |
 | `onSeek` | `drwav_seek_proc` | — |
 | `onTell` | `drwav_tell_proc` | — |
-| `pUserData` | `@` | — |
+| `pUserData` | `@` | Application-defined context associated with this operation or object. † |
 | `channelsOut` | `@uint` | — |
 | `sampleRateOut` | `@uint` | — |
 | `totalFrameCountOut` | `@drwav_uint64` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `@drwav_int32`.
 
@@ -1760,7 +1824,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1303](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1303)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_open_and_read_pcm_frames_s32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1303)
 
 
 <a id="method-capi_f35251402823d34b"></a>
@@ -1770,11 +1834,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const_char_ptr` | — |
+| `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 | `channelsOut` | `@uint` | — |
 | `sampleRateOut` | `@uint` | — |
 | `totalFrameCountOut` | `@drwav_uint64` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `@float`.
 
@@ -1794,7 +1858,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1311](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1311)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_open_file_and_read_pcm_frames_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1311)
 
 
 <a id="method-capi_ca17a62c788ce4c2"></a>
@@ -1808,7 +1872,7 @@ The retained source has no individual prose comment for this declaration. The si
 | `channelsOut` | `@uint` | — |
 | `sampleRateOut` | `@uint` | — |
 | `totalFrameCountOut` | `@drwav_uint64` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `@float`.
 
@@ -1828,7 +1892,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1314](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1314)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_open_file_and_read_pcm_frames_f32_w](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1314)
 
 
 <a id="method-capi_74821280f041fba7"></a>
@@ -1838,11 +1902,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const_char_ptr` | — |
+| `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 | `channelsOut` | `@uint` | — |
 | `sampleRateOut` | `@uint` | — |
 | `totalFrameCountOut` | `@drwav_uint64` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `@drwav_int16`.
 
@@ -1866,6 +1930,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1305](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1305) · [dr_wav.h:1310](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1310)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_open_file_and_read_pcm_frames_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1310)
+
 
 <a id="method-capi_c1af2b5ae0c356ca"></a>
 ## `drwav_open_file_and_read_pcm_frames_s16_w`
@@ -1878,7 +1944,7 @@ Source: [dr_wav.h:1305](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 | `channelsOut` | `@uint` | — |
 | `sampleRateOut` | `@uint` | — |
 | `totalFrameCountOut` | `@drwav_uint64` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `@drwav_int16`.
 
@@ -1898,7 +1964,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1313](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1313)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_open_file_and_read_pcm_frames_s16_w](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1313)
 
 
 <a id="method-capi_6052c3db8740cc7b"></a>
@@ -1908,11 +1974,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const_char_ptr` | — |
+| `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 | `channelsOut` | `@uint` | — |
 | `sampleRateOut` | `@uint` | — |
 | `totalFrameCountOut` | `@drwav_uint64` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `@drwav_int32`.
 
@@ -1932,7 +1998,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1312](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1312)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_open_file_and_read_pcm_frames_s32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1312)
 
 
 <a id="method-capi_eed503c64fe737a3"></a>
@@ -1946,7 +2012,7 @@ The retained source has no individual prose comment for this declaration. The si
 | `channelsOut` | `@uint` | — |
 | `sampleRateOut` | `@uint` | — |
 | `totalFrameCountOut` | `@drwav_uint64` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `@drwav_int32`.
 
@@ -1966,7 +2032,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1315](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1315)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_open_file_and_read_pcm_frames_s32_w](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1315)
 
 
 <a id="method-capi_0c84cea94cae767c"></a>
@@ -1977,11 +2043,11 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `data` | `const_void_ptr` | — |
-| `dataSize` | `size_t` | — |
+| `dataSize` | `size_t` | Length or extent of the data referenced by `data`. † |
 | `channelsOut` | `@uint` | — |
 | `sampleRateOut` | `@uint` | — |
 | `totalFrameCountOut` | `@drwav_uint64` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `@float`.
 
@@ -2001,7 +2067,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1323](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1323)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_open_memory_and_read_pcm_frames_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1323)
 
 
 <a id="method-capi_117d7d0a27773e19"></a>
@@ -2012,11 +2078,11 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `data` | `const_void_ptr` | — |
-| `dataSize` | `size_t` | — |
+| `dataSize` | `size_t` | Length or extent of the data referenced by `data`. † |
 | `channelsOut` | `@uint` | — |
 | `sampleRateOut` | `@uint` | — |
 | `totalFrameCountOut` | `@drwav_uint64` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `@drwav_int16`.
 
@@ -2040,6 +2106,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1317](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1317) · [dr_wav.h:1322](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1322)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_open_memory_and_read_pcm_frames_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1322)
+
 
 <a id="method-capi_913fb1d9b85f4ca0"></a>
 ## `drwav_open_memory_and_read_pcm_frames_s32`
@@ -2049,11 +2117,11 @@ Source: [dr_wav.h:1317](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `data` | `const_void_ptr` | — |
-| `dataSize` | `size_t` | — |
+| `dataSize` | `size_t` | Length or extent of the data referenced by `data`. † |
 | `channelsOut` | `@uint` | — |
 | `sampleRateOut` | `@uint` | — |
 | `totalFrameCountOut` | `@drwav_uint64` | — |
-| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | Prepared WAV codec allocation callback configuration supplied to this operation. † |
 
 **LMX result type:** `@drwav_int32`.
 
@@ -2073,7 +2141,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1324](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1324)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_open_memory_and_read_pcm_frames_s32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1324)
 
 
 <a id="method-capi_3a67d69966095e3f"></a>
@@ -2083,7 +2151,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
 | `framesToRead` | `drwav_uint64` | — |
 | `pBufferOut` | `@` | — |
 
@@ -2118,6 +2186,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1072](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1072) · [dr_wav.h:1086](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1086)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_read_pcm_frames](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1086)
+
 
 <a id="method-capi_ddb265b12d242270"></a>
 ## `drwav_read_pcm_frames_be`
@@ -2126,7 +2196,7 @@ Source: [dr_wav.h:1072](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
 | `framesToRead` | `drwav_uint64` | — |
 | `pBufferOut` | `@` | — |
 
@@ -2148,7 +2218,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1088](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1088)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_read_pcm_frames_be](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1088)
 
 
 <a id="method-capi_22fbebefbef5e9eb"></a>
@@ -2158,7 +2228,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
 | `framesToRead` | `drwav_uint64` | — |
 | `pBufferOut` | `@float` | — |
 
@@ -2188,6 +2258,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1165](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1165) · [dr_wav.h:1174](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1174)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_read_pcm_frames_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1174)
+
 
 <a id="method-capi_12f5ed0e72f48cf0"></a>
 ## `drwav_read_pcm_frames_f32be`
@@ -2196,7 +2268,7 @@ Source: [dr_wav.h:1165](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
 | `framesToRead` | `drwav_uint64` | — |
 | `pBufferOut` | `@float` | — |
 
@@ -2218,7 +2290,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1176](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1176)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_read_pcm_frames_f32be](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1176)
 
 
 <a id="method-capi_90046c70917c294d"></a>
@@ -2228,7 +2300,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
 | `framesToRead` | `drwav_uint64` | — |
 | `pBufferOut` | `@float` | — |
 
@@ -2250,7 +2322,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1175](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1175)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_read_pcm_frames_f32le](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1175)
 
 
 <a id="method-capi_85c25c75e85248bb"></a>
@@ -2260,7 +2332,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
 | `framesToRead` | `drwav_uint64` | — |
 | `pBufferOut` | `@` | — |
 
@@ -2282,7 +2354,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1087](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1087)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_read_pcm_frames_le](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1087)
 
 
 <a id="method-capi_320367d21209cd34"></a>
@@ -2292,7 +2364,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
 | `framesToRead` | `drwav_uint64` | — |
 | `pBufferOut` | `@drwav_int16` | — |
 
@@ -2322,6 +2394,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1130](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1130) · [dr_wav.h:1139](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1139)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_read_pcm_frames_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1139)
+
 
 <a id="method-capi_eea3e89123a29b8f"></a>
 ## `drwav_read_pcm_frames_s16be`
@@ -2330,7 +2404,7 @@ Source: [dr_wav.h:1130](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
 | `framesToRead` | `drwav_uint64` | — |
 | `pBufferOut` | `@drwav_int16` | — |
 
@@ -2352,7 +2426,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1141](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1141)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_read_pcm_frames_s16be](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1141)
 
 
 <a id="method-capi_6fd5eea3255302be"></a>
@@ -2362,7 +2436,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
 | `framesToRead` | `drwav_uint64` | — |
 | `pBufferOut` | `@drwav_int16` | — |
 
@@ -2384,7 +2458,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1140](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1140)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_read_pcm_frames_s16le](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1140)
 
 
 <a id="method-capi_9752ad971985c899"></a>
@@ -2394,7 +2468,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
 | `framesToRead` | `drwav_uint64` | — |
 | `pBufferOut` | `@drwav_int32` | — |
 
@@ -2424,6 +2498,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1200](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1200) · [dr_wav.h:1209](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1209)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_read_pcm_frames_s32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1209)
+
 
 <a id="method-capi_db39b5f2ce2827fb"></a>
 ## `drwav_read_pcm_frames_s32be`
@@ -2432,7 +2508,7 @@ Source: [dr_wav.h:1200](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
 | `framesToRead` | `drwav_uint64` | — |
 | `pBufferOut` | `@drwav_int32` | — |
 
@@ -2454,7 +2530,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1211](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1211)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_read_pcm_frames_s32be](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1211)
 
 
 <a id="method-capi_6fe3860e12a2027f"></a>
@@ -2464,7 +2540,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
 | `framesToRead` | `drwav_uint64` | — |
 | `pBufferOut` | `@drwav_int32` | — |
 
@@ -2486,7 +2562,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1210](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1210)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_read_pcm_frames_s32le](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1210)
 
 
 <a id="method-capi_9fc407beecafe0c6"></a>
@@ -2496,7 +2572,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
 | `bytesToRead` | `size_t` | — |
 | `pBufferOut` | `@` | — |
 
@@ -2530,6 +2606,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1057](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1057) · [dr_wav.h:1070](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1070)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_read_raw](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1070)
+
 
 <a id="method-capi_ce6ed1c6f5da1a71"></a>
 ## `drwav_s16_to_f32`
@@ -2559,6 +2637,8 @@ audio\dr_wav\drwav_s16_to_f32(input_pOut input_pIn input_sampleCount)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [dr_wav.h:1181](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1181) · [dr_wav.h:1182](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1182)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_s16_to_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1182)
 
 
 <a id="method-capi_ff26cbd7a1b69c77"></a>
@@ -2590,6 +2670,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1216](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1216) · [dr_wav.h:1217](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1217)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_s16_to_s32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1217)
+
 
 <a id="method-capi_d58252c9ef3ae40e"></a>
 ## `drwav_s24_to_f32`
@@ -2619,6 +2701,8 @@ audio\dr_wav\drwav_s24_to_f32(input_pOut input_pIn input_sampleCount)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [dr_wav.h:1184](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1184) · [dr_wav.h:1185](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1185)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_s24_to_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1185)
 
 
 <a id="method-capi_9ad4e033e44ef42a"></a>
@@ -2650,6 +2734,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1146](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1146) · [dr_wav.h:1147](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1147)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_s24_to_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1147)
+
 
 <a id="method-capi_bd1512e94bf85461"></a>
 ## `drwav_s24_to_s32`
@@ -2679,6 +2765,8 @@ audio\dr_wav\drwav_s24_to_s32(input_pOut input_pIn input_sampleCount)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [dr_wav.h:1219](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1219) · [dr_wav.h:1220](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1220)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_s24_to_s32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1220)
 
 
 <a id="method-capi_5455c8aeab8280ee"></a>
@@ -2710,6 +2798,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1187](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1187) · [dr_wav.h:1188](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1188)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_s32_to_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1188)
+
 
 <a id="method-capi_10f3c5c600bbb7b1"></a>
 ## `drwav_s32_to_s16`
@@ -2740,6 +2830,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1149](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1149) · [dr_wav.h:1150](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1150)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_s32_to_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1150)
+
 
 <a id="method-capi_820ca0f0465b43c5"></a>
 ## `drwav_seek_to_pcm_frame`
@@ -2748,7 +2840,7 @@ Source: [dr_wav.h:1149](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
 | `targetFrameIndex` | `drwav_uint64` | — |
 
 **LMX result type:** `drwav_bool32`.
@@ -2773,6 +2865,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1090](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1090) · [dr_wav.h:1095](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1095)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_seek_to_pcm_frame](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1095)
+
 
 <a id="method-capi_4871cdaee08a9380"></a>
 ## `drwav_take_ownership_of_metadata`
@@ -2781,7 +2875,7 @@ Source: [dr_wav.h:1090](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
 
 **LMX result type:** `@drwav_metadata`.
 
@@ -2806,6 +2900,8 @@ audio\dr_wav\drwav_take_ownership_of_metadata(input_pWav)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [dr_wav.h:1040](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1040) · [dr_wav.h:1047](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1047)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_take_ownership_of_metadata](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1047)
 
 
 <a id="method-capi_e05e581e04562fc8"></a>
@@ -2850,6 +2946,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1025](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1025) · [dr_wav.h:1038](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1038)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_target_write_size_bytes](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1038)
+
 
 <a id="method-capi_f698380d4dca2a05"></a>
 ## `drwav_u8_to_f32`
@@ -2879,6 +2977,8 @@ audio\dr_wav\drwav_u8_to_f32(input_pOut input_pIn input_sampleCount)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [dr_wav.h:1178](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1178) · [dr_wav.h:1179](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1179)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_u8_to_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1179)
 
 
 <a id="method-capi_409274b761970e24"></a>
@@ -2910,6 +3010,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1143](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1143) · [dr_wav.h:1144](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1144)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_u8_to_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1144)
+
 
 <a id="method-capi_678a7efe1fc214b3"></a>
 ## `drwav_u8_to_s32`
@@ -2940,6 +3042,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1213](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1213) · [dr_wav.h:1214](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1214)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_u8_to_s32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1214)
+
 
 <a id="method-capi_ca3865903a08d756"></a>
 ## `drwav_uninit`
@@ -2948,7 +3052,7 @@ Source: [dr_wav.h:1213](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
 
 **LMX result type:** `drwav_result`.
 
@@ -2971,6 +3075,8 @@ audio\dr_wav\drwav_uninit(input_pWav)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [dr_wav.h:1049](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1049) · [dr_wav.h:1054](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1054)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_uninit](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1054)
 
 
 <a id="method-capi_4fc665aa28ce59d9"></a>
@@ -3002,6 +3108,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:290](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L290) · [dr_wav.h:294](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L294)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_version](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L294)
+
 
 <a id="method-capi_79e3a0ca719132df"></a>
 ## `drwav_version_string`
@@ -3030,6 +3138,8 @@ Source: [dr_wav.h:295](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_version_string](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L295)
+
 
 <a id="method-capi_0e5eff81e939f0e6"></a>
 ## `drwav_write_pcm_frames`
@@ -3038,7 +3148,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
 | `framesToWrite` | `drwav_uint64` | — |
 | `pData` | `const_void_ptr` | — |
 
@@ -3067,6 +3177,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1115](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1115) · [dr_wav.h:1123](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1123)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_write_pcm_frames](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1123)
+
 
 <a id="method-capi_938b48c63c9d3c39"></a>
 ## `drwav_write_pcm_frames_be`
@@ -3075,7 +3187,7 @@ Source: [dr_wav.h:1115](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
 | `framesToWrite` | `drwav_uint64` | — |
 | `pData` | `const_void_ptr` | — |
 
@@ -3097,7 +3209,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1125](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1125)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_write_pcm_frames_be](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1125)
 
 
 <a id="method-capi_1ca2b78155888432"></a>
@@ -3107,7 +3219,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
 | `framesToWrite` | `drwav_uint64` | — |
 | `pData` | `const_void_ptr` | — |
 
@@ -3129,7 +3241,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dr_wav.h:1124](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1124)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_write_pcm_frames_le](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1124)
 
 
 <a id="method-capi_235f8ad2d7519af8"></a>
@@ -3139,7 +3251,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@drwav` | — |
+| `pWav` | `@drwav` | WAV audio-file decoder or writer state. † |
 | `bytesToWrite` | `size_t` | — |
 | `pData` | `const_void_ptr` | — |
 
@@ -3164,3 +3276,5 @@ audio\dr_wav\drwav_write_raw(input_pWav input_bytesToWrite input_pData)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [dr_wav.h:1108](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1108) · [dr_wav.h:1113](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1113)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_write_raw](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1113)

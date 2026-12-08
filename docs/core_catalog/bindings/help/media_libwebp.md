@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_17429466862cc877"></a>
 ## `SharpYuvComputeConversionMatrix`
 
@@ -33,6 +35,8 @@ image\libwebp\SharpYuvComputeConversionMatrix(input_yuv_color_space input_matrix
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [sharpyuv_csp.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv_csp.h#L37) · [sharpyuv_csp.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv_csp.h#L38)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_aa936809a761bd06"></a>
@@ -79,6 +83,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sharpyuv.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L113) · [sharpyuv.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L141) · [sharpyuv.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L119) · [sharpyuv.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L136) · [sharpyuv.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L130) · [sharpyuv.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L133)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_a3f16b6895972261"></a>
 ## `SharpYuvConvertWithOptions`
@@ -124,6 +130,8 @@ Source: [sharpyuv.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_5306b2a0a522c21d"></a>
 ## `SharpYuvGetConversionMatrix`
@@ -154,6 +162,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sharpyuv_csp.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv_csp.h#L57) · [sharpyuv_csp.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv_csp.h#L58)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_923c374bd2f7b612"></a>
 ## `SharpYuvGetVersion`
@@ -181,6 +191,8 @@ image\libwebp\SharpYuvGetVersion()
 This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 Source: [sharpyuv.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L64) · [sharpyuv.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L66)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_59aa25eea6cdbcaa"></a>
@@ -212,6 +224,8 @@ image\libwebp\SharpYuvOptionsInit(input_yuv_matrix input_options)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [sharpyuv.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L160) · [sharpyuv.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L163)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_ec3ae1364141ef06"></a>
@@ -245,6 +259,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sharpyuv.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L156) · [sharpyuv.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L157)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_66075bf45dd6b172"></a>
 ## `WebPAnimDecoderDelete`
@@ -272,6 +288,8 @@ image\libwebp\WebPAnimDecoderDelete(input_dec)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [demux.h:360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L360) · [demux.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L363) · [demux.h:362](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L362)
+
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_18d57f56c95fea96"></a>
@@ -306,6 +324,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [demux.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L349) · [demux.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L357) · [demux.h:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L356)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_02dde58c9e069586"></a>
 ## `WebPAnimDecoderGetInfo`
@@ -336,6 +356,8 @@ image\libwebp\WebPAnimDecoderGetInfo(input_dec input_info)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [demux.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L307) · [demux.h:313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L313) · [demux.h:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L309) · [demux.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L310)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_13a135dceeaaa027"></a>
@@ -370,6 +392,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [demux.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L316) · [demux.h:328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L328) · [demux.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L323) · [demux.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L322) · [demux.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L324)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_dfcac8f66bb386c1"></a>
 ## `WebPAnimDecoderHasMoreFrames`
@@ -400,6 +424,8 @@ image\libwebp\WebPAnimDecoderHasMoreFrames(input_dec)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [demux.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L332) · [demux.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L338) · [demux.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L334)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_95db820e57ddacec"></a>
@@ -433,6 +459,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [demux.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L281) · [demux.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L291) · [demux.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L285) · [demux.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L283)
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_e22a86c2433a1f0e"></a>
 ## `WebPAnimDecoderNewInternal`
@@ -441,7 +469,7 @@ Source: [demux.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_WebPData` | — |
+| `arg1` | `@const_WebPData` | WebP byte-buffer descriptor containing data and its length. † |
 | `arg2` | `@const_WebPAnimDecoderOptions` | — |
 | `arg3` | `int` | — |
 
@@ -463,7 +491,9 @@ image\libwebp\WebPAnimDecoderNewInternal(input_arg1 input_arg2 input_arg3)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [demux.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L277) · [demux.h:278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L278)
+Source: [demux.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L277) · [demux.h:278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L278) · [anim_decode.c:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/demux/anim_decode.c#L99)
+
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_942e9c1c9740dc84"></a>
@@ -494,6 +524,8 @@ image\libwebp\WebPAnimDecoderOptionsInit(input_dec_options)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [demux.h:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L267) · [demux.h:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L271)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_30b8d87f1888b07c"></a>
@@ -526,6 +558,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [demux.h:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L263) · [demux.h:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L264)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_98afffb434fd0f73"></a>
 ## `WebPAnimDecoderReset`
@@ -553,6 +587,8 @@ image\libwebp\WebPAnimDecoderReset(input_dec)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [demux.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L341) · [demux.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L347) · [demux.h:346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L346)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_8ac153563341d092"></a>
@@ -588,6 +624,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mux.h:485](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L485) · [mux.h:503](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L503) · [mux.h:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L498) · [mux.h:491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L491) · [mux.h:492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L492) · [mux.h:494](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L494)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_331ec3ec049d6de6"></a>
 ## `WebPAnimEncoderAssemble`
@@ -619,6 +657,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mux.h:507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L507) · [mux.h:516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L516) · [mux.h:512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L512) · [mux.h:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L513)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_77e7f4934113d429"></a>
 ## `WebPAnimEncoderDelete`
@@ -646,6 +686,8 @@ image\libwebp\WebPAnimEncoderDelete(input_enc)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [mux.h:529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L529) · [mux.h:532](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L532) · [mux.h:531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L531)
+
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_dc7c09c5d15e6571"></a>
@@ -679,6 +721,8 @@ image\libwebp\WebPAnimEncoderDeleteChunk(input_enc input_fourcc)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [mux.h:573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L573) · [mux.h:582](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L582) · [mux.h:575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L575) · [mux.h:576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L576)
+
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_47df5d34aefabc8f"></a>
@@ -714,6 +758,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mux.h:559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L559) · [mux.h:570](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L570) · [mux.h:565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L565) · [mux.h:562](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L562) · [mux.h:563](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L563)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_32e7b163ed690ccb"></a>
 ## `WebPAnimEncoderGetError`
@@ -745,6 +791,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mux.h:519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L519) · [mux.h:527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L527) · [mux.h:523](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L523)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_eddeea7843a4610a"></a>
 ## `WebPAnimEncoderNew`
@@ -753,8 +801,8 @@ Source: [mux.h:519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `width` | `int` | — |
-| `height` | `int` | — |
+| `width` | `int` | Width of the WebP image. † |
+| `height` | `int` | Height of the WebP image. † |
 | `enc_options` | `@const_WebPAnimEncoderOptions` | (in) encoding options; can be passed NULL to pick reasonable defaults. |
 
 **LMX result type:** `@WebPAnimEncoder`.
@@ -778,6 +826,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mux.h:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L471) · [mux.h:479](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L479) · [mux.h:474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L474)
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_d730e3cbc79234f2"></a>
 ## `WebPAnimEncoderNewInternal`
@@ -786,8 +836,8 @@ Source: [mux.h:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `int` | — |
-| `arg2` | `int` | — |
+| `arg1` | `int` | Width of the WebP image. † |
+| `arg2` | `int` | Height of the WebP image. † |
 | `arg3` | `@const_WebPAnimEncoderOptions` | — |
 | `arg4` | `int` | — |
 
@@ -809,7 +859,9 @@ image\libwebp\WebPAnimEncoderNewInternal(input_arg1 input_arg2 input_arg3 input_
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mux.h:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L467) · [mux.h:468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L468)
+Source: [mux.h:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L467) · [mux.h:468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L468) · [anim_encode.c:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/mux/anim_encode.c#L240)
+
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_1f31a2390d092af0"></a>
@@ -841,6 +893,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mux.h:458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L458) · [mux.h:462](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L462)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_a11af4e57cb8981c"></a>
 ## `WebPAnimEncoderOptionsInitInternal`
@@ -871,6 +925,8 @@ image\libwebp\WebPAnimEncoderOptionsInitInternal(input_arg1 input_arg2)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [mux.h:454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L454) · [mux.h:455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L455)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_19887ada13b0669f"></a>
@@ -922,6 +978,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mux.h:534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L534) · [mux.h:555](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L555) · [mux.h:546](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L546) · [mux.h:547](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L547) · [mux.h:543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L543) · [mux.h:544](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L544)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_9f8553d3d6c17151"></a>
 ## `WebPBlendAlpha`
@@ -930,7 +988,7 @@ Source: [mux.h:534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `picture` | `@WebPPicture` | — |
+| `picture` | `@WebPPicture` | WebP image picture descriptor used by the encoder. † |
 | `background_rgb` | `uint32_t` | — |
 
 ```c
@@ -951,6 +1009,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [encode.h:533](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L533) · [encode.h:536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L536)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_0660ce97ef65a01f"></a>
 ## `WebPCleanupTransparentArea`
@@ -959,7 +1019,7 @@ Source: [encode.h:533](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `picture` | `@WebPPicture` | — |
+| `picture` | `@WebPPicture` | WebP image picture descriptor used by the encoder. † |
 
 ```c
 WEBP_EXTERN void WebPCleanupTransparentArea ( WebPPicture * picture )
@@ -979,6 +1039,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [encode.h:523](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L523) · [encode.h:526](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L526)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_bcedf8aa6239e448"></a>
 ## `WebPConfigInit`
@@ -987,7 +1049,7 @@ Source: [encode.h:523](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `@WebPConfig` | — |
+| `config` | `@WebPConfig` | WebP encoding options and quality settings. † |
 
 **LMX result type:** `WEBP_NODISCARD_WEBP_INLINE_int`.
 
@@ -1009,6 +1071,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [encode.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L172) · [encode.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L176)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_6ff3241037a0669c"></a>
 ## `WebPConfigInitInternal`
@@ -1017,7 +1081,7 @@ Source: [encode.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@WebPConfig` | — |
+| `arg1` | `@WebPConfig` | WebP encoding options and quality settings. † |
 | `arg2` | `WebPPreset` | — |
 | `arg3` | `float` | — |
 | `arg4` | `int` | — |
@@ -1044,7 +1108,9 @@ image\libwebp\WebPConfigInitInternal(input_arg1 input_arg2 input_arg3 input_arg4
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [config_enc.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/enc/config_enc.c#L23) · [encode.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L168) · [encode.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L169)
+Source: [config_enc.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/enc/config_enc.c#L23) · [encode.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L168) · [encode.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L169) · [config_enc.c:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/enc/config_enc.c#L27)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_282e1e9e6eda26bd"></a>
@@ -1054,7 +1120,7 @@ Source: [config_enc.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `@WebPConfig` | — |
+| `config` | `@WebPConfig` | WebP encoding options and quality settings. † |
 | `level` | `int` | — |
 
 **LMX result type:** `WEBP_NODISCARD_int`.
@@ -1077,6 +1143,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [encode.h:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L192) · [encode.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L198)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_3645636bbc685ea3"></a>
 ## `WebPConfigPreset`
@@ -1085,7 +1153,7 @@ Source: [encode.h:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `@WebPConfig` | — |
+| `config` | `@WebPConfig` | WebP encoding options and quality settings. † |
 | `preset` | `WebPPreset` | — |
 | `quality` | `float` | — |
 
@@ -1109,6 +1177,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [encode.h:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L181) · [encode.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L185)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_33279b1754e93e04"></a>
 ## `WebPDataClear`
@@ -1117,7 +1187,7 @@ Source: [encode.h:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `webp_data` | `@WebPData` | — |
+| `webp_data` | `@WebPData` | WebP byte-buffer descriptor containing data and its length. † |
 
 ```c
 static WEBP_INLINE void WebPDataClear ( WebPData * webp_data )
@@ -1157,6 +1227,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mux_types.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux_types.h#L72) · [mux_types.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux_types.h#L74) · [example_util.c:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/example_util.c#L80)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_7144bfcf73b1bf73"></a>
 ## `WebPDataCopy`
@@ -1165,8 +1237,8 @@ Source: [mux_types.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `@const_WebPData` | — |
-| `dst` | `@WebPData` | — |
+| `src` | `@const_WebPData` | WebP byte-buffer descriptor containing data and its length. † |
+| `dst` | `@WebPData` | WebP byte-buffer descriptor containing data and its length. † |
 
 **LMX result type:** `WEBP_NODISCARD_WEBP_INLINE_int`.
 
@@ -1188,6 +1260,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mux_types.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux_types.h#L81) · [mux_types.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux_types.h#L83)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_ed404817c844e0d8"></a>
 ## `WebPDataInit`
@@ -1196,7 +1270,7 @@ Source: [mux_types.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `webp_data` | `@WebPData` | — |
+| `webp_data` | `@WebPData` | WebP byte-buffer descriptor containing data and its length. † |
 
 ```c
 static WEBP_INLINE void WebPDataInit ( WebPData * webp_data )
@@ -1236,6 +1310,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mux_types.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux_types.h#L65) · [mux_types.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux_types.h#L66) · [example_util.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/example_util.c#L73)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_591f64bd91e96981"></a>
 ## `WebPDecode`
@@ -1244,9 +1320,9 @@ Source: [mux_types.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const_uint8_t_ptr` | — |
-| `data_size` | `size_t` | — |
-| `config` | `@WebPDecoderConfig` | — |
+| `data` | `const_uint8_t_ptr` | Encoded WebP image data. † |
+| `data_size` | `size_t` | Length or extent of the data referenced by `data`. † |
+| `config` | `@WebPDecoderConfig` | WebP decoder configuration and output description. † |
 
 **LMX result type:** `VP8StatusCode`.
 
@@ -1268,6 +1344,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [decode.h:505](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L505) · [decode.h:508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L508)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_cc476b7a228e3ee0"></a>
 ## `WebPDecodeARGB`
@@ -1276,10 +1354,10 @@ Source: [decode.h:505](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const_uint8_t_ptr` | — |
-| `data_size` | `size_t` | — |
-| `width` | `@int` | — |
-| `height` | `@int` | — |
+| `data` | `const_uint8_t_ptr` | Encoded WebP image data. † |
+| `data_size` | `size_t` | Length or extent of the data referenced by `data`. † |
+| `width` | `@int` | Width of the WebP image. † |
+| `height` | `@int` | Height of the WebP image. † |
 
 **LMX result type:** `@WEBP_NODISCARD_uint8_t`.
 
@@ -1301,6 +1379,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [decode.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L64) · [decode.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L65)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_7050e504f2cc5009"></a>
 ## `WebPDecodeARGBInto`
@@ -1309,10 +1389,10 @@ Source: [decode.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const_uint8_t_ptr` | — |
-| `data_size` | `size_t` | — |
+| `data` | `const_uint8_t_ptr` | Encoded WebP image data. † |
+| `data_size` | `size_t` | Length or extent of the data referenced by `data`. † |
 | `output_buffer` | `@uint8_t` | — |
-| `output_buffer_size` | `size_t` | — |
+| `output_buffer_size` | `size_t` | Length or extent of the data referenced by `output_buffer`. † |
 | `output_stride` | `int` | — |
 
 **LMX result type:** `@WEBP_NODISCARD_uint8_t`.
@@ -1333,7 +1413,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [decode.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L106)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_acf44acd46b24af9"></a>
@@ -1343,10 +1423,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const_uint8_t_ptr` | — |
-| `data_size` | `size_t` | — |
-| `width` | `@int` | — |
-| `height` | `@int` | — |
+| `data` | `const_uint8_t_ptr` | Encoded WebP image data. † |
+| `data_size` | `size_t` | Length or extent of the data referenced by `data`. † |
+| `width` | `@int` | Width of the WebP image. † |
+| `height` | `@int` | Height of the WebP image. † |
 
 **LMX result type:** `@WEBP_NODISCARD_uint8_t`.
 
@@ -1368,6 +1448,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [decode.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L77) · [decode.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L78)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_02837e3b1257497e"></a>
 ## `WebPDecodeBGRA`
@@ -1376,10 +1458,10 @@ Source: [decode.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const_uint8_t_ptr` | — |
-| `data_size` | `size_t` | — |
-| `width` | `@int` | — |
-| `height` | `@int` | — |
+| `data` | `const_uint8_t_ptr` | Encoded WebP image data. † |
+| `data_size` | `size_t` | Length or extent of the data referenced by `data`. † |
+| `width` | `@int` | Width of the WebP image. † |
+| `height` | `@int` | Height of the WebP image. † |
 
 **LMX result type:** `@WEBP_NODISCARD_uint8_t`.
 
@@ -1401,6 +1483,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [decode.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L68) · [decode.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L69)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_c82e687311322e00"></a>
 ## `WebPDecodeBGRAInto`
@@ -1409,10 +1493,10 @@ Source: [decode.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const_uint8_t_ptr` | — |
-| `data_size` | `size_t` | — |
+| `data` | `const_uint8_t_ptr` | Encoded WebP image data. † |
+| `data_size` | `size_t` | Length or extent of the data referenced by `data`. † |
 | `output_buffer` | `@uint8_t` | — |
-| `output_buffer_size` | `size_t` | — |
+| `output_buffer_size` | `size_t` | Length or extent of the data referenced by `output_buffer`. † |
 | `output_stride` | `int` | — |
 
 **LMX result type:** `@WEBP_NODISCARD_uint8_t`.
@@ -1433,7 +1517,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [decode.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L109)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_dfc8b2d3fbe836af"></a>
@@ -1443,10 +1527,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const_uint8_t_ptr` | — |
-| `data_size` | `size_t` | — |
+| `data` | `const_uint8_t_ptr` | Encoded WebP image data. † |
+| `data_size` | `size_t` | Length or extent of the data referenced by `data`. † |
 | `output_buffer` | `@uint8_t` | — |
-| `output_buffer_size` | `size_t` | — |
+| `output_buffer_size` | `size_t` | Length or extent of the data referenced by `output_buffer`. † |
 | `output_stride` | `int` | — |
 
 **LMX result type:** `@WEBP_NODISCARD_uint8_t`.
@@ -1467,7 +1551,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [decode.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L118)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_4b9f63238488dda1"></a>
@@ -1477,10 +1561,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const_uint8_t_ptr` | — |
-| `data_size` | `size_t` | — |
-| `width` | `@int` | — |
-| `height` | `@int` | — |
+| `data` | `const_uint8_t_ptr` | Encoded WebP image data. † |
+| `data_size` | `size_t` | Length or extent of the data referenced by `data`. † |
+| `width` | `@int` | Width of the WebP image. † |
+| `height` | `@int` | Height of the WebP image. † |
 
 **LMX result type:** `@WEBP_NODISCARD_uint8_t`.
 
@@ -1502,6 +1586,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [decode.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L72) · [decode.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L74)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_bc8d3e78c0477a13"></a>
 ## `WebPDecodeRGBA`
@@ -1510,10 +1596,10 @@ Source: [decode.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const_uint8_t_ptr` | — |
-| `data_size` | `size_t` | — |
-| `width` | `@int` | — |
-| `height` | `@int` | — |
+| `data` | `const_uint8_t_ptr` | Encoded WebP image data. † |
+| `data_size` | `size_t` | Length or extent of the data referenced by `data`. † |
+| `width` | `@int` | Width of the WebP image. † |
+| `height` | `@int` | Height of the WebP image. † |
 
 **LMX result type:** `@WEBP_NODISCARD_uint8_t`.
 
@@ -1535,6 +1621,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [decode.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L56) · [decode.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L61)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_c1b65e9bbb83cc6d"></a>
 ## `WebPDecodeRGBAInto`
@@ -1543,10 +1631,10 @@ Source: [decode.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const_uint8_t_ptr` | — |
-| `data_size` | `size_t` | — |
+| `data` | `const_uint8_t_ptr` | Encoded WebP image data. † |
+| `data_size` | `size_t` | Length or extent of the data referenced by `data`. † |
 | `output_buffer` | `@uint8_t` | — |
-| `output_buffer_size` | `size_t` | — |
+| `output_buffer_size` | `size_t` | Length or extent of the data referenced by `output_buffer`. † |
 | `output_stride` | `int` | — |
 
 **LMX result type:** `@WEBP_NODISCARD_uint8_t`.
@@ -1569,6 +1657,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [decode.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L95) · [decode.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L103)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_45e3764ce25cc545"></a>
 ## `WebPDecodeRGBInto`
@@ -1577,10 +1667,10 @@ Source: [decode.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const_uint8_t_ptr` | — |
-| `data_size` | `size_t` | — |
+| `data` | `const_uint8_t_ptr` | Encoded WebP image data. † |
+| `data_size` | `size_t` | Length or extent of the data referenced by `data`. † |
 | `output_buffer` | `@uint8_t` | — |
-| `output_buffer_size` | `size_t` | — |
+| `output_buffer_size` | `size_t` | Length or extent of the data referenced by `output_buffer`. † |
 | `output_stride` | `int` | — |
 
 **LMX result type:** `@WEBP_NODISCARD_uint8_t`.
@@ -1603,6 +1693,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [decode.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L113) · [decode.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L115)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_fc1103b16018c4f2"></a>
 ## `WebPDecodeYUV`
@@ -1611,12 +1703,12 @@ Source: [decode.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const_uint8_t_ptr` | — |
-| `data_size` | `size_t` | — |
-| `width` | `@int` | — |
-| `height` | `@int` | — |
-| `u` | `@@uint8_t` | — |
-| `v` | `@@uint8_t` | — |
+| `data` | `const_uint8_t_ptr` | Encoded WebP image data. † |
+| `data_size` | `size_t` | Length or extent of the data referenced by `data`. † |
+| `width` | `@int` | Width of the WebP image. † |
+| `height` | `@int` | Height of the WebP image. † |
+| `u` | `@@uint8_t` | U chrominance plane of the decoded image. † |
+| `v` | `@@uint8_t` | V chrominance plane of the decoded image. † |
 | `stride` | `@int` | — |
 | `uv_stride` | `@int` | — |
 
@@ -1640,6 +1732,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [decode.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L81) · [decode.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L91)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_2a8dbbe51df85a97"></a>
 ## `WebPDecodeYUVInto`
@@ -1648,16 +1742,16 @@ Source: [decode.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const_uint8_t_ptr` | — |
-| `data_size` | `size_t` | — |
-| `luma` | `@uint8_t` | — |
-| `luma_size` | `size_t` | — |
+| `data` | `const_uint8_t_ptr` | Encoded WebP image data. † |
+| `data_size` | `size_t` | Length or extent of the data referenced by `data`. † |
+| `luma` | `@uint8_t` | Luminance plane of the decoded image. † |
+| `luma_size` | `size_t` | Length or extent of the data referenced by `luma`. † |
 | `luma_stride` | `int` | — |
-| `u` | `@uint8_t` | — |
-| `u_size` | `size_t` | — |
+| `u` | `@uint8_t` | U chrominance plane of the decoded image. † |
+| `u_size` | `size_t` | Length or extent of the data referenced by `u`. † |
 | `u_stride` | `int` | — |
-| `v` | `@uint8_t` | — |
-| `v_size` | `size_t` | — |
+| `v` | `@uint8_t` | V chrominance plane of the decoded image. † |
+| `v_size` | `size_t` | Length or extent of the data referenced by `v`. † |
 | `v_stride` | `int` | — |
 
 **LMX result type:** `@WEBP_NODISCARD_uint8_t`.
@@ -1680,6 +1774,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [decode.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L122) · [decode.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L129)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_3204c87f4198c840"></a>
 ## `WebPDemux`
@@ -1688,7 +1784,7 @@ Source: [decode.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@const_WebPData` | — |
+| `data` | `@const_WebPData` | WebP byte-buffer descriptor containing data and its length. † |
 
 **LMX result type:** `@WEBP_NODISCARD_WEBP_INLINE_WebPDemuxer`.
 
@@ -1710,6 +1806,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [demux.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L94) · [demux.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L97)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_fdd599e080b05f82"></a>
 ## `WebPDemuxDelete`
@@ -1718,7 +1816,7 @@ Source: [demux.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dmux` | `@WebPDemuxer` | — |
+| `dmux` | `@WebPDemuxer` | WebP container demultiplexer state. † |
 
 ```c
 WEBP_EXTERN void WebPDemuxDelete ( WebPDemuxer * dmux )
@@ -1738,6 +1836,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [demux.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L114) · [demux.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L115)
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_b6c544d4c0221619"></a>
 ## `WebPDemuxGetChunk`
@@ -1746,10 +1846,10 @@ Source: [demux.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dmux` | `@const_WebPDemuxer` | — |
+| `dmux` | `@const_WebPDemuxer` | WebP container demultiplexer state. † |
 | `fourcc` | `const_char_array_4_parameter` | — |
 | `chunk_number` | `int` | — |
-| `iter` | `@WebPChunkIterator` | — |
+| `iter` | `@WebPChunkIterator` | Iterator over chunks in a WebP container. † |
 
 **LMX result type:** `WEBP_NODISCARD_int`.
 
@@ -1771,6 +1871,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [demux.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L199) · [demux.h:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L208)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_91749a3286fe859c"></a>
 ## `WebPDemuxGetFrame`
@@ -1779,9 +1881,9 @@ Source: [demux.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dmux` | `@const_WebPDemuxer` | — |
+| `dmux` | `@const_WebPDemuxer` | WebP container demultiplexer state. † |
 | `frame_number` | `int` | — |
-| `iter` | `@WebPIterator` | — |
+| `iter` | `@WebPIterator` | Iterator over frames in a WebP image container. † |
 
 **LMX result type:** `WEBP_NODISCARD_int`.
 
@@ -1803,6 +1905,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [demux.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L164) · [demux.h:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L170)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_299a4f1be02a42b0"></a>
 ## `WebPDemuxGetI`
@@ -1811,7 +1915,7 @@ Source: [demux.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dmux` | `@const_WebPDemuxer` | — |
+| `dmux` | `@const_WebPDemuxer` | WebP container demultiplexer state. † |
 | `feature` | `WebPFormatFeature` | — |
 
 **LMX result type:** `uint32_t`.
@@ -1834,6 +1938,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [demux.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L133) · [demux.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L140)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_7d7641b573db065d"></a>
 ## `WebPDemuxInternal`
@@ -1842,7 +1948,7 @@ Source: [demux.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_WebPData` | — |
+| `arg1` | `@const_WebPData` | WebP byte-buffer descriptor containing data and its length. † |
 | `arg2` | `int` | — |
 | `arg3` | `@WebPDemuxState` | — |
 | `arg4` | `int` | — |
@@ -1865,7 +1971,9 @@ image\libwebp\WebPDemuxInternal(input_arg1 input_arg2 input_arg3 input_arg4)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [demux.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L90) · [demux.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L91)
+Source: [demux.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L90) · [demux.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L91) · [demux.c:708](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/demux/demux.c#L708)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_10a1fda2e3ec0ba4"></a>
@@ -1875,7 +1983,7 @@ Source: [demux.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `iter` | `@WebPChunkIterator` | — |
+| `iter` | `@WebPChunkIterator` | Iterator over chunks in a WebP container. † |
 
 **LMX result type:** `WEBP_NODISCARD_int`.
 
@@ -1897,6 +2005,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [demux.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L213) · [demux.h:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L216)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_5524db8ae23c92ae"></a>
 ## `WebPDemuxNextFrame`
@@ -1905,7 +2015,7 @@ Source: [demux.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `iter` | `@WebPIterator` | — |
+| `iter` | `@WebPIterator` | Iterator over frames in a WebP image container. † |
 
 **LMX result type:** `WEBP_NODISCARD_int`.
 
@@ -1927,6 +2037,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [demux.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L173) · [demux.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L176)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_8fd0075f38566ecf"></a>
 ## `WebPDemuxPartial`
@@ -1935,7 +2047,7 @@ Source: [demux.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@const_WebPData` | — |
+| `data` | `@const_WebPData` | WebP byte-buffer descriptor containing data and its length. † |
 | `state` | `@WebPDemuxState` | — |
 
 **LMX result type:** `@WEBP_NODISCARD_WEBP_INLINE_WebPDemuxer`.
@@ -1958,6 +2070,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [demux.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L101) · [demux.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L109)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_698356ffdf68dc4a"></a>
 ## `WebPDemuxPrevChunk`
@@ -1966,7 +2080,7 @@ Source: [demux.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `iter` | `@WebPChunkIterator` | — |
+| `iter` | `@WebPChunkIterator` | Iterator over chunks in a WebP container. † |
 
 **LMX result type:** `WEBP_NODISCARD_int`.
 
@@ -1986,7 +2100,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [demux.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L217)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_76f0738567f8ad79"></a>
@@ -1996,7 +2110,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `iter` | `@WebPIterator` | — |
+| `iter` | `@WebPIterator` | Iterator over frames in a WebP image container. † |
 
 **LMX result type:** `WEBP_NODISCARD_int`.
 
@@ -2016,7 +2130,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [demux.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L177)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_20a1b105fc736cfa"></a>
@@ -2026,7 +2140,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `iter` | `@WebPChunkIterator` | — |
+| `iter` | `@WebPChunkIterator` | Iterator over chunks in a WebP container. † |
 
 ```c
 WEBP_EXTERN void WebPDemuxReleaseChunkIterator ( WebPChunkIterator * iter )
@@ -2046,6 +2160,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [demux.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L219) · [demux.h:222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L222)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_ad8121c5f1924fc7"></a>
 ## `WebPDemuxReleaseIterator`
@@ -2054,7 +2170,7 @@ Source: [demux.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `iter` | `@WebPIterator` | — |
+| `iter` | `@WebPIterator` | Iterator over frames in a WebP image container. † |
 
 ```c
 WEBP_EXTERN void WebPDemuxReleaseIterator ( WebPIterator * iter )
@@ -2074,6 +2190,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [demux.h:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L179) · [demux.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L183)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_3a66edfca53c289c"></a>
 ## `WebPEncode`
@@ -2082,8 +2200,8 @@ Source: [demux.h:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `@const_WebPConfig` | — |
-| `picture` | `@WebPPicture` | — |
+| `config` | `@const_WebPConfig` | WebP encoding options and quality settings. † |
+| `picture` | `@WebPPicture` | WebP image picture descriptor used by the encoder. † |
 
 **LMX result type:** `WEBP_NODISCARD_int`.
 
@@ -2116,6 +2234,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [encode.h:538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L538) · [encode.h:551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L551)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_11353bcd24426031"></a>
 ## `WebPEncodeBGR`
@@ -2125,11 +2245,11 @@ Source: [encode.h:538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `bgr` | `const_uint8_t_ptr` | — |
-| `width` | `int` | — |
-| `height` | `int` | — |
+| `width` | `int` | Width of the WebP image. † |
+| `height` | `int` | Height of the WebP image. † |
 | `stride` | `int` | — |
 | `quality_factor` | `float` | — |
-| `output` | `@@uint8_t` | — |
+| `output` | `@@uint8_t` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `size_t`.
 
@@ -2149,7 +2269,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [encode.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L54)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_21425cae84b9447b"></a>
@@ -2160,11 +2280,11 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `bgra` | `const_uint8_t_ptr` | — |
-| `width` | `int` | — |
-| `height` | `int` | — |
+| `width` | `int` | Width of the WebP image. † |
+| `height` | `int` | Height of the WebP image. † |
 | `stride` | `int` | — |
 | `quality_factor` | `float` | — |
-| `output` | `@@uint8_t` | — |
+| `output` | `@@uint8_t` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `size_t`.
 
@@ -2184,7 +2304,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [encode.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L60)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_a034e6bffe8912dd"></a>
@@ -2195,10 +2315,10 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `bgr` | `const_uint8_t_ptr` | — |
-| `width` | `int` | — |
-| `height` | `int` | — |
+| `width` | `int` | Width of the WebP image. † |
+| `height` | `int` | Height of the WebP image. † |
 | `stride` | `int` | — |
-| `output` | `@@uint8_t` | — |
+| `output` | `@@uint8_t` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `size_t`.
 
@@ -2218,7 +2338,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [encode.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L74)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_e5a390aaaab8bf80"></a>
@@ -2229,10 +2349,10 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `bgra` | `const_uint8_t_ptr` | — |
-| `width` | `int` | — |
-| `height` | `int` | — |
+| `width` | `int` | Width of the WebP image. † |
+| `height` | `int` | Height of the WebP image. † |
 | `stride` | `int` | — |
-| `output` | `@@uint8_t` | — |
+| `output` | `@@uint8_t` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `size_t`.
 
@@ -2252,7 +2372,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [encode.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L80)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_8f3f71e28ae90bc4"></a>
@@ -2263,10 +2383,10 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rgb` | `const_uint8_t_ptr` | — |
-| `width` | `int` | — |
-| `height` | `int` | — |
+| `width` | `int` | Width of the WebP image. † |
+| `height` | `int` | Height of the WebP image. † |
 | `stride` | `int` | — |
-| `output` | `@@uint8_t` | — |
+| `output` | `@@uint8_t` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `size_t`.
 
@@ -2288,6 +2408,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [encode.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L64) · [encode.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L71)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_9c0f880d78e94f4e"></a>
 ## `WebPEncodeLosslessRGBA`
@@ -2297,10 +2419,10 @@ Source: [encode.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rgba` | `const_uint8_t_ptr` | — |
-| `width` | `int` | — |
-| `height` | `int` | — |
+| `width` | `int` | Width of the WebP image. † |
+| `height` | `int` | Height of the WebP image. † |
 | `stride` | `int` | — |
-| `output` | `@@uint8_t` | — |
+| `output` | `@@uint8_t` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `size_t`.
 
@@ -2320,7 +2442,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [encode.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L77)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_4e3a9aecffd47348"></a>
@@ -2331,11 +2453,11 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rgb` | `const_uint8_t_ptr` | — |
-| `width` | `int` | — |
-| `height` | `int` | — |
+| `width` | `int` | Width of the WebP image. † |
+| `height` | `int` | Height of the WebP image. † |
 | `stride` | `int` | — |
 | `quality_factor` | `float` | — |
-| `output` | `@@uint8_t` | — |
+| `output` | `@@uint8_t` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `size_t`.
 
@@ -2364,6 +2486,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [encode.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L42) · [encode.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L51)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_7a9b281277c1c9f6"></a>
 ## `WebPEncodeRGBA`
@@ -2373,11 +2497,11 @@ Source: [encode.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rgba` | `const_uint8_t_ptr` | — |
-| `width` | `int` | — |
-| `height` | `int` | — |
+| `width` | `int` | Width of the WebP image. † |
+| `height` | `int` | Height of the WebP image. † |
 | `stride` | `int` | — |
 | `quality_factor` | `float` | — |
-| `output` | `@@uint8_t` | — |
+| `output` | `@@uint8_t` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `size_t`.
 
@@ -2397,7 +2521,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [encode.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L57)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_3cb9e938104f69fa"></a>
@@ -2447,6 +2571,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [types.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/types.h#L86) · [types.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/types.h#L87) · [example_util.c:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/example_util.c#L79)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_d20537252f8d2b7d"></a>
 ## `WebPFreeDecBuffer`
@@ -2455,7 +2581,7 @@ Source: [types.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `@WebPDecBuffer` | — |
+| `buffer` | `@WebPDecBuffer` | Decoded WebP pixel-buffer descriptor. † |
 
 ```c
 WEBP_EXTERN void WebPFreeDecBuffer ( WebPDecBuffer * buffer )
@@ -2474,6 +2600,8 @@ image\libwebp\WebPFreeDecBuffer(input_buffer)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [decode.h:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L228) · [decode.h:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L230)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_b4fa37c89c11a23d"></a>
@@ -2531,6 +2659,8 @@ This operation takes no arguments. Its native build profile and documented prere
 
 Source: [decode.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L39) · [decode.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L41) · [webpinfo.c:1155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpinfo.c#L1155)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_63dd141c89e87558"></a>
 ## `WebPGetDemuxVersion`
@@ -2562,6 +2692,8 @@ This operation takes no arguments. Its native build profile and documented prere
 
 Source: [demux.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L73) · [demux.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L77)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_c90284965b3412c7"></a>
 ## `WebPGetEncoderVersion`
@@ -2590,6 +2722,8 @@ This operation takes no arguments. Its native build profile and documented prere
 
 Source: [encode.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L38) · [encode.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L40)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_c741ecf142d92c30"></a>
 ## `WebPGetFeatures`
@@ -2598,8 +2732,8 @@ Source: [encode.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const_uint8_t_ptr` | — |
-| `data_size` | `size_t` | — |
+| `data` | `const_uint8_t_ptr` | Encoded WebP image data. † |
+| `data_size` | `size_t` | Length or extent of the data referenced by `data`. † |
 | `features` | `@WebPBitstreamFeatures` | — |
 
 **LMX result type:** `VP8StatusCode`.
@@ -2642,6 +2776,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [decode.h:429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L429) · [decode.h:440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L440) · [webpinfo.c:800](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpinfo.c#L800)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_16104e47d61a86fa"></a>
 ## `WebPGetFeaturesInternal`
@@ -2650,8 +2786,8 @@ Source: [decode.h:429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const_uint8_t_ptr` | — |
-| `arg2` | `size_t` | — |
+| `arg1` | `const_uint8_t_ptr` | Encoded WebP image data. † |
+| `arg2` | `size_t` | Length or extent of the data referenced by `data`. † |
 | `arg3` | `@WebPBitstreamFeatures` | — |
 | `arg4` | `int` | — |
 
@@ -2673,7 +2809,9 @@ image\libwebp\WebPGetFeaturesInternal(input_arg1 input_arg2 input_arg3 input_arg
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decode.h:425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L425) · [decode.h:426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L426)
+Source: [decode.h:425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L425) · [decode.h:426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L426) · [webp_dec.c:810](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/dec/webp_dec.c#L810)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_7c1bbc2db18b2bae"></a>
@@ -2683,10 +2821,10 @@ Source: [decode.h:425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const_uint8_t_ptr` | — |
-| `data_size` | `size_t` | — |
-| `width` | `@int` | — |
-| `height` | `@int` | — |
+| `data` | `const_uint8_t_ptr` | Encoded WebP image data. † |
+| `data_size` | `size_t` | Length or extent of the data referenced by `data`. † |
+| `width` | `@int` | Width of the WebP image. † |
+| `height` | `@int` | Height of the WebP image. † |
 
 **LMX result type:** `WEBP_NODISCARD_int`.
 
@@ -2710,6 +2848,8 @@ image\libwebp\WebPGetInfo(input_data input_data_size input_width input_height)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [webp_dec.c:715](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/dec/webp_dec.c#L715) · [decode.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L43) · [decode.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L53)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_876e6ad063c417b6"></a>
@@ -2762,6 +2902,8 @@ This operation takes no arguments. Its native build profile and documented prere
 
 Source: [mux.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L98) · [mux.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L102) · [webpmux.c:741](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L741)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_bf53114ed94e0da4"></a>
 ## `WebPIAppend`
@@ -2770,9 +2912,9 @@ Source: [mux.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `idec` | `@WebPIDecoder` | — |
-| `data` | `const_uint8_t_ptr` | — |
-| `data_size` | `size_t` | — |
+| `idec` | `@WebPIDecoder` | Incremental WebP decoder state. † |
+| `data` | `const_uint8_t_ptr` | Encoded WebP image data. † |
+| `data_size` | `size_t` | Length or extent of the data referenced by `data`. † |
 
 **LMX result type:** `VP8StatusCode`.
 
@@ -2794,6 +2936,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [decode.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L330) · [decode.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L333)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_c2c085d0415ee669"></a>
 ## `WebPIDecGetRGB`
@@ -2802,10 +2946,10 @@ Source: [decode.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `idec` | `@const_WebPIDecoder` | — |
+| `idec` | `@const_WebPIDecoder` | Incremental WebP decoder state. † |
 | `last_y` | `@int` | — |
-| `width` | `@int` | — |
-| `height` | `@int` | — |
+| `width` | `@int` | Width of the WebP image. † |
+| `height` | `@int` | Height of the WebP image. † |
 | `stride` | `@int` | — |
 
 **LMX result type:** `@WEBP_NODISCARD_uint8_t`.
@@ -2828,6 +2972,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [decode.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L344) · [decode.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L351)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_b2d698f8b40eca13"></a>
 ## `WebPIDecGetYUV`
@@ -2836,12 +2982,12 @@ Source: [decode.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `idec` | `@const_WebPIDecoder` | — |
+| `idec` | `@const_WebPIDecoder` | Incremental WebP decoder state. † |
 | `last_y` | `@int` | — |
-| `u` | `@@uint8_t` | — |
-| `v` | `@@uint8_t` | — |
-| `width` | `@int` | — |
-| `height` | `@int` | — |
+| `u` | `@@uint8_t` | U chrominance plane of the decoded image. † |
+| `v` | `@@uint8_t` | V chrominance plane of the decoded image. † |
+| `width` | `@int` | Width of the WebP image. † |
+| `height` | `@int` | Height of the WebP image. † |
 | `stride` | `@int` | — |
 | `uv_stride` | `@int` | — |
 
@@ -2865,6 +3011,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [decode.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L363) · [decode.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L365)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_40d124326ab6c82f"></a>
 ## `WebPIDecGetYUVA`
@@ -2873,13 +3021,13 @@ Source: [decode.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `idec` | `@const_WebPIDecoder` | — |
+| `idec` | `@const_WebPIDecoder` | Incremental WebP decoder state. † |
 | `last_y` | `@int` | — |
-| `u` | `@@uint8_t` | — |
-| `v` | `@@uint8_t` | — |
+| `u` | `@@uint8_t` | U chrominance plane of the decoded image. † |
+| `v` | `@@uint8_t` | V chrominance plane of the decoded image. † |
 | `a` | `@@uint8_t` | — |
-| `width` | `@int` | — |
-| `height` | `@int` | — |
+| `width` | `@int` | Width of the WebP image. † |
+| `height` | `@int` | Height of the WebP image. † |
 | `stride` | `@int` | — |
 | `uv_stride` | `@int` | — |
 | `a_stride` | `@int` | — |
@@ -2904,6 +3052,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [decode.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L355) · [decode.h:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L358)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_b7074d203398c28e"></a>
 ## `WebPIDecode`
@@ -2912,9 +3062,9 @@ Source: [decode.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const_uint8_t_ptr` | — |
-| `data_size` | `size_t` | — |
-| `config` | `@WebPDecoderConfig` | — |
+| `data` | `const_uint8_t_ptr` | Encoded WebP image data. † |
+| `data_size` | `size_t` | Length or extent of the data referenced by `data`. † |
+| `config` | `@WebPDecoderConfig` | WebP decoder configuration and output description. † |
 
 **LMX result type:** `@WEBP_NODISCARD_WebPIDecoder`.
 
@@ -2936,6 +3086,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [decode.h:491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L491) · [decode.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L502)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_3decc44ce71f3c18"></a>
 ## `WebPIDecodedArea`
@@ -2944,11 +3096,11 @@ Source: [decode.h:491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `idec` | `@const_WebPIDecoder` | — |
+| `idec` | `@const_WebPIDecoder` | Incremental WebP decoder state. † |
 | `left` | `@int` | — |
 | `top` | `@int` | — |
-| `width` | `@int` | — |
-| `height` | `@int` | — |
+| `width` | `@int` | Width of the WebP image. † |
+| `height` | `@int` | Height of the WebP image. † |
 
 **LMX result type:** `@WEBP_NODISCARD_const_WebPDecBuffer`.
 
@@ -2970,6 +3122,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [decode.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L372) · [decode.h:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L378)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_bce7062b00b5902f"></a>
 ## `WebPIDelete`
@@ -2978,7 +3132,7 @@ Source: [decode.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `idec` | `@WebPIDecoder` | — |
+| `idec` | `@WebPIDecoder` | Incremental WebP decoder state. † |
 
 ```c
 WEBP_EXTERN void WebPIDelete ( WebPIDecoder * idec )
@@ -2998,6 +3152,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [decode.h:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L326) · [decode.h:328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L328)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_0c211d5c4434c924"></a>
 ## `WebPINewDecoder`
@@ -3006,7 +3162,7 @@ Source: [decode.h:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `output_buffer` | `@WebPDecBuffer` | — |
+| `output_buffer` | `@WebPDecBuffer` | Decoded WebP pixel-buffer descriptor. † |
 
 **LMX result type:** `@WEBP_NODISCARD_WebPIDecoder`.
 
@@ -3031,6 +3187,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [idec_dec.c:658](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/dec/idec_dec.c#L658) · [decode.h:273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L273) · [decode.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L285)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_7ff7f15c485b24fd"></a>
 ## `WebPINewRGB`
@@ -3041,7 +3199,7 @@ Source: [idec_dec.c:658](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 |---|---|---|
 | `csp` | `WEBP_CSP_MODE` | — |
 | `output_buffer` | `@uint8_t` | — |
-| `output_buffer_size` | `size_t` | — |
+| `output_buffer_size` | `size_t` | Length or extent of the data referenced by `output_buffer`. † |
 | `output_stride` | `int` | — |
 
 **LMX result type:** `@WEBP_NODISCARD_WebPIDecoder`.
@@ -3067,6 +3225,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [idec_dec.c:712](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/dec/idec_dec.c#L712) · [decode.h:288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L288) · [decode.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L298)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_0059a7469d5b820e"></a>
 ## `WebPINewYUV`
@@ -3075,14 +3235,14 @@ Source: [idec_dec.c:712](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `luma` | `@uint8_t` | — |
-| `luma_size` | `size_t` | — |
+| `luma` | `@uint8_t` | Luminance plane of the decoded image. † |
+| `luma_size` | `size_t` | Length or extent of the data referenced by `luma`. † |
 | `luma_stride` | `int` | — |
-| `u` | `@uint8_t` | — |
-| `u_size` | `size_t` | — |
+| `u` | `@uint8_t` | U chrominance plane of the decoded image. † |
+| `u_size` | `size_t` | Length or extent of the data referenced by `u`. † |
 | `u_stride` | `int` | — |
-| `v` | `@uint8_t` | — |
-| `v_size` | `size_t` | — |
+| `v` | `@uint8_t` | V chrominance plane of the decoded image. † |
+| `v_size` | `size_t` | Length or extent of the data referenced by `v`. † |
 | `v_stride` | `int` | — |
 
 **LMX result type:** `@WEBP_NODISCARD_WebPIDecoder`.
@@ -3105,6 +3265,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [decode.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L319) · [decode.h:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L321)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_2cee5b557c32f941"></a>
 ## `WebPINewYUVA`
@@ -3113,17 +3275,17 @@ Source: [decode.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `luma` | `@uint8_t` | — |
-| `luma_size` | `size_t` | — |
+| `luma` | `@uint8_t` | Luminance plane of the decoded image. † |
+| `luma_size` | `size_t` | Length or extent of the data referenced by `luma`. † |
 | `luma_stride` | `int` | — |
-| `u` | `@uint8_t` | — |
-| `u_size` | `size_t` | — |
+| `u` | `@uint8_t` | U chrominance plane of the decoded image. † |
+| `u_size` | `size_t` | Length or extent of the data referenced by `u`. † |
 | `u_stride` | `int` | — |
-| `v` | `@uint8_t` | — |
-| `v_size` | `size_t` | — |
+| `v` | `@uint8_t` | V chrominance plane of the decoded image. † |
+| `v_size` | `size_t` | Length or extent of the data referenced by `v`. † |
 | `v_stride` | `int` | — |
 | `a` | `@uint8_t` | — |
-| `a_size` | `size_t` | — |
+| `a_size` | `size_t` | Length or extent of the data referenced by `a`. † |
 | `a_stride` | `int` | — |
 
 **LMX result type:** `@WEBP_NODISCARD_WebPIDecoder`.
@@ -3146,6 +3308,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [decode.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L302) · [decode.h:313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L313)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_ef922be3d8759220"></a>
 ## `WebPIUpdate`
@@ -3154,9 +3318,9 @@ Source: [decode.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `idec` | `@WebPIDecoder` | — |
-| `data` | `const_uint8_t_ptr` | — |
-| `data_size` | `size_t` | — |
+| `idec` | `@WebPIDecoder` | Incremental WebP decoder state. † |
+| `data` | `const_uint8_t_ptr` | Encoded WebP image data. † |
+| `data_size` | `size_t` | Length or extent of the data referenced by `data`. † |
 
 **LMX result type:** `VP8StatusCode`.
 
@@ -3178,6 +3342,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [decode.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L336) · [decode.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L341)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_1b850d7d394cb499"></a>
 ## `WebPInitDecBuffer`
@@ -3186,7 +3352,7 @@ Source: [decode.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `@WebPDecBuffer` | — |
+| `buffer` | `@WebPDecBuffer` | Decoded WebP pixel-buffer descriptor. † |
 
 **LMX result type:** `WEBP_NODISCARD_WEBP_INLINE_int`.
 
@@ -3208,6 +3374,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [decode.h:222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L222) · [decode.h:224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L224)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_75c532d2ee127464"></a>
 ## `WebPInitDecBufferInternal`
@@ -3216,7 +3384,7 @@ Source: [decode.h:222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@WebPDecBuffer` | — |
+| `arg1` | `@WebPDecBuffer` | Decoded WebP pixel-buffer descriptor. † |
 | `arg2` | `int` | — |
 
 **LMX result type:** `WEBP_NODISCARD_int`.
@@ -3240,7 +3408,9 @@ image\libwebp\WebPInitDecBufferInternal(input_arg1 input_arg2)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [buffer_dec.c:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/dec/buffer_dec.c#L230) · [decode.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L219) · [decode.h:220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L220)
+Source: [buffer_dec.c:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/dec/buffer_dec.c#L230) · [decode.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L219) · [decode.h:220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L220) · [buffer_dec.c:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/dec/buffer_dec.c#L233)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_f5a5d54ac7373102"></a>
@@ -3250,7 +3420,7 @@ Source: [buffer_dec.c:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `@WebPDecoderConfig` | — |
+| `config` | `@WebPDecoderConfig` | WebP decoder configuration and output description. † |
 
 **LMX result type:** `WEBP_NODISCARD_WEBP_INLINE_int`.
 
@@ -3272,6 +3442,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [decode.h:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L478) · [decode.h:481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L481)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_a70d581cb47c50cf"></a>
 ## `WebPInitDecoderConfigInternal`
@@ -3280,7 +3452,7 @@ Source: [decode.h:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@WebPDecoderConfig` | — |
+| `arg1` | `@WebPDecoderConfig` | WebP decoder configuration and output description. † |
 | `arg2` | `int` | — |
 
 **LMX result type:** `WEBP_NODISCARD_int`.
@@ -3304,7 +3476,9 @@ image\libwebp\WebPInitDecoderConfigInternal(input_arg1 input_arg2)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [webp_dec.c:736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/dec/webp_dec.c#L736) · [decode.h:474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L474) · [decode.h:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L475)
+Source: [webp_dec.c:736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/dec/webp_dec.c#L736) · [decode.h:474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L474) · [decode.h:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L475) · [webp_dec.c:739](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/dec/webp_dec.c#L739)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_f6024dfd2dc0da83"></a>
@@ -3336,6 +3510,8 @@ Source: [decode.h:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_488d43f9ec949f60"></a>
 ## `WebPIsPremultipliedMode`
@@ -3366,6 +3542,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [decode.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L165) · [decode.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L166)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_2dee8587081f65cc"></a>
 ## `WebPIsRGBMode`
@@ -3395,6 +3573,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [decode.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L177)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_07bd0548b060a900"></a>
@@ -3448,6 +3628,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [utils.c:224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/utils/utils.c#L224) · [types.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/types.h#L81) · [types.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/types.h#L84) · [example_util.c:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/example_util.c#L106)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_338aa5b20e2e9a84"></a>
 ## `WebPMemoryWrite`
@@ -3457,8 +3639,8 @@ Source: [utils.c:224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `data` | `const_uint8_t_ptr` | — |
-| `data_size` | `size_t` | — |
-| `picture` | `@const_WebPPicture` | — |
+| `data_size` | `size_t` | Length or extent of the data referenced by `data`. † |
+| `picture` | `@const_WebPPicture` | WebP image picture descriptor used by the encoder. † |
 
 **LMX result type:** `WEBP_NODISCARD_int`.
 
@@ -3479,6 +3661,8 @@ image\libwebp\WebPMemoryWrite(input_data input_data_size input_picture)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [encode.h:261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L261) · [encode.h:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L264)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_112432d11545be18"></a>
@@ -3507,6 +3691,8 @@ image\libwebp\WebPMemoryWriterClear(input_writer)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [encode.h:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L258) · [encode.h:260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L260)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_d1f8d903f7ae051a"></a>
@@ -3538,6 +3724,8 @@ image\libwebp\WebPMemoryWriterInit(input_writer)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [picture_enc.c:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/enc/picture_enc.c#L188) · [encode.h:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L255) · [encode.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L256)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_92cd8b0256c94397"></a>
@@ -3593,6 +3781,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mux.h:386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L386) · [mux.h:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L401) · [webpmux.c:434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L434) · [mux.h:395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L395) · [mux.h:394](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L394)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_4e495e7a65bdb14b"></a>
 ## `WebPMuxCreate`
@@ -3645,6 +3835,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mux.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L130) · [mux.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L140) · [webpmux.c:403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L403) · [mux.h:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L132) · [mux.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L133)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_c67f2c99f5ae8dc2"></a>
 ## `WebPMuxCreateInternal`
@@ -3653,7 +3845,7 @@ Source: [mux.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_WebPData` | — |
+| `arg1` | `@const_WebPData` | WebP byte-buffer descriptor containing data and its length. † |
 | `arg2` | `int` | — |
 | `arg3` | `int` | — |
 
@@ -3675,7 +3867,9 @@ image\libwebp\WebPMuxCreateInternal(input_arg1 input_arg2 input_arg3)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [muxread.c:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/mux/muxread.c#L184) · [mux.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L127)
+Source: [muxread.c:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/mux/muxread.c#L184) · [mux.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L127) · [muxread.c:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/mux/muxread.c#L187)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_4ae08005508cae8b"></a>
@@ -3724,6 +3918,8 @@ image\libwebp\WebPMuxDelete(input_mux)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [mux.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L118) · [mux.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L121) · [webpmux.c:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L478) · [mux.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L120)
+
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_7b617a39a3d0712a"></a>
@@ -3782,6 +3978,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [muxedit.c:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/mux/muxedit.c#L383) · [mux.h:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L188) · [mux.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L198) · [webpmux.c:1213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L1213) · [mux.h:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L191) · [mux.h:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L190)
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_b1f340c9d7d08b34"></a>
 ## `WebPMuxDeleteFrame`
@@ -3815,6 +4013,8 @@ image\libwebp\WebPMuxDeleteFrame(input_mux input_nth)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [mux.h:275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L275) · [mux.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L285) · [mux.h:278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L278) · [mux.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L279)
+
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_0d295b5817b0c8a5"></a>
@@ -3869,6 +4069,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mux.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L312) · [mux.h:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L320) · [webpmux.c:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L223) · [mux.h:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L314) · [mux.h:315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L315)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_2e8cb8d63b3f2d90"></a>
 ## `WebPMuxGetCanvasSize`
@@ -3922,6 +4124,8 @@ image\libwebp\WebPMuxGetCanvasSize(input_mux input_width input_height)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [mux.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L344) · [mux.h:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L356) · [webpmux.c:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L196) · [mux.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L351) · [mux.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L349) · [mux.h:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L350)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_52e3cd93051553c8"></a>
@@ -3978,6 +4182,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mux.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L173) · [mux.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L185) · [webpmux.c:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L270) · [mux.h:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L179) · [mux.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L177) · [mux.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L176)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_8f8c59b620975263"></a>
 ## `WebPMuxGetFeatures`
@@ -4030,6 +4236,8 @@ image\libwebp\WebPMuxGetFeatures(input_mux input_flags)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [mux.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L359) · [mux.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L372) · [webpmux.c:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L200) · [mux.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L365) · [mux.h:364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L364)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_546caf516e3a1cb7"></a>
@@ -4087,6 +4295,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mux.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L257) · [mux.h:272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L272) · [webpmux.c:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L239) · [mux.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L265) · [mux.h:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L263) · [mux.h:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L264)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_98e2050dd796478f"></a>
 ## `WebPMuxNew`
@@ -4135,6 +4345,8 @@ image\libwebp\WebPMuxNew()
 This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 Source: [mux.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L110) · [mux.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L114) · [webpmux.c:445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L445)
+
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_553417cff9b70485"></a>
@@ -4188,6 +4400,8 @@ image\libwebp\WebPMuxNumChunks(input_mux input_id input_num_elements)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [mux.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L375) · [mux.h:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L383) · [webpmux.c:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L228) · [mux.h:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L378) · [mux.h:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L377) · [mux.h:379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L379)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_b86c576fa2d14c62"></a>
@@ -4244,6 +4458,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mux.h:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L236) · [mux.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L254) · [webpmux.c:1031](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L1031) · [mux.h:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L245) · [mux.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L244) · [mux.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L243)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_e2f8107d9aa69ed5"></a>
 ## `WebPMuxSetAnimationParams`
@@ -4297,6 +4513,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mux.h:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L300) · [mux.h:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L309) · [webpmux.c:455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L455) · [mux.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L303) · [mux.h:304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L304)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_71108fe4dc023c97"></a>
 ## `WebPMuxSetCanvasSize`
@@ -4342,6 +4560,8 @@ image\libwebp\WebPMuxSetCanvasSize(input_mux input_width input_height)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [mux.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L323) · [mux.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L341) · [mux.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L336) · [mux.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L334) · [mux.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L335)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_55e09cd02e043d3a"></a>
@@ -4419,6 +4639,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [muxedit.c:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/mux/muxedit.c#L186) · [mux.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L145) · [mux.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L169) · [webpmux.c:468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L468) · [mux.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L159) · [mux.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L160) · [mux.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L157) · [mux.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L156)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_7d7fc335f32bad84"></a>
 ## `WebPMuxSetImage`
@@ -4473,6 +4695,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mux.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L219) · [mux.h:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L233) · [webpmux.c:934](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L934) · [mux.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L223) · [mux.h:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L225) · [mux.h:222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L222)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_5e113a2544a5e9d5"></a>
 ## `WebPNewInternal`
@@ -4503,6 +4727,8 @@ Source: [mux.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_3855bbfb12460cb1"></a>
 ## `WebPPictureARGBToYUVA`
@@ -4511,7 +4737,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `picture` | `@WebPPicture` | — |
+| `picture` | `@WebPPicture` | WebP image picture descriptor used by the encoder. † |
 | `arg2` | `WebPEncCSP` | colorspace = WEBP_YUV420 |
 
 **LMX result type:** `WEBP_NODISCARD_int`.
@@ -4534,6 +4760,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [encode.h:490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L490) · [encode.h:496](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L496) · [encode.h:497](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L497)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_efc7ce8b34c5de44"></a>
 ## `WebPPictureARGBToYUVADithered`
@@ -4542,7 +4770,7 @@ Source: [encode.h:490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `picture` | `@WebPPicture` | — |
+| `picture` | `@WebPPicture` | WebP image picture descriptor used by the encoder. † |
 | `colorspace` | `WebPEncCSP` | — |
 | `dithering` | `float` | — |
 
@@ -4566,6 +4794,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [encode.h:499](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L499) · [encode.h:503](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L503)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_c6293a0054d472f3"></a>
 ## `WebPPictureAlloc`
@@ -4574,7 +4804,7 @@ Source: [encode.h:499](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `picture` | `@WebPPicture` | — |
+| `picture` | `@WebPPicture` | WebP image picture descriptor used by the encoder. † |
 
 **LMX result type:** `WEBP_NODISCARD_int`.
 
@@ -4601,6 +4831,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [encode.h:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L383) · [encode.h:390](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L390)
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_b0af5fbd0891501e"></a>
 ## `WebPPictureCopy`
@@ -4609,8 +4841,8 @@ Source: [encode.h:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `@const_WebPPicture` | — |
-| `dst` | `@WebPPicture` | — |
+| `src` | `@const_WebPPicture` | WebP image picture descriptor used by the encoder. † |
+| `dst` | `@WebPPicture` | WebP image picture descriptor used by the encoder. † |
 
 **LMX result type:** `WEBP_NODISCARD_int`.
 
@@ -4632,6 +4864,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [encode.h:399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L399) · [encode.h:403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L403)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_554798a652cb77cd"></a>
 ## `WebPPictureCrop`
@@ -4640,11 +4874,11 @@ Source: [encode.h:399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `picture` | `@WebPPicture` | — |
+| `picture` | `@WebPPicture` | WebP image picture descriptor used by the encoder. † |
 | `left` | `int` | — |
 | `top` | `int` | — |
-| `width` | `int` | — |
-| `height` | `int` | — |
+| `width` | `int` | Width of the WebP image. † |
+| `height` | `int` | Height of the WebP image. † |
 
 **LMX result type:** `WEBP_NODISCARD_int`.
 
@@ -4669,6 +4903,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [picture_rescale_enc.c:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/enc/picture_rescale_enc.c#L129) · [encode.h:429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L429) · [encode.h:437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L437)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_2e616f07a958eee0"></a>
 ## `WebPPictureDistortion`
@@ -4677,8 +4913,8 @@ Source: [picture_rescale_enc.c:129](https://github.com/michael0xf/LMX/blob/43981
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `@const_WebPPicture` | — |
-| `ref` | `@const_WebPPicture` | — |
+| `src` | `@const_WebPPicture` | WebP image picture descriptor used by the encoder. † |
+| `ref` | `@const_WebPPicture` | WebP image picture descriptor used by the encoder. † |
 | `metric_type` | `int` | 0 = PSNR, 1 = SSIM, 2 = LSIM |
 | `result` | `float_array_5_parameter` | — |
 
@@ -4702,6 +4938,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [encode.h:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L419) · [encode.h:424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L424) · [encode.h:426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L426)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_d68dbbff80857238"></a>
 ## `WebPPictureFree`
@@ -4710,7 +4948,7 @@ Source: [encode.h:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `picture` | `@WebPPicture` | — |
+| `picture` | `@WebPPicture` | WebP image picture descriptor used by the encoder. † |
 
 ```c
 WEBP_EXTERN void WebPPictureFree ( WebPPicture * picture )
@@ -4730,6 +4968,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [encode.h:392](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L392) · [encode.h:397](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L397)
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_82525eb4e2140649"></a>
 ## `WebPPictureHasTransparency`
@@ -4738,7 +4978,7 @@ Source: [encode.h:392](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `picture` | `@const_WebPPicture` | — |
+| `picture` | `@const_WebPPicture` | WebP image picture descriptor used by the encoder. † |
 
 **LMX result type:** `int`.
 
@@ -4762,6 +5002,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [picture_csp_enc.c:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/enc/picture_csp_enc.c#L71) · [encode.h:528](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L528) · [encode.h:531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L531)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_9b6600820a66fa70"></a>
 ## `WebPPictureImportBGR`
@@ -4770,7 +5012,7 @@ Source: [picture_csp_enc.c:71](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `picture` | `@WebPPicture` | — |
+| `picture` | `@WebPPicture` | WebP image picture descriptor used by the encoder. † |
 | `bgr` | `const_uint8_t_ptr` | — |
 | `bgr_stride` | `int` | — |
 
@@ -4796,6 +5038,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [picture_csp_enc.c:800](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/enc/picture_csp_enc.c#L800) · [encode.h:482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L482) · [encode.h:483](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L483)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_3fabaaadcf2b9009"></a>
 ## `WebPPictureImportBGRA`
@@ -4804,7 +5048,7 @@ Source: [picture_csp_enc.c:800](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `picture` | `@WebPPicture` | — |
+| `picture` | `@WebPPicture` | WebP image picture descriptor used by the encoder. † |
 | `bgra` | `const_uint8_t_ptr` | — |
 | `bgra_stride` | `int` | — |
 
@@ -4826,7 +5070,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [encode.h:485](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L485)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_0b4ffb27024b6476"></a>
@@ -4836,7 +5080,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `picture` | `@WebPPicture` | — |
+| `picture` | `@WebPPicture` | WebP image picture descriptor used by the encoder. † |
 | `bgrx` | `const_uint8_t_ptr` | — |
 | `bgrx_stride` | `int` | — |
 
@@ -4858,7 +5102,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [encode.h:487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L487)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_ef4ae24ae06a305d"></a>
@@ -4868,7 +5112,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `picture` | `@WebPPicture` | — |
+| `picture` | `@WebPPicture` | WebP image picture descriptor used by the encoder. † |
 | `rgb` | `const_uint8_t_ptr` | — |
 | `rgb_stride` | `int` | — |
 
@@ -4892,6 +5136,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [encode.h:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L467) · [encode.h:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L471)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_46fff7a4c70ddf21"></a>
 ## `WebPPictureImportRGBA`
@@ -4900,7 +5146,7 @@ Source: [encode.h:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `picture` | `@WebPPicture` | — |
+| `picture` | `@WebPPicture` | WebP image picture descriptor used by the encoder. † |
 | `rgba` | `const_uint8_t_ptr` | — |
 | `rgba_stride` | `int` | — |
 
@@ -4924,6 +5170,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [encode.h:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L473) · [encode.h:474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L474)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_a920d631d26adc6b"></a>
 ## `WebPPictureImportRGBX`
@@ -4932,7 +5180,7 @@ Source: [encode.h:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `picture` | `@WebPPicture` | — |
+| `picture` | `@WebPPicture` | WebP image picture descriptor used by the encoder. † |
 | `rgbx` | `const_uint8_t_ptr` | — |
 | `rgbx_stride` | `int` | — |
 
@@ -4956,6 +5204,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [encode.h:476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L476) · [encode.h:479](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L479)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_363ed8a9161e8e96"></a>
 ## `WebPPictureInit`
@@ -4964,7 +5214,7 @@ Source: [encode.h:476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `picture` | `@WebPPicture` | — |
+| `picture` | `@WebPPicture` | WebP image picture descriptor used by the encoder. † |
 
 **LMX result type:** `WEBP_NODISCARD_WEBP_INLINE_int`.
 
@@ -4986,6 +5236,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [encode.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L375) · [encode.h:379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L379)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_e5338d740ac471af"></a>
 ## `WebPPictureInitInternal`
@@ -4994,7 +5246,7 @@ Source: [encode.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@WebPPicture` | — |
+| `arg1` | `@WebPPicture` | WebP image picture descriptor used by the encoder. † |
 | `arg2` | `int` | — |
 
 **LMX result type:** `WEBP_NODISCARD_int`.
@@ -5015,7 +5267,9 @@ image\libwebp\WebPPictureInitInternal(input_arg1 input_arg2)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [encode.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L372) · [encode.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L373)
+Source: [encode.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L372) · [encode.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L373) · [picture_enc.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/enc/picture_enc.c#L37)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_b0d4e07f72c1625e"></a>
@@ -5025,7 +5279,7 @@ Source: [encode.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `picture` | `@const_WebPPicture` | — |
+| `picture` | `@const_WebPPicture` | WebP image picture descriptor used by the encoder. † |
 
 **LMX result type:** `int`.
 
@@ -5047,6 +5301,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [encode.h:455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L455) · [encode.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L457)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_26c23d0e50a69b94"></a>
 ## `WebPPictureRescale`
@@ -5055,9 +5311,9 @@ Source: [encode.h:455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `picture` | `@WebPPicture` | — |
-| `width` | `int` | — |
-| `height` | `int` | — |
+| `picture` | `@WebPPicture` | WebP image picture descriptor used by the encoder. † |
+| `width` | `int` | Width of the WebP image. † |
+| `height` | `int` | Height of the WebP image. † |
 
 **LMX result type:** `WEBP_NODISCARD_int`.
 
@@ -5079,6 +5335,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [encode.h:459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L459) · [encode.h:464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L464)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_fadabf15267dc761"></a>
 ## `WebPPictureSharpARGBToYUVA`
@@ -5087,7 +5345,7 @@ Source: [encode.h:459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `picture` | `@WebPPicture` | — |
+| `picture` | `@WebPPicture` | WebP image picture descriptor used by the encoder. † |
 
 **LMX result type:** `WEBP_NODISCARD_int`.
 
@@ -5109,6 +5367,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [encode.h:506](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L506) · [encode.h:511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L511)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_6dde8040c7426fc4"></a>
 ## `WebPPictureSmartARGBToYUVA`
@@ -5117,7 +5377,7 @@ Source: [encode.h:506](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `picture` | `@WebPPicture` | — |
+| `picture` | `@WebPPicture` | WebP image picture descriptor used by the encoder. † |
 
 **LMX result type:** `WEBP_NODISCARD_int`.
 
@@ -5141,6 +5401,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [picture_csp_enc.c:664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/enc/picture_csp_enc.c#L664) · [encode.h:512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L512) · [encode.h:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L513)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_21241bef99fb79c2"></a>
 ## `WebPPictureView`
@@ -5149,12 +5411,12 @@ Source: [picture_csp_enc.c:664](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `@const_WebPPicture` | — |
+| `src` | `@const_WebPPicture` | WebP image picture descriptor used by the encoder. † |
 | `left` | `int` | — |
 | `top` | `int` | — |
-| `width` | `int` | — |
-| `height` | `int` | — |
-| `dst` | `@WebPPicture` | — |
+| `width` | `int` | Width of the WebP image. † |
+| `height` | `int` | Height of the WebP image. † |
+| `dst` | `@WebPPicture` | WebP image picture descriptor used by the encoder. † |
 
 **LMX result type:** `WEBP_NODISCARD_int`.
 
@@ -5176,6 +5438,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [encode.h:440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L440) · [encode.h:451](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L451)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_d49fe368a3e3a503"></a>
 ## `WebPPictureYUVAToARGB`
@@ -5184,7 +5448,7 @@ Source: [encode.h:440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `picture` | `@WebPPicture` | — |
+| `picture` | `@WebPPicture` | WebP image picture descriptor used by the encoder. † |
 
 **LMX result type:** `WEBP_NODISCARD_int`.
 
@@ -5209,6 +5473,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [picture_csp_enc.c:669](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/enc/picture_csp_enc.c#L669) · [encode.h:515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L515) · [encode.h:521](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L521)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_efc409fc96fe2be2"></a>
 ## `WebPPlaneDistortion`
@@ -5221,8 +5487,8 @@ Source: [picture_csp_enc.c:669](https://github.com/michael0xf/LMX/blob/43981fc23
 | `src_stride` | `size_t` | — |
 | `ref` | `const_uint8_t_ptr` | — |
 | `ref_stride` | `size_t` | — |
-| `width` | `int` | — |
-| `height` | `int` | — |
+| `width` | `int` | Width of the WebP image. † |
+| `height` | `int` | Height of the WebP image. † |
 | `x_step` | `size_t` | — |
 | `type` | `int` | 0 = PSNR, 1 = SSIM, 2 = LSIM |
 | `distortion` | `@float` | — |
@@ -5248,6 +5514,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [encode.h:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L406) · [encode.h:413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L413) · [encode.h:416](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L416)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_c415a924a107d3a6"></a>
 ## `WebPValidateConfig`
@@ -5256,7 +5524,7 @@ Source: [encode.h:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `@const_WebPConfig` | — |
+| `config` | `@const_WebPConfig` | WebP encoding options and quality settings. † |
 
 **LMX result type:** `WEBP_NODISCARD_int`.
 
@@ -5278,6 +5546,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [encode.h:201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L201) · [encode.h:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L203)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_08225e06c96dde3f"></a>
 ## `WebPValidateDecoderConfig`
@@ -5286,7 +5556,7 @@ Source: [encode.h:201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `@const_WebPDecoderConfig` | — |
+| `config` | `@const_WebPDecoderConfig` | WebP decoder configuration and output description. † |
 
 **LMX result type:** `WEBP_NODISCARD_int`.
 
@@ -5307,3 +5577,5 @@ image\libwebp\WebPValidateDecoderConfig(input_config)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [decode.h:486](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L486) · [decode.h:488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L488)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)

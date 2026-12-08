@@ -38,6 +38,8 @@ A PID controller retains state between measurements. Set its gains, sample perio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_pid.md#method-capi_3b81ddd5a532c191).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: PID controller](https://en.wikipedia.org/wiki/PID_controller) · [Repository: pid: PIDController_Init](https://github.com/pms67/PID/blob/b871f94ebbeba8879304af916bfd63b07630f270/PID.h#L36)
+
 - [`control\PIDController_Update`](../../docs/core_catalog/bindings/control.lm2#L26)
 
   **Call shape [`PIDController_Update`](../../docs/core_catalog/bindings/control.lm2#L26):**
@@ -51,6 +53,8 @@ A PID controller retains state between measurements. Set its gains, sample perio
   Source: [PID.h:37](https://github.com/pms67/PID/blob/b871f94ebbeba8879304af916bfd63b07630f270/PID.h#L37)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_pid.md#method-capi_939f3e869425716a).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: PID controller](https://en.wikipedia.org/wiki/PID_controller) · [Repository: pid: PIDController_Update](https://github.com/pms67/PID/blob/b871f94ebbeba8879304af916bfd63b07630f270/PID.h#L37)
 
 <a id="example-capi_939f3e869425716a"></a>
 ### Call template: `control\PIDController_Update`

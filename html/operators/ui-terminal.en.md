@@ -62,6 +62,8 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_21b85d747195a51c).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_add_completion](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L180)
+
 - [`ui\terminal\ic_add_completion_ex`](../../docs/core_catalog/bindings/ui.lm2#L11867)
 
   In a completion callback (usually from ic_complete_word()), use this function to add a completion. The `display` is used to display the completion in the completion menu, and `help` is displayed for hints for example. Both can be `NULL` for the default. (all are copied by isocline and do not need to be preserved or allocated).
@@ -77,6 +79,8 @@ The following methods operate on the selected family’s state and data.
   Source: [isocline.h:182](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L182) · [isocline.h:189](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L189)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_786036d83e0e4089).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_add_completion_ex](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L189)
 
 - [`ui\terminal\ic_add_completion_prim`](../../docs/core_catalog/bindings/ui.lm2#L11891)
 
@@ -94,6 +98,8 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_9e8bb2abb1549007).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_add_completion_prim](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L436)
+
 - [`ui\terminal\ic_add_completions`](../../docs/core_catalog/bindings/ui.lm2#L11908)
 
   In a completion callback (usually from ic_complete_word()), use this function to add completions. The `completions` array should be terminated with a NULL element, and all elements are added as completions if they start with `prefix`.
@@ -109,6 +115,8 @@ The following methods operate on the selected family’s state and data.
   Source: [completions.c:261](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/src/completions.c#L261) · [isocline.h:191](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L191)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_74fe044a4c08fee3).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_add_completions](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L197)
 
 - [`ui\terminal\ic_complete_filename`](../../docs/core_catalog/bindings/ui.lm2#L11848)
 
@@ -126,6 +134,8 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_5905a580de9b7c96).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_complete_filename](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L213)
+
 - [`ui\terminal\ic_complete_qword`](../../docs/core_catalog/bindings/ui.lm2#L11949)
 
   Complete a quoted _word_. Calls the user provided function `fun` to complete while taking care of quotes and escape characters. Almost all user provided completers should use this function. The `prefix` passed to `fun` is modified to be unquoted and unescaped, and any results from `ic_add_completion` are automatically quoted and escaped again. For example, completing `hello world`, the `fun` always just completes `hel` or `hello w` to `hello world`, but depending on user input, it will complete as: ``` hel --> hello\ world hello\ w --> hello\ world hello w --> # no completion, the word is just 'w'> "hel --> "hello world" "hello w --> "hello world" ``` with proper quotes and escapes. If `is_word_char` is NULL, the default `&ic_char_is_nonseparator` is used.
@@ -141,6 +151,8 @@ The following methods operate on the selected family’s state and data.
   Source: [isocline.h:234](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L234) · [isocline.h:251](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L251)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_5c5092158630d737).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_complete_qword](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L251)
 
 - [`ui\terminal\ic_complete_qword_ex`](../../docs/core_catalog/bindings/ui.lm2#L11931)
 
@@ -158,6 +170,8 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_348e806bef8cd59e).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_complete_qword_ex](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L262)
+
 - [`ui\terminal\ic_complete_word`](../../docs/core_catalog/bindings/ui.lm2#L11961)
 
   Complete a _word_ (i.e. _token_). Calls the user provided function `fun` to complete on the current _word_. Almost all user provided completers should use this function. If `is_word_char` is NULL, the default `&ic_char_is_nonseparator` is used. The `prefix` passed to `fun` is modified to only contain the current word, and any results from `ic_add_completion` are automatically adjusted to replace that part. For example, on the input "hello w", a the user `fun` only gets `w` and can just complete with "world" resulting in "hello world" without needing to consider `delete_before` etc.
@@ -173,6 +187,8 @@ The following methods operate on the selected family’s state and data.
   Source: [isocline.h:222](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L222) · [isocline.h:231](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L231)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_1d78493910db1d65).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_complete_word](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L231)
 
 - [`ui\terminal\ic_completion_arg`](../../docs/core_catalog/bindings/ui.lm2#L12235)
 
@@ -190,6 +206,8 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_629408f068cd8c4f).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_completion_arg](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L418)
+
 - [`ui\terminal\ic_completion_input`](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_2ba5b3b835203e44)
 
   **Call form `ic_completion_input`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
@@ -197,6 +215,8 @@ The following methods operate on the selected family’s state and data.
   Source: [isocline.h:415](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L415)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_2ba5b3b835203e44).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_completion_input](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L415)
 
 - [`ui\terminal\ic_history_add`](../../docs/core_catalog/bindings/ui.lm2#L11357)
 
@@ -214,6 +234,8 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_500d39e44a73e125).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_history_add](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L141)
+
 - [`ui\terminal\ic_history_clear`](../../docs/core_catalog/bindings/ui.lm2#L12160)
 
   Clear the history.
@@ -229,6 +251,8 @@ The following methods operate on the selected family’s state and data.
   Source: [isocline.h:137](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L137) · [isocline.h:138](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L138)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_abff5f08250e384c).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_history_clear](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L138)
 
 - [`ui\terminal\ic_history_remove_last`](../../docs/core_catalog/bindings/ui.lm2#L12167)
 
@@ -246,6 +270,8 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_7421b425a9a54bdf).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_history_remove_last](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L135)
+
 - [`ui\terminal\ic_match_any_token`](../../docs/core_catalog/bindings/ui.lm2#L11735)
 
   Convenience: Do any of the specified tokens match? Ensures not to match prefixes or suffixes, and returns the length of the match (in bytes). E.g. `ic_match_any_token("function",0,&ic_char_is_letter,{"fun","func",NULL})` returns 0. while `ic_match_any_token("func x",0,&ic_char_is_letter,{"fun","func",NULL})` returns 4.
@@ -261,6 +287,8 @@ The following methods operate on the selected family’s state and data.
   Source: [stringbuf.c:1041](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/src/stringbuf.c#L1041) · [isocline.h:502](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L502)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_6ec3857fc0d04bd9).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_match_any_token](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L506)
 
 - [`ui\terminal\ic_readline`](../../docs/core_catalog/bindings/ui.lm2#L11392)
 
@@ -287,6 +315,8 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_209ce23533dedb8d).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_readline](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L64)
+
 - [`ui\terminal\ic_readline_ex`](../../docs/core_catalog/bindings/ui.lm2#L11755)
 
   ------------------------------------------------------------- Readline with temporary completer and highlighter -------------------------------------------------------------
@@ -302,6 +332,8 @@ The following methods operate on the selected family’s state and data.
   Source: [isocline.c:455](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/src/isocline.c#L455) · [isocline.h:309](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L309)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_3452f8f3be11817e).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_readline_ex](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L309)
 
 ### Settings and callbacks
 
@@ -329,6 +361,8 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_a2e86ada4ec39d1c).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_enable_history_duplicates](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L348)
+
 - [`ui\terminal\ic_set_hint_delay`](../../docs/core_catalog/bindings/ui.lm2#L11569)
 
   Set millisecond delay before a hint is displayed. Can be zero. (500ms by default).
@@ -345,6 +379,8 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_92c9323cfd89adde).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_set_hint_delay](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L375)
+
 - [`ui\terminal\ic_set_history`](../../docs/core_catalog/bindings/ui.lm2#L11592)
 
   **Call shape [`ic_set_history`](../../docs/core_catalog/bindings/ui.lm2#L11592):**
@@ -358,6 +394,8 @@ Settings control subsequent work; a callback connects an event to an application
   Source: [isocline.h:131](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L131)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_614d49baf463b821).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_set_history](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L131)
 
 <a id="purpose-styles"></a>
 ## Colors and attributes
@@ -390,6 +428,8 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_24d07236d0cdd56d).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_enable_color](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L344)
+
 - [`ui\terminal\vterm_screen_set_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L12901)
 
   Similar to vterm_state_set_default_colors(), but also resets colours in the screen buffer(s)
@@ -406,6 +446,8 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_2cffd7d8c381b9e0).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+
 - [`ui\terminal\vterm_state_set_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L13001)
 
   **Call shape [`vterm_state_set_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L13001):**
@@ -420,6 +462,8 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_6d26dc0bcdfb03b0).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+
 - [`ui\terminal\vterm_state_set_palette_color`](../../docs/core_catalog/bindings/ui.lm2#L12988)
 
   **Call shape [`vterm_state_set_palette_color`](../../docs/core_catalog/bindings/ui.lm2#L12988):**
@@ -433,6 +477,8 @@ Settings control subsequent work; a callback connects an event to an application
   Source: [vterm.h:470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L470)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_487c619a32b5f535).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 ### Completion and release
 
@@ -455,6 +501,8 @@ No arguments. Closes the style region opened by ic_style_open and restores the p
   Source: [isocline.h:116](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L116) · [isocline.h:117](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L117)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_38e0ba10921e93bd).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_style_close](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L117)
 
 ### Operations on working state
 
@@ -483,6 +531,8 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_5f3f2441b053e3a5).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_style_def](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L111)
+
 - [`ui\terminal\ic_style_open`](../../docs/core_catalog/bindings/ui.lm2#L11366)
 
   Start a global style that is only reset when calling a matching ic_style_close().
@@ -498,6 +548,8 @@ The following methods operate on the selected family’s state and data.
   Source: [isocline.h:113](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L113) · [isocline.h:114](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L114)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_b111cd99f579832a).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_style_open](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L114)
 
 - [`ui\terminal\ic_term_color_ansi`](../../docs/core_catalog/bindings/ui.lm2#L11787)
 
@@ -515,6 +567,8 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_3006fe08e240fc02).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_term_color_ansi](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L562)
+
 - [`ui\terminal\ic_term_color_rgb`](../../docs/core_catalog/bindings/ui.lm2#L11800)
 
   Set text attribute to 24-bit RGB color (between `0x000000` and `0xFFFFFF`). (auto matched to smaller palette if not supported)
@@ -530,6 +584,8 @@ The following methods operate on the selected family’s state and data.
   Source: [isocline.h:564](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L564) · [isocline.h:566](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L566)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_e466eb5c034acf7b).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_term_color_rgb](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L566)
 
 - [`ui\terminal\ic_term_style`](../../docs/core_catalog/bindings/ui.lm2#L11468)
 
@@ -547,6 +603,8 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_9f547aee30db0611).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_term_style](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L546)
+
 - [`ui\terminal\vterm_color_indexed`](../../docs/core_catalog/bindings/ui.lm2#L12813)
 
   Construct a new VTermColor instance representing an indexed color with the given index.
@@ -562,6 +620,8 @@ The following methods operate on the selected family’s state and data.
   Source: [vterm.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L195) · [vterm.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L199)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_be609c042b02976e).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 - [`ui\terminal\vterm_color_rgb`](../../docs/core_catalog/bindings/ui.lm2#L12829)
 
@@ -579,6 +639,8 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_83ea1f683507bbe2).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+
 - [`ui\terminal\vterm_screen_convert_color_to_rgb`](../../docs/core_catalog/bindings/ui.lm2#L13231)
 
   Same as vterm_state_convert_color_to_rgb(), but takes a `screen` instead of a `state` instance.
@@ -595,6 +657,8 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_045d2378cdbcc563).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+
 - [`ui\terminal\vterm_state_convert_color_to_rgb`](../../docs/core_catalog/bindings/ui.lm2#L13332)
 
   Makes sure that the given color `col` is indeed an RGB colour. After this function returns, VTERM_COLOR_IS_RGB(col) will return true, while all other flags stored in `col->type` will have been reset.
@@ -610,6 +674,8 @@ The following methods operate on the selected family’s state and data.
   Source: [vterm.h:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L478) · [vterm.h:488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L488)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_8c9ee29f273bbf0e).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 ### State and parameter queries
 
@@ -639,6 +705,8 @@ Ic_term_get_color_bits takes no arguments and returns the terminal’s supported
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_fbf6ed1ab4f53088).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_term_get_color_bits](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L580)
+
 - [`ui\terminal\vterm_color_is_equal`](../../docs/core_catalog/bindings/ui.lm2#L13510)
 
   Compares two colours. Returns true if the colors are equal, false otherwise.
@@ -655,6 +723,8 @@ Ic_term_get_color_bits takes no arguments and returns the terminal’s supported
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_227a9c57f3389ea0).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+
 - [`ui\terminal\vterm_get_attr_type`](../../docs/core_catalog/bindings/ui.lm2#L12421)
 
   **Call shape [`vterm_get_attr_type`](../../docs/core_catalog/bindings/ui.lm2#L12421):**
@@ -668,6 +738,8 @@ Ic_term_get_color_bits takes no arguments and returns the terminal’s supported
   Source: [vterm.h:618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L618)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_f01f95274566fd96).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 - [`ui\terminal\vterm_screen_get_attrs_extent`](../../docs/core_catalog/bindings/ui.lm2#L13247)
 
@@ -683,6 +755,8 @@ Ic_term_get_color_bits takes no arguments and returns the terminal’s supported
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_683b0a4f8e541da8).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+
 - [`ui\terminal\vterm_state_get_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L13345)
 
   **Call shape [`vterm_state_get_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L13345):**
@@ -696,6 +770,8 @@ Ic_term_get_color_bits takes no arguments and returns the terminal’s supported
   Source: [vterm.h:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L467)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_3e04f86b8912a23e).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 - [`ui\terminal\vterm_state_get_palette_color`](../../docs/core_catalog/bindings/ui.lm2#L13319)
 
@@ -711,6 +787,8 @@ Ic_term_get_color_bits takes no arguments and returns the terminal’s supported
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_bf437423a05bbe50).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+
 - [`ui\terminal\vterm_state_get_penattr`](../../docs/core_catalog/bindings/ui.lm2#L13294)
 
   **Call shape [`vterm_state_get_penattr`](../../docs/core_catalog/bindings/ui.lm2#L13294):**
@@ -724,6 +802,8 @@ Ic_term_get_color_bits takes no arguments and returns the terminal’s supported
   Source: [vterm.h:472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L472)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_fa8c8c1620e2089c).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 <a id="purpose-text"></a>
 ## Text and characters
@@ -757,6 +837,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_431c8368cb0a34c1).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_char_is_digit](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L480)
+
 - [`ui\terminal\ic_char_is_filename_letter`](../../docs/core_catalog/bindings/ui.lm2#L11611)
 
   Convenience: character class for filename letters (_not in_ " \t\r\n`@$><=;|&\{\}\(\)\[\]]").
@@ -772,6 +854,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Source: [stringbuf.c:1004](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/src/stringbuf.c#L1004) · [isocline.h:488](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L488)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_4f68658d91d0157b).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_char_is_filename_letter](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L489)
 
 - [`ui\terminal\ic_char_is_hexdigit`](../../docs/core_catalog/bindings/ui.lm2#L11618)
 
@@ -789,6 +873,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_383867abf4cdf41d).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_char_is_hexdigit](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L483)
+
 - [`ui\terminal\ic_char_is_idletter`](../../docs/core_catalog/bindings/ui.lm2#L11625)
 
   Convenience: character class for identifier letters (`[A-Za-z0-9_-]` and any unicode > 0x80).
@@ -804,6 +890,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Source: [stringbuf.c:997](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/src/stringbuf.c#L997) · [isocline.h:485](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L485)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_10c607ac1a8c31d5).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_char_is_idletter](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L486)
 
 - [`ui\terminal\ic_char_is_letter`](../../docs/core_catalog/bindings/ui.lm2#L11632)
 
@@ -821,6 +909,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_b92b4ce8654985ba).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_char_is_letter](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L477)
+
 - [`ui\terminal\ic_char_is_nonseparator`](../../docs/core_catalog/bindings/ui.lm2#L11639)
 
   Convenience: character class for non-separators.
@@ -836,6 +926,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Source: [stringbuf.c:970](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/src/stringbuf.c#L970) · [isocline.h:473](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L473)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_e821a131fb52d595).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_char_is_nonseparator](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L474)
 
 - [`ui\terminal\ic_char_is_nonwhite`](../../docs/core_catalog/bindings/ui.lm2#L11646)
 
@@ -853,6 +945,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_179df7be17a1b099).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_char_is_nonwhite](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L466)
+
 - [`ui\terminal\ic_char_is_separator`](../../docs/core_catalog/bindings/ui.lm2#L11654)
 
   Convenience: character class for separators. (``[ \t\r\n,.;:/\\(){}\[\]]``.) This is used for word boundaries in isocline.
@@ -868,6 +962,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Source: [stringbuf.c:963](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/src/stringbuf.c#L963) · [isocline.h:468](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L468)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_d86adefe37be8572).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_char_is_separator](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L471)
 
 - [`ui\terminal\ic_char_is_white`](../../docs/core_catalog/bindings/ui.lm2#L11661)
 
@@ -885,6 +981,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_d8ef1e0e6a226db6).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_char_is_white](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L463)
+
 - [`ui\terminal\ic_is_token`](../../docs/core_catalog/bindings/ui.lm2#L11697)
 
   Convenience: If this is a token start, return the length. Otherwise return 0.
@@ -901,6 +999,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_bfb5c7eccd0dffdb).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_is_token](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L493)
+
 - [`ui\terminal\vterm_get_utf8`](../../docs/core_catalog/bindings/ui.lm2#L13476)
 
   **Call shape [`vterm_get_utf8`](../../docs/core_catalog/bindings/ui.lm2#L13476):**
@@ -914,6 +1014,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Source: [vterm.h:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L350)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_a997d3a3397f5c92).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 - [`ui\terminal\vterm_screen_get_chars`](../../docs/core_catalog/bindings/ui.lm2#L13280)
 
@@ -931,6 +1033,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_7fa46852b5b4ab83).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+
 - [`ui\terminal\vterm_screen_get_text`](../../docs/core_catalog/bindings/ui.lm2#L13263)
 
   **Call shape [`vterm_screen_get_text`](../../docs/core_catalog/bindings/ui.lm2#L13263):**
@@ -944,6 +1048,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Source: [vterm.h:577](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L577)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_b3d6ef158424b050).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 <a id="example-capi_431c8368cb0a34c1"></a>
 #### Call template: `ui\terminal\ic_char_is_digit`
@@ -1006,6 +1112,8 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_d6fdec3a5dc59fb4).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_match_token](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L499)
+
 - [`ui\terminal\ic_next_char`](../../docs/core_catalog/bindings/ui.lm2#L11674)
 
   Convenience: return the position of the next code point in a UTF-8 string `s` from postion `pos`. Returns `-1` if `pos < 0` or `pos >= strlen(s)` (or other errors).
@@ -1021,6 +1129,8 @@ The following methods operate on the selected family’s state and data.
   Source: [isocline.h:451](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L451) · [isocline.h:453](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L453)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_9281e5076b28b044).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_next_char](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L453)
 
 - [`ui\terminal\ic_prev_char`](../../docs/core_catalog/bindings/ui.lm2#L11682)
 
@@ -1038,6 +1148,8 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_7bf81d9788fd6f6e).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_prev_char](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L449)
+
 - [`ui\terminal\vterm_keyboard_unichar`](../../docs/core_catalog/bindings/ui.lm2#L13192)
 
   **Call shape [`vterm_keyboard_unichar`](../../docs/core_catalog/bindings/ui.lm2#L13192):**
@@ -1051,6 +1163,8 @@ The following methods operate on the selected family’s state and data.
   Source: [vterm.h:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L368)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_8ba2589fb922ce4e).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 ### Settings and callbacks
 
@@ -1092,6 +1206,8 @@ Vt selects the terminal; is_utf8 enables or disables UTF-8 parsing of incoming t
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_ca8bfde612dab884).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+
 <a id="purpose-screen"></a>
 ## Screen and output
 
@@ -1122,6 +1238,8 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_9da3a00da448844b).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_print](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L92)
+
 - [`ui\terminal\ic_printf`](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_2e76b63a2d3af3e1)
 
   Print formatted with bbcode markup.
@@ -1131,6 +1249,8 @@ The following methods operate on the selected family’s state and data.
   Source: [isocline.h:98](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L98) · [isocline.h:100](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L100)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_2e76b63a2d3af3e1).
+
+  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_printf](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L100)
 
 - [`ui\terminal\ic_println`](../../docs/core_catalog/bindings/ui.lm2#L11435)
 
@@ -1148,6 +1268,8 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_8622c71372dcb45a).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_println](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L96)
+
 - [`ui\terminal\ic_term_flush`](../../docs/core_catalog/bindings/ui.lm2#L12185)
 
   Flush the terminal output. (happens automatically on newline characters ('\n') as well).
@@ -1163,6 +1285,8 @@ The following methods operate on the selected family’s state and data.
   Source: [isocline.h:527](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L527) · [isocline.h:529](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L529)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_a173d8b3151bc214).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_term_flush](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L529)
 
 - [`ui\terminal\ic_term_vwritef`](../../docs/core_catalog/bindings/ui.lm2#L11767)
 
@@ -1180,6 +1304,8 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_642ef950c2bf7970).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_term_vwritef](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L543)
+
 - [`ui\terminal\ic_term_write`](../../docs/core_catalog/bindings/ui.lm2#L11441)
 
   Write a string to the console (and process CSI escape sequences).
@@ -1196,6 +1322,8 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_4b36eaa0e0460bc7).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_term_write](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L532)
+
 - [`ui\terminal\ic_term_writef`](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_e01127a75d27b729)
 
   Write a formatted string to the console. (and process CSI escape sequences)
@@ -1205,6 +1333,8 @@ The following methods operate on the selected family’s state and data.
   Source: [isocline.h:538](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L538) · [isocline.h:540](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L540)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_e01127a75d27b729).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_term_writef](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L540)
 
 - [`ui\terminal\ic_term_writeln`](../../docs/core_catalog/bindings/ui.lm2#L11447)
 
@@ -1222,6 +1352,8 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_1e4f6762a2e26e9d).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_term_writeln](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L536)
+
 - [`ui\terminal\ic_vprintf`](../../docs/core_catalog/bindings/ui.lm2#L11774)
 
   Print formatted with bbcode markup.
@@ -1238,6 +1370,8 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_204c76298c197590).
 
+  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_vprintf](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L104)
+
 - [`ui\terminal\vterm_copy_cells`](../../docs/core_catalog/bindings/ui.lm2#L12765)
 
   **Call shape [`vterm_copy_cells`](../../docs/core_catalog/bindings/ui.lm2#L12765):**
@@ -1251,6 +1385,8 @@ The following methods operate on the selected family’s state and data.
   Source: [vterm.h:628](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L628)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_019a709477c59251).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 - [`ui\terminal\vterm_input_write`](../../docs/core_catalog/bindings/ui.lm2#L13071)
 
@@ -1286,6 +1422,8 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_1c04d5e5b12cc7e6).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+
 - [`ui\terminal\vterm_output_read`](../../docs/core_catalog/bindings/ui.lm2#L13166)
 
   This too
@@ -1302,6 +1440,8 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_2f4df65fd6cac47e).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+
 - [`ui\terminal\vterm_screen_flush_damage`](../../docs/core_catalog/bindings/ui.lm2#L13438)
 
   **Call shape [`vterm_screen_flush_damage`](../../docs/core_catalog/bindings/ui.lm2#L13438):**
@@ -1315,6 +1455,8 @@ The following methods operate on the selected family’s state and data.
   Source: [vterm.h:570](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L570)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_fd754292cb5c7dd3).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 <a id="example-capi_1c04d5e5b12cc7e6"></a>
 #### Call template: `ui\terminal\vterm_input_write`
@@ -1383,6 +1525,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_bc77f92f848ea8a1).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+
 - [`ui\terminal\vterm_output_get_buffer_remaining`](../../docs/core_catalog/bindings/ui.lm2#L13490)
 
   **Call shape [`vterm_output_get_buffer_remaining`](../../docs/core_catalog/bindings/ui.lm2#L13490):**
@@ -1396,6 +1540,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Source: [vterm.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L363)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_1e940cdd92a9508d).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 - [`ui\terminal\vterm_output_get_buffer_size`](../../docs/core_catalog/bindings/ui.lm2#L13497)
 
@@ -1413,6 +1559,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_4189fea112c1b213).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+
 - [`ui\terminal\vterm_screen_get_cell`](../../docs/core_catalog/bindings/ui.lm2#L13219)
 
   Copy internal to external representation of a screen cell
@@ -1428,6 +1576,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Source: [screen.c:970](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/src/screen.c#L970) · [vterm.h:598](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L598)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_785d273718067876).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 ### Settings and callbacks
 
@@ -1451,6 +1601,8 @@ Settings control subsequent work; a callback connects an event to an application
   Source: [vterm.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L357)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_fcb66b4b84a3f48b).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 <a id="purpose-input"></a>
 ## Input and events
@@ -1478,6 +1630,8 @@ The input stream is parsed into keys, events and control sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_90536870260477b1).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+
 - [`ui\terminal\vterm_keyboard_key`](../../docs/core_catalog/bindings/ui.lm2#L13057)
 
   **Call shape [`vterm_keyboard_key`](../../docs/core_catalog/bindings/ui.lm2#L13057):**
@@ -1491,6 +1645,8 @@ The input stream is parsed into keys, events and control sequences.
   Source: [vterm.h:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L369)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_f505fd0f1bb22226).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 - [`ui\terminal\vterm_keyboard_start_paste`](../../docs/core_catalog/bindings/ui.lm2#L13415)
 
@@ -1506,6 +1662,8 @@ The input stream is parsed into keys, events and control sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_7aa2b2b1cb10b997).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+
 - [`ui\terminal\vterm_mouse_button`](../../docs/core_catalog/bindings/ui.lm2#L13125)
 
   **Call shape [`vterm_mouse_button`](../../docs/core_catalog/bindings/ui.lm2#L13125):**
@@ -1520,6 +1678,8 @@ The input stream is parsed into keys, events and control sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_efd529beb786bf8f).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+
 - [`ui\terminal\vterm_mouse_move`](../../docs/core_catalog/bindings/ui.lm2#L13110)
 
   **Call shape [`vterm_mouse_move`](../../docs/core_catalog/bindings/ui.lm2#L13110):**
@@ -1533,6 +1693,8 @@ The input stream is parsed into keys, events and control sequences.
   Source: [vterm.h:374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L374)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_3e384bf9a2a1a9ce).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 <a id="purpose-cursor"></a>
 ## Cursor and movement
@@ -1561,6 +1723,8 @@ The cursor defines the current position; movement operations respect line or scr
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_458aa5ed4a42d0b0).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+
 - [`ui\terminal\vterm_scroll_rect`](../../docs/core_catalog/bindings/ui.lm2#L12784)
 
   **Call shape [`vterm_scroll_rect`](../../docs/core_catalog/bindings/ui.lm2#L12784):**
@@ -1575,6 +1739,8 @@ The cursor defines the current position; movement operations respect line or scr
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_fccd963344d5302c).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+
 - [`ui\terminal\vterm_state_get_cursorpos`](../../docs/core_catalog/bindings/ui.lm2#L13356)
 
   **Call shape [`vterm_state_get_cursorpos`](../../docs/core_catalog/bindings/ui.lm2#L13356):**
@@ -1588,6 +1754,8 @@ The cursor defines the current position; movement operations respect line or scr
   Source: [vterm.h:466](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L466)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_34ca528ffcc31c4e).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 <a id="purpose-session"></a>
 ## Terminal session and sizes
@@ -1625,6 +1793,8 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_f93fe91368a8df4e).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_async_stop](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L595)
+
 - [`ui\terminal\ic_highlight`](../../docs/core_catalog/bindings/ui.lm2#L11993)
 
   Set the style of characters starting at position `pos`.
@@ -1640,6 +1810,8 @@ The following methods operate on the selected family’s state and data.
   Source: [isocline.h:283](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L283) · [isocline.h:284](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L284)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_9741ce80f92e34e8).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_highlight](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L284)
 
 - [`ui\terminal\ic_highlight_formatted`](../../docs/core_catalog/bindings/ui.lm2#L11977)
 
@@ -1657,6 +1829,8 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_d7f50b7bf1ecd77c).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_highlight_formatted](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L294)
+
 - [`ui\terminal\ic_istarts_with`](../../docs/core_catalog/bindings/ui.lm2#L11414)
 
   Convenience: does a string `s` starts with a given `prefix` ignoring (ascii) case?
@@ -1672,6 +1846,8 @@ The following methods operate on the selected family’s state and data.
   Source: [isocline.h:458](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L458) · [isocline.h:459](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L459)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_641e05dcd89c8be1).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_istarts_with](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L459)
 
 - [`ui\terminal\ic_starts_with`](../../docs/core_catalog/bindings/ui.lm2#L11421)
 
@@ -1689,6 +1865,8 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_687d1351069a49c0).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_starts_with](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L456)
+
 - [`ui\terminal\ic_stop_completing`](../../docs/core_catalog/bindings/ui.lm2#L12225)
 
   Do we already have enough completions and should we return if possible? (for improved latency)
@@ -1704,6 +1882,8 @@ The following methods operate on the selected family’s state and data.
   Source: [isocline.h:423](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L423) · [isocline.h:424](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L424)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_5c9430ea973b3a65).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_stop_completing](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L424)
 
 - [`ui\terminal\ic_strdup`](../../docs/core_catalog/bindings/ui.lm2#L11402)
 
@@ -1721,6 +1901,8 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_cbe84f70431e3246).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_strdup](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L619)
+
 - [`ui\terminal\ic_term_bold`](../../docs/core_catalog/bindings/ui.lm2#L12098)
 
   Set text attribute to bold.
@@ -1736,6 +1918,8 @@ The following methods operate on the selected family’s state and data.
   Source: [isocline.h:548](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L548) · [isocline.h:549](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_28cc46224cff211a).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_term_bold](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L549)
 
 - [`ui\terminal\ic_term_done`](../../docs/core_catalog/bindings/ui.lm2#L12179)
 
@@ -1753,6 +1937,8 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_e446d263db9c2f4d).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_term_done](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L525)
+
 - [`ui\terminal\ic_term_italic`](../../docs/core_catalog/bindings/ui.lm2#L12104)
 
   Set text attribute to italic.
@@ -1768,6 +1954,8 @@ The following methods operate on the selected family’s state and data.
   Source: [isocline.h:554](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L554) · [isocline.h:555](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L555)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_29f3f8112c79c04e).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_term_italic](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L555)
 
 - [`ui\terminal\ic_term_reverse`](../../docs/core_catalog/bindings/ui.lm2#L12110)
 
@@ -1785,6 +1973,8 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_e1e6569a5de43718).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_term_reverse](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L558)
+
 - [`ui\terminal\ic_term_underline`](../../docs/core_catalog/bindings/ui.lm2#L12116)
 
   Set text attribute to underline.
@@ -1800,6 +1990,8 @@ The following methods operate on the selected family’s state and data.
   Source: [isocline.h:551](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L551) · [isocline.h:552](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L552)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_726446a333202550).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_term_underline](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L552)
 
 - [`ui\terminal\vterm_build`](../../docs/core_catalog/bindings/ui.lm2#L13521)
 
@@ -1817,6 +2009,8 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_f1bdb717b32b3dfe).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+
 - [`ui\terminal\vterm_obtain_screen`](../../docs/core_catalog/bindings/ui.lm2#L13388)
 
   **Call shape [`vterm_obtain_screen`](../../docs/core_catalog/bindings/ui.lm2#L13388):**
@@ -1831,6 +2025,8 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_1a9f4034070d4c76).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+
 - [`ui\terminal\vterm_obtain_state`](../../docs/core_catalog/bindings/ui.lm2#L13397)
 
   **Call shape [`vterm_obtain_state`](../../docs/core_catalog/bindings/ui.lm2#L13397):**
@@ -1844,6 +2040,8 @@ The following methods operate on the selected family’s state and data.
   Source: [vterm.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L457)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_d1da4cd62d5f5846).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 - [`ui\terminal\vterm_pos_cmp`](../../docs/core_catalog/bindings/ui.lm2#L12494)
 
@@ -1861,6 +2059,8 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_e5cf20a7d347d0f6).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+
 - [`ui\terminal\vterm_rect_contains`](../../docs/core_catalog/bindings/ui.lm2#L12750)
 
   true if the rect contains the point
@@ -1877,6 +2077,8 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_eaa1e66a9ccf2476).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+
 - [`ui\terminal\vterm_state_focus_in`](../../docs/core_catalog/bindings/ui.lm2#L13461)
 
   **Call shape [`vterm_state_focus_in`](../../docs/core_catalog/bindings/ui.lm2#L13461):**
@@ -1890,6 +2092,8 @@ The following methods operate on the selected family’s state and data.
   Source: [vterm.h:474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L474)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_faf312a9966e23c4).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 - [`ui\terminal\vterm_state_focus_out`](../../docs/core_catalog/bindings/ui.lm2#L13466)
 
@@ -1905,6 +2109,8 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_a14240399b2d9956).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+
 - [`ui\terminal\vterm_state_send_selection`](../../docs/core_catalog/bindings/ui.lm2#L12954)
 
   **Call shape [`vterm_state_send_selection`](../../docs/core_catalog/bindings/ui.lm2#L12954):**
@@ -1918,6 +2124,8 @@ The following methods operate on the selected family’s state and data.
   Source: [vterm.h:493](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L493)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_28bf56124e7472eb).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 ### Settings and callbacks
 
@@ -1951,6 +2159,8 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_8b28f10be45f8b3b).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_enable_auto_tab](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L353)
+
 - [`ui\terminal\ic_enable_beep`](../../docs/core_catalog/bindings/ui.lm2#L12024)
 
   Disable or enable sound (enabled by default). A beep is used when tab cannot find any completion for example. Returns the previous setting.
@@ -1966,6 +2176,8 @@ Settings control subsequent work; a callback connects an event to an application
   Source: [isocline.h:337](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L337) · [isocline.h:340](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L340)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_80c8c2b51174a179).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_enable_beep](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L340)
 
 - [`ui\terminal\ic_enable_brace_insertion`](../../docs/core_catalog/bindings/ui.lm2#L12030)
 
@@ -1983,6 +2195,8 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_e8b4777b3c3a90ca).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_enable_brace_insertion](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L396)
+
 - [`ui\terminal\ic_enable_brace_matching`](../../docs/core_catalog/bindings/ui.lm2#L12036)
 
   Enable highlighting of matching braces (and error highlight unmatched braces).`
@@ -1998,6 +2212,8 @@ Settings control subsequent work; a callback connects an event to an application
   Source: [isocline.h:388](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L388) · [isocline.h:389](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L389)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_15dd6f79bd8d6688).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_enable_brace_matching](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L389)
 
 - [`ui\terminal\ic_enable_completion_preview`](../../docs/core_catalog/bindings/ui.lm2#L12048)
 
@@ -2015,6 +2231,8 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_622cbac067f022e1).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_enable_completion_preview](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L357)
+
 - [`ui\terminal\ic_enable_highlight`](../../docs/core_catalog/bindings/ui.lm2#L12055)
 
   Disable or enable syntax highlighting (enabled by default). This applies regardless whether a syntax highlighter callback was set (`ic_set_highlighter`) Returns the previous setting.
@@ -2030,6 +2248,8 @@ Settings control subsequent work; a callback connects an event to an application
   Source: [isocline.h:377](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L377) · [isocline.h:380](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L380)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_2a95c471382a3a05).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_enable_highlight](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L380)
 
 - [`ui\terminal\ic_enable_hint`](../../docs/core_catalog/bindings/ui.lm2#L12062)
 
@@ -2049,6 +2269,8 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_2322d43fc14d4e73).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_enable_hint](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L372)
+
 - [`ui\terminal\ic_enable_inline_help`](../../docs/core_catalog/bindings/ui.lm2#L12076)
 
   Disable or enable display of short help messages for history search etc. (full help is always dispayed when pressing F1 regardless of this setting)
@@ -2067,6 +2289,8 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_dfc58e9acc2bffe6).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_enable_inline_help](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L367)
+
 - [`ui\terminal\ic_enable_multiline`](../../docs/core_catalog/bindings/ui.lm2#L12082)
 
   Disable or enable multi-line input (enabled by default). Returns the previous setting.
@@ -2082,6 +2306,8 @@ Settings control subsequent work; a callback connects an event to an application
   Source: [isocline.h:333](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L333) · [isocline.h:335](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L335)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_422d348f9b1d291d).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_enable_multiline](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L335)
 
 - [`ui\terminal\ic_enable_multiline_indent`](../../docs/core_catalog/bindings/ui.lm2#L12089)
 
@@ -2099,6 +2325,8 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_98333dcc06c73619).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_enable_multiline_indent](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L362)
+
 - [`ui\terminal\ic_set_default_completer`](../../docs/core_catalog/bindings/ui.lm2#L11813)
 
   Set the default completion handler.
@@ -2114,6 +2342,8 @@ Settings control subsequent work; a callback connects an event to an application
   Source: [isocline.h:167](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L167) · [isocline.h:172](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L172)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_3393fa33dc42a126).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_set_default_completer](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L172)
 
 - [`ui\terminal\ic_set_default_highlighter`](../../docs/core_catalog/bindings/ui.lm2#L12005)
 
@@ -2131,6 +2361,8 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_8d62eb5031ab95ec).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_set_default_highlighter](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L281)
+
 - [`ui\terminal\ic_set_insertion_braces`](../../docs/core_catalog/bindings/ui.lm2#L11342)
 
   Set matching brace pairs for automatic insertion. Pass `NULL` for the default `()[]{}\"\"''`
@@ -2146,6 +2378,8 @@ Settings control subsequent work; a callback connects an event to an application
   Source: [isocline.h:398](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L398) · [isocline.h:400](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L400)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_a50a297a2d4013fe).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_set_insertion_braces](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L400)
 
 - [`ui\terminal\ic_set_matching_braces`](../../docs/core_catalog/bindings/ui.lm2#L11348)
 
@@ -2163,6 +2397,8 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_80a212c5dc28c113).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_set_matching_braces](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L393)
+
 - [`ui\terminal\ic_set_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L11376)
 
   **Call shape [`ic_set_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L11376):**
@@ -2176,6 +2412,8 @@ Settings control subsequent work; a callback connects an event to an application
   Source: [isocline.h:325](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L325)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_d8d999215646486a).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_set_prompt_marker](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L325)
 
 - [`ui\terminal\ic_set_tty_esc_delay`](../../docs/core_catalog/bindings/ui.lm2#L11581)
 
@@ -2192,6 +2430,8 @@ Settings control subsequent work; a callback connects an event to an application
   Source: [isocline.h:383](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L383) · [isocline.h:386](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L386)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_6c5fcf7acf42bfcd).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_set_tty_esc_delay](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L386)
 
 - [`ui\terminal\vterm_parser_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L13179)
 
@@ -2226,6 +2466,8 @@ Settings control subsequent work; a callback connects an event to an application
   Source: [vterm.h:415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L415) · [vterm-dump.c:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libvterm/bin/vterm-dump.c#L230)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_73924eec648e5832).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 - [`ui\terminal\vterm_parser_set_emit_nul`](../../docs/core_catalog/bindings/ui.lm2#L13138)
 
@@ -2263,6 +2505,8 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_4452c67a1ff86acb).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+
 - [`ui\terminal\vterm_screen_enable_altscreen`](../../docs/core_catalog/bindings/ui.lm2#L12866)
 
   Back-compat alias for the brief time it was in 0.3-RC1
@@ -2279,6 +2523,8 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_05c683806eaffc60).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+
 - [`ui\terminal\vterm_screen_enable_reflow`](../../docs/core_catalog/bindings/ui.lm2#L12887)
 
   **Call shape [`vterm_screen_enable_reflow`](../../docs/core_catalog/bindings/ui.lm2#L12887):**
@@ -2292,6 +2538,8 @@ Settings control subsequent work; a callback connects an event to an application
   Source: [vterm.h:554](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L554)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_ed1341e7a5f773e4).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 - [`ui\terminal\vterm_screen_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L12914)
 
@@ -2307,6 +2555,8 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_f0098d09cae5d12a).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+
 - [`ui\terminal\vterm_screen_set_damage_merge`](../../docs/core_catalog/bindings/ui.lm2#L12854)
 
   **Call shape [`vterm_screen_set_damage_merge`](../../docs/core_catalog/bindings/ui.lm2#L12854):**
@@ -2320,6 +2570,8 @@ Settings control subsequent work; a callback connects an event to an application
   Source: [vterm.h:571](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L571)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_aee53d16e0045d42).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 - [`ui\terminal\vterm_screen_set_unrecognised_fallbacks`](../../docs/core_catalog/bindings/ui.lm2#L12927)
 
@@ -2335,6 +2587,8 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_886cfa9f8a24aec6).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+
 - [`ui\terminal\vterm_state_set_bold_highbright`](../../docs/core_catalog/bindings/ui.lm2#L12965)
 
   **Call shape [`vterm_state_set_bold_highbright`](../../docs/core_catalog/bindings/ui.lm2#L12965):**
@@ -2348,6 +2602,8 @@ Settings control subsequent work; a callback connects an event to an application
   Source: [vterm.h:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L471)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_11e3f68f71657fea).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 - [`ui\terminal\vterm_state_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L13031)
 
@@ -2363,6 +2619,8 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_63fc385ca2cbf368).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+
 - [`ui\terminal\vterm_state_set_selection_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L13018)
 
   **Call shape [`vterm_state_set_selection_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L13018):**
@@ -2376,6 +2634,8 @@ Settings control subsequent work; a callback connects an event to an application
   Source: [vterm.h:490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L490)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_da1727c93f89e1a5).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 - [`ui\terminal\vterm_state_set_termprop`](../../docs/core_catalog/bindings/ui.lm2#L12941)
 
@@ -2391,6 +2651,8 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_8c3ccc8ff2f4f1e0).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+
 - [`ui\terminal\vterm_state_set_unrecognised_fallbacks`](../../docs/core_catalog/bindings/ui.lm2#L13044)
 
   **Call shape [`vterm_state_set_unrecognised_fallbacks`](../../docs/core_catalog/bindings/ui.lm2#L13044):**
@@ -2404,6 +2666,8 @@ Settings control subsequent work; a callback connects an event to an application
   Source: [vterm.h:462](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L462)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_ea995af0b7f35903).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 ### Completion and release
 
@@ -2426,6 +2690,8 @@ P is isocline-allocated memory for ic_free. Vt is the terminal to release with v
   Source: [isocline.h:612](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L612) · [isocline.h:613](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L613)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_687bed36b02f2175).
+
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_free](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L613)
 
 - [`ui\terminal\vterm_free`](../../docs/core_catalog/bindings/ui.lm2#L13405)
 
@@ -2457,6 +2723,8 @@ P is isocline-allocated memory for ic_free. Vt is the terminal to release with v
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_07121186a227ba91).
 
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+
 ### State and parameter queries
 
 Queries return properties of an existing object, sizes and results of earlier work.
@@ -2486,6 +2754,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_5f0f01bf97f0d71a).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_get_continuation_prompt_marker](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L331)
+
 - [`ui\terminal\ic_get_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L12132)
 
   Get the current prompt marker.
@@ -2501,6 +2771,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Source: [isocline.h:327](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L327) · [isocline.h:328](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L328)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_2b0d81eabe873216).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_get_prompt_marker](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L328)
 
 - [`ui\terminal\ic_has_completions`](../../docs/core_catalog/bindings/ui.lm2#L12219)
 
@@ -2518,6 +2790,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_997c2493e3e5d4c7).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_has_completions](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L421)
+
 - [`ui\terminal\vterm_check_version`](../../docs/core_catalog/bindings/ui.lm2#L12725)
 
   **Call shape [`vterm_check_version`](../../docs/core_catalog/bindings/ui.lm2#L12725):**
@@ -2531,6 +2805,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Source: [vterm.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L323)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_f67aa59dbb9b9df8).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 - [`ui\terminal\vterm_get_prop_type`](../../docs/core_catalog/bindings/ui.lm2#L12514)
 
@@ -2546,6 +2822,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_30fadd04f31dc713).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+
 - [`ui\terminal\vterm_get_size`](../../docs/core_catalog/bindings/ui.lm2#L13369)
 
   **Call shape [`vterm_get_size`](../../docs/core_catalog/bindings/ui.lm2#L13369):**
@@ -2559,6 +2837,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Source: [vterm.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L347)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_04ecb73768a778a9).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 - [`ui\terminal\vterm_parser_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L13379)
 
@@ -2574,6 +2854,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_b56507befabaa18b).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+
 - [`ui\terminal\vterm_screen_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L13425)
 
   **Call shape [`vterm_screen_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L13425):**
@@ -2587,6 +2869,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Source: [vterm.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_c0e2b2ac90c6fc92).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 - [`ui\terminal\vterm_screen_get_unrecognised_fbdata`](../../docs/core_catalog/bindings/ui.lm2#L13430)
 
@@ -2602,6 +2886,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_cd6e95f0fd7d1944).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+
 - [`ui\terminal\vterm_screen_is_eol`](../../docs/core_catalog/bindings/ui.lm2#L13204)
 
   **Call shape [`vterm_screen_is_eol`](../../docs/core_catalog/bindings/ui.lm2#L13204):**
@@ -2615,6 +2901,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Source: [vterm.h:600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L600)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_1efba1fdf20de5cb).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 - [`ui\terminal\vterm_set_size`](../../docs/core_catalog/bindings/ui.lm2#L13095)
 
@@ -2630,6 +2918,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_b7a6ef968218c237).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+
 - [`ui\terminal\vterm_state_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L13448)
 
   **Call shape [`vterm_state_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L13448):**
@@ -2643,6 +2933,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Source: [vterm.h:460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L460)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_c137b70e854df2ee).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 - [`ui\terminal\vterm_state_get_lineinfo`](../../docs/core_catalog/bindings/ui.lm2#L13306)
 
@@ -2658,6 +2950,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_fb542d4f37658ab1).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+
 - [`ui\terminal\vterm_state_get_unrecognised_fbdata`](../../docs/core_catalog/bindings/ui.lm2#L13453)
 
   **Call shape [`vterm_state_get_unrecognised_fbdata`](../../docs/core_catalog/bindings/ui.lm2#L13453):**
@@ -2671,6 +2965,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Source: [vterm.h:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L463)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_c4a6ca7ba3adeca6).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 ### State preparation and reset
 
@@ -2695,6 +2991,8 @@ Ic_term_init/reset take no arguments and initialize/reset terminal presentation.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_657f2b3320c8eced).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_init_custom_alloc](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L610)
+
 - [`ui\terminal\ic_malloc`](../../docs/core_catalog/bindings/ui.lm2#L12246)
 
   Allocate using the current memory allocator.
@@ -2710,6 +3008,8 @@ Ic_term_init/reset take no arguments and initialize/reset terminal presentation.
   Source: [isocline.h:615](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L615) · [isocline.h:616](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L616)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_5e2f6139bac65a1b).
+
+  **Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_malloc](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L616)
 
 - [`ui\terminal\ic_term_init`](../../docs/core_catalog/bindings/ui.lm2#L12192)
 
@@ -2727,6 +3027,8 @@ Ic_term_init/reset take no arguments and initialize/reset terminal presentation.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_3957c08faa95c2f2).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_term_init](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L522)
+
 - [`ui\terminal\ic_term_reset`](../../docs/core_catalog/bindings/ui.lm2#L12198)
 
   Reset the text attributes.
@@ -2742,6 +3044,8 @@ Ic_term_init/reset take no arguments and initialize/reset terminal presentation.
   Source: [isocline.h:568](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L568) · [isocline.h:569](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L569)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_fd31b148a34a0d13).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [Repository: isocline: ic_term_reset](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L569)
 
 - [`ui\terminal\vterm_new`](../../docs/core_catalog/bindings/ui.lm2#L12737)
 
@@ -2779,6 +3083,8 @@ Ic_term_init/reset take no arguments and initialize/reset terminal presentation.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_89640449f9e1bbb3).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+
 - [`ui\terminal\vterm_new_with_allocator`](../../docs/core_catalog/bindings/ui.lm2#L12801)
 
   This shortcuts are generally discouraged in favour of just using vterm_build()
@@ -2795,6 +3101,8 @@ Ic_term_init/reset take no arguments and initialize/reset terminal presentation.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_492ac9a7dec72247).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+
 - [`ui\terminal\vterm_screen_reset`](../../docs/core_catalog/bindings/ui.lm2#L12876)
 
   **Call shape [`vterm_screen_reset`](../../docs/core_catalog/bindings/ui.lm2#L12876):**
@@ -2809,6 +3117,8 @@ Ic_term_init/reset take no arguments and initialize/reset terminal presentation.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_5ce61d39f0b6a75b).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+
 - [`ui\terminal\vterm_state_reset`](../../docs/core_catalog/bindings/ui.lm2#L12975)
 
   **Call shape [`vterm_state_reset`](../../docs/core_catalog/bindings/ui.lm2#L12975):**
@@ -2822,5 +3132,7 @@ Ic_term_init/reset take no arguments and initialize/reset terminal presentation.
   Source: [vterm.h:465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L465)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_19941ef2b7805c22).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
 [All operator groups](../operators.en.md)

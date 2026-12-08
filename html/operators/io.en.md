@@ -57,6 +57,8 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_11cc620499327d45).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_ReadAsyncIO](https://wiki.libsdl.org/SDL3/SDL_ReadAsyncIO) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\ReadIO`](../../docs/core_catalog/bindings/io.lm2#L4965)
 
   Read from a data source.
@@ -75,6 +77,8 @@ Reading returns data and the length actually received; handle end of input and e
   Source: [SDL_iostream.h:576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L576) · [SDL_iostream.h:604](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L604)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dedba7e0bab4929f).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_ReadIO](https://wiki.libsdl.org/SDL3/SDL_ReadIO) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\ReadS16BE`](../../docs/core_catalog/bindings/io.lm2#L4802)
 
@@ -95,6 +99,8 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fd037440135c9859).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_ReadS16BE](https://wiki.libsdl.org/SDL3/SDL_ReadS16BE) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\ReadS16LE`](../../docs/core_catalog/bindings/io.lm2#L4810)
 
   Use this function to read 16 bits of little-endian data from an SDL_IOStream and return in native format.
@@ -113,6 +119,8 @@ Reading returns data and the length actually received; handle end of input and e
   Source: [SDL_iostream.h:860](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L860) · [SDL_iostream.h:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L881)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d68c60bf8f91db9c).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_ReadS16LE](https://wiki.libsdl.org/SDL3/SDL_ReadS16LE) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\ReadS32BE`](../../docs/core_catalog/bindings/io.lm2#L4824)
 
@@ -133,6 +141,8 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5c720c815ef896f8).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_ReadS32BE](https://wiki.libsdl.org/SDL3/SDL_ReadS32BE) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\ReadS32LE`](../../docs/core_catalog/bindings/io.lm2#L4832)
 
   Use this function to read 32 bits of little-endian data from an SDL_IOStream and return in native format.
@@ -151,6 +161,8 @@ Reading returns data and the length actually received; handle end of input and e
   Source: [SDL_iostream.h:952](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L952) · [SDL_iostream.h:973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L973)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_86b992e9f88aa2de).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_ReadS32LE](https://wiki.libsdl.org/SDL3/SDL_ReadS32LE) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\ReadS64BE`](../../docs/core_catalog/bindings/io.lm2#L4846)
 
@@ -171,6 +183,8 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c1f3ddc584bb9621).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_ReadS64BE](https://wiki.libsdl.org/SDL3/SDL_ReadS64BE) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\ReadS64LE`](../../docs/core_catalog/bindings/io.lm2#L4854)
 
   Use this function to read 64 bits of little-endian data from an SDL_IOStream and return in native format.
@@ -189,6 +203,8 @@ Reading returns data and the length actually received; handle end of input and e
   Source: [SDL_iostream.h:1044](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1044) · [SDL_iostream.h:1065](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1065)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_649f94bfa68e4eac).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_ReadS64LE](https://wiki.libsdl.org/SDL3/SDL_ReadS64LE) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\ReadS8`](../../docs/core_catalog/bindings/io.lm2#L4868)
 
@@ -209,6 +225,8 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_88633d986700ea3c).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_ReadS8](https://wiki.libsdl.org/SDL3/SDL_ReadS8) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\ReadU16BE`](../../docs/core_catalog/bindings/io.lm2#L4882)
 
   Use this function to read 16 bits of big-endian data from an SDL_IOStream and return in native format.
@@ -227,6 +245,8 @@ Reading returns data and the length actually received; handle end of input and e
   Source: [SDL_iostream.h:883](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L883) · [SDL_iostream.h:904](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L904)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_94624282ec7bc239).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_ReadU16BE](https://wiki.libsdl.org/SDL3/SDL_ReadU16BE) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\ReadU16LE`](../../docs/core_catalog/bindings/io.lm2#L4890)
 
@@ -247,6 +267,8 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4bbed713f68a7d61).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_ReadU16LE](https://wiki.libsdl.org/SDL3/SDL_ReadU16LE) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\ReadU32BE`](../../docs/core_catalog/bindings/io.lm2#L4904)
 
   Use this function to read 32 bits of big-endian data from an SDL_IOStream and return in native format.
@@ -265,6 +287,8 @@ Reading returns data and the length actually received; handle end of input and e
   Source: [SDL_iostream.h:975](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L975) · [SDL_iostream.h:996](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L996)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8c0d467cfcd67a76).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_ReadU32BE](https://wiki.libsdl.org/SDL3/SDL_ReadU32BE) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\ReadU32LE`](../../docs/core_catalog/bindings/io.lm2#L4912)
 
@@ -285,6 +309,8 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_37193cbd9f7fc12c).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_ReadU32LE](https://wiki.libsdl.org/SDL3/SDL_ReadU32LE) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\ReadU64BE`](../../docs/core_catalog/bindings/io.lm2#L4926)
 
   Use this function to read 64 bits of big-endian data from an SDL_IOStream and return in native format.
@@ -303,6 +329,8 @@ Reading returns data and the length actually received; handle end of input and e
   Source: [SDL_iostream.h:1067](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1067) · [SDL_iostream.h:1088](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1088)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_43b21d739d06e989).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_ReadU64BE](https://wiki.libsdl.org/SDL3/SDL_ReadU64BE) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\ReadU64LE`](../../docs/core_catalog/bindings/io.lm2#L4934)
 
@@ -323,6 +351,8 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2caa22f9a1394211).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_ReadU64LE](https://wiki.libsdl.org/SDL3/SDL_ReadU64LE) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\ReadU8`](../../docs/core_catalog/bindings/io.lm2#L4948)
 
   Use this function to read a byte from an SDL_IOStream.
@@ -341,6 +371,8 @@ Reading returns data and the length actually received; handle end of input and e
   Source: [SDL_iostream.c:1539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/io/SDL_iostream.c#L1539) · [SDL_iostream.h:799](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L799)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6ecd003aa03a96df).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_ReadU8](https://wiki.libsdl.org/SDL3/SDL_ReadU8) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 <a id="purpose-writing"></a>
 ## Writing
@@ -373,6 +405,8 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4ab739bef53a8ca6).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_FlushIO](https://wiki.libsdl.org/SDL3/SDL_FlushIO) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\WriteAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4560)
 
   Start an async write.
@@ -391,6 +425,8 @@ Writing sends prepared data and reports how much of the operation completed.
   Source: [SDL_asyncio.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L281) · [SDL_asyncio.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L316)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_52b4af241f4bee64).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_WriteAsyncIO](https://wiki.libsdl.org/SDL3/SDL_WriteAsyncIO) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\WriteIO`](../../docs/core_catalog/bindings/io.lm2#L4754)
 
@@ -411,6 +447,8 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a7a2c024a8dd7a77).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_WriteIO](https://wiki.libsdl.org/SDL3/SDL_WriteIO) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\WriteS16BE`](../../docs/core_catalog/bindings/io.lm2#L4574)
 
   Use this function to write 16 bits in native format to an SDL_IOStream as big-endian data.
@@ -429,6 +467,8 @@ Writing sends prepared data and reports how much of the operation completed.
   Source: [SDL_iostream.h:1205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1205) · [SDL_iostream.h:1221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1221)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8518e7b86c48efd8).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_WriteS16BE](https://wiki.libsdl.org/SDL3/SDL_WriteS16BE) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\WriteS16LE`](../../docs/core_catalog/bindings/io.lm2#L4582)
 
@@ -449,6 +489,8 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_87fa3289010eeea2).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_WriteS16LE](https://wiki.libsdl.org/SDL3/SDL_WriteS16LE) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\WriteS32BE`](../../docs/core_catalog/bindings/io.lm2#L4596)
 
   Use this function to write 32 bits in native format to an SDL_IOStream as big-endian data.
@@ -467,6 +509,8 @@ Writing sends prepared data and reports how much of the operation completed.
   Source: [SDL_iostream.h:1279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1279) · [SDL_iostream.h:1295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1295)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_46c12011a1ad195d).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_WriteS32BE](https://wiki.libsdl.org/SDL3/SDL_WriteS32BE) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\WriteS32LE`](../../docs/core_catalog/bindings/io.lm2#L4604)
 
@@ -487,6 +531,8 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0b53546b00ac1af6).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_WriteS32LE](https://wiki.libsdl.org/SDL3/SDL_WriteS32LE) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\WriteS64BE`](../../docs/core_catalog/bindings/io.lm2#L4618)
 
   Use this function to write 64 bits in native format to an SDL_IOStream as big-endian data.
@@ -505,6 +551,8 @@ Writing sends prepared data and reports how much of the operation completed.
   Source: [SDL_iostream.h:1353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1353) · [SDL_iostream.h:1369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1369)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7afe0cb5cb3b31f8).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_WriteS64BE](https://wiki.libsdl.org/SDL3/SDL_WriteS64BE) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\WriteS64LE`](../../docs/core_catalog/bindings/io.lm2#L4626)
 
@@ -525,6 +573,8 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_80c80556ccff45f8).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_WriteS64LE](https://wiki.libsdl.org/SDL3/SDL_WriteS64LE) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\WriteS8`](../../docs/core_catalog/bindings/io.lm2#L4657)
 
   Use this function to write a signed byte to an SDL_IOStream.
@@ -543,6 +593,8 @@ Writing sends prepared data and reports how much of the operation completed.
   Source: [SDL_iostream.h:1135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1135) · [SDL_iostream.h:1147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1147)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c919777218a34b19).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_WriteS8](https://wiki.libsdl.org/SDL3/SDL_WriteS8) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\WriteU16BE`](../../docs/core_catalog/bindings/io.lm2#L4671)
 
@@ -563,6 +615,8 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_454dd80b3b660f6c).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_WriteU16BE](https://wiki.libsdl.org/SDL3/SDL_WriteU16BE) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\WriteU16LE`](../../docs/core_catalog/bindings/io.lm2#L4679)
 
   Use this function to write 16 bits in native format to an SDL_IOStream as little-endian data.
@@ -581,6 +635,8 @@ Writing sends prepared data and reports how much of the operation completed.
   Source: [SDL_iostream.h:1149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1149) · [SDL_iostream.h:1166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1166)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3099b9412f0c01f5).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_WriteU16LE](https://wiki.libsdl.org/SDL3/SDL_WriteU16LE) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\WriteU32BE`](../../docs/core_catalog/bindings/io.lm2#L4693)
 
@@ -601,6 +657,8 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f65ea4d2c6d3d241).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_WriteU32BE](https://wiki.libsdl.org/SDL3/SDL_WriteU32BE) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\WriteU32LE`](../../docs/core_catalog/bindings/io.lm2#L4701)
 
   Use this function to write 32 bits in native format to an SDL_IOStream as little-endian data.
@@ -619,6 +677,8 @@ Writing sends prepared data and reports how much of the operation completed.
   Source: [SDL_iostream.h:1223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1223) · [SDL_iostream.h:1240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1240)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_57eb469431f940ad).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_WriteU32LE](https://wiki.libsdl.org/SDL3/SDL_WriteU32LE) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\WriteU64BE`](../../docs/core_catalog/bindings/io.lm2#L4715)
 
@@ -639,6 +699,8 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e6010b3f05944bf7).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_WriteU64BE](https://wiki.libsdl.org/SDL3/SDL_WriteU64BE) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\WriteU64LE`](../../docs/core_catalog/bindings/io.lm2#L4723)
 
   Use this function to write 64 bits in native format to an SDL_IOStream as little-endian data.
@@ -658,6 +720,8 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_90d504700062861e).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_WriteU64LE](https://wiki.libsdl.org/SDL3/SDL_WriteU64LE) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\WriteU8`](../../docs/core_catalog/bindings/io.lm2#L4737)
 
   Use this function to write a byte to an SDL_IOStream.
@@ -676,6 +740,8 @@ Writing sends prepared data and reports how much of the operation completed.
   Source: [SDL_iostream.h:1121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1121) · [SDL_iostream.h:1133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1133)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_76f33f7d79d038c0).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_WriteU8](https://wiki.libsdl.org/SDL3/SDL_WriteU8) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 <a id="purpose-devices"></a>
 ## Opening, devices and options
@@ -708,6 +774,8 @@ Opening selects a source or destination and creates state for subsequent operati
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ad3e9ba91043c221).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_CloseAsyncIO](https://wiki.libsdl.org/SDL3/SDL_CloseAsyncIO) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\CloseIO`](../../docs/core_catalog/bindings/io.lm2#L5114)
 
   Close and free an allocated SDL_IOStream structure.
@@ -726,6 +794,8 @@ Opening selects a source or destination and creates state for subsequent operati
   Source: [SDL_iostream.h:448](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L448) · [SDL_iostream.h:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L478)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2891f35ac4ebef56).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_CloseIO](https://wiki.libsdl.org/SDL3/SDL_CloseIO) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\GetAsyncIOSize`](../../docs/core_catalog/bindings/io.lm2#L5045)
 
@@ -747,6 +817,8 @@ Opening selects a source or destination and creates state for subsequent operati
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_36eb2ae2a864f6af).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetAsyncIOSize](https://wiki.libsdl.org/SDL3/SDL_GetAsyncIOSize) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\GetIOSize`](../../docs/core_catalog/bindings/io.lm2#L5096)
 
   Use this function to get the size of the data stream in an SDL_IOStream.
@@ -767,6 +839,8 @@ Opening selects a source or destination and creates state for subsequent operati
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f9582f3383d9db7d).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetIOSize](https://wiki.libsdl.org/SDL3/SDL_GetIOSize) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\OpenIO`](../../docs/core_catalog/bindings/io.lm2#L5011)
 
   Create a custom SDL_IOStream.
@@ -785,6 +859,8 @@ Opening selects a source or destination and creates state for subsequent operati
   Source: [SDL_iostream.h:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L419) · [SDL_iostream.h:446](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L446)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8d90f2b80ca07355).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_OpenIO](https://wiki.libsdl.org/SDL3/SDL_OpenIO) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\SeekIO`](../../docs/core_catalog/bindings/io.lm2#L4643)
 
@@ -805,6 +881,8 @@ Opening selects a source or destination and creates state for subsequent operati
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fee001105d4a0842).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SeekIO](https://wiki.libsdl.org/SDL3/SDL_SeekIO) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\TellIO`](../../docs/core_catalog/bindings/io.lm2#L5103)
 
   Determine the current read/write offset in an SDL_IOStream data stream.
@@ -823,6 +901,8 @@ Opening selects a source or destination and creates state for subsequent operati
   Source: [SDL_iostream.h:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L556) · [SDL_iostream.h:574](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L574)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a2ff8a689e6ec3a1).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_TellIO](https://wiki.libsdl.org/SDL3/SDL_TellIO) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 <a id="purpose-async"></a>
 ## Asynchronous operations and results
@@ -861,6 +941,8 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_57c4c4a7748c39e1).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_AsyncIOFromFile](https://wiki.libsdl.org/SDL3/SDL_AsyncIOFromFile) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\IOFromConstMem`](../../docs/core_catalog/bindings/io.lm2#L4478)
 
   Use this function to prepare a read-only memory buffer for use with SDL_IOStream.
@@ -879,6 +961,8 @@ The following methods operate on the selected family’s state and data.
   Source: [SDL_iostream.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L336) · [SDL_iostream.h:381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L381)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_17c9c5cb28f93785).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_IOFromConstMem](https://wiki.libsdl.org/SDL3/SDL_IOFromConstMem) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\IOFromDynamicMem`](../../docs/core_catalog/bindings/io.lm2#L5032)
 
@@ -899,6 +983,8 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9318dfcf68c9ca56).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_IOFromDynamicMem](https://wiki.libsdl.org/SDL3/SDL_IOFromDynamicMem) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\IOFromFile`](../../docs/core_catalog/bindings/io.lm2#L4418)
 
   Use this function to create a new SDL_IOStream structure for reading from and/or writing to a named file.
@@ -917,6 +1003,8 @@ The following methods operate on the selected family’s state and data.
   Source: [SDL_iostream.h:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L192) · [SDL_iostream.h:278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L278)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_32e1add7349b3f3d).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_IOFromFile](https://wiki.libsdl.org/SDL3/SDL_IOFromFile) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\IOFromMem`](../../docs/core_catalog/bindings/io.lm2#L4995)
 
@@ -937,6 +1025,8 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_42dcd98a93f814d5).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_IOFromMem](https://wiki.libsdl.org/SDL3/SDL_IOFromMem) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\IOprintf`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5abb5d2c85545e9f)
 
   Print to an SDL_IOStream data stream.
@@ -949,6 +1039,8 @@ The following methods operate on the selected family’s state and data.
   Source: [SDL_iostream.h:642](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L642) · [SDL_iostream.h:661](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L661)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5abb5d2c85545e9f).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_IOprintf](https://wiki.libsdl.org/SDL3/SDL_IOprintf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\IOvprintf`](../../docs/core_catalog/bindings/io.lm2#L4788)
 
@@ -969,6 +1061,8 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4e52326aac0c4136).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_IOvprintf](https://wiki.libsdl.org/SDL3/SDL_IOvprintf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\LoadFile`](../../docs/core_catalog/bindings/io.lm2#L4464)
 
   Load all the data from a file path.
@@ -987,6 +1081,8 @@ The following methods operate on the selected family’s state and data.
   Source: [SDL_iostream.h:729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L729) · [SDL_iostream.h:750](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L750)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d06c86e278006736).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_LoadFile](https://wiki.libsdl.org/SDL3/SDL_LoadFile) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\LoadFileAsync`](../../docs/core_catalog/bindings/io.lm2#L4450)
 
@@ -1007,6 +1103,8 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_427e13d6d7ec9b70).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_LoadFileAsync](https://wiki.libsdl.org/SDL3/SDL_LoadFileAsync) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\LoadFile_IO`](../../docs/core_catalog/bindings/io.lm2#L4981)
 
   Load all the data from an SDL data stream.
@@ -1025,6 +1123,8 @@ The following methods operate on the selected family’s state and data.
   Source: [SDL_iostream.c:1248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/io/SDL_iostream.c#L1248) · [SDL_iostream.h:703](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L703)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9f5f4773057cae72).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_LoadFile_IO](https://wiki.libsdl.org/SDL3/SDL_LoadFile_IO) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\SaveFile`](../../docs/core_catalog/bindings/io.lm2#L4434)
 
@@ -1045,6 +1145,8 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e68a64e18b96cb39).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SaveFile](https://wiki.libsdl.org/SDL3/SDL_SaveFile) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\SaveFile_IO`](../../docs/core_catalog/bindings/io.lm2#L4772)
 
   Save all the data into an SDL data stream.
@@ -1064,6 +1166,8 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f3bde34c37628f5b).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SaveFile_IO](https://wiki.libsdl.org/SDL3/SDL_SaveFile_IO) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\SignalAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L5061)
 
   Wake up any threads that are blocking in SDL_WaitAsyncIOResult().
@@ -1079,6 +1183,8 @@ The following methods operate on the selected family’s state and data.
   Source: [SDL_asyncio.h:486](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L486) · [SDL_asyncio.h:508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L508)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_340ba8b975637818).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SignalAsyncIOQueue](https://wiki.libsdl.org/SDL3/SDL_SignalAsyncIOQueue) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\WaitAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L4508)
 
@@ -1097,6 +1203,8 @@ The following methods operate on the selected family’s state and data.
   Source: [SDL_asyncio.h:442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L442) · [SDL_asyncio.h:484](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L484)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cdfb6343e805a832).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_WaitAsyncIOResult](https://wiki.libsdl.org/SDL3/SDL_WaitAsyncIOResult) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 ### State preparation and reset
 
@@ -1123,6 +1231,8 @@ No arguments. Creates an AsyncIO queue for submitting operations and receiving t
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dbc4643890281145).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_CreateAsyncIOQueue](https://wiki.libsdl.org/SDL3/SDL_CreateAsyncIOQueue) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 ### Completion and release
 
 Completion operations close an exchange or release resources owned by an object.
@@ -1144,6 +1254,8 @@ Queue is a queue created by SDL_CreateAsyncIOQueue; DestroyAsyncIOQueue releases
   Source: [SDL_asyncio.h:386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L386) · [SDL_asyncio.h:414](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L414)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_48f81222c30eb0b6).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_DestroyAsyncIOQueue](https://wiki.libsdl.org/SDL3/SDL_DestroyAsyncIOQueue) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 ### State and parameter queries
 
@@ -1172,6 +1284,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_518a57dd33e01ea1).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetAsyncIOResult](https://wiki.libsdl.org/SDL3/SDL_GetAsyncIOResult) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\GetIOProperties`](../../docs/core_catalog/bindings/io.lm2#L5084)
 
   Get the properties associated with an SDL_IOStream.
@@ -1191,6 +1305,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1bc748c494dd7282).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetIOProperties](https://wiki.libsdl.org/SDL3/SDL_GetIOProperties) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\GetIOStatus`](../../docs/core_catalog/bindings/io.lm2#L5073)
 
   Query the stream status of an SDL_IOStream.
@@ -1208,6 +1324,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Source: [SDL_iostream.h:493](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L493) · [SDL_iostream.h:511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L511)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_da3536255ef7cc1f).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetIOStatus](https://wiki.libsdl.org/SDL3/SDL_GetIOStatus) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 <a id="base-output"></a>
 ## Output and diagnostics

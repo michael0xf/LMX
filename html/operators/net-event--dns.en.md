@@ -46,6 +46,8 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_efd64d25a278d60a).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evdns_base_clear_host_addresses`](../../docs/core_catalog/bindings/net.lm2#L16062)
 
   Remove all hosts entries that have been loaded into the event_base via evdns_base_load_hosts or via event_base_resolv_conf_parse.
@@ -61,6 +63,8 @@ Settings control subsequent work; a callback connects an event to an application
   Source: [dns.h:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L276) · [dns.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L283)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_006dd407b75d3f05).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evdns_base_clear_nameservers_and_suspend`](../../docs/core_catalog/bindings/net.lm2#L16038)
 
@@ -80,6 +84,8 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_d945bf513b071b85).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evdns_base_config_windows_nameservers`](../../docs/core_catalog/bindings/net.lm2#L16027)
 
   Obtain nameserver information using the Windows API.
@@ -97,6 +103,8 @@ Settings control subsequent work; a callback connects an event to an application
   Source: [dns.h:515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L515) · [dns.h:526](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L526)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_e1fe4c94a7706979).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evdns_base_count_nameservers`](../../docs/core_catalog/bindings/net.lm2#L16045)
 
@@ -116,6 +124,8 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_34eb19bbe7fc2b7f).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evdns_base_free`](../../docs/core_catalog/bindings/net.lm2#L13251)
 
   Shut down the asynchronous DNS resolver and terminate all active requests.
@@ -131,6 +141,8 @@ Settings control subsequent work; a callback connects an event to an application
   Source: [dns.h:261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L261) · [dns.h:274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L274)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_5c3183154252f58f).
+
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evdns_base_get_nameserver_addr`](../../docs/core_catalog/bindings/net.lm2#L13287)
 
@@ -152,6 +164,8 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_5cc04eb8f8ad92bb).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evdns_base_load_hosts`](../../docs/core_catalog/bindings/net.lm2#L13145)
 
   Load an /etc/hosts-style file from 'hosts_fname' into 'base'.
@@ -167,6 +181,8 @@ Settings control subsequent work; a callback connects an event to an application
   Source: [dns.h:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L498) · [dns.h:512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L512)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_4fade54cf054025b).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evdns_base_nameserver_add`](../../docs/core_catalog/bindings/net.lm2#L13370)
 
@@ -186,6 +202,8 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_cf5d9cd26e0346cc).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evdns_base_nameserver_ip_add`](../../docs/core_catalog/bindings/net.lm2#L13158)
 
   Add a nameserver by string address.
@@ -204,6 +222,8 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_3824488bd37c7c83).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evdns_base_nameserver_sockaddr_add`](../../docs/core_catalog/bindings/net.lm2#L13344)
 
   Add a nameserver by sockaddr.
@@ -219,6 +239,8 @@ Settings control subsequent work; a callback connects an event to an application
   Source: [dns.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L372) · [dns.h:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L377)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_7f24a65f8ff2e9d7).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evdns_base_new`](../../docs/core_catalog/bindings/net.lm2#L13727)
 
@@ -237,6 +259,8 @@ Settings control subsequent work; a callback connects an event to an application
   Source: [dns.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L244) · [dns.h:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L258)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_1bcfab65d6580d34).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evdns_base_resolv_conf_parse`](../../docs/core_catalog/bindings/net.lm2#L13268)
 
@@ -257,6 +281,8 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_9ab972531dc51df6).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evdns_base_resume`](../../docs/core_catalog/bindings/net.lm2#L16052)
 
   Resume normal operation and continue any suspended resolve requests.
@@ -275,6 +301,8 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2b924d11610d13b9).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evdns_base_search_add`](../../docs/core_catalog/bindings/net.lm2#L13133)
 
   Add a domain to the list of search domains
@@ -290,6 +318,8 @@ Settings control subsequent work; a callback connects an event to an application
   Source: [evdns.c:3173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L3173) · [dns.h:538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L538)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_46bd7f292c672611).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evdns_base_search_clear`](../../docs/core_catalog/bindings/net.lm2#L16068)
 
@@ -307,6 +337,8 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f0510649d1dafadd).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evdns_base_search_ndots_set`](../../docs/core_catalog/bindings/net.lm2#L13238)
 
   Set the 'ndots' parameter for searches.
@@ -322,6 +354,8 @@ Settings control subsequent work; a callback connects an event to an application
   Source: [evdns.c:3185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L3185) · [dns.h:547](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L547)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f9cdd4c5d977a792).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evdns_base_set_option`](../../docs/core_catalog/bindings/net.lm2#L13174)
 
@@ -341,6 +375,8 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_a4c06117174516a3).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evdns_clear_nameservers_and_suspend`](../../docs/core_catalog/bindings/net.lm2#L15155)
 
   Remove all configured nameservers, and suspend all pending resolves.
@@ -359,6 +395,8 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_3380e5269ae40c3e).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evdns_close_server_port`](../../docs/core_catalog/bindings/net.lm2#L16089)
 
   Close down a DNS server port, and free associated structures.
@@ -375,6 +413,8 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_039eb0cadd5352fe).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evdns_config_windows_nameservers`](../../docs/core_catalog/bindings/net.lm2#L15160)
 
   **Call shape [`evdns_config_windows_nameservers`](../../docs/core_catalog/bindings/net.lm2#L15160):**
@@ -388,6 +428,8 @@ Settings control subsequent work; a callback connects an event to an application
   Source: [dns_compat.h:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L350)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ee87eee98a881e67).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evdns_count_nameservers`](../../docs/core_catalog/bindings/net.lm2#L15167)
 
@@ -407,6 +449,8 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_de13133b74486fb3).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evdns_err_to_string`](../../docs/core_catalog/bindings/net.lm2#L11131)
 
   Convert a DNS error code to a string.
@@ -425,6 +469,8 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_8cfa2f49ac4f6674).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evdns_get_global_base`](../../docs/core_catalog/bindings/net.lm2#L15238)
 
   Return the global evdns_base created by event_init() and used by the other deprecated functions.
@@ -440,6 +486,8 @@ Settings control subsequent work; a callback connects an event to an application
   Source: [dns_compat.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L74) · [dns_compat.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L82)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_c28b906639162a8c).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evdns_init`](../../docs/core_catalog/bindings/net.lm2#L15174)
 
@@ -459,6 +507,8 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ed1be4a534686786).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evdns_nameserver_add`](../../docs/core_catalog/bindings/net.lm2#L16972)
 
   Add a nameserver.
@@ -477,6 +527,8 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_0a8e0a2dc3c013b7).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evdns_nameserver_ip_add`](../../docs/core_catalog/bindings/net.lm2#L10012)
 
   Add a nameserver.
@@ -494,6 +546,8 @@ Settings control subsequent work; a callback connects an event to an application
   Source: [dns_compat.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L168) · [dns_compat.h:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L182)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_85c60de4273b12f6).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evdns_resolv_conf_parse`](../../docs/core_catalog/bindings/net.lm2#L11475)
 
@@ -514,6 +568,8 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b64b653ea7facd00).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evdns_resume`](../../docs/core_catalog/bindings/net.lm2#L15181)
 
   Resume normal operation and continue any suspended resolve requests.
@@ -532,6 +588,8 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_981755167c6bbbd1).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evdns_search_add`](../../docs/core_catalog/bindings/net.lm2#L9990)
 
   Add a domain to the list of search domains
@@ -547,6 +605,8 @@ Settings control subsequent work; a callback connects an event to an application
   Source: [dns_compat.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L308) · [dns_compat.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L318)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_eb6a83188878671b).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evdns_search_clear`](../../docs/core_catalog/bindings/net.lm2#L15309)
 
@@ -564,6 +624,8 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_afe93db6ce0b69e1).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evdns_search_ndots_set`](../../docs/core_catalog/bindings/net.lm2#L10071)
 
   Set the 'ndots' parameter for searches.
@@ -580,6 +642,8 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f2e3f52ddc9703a3).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evdns_set_log_fn`](../../docs/core_catalog/bindings/net.lm2#L10504)
 
   Set the callback function to handle DNS log messages. If this callback is not set, evdns log messages are handled with the regular Libevent logging system.
@@ -595,6 +659,8 @@ Settings control subsequent work; a callback connects an event to an application
   Source: [dns.h:567](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L567) · [dns.h:575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L575)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_14a2f8295f36de73).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evdns_set_option`](../../docs/core_catalog/bindings/net.lm2#L11172)
 
@@ -614,6 +680,8 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_7bc999be1e9ea6bd).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evdns_set_random_bytes_fn`](../../docs/core_catalog/bindings/net.lm2#L10546)
 
   Set a callback used to generate random bytes. By default, we use the same function as passed to evdns_set_transaction_id_fn to generate bytes two at a time. If a function is provided here, it's also used to generate transaction IDs.
@@ -629,6 +697,8 @@ Settings control subsequent work; a callback connects an event to an application
   Source: [dns.h:590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L590) · [dns.h:600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L600)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_e681641ccf39b6aa).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evdns_set_transaction_id_fn`](../../docs/core_catalog/bindings/net.lm2#L10568)
 
@@ -646,6 +716,8 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_95dccda8052e2146).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evdns_shutdown`](../../docs/core_catalog/bindings/net.lm2#L11156)
 
   Shut down the asynchronous DNS resolver and terminate all active requests.
@@ -662,6 +734,8 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b761cb3f5bd608a4).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evutil_freeaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L16590)
 
   Release storage allocated by evutil_getaddrinfo or evdns_getaddrinfo.
@@ -677,6 +751,8 @@ Settings control subsequent work; a callback connects an event to an application
   Source: [util.h:811](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L811) · [util.h:813](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L813)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ce9665dc2743099c).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 ### DNS records and responses
 
@@ -705,6 +781,8 @@ Parsing reads fields of a particular record type; server operations construct a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_8fa483fc2c17b195).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evdns_add_server_port_with_base`](../../docs/core_catalog/bindings/net.lm2#L13605)
 
   Create a new DNS server port.
@@ -724,6 +802,8 @@ Parsing reads fields of a particular record type; server operations construct a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_799f57d505f061f5).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evdns_server_request_add_a_reply`](../../docs/core_catalog/bindings/net.lm2#L13406)
 
   exported function
@@ -739,6 +819,8 @@ Parsing reads fields of a particular record type; server operations construct a 
   Source: [evdns.c:1849](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L1849) · [dns.h:671](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L671)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_381cc6042d1846c0).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evdns_server_request_add_aaaa_reply`](../../docs/core_catalog/bindings/net.lm2#L13416)
 
@@ -756,6 +838,8 @@ Parsing reads fields of a particular record type; server operations construct a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2e5760c67a7bafc9).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evdns_server_request_add_cname_reply`](../../docs/core_catalog/bindings/net.lm2#L13387)
 
   exported function
@@ -771,6 +855,8 @@ Parsing reads fields of a particular record type; server operations construct a 
   Source: [evdns.c:1891](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L1891) · [dns.h:677](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L677)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b81c8bbe519985c0).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evdns_server_request_add_ptr_reply`](../../docs/core_catalog/bindings/net.lm2#L13486)
 
@@ -788,6 +874,8 @@ Parsing reads fields of a particular record type; server operations construct a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_66b6066da8cddcab).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evdns_server_request_add_reply`](../../docs/core_catalog/bindings/net.lm2#L13467)
 
   Functions to add an answer to an in-progress DNS reply.
@@ -803,6 +891,8 @@ Parsing reads fields of a particular record type; server operations construct a 
   Source: [evdns.c:1776](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L1776) · [dns.h:666](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L666)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_43ea2308600523bd).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evdns_server_request_drop`](../../docs/core_catalog/bindings/net.lm2#L16100)
 
@@ -820,6 +910,8 @@ Parsing reads fields of a particular record type; server operations construct a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ac091d22e584d78b).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evdns_server_request_get_requesting_addr`](../../docs/core_catalog/bindings/net.lm2#L13501)
 
   Get the address that made a DNS request.
@@ -835,6 +927,8 @@ Parsing reads fields of a particular record type; server operations construct a 
   Source: [evdns.c:2163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L2163) · [dns.h:690](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L690)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_0cbbb6b3e89a932b).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evdns_server_request_respond`](../../docs/core_catalog/bindings/net.lm2#L13429)
 
@@ -852,6 +946,8 @@ Parsing reads fields of a particular record type; server operations construct a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_a1a786dcc153bc7a).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evdns_server_request_set_flags`](../../docs/core_catalog/bindings/net.lm2#L13440)
 
   Sets some flags in a reply we're building. Allows setting of the AA or RD flags
@@ -867,6 +963,8 @@ Parsing reads fields of a particular record type; server operations construct a 
   Source: [evdns.c:1900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L1900) · [dns.h:660](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L660)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_10e2d0e9ad3ea970).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 ### Queries and cancellation
 
@@ -895,6 +993,8 @@ A query retains the record type and callback; cancellation ends its pending resu
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_02cc02a7111188e2).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evdns_base_resolve_ipv6`](../../docs/core_catalog/bindings/net.lm2#L13226)
 
   Lookup an AAAA record for a given name.
@@ -912,6 +1012,8 @@ A query retains the record type and callback; cancellation ends its pending resu
   Source: [evdns.c:2953](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L2953) · [dns.h:396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L396)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_fbac7dc5f8b88385).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evdns_base_resolve_reverse`](../../docs/core_catalog/bindings/net.lm2#L13327)
 
@@ -931,6 +1033,8 @@ A query retains the record type and callback; cancellation ends its pending resu
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_8eddfd2058a04b44).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evdns_base_resolve_reverse_ipv6`](../../docs/core_catalog/bindings/net.lm2#L13307)
 
   Lookup a PTR record for a given IPv6 address.
@@ -949,6 +1053,8 @@ A query retains the record type and callback; cancellation ends its pending resu
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_225bcf2b3c13c06d).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evdns_cancel_request`](../../docs/core_catalog/bindings/net.lm2#L13356)
 
   Cancels a pending DNS resolution request.
@@ -964,6 +1070,8 @@ A query retains the record type and callback; cancellation ends its pending resu
   Source: [evdns.c:2880](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L2880) · [dns.h:442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L442)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_54500d07803e88fa).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evdns_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L13195)
 
@@ -981,6 +1089,8 @@ A query retains the record type and callback; cancellation ends its pending resu
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_cce549c09fbf80d3).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evdns_getaddrinfo_cancel`](../../docs/core_catalog/bindings/net.lm2#L16079)
 
   Cancel an in-progress evdns_getaddrinfo. This MUST NOT be called after the getaddrinfo's callback has been invoked. The resolves will be canceled, and the callback will be invoked with the error EVUTIL_EAI_CANCEL.
@@ -996,6 +1106,8 @@ A query retains the record type and callback; cancellation ends its pending resu
   Source: [dns.h:725](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L725) · [dns.h:729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L729)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_3b87e7b31e4110b3).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evdns_resolve_ipv4`](../../docs/core_catalog/bindings/net.lm2#L11267)
 
@@ -1015,6 +1127,8 @@ A query retains the record type and callback; cancellation ends its pending resu
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_040544eb9f3899d0).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evdns_resolve_ipv6`](../../docs/core_catalog/bindings/net.lm2#L11277)
 
   Lookup an AAAA record for a given name.
@@ -1032,6 +1146,8 @@ A query retains the record type and callback; cancellation ends its pending resu
   Source: [dns_compat.h:201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L201) · [dns_compat.h:212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L212)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_e0a3d05a8394a85c).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evdns_resolve_reverse`](../../docs/core_catalog/bindings/net.lm2#L11780)
 
@@ -1051,6 +1167,8 @@ A query retains the record type and callback; cancellation ends its pending resu
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_01dc36860f7d1a5b).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evdns_resolve_reverse_ipv6`](../../docs/core_catalog/bindings/net.lm2#L11762)
 
   Lookup a PTR record for a given IPv6 address.
@@ -1069,6 +1187,8 @@ A query retains the record type and callback; cancellation ends its pending resu
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_9fb0ad58aaf8746d).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evutil_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L11189)
 
   This function clones getaddrinfo for systems that don't have it. For full details, see RFC 3493, section 6.1.
@@ -1084,5 +1204,7 @@ A query retains the record type and callback; cancellation ends its pending resu
   Source: [util.h:796](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L796) · [util.h:808](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L808)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_3dea7e5af079b4e8).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 [All operator groups](../operators.en.md) · [Network events](net-event.en.md)

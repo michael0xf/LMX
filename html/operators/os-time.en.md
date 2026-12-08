@@ -57,6 +57,8 @@ Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return mill
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d3bf12b1989356ab).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_AddTimer](https://wiki.libsdl.org/SDL3/SDL_AddTimer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`os\time\AddTimerNS`](../../docs/core_catalog/bindings/os.lm2#L14289)
 
   Call a callback function at a future time.
@@ -76,6 +78,8 @@ Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return mill
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6f4d504457f74755).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_AddTimerNS](https://wiki.libsdl.org/SDL3/SDL_AddTimerNS) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`os\time\Delay`](../../docs/core_catalog/bindings/os.lm2#L14151)
 
   Wait a specified number of milliseconds before returning.
@@ -91,6 +95,8 @@ Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return mill
   Source: [SDL_timer.h:247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L247) · [SDL_timer.h:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L263)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c2b23fe8bba21011).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_Delay](https://wiki.libsdl.org/SDL3/SDL_Delay) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`os\time\DelayNS`](../../docs/core_catalog/bindings/os.lm2#L14171)
 
@@ -108,6 +114,8 @@ Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return mill
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1c6747d77230be93).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_DelayNS](https://wiki.libsdl.org/SDL3/SDL_DelayNS) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`os\time\DelayPrecise`](../../docs/core_catalog/bindings/os.lm2#L14177)
 
   Wait a specified number of nanoseconds before returning.
@@ -123,6 +131,8 @@ Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return mill
   Source: [SDL_timer.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L283) · [SDL_timer.h:299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L299)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_973e356b3d09498b).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_DelayPrecise](https://wiki.libsdl.org/SDL3/SDL_DelayPrecise) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`os\time\GetPerformanceCounter`](../../docs/core_catalog/bindings/os.lm2#L14328)
 
@@ -142,6 +152,8 @@ Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return mill
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6bb413ce873e9c02).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetPerformanceCounter](https://wiki.libsdl.org/SDL3/SDL_GetPerformanceCounter) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`os\time\GetPerformanceFrequency`](../../docs/core_catalog/bindings/os.lm2#L14335)
 
   Get the count per second of the high resolution counter.
@@ -159,6 +171,8 @@ Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return mill
   Source: [SDL_timer.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L234) · [SDL_timer.h:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L245)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2819ceea3baf7ee2).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetPerformanceFrequency](https://wiki.libsdl.org/SDL3/SDL_GetPerformanceFrequency) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`os\time\GetTicks`](../../docs/core_catalog/bindings/os.lm2#L14343)
 
@@ -180,6 +194,8 @@ Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return mill
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0b2f3e40e04eb624).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetTicks](https://wiki.libsdl.org/SDL3/SDL_GetTicks) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`os\time\GetTicksNS`](../../docs/core_catalog/bindings/os.lm2#L14350)
 
   Get the number of nanoseconds since SDL library initialization.
@@ -198,6 +214,8 @@ Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return mill
   Source: [SDL_timer.h:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L203) · [SDL_timer.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L213)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c3fde2fa3172db35).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetTicksNS](https://wiki.libsdl.org/SDL3/SDL_GetTicksNS) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`os\time\RemoveTimer`](../../docs/core_catalog/bindings/os.lm2#L14118)
 
@@ -218,6 +236,8 @@ Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return mill
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6d29de24a6119a60).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_RemoveTimer](https://wiki.libsdl.org/SDL3/SDL_RemoveTimer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`os\time\time_clock_hires`](../../docs/core_catalog/bindings/os.lm2#L13940)
 
   Improve the clock resolution for the lifetime of the given pool. Generally this is only desirable on benchmarking and other very time-sensitive applications, and has no impact on most platforms.
@@ -233,6 +253,8 @@ Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return mill
   Source: [apr_time.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L223) · [apr_time.h:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L229)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ed2162fe7a0e0f9e).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`os\time\time_now`](../../docs/core_catalog/bindings/os.lm2#L13929)
 
@@ -250,6 +272,8 @@ Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return mill
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ec5bf39100b0e76b).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`os\time\gb\time_now`](../../docs/core_catalog/bindings/os.lm2#L14033)
 
   **Call shape [`gb_time_now`](../../docs/core_catalog/bindings/os.lm2#L14033):**
@@ -263,6 +287,8 @@ Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return mill
   Source: [gb.h:2119](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2119)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_fe7bf01dad07fbb7).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_time_now](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2119)
 
 <a id="purpose-calendar"></a>
 ## Calendar and conversions
@@ -299,6 +325,8 @@ A calendar representation splits time into a date and time of day under the sele
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f331d2e63dcccbe8).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_DateTimeToTime](https://wiki.libsdl.org/SDL3/SDL_DateTimeToTime) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`os\time\GetDateTimeLocalePreferences`](../../docs/core_catalog/bindings/os.lm2#L14303)
 
   Gets the current preferred date and time format for the system locale.
@@ -317,6 +345,8 @@ A calendar representation splits time into a date and time of day under the sele
   Source: [SDL_time.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L94) · [SDL_time.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L113)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_babd77ff8381c511).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetDateTimeLocalePreferences](https://wiki.libsdl.org/SDL3/SDL_GetDateTimeLocalePreferences) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`os\time\TimeToDateTime`](../../docs/core_catalog/bindings/os.lm2#L14243)
 
@@ -337,6 +367,8 @@ A calendar representation splits time into a date and time of day under the sele
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c549fd1ba9cd3131).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_TimeToDateTime](https://wiki.libsdl.org/SDL3/SDL_TimeToDateTime) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`os\time\ctime`](../../docs/core_catalog/bindings/os.lm2#L13892)
 
   apr_ctime formats dates in the ctime() format in an efficient manner. It is a fixed length format and requires APR_CTIME_LEN bytes of storage including the trailing NUL terminator. Unlike ANSI/ISO C ctime(), apr_ctime() does not include a \\n at the end of the string.
@@ -352,6 +384,8 @@ A calendar representation splits time into a date and time of day under the sele
   Source: [apr_time.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L199) · [apr_time.h:209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L209)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_cb65e57320ae16da).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`os\time\date_checkmask`](../../docs/core_catalog/bindings/os.lm2#L13987)
 
@@ -370,6 +404,8 @@ A calendar representation splits time into a date and time of day under the sele
   Source: [apr_date.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_date.h#L45) · [apr_date.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_date.h#L60)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_c811f3898dfb9c57).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
 - [`os\time\date_parse_http`](../../docs/core_catalog/bindings/os.lm2#L13999)
 
@@ -390,6 +426,8 @@ A calendar representation splits time into a date and time of day under the sele
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_6b368021b454eb48).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`os\time\date_parse_rfc`](../../docs/core_catalog/bindings/os.lm2#L14008)
 
   Parses a string resembling an RFC 822 date. This is meant to be leinent in its parsing of dates. Hence, this will parse a wider range of dates than apr_date_parse_http.
@@ -409,6 +447,8 @@ A calendar representation splits time into a date and time of day under the sele
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_6bc8f1e28e0ba5d1).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`os\time\rfc822_date`](../../docs/core_catalog/bindings/os.lm2#L13900)
 
   apr_rfc822_date formats dates in the RFC822 format in an efficient manner. It is a fixed length format which requires APR_RFC822_DATA_LEN bytes of storage, including the trailing NUL terminator.
@@ -424,6 +464,8 @@ A calendar representation splits time into a date and time of day under the sele
   Source: [apr_time.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L187) · [apr_time.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L195)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_3376efedcb637eec).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`os\time\strftime`](../../docs/core_catalog/bindings/os.lm2#L13919)
 
@@ -441,6 +483,8 @@ A calendar representation splits time into a date and time of day under the sele
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_6e56d70812d582f8).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`os\time\time_exp_gmt`](../../docs/core_catalog/bindings/os.lm2#L13822)
 
   Convert a time to its human readable components (GMT).
@@ -457,6 +501,8 @@ A calendar representation splits time into a date and time of day under the sele
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_adc89d8f25415d8c).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`os\time\time_exp_gmt_get`](../../docs/core_catalog/bindings/os.lm2#L13864)
 
   Convert time value from human readable format to a numeric apr_time_t that always represents GMT.
@@ -472,6 +518,8 @@ A calendar representation splits time into a date and time of day under the sele
   Source: [apr_time.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L169) · [apr_time.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L175)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_0f84c73a934ea3e9).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 <a id="purpose-waiting"></a>
 ## Waiting and intervals
@@ -506,6 +554,8 @@ Waiting pauses work for an interval or until a specified condition.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_58c79cf81c6945f7).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetCurrentTime](https://wiki.libsdl.org/SDL3/SDL_GetCurrentTime) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`os\time\GetDayOfWeek`](../../docs/core_catalog/bindings/os.lm2#L14217)
 
   Get the day of week for a calendar date.
@@ -524,6 +574,8 @@ Waiting pauses work for an interval or until a specified condition.
   Source: [SDL_time.h:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L228) · [SDL_time.h:241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L241)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_23a8169279f48bde).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetDayOfWeek](https://wiki.libsdl.org/SDL3/SDL_GetDayOfWeek) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`os\time\GetDayOfYear`](../../docs/core_catalog/bindings/os.lm2#L14226)
 
@@ -544,6 +596,8 @@ Waiting pauses work for an interval or until a specified condition.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_12f235b24ecd6e20).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetDayOfYear](https://wiki.libsdl.org/SDL3/SDL_GetDayOfYear) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`os\time\GetDaysInMonth`](../../docs/core_catalog/bindings/os.lm2#L14201)
 
   Get the number of days in a month for a given year.
@@ -563,6 +617,8 @@ Waiting pauses work for an interval or until a specified condition.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6b6b34a096f4c7c7).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetDaysInMonth](https://wiki.libsdl.org/SDL3/SDL_GetDaysInMonth) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`os\time\TimeFromWindows`](../../docs/core_catalog/bindings/os.lm2#L14142)
 
   Converts a Windows FILETIME (100-nanosecond intervals since January 1, 1601) to an SDL time.
@@ -581,6 +637,8 @@ Waiting pauses work for an interval or until a specified condition.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ce8458c3fc93a838).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_TimeFromWindows](https://wiki.libsdl.org/SDL3/SDL_TimeFromWindows) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`os\time\TimeToWindows`](../../docs/core_catalog/bindings/os.lm2#L14257)
 
   Converts an SDL time into a Windows FILETIME (100-nanosecond intervals since January 1, 1601).
@@ -596,6 +654,8 @@ Waiting pauses work for an interval or until a specified condition.
   Source: [SDL_time.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L164) · [SDL_time.h:180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L180)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a60710deae84b656).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_TimeToWindows](https://wiki.libsdl.org/SDL3/SDL_TimeToWindows) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`os\time\sleep`](../../docs/core_catalog/bindings/os.lm2#L13759)
 
@@ -613,6 +673,8 @@ Waiting pauses work for an interval or until a specified condition.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_157454e1a40ae3f8).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`os\time\time_ansi_put`](../../docs/core_catalog/bindings/os.lm2#L13877)
 
   Convert an ansi time_t to an apr_time_t
@@ -628,6 +690,8 @@ Waiting pauses work for an interval or until a specified condition.
   Source: [apr_time.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L125) · [apr_time.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L130)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4e36f93219853dcb).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`os\time\time_exp_get`](../../docs/core_catalog/bindings/os.lm2#L13857)
 
@@ -645,6 +709,8 @@ Waiting pauses work for an interval or until a specified condition.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_fc31fd26b23c19cf).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`os\time\time_exp_lt`](../../docs/core_catalog/bindings/os.lm2#L13829)
 
   Convert a time to its human readable components in the local timezone.
@@ -661,6 +727,8 @@ Waiting pauses work for an interval or until a specified condition.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_f0d846bd4809ec2f).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`os\time\time_exp_tz`](../../docs/core_catalog/bindings/os.lm2#L13844)
 
   Convert a time to its human readable components using an offset from GMT.
@@ -676,5 +744,7 @@ Waiting pauses work for an interval or until a specified condition.
   Source: [apr_time.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L133) · [apr_time.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L140)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_84a38d165422abb1).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 [All operator groups](../operators.en.md)

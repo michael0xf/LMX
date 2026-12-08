@@ -33,6 +33,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_71867c21a4060fd2).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\Wcurl_easy_getinfo_err_curl_off_t`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_46f10466f2814998)
 
   **Форма вызова `Wcurl_easy_getinfo_err_curl_off_t`:** Результат: несбалансированное объявление C
@@ -40,6 +42,8 @@
   Источник: [typecheck-gcc.h:389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L389)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_46f10466f2814998).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\Wcurl_easy_getinfo_err_curl_slist`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_5bd8bd198bc578b7)
 
@@ -49,6 +53,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_5bd8bd198bc578b7).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\Wcurl_easy_getinfo_err_curl_socket`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_041bb469d3981de5)
 
   **Форма вызова `Wcurl_easy_getinfo_err_curl_socket`:** Результат: несбалансированное объявление C
@@ -56,6 +62,8 @@
   Источник: [typecheck-gcc.h:387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L387)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_041bb469d3981de5).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\Wcurl_easy_getinfo_err_curl_tlssessioninfo`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_1c543750085015d0)
 
@@ -65,6 +73,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_1c543750085015d0).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\Wcurl_easy_getinfo_err_double`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_24ad6ec9182dd704)
 
   **Форма вызова `Wcurl_easy_getinfo_err_double`:** Результат: несбалансированное объявление C
@@ -72,6 +82,8 @@
   Источник: [typecheck-gcc.h:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L377)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_24ad6ec9182dd704).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\Wcurl_easy_getinfo_err_long`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_cf6f10ba3fefb776)
 
@@ -81,6 +93,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_cf6f10ba3fefb776).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\Wcurl_easy_getinfo_err_string`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_7b203014f78d8912)
 
   **Форма вызова `Wcurl_easy_getinfo_err_string`:** Результат: несбалансированное объявление C
@@ -88,6 +102,8 @@
   Источник: [typecheck-gcc.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L373)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_7b203014f78d8912).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
 ### Настройка типизированных параметров
 
@@ -103,6 +119,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_02e8c04c6270368e).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\Wcurl_easy_setopt_err_FILE`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_a73dcead24380559)
 
   **Форма вызова `Wcurl_easy_setopt_err_FILE`:** Результат: несбалансированное объявление C
@@ -110,6 +128,8 @@
   Источник: [typecheck-gcc.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L359)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_a73dcead24380559).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\Wcurl_easy_setopt_err_cb_data`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_39d6a2a49c67622e)
 
@@ -119,6 +139,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_39d6a2a49c67622e).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\Wcurl_easy_setopt_err_chunk_bgn_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_2586e6260bf390c4)
 
   **Форма вызова `Wcurl_easy_setopt_err_chunk_bgn_cb`:** Результат: несбалансированное объявление C
@@ -126,6 +148,8 @@
   Источник: [typecheck-gcc.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L330)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_2586e6260bf390c4).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\Wcurl_easy_setopt_err_chunk_end_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_62f13ac2eff6708f)
 
@@ -135,6 +159,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_62f13ac2eff6708f).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\Wcurl_easy_setopt_err_close_socket_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_e42afc6b152f409e)
 
   **Форма вызова `Wcurl_easy_setopt_err_close_socket_cb`:** Результат: несбалансированное объявление C
@@ -142,6 +168,8 @@
   Источник: [typecheck-gcc.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L334)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_e42afc6b152f409e).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\Wcurl_easy_setopt_err_conv_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_92b588d04ba30ab4)
 
@@ -151,6 +179,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_92b588d04ba30ab4).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\Wcurl_easy_setopt_err_curl`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_4abbf7a853f41760)
 
   **Форма вызова `Wcurl_easy_setopt_err_curl`:** Результат: несбалансированное объявление C
@@ -158,6 +188,8 @@
   Источник: [typecheck-gcc.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L357)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_4abbf7a853f41760).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\Wcurl_easy_setopt_err_curl_httpost`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_ad73eb4bd142e7b3)
 
@@ -167,6 +199,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_ad73eb4bd142e7b3).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\Wcurl_easy_setopt_err_curl_mimepost`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_7c8e58db67765ab8)
 
   **Форма вызова `Wcurl_easy_setopt_err_curl_mimepost`:** Результат: несбалансированное объявление C
@@ -174,6 +208,8 @@
   Источник: [typecheck-gcc.h:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L366)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_7c8e58db67765ab8).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\Wcurl_easy_setopt_err_curl_off_t`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_cb22c5eb1211a1a3)
 
@@ -183,6 +219,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_cb22c5eb1211a1a3).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\Wcurl_easy_setopt_err_curl_slist`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_cd8c5be376c57fe5)
 
   **Форма вызова `Wcurl_easy_setopt_err_curl_slist`:** Результат: несбалансированное объявление C
@@ -190,6 +228,8 @@
   Источник: [typecheck-gcc.h:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L369)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_cd8c5be376c57fe5).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\Wcurl_easy_setopt_err_curlu`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_1faa1ea1b41eda07)
 
@@ -199,6 +239,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_1faa1ea1b41eda07).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\Wcurl_easy_setopt_err_debug_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_dddcfdf81bdd6edd)
 
   **Форма вызова `Wcurl_easy_setopt_err_debug_cb`:** Результат: несбалансированное объявление C
@@ -206,6 +248,8 @@
   Источник: [typecheck-gcc.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L319)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_dddcfdf81bdd6edd).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\Wcurl_easy_setopt_err_error_buffer`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_2c770dc064774799)
 
@@ -215,6 +259,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_2c770dc064774799).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\Wcurl_easy_setopt_err_fnmatch_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_d1a8d3c433beab28)
 
   **Форма вызова `Wcurl_easy_setopt_err_fnmatch_cb`:** Результат: несбалансированное объявление C
@@ -222,6 +268,8 @@
   Источник: [typecheck-gcc.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L336)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_d1a8d3c433beab28).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\Wcurl_easy_setopt_err_hstsread_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_e183e38a563c16a1)
 
@@ -231,6 +279,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_e183e38a563c16a1).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\Wcurl_easy_setopt_err_hstswrite_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_42f6fb76f9a66ed1)
 
   **Форма вызова `Wcurl_easy_setopt_err_hstswrite_cb`:** Результат: несбалансированное объявление C
@@ -238,6 +288,8 @@
   Источник: [typecheck-gcc.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L340)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_42f6fb76f9a66ed1).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\Wcurl_easy_setopt_err_interleave_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_b62388d25c4691ec)
 
@@ -247,6 +299,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_b62388d25c4691ec).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\Wcurl_easy_setopt_err_ioctl_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_eb3aaa15c7b77d2b)
 
   **Форма вызова `Wcurl_easy_setopt_err_ioctl_cb`:** Результат: несбалансированное объявление C
@@ -254,6 +308,8 @@
   Источник: [typecheck-gcc.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L308)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_eb3aaa15c7b77d2b).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\Wcurl_easy_setopt_err_long`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_4917216838ac4ff3)
 
@@ -263,6 +319,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_4917216838ac4ff3).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\Wcurl_easy_setopt_err_opensocket_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_b9f3ab5aa48bb728)
 
   **Форма вызова `Wcurl_easy_setopt_err_opensocket_cb`:** Результат: несбалансированное объявление C
@@ -270,6 +328,8 @@
   Источник: [typecheck-gcc.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L312)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_b9f3ab5aa48bb728).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\Wcurl_easy_setopt_err_postfields`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_df65aac35b6dd71d)
 
@@ -279,6 +339,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_df65aac35b6dd71d).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\Wcurl_easy_setopt_err_prereq_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_851ec29a8dbf6da2)
 
   **Форма вызова `Wcurl_easy_setopt_err_prereq_cb`:** Результат: несбалансированное объявление C
@@ -286,6 +348,8 @@
   Источник: [typecheck-gcc.h:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L348)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_851ec29a8dbf6da2).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\Wcurl_easy_setopt_err_progress_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_f8c099c40fe319ba)
 
@@ -295,6 +359,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_f8c099c40fe319ba).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\Wcurl_easy_setopt_err_read_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_a84a3d416eff9faa)
 
   **Форма вызова `Wcurl_easy_setopt_err_read_cb`:** Результат: несбалансированное объявление C
@@ -302,6 +368,8 @@
   Источник: [typecheck-gcc.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L306)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_a84a3d416eff9faa).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\Wcurl_easy_setopt_err_resolver_start_callback`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_bb21757badaa54e4)
 
@@ -311,6 +379,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_bb21757badaa54e4).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\Wcurl_easy_setopt_err_seek_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_f66d72a3126c2e4c)
 
   **Форма вызова `Wcurl_easy_setopt_err_seek_cb`:** Результат: несбалансированное объявление C
@@ -318,6 +388,8 @@
   Источник: [typecheck-gcc.h:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L325)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_f66d72a3126c2e4c).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\Wcurl_easy_setopt_err_sockopt_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_fff172a9e68896d7)
 
@@ -327,6 +399,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_fff172a9e68896d7).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\Wcurl_easy_setopt_err_ssh_hostkey_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_1655242d77493420)
 
   **Форма вызова `Wcurl_easy_setopt_err_ssh_hostkey_cb`:** Результат: несбалансированное объявление C
@@ -334,6 +408,8 @@
   Источник: [typecheck-gcc.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L344)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_1655242d77493420).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\Wcurl_easy_setopt_err_ssh_key_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_cba389d5d1d9133d)
 
@@ -343,6 +419,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_cba389d5d1d9133d).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\Wcurl_easy_setopt_err_ssl_ctx_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_20bddeea57719574)
 
   **Форма вызова `Wcurl_easy_setopt_err_ssl_ctx_cb`:** Результат: несбалансированное объявление C
@@ -350,6 +428,8 @@
   Источник: [typecheck-gcc.h:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L321)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_20bddeea57719574).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\Wcurl_easy_setopt_err_string`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_979a7bf098201461)
 
@@ -359,6 +439,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_979a7bf098201461).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\Wcurl_easy_setopt_err_trailer_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_fc270ae18b6eaf82)
 
   **Форма вызова `Wcurl_easy_setopt_err_trailer_cb`:** Результат: несбалансированное объявление C
@@ -366,6 +448,8 @@
   Источник: [typecheck-gcc.h:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L350)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_fc270ae18b6eaf82).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\Wcurl_easy_setopt_err_write_callback`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_f3bffa7b9a42dd97)
 
@@ -375,6 +459,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_f3bffa7b9a42dd97).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\Wcurl_easy_setopt_err_xferinfo_cb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_7dc95a54224e822a)
 
   **Форма вызова `Wcurl_easy_setopt_err_xferinfo_cb`:** Результат: несбалансированное объявление C
@@ -382,6 +468,8 @@
   Источник: [typecheck-gcc.h:317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L317)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_7dc95a54224e822a).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\Wcurl_multi_setopt_err_cb_data`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_6d10a95f27f1aaf7)
 
@@ -391,6 +479,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_6d10a95f27f1aaf7).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\Wcurl_multi_setopt_err_charpp`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_64fb6b4273df88e3)
 
   **Форма вызова `Wcurl_multi_setopt_err_charpp`:** Результат: несбалансированное объявление C
@@ -398,6 +488,8 @@
   Источник: [typecheck-gcc.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L283)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_64fb6b4273df88e3).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\Wcurl_multi_setopt_err_curl_off_t`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_190857a67dbf4492)
 
@@ -407,6 +499,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_190857a67dbf4492).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\Wcurl_multi_setopt_err_long`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_0df37b342782d84a)
 
   **Форма вызова `Wcurl_multi_setopt_err_long`:** Результат: несбалансированное объявление C
@@ -414,6 +508,8 @@
   Источник: [typecheck-gcc.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L277)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_0df37b342782d84a).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\Wcurl_multi_setopt_err_notifycb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_ff9b392e35f0d885)
 
@@ -423,6 +519,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_ff9b392e35f0d885).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\Wcurl_multi_setopt_err_pushcb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_c0d61211967ca896)
 
   **Форма вызова `Wcurl_multi_setopt_err_pushcb`:** Результат: несбалансированное объявление C
@@ -430,6 +528,8 @@
   Источник: [typecheck-gcc.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L285)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_c0d61211967ca896).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\Wcurl_multi_setopt_err_socketcb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_ee648cfb5e74f23a)
 
@@ -439,6 +539,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_ee648cfb5e74f23a).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\Wcurl_multi_setopt_err_timercb`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_43d9c9c1dd3b5942)
 
   **Форма вызова `Wcurl_multi_setopt_err_timercb`:** Результат: несбалансированное объявление C
@@ -446,6 +548,8 @@
   Источник: [typecheck-gcc.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/typecheck-gcc.h#L291)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_43d9c9c1dd3b5942).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
 ### Символы, строки и преобразования
 
@@ -476,6 +580,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_3e5d83a8f4dbb99d).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`net\uri_parse_hostinfo`](../../docs/core_catalog/bindings/net.lm2#L1069)
 
   Особый случай для анализа CONNECT: он поставляется только с частью информации о хосте.
@@ -493,6 +599,8 @@
   Источник: [apr_uri.h:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_uri.h#L162) · [apr_uri.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_uri.h#L169)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_91c7f4fd77a10eaf).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
 - [`net\uri_port_of_scheme`](../../docs/core_catalog/bindings/net.lm2#L1053)
 
@@ -512,6 +620,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_83d297b6a90ebddd).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`net\uri_unparse`](../../docs/core_catalog/bindings/net.lm2#L1105)
 
   Разобрать structure apr_uri_t на string URI. При необходимости отключите пароль из соображений безопасности.
@@ -530,6 +640,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_264d6a2fe0d67480).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`net\curl_getdate`](../../docs/core_catalog/bindings/net.lm2#L2401)
 
   NAME curl_getdate()
@@ -545,6 +657,8 @@
   Источник: [curl.h:2890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2890) · [curl.h:2899](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2899)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_025e62202beef778).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_getdate](https://curl.se/libcurl/c/curl_getdate.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\curl_getenv`](../../docs/core_catalog/bindings/net.lm2#L2129)
 
@@ -562,6 +676,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_c02ce1a818ab347d).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_getenv](https://curl.se/libcurl/c/curl_getenv.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_maprintf`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_c617cd188add3188)
 
   **Форма вызова `curl_maprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
@@ -569,6 +685,8 @@
   Источник: [mprintf.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h#L74)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_c617cd188add3188).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_maprintf](https://curl.se/libcurl/c/curl_mprintf.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\curl_mfprintf`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_edabcf503cdc9b8e)
 
@@ -578,6 +696,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_edabcf503cdc9b8e).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mfprintf](https://curl.se/libcurl/c/curl_mprintf.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_mprintf`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_861cfc914dec0395)
 
   **Форма вызова `curl_mprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
@@ -585,6 +705,8 @@
   Источник: [mprintf.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h#L56)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_861cfc914dec0395).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mprintf](https://curl.se/libcurl/c/curl_mprintf.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\curl_msnprintf`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_6e51b34b7b5738b3)
 
@@ -594,6 +716,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_6e51b34b7b5738b3).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_msnprintf](https://curl.se/libcurl/c/curl_mprintf.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_msprintf`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_33c81082a283eab3)
 
   **Форма вызова `curl_msprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
@@ -601,6 +725,8 @@
   Источник: [mprintf.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h#L60)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_33c81082a283eab3).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_msprintf](https://curl.se/libcurl/c/curl_mprintf.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\curl_mvaprintf`](../../docs/core_catalog/bindings/net.lm2#L2424)
 
@@ -616,6 +742,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_b6cb9c4558a62f17).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mvaprintf](https://curl.se/libcurl/c/curl_mprintf.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_mvfprintf`](../../docs/core_catalog/bindings/net.lm2#L2916)
 
   **Форма вызова [`curl_mvfprintf`](../../docs/core_catalog/bindings/net.lm2#L2916):**
@@ -629,6 +757,8 @@
   Источник: [mprintf.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h#L67)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_2c55277186ea4d38).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mvfprintf](https://curl.se/libcurl/c/curl_mprintf.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\curl_mvprintf`](../../docs/core_catalog/bindings/net.lm2#L2413)
 
@@ -644,6 +774,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_b47b652328fdee2b).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mvprintf](https://curl.se/libcurl/c/curl_mprintf.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_mvsnprintf`](../../docs/core_catalog/bindings/net.lm2#L2962)
 
   **Форма вызова [`curl_mvsnprintf`](../../docs/core_catalog/bindings/net.lm2#L2962):**
@@ -658,6 +790,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_d2cc9e88a0d69e8e).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mvsnprintf](https://curl.se/libcurl/c/curl_mprintf.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_mvsprintf`](../../docs/core_catalog/bindings/net.lm2#L2946)
 
   **Форма вызова [`curl_mvsprintf`](../../docs/core_catalog/bindings/net.lm2#L2946):**
@@ -671,6 +805,8 @@
   Источник: [mprintf.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h#L69)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_57feed99c313c3b5).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mvsprintf](https://curl.se/libcurl/c/curl_mprintf.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\curl_strequal`](../../docs/core_catalog/bindings/net.lm2#L2119)
 
@@ -688,6 +824,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_24a6fc47304e058f).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_strequal](https://curl.se/libcurl/c/curl_strequal.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_strnequal`](../../docs/core_catalog/bindings/net.lm2#L2368)
 
   --- общественная function ---
@@ -704,6 +842,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_fbbdc53a0aa06eeb).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_strnequal](https://curl.se/libcurl/c/curl_strnequal.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\fread`](../../docs/core_catalog/bindings/net.lm2#L2932)
 
   **Форма вызова [`fread`](../../docs/core_catalog/bindings/net.lm2#L2932):**
@@ -717,6 +857,8 @@
   Источник: [stdcheaders.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/stdcheaders.h#L29)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_0163eb10f6af60f4).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\fwrite`](../../docs/core_catalog/bindings/net.lm2#L2440)
 
@@ -752,6 +894,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_91398fd9669fc0ef).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\strcasecmp`](../../docs/core_catalog/bindings/net.lm2#L2088)
 
   **Форма вызова [`strcasecmp`](../../docs/core_catalog/bindings/net.lm2#L2088):**
@@ -766,6 +910,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_1899621977d001ce).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\strncasecmp`](../../docs/core_catalog/bindings/net.lm2#L2354)
 
   **Форма вызова [`strncasecmp`](../../docs/core_catalog/bindings/net.lm2#L2354):**
@@ -779,6 +925,8 @@
   Источник: [stdcheaders.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/stdcheaders.h#L33)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_b62ca0d2b02e9f8c).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
 <a id="example-capi_24a6fc47304e058f"></a>
 #### Шаблон вызова: `net\curl_strequal`
@@ -858,6 +1006,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_225046a52fbf3ea1).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_cleanup](https://curl.se/libcurl/c/curl_easy_cleanup.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_easy_duphandle`](../../docs/core_catalog/bindings/net.lm2#L3214)
 
   NAME curl_easy_duphandle()
@@ -873,6 +1023,8 @@ Examples:
   Источник: [easy.c:997](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L997) · [easy.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L61)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_beaf9af516f52561).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_duphandle](https://curl.se/libcurl/c/curl_easy_duphandle.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\curl_easy_getinfo`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_64e04b4d26bae66b)
 
@@ -903,6 +1055,8 @@ Examples:
   Источник: [easy.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L46) · [easy.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L59)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_64e04b4d26bae66b).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_getinfo](https://curl.se/libcurl/c/curl_easy_getinfo.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\curl_easy_init`](../../docs/core_catalog/bindings/net.lm2#L3149)
 
@@ -940,6 +1094,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_bb3a1e7def17c747).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_init](https://curl.se/libcurl/c/curl_easy_init.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_easy_option_by_id`](../../docs/core_catalog/bindings/net.lm2#L2035)
 
   **Форма вызова [`curl_easy_option_by_id`](../../docs/core_catalog/bindings/net.lm2#L2035):**
@@ -954,6 +1110,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_d83f346608fa9c1c).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_option_by_id](https://curl.se/libcurl/c/curl_easy_option_by_id.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_easy_option_by_name`](../../docs/core_catalog/bindings/net.lm2#L2107)
 
   **Форма вызова [`curl_easy_option_by_name`](../../docs/core_catalog/bindings/net.lm2#L2107):**
@@ -967,6 +1125,8 @@ Examples:
   Источник: [options.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/options.h#L59)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_aaf3d553857445ad).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_option_by_name](https://curl.se/libcurl/c/curl_easy_option_by_name.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\curl_easy_option_next`](../../docs/core_catalog/bindings/net.lm2#L3339)
 
@@ -984,6 +1144,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_3631c6d89d8fbb87).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_option_next](https://curl.se/libcurl/c/curl_easy_option_next.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_easy_pause`](../../docs/core_catalog/bindings/net.lm2#L2819)
 
   NAME curl_easy_pause()
@@ -999,6 +1161,8 @@ Examples:
   Источник: [easy.c:1181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L1181) · [curl.h:3273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3273)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_ab559074f9c3151d).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_pause](https://curl.se/libcurl/c/curl_easy_pause.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\curl_easy_recv`](../../docs/core_catalog/bindings/net.lm2#L2836)
 
@@ -1016,6 +1180,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_92223f22e4fb4985).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_recv](https://curl.se/libcurl/c/curl_easy_recv.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_easy_reset`](../../docs/core_catalog/bindings/net.lm2#L3255)
 
   NAME curl_easy_reset()
@@ -1032,6 +1198,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_3a658951007c2916).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_reset](https://curl.se/libcurl/c/curl_easy_reset.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_easy_send`](../../docs/core_catalog/bindings/net.lm2#L2785)
 
   NAME curl_easy_send()
@@ -1047,6 +1215,8 @@ Examples:
   Источник: [easy.c:1367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L1367) · [easy.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L99)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_b9ff88788ecc8aaf).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_send](https://curl.se/libcurl/c/curl_easy_send.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\curl_easy_setopt`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_0aa67a0801ca23dc)
 
@@ -1076,6 +1246,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_0aa67a0801ca23dc).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_setopt](https://curl.se/libcurl/c/curl_easy_setopt.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_easy_ssls_export`](../../docs/core_catalog/bindings/net.lm2#L2870)
 
   NAME curl_easy_ssls_export()
@@ -1092,6 +1264,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_fbe67489847645ac).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_ssls_export](https://curl.se/libcurl/c/curl_easy_ssls_export.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_easy_ssls_import`](../../docs/core_catalog/bindings/net.lm2#L2715)
 
   NAME curl_easy_ssls_import()
@@ -1107,6 +1281,8 @@ Examples:
   Источник: [curl.h:3293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3293) · [curl.h:3301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3301)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_b214fdcd95bfb5d9).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_ssls_import](https://curl.se/libcurl/c/curl_easy_ssls_import.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\curl_easy_strerror`](../../docs/core_catalog/bindings/net.lm2#L2015)
 
@@ -1144,6 +1320,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_2f7fae68b63fb233).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_strerror](https://curl.se/libcurl/c/curl_easy_strerror.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_easy_upkeep`](../../docs/core_catalog/bindings/net.lm2#L3230)
 
   NAME curl_easy_upkeep()
@@ -1159,6 +1337,8 @@ Examples:
   Источник: [easy.c:1393](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L1393) · [easy.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L110)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_e4c4e2223f807aab).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_upkeep](https://curl.se/libcurl/c/curl_easy_upkeep.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
 ### URL и заголовки
 
@@ -1186,6 +1366,8 @@ Examples:
   Источник: [escape.c:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/escape.c#L153) · [curl.h:2719](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2719)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_d906f296f48c763b).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_escape](https://curl.se/libcurl/c/curl_easy_escape.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\curl_easy_header`](../../docs/core_catalog/bindings/net.lm2#L2768)
 
@@ -1223,6 +1405,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_d0c2ec1b38c6544e).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_header](https://curl.se/libcurl/c/curl_easy_header.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_easy_nextheader`](../../docs/core_catalog/bindings/net.lm2#L2902)
 
   общедоступный API
@@ -1259,6 +1443,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_2a234657cd441322).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_nextheader](https://curl.se/libcurl/c/curl_easy_nextheader.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_easy_unescape`](../../docs/core_catalog/bindings/net.lm2#L2747)
 
   NAME curl_easy_unescape()
@@ -1274,6 +1460,8 @@ Examples:
   Источник: [escape.c:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/escape.c#L305) · [curl.h:2736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2736)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_31b6df92ceabde26).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_unescape](https://curl.se/libcurl/c/curl_easy_unescape.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\curl_escape`](../../docs/core_catalog/bindings/net.lm2#L2381)
 
@@ -1291,6 +1479,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_da64c0f3926c796e).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_escape](https://curl.se/libcurl/c/curl_escape.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_pushheader_byname`](../../docs/core_catalog/bindings/net.lm2#L3113)
 
   function доступа к заголовку push. Используется только из callback push
@@ -1307,6 +1497,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_3f88402d7ade763e).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_pushheader_byname](https://curl.se/libcurl/c/curl_pushheader_byname.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_pushheader_bynum`](../../docs/core_catalog/bindings/net.lm2#L3125)
 
   **Форма вызова [`curl_pushheader_bynum`](../../docs/core_catalog/bindings/net.lm2#L3125):**
@@ -1320,6 +1512,8 @@ Examples:
   Источник: [multi.h:511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L511)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_51bbd504ea7aa380).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_pushheader_bynum](https://curl.se/libcurl/c/curl_pushheader_bynum.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\curl_slist_append`](../../docs/core_catalog/bindings/net.lm2#L3138)
 
@@ -1357,6 +1551,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_77ed6ee7f7815598).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_slist_append](https://curl.se/libcurl/c/curl_slist_append.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_slist_free_all`](../../docs/core_catalog/bindings/net.lm2#L3369)
 
   NAME curl_slist_free_all()
@@ -1390,6 +1586,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_92dbb5fb8e17cde2).
 
+  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_slist_free_all](https://curl.se/libcurl/c/curl_slist_free_all.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_unescape`](../../docs/core_catalog/bindings/net.lm2#L2388)
 
   предыдущая версия
@@ -1405,6 +1603,8 @@ Examples:
   Источник: [escape.c:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/escape.c#L41) · [curl.h:2752](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2752)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_9c8f34182d0750e1).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_unescape](https://curl.se/libcurl/c/curl_unescape.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\curl_url`](../../docs/core_catalog/bindings/net.lm2#L3176)
 
@@ -1442,6 +1642,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_c6d8a63c6aafabe5).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_url](https://curl.se/libcurl/c/curl_url.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_url_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3316)
 
   curl_url_cleanup() освобождает handle CURLU и связанные с ним ресурсы, используемые для анализа URL. Он не освобождает string, ранее возвращенные с помощью URL API..
@@ -1475,6 +1677,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_4c6a748e9b425ef1).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_url_cleanup](https://curl.se/libcurl/c/curl_url_cleanup.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_url_dup`](../../docs/core_catalog/bindings/net.lm2#L3328)
 
   curl_url_dup() дублирует handle CURLU и возвращает новую копию. Новый handle также необходимо освободить с помощью curl_url_cleanup().
@@ -1491,6 +1695,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_d77164632747734a).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_url_dup](https://curl.se/libcurl/c/curl_url_dup.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_url_get`](../../docs/core_catalog/bindings/net.lm2#L2980)
 
   curl_url_get() извлекает определенную часть URL из handle CURLU. Возвращает error code. Возвращенный pointer впоследствии необходимо освободить с помощью curl_free().
@@ -1506,6 +1712,8 @@ Examples:
   Источник: [urlapi.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h#L129) · [urlapi.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h#L134)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_9361f87c1683fde4).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_url_get](https://curl.se/libcurl/c/curl_url_get.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\curl_url_set`](../../docs/core_catalog/bindings/net.lm2#L2694)
 
@@ -1543,6 +1751,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_f5e5d0ca05df4fe6).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_url_set](https://curl.se/libcurl/c/curl_url_set.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_url_strerror`](../../docs/core_catalog/bindings/net.lm2#L1994)
 
   curl_url_strerror() превращает значение CURLUcode в эквивалентную удобочитаемую string ошибки. Это полезно для печати значимых сообщений об ошибках.
@@ -1579,6 +1789,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_f8fddac1b197a527).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_url_strerror](https://curl.se/libcurl/c/curl_url_strerror.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\pbuf_add_header`](../../docs/core_catalog/bindings/net.lm2#L22336)
 
   Корректирует pointer payload для отображения заголовков в payload.
@@ -1597,6 +1809,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_3673f12eb7816299).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip: pbuf_add_header](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L288)
+
 - [`net\pbuf_add_header_force`](../../docs/core_catalog/bindings/net.lm2#L22344)
 
   То же, что `pbuf_add_header`, но не проверяет, разрешено ли «header_size > 0». Это используется только для внутреннего использования, чтобы разрешить PBUF_REF для RX.
@@ -1612,6 +1826,8 @@ Examples:
   Источник: [pbuf.c:561](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L561) · [pbuf.h:289](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L289)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f8a1dfc1fd2cd4bb).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip: pbuf_add_header_force](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L289)
 
 - [`net\pbuf_free_header`](../../docs/core_catalog/bindings/net.lm2#L22385)
 
@@ -1631,6 +1847,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_fa7f683291442755).
 
+  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip: pbuf_free_header](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L291)
+
 - [`net\pbuf_header`](../../docs/core_catalog/bindings/net.lm2#L22311)
 
   Настраивает pointer payload, чтобы скрыть или показать заголовки в payload.
@@ -1649,6 +1867,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_893076b6f59346b4).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip: pbuf_header](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L286)
+
 - [`net\pbuf_header_force`](../../docs/core_catalog/bindings/net.lm2#L22319)
 
   То же, что pbuf_header, но не проверяет, разрешено ли «header_size > 0». Это используется только для внутреннего использования, чтобы разрешить PBUF_REF для RX.
@@ -1664,6 +1884,8 @@ Examples:
   Источник: [pbuf.c:656](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L656) · [pbuf.h:287](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L287)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_5c1d7fd536950af0).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip: pbuf_header_force](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L287)
 
 - [`net\pbuf_remove_header`](../../docs/core_catalog/bindings/net.lm2#L22358)
 
@@ -1682,6 +1904,8 @@ Examples:
   Источник: [pbuf.c:571](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L571) · [pbuf.h:290](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L290)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_3ad1a9c7b5b5781c).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip: pbuf_remove_header](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L290)
 
 ### Тело запроса и multipart
 
@@ -1730,6 +1954,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_e6f36bbff10761af).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_perform](https://curl.se/libcurl/c/curl_easy_perform.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_formadd`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_d7429ac70a754f82)
 
   **Форма вызова `curl_formadd`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.; Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
@@ -1737,6 +1963,8 @@ Examples:
   Источник: [curl.h:2662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2662)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_d7429ac70a754f82).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_formadd](https://curl.se/libcurl/c/curl_formadd.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\curl_formfree`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_ca5c02049f0b8508)
 
@@ -1748,6 +1976,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_ca5c02049f0b8508).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_formfree](https://curl.se/libcurl/c/curl_formfree.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_formget`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_5d96da4dee86cf7b)
 
   curl_formget() Сериализуйте структуру curl_httppost. В случае успеха возвращает 0.
@@ -1757,6 +1987,8 @@ Examples:
   Источник: [formdata.c:626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/formdata.c#L626) · [curl.h:2688](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2688)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_5d96da4dee86cf7b).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_formget](https://curl.se/libcurl/c/curl_formget.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\curl_mime_addpart`](../../docs/core_catalog/bindings/net.lm2#L3350)
 
@@ -1774,6 +2006,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_9b1e48e1140819a7).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mime_addpart](https://curl.se/libcurl/c/curl_mime_addpart.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_mime_data`](../../docs/core_catalog/bindings/net.lm2#L3051)
 
   NAME curl_mime_data()
@@ -1789,6 +2023,8 @@ Examples:
   Источник: [mime.c:1336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/mime.c#L1336) · [curl.h:2530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2530)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_6cc3058b3d13ee35).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mime_data](https://curl.se/libcurl/c/curl_mime_data.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\curl_mime_data_cb`](../../docs/core_catalog/bindings/net.lm2#L3072)
 
@@ -1806,6 +2042,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_91ae41d0baab0760).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mime_data_cb](https://curl.se/libcurl/c/curl_mime_data_cb.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_mime_encoder`](../../docs/core_catalog/bindings/net.lm2#L2993)
 
   NAME curl_mime_encoder()
@@ -1821,6 +2059,8 @@ Examples:
   Источник: [mime.c:1437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/mime.c#L1437) · [curl.h:2520](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2520)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_930fa55d6f440a7f).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mime_encoder](https://curl.se/libcurl/c/curl_mime_encoder.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\curl_mime_filedata`](../../docs/core_catalog/bindings/net.lm2#L3005)
 
@@ -1838,6 +2078,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_09ee675dbb504652).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mime_filedata](https://curl.se/libcurl/c/curl_mime_filedata.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_mime_filename`](../../docs/core_catalog/bindings/net.lm2#L3012)
 
   NAME curl_mime_filename()
@@ -1853,6 +2095,8 @@ Examples:
   Источник: [mime.c:1319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/mime.c#L1319) · [curl.h:2501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2501)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_702a710aae35a2f4).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mime_filename](https://curl.se/libcurl/c/curl_mime_filename.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\curl_mime_free`](../../docs/core_catalog/bindings/net.lm2#L3359)
 
@@ -1870,6 +2114,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_b481787d032f339a).
 
+  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mime_free](https://curl.se/libcurl/c/curl_mime_free.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_mime_headers`](../../docs/core_catalog/bindings/net.lm2#L3100)
 
   NAME curl_mime_headers()
@@ -1885,6 +2131,8 @@ Examples:
   Источник: [mime.c:1460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/mime.c#L1460) · [curl.h:2573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2573)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_830f31febd312f8f).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mime_headers](https://curl.se/libcurl/c/curl_mime_headers.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\curl_mime_init`](../../docs/core_catalog/bindings/net.lm2#L3265)
 
@@ -1902,6 +2150,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_3632f1ce8af6a479).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mime_init](https://curl.se/libcurl/c/curl_mime_init.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_mime_name`](../../docs/core_catalog/bindings/net.lm2#L3036)
 
   NAME curl_mime_name()
@@ -1917,6 +2167,8 @@ Examples:
   Источник: [mime.c:1302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/mime.c#L1302) · [curl.h:2492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2492)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_e64a5792f2125256).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mime_name](https://curl.se/libcurl/c/curl_mime_name.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\curl_mime_subparts`](../../docs/core_catalog/bindings/net.lm2#L3085)
 
@@ -1934,6 +2186,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_af47510b16345f1c).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mime_subparts](https://curl.se/libcurl/c/curl_mime_subparts.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_mime_type`](../../docs/core_catalog/bindings/net.lm2#L3024)
 
   NAME curl_mime_type()
@@ -1949,6 +2203,8 @@ Examples:
   Источник: [mime.c:1411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/mime.c#L1411) · [curl.h:2511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2511)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_09eb18e37e6575a5).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mime_type](https://curl.se/libcurl/c/curl_mime_type.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
 ### Завершение и освобождение
 
@@ -1971,6 +2227,8 @@ Examples:
   Источник: [escape.c:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/escape.c#L336) · [curl.h:2756](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2756)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_570104005b07b024).
+
+  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_free](https://curl.se/libcurl/c/curl_free.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
 ### Подготовка и сброс состояния
 
@@ -2013,6 +2271,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_393d7668044fb391).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_global_cleanup](https://curl.se/libcurl/c/curl_global_cleanup.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_global_init`](../../docs/core_catalog/bindings/net.lm2#L2340)
 
   NAME curl_global_init()
@@ -2049,6 +2309,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_0f3b55fc07f96b64).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_global_init](https://curl.se/libcurl/c/curl_global_init.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_global_init_mem`](../../docs/core_catalog/bindings/net.lm2#L2476)
 
   NAME curl_global_init_mem()
@@ -2064,6 +2326,8 @@ Examples:
   Источник: [easy.c:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L245) · [curl.h:2779](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2779)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_963668ef3b257294).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_global_init_mem](https://curl.se/libcurl/c/curl_global_init_mem.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\curl_global_sslset`](../../docs/core_catalog/bindings/net.lm2#L2455)
 
@@ -2081,6 +2345,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_a4f0df4269109bcd).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_global_sslset](https://curl.se/libcurl/c/curl_global_sslset.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_global_trace`](../../docs/core_catalog/bindings/net.lm2#L2098)
 
   NAME curl_global_trace()
@@ -2096,6 +2362,8 @@ Examples:
   Источник: [easy.c:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L327) · [curl.h:2809](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2809)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_9b1e58ae188d4e29).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_global_trace](https://curl.se/libcurl/c/curl_global_trace.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\curl_version`](../../docs/core_catalog/bindings/net.lm2#L3185)
 
@@ -2113,6 +2381,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_73b66e32017748d9).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_version](https://curl.se/libcurl/c/curl_version.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_version_info`](../../docs/core_catalog/bindings/net.lm2#L2066)
 
   NAME curl_version_info()
@@ -2128,6 +2398,8 @@ Examples:
   Источник: [curl.h:3241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3241) · [curl.h:3249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3249)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_8de366afb6fc7876).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_version_info](https://curl.se/libcurl/c/curl_version_info.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
 ### Несколько передач: multi
 
@@ -2179,6 +2451,8 @@ Multi объединяет передачи и сообщает, когда им
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_6221abd410beecac).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_add_handle](https://curl.se/libcurl/c/curl_multi_add_handle.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_multi_assign`](../../docs/core_catalog/bindings/net.lm2#L2524)
 
   Имя: curl_multi_assign()
@@ -2196,6 +2470,8 @@ Multi объединяет передачи и сообщает, когда им
   Источник: [multi.h:441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L441) · [multi.h:450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L450)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_cb05bf14aa944f2f).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_assign](https://curl.se/libcurl/c/curl_multi_assign.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\curl_multi_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3277)
 
@@ -2235,6 +2511,8 @@ Multi объединяет передачи и сообщает, когда им
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_2b628589caaae459).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_cleanup](https://curl.se/libcurl/c/curl_multi_cleanup.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_multi_fdset`](../../docs/core_catalog/bindings/net.lm2#L2566)
 
   Имя: curl_multi_fdset()
@@ -2252,6 +2530,8 @@ Multi объединяет передачи и сообщает, когда им
   Источник: [multi.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L148) · [multi.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L157)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_6894d80b99b9bf51).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_fdset](https://curl.se/libcurl/c/curl_multi_fdset.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\curl_multi_get_handles`](../../docs/core_catalog/bindings/net.lm2#L3295)
 
@@ -2271,6 +2551,8 @@ Multi объединяет передачи и сообщает, когда им
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_8a04cab82b5f6cf5).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_get_handles](https://curl.se/libcurl/c/curl_multi_get_handles.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_multi_get_offt`](../../docs/core_catalog/bindings/net.lm2#L2492)
 
   Имя: curl_multi_get_offt()
@@ -2289,6 +2571,8 @@ Multi объединяет передачи и сообщает, когда им
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_76cacf19caab702f).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_get_offt](https://curl.se/libcurl/c/curl_multi_get_offt.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_multi_info_read`](../../docs/core_catalog/bindings/net.lm2#L2581)
 
   Имя: curl_multi_info_read()
@@ -2306,6 +2590,8 @@ Multi объединяет передачи и сообщает, когда им
   Источник: [multi.c:3087](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/multi.c#L3087) · [multi.h:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L231)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_4f4cb555673f7a53).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_info_read](https://curl.se/libcurl/c/curl_multi_info_read.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\curl_multi_init`](../../docs/core_catalog/bindings/net.lm2#L3159)
 
@@ -2345,6 +2631,8 @@ Multi объединяет передачи и сообщает, когда им
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_75f95689eb694736).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_init](https://curl.se/libcurl/c/curl_multi_init.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_multi_notify_disable`](../../docs/core_catalog/bindings/net.lm2#L2670)
 
   **Форма вызова [`curl_multi_notify_disable`](../../docs/core_catalog/bindings/net.lm2#L2670):**
@@ -2359,6 +2647,8 @@ Multi объединяет передачи и сообщает, когда им
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_cbe9e8522921dcf7).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_notify_disable](https://curl.se/libcurl/c/curl_multi_notify_disable.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_multi_notify_enable`](../../docs/core_catalog/bindings/net.lm2#L2676)
 
   **Форма вызова [`curl_multi_notify_enable`](../../docs/core_catalog/bindings/net.lm2#L2676):**
@@ -2372,6 +2662,8 @@ Multi объединяет передачи и сообщает, когда им
   Источник: [multi.h:554](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L554)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_c0f53e28574d6bb9).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_notify_enable](https://curl.se/libcurl/c/curl_multi_notify_enable.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\curl_multi_perform`](../../docs/core_catalog/bindings/net.lm2#L2595)
 
@@ -2411,6 +2703,8 @@ Multi объединяет передачи и сообщает, когда им
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_eaefb387b512de84).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_perform](https://curl.se/libcurl/c/curl_multi_perform.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_multi_poll`](../../docs/core_catalog/bindings/net.lm2#L2647)
 
   Имя: curl_multi_poll()
@@ -2448,6 +2742,8 @@ Multi объединяет передачи и сообщает, когда им
   Источник: [multi.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L177) · [multi.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L185)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_d0627e579b718477).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_poll](https://curl.se/libcurl/c/curl_multi_poll.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\curl_multi_remove_handle`](../../docs/core_catalog/bindings/net.lm2#L2546)
 
@@ -2487,6 +2783,8 @@ Multi объединяет передачи и сообщает, когда им
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_834406933edd29b2).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_remove_handle](https://curl.se/libcurl/c/curl_multi_remove_handle.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_multi_setopt`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_e68ae901e3f85f95)
 
   Имя: curl_multi_setopt()
@@ -2499,6 +2797,8 @@ Multi объединяет передачи и сообщает, когда им
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_e68ae901e3f85f95).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_setopt](https://curl.se/libcurl/c/curl_multi_setopt.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_multi_socket`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_dcd9e803d8780000)
 
   мы определяем curl_multi_socket() в общедоступном заголовке multi.h
@@ -2508,6 +2808,8 @@ Multi объединяет передачи и сообщает, когда им
   Источник: [multi.c:3461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/multi.c#L3461) · [multi.h:317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L317)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_dcd9e803d8780000).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_socket](https://curl.se/libcurl/c/curl_multi_socket.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\curl_multi_socket_action`](../../docs/core_catalog/bindings/net.lm2#L2508)
 
@@ -2523,6 +2825,8 @@ Multi объединяет передачи и сообщает, когда им
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_522636ed3c383508).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_socket_action](https://curl.se/libcurl/c/curl_multi_socket_action.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_multi_socket_all`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_2f751f4889c267db)
 
   **Форма вызова `curl_multi_socket_all`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
@@ -2530,6 +2834,8 @@ Multi объединяет передачи и сообщает, когда им
   Источник: [multi.h:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L325)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_2f751f4889c267db).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_socket_all](https://curl.se/libcurl/c/curl_multi_socket_all.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\curl_multi_strerror`](../../docs/core_catalog/bindings/net.lm2#L1881)
 
@@ -2549,6 +2855,8 @@ Multi объединяет передачи и сообщает, когда им
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_27f1032fcae3c447).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_strerror](https://curl.se/libcurl/c/curl_multi_strerror.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_multi_timeout`](../../docs/core_catalog/bindings/net.lm2#L2609)
 
   Имя: curl_multi_timeout()
@@ -2566,6 +2874,8 @@ Multi объединяет передачи и сообщает, когда им
   Источник: [multi.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L334) · [multi.h:343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L343)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_5ce1f93c1fee37d8).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_timeout](https://curl.se/libcurl/c/curl_multi_timeout.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\curl_multi_wait`](../../docs/core_catalog/bindings/net.lm2#L2658)
 
@@ -2585,6 +2895,8 @@ Multi объединяет передачи и сообщает, когда им
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_ba9e42482d3e61cd).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_wait](https://curl.se/libcurl/c/curl_multi_wait.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_multi_waitfds`](../../docs/core_catalog/bindings/net.lm2#L2627)
 
   Имя: curl_multi_waitfds()
@@ -2603,6 +2915,8 @@ Multi объединяет передачи и сообщает, когда им
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_b5834e5ab3ef66e6).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_waitfds](https://curl.se/libcurl/c/curl_multi_waitfds.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_multi_wakeup`](../../docs/core_catalog/bindings/net.lm2#L3284)
 
   Имя: curl_multi_wakeup()
@@ -2620,6 +2934,8 @@ Multi объединяет передачи и сообщает, когда им
   Источник: [multi.h:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L191) · [multi.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L198)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_469c91b150b07d33).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_wakeup](https://curl.se/libcurl/c/curl_multi_wakeup.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
 ### Общие данные передач
 
@@ -2641,6 +2957,8 @@ Multi объединяет передачи и сообщает, когда им
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_688125b227f6fc79).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_share_cleanup](https://curl.se/libcurl/c/curl_share_cleanup.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_share_init`](../../docs/core_catalog/bindings/net.lm2#L3167)
 
   **Форма вызова [`curl_share_init`](../../docs/core_catalog/bindings/net.lm2#L3167):**
@@ -2655,6 +2973,8 @@ Multi объединяет передачи и сообщает, когда им
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_d160282d49209f43).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_share_init](https://curl.se/libcurl/c/curl_share_init.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_share_setopt`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_81698f100422a8a8)
 
   **Форма вызова `curl_share_setopt`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
@@ -2662,6 +2982,8 @@ Multi объединяет передачи и сообщает, когда им
   Источник: [curl.h:3110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3110)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_81698f100422a8a8).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_share_setopt](https://curl.se/libcurl/c/curl_share_setopt.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\curl_share_strerror`](../../docs/core_catalog/bindings/net.lm2#L1942)
 
@@ -2678,6 +3000,8 @@ Multi объединяет передачи и сообщает, когда им
   Источник: [curl.h:3262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3262) · [curl.h:3271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3271)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_1696662a194137b0).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_share_strerror](https://curl.se/libcurl/c/curl_share_strerror.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
 ### Передача и приём данных
 
@@ -2704,6 +3028,8 @@ Multi объединяет передачи и сообщает, когда им
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_c968663621a573d8).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_ws_meta](https://curl.se/libcurl/c/curl_ws_meta.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_ws_recv`](../../docs/core_catalog/bindings/net.lm2#L2855)
 
   NAME curl_ws_recv()
@@ -2719,6 +3045,8 @@ Multi объединяет передачи и сообщает, когда им
   Источник: [websockets.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/websockets.h#L47) · [websockets.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/websockets.h#L55)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_7269e28ba48a2bf5).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_ws_recv](https://curl.se/libcurl/c/curl_ws_recv.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
 - [`net\curl_ws_send`](../../docs/core_catalog/bindings/net.lm2#L2806)
 
@@ -2736,6 +3064,8 @@ Multi объединяет передачи и сообщает, когда им
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_bf206ba5de51853b).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_ws_send](https://curl.se/libcurl/c/curl_ws_send.html) · [Репозиторий: curl](https://github.com/curl/curl)
+
 - [`net\curl_ws_start_frame`](../../docs/core_catalog/bindings/net.lm2#L2885)
 
   NAME curl_ws_start_frame()
@@ -2751,5 +3081,7 @@ Multi объединяет передачи и сообщает, когда им
   Источник: [websockets.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/websockets.h#L75) · [websockets.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/websockets.h#L84)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_curl.ru.md#method-capi_9583a41df0c18242).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_ws_start_frame](https://curl.se/libcurl/c/curl_ws_start_frame.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
 [Все группы операторов](../operators.ru.md) · [Сетевые операции](net.ru.md)

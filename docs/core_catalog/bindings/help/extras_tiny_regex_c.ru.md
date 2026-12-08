@@ -6,6 +6,8 @@
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
+† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+
 <a id="method-capi_857e86208a906625"></a>
 ## `re_compile`
 
@@ -35,6 +37,8 @@ text\tiny_regex_c\re_compile(input_pattern)
 
 Источник: [re.h:49](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.h#L49) · [re.h:50](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.h#L50)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Регулярные выражения](https://ru.wikipedia.org/wiki/%D0%A0%D0%B5%D0%B3%D1%83%D0%BB%D1%8F%D1%80%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F) · [Репозиторий: tiny_regex_c: re_compile](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.h#L50)
+
 
 <a id="method-capi_25f09bf8f4ed9160"></a>
 ## `re_match`
@@ -44,7 +48,7 @@ text\tiny_regex_c\re_compile(input_pattern)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pattern` | `const_char_ptr` | — |
-| `text` | `const_char_ptr` | — |
+| `text` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 | `matchlength` | `@int` | — |
 
 **Тип результата LMX:** `int`.
@@ -69,6 +73,8 @@ text\tiny_regex_c\re_match(input_pattern input_text input_matchlength)
 
 Источник: [re.c:72](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.c#L72) · [re.h:57](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.h#L57) · [re.h:58](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.h#L58)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Регулярные выражения](https://ru.wikipedia.org/wiki/%D0%A0%D0%B5%D0%B3%D1%83%D0%BB%D1%8F%D1%80%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F) · [Репозиторий: tiny_regex_c: re_match](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.h#L58)
+
 
 <a id="method-capi_c96d28a23380a292"></a>
 ## `re_matchp`
@@ -78,7 +84,7 @@ text\tiny_regex_c\re_match(input_pattern input_text input_matchlength)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pattern` | `re_t` | — |
-| `text` | `const_char_ptr` | — |
+| `text` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 | `matchlength` | `@int` | — |
 
 **Тип результата LMX:** `int`.
@@ -100,3 +106,5 @@ text\tiny_regex_c\re_matchp(input_pattern input_text input_matchlength)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [re.h:53](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.h#L53) · [re.h:54](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.h#L54)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Регулярные выражения](https://ru.wikipedia.org/wiki/%D0%A0%D0%B5%D0%B3%D1%83%D0%BB%D1%8F%D1%80%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F) · [Репозиторий: tiny_regex_c: re_matchp](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.h#L54)

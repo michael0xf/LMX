@@ -47,6 +47,8 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_dc9481c01608de7d).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_select_ctx_append_sheet](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L205)
+
 - [`document\css\css_select_ctx_count_sheets`](../../docs/core_catalog/bindings/document.lm2#L25525)
 
   Count the number of top-level sheets in a selection context
@@ -64,6 +66,8 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
   Source: [select.c:421](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L421) · [select.h:214](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L214)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_e44b4587256a2cb8).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_select_ctx_count_sheets](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L214)
 
 - [`document\css\css_select_ctx_get_sheet`](../../docs/core_catalog/bindings/document.lm2#L25541)
 
@@ -83,6 +87,8 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_68e8cb54a596970c).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_select_ctx_get_sheet](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L215)
+
 - [`document\css\css_select_ctx_insert_sheet`](../../docs/core_catalog/bindings/document.lm2#L25493)
 
   Insert a stylesheet into a selection context
@@ -100,6 +106,8 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
   Source: [select.c:320](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L320) · [select.h:208](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L208)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_af5f0b8f85d20410).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_select_ctx_insert_sheet](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L208)
 
 - [`document\css\css_select_ctx_remove_sheet`](../../docs/core_catalog/bindings/document.lm2#L25455)
 
@@ -119,6 +127,8 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_273e3251e86975fa).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_select_ctx_remove_sheet](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L211)
+
 - [`document\css\css_stylesheet_append_data`](../../docs/core_catalog/bindings/document.lm2#L25606)
 
   Append source data to a stylesheet
@@ -136,6 +146,8 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
   Source: [stylesheet.c:306](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L306) · [stylesheet.h:142](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L142)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_c524fac499dafeeb).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_stylesheet_append_data](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L142)
 
 - [`document\css\css_stylesheet_create`](../../docs/core_catalog/bindings/document.lm2#L25391)
 
@@ -157,6 +169,8 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_8d68065ab8641ff8).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_stylesheet_create](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L138)
+
 - [`document\css\css_stylesheet_data_done`](../../docs/core_catalog/bindings/document.lm2#L26060)
 
   Flag that the last of a stylesheet's data has been seen
@@ -177,6 +191,8 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_2b5b28013e80c753).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_stylesheet_data_done](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L144)
+
 - [`document\css\css_stylesheet_destroy`](../../docs/core_catalog/bindings/document.lm2#L26067)
 
   Destroy a stylesheet
@@ -194,6 +210,8 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
   Source: [stylesheet.c:249](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L249) · [stylesheet.h:140](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L140)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_ea5c46202801267a).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_stylesheet_destroy](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L140)
 
 - [`document\css\css_stylesheet_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L25661)
 
@@ -213,6 +231,8 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_5dd3193ae10b4656).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_stylesheet_get_disabled](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L158)
+
 - [`document\css\css_stylesheet_get_language_level`](../../docs/core_catalog/bindings/document.lm2#L25634)
 
   Retrieve the language level of a stylesheet
@@ -230,6 +250,8 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
   Source: [stylesheet.c:463](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L463) · [stylesheet.h:151](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L151)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_9715894bede9ee21).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_stylesheet_get_language_level](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L151)
 
 - [`document\css\css_stylesheet_get_title`](../../docs/core_catalog/bindings/document.lm2#L25577)
 
@@ -249,6 +271,8 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_48c7077751189a02).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_stylesheet_get_title](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L154)
+
 - [`document\css\css_stylesheet_get_url`](../../docs/core_catalog/bindings/document.lm2#L25590)
 
   Retrieve the URL associated with a stylesheet
@@ -266,6 +290,8 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
   Source: [stylesheet.c:481](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L481) · [stylesheet.h:153](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L153)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_dcd5aaa34bbe30e6).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_stylesheet_get_url](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L153)
 
 - [`document\css\css_stylesheet_next_pending_import`](../../docs/core_catalog/bindings/document.lm2#L25695)
 
@@ -299,6 +325,8 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_bfa6e43f326a21d8).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_stylesheet_next_pending_import](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L146)
+
 - [`document\css\css_stylesheet_quirks_allowed`](../../docs/core_catalog/bindings/document.lm2#L25648)
 
   Determine whether quirky parsing was permitted on a stylesheet
@@ -316,6 +344,8 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
   Source: [stylesheet.c:515](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L515) · [stylesheet.h:155](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L155)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_e9f2366b60474298).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_stylesheet_quirks_allowed](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L155)
 
 - [`document\css\css_stylesheet_register_import`](../../docs/core_catalog/bindings/document.lm2#L26049)
 
@@ -339,6 +369,8 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_2b5c74fa3e4286fb).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_stylesheet_register_import](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L148)
+
 - [`document\css\css_stylesheet_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L25620)
 
   Set a stylesheet's disabled state
@@ -356,6 +388,8 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
   Source: [stylesheet.c:567](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L567) · [stylesheet.h:159](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L159)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_9c46cefc8d04c715).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_stylesheet_set_disabled](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L159)
 
 - [`document\css\css_stylesheet_size`](../../docs/core_catalog/bindings/document.lm2#L25709)
 
@@ -375,6 +409,8 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_722bc72dad943bde).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_stylesheet_size](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L161)
+
 - [`document\css\css_stylesheet_used_quirks`](../../docs/core_catalog/bindings/document.lm2#L25674)
 
   Determine whether quirky parsing was used on a stylesheet
@@ -392,6 +428,8 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
   Source: [stylesheet.c:533](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L533) · [stylesheet.h:156](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L156)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_8643f22bc690e4db).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_stylesheet_used_quirks](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L156)
 
 <a id="purpose-selection"></a>
 ## Style selection and cascade
@@ -420,6 +458,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_c9b9ba8bac8023fa).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_align_content](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L496)
+
 - [`document\css\css_computed_align_items`](../../docs/core_catalog/bindings/document.lm2#L25724)
 
   **Call shape [`css_computed_align_items`](../../docs/core_catalog/bindings/document.lm2#L25724):**
@@ -433,6 +473,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:499](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L499)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_a8fde3542ff7b2c5).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_align_items](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L499)
 
 - [`document\css\css_computed_align_self`](../../docs/core_catalog/bindings/document.lm2#L25729)
 
@@ -448,6 +490,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_c6be7d348fd6cbec).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_align_self](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L502)
+
 - [`document\css\css_computed_background_position`](../../docs/core_catalog/bindings/document.lm2#L25172)
 
   **Call shape [`css_computed_background_position`](../../docs/core_catalog/bindings/document.lm2#L25172):**
@@ -461,6 +505,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:380](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L380)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_0c042d9d479727f9).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_background_position](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L380)
 
 - [`document\css\css_computed_border_bottom_color`](../../docs/core_catalog/bindings/document.lm2#L24808)
 
@@ -476,6 +522,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_b268fa4c85a36298).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_border_bottom_color](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L219)
+
 - [`document\css\css_computed_border_bottom_style`](../../docs/core_catalog/bindings/document.lm2#L25744)
 
   **Call shape [`css_computed_border_bottom_style`](../../docs/core_catalog/bindings/document.lm2#L25744):**
@@ -489,6 +537,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:449](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L449)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_ff7c95481ed2e994).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_border_bottom_style](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L449)
 
 - [`document\css\css_computed_border_bottom_width`](../../docs/core_catalog/bindings/document.lm2#L24921)
 
@@ -504,6 +554,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_3d86e28379dbba51).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_border_bottom_width](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L171)
+
 - [`document\css\css_computed_border_collapse`](../../docs/core_catalog/bindings/document.lm2#L25749)
 
   **Call shape [`css_computed_border_collapse`](../../docs/core_catalog/bindings/document.lm2#L25749):**
@@ -517,6 +569,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:265](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L265)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_f1ab169b2c491612).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_border_collapse](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L265)
 
 - [`document\css\css_computed_border_left_color`](../../docs/core_catalog/bindings/document.lm2#L24814)
 
@@ -532,6 +586,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_bd9814eeea6c655a).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_border_left_color](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L223)
+
 - [`document\css\css_computed_border_left_style`](../../docs/core_catalog/bindings/document.lm2#L25754)
 
   **Call shape [`css_computed_border_left_style`](../../docs/core_catalog/bindings/document.lm2#L25754):**
@@ -545,6 +601,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:452](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L452)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_7c4b48a30bf906b8).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_border_left_style](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L452)
 
 - [`document\css\css_computed_border_left_width`](../../docs/core_catalog/bindings/document.lm2#L24928)
 
@@ -560,6 +618,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_7686248e1008f84b).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_border_left_width](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L175)
+
 - [`document\css\css_computed_border_right_color`](../../docs/core_catalog/bindings/document.lm2#L24820)
 
   **Call shape [`css_computed_border_right_color`](../../docs/core_catalog/bindings/document.lm2#L24820):**
@@ -573,6 +633,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:215](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L215)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_3de720b500d46295).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_border_right_color](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L215)
 
 - [`document\css\css_computed_border_right_style`](../../docs/core_catalog/bindings/document.lm2#L25759)
 
@@ -588,6 +650,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_e5a624529e0d35da).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_border_right_style](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L446)
+
 - [`document\css\css_computed_border_right_width`](../../docs/core_catalog/bindings/document.lm2#L24935)
 
   **Call shape [`css_computed_border_right_width`](../../docs/core_catalog/bindings/document.lm2#L24935):**
@@ -601,6 +665,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:167](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L167)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_87179eb7351cd6b1).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_border_right_width](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L167)
 
 - [`document\css\css_computed_border_spacing`](../../docs/core_catalog/bindings/document.lm2#L25181)
 
@@ -616,6 +682,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_8614575738748f5b).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_border_spacing](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L126)
+
 - [`document\css\css_computed_border_top_color`](../../docs/core_catalog/bindings/document.lm2#L24826)
 
   **Call shape [`css_computed_border_top_color`](../../docs/core_catalog/bindings/document.lm2#L24826):**
@@ -629,6 +697,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:211](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L211)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_907c27bafcd5e22a).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_border_top_color](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L211)
 
 - [`document\css\css_computed_border_top_style`](../../docs/core_catalog/bindings/document.lm2#L25764)
 
@@ -644,6 +714,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_fb978c63ada390a3).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_border_top_style](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L443)
+
 - [`document\css\css_computed_border_top_width`](../../docs/core_catalog/bindings/document.lm2#L24942)
 
   **Call shape [`css_computed_border_top_width`](../../docs/core_catalog/bindings/document.lm2#L24942):**
@@ -657,6 +729,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:163](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L163)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_d9c0a2fd9a8f56e2).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_border_top_width](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L163)
 
 - [`document\css\css_computed_bottom`](../../docs/core_catalog/bindings/document.lm2#L24949)
 
@@ -672,6 +746,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_4b8122c60dbd7531).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_bottom](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L203)
+
 - [`document\css\css_computed_box_sizing`](../../docs/core_catalog/bindings/document.lm2#L25769)
 
   **Call shape [`css_computed_box_sizing`](../../docs/core_catalog/bindings/document.lm2#L25769):**
@@ -685,6 +761,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:227](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L227)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_3ba6ba5a12f344b9).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_box_sizing](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L227)
 
 - [`document\css\css_computed_clear`](../../docs/core_catalog/bindings/document.lm2#L25794)
 
@@ -700,6 +778,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_bcdcad5b71b006f5).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_clear](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L330)
+
 - [`document\css\css_computed_column_count`](../../docs/core_catalog/bindings/document.lm2#L25193)
 
   **Call shape [`css_computed_column_count`](../../docs/core_catalog/bindings/document.lm2#L25193):**
@@ -713,6 +793,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:394](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L394)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_555951df40efa7cf).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_column_count](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L394)
 
 - [`document\css\css_computed_column_fill`](../../docs/core_catalog/bindings/document.lm2#L25799)
 
@@ -728,6 +810,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_7925b92ceb40ab97).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_column_fill](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L398)
+
 - [`document\css\css_computed_column_gap`](../../docs/core_catalog/bindings/document.lm2#L24956)
 
   **Call shape [`css_computed_column_gap`](../../docs/core_catalog/bindings/document.lm2#L24956):**
@@ -741,6 +825,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:401](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L401)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_39044cf8c064c97d).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_column_gap](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L401)
 
 - [`document\css\css_computed_column_rule_color`](../../docs/core_catalog/bindings/document.lm2#L24838)
 
@@ -756,6 +842,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_37b6a1339cb0672d).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_column_rule_color](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L405)
+
 - [`document\css\css_computed_column_rule_style`](../../docs/core_catalog/bindings/document.lm2#L25804)
 
   **Call shape [`css_computed_column_rule_style`](../../docs/core_catalog/bindings/document.lm2#L25804):**
@@ -769,6 +857,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:409](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L409)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_cf069582bf9726bf).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_column_rule_style](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L409)
 
 - [`document\css\css_computed_column_rule_width`](../../docs/core_catalog/bindings/document.lm2#L24963)
 
@@ -784,6 +874,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_51bbe120cad17832).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_column_rule_width](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L412)
+
 - [`document\css\css_computed_column_span`](../../docs/core_catalog/bindings/document.lm2#L25809)
 
   **Call shape [`css_computed_column_span`](../../docs/core_catalog/bindings/document.lm2#L25809):**
@@ -797,6 +889,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:416](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L416)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_929e9fa2233bf63e).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_column_span](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L416)
 
 - [`document\css\css_computed_column_width`](../../docs/core_catalog/bindings/document.lm2#L24970)
 
@@ -812,6 +906,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_bd4f832aa4197d4c).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_column_width](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L419)
+
 - [`document\css\css_computed_display`](../../docs/core_catalog/bindings/document.lm2#L24734)
 
   **Call shape [`css_computed_display`](../../docs/core_catalog/bindings/document.lm2#L24734):**
@@ -825,6 +921,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:427](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L427)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_f2e12e301a92e3fd).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_display](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L427)
 
 - [`document\css\css_computed_display_static`](../../docs/core_catalog/bindings/document.lm2#L25819)
 
@@ -840,6 +938,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_2d28df76be62e36d).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_display_static](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L430)
+
 - [`document\css\css_computed_flex_basis`](../../docs/core_catalog/bindings/document.lm2#L24977)
 
   **Call shape [`css_computed_flex_basis`](../../docs/core_catalog/bindings/document.lm2#L24977):**
@@ -853,6 +953,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:505](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L505)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_0a51c432d9732be4).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_flex_basis](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L505)
 
 - [`document\css\css_computed_flex_direction`](../../docs/core_catalog/bindings/document.lm2#L25829)
 
@@ -868,6 +970,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_ec9c11a060b2f9f7).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_flex_direction](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L510)
+
 - [`document\css\css_computed_flex_grow`](../../docs/core_catalog/bindings/document.lm2#L24879)
 
   **Call shape [`css_computed_flex_grow`](../../docs/core_catalog/bindings/document.lm2#L24879):**
@@ -881,6 +985,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:513](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L513)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_6b451636e7a028d7).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_flex_grow](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L513)
 
 - [`document\css\css_computed_flex_shrink`](../../docs/core_catalog/bindings/document.lm2#L24885)
 
@@ -896,6 +1002,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_d88d157253acfde2).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_flex_shrink](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L517)
+
 - [`document\css\css_computed_flex_wrap`](../../docs/core_catalog/bindings/document.lm2#L25834)
 
   **Call shape [`css_computed_flex_wrap`](../../docs/core_catalog/bindings/document.lm2#L25834):**
@@ -909,6 +1017,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:521](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L521)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_180e044cf9db5661).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_flex_wrap](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L521)
 
 - [`document\css\css_computed_float`](../../docs/core_catalog/bindings/document.lm2#L25839)
 
@@ -924,6 +1034,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_2f2045241c1ad7c0).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_float](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L310)
+
 - [`document\css\css_computed_height`](../../docs/core_catalog/bindings/document.lm2#L24991)
 
   **Call shape [`css_computed_height`](../../docs/core_catalog/bindings/document.lm2#L24991):**
@@ -937,6 +1049,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:230](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L230)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_2d601333ca5cdb21).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_height](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L230)
 
 - [`document\css\css_computed_justify_content`](../../docs/core_catalog/bindings/document.lm2#L25859)
 
@@ -952,6 +1066,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_b34dc0eb3875bba6).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_justify_content](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L524)
+
 - [`document\css\css_computed_left`](../../docs/core_catalog/bindings/document.lm2#L24998)
 
   **Call shape [`css_computed_left`](../../docs/core_catalog/bindings/document.lm2#L24998):**
@@ -965,6 +1081,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:207](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L207)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_0e15381201183947).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_left](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L207)
 
 - [`document\css\css_computed_line_height`](../../docs/core_catalog/bindings/document.lm2#L25014)
 
@@ -980,6 +1098,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_d4c1d50bbda43084).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_line_height](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L234)
+
 - [`document\css\css_computed_list_style_position`](../../docs/core_catalog/bindings/document.lm2#L25864)
 
   **Call shape [`css_computed_list_style_position`](../../docs/core_catalog/bindings/document.lm2#L25864):**
@@ -993,6 +1113,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:473](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L473)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_3feeb693ea11d685).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_list_style_position](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L473)
 
 - [`document\css\css_computed_margin_bottom`](../../docs/core_catalog/bindings/document.lm2#L25021)
 
@@ -1008,6 +1130,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_d850f76876251c6f).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_margin_bottom](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L254)
+
 - [`document\css\css_computed_margin_left`](../../docs/core_catalog/bindings/document.lm2#L25028)
 
   **Call shape [`css_computed_margin_left`](../../docs/core_catalog/bindings/document.lm2#L25028):**
@@ -1021,6 +1145,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:258](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L258)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_11bf1fa480f71350).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_margin_left](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L258)
 
 - [`document\css\css_computed_margin_right`](../../docs/core_catalog/bindings/document.lm2#L25035)
 
@@ -1036,6 +1162,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_427ee470c36d7a2b).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_margin_right](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L250)
+
 - [`document\css\css_computed_margin_top`](../../docs/core_catalog/bindings/document.lm2#L25042)
 
   **Call shape [`css_computed_margin_top`](../../docs/core_catalog/bindings/document.lm2#L25042):**
@@ -1049,6 +1177,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:246](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L246)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_d80a55932e4195f6).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_margin_top](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L246)
 
 - [`document\css\css_computed_max_height`](../../docs/core_catalog/bindings/document.lm2#L25049)
 
@@ -1064,6 +1194,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_251e5b2d31c3aa2d).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_max_height](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L274)
+
 - [`document\css\css_computed_max_width`](../../docs/core_catalog/bindings/document.lm2#L25056)
 
   **Call shape [`css_computed_max_width`](../../docs/core_catalog/bindings/document.lm2#L25056):**
@@ -1077,6 +1209,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:278](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L278)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_21467ef9da445572).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_max_width](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L278)
 
 - [`document\css\css_computed_min_height`](../../docs/core_catalog/bindings/document.lm2#L25063)
 
@@ -1092,6 +1226,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_86b67ba2c7176de2).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_min_height](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L319)
+
 - [`document\css\css_computed_min_width`](../../docs/core_catalog/bindings/document.lm2#L25070)
 
   **Call shape [`css_computed_min_width`](../../docs/core_catalog/bindings/document.lm2#L25070):**
@@ -1105,6 +1241,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:323](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L323)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_56d680a3572bfb45).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_min_width](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L323)
 
 - [`document\css\css_computed_order`](../../docs/core_catalog/bindings/document.lm2#L25204)
 
@@ -1120,6 +1258,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_2149a281cbf7803f).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_order](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L527)
+
 - [`document\css\css_computed_outline_width`](../../docs/core_catalog/bindings/document.lm2#L25077)
 
   **Call shape [`css_computed_outline_width`](../../docs/core_catalog/bindings/document.lm2#L25077):**
@@ -1133,6 +1273,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:122](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L122)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_51fa364151477df3).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_outline_width](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L122)
 
 - [`document\css\css_computed_overflow_x`](../../docs/core_catalog/bindings/document.lm2#L25879)
 
@@ -1148,6 +1290,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_14a1395eb7095fc1).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_overflow_x](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L349)
+
 - [`document\css\css_computed_overflow_y`](../../docs/core_catalog/bindings/document.lm2#L25884)
 
   **Call shape [`css_computed_overflow_y`](../../docs/core_catalog/bindings/document.lm2#L25884):**
@@ -1161,6 +1305,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:352](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L352)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_4d00ac3da1001fdf).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_overflow_y](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L352)
 
 - [`document\css\css_computed_padding_bottom`](../../docs/core_catalog/bindings/document.lm2#L25084)
 
@@ -1176,6 +1322,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_ea28883186608fb6).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_padding_bottom](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L341)
+
 - [`document\css\css_computed_padding_left`](../../docs/core_catalog/bindings/document.lm2#L25091)
 
   **Call shape [`css_computed_padding_left`](../../docs/core_catalog/bindings/document.lm2#L25091):**
@@ -1189,6 +1337,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:345](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L345)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_157eff0bf3c8a666).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_padding_left](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L345)
 
 - [`document\css\css_computed_padding_right`](../../docs/core_catalog/bindings/document.lm2#L25098)
 
@@ -1204,6 +1354,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_a47d359787ba5b78).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_padding_right](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L337)
+
 - [`document\css\css_computed_padding_top`](../../docs/core_catalog/bindings/document.lm2#L25105)
 
   **Call shape [`css_computed_padding_top`](../../docs/core_catalog/bindings/document.lm2#L25105):**
@@ -1217,6 +1369,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:333](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L333)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_5b0c98a5cfe15718).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_padding_top](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L333)
 
 - [`document\css\css_computed_position`](../../docs/core_catalog/bindings/document.lm2#L25904)
 
@@ -1232,6 +1386,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_3608aea2c7af298e).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_position](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L355)
+
 - [`document\css\css_computed_right`](../../docs/core_catalog/bindings/document.lm2#L25112)
 
   **Call shape [`css_computed_right`](../../docs/core_catalog/bindings/document.lm2#L25112):**
@@ -1245,6 +1401,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:199](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L199)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_0d0092a1c6adbca3).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_right](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L199)
 
 - [`document\css\css_computed_text_align`](../../docs/core_catalog/bindings/document.lm2#L25914)
 
@@ -1260,6 +1418,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_89fa87ae5ebce5b1).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_text_align](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L476)
+
 - [`document\css\css_computed_top`](../../docs/core_catalog/bindings/document.lm2#L25133)
 
   **Call shape [`css_computed_top`](../../docs/core_catalog/bindings/document.lm2#L25133):**
@@ -1273,6 +1433,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:195](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L195)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_853c7b6b9ea19a1f).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_top](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L195)
 
 - [`document\css\css_computed_vertical_align`](../../docs/core_catalog/bindings/document.lm2#L25140)
 
@@ -1288,6 +1450,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_cc009cefda557394).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_vertical_align](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L155)
+
 - [`document\css\css_computed_width`](../../docs/core_catalog/bindings/document.lm2#L25147)
 
   **Call shape [`css_computed_width`](../../docs/core_catalog/bindings/document.lm2#L25147):**
@@ -1301,6 +1465,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:304](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L304)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_596a5dc5062839e0).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_width](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L304)
 
 - [`document\css\css_computed_width_px`](../../docs/core_catalog/bindings/document.lm2#L24790)
 
@@ -1319,6 +1485,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:282](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L282) · [computed.h:298](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L298)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_e0caeb8b00940f70).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_width_px](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L298)
 
 ### Backgrounds, borders and visibility
 
@@ -1341,6 +1509,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_ff8701bf1d5f9499).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_background_attachment](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L262)
+
 - [`document\css\css_computed_background_color`](../../docs/core_catalog/bindings/document.lm2#L24802)
 
   **Call shape [`css_computed_background_color`](../../docs/core_catalog/bindings/document.lm2#L24802):**
@@ -1354,6 +1524,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:238](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L238)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_5f8197c9547d4fe0).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_background_color](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L238)
 
 - [`document\css\css_computed_background_image`](../../docs/core_catalog/bindings/document.lm2#L25279)
 
@@ -1369,6 +1541,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_1d46a1f8f2615577).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_background_image](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L179)
+
 - [`document\css\css_computed_background_repeat`](../../docs/core_catalog/bindings/document.lm2#L25739)
 
   **Call shape [`css_computed_background_repeat`](../../docs/core_catalog/bindings/document.lm2#L25739):**
@@ -1382,6 +1556,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:327](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L327)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_6f14260b77dd80e3).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_background_repeat](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L327)
 
 - [`document\css\css_computed_color`](../../docs/core_catalog/bindings/document.lm2#L24832)
 
@@ -1397,6 +1573,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_077db7f2875e6d82).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_color](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L183)
+
 - [`document\css\css_computed_fill_opacity`](../../docs/core_catalog/bindings/document.lm2#L24868)
 
   **Call shape [`css_computed_fill_opacity`](../../docs/core_catalog/bindings/document.lm2#L24868):**
@@ -1410,6 +1588,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:362](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L362)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_706627dc2811a6e4).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_fill_opacity](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L362)
 
 - [`document\css\css_computed_opacity`](../../docs/core_catalog/bindings/document.lm2#L24896)
 
@@ -1425,6 +1605,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_73b45efb3af53c48).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_opacity](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L358)
+
 - [`document\css\css_computed_outline_color`](../../docs/core_catalog/bindings/document.lm2#L24844)
 
   **Call shape [`css_computed_outline_color`](../../docs/core_catalog/bindings/document.lm2#L24844):**
@@ -1438,6 +1620,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:119](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L119)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_03bd466568cbad08).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_outline_color](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L119)
 
 - [`document\css\css_computed_outline_style`](../../docs/core_catalog/bindings/document.lm2#L25874)
 
@@ -1453,6 +1637,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_f4337afff33c482a).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_outline_style](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L461)
+
 - [`document\css\css_computed_stroke_opacity`](../../docs/core_catalog/bindings/document.lm2#L24907)
 
   **Call shape [`css_computed_stroke_opacity`](../../docs/core_catalog/bindings/document.lm2#L24907):**
@@ -1466,6 +1652,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:366](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L366)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_132ec53bd8cd6762).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_stroke_opacity](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L366)
 
 - [`document\css\css_computed_visibility`](../../docs/core_catalog/bindings/document.lm2#L25934)
 
@@ -1481,6 +1669,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_98aec801991de0e3).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_visibility](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L470)
+
 - [`document\css\css_computed_z_index`](../../docs/core_catalog/bindings/document.lm2#L25237)
 
   **Call shape [`css_computed_z_index`](../../docs/core_catalog/bindings/document.lm2#L25237):**
@@ -1494,6 +1684,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:242](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L242)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_baf343d3301bd45c).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_z_index](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L242)
 
 ### Fonts and text
 
@@ -1518,6 +1710,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_8fbe70a866e2a503).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_font_family](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L439)
+
 - [`document\css\css_computed_font_size`](../../docs/core_catalog/bindings/document.lm2#L24984)
 
   **Call shape [`css_computed_font_size`](../../docs/core_catalog/bindings/document.lm2#L24984):**
@@ -1531,6 +1725,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:159](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L159)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_e0ecc82770deb999).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_font_size](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L159)
 
 - [`document\css\css_computed_font_style`](../../docs/core_catalog/bindings/document.lm2#L25844)
 
@@ -1546,6 +1742,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_d5f03bac5f2ed943).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_font_style](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L316)
+
 - [`document\css\css_computed_font_variant`](../../docs/core_catalog/bindings/document.lm2#L25849)
 
   **Call shape [`css_computed_font_variant`](../../docs/core_catalog/bindings/document.lm2#L25849):**
@@ -1560,6 +1758,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_ed42d0741c6d2334).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_font_variant](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L433)
+
 - [`document\css\css_computed_font_weight`](../../docs/core_catalog/bindings/document.lm2#L25854)
 
   **Call shape [`css_computed_font_weight`](../../docs/core_catalog/bindings/document.lm2#L25854):**
@@ -1573,6 +1773,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:455](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L455)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_cfd99f8008d17782).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_font_weight](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L455)
 
 - [`document\css\css_computed_letter_spacing`](../../docs/core_catalog/bindings/document.lm2#L25007)
 
@@ -1590,6 +1792,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_978188605ba42988).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_letter_spacing](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L115)
+
 - [`document\css\css_computed_text_decoration`](../../docs/core_catalog/bindings/document.lm2#L25919)
 
   **Call shape [`css_computed_text_decoration`](../../docs/core_catalog/bindings/document.lm2#L25919):**
@@ -1603,6 +1807,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:436](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L436)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_8b6397b6cfb44710).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_text_decoration](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L436)
 
 - [`document\css\css_computed_text_indent`](../../docs/core_catalog/bindings/document.lm2#L25126)
 
@@ -1618,6 +1824,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_16ed1c995a3faf6f).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_text_indent](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L373)
+
 - [`document\css\css_computed_text_transform`](../../docs/core_catalog/bindings/document.lm2#L25924)
 
   **Call shape [`css_computed_text_transform`](../../docs/core_catalog/bindings/document.lm2#L25924):**
@@ -1631,6 +1839,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:370](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L370)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_5b10913bf6b5f5a0).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_text_transform](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L370)
 
 - [`document\css\css_computed_white_space`](../../docs/core_catalog/bindings/document.lm2#L25939)
 
@@ -1646,6 +1856,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_bc15e74a25dbe04c).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_white_space](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L377)
+
 - [`document\css\css_computed_word_spacing`](../../docs/core_catalog/bindings/document.lm2#L25154)
 
   **Call shape [`css_computed_word_spacing`](../../docs/core_catalog/bindings/document.lm2#L25154):**
@@ -1660,6 +1872,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_45aac5a3de0e3522).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_word_spacing](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L131)
+
 - [`document\css\css_computed_writing_mode`](../../docs/core_catalog/bindings/document.lm2#L25944)
 
   **Call shape [`css_computed_writing_mode`](../../docs/core_catalog/bindings/document.lm2#L25944):**
@@ -1673,6 +1887,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:313](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L313)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_2075d58ced58983f).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_writing_mode](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L313)
 
 - [`document\css\css_select_font_faces`](../../docs/core_catalog/bindings/document.lm2#L25441)
 
@@ -1692,6 +1908,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_4d55caf1b0213847).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_select_font_faces](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L228)
+
 - [`document\css\css_select_font_faces_results_destroy`](../../docs/core_catalog/bindings/document.lm2#L26022)
 
   Destroy a font-face result set
@@ -1709,6 +1927,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [select.c:1670](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L1670) · [select.h:233](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L233)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_a40eaf1db7860b35).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_select_font_faces_results_destroy](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L233)
 
 ### Selection, composition and other properties
 
@@ -1733,6 +1953,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_939a37f458ac393b).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_break_after](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L385)
+
 - [`document\css\css_computed_break_before`](../../docs/core_catalog/bindings/document.lm2#L25779)
 
   **Call shape [`css_computed_break_before`](../../docs/core_catalog/bindings/document.lm2#L25779):**
@@ -1746,6 +1968,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:388](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L388)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_e3a8cdddc8394cea).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_break_before](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L388)
 
 - [`document\css\css_computed_break_inside`](../../docs/core_catalog/bindings/document.lm2#L25784)
 
@@ -1761,6 +1985,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_b7198fe807ac25b6).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_break_inside](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L391)
+
 - [`document\css\css_computed_caption_side`](../../docs/core_catalog/bindings/document.lm2#L25789)
 
   **Call shape [`css_computed_caption_side`](../../docs/core_catalog/bindings/document.lm2#L25789):**
@@ -1774,6 +2000,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:268](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L268)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_2626f68cec4561a0).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_caption_side](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L268)
 
 - [`document\css\css_computed_clip`](../../docs/core_catalog/bindings/document.lm2#L24856)
 
@@ -1789,6 +2017,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_45910c35c48ad55a).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_clip](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L147)
+
 - [`document\css\css_computed_content`](../../docs/core_catalog/bindings/document.lm2#L25249)
 
   **Call shape [`css_computed_content`](../../docs/core_catalog/bindings/document.lm2#L25249):**
@@ -1802,6 +2032,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:151](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L151)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_a11fe91bde69df2b).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_content](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L151)
 
 - [`document\css\css_computed_counter_increment`](../../docs/core_catalog/bindings/document.lm2#L25261)
 
@@ -1817,6 +2049,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_3949bd2169abdc6a).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_counter_increment](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L135)
+
 - [`document\css\css_computed_counter_reset`](../../docs/core_catalog/bindings/document.lm2#L25267)
 
   **Call shape [`css_computed_counter_reset`](../../docs/core_catalog/bindings/document.lm2#L25267):**
@@ -1830,6 +2064,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:139](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L139)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_e473c445e6b32615).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_counter_reset](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L139)
 
 - [`document\css\css_computed_cursor`](../../docs/core_catalog/bindings/document.lm2#L25319)
 
@@ -1845,6 +2081,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_1555b9cfa5e0d0bc).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_cursor](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L143)
+
 - [`document\css\css_computed_direction`](../../docs/core_catalog/bindings/document.lm2#L25814)
 
   **Call shape [`css_computed_direction`](../../docs/core_catalog/bindings/document.lm2#L25814):**
@@ -1859,6 +2097,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_f0c2dc39f3745dc3).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_direction](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L271)
+
 - [`document\css\css_computed_empty_cells`](../../docs/core_catalog/bindings/document.lm2#L25824)
 
   **Call shape [`css_computed_empty_cells`](../../docs/core_catalog/bindings/document.lm2#L25824):**
@@ -1872,6 +2112,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:307](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L307)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_b4efa8165fab9328).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_empty_cells](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L307)
 
 - [`document\css\css_computed_format_list_style`](../../docs/core_catalog/bindings/document.lm2#L24722)
 
@@ -1891,6 +2133,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_e25444f6455746ef).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_format_list_style](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L104)
+
 - [`document\css\css_computed_list_style_image`](../../docs/core_catalog/bindings/document.lm2#L25285)
 
   **Call shape [`css_computed_list_style_image`](../../docs/core_catalog/bindings/document.lm2#L25285):**
@@ -1904,6 +2148,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:187](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L187)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_7b19aecef074f4ec).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_list_style_image](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L187)
 
 - [`document\css\css_computed_list_style_type`](../../docs/core_catalog/bindings/document.lm2#L25869)
 
@@ -1919,6 +2165,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_5acda1e1e09c6338).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_list_style_type](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L458)
+
 - [`document\css\css_computed_orphans`](../../docs/core_catalog/bindings/document.lm2#L25215)
 
   **Call shape [`css_computed_orphans`](../../docs/core_catalog/bindings/document.lm2#L25215):**
@@ -1932,6 +2180,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:488](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L488)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_d524ffb05f9a8af6).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_orphans](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L488)
 
 - [`document\css\css_computed_page_break_after`](../../docs/core_catalog/bindings/document.lm2#L25889)
 
@@ -1947,6 +2197,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_e373f21ebf9cd16c).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_page_break_after](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L479)
+
 - [`document\css\css_computed_page_break_before`](../../docs/core_catalog/bindings/document.lm2#L25894)
 
   **Call shape [`css_computed_page_break_before`](../../docs/core_catalog/bindings/document.lm2#L25894):**
@@ -1960,6 +2212,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:482](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L482)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_daecb92acb9cc04b).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_page_break_before](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L482)
 
 - [`document\css\css_computed_page_break_inside`](../../docs/core_catalog/bindings/document.lm2#L25899)
 
@@ -1975,6 +2229,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_85d1ac9ba3169d73).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_page_break_inside](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L485)
+
 - [`document\css\css_computed_quotes`](../../docs/core_catalog/bindings/document.lm2#L25308)
 
   **Call shape [`css_computed_quotes`](../../docs/core_catalog/bindings/document.lm2#L25308):**
@@ -1989,6 +2245,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_168e069844c55cc9).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_quotes](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L191)
+
 - [`document\css\css_computed_row_gap`](../../docs/core_catalog/bindings/document.lm2#L25119)
 
   **Call shape [`css_computed_row_gap`](../../docs/core_catalog/bindings/document.lm2#L25119):**
@@ -2002,6 +2260,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:423](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L423)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_77daa26727cc4206).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_row_gap](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L423)
 
 - [`document\css\css_computed_style_compose`](../../docs/core_catalog/bindings/document.lm2#L24701)
 
@@ -2021,6 +2281,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_3ea89517dc21e917).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_style_compose](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L82)
+
 - [`document\css\css_computed_style_destroy`](../../docs/core_catalog/bindings/document.lm2#L25998)
 
   Destroy a computed style
@@ -2039,6 +2301,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_e1188fc0ff751cdc).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_style_destroy](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L80)
+
 - [`document\css\css_computed_table_layout`](../../docs/core_catalog/bindings/document.lm2#L25909)
 
   **Call shape [`css_computed_table_layout`](../../docs/core_catalog/bindings/document.lm2#L25909):**
@@ -2052,6 +2316,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:464](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L464)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_441e9ecffe40cfe9).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_table_layout](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L464)
 
 - [`document\css\css_computed_unicode_bidi`](../../docs/core_catalog/bindings/document.lm2#L25929)
 
@@ -2067,6 +2333,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_cccaefa3af2bbf9c).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_unicode_bidi](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L467)
+
 - [`document\css\css_computed_widows`](../../docs/core_catalog/bindings/document.lm2#L25226)
 
   **Call shape [`css_computed_widows`](../../docs/core_catalog/bindings/document.lm2#L25226):**
@@ -2080,6 +2348,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [computed.h:492](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L492)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_637bcd8095608069).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_widows](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L492)
 
 - [`document\css\css_libcss_node_data_handler`](../../docs/core_catalog/bindings/document.lm2#L25563)
 
@@ -2099,6 +2369,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_1a90a59527bc0641).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_libcss_node_data_handler](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L198)
+
 - [`document\css\css_select_ctx_create`](../../docs/core_catalog/bindings/document.lm2#L26079)
 
   Create a selection context
@@ -2116,6 +2388,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [select.c:234](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L234) · [select.h:202](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L202)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_515eca50da17d0ac).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_select_ctx_create](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L202)
 
 - [`document\css\css_select_ctx_destroy`](../../docs/core_catalog/bindings/document.lm2#L26010)
 
@@ -2135,6 +2409,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_162b0915aa5af4bf).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_select_ctx_destroy](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L203)
+
 - [`document\css\css_select_default_style`](../../docs/core_catalog/bindings/document.lm2#L25511)
 
   Get a default style, e.g. for an implied element's anonymous box
@@ -2153,6 +2429,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_df18c02f84a02de1).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_select_default_style](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L218)
+
 - [`document\css\css_select_results_destroy`](../../docs/core_catalog/bindings/document.lm2#L26034)
 
   Destroy a selection result set
@@ -2170,6 +2448,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [select.c:1534](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L1534) · [select.h:226](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L226)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_8d24c22db59b6570).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_select_results_destroy](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L226)
 
 - [`document\css\css_select_style`](../../docs/core_catalog/bindings/document.lm2#L25421)
 
@@ -2197,6 +2477,8 @@ After style selection, computed accessors read resolved properties: sizing, layo
   Source: [select.c:1233](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L1233) · [select.h:221](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L221)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_0675c075dbb701ff).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_select_style](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L221)
 
 <a id="purpose-properties"></a>
 ## Properties and values
@@ -2229,6 +2511,8 @@ A font face describes a font family and its available sources. Unit conversions 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_fd7a9b136d1567cb).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
+
 - [`document\css\css_font_face_font_style`](../../docs/core_catalog/bindings/document.lm2#L25956)
 
   Get the style of font for a font-face.
@@ -2247,6 +2531,8 @@ A font face describes a font family and its available sources. Unit conversions 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_724490157bf9407c).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
+
 - [`document\css\css_font_face_font_weight`](../../docs/core_catalog/bindings/document.lm2#L25963)
 
   Get the weight of font for a font-face.
@@ -2264,6 +2550,8 @@ A font face describes a font family and its available sources. Unit conversions 
   Source: [font_face.c:133](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L133) · [font_face.h:73](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L73)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_da5eb3a56742f09f).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
 - [`document\css\css_font_face_get_font_family`](../../docs/core_catalog/bindings/document.lm2#L25333)
 
@@ -2284,6 +2572,8 @@ A font face describes a font family and its available sources. Unit conversions 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_1371fe5a009f8cf8).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
+
 - [`document\css\css_font_face_get_src`](../../docs/core_catalog/bindings/document.lm2#L25377)
 
   Get a specific src location from a font-face
@@ -2303,6 +2593,8 @@ A font face describes a font family and its available sources. Unit conversions 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_fc871ceb124df683).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
+
 - [`document\css\css_font_face_src_format`](../../docs/core_catalog/bindings/document.lm2#L25975)
 
   Get the format of font for a font-face src.
@@ -2320,6 +2612,8 @@ A font face describes a font family and its available sources. Unit conversions 
   Source: [font_face.c:217](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L217) · [font_face.h:70](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L70)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_3972ad1227ba508b).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
 - [`document\css\css_font_face_src_get_location`](../../docs/core_catalog/bindings/document.lm2#L25361)
 
@@ -2340,6 +2634,8 @@ A font face describes a font family and its available sources. Unit conversions 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_a9810ee4e1dd79d5).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
+
 - [`document\css\css_font_face_src_location_type`](../../docs/core_catalog/bindings/document.lm2#L25986)
 
   Get the location type for a font-face src.
@@ -2357,6 +2653,8 @@ A font face describes a font family and its available sources. Unit conversions 
   Source: [font_face.c:205](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L205) · [font_face.h:68](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L68)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_b31beab700c08902).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
 - [`document\css\css_unit_css2device_px`](../../docs/core_catalog/bindings/document.lm2#L24347)
 
@@ -2376,6 +2674,8 @@ A font face describes a font family and its available sources. Unit conversions 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_d0b443b616874540).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
+
 - [`document\css\css_unit_device2css_px`](../../docs/core_catalog/bindings/document.lm2#L24360)
 
   Convert device pixels to css pixels.
@@ -2393,6 +2693,8 @@ A font face describes a font family and its available sources. Unit conversions 
   Source: [unit.h:92](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/unit.h#L92) · [unit.h:99](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/unit.h#L99)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_c3a1d57d79f9b47b).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
 - [`document\css\css_unit_font_size_len2pt`](../../docs/core_catalog/bindings/document.lm2#L24752)
 
@@ -2412,6 +2714,8 @@ A font face describes a font family and its available sources. Unit conversions 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_f95ceeafdd355ee3).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
+
 - [`document\css\css_unit_len2css_px`](../../docs/core_catalog/bindings/document.lm2#L24762)
 
   Convert a length to CSS pixels.
@@ -2430,6 +2734,8 @@ A font face describes a font family and its available sources. Unit conversions 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_e74ac8ef874528e5).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
+
 - [`document\css\css_unit_len2device_px`](../../docs/core_catalog/bindings/document.lm2#L24772)
 
   Convert a length to device pixels.
@@ -2447,6 +2753,8 @@ A font face describes a font family and its available sources. Unit conversions 
   Source: [unit.c:357](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/unit.c#L357) · [unit.h:136](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/unit.h#L136)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_56f39ee9b76e6ffc).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
 <a id="purpose-resources"></a>
 ## Contexts and resources
@@ -2471,6 +2779,8 @@ libcss numbers use fixed-point representation. Integer or float conversion creat
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_315cb96c839b6e83).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
+
 - [`document\css\css_divide_fixed`](../../docs/core_catalog/bindings/document.lm2#L24377)
 
   **Call shape [`css_divide_fixed`](../../docs/core_catalog/bindings/document.lm2#L24377):**
@@ -2484,6 +2794,8 @@ libcss numbers use fixed-point representation. Integer or float conversion creat
   Source: [fpmath.h:55](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/fpmath.h#L55)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_baa366239306685c).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
 - [`document\css\css_error_to_string`](../../docs/core_catalog/bindings/document.lm2#L24541)
 
@@ -2503,6 +2815,8 @@ libcss numbers use fixed-point representation. Integer or float conversion creat
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_2565fef9f27072d1).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
+
 - [`document\css\css_float_to_fixed`](../../docs/core_catalog/bindings/document.lm2#L24469)
 
   **Call shape [`css_float_to_fixed`](../../docs/core_catalog/bindings/document.lm2#L24469):**
@@ -2516,6 +2830,8 @@ libcss numbers use fixed-point representation. Integer or float conversion creat
   Source: [fpmath.h:94](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/fpmath.h#L94)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_eb8f485296e358af).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
 - [`document\css\css_int_to_fixed`](../../docs/core_catalog/bindings/document.lm2#L24479)
 
@@ -2531,6 +2847,8 @@ libcss numbers use fixed-point representation. Integer or float conversion creat
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_d727ee68b3b0352c).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
+
 - [`document\css\css_multiply_fixed`](../../docs/core_catalog/bindings/document.lm2#L24383)
 
   **Call shape [`css_multiply_fixed`](../../docs/core_catalog/bindings/document.lm2#L24383):**
@@ -2544,6 +2862,8 @@ libcss numbers use fixed-point representation. Integer or float conversion creat
   Source: [fpmath.h:68](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/fpmath.h#L68)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_e27868817aafe0c4).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
 - [`document\css\css_round_fixed`](../../docs/core_catalog/bindings/document.lm2#L24563)
 
@@ -2563,6 +2883,8 @@ libcss numbers use fixed-point representation. Integer or float conversion creat
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_a6202453d30e45bb).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
+
 - [`document\css\css_subtract_fixed`](../../docs/core_catalog/bindings/document.lm2#L24389)
 
   **Call shape [`css_subtract_fixed`](../../docs/core_catalog/bindings/document.lm2#L24389):**
@@ -2576,6 +2898,8 @@ libcss numbers use fixed-point representation. Integer or float conversion creat
   Source: [fpmath.h:42](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/fpmath.h#L42)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.md#method-capi_85192469cad7a517).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
 <a id="example-capi_d727ee68b3b0352c"></a>
 ### Call template: `document\css\css_int_to_fixed`

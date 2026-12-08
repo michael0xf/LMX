@@ -49,6 +49,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_microtar.md#method-capi_11a12f4594220cea).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Tar (computing)](https://en.wikipedia.org/wiki/Tar_%28computing%29) · [Repository: microtar: mtar_find](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L71)
+
 - [`archive\mtar_next`](../../docs/core_catalog/bindings/archive.lm2#L8339)
 
   **Call shape [`mtar_next`](../../docs/core_catalog/bindings/archive.lm2#L8339):**
@@ -62,6 +64,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
   Source: [microtar.h:70](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L70)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_microtar.md#method-capi_d1ae9b003cb45e02).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Tar (computing)](https://en.wikipedia.org/wiki/Tar_%28computing%29) · [Repository: microtar: mtar_next](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L70)
 
 - [`archive\mtar_read_data`](../../docs/core_catalog/bindings/archive.lm2#L8263)
 
@@ -77,6 +81,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_microtar.md#method-capi_423c7d59fa1ed388).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Tar (computing)](https://en.wikipedia.org/wiki/Tar_%28computing%29) · [Repository: microtar: mtar_read_data](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L73)
+
 - [`archive\mtar_read_header`](../../docs/core_catalog/bindings/archive.lm2#L8287)
 
   **Call shape [`mtar_read_header`](../../docs/core_catalog/bindings/archive.lm2#L8287):**
@@ -90,6 +96,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
   Source: [microtar.h:72](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L72)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_microtar.md#method-capi_77ed8f2eca2347c3).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Tar (computing)](https://en.wikipedia.org/wiki/Tar_%28computing%29) · [Repository: microtar: mtar_read_header](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L72)
 
 - [`archive\mtar_write_data`](../../docs/core_catalog/bindings/archive.lm2#L8249)
 
@@ -105,6 +113,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_microtar.md#method-capi_a77791e16179c5fb).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Tar (computing)](https://en.wikipedia.org/wiki/Tar_%28computing%29) · [Repository: microtar: mtar_write_data](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L78)
+
 - [`archive\mtar_write_dir_header`](../../docs/core_catalog/bindings/archive.lm2#L8193)
 
   **Call shape [`mtar_write_dir_header`](../../docs/core_catalog/bindings/archive.lm2#L8193):**
@@ -118,6 +128,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
   Source: [microtar.h:77](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L77)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_microtar.md#method-capi_5d1c70396ff66794).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Tar (computing)](https://en.wikipedia.org/wiki/Tar_%28computing%29) · [Repository: microtar: mtar_write_dir_header](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L77)
 
 - [`archive\mtar_write_file_header`](../../docs/core_catalog/bindings/archive.lm2#L8235)
 
@@ -133,6 +145,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_microtar.md#method-capi_b20585f4eb9815a5).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Tar (computing)](https://en.wikipedia.org/wiki/Tar_%28computing%29) · [Repository: microtar: mtar_write_file_header](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L76)
+
 - [`archive\mtar_write_header`](../../docs/core_catalog/bindings/archive.lm2#L8275)
 
   **Call shape [`mtar_write_header`](../../docs/core_catalog/bindings/archive.lm2#L8275):**
@@ -146,6 +160,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
   Source: [microtar.h:75](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L75)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_microtar.md#method-capi_6d312216e6c118e2).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Tar (computing)](https://en.wikipedia.org/wiki/Tar_%28computing%29) · [Repository: microtar: mtar_write_header](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L75)
 
 - [`archive\mz_zip_reader_extract_file_iter_new`](../../docs/core_catalog/bindings/archive.lm2#L9171)
 
@@ -161,6 +177,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_0a7e6b12cbd734fc).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_extract_file_iter_new](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L313)
+
 - [`archive\mz_zip_reader_extract_file_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L9144)
 
   **Call shape [`mz_zip_reader_extract_file_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L9144):**
@@ -174,6 +192,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
   Source: [miniz_zip.h:309](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L309)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_3c403419bfe8ba2d).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_extract_file_to_callback](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L309)
 
 - [`archive\mz_zip_reader_extract_file_to_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9251)
 
@@ -189,6 +209,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_274a0399d14e2618).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_extract_file_to_cfile](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L325)
+
 - [`archive\mz_zip_reader_extract_file_to_file`](../../docs/core_catalog/bindings/archive.lm2#L8973)
 
   **Call shape [`mz_zip_reader_extract_file_to_file`](../../docs/core_catalog/bindings/archive.lm2#L8973):**
@@ -202,6 +224,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
   Source: [miniz_zip.h:321](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L321)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_d0ba2680377fa30b).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_extract_file_to_file](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L321)
 
 - [`archive\mz_zip_reader_extract_file_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L9340)
 
@@ -217,6 +241,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_256f055ca4bbe4ac).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_extract_file_to_heap](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L305)
+
 - [`archive\mz_zip_reader_extract_file_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L9302)
 
   **Call shape [`mz_zip_reader_extract_file_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L9302):**
@@ -230,6 +256,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
   Source: [miniz_zip.h:299](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L299)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_d66a0a92147ec435).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_extract_file_to_mem](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L299)
 
 - [`archive\mz_zip_reader_extract_file_to_mem_no_alloc`](../../docs/core_catalog/bindings/archive.lm2#L9324)
 
@@ -245,6 +273,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_8bfd2ca7927e2929).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_extract_file_to_mem_no_alloc](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L295)
+
 - [`archive\mz_zip_reader_extract_iter_free`](../../docs/core_catalog/bindings/archive.lm2#L10358)
 
   **Call shape [`mz_zip_reader_extract_iter_free`](../../docs/core_catalog/bindings/archive.lm2#L10358):**
@@ -258,6 +288,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
   Source: [miniz_zip.h:315](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L315)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_1e1886203588749f).
+
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_extract_iter_free](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L315)
 
 - [`archive\mz_zip_reader_extract_iter_new`](../../docs/core_catalog/bindings/archive.lm2#L9520)
 
@@ -275,6 +307,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_787cc5e02ce1c355).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_extract_iter_new](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L312)
+
 - [`archive\mz_zip_reader_extract_iter_read`](../../docs/core_catalog/bindings/archive.lm2#L9749)
 
   **Call shape [`mz_zip_reader_extract_iter_read`](../../docs/core_catalog/bindings/archive.lm2#L9749):**
@@ -288,6 +322,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
   Source: [miniz_zip.h:314](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L314)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_0ea483ef97211220).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_extract_iter_read](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L314)
 
 - [`archive\mz_zip_reader_extract_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L9490)
 
@@ -305,6 +341,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_a70757ed9760c2f4).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_extract_to_callback](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L308)
+
 - [`archive\mz_zip_reader_extract_to_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9537)
 
   Extracts a archive file starting at the current position in the destination FILE stream.
@@ -320,6 +358,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
   Source: [miniz_zip.h:323](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L323) · [miniz_zip.h:324](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L324)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_c50dc4a3c9cd1dc9).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_extract_to_cfile](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L324)
 
 - [`archive\mz_zip_reader_extract_to_file`](../../docs/core_catalog/bindings/archive.lm2#L9471)
 
@@ -337,6 +377,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_1ef9142980cb1ef6).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_extract_to_file](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L320)
+
 - [`archive\mz_zip_reader_extract_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L9629)
 
   Returns NULL and sets the last error on failure.
@@ -352,6 +394,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
   Source: [miniz_zip.h:303](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L303) · [miniz_zip.h:304](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L304)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_b6d82fc62d83f0ad).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_extract_to_heap](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L304)
 
 - [`archive\mz_zip_reader_extract_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L9556)
 
@@ -369,6 +413,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_5f7cff571d993140).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_extract_to_mem](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L298)
+
 - [`archive\mz_zip_reader_extract_to_mem_no_alloc`](../../docs/core_catalog/bindings/archive.lm2#L9579)
 
   There must be at least enough room on the stack to store the inflator's state (~34KB or so).
@@ -384,6 +430,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
   Source: [miniz_zip.h:293](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L293) · [miniz_zip.h:294](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L294)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_4557f8f117573eef).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_extract_to_mem_no_alloc](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L294)
 
 - [`archive\mz_zip_writer_add_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9284)
 
@@ -401,6 +449,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_4b395dcb01a81447).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_add_cfile](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L409)
+
 - [`archive\mz_zip_writer_add_file`](../../docs/core_catalog/bindings/archive.lm2#L8957)
 
   level_and_flags - compression level (0-10, see MZ_BEST_SPEED, MZ_BEST_COMPRESSION, etc.) logically OR'd with zero or more mz_zip_flags, or just set to MZ_DEFAULT_COMPRESSION.
@@ -416,6 +466,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
   Source: [miniz_zip.h:405](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L405) · [miniz_zip.h:406](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L406)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_9c7988bc4af24edd).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_add_file](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L406)
 
 - [`archive\mz_zip_writer_add_from_zip_reader`](../../docs/core_catalog/bindings/archive.lm2#L9690)
 
@@ -433,6 +485,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_f8f87816cfd0bfa6).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_add_from_zip_reader](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L416)
+
 - [`archive\mz_zip_writer_add_mem`](../../docs/core_catalog/bindings/archive.lm2#L9091)
 
   level_and_flags - compression level (0-10, see MZ_BEST_SPEED, MZ_BEST_COMPRESSION, etc.) logically OR'd with zero or more mz_zip_flags, or just set to MZ_DEFAULT_COMPRESSION.
@@ -448,6 +502,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
   Source: [miniz_zip.c:3080](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.c#L3080) · [miniz_zip.h:385](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L385)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_ad54bcfb5a8e1925).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_add_mem](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L386)
 
 - [`archive\mz_zip_writer_add_mem_ex`](../../docs/core_catalog/bindings/archive.lm2#L9034)
 
@@ -465,6 +521,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_ef1b429c0f61b7f1).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_add_mem_ex](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L390)
+
 - [`archive\mz_zip_writer_add_mem_ex_v2`](../../docs/core_catalog/bindings/archive.lm2#L9070)
 
   **Call shape [`mz_zip_writer_add_mem_ex_v2`](../../docs/core_catalog/bindings/archive.lm2#L9070):**
@@ -478,6 +536,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
   Source: [miniz_zip.h:393](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L393)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_c56c3269c554a3e3).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_add_mem_ex_v2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L393)
 
 - [`archive\mz_zip_writer_add_read_buf_callback`](../../docs/core_catalog/bindings/archive.lm2#L9126)
 
@@ -495,6 +555,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_dc9aa06dd54011f6).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_add_read_buf_callback](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L399)
+
 - [`archive\unzCloseCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L11707)
 
   Same than unzOpenCurrentFile, but open for read raw the file (not uncompress) if raw==1 method will receive method of compression, *level will receive level of compression note : you can set level parameter as NULL (if you did not want known level, but you CANNOT set method parameter as NULL
@@ -510,6 +572,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
   Source: [unzip.c:1863](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1863) · [unzip.h:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L369)
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_060bf366faa7d41b).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 - [`archive\unzOpenCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L11726)
 
@@ -527,6 +591,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_92019bb2d44087d9).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 - [`archive\unzOpenCurrentFile2`](../../docs/core_catalog/bindings/archive.lm2#L11069)
 
   Open for reading data the current file in the zipfile. password is a crypting password If there is no error, the return value is UNZ_OK.
@@ -542,6 +608,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
   Source: [unzip.h:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L345) · [unzip.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L351)
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_4bb39c54ace803a6).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 - [`archive\unzOpenCurrentFile3`](../../docs/core_catalog/bindings/archive.lm2#L11090)
 
@@ -559,6 +627,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_783ed20d27140428).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 - [`archive\unzOpenCurrentFilePassword`](../../docs/core_catalog/bindings/archive.lm2#L11005)
 
   Open for reading data the current file in the zipfile. If there is no error, the return value is UNZ_OK.
@@ -574,6 +644,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
   Source: [unzip.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L338) · [unzip.h:343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L343)
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_ef97593434351b20).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 - [`archive\unzReadCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L11237)
 
@@ -591,6 +663,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_09af489c1808d665).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 - [`archive\zipOpenNewFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L11535)
 
   **Call shape [`zipOpenNewFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L11535):**
@@ -604,6 +678,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
   Source: [zip.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L153)
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_7a03b01b20c55bee).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 - [`archive\zipOpenNewFileInZip2`](../../docs/core_catalog/bindings/archive.lm2#L11430)
 
@@ -621,6 +697,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_84de1cc0699c54b6).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 - [`archive\zipOpenNewFileInZip2_64`](../../docs/core_catalog/bindings/archive.lm2#L11396)
 
   **Call shape [`zipOpenNewFileInZip2_64`](../../docs/core_catalog/bindings/archive.lm2#L11396):**
@@ -634,6 +712,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
   Source: [zip.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L211)
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_5075e2554c4099b3).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 - [`archive\zipOpenNewFileInZip3`](../../docs/core_catalog/bindings/archive.lm2#L11319)
 
@@ -651,6 +731,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_0a60ca66d565f827).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 - [`archive\zipOpenNewFileInZip3_64`](../../docs/core_catalog/bindings/archive.lm2#L11577)
 
   **Call shape [`zipOpenNewFileInZip3_64`](../../docs/core_catalog/bindings/archive.lm2#L11577):**
@@ -664,6 +746,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
   Source: [zip.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L244)
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_7534e31f1393b419).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 - [`archive\zipOpenNewFileInZip4`](../../docs/core_catalog/bindings/archive.lm2#L11364)
 
@@ -681,6 +765,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_1a19b90f198dc304).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 - [`archive\zipOpenNewFileInZip4_64`](../../docs/core_catalog/bindings/archive.lm2#L11507)
 
   NOTE. When writing RAW the ZIP64 extended information in extrafield_local and extrafield_global needs to be stripped before calling this function it can be done with zipRemoveExtraInfoBlock
@@ -697,6 +783,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_3ef6beb11dd92c2a).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 - [`archive\zipOpenNewFileInZip64`](../../docs/core_catalog/bindings/archive.lm2#L11459)
 
   **Call shape [`zipOpenNewFileInZip64`](../../docs/core_catalog/bindings/archive.lm2#L11459):**
@@ -710,6 +798,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
   Source: [zip.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L164)
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_780c5fa16b887faa).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 - [`archive\zip_entry_close`](../../docs/core_catalog/bindings/archive.lm2#L731)
 
@@ -749,6 +839,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_a9d9a36d16d6e7df).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: kuba_zip: zip_entry_close](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L287)
+
 - [`archive\zip_entry_extract`](../../docs/core_catalog/bindings/archive.lm2#L708)
 
   Extracts the current zip entry using a callback function (on_extract).
@@ -766,6 +858,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
   Source: [zip.h:487](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L487) · [zip.h:498](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L498)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_2c6db1713f7cb10c).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: kuba_zip: zip_entry_extract](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L498)
 
 - [`archive\zip_entry_fread`](../../docs/core_catalog/bindings/archive.lm2#L561)
 
@@ -805,6 +899,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_a5c7a6280c53f37b).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: kuba_zip: zip_entry_fread](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L485)
+
 - [`archive\zip_entry_fwrite`](../../docs/core_catalog/bindings/archive.lm2#L569)
 
   Compresses a file for the current zip entry.
@@ -843,6 +939,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_53802a76bc6d0a84).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: kuba_zip: zip_entry_fwrite](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L412)
+
 - [`archive\zip_entry_noallocread`](../../docs/core_catalog/bindings/archive.lm2#L602)
 
   Extracts the current zip entry into a memory buffer using no memory allocation.
@@ -863,6 +961,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_2f6646e260c16e97).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: kuba_zip: zip_entry_noallocread](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L453)
+
 - [`archive\zip_entry_noallocreadwithoffset`](../../docs/core_catalog/bindings/archive.lm2#L691)
 
   Extracts the part of the current zip entry into a memory buffer using no memory allocation for the buffer.
@@ -882,6 +982,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
   Source: [zip.h:456](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L456) · [zip.h:472](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L472)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_365c13157eb57695).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: kuba_zip: zip_entry_noallocreadwithoffset](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L472)
 
 - [`archive\zip_entry_open`](../../docs/core_catalog/bindings/archive.lm2#L540)
 
@@ -921,6 +1023,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_6b944e7fb95e80e3).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: kuba_zip: zip_entry_open](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L250)
+
 - [`archive\zip_entry_openbyindex`](../../docs/core_catalog/bindings/archive.lm2#L656)
 
   Opens a new entry by index in the zip archive.
@@ -959,6 +1063,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_2395e31527190e2f).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: kuba_zip: zip_entry_openbyindex](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L278)
+
 - [`archive\zip_entry_opencasesensitive`](../../docs/core_catalog/bindings/archive.lm2#L548)
 
   Opens an entry by name in the zip archive.
@@ -976,6 +1082,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
   Source: [zip.h:252](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L252) · [zip.h:264](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L264)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_b9101252565df1f9).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: kuba_zip: zip_entry_opencasesensitive](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L264)
 
 - [`archive\zip_entry_read`](../../docs/core_catalog/bindings/archive.lm2#L619)
 
@@ -1016,6 +1124,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_4f17861b68c605b4).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: kuba_zip: zip_entry_read](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L433)
+
 - [`archive\zip_entry_write`](../../docs/core_catalog/bindings/archive.lm2#L585)
 
   Compresses an input buffer for the current zip entry.
@@ -1033,6 +1143,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
   Source: [zip.h:392](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L392) · [zip.h:401](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L401)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_7a31ad0555924465).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: kuba_zip: zip_entry_write](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L401)
 
 <a id="example-capi_77ed8f2eca2347c3"></a>
 #### Call template: `archive\mtar_read_header`
@@ -1095,6 +1207,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_7915902e2274ebd4).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+
 - [`archive\SzArEx_GetFolderFullPackSize`](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_891e9f66a39807ee)
 
   **Call form `SzArEx_GetFolderFullPackSize`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
@@ -1103,6 +1217,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_891e9f66a39807ee).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+
 - [`archive\SzArEx_GetFolderStreamPos`](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_402528a16b0f02bc)
 
   **Call form `SzArEx_GetFolderStreamPos`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
@@ -1110,6 +1226,8 @@ Test execution status: `NOT_RUN`.
   Source: [7z.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L137)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_402528a16b0f02bc).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 - [`archive\mz_zip_get_archive_file_start_offset`](../../docs/core_catalog/bindings/archive.lm2#L10277)
 
@@ -1124,6 +1242,8 @@ Test execution status: `NOT_RUN`.
   Source: [miniz_zip.h:248](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L248)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_ac5ab639c45b18fd).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_get_archive_file_start_offset](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L248)
 
 - [`archive\mz_zip_reader_file_stat`](../../docs/core_catalog/bindings/archive.lm2#L9612)
 
@@ -1141,6 +1261,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_4eb6730c2964e017).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_file_stat](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L282)
+
 - [`archive\mz_zip_reader_get_filename`](../../docs/core_catalog/bindings/archive.lm2#L9597)
 
   Returns the number of bytes written to pFilename, or if filename_buf_size is 0 this function returns the number of bytes needed to fully store the filename.
@@ -1156,6 +1278,8 @@ Test execution status: `NOT_RUN`.
   Source: [miniz_zip.h:272](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L272) · [miniz_zip.h:273](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L273)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_50d8d4d64180a519).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_get_filename](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L273)
 
 - [`archive\mz_zip_reader_get_num_files`](../../docs/core_catalog/bindings/archive.lm2#L10268)
 
@@ -1173,6 +1297,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_e7b8bf4625e1259b).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_get_num_files](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L245)
+
 - [`archive\mz_zip_reader_is_file_a_directory`](../../docs/core_catalog/bindings/archive.lm2#L9369)
 
   MZ_TRUE if the archive file entry is a directory entry.
@@ -1188,6 +1314,8 @@ Test execution status: `NOT_RUN`.
   Source: [miniz_zip.h:262](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L262) · [miniz_zip.h:263](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L263)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_32cb31bb1efc3d54).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_is_file_a_directory](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L263)
 
 - [`archive\mz_zip_reader_is_file_encrypted`](../../docs/core_catalog/bindings/archive.lm2#L9376)
 
@@ -1205,6 +1333,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_68da552852528ac2).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_is_file_encrypted](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L266)
+
 - [`archive\mz_zip_reader_is_file_supported`](../../docs/core_catalog/bindings/archive.lm2#L9384)
 
   MZ_TRUE if the compression method is supported, and the file is not encrypted, and the file is not a compressed patch file.
@@ -1220,6 +1350,8 @@ Test execution status: `NOT_RUN`.
   Source: [miniz_zip.h:268](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L268) · [miniz_zip.h:269](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L269)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_cb8be476965a67ec).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_is_file_supported](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L269)
 
 - [`archive\mz_zip_validate_archive`](../../docs/core_catalog/bindings/archive.lm2#L9396)
 
@@ -1237,6 +1369,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_f8fbc6c1d3c1e544).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_validate_archive](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L344)
+
 - [`archive\mz_zip_validate_file`](../../docs/core_catalog/bindings/archive.lm2#L9506)
 
   It also validates that each file can be successfully uncompressed unless the MZ_ZIP_FLAG_VALIDATE_HEADERS_ONLY is specified.
@@ -1253,6 +1387,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_40fd7c8600304036).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_validate_file](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L341)
+
 - [`archive\mz_zip_validate_file_archive`](../../docs/core_catalog/bindings/archive.lm2#L8550)
 
   **Call shape [`mz_zip_validate_file_archive`](../../docs/core_catalog/bindings/archive.lm2#L8550):**
@@ -1266,6 +1402,8 @@ Test execution status: `NOT_RUN`.
   Source: [miniz_zip.h:349](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L349)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_2b04a0b726419578).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_validate_file_archive](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L349)
 
 - [`archive\mz_zip_validate_mem_archive`](../../docs/core_catalog/bindings/archive.lm2#L8627)
 
@@ -1283,6 +1421,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_6149d9992cf253b7).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_validate_mem_archive](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L347)
+
 - [`archive\unzGetCurrentFileInfo`](../../docs/core_catalog/bindings/archive.lm2#L11154)
 
   **Call shape [`unzGetCurrentFileInfo`](../../docs/core_catalog/bindings/archive.lm2#L11154):**
@@ -1296,6 +1436,8 @@ Test execution status: `NOT_RUN`.
   Source: [unzip.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L298)
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_658d1495b170d3e4).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 - [`archive\unzGetCurrentFileInfo64`](../../docs/core_catalog/bindings/archive.lm2#L11130)
 
@@ -1313,6 +1455,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_e4570cbb5862b97d).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 - [`archive\unzGetFilePos`](../../docs/core_catalog/bindings/archive.lm2#L11166)
 
   **Call shape [`unzGetFilePos`](../../docs/core_catalog/bindings/archive.lm2#L11166):**
@@ -1326,6 +1470,8 @@ Test execution status: `NOT_RUN`.
   Source: [unzip.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L265)
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_33db17ed768f4f15).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 - [`archive\unzGetFilePos64`](../../docs/core_catalog/bindings/archive.lm2#L11104)
 
@@ -1343,6 +1489,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_96ab2e37489b222f).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 - [`archive\unzGetGlobalInfo`](../../docs/core_catalog/bindings/archive.lm2#L11187)
 
   Close a ZipFile opened with unzOpen. If there is files inside the .Zip opened with unzOpenCurrentFile (see later), these files MUST be closed with unzCloseCurrentFile before call unzClose. return UNZ_OK if there is no problem.
@@ -1358,6 +1506,8 @@ Test execution status: `NOT_RUN`.
   Source: [unzip.h:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L200) · [unzip.h:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L206)
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_b6d41243e73d8c91).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 - [`archive\unzGetGlobalInfo64`](../../docs/core_catalog/bindings/archive.lm2#L11201)
 
@@ -1375,6 +1525,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_466001e5c810b993).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 - [`archive\unzGetOffset`](../../docs/core_catalog/bindings/archive.lm2#L11741)
 
   **Call shape [`unzGetOffset`](../../docs/core_catalog/bindings/archive.lm2#L11741):**
@@ -1388,6 +1540,8 @@ Test execution status: `NOT_RUN`.
   Source: [unzip.h:431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L431)
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_f620c092b8f55548).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 - [`archive\unzGetOffset64`](../../docs/core_catalog/bindings/archive.lm2#L11683)
 
@@ -1405,6 +1559,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_696813c9ed34092e).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 - [`archive\unzGoToFilePos`](../../docs/core_catalog/bindings/archive.lm2#L11172)
 
   **Call shape [`unzGoToFilePos`](../../docs/core_catalog/bindings/archive.lm2#L11172):**
@@ -1419,6 +1575,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_0032e1989976e501).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 - [`archive\unzGoToFilePos64`](../../docs/core_catalog/bindings/archive.lm2#L11051)
 
   **Call shape [`unzGoToFilePos64`](../../docs/core_catalog/bindings/archive.lm2#L11051):**
@@ -1432,6 +1590,8 @@ Test execution status: `NOT_RUN`.
   Source: [unzip.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L283)
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_84bd2d59413cb3ba).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 - [`archive\unzGoToFirstFile`](../../docs/core_catalog/bindings/archive.lm2#L11713)
 
@@ -1449,6 +1609,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_d0f4c7de13fd12e0).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 - [`archive\unzGoToNextFile`](../../docs/core_catalog/bindings/archive.lm2#L11719)
 
   Set the current file of the zipfile to the first file. return UNZ_OK if there is no problem
@@ -1464,6 +1626,8 @@ Test execution status: `NOT_RUN`.
   Source: [unzip.c:1075](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1075) · [unzip.h:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L231)
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_a7d25b7166257f0e).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 - [`archive\unzLocateFile`](../../docs/core_catalog/bindings/archive.lm2#L11023)
 
@@ -1484,6 +1648,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_66e0e9bcdded63f0).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 - [`archive\unzSetOffset`](../../docs/core_catalog/bindings/archive.lm2#L11213)
 
   **Call shape [`unzSetOffset`](../../docs/core_catalog/bindings/archive.lm2#L11213):**
@@ -1497,6 +1663,8 @@ Test execution status: `NOT_RUN`.
   Source: [unzip.h:435](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L435)
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_7168f26e441cb5a5).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 - [`archive\unzSetOffset64`](../../docs/core_catalog/bindings/archive.lm2#L10992)
 
@@ -1514,6 +1682,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_97d995308904cca8).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 - [`archive\unzStringFileNameCompare`](../../docs/core_catalog/bindings/archive.lm2#L10806)
 
   Compare two filenames (fileName1,fileName2). If iCaseSensitivity = 1, comparison is case sensitive (like strcmp) If iCaseSensitivity = 2, comparison is not case sensitive (like strcmpi or strcasecmp) If iCaseSensitivity = 0, case sensitivity is default of your operating system (like 1 on Unix, 2 on Windows)
@@ -1529,6 +1699,8 @@ Test execution status: `NOT_RUN`.
   Source: [unzip.c:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L292) · [unzip.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L154)
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_7663e78276659375).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 - [`archive\zip_entry_comp_size`](../../docs/core_catalog/bindings/archive.lm2#L792)
 
@@ -1568,6 +1740,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_00c60ebb8e58b467).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: kuba_zip: zip_entry_comp_size](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L360)
+
 - [`archive\zip_entry_dir_offset`](../../docs/core_catalog/bindings/archive.lm2#L799)
 
   Returns byte offset of the current zip entry in the archive's central directory.
@@ -1585,6 +1759,8 @@ Test execution status: `NOT_RUN`.
   Source: [zip.h:371](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L371) · [zip.h:379](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L379)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_2beb7545f08ce267).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: kuba_zip: zip_entry_dir_offset](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L379)
 
 - [`archive\zip_entry_header_offset`](../../docs/core_catalog/bindings/archive.lm2#L806)
 
@@ -1604,6 +1780,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_2e8ec1f70a1f0c9b).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: kuba_zip: zip_entry_header_offset](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L388)
+
 - [`archive\zip_entry_index`](../../docs/core_catalog/bindings/archive.lm2#L770)
 
   Returns an index of the current zip entry.
@@ -1621,6 +1799,8 @@ Test execution status: `NOT_RUN`.
   Source: [zip.h:305](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L305) · [zip.h:312](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L312)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_a6c3caf17c7afbd3).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: kuba_zip: zip_entry_index](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L312)
 
 - [`archive\zip_entry_isdir`](../../docs/core_catalog/bindings/archive.lm2#L738)
 
@@ -1661,6 +1841,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_912de4f45cdab70e).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: kuba_zip: zip_entry_isdir](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L322)
+
 - [`archive\zip_entry_issymlink`](../../docs/core_catalog/bindings/archive.lm2#L745)
 
   Determines if the current zip entry is a symlink.
@@ -1679,6 +1861,8 @@ Test execution status: `NOT_RUN`.
   Source: [zip.h:324](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L324) · [zip.h:332](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L332)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_24fc15f4a09683db).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: kuba_zip: zip_entry_issymlink](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L332)
 
 - [`archive\zip_entry_name`](../../docs/core_catalog/bindings/archive.lm2#L720)
 
@@ -1718,6 +1902,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_3b5826a9745bb4f1).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: kuba_zip: zip_entry_name](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L303)
+
 - [`archive\zip_entry_size`](../../docs/core_catalog/bindings/archive.lm2#L814)
 
   Returns the uncompressed size of the current zip entry. Alias for zip_entry_uncomp_size (for backward compatibility).
@@ -1756,6 +1942,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_f65ca532064869ff).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: kuba_zip: zip_entry_size](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L342)
+
 - [`archive\zip_entry_uncomp_size`](../../docs/core_catalog/bindings/archive.lm2#L821)
 
   Returns the uncompressed size of the current zip entry.
@@ -1774,6 +1962,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_229c88073ab9303c).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: kuba_zip: zip_entry_uncomp_size](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L351)
+
 - [`archive\zip_offset`](../../docs/core_catalog/bindings/archive.lm2#L642)
 
   Returns the offset in the stream where the zip header is located.
@@ -1791,6 +1981,8 @@ Test execution status: `NOT_RUN`.
   Source: [zip.h:228](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L228) · [zip.h:236](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L236)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_9d75fc1847b88a41).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: kuba_zip: zip_offset](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L236)
 
 <a id="example-capi_7663e78276659375"></a>
 #### Call template: `archive\unzStringFileNameCompare`
@@ -1886,6 +2078,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_2e5cfd16b44b5c42).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+
 - [`archive\mtar_strerror`](../../docs/core_catalog/bindings/archive.lm2#L8181)
 
   **Call shape [`mtar_strerror`](../../docs/core_catalog/bindings/archive.lm2#L8181):**
@@ -1899,6 +2093,8 @@ Test execution status: `NOT_RUN`.
   Source: [microtar.h:63](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L63)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_microtar.md#method-capi_e87b93434283606d).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Tar (computing)](https://en.wikipedia.org/wiki/Tar_%28computing%29) · [Repository: microtar: mtar_strerror](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L63)
 
 - [`archive\mz_zip_clear_last_error`](../../docs/core_catalog/bindings/archive.lm2#L10291)
 
@@ -1914,6 +2110,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_099c57af46554ca3).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_clear_last_error](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L258)
+
 - [`archive\mz_zip_get_archive_size`](../../docs/core_catalog/bindings/archive.lm2#L10282)
 
   **Call shape [`mz_zip_get_archive_size`](../../docs/core_catalog/bindings/archive.lm2#L10282):**
@@ -1927,6 +2125,8 @@ Test execution status: `NOT_RUN`.
   Source: [miniz_zip.h:247](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L247)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_f720f9c2ca0bc019).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_get_archive_size](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L247)
 
 - [`archive\mz_zip_get_central_dir_size`](../../docs/core_catalog/bindings/archive.lm2#L10339)
 
@@ -1944,6 +2144,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_677316e56f9910b4).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_get_central_dir_size](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L290)
+
 - [`archive\mz_zip_get_cfile`](../../docs/core_catalog/bindings/archive.lm2#L10329)
 
   **Call shape [`mz_zip_get_cfile`](../../docs/core_catalog/bindings/archive.lm2#L10329):**
@@ -1957,6 +2159,8 @@ Test execution status: `NOT_RUN`.
   Source: [miniz_zip.h:249](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L249)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_3df01b7b32766438).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_get_cfile](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L249)
 
 - [`archive\mz_zip_get_error_string`](../../docs/core_catalog/bindings/archive.lm2#L10141)
 
@@ -1972,6 +2176,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_6df54e900dd639c6).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_get_error_string](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L260)
+
 - [`archive\mz_zip_get_last_error`](../../docs/core_catalog/bindings/archive.lm2#L10296)
 
   **Call shape [`mz_zip_get_last_error`](../../docs/core_catalog/bindings/archive.lm2#L10296):**
@@ -1985,6 +2191,8 @@ Test execution status: `NOT_RUN`.
   Source: [miniz_zip.h:259](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L259)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_ea8d3f33599b4797).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_get_last_error](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L259)
 
 - [`archive\mz_zip_get_mode`](../../docs/core_catalog/bindings/archive.lm2#L10311)
 
@@ -2002,6 +2210,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_c95dbd979ed5591f).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_get_mode](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L241)
+
 - [`archive\mz_zip_get_type`](../../docs/core_catalog/bindings/archive.lm2#L10320)
 
   **Call shape [`mz_zip_get_type`](../../docs/core_catalog/bindings/archive.lm2#L10320):**
@@ -2015,6 +2225,8 @@ Test execution status: `NOT_RUN`.
   Source: [miniz_zip.h:242](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L242)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_6d359dfce558031b).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_get_type](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L242)
 
 - [`archive\mz_zip_is_zip64`](../../docs/core_catalog/bindings/archive.lm2#L10238)
 
@@ -2032,6 +2244,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_fc118c6b35ce121c).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_is_zip64](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L286)
+
 - [`archive\mz_zip_peek_last_error`](../../docs/core_catalog/bindings/archive.lm2#L10301)
 
   **Call shape [`mz_zip_peek_last_error`](../../docs/core_catalog/bindings/archive.lm2#L10301):**
@@ -2045,6 +2259,8 @@ Test execution status: `NOT_RUN`.
   Source: [miniz_zip.h:257](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L257)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_e9df8140cd0e9383).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_peek_last_error](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L257)
 
 - [`archive\mz_zip_set_last_error`](../../docs/core_catalog/bindings/archive.lm2#L9642)
 
@@ -2062,6 +2278,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_77f6932b6bb735b5).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_set_last_error](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L256)
+
 - [`archive\unzGetCurrentFileZStreamPos64`](../../docs/core_catalog/bindings/archive.lm2#L11677)
 
   Addition for GDAL : START
@@ -2077,6 +2295,8 @@ Test execution status: `NOT_RUN`.
   Source: [unzip.c:1522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1522) · [unzip.h:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L325)
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_fa8be89d24bf47e5).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 - [`archive\unzGetGlobalComment`](../../docs/core_catalog/bindings/archive.lm2#L11039)
 
@@ -2094,6 +2314,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_e1c12f37dd13b9a3).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 - [`archive\unzGetLocalExtrafield`](../../docs/core_catalog/bindings/archive.lm2#L11228)
 
   return 1 if the end of file was reached, 0 elsewhere
@@ -2109,6 +2331,8 @@ Test execution status: `NOT_RUN`.
   Source: [unzip.c:1808](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1808) · [unzip.h:407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L407)
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_0b2b96eeee1a3952).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 - [`archive\unzeof`](../../docs/core_catalog/bindings/archive.lm2#L11732)
 
@@ -2126,6 +2350,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_1ee9a514ffe55428).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 - [`archive\unztell`](../../docs/core_catalog/bindings/archive.lm2#L11752)
 
   Read bytes from the current file (opened by unzOpenCurrentFile) buf contain buffer where data must be copied len the size of buf.
@@ -2142,6 +2368,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_77e0ca4e49272a13).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 - [`archive\unztell64`](../../docs/core_catalog/bindings/archive.lm2#L11688)
 
   **Call shape [`unztell64`](../../docs/core_catalog/bindings/archive.lm2#L11688):**
@@ -2155,6 +2383,8 @@ Test execution status: `NOT_RUN`.
   Source: [unzip.h:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L401)
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_3cab8238d2b9846a).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 - [`archive\zip_cstream_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L510)
 
@@ -2173,6 +2403,8 @@ Test execution status: `NOT_RUN`.
   Source: [zip.h:662](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L662) · [zip.h:678](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L678)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_e02077be556131c7).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: kuba_zip: zip_cstream_openwitherror](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L678)
 
 - [`archive\zip_entries_total`](../../docs/core_catalog/bindings/archive.lm2#L763)
 
@@ -2213,6 +2445,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_cafd60720e1ee524).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: kuba_zip: zip_entries_total](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L514)
+
 - [`archive\zip_is64`](../../docs/core_catalog/bindings/archive.lm2#L752)
 
   Determines if the archive has a zip64 end of central directory headers.
@@ -2231,6 +2465,8 @@ Test execution status: `NOT_RUN`.
   Source: [zip.h:218](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L218) · [zip.h:226](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L226)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_530dcb56943e3feb).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: kuba_zip: zip_is64](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L226)
 
 - [`archive\zip_open_with_password_and_error`](../../docs/core_catalog/bindings/archive.lm2#L370)
 
@@ -2270,6 +2506,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_4c9bd5bcf68436db).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: kuba_zip: zip_open_with_password_and_error](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L208)
+
 - [`archive\zip_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L389)
 
   Opens zip archive with compression level using the given mode. The function additionally returns @param errnum -
@@ -2308,6 +2546,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_91d8527519970d95).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: kuba_zip: zip_openwitherror](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L177)
+
 - [`archive\zip_stream_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L471)
 
   Opens zip archive stream into memory. The function additionally returns @param errnum -
@@ -2325,6 +2565,8 @@ Test execution status: `NOT_RUN`.
   Source: [zip.h:602](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L602) · [zip.h:619](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L619)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_954666ac4401e4b1).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: kuba_zip: zip_stream_openwitherror](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L619)
 
 - [`archive\zip_strerror`](../../docs/core_catalog/bindings/archive.lm2#L279)
 
@@ -2365,6 +2607,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_28d1d364fc475166).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: kuba_zip: zip_strerror](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L137)
+
 ### Extracting and modifying entries
 
 | Arguments | Meaning and use |
@@ -2393,6 +2637,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_129fb708ed963e15).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+
 - [`archive\mz_zip_add_mem_to_archive_file_in_place`](../../docs/core_catalog/bindings/archive.lm2#L8495)
 
   TODO: Perhaps add an option to leave the existing central dir in place in case the add dies? We could then truncate the file (so the old central dir would be at the end) if something goes wrong.
@@ -2409,6 +2655,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_a41c31a5fb0745bc).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_add_mem_to_archive_file_in_place](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L437)
+
 - [`archive\mz_zip_add_mem_to_archive_file_in_place_v2`](../../docs/core_catalog/bindings/archive.lm2#L8519)
 
   **Call shape [`mz_zip_add_mem_to_archive_file_in_place_v2`](../../docs/core_catalog/bindings/archive.lm2#L8519):**
@@ -2422,6 +2670,8 @@ Test execution status: `NOT_RUN`.
   Source: [miniz_zip.h:438](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L438)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_aa4632b7dca09c00).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_add_mem_to_archive_file_in_place_v2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L438)
 
 - [`archive\mz_zip_extract_archive_file_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L8536)
 
@@ -2439,6 +2689,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_606d07360d716d0f).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_extract_archive_file_to_heap](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L444)
+
 - [`archive\mz_zip_extract_archive_file_to_heap_v2`](../../docs/core_catalog/bindings/archive.lm2#L8470)
 
   **Call shape [`mz_zip_extract_archive_file_to_heap_v2`](../../docs/core_catalog/bindings/archive.lm2#L8470):**
@@ -2452,6 +2704,8 @@ Test execution status: `NOT_RUN`.
   Source: [miniz_zip.h:445](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L445)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_8e41cdb6c3e1f423).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_extract_archive_file_to_heap_v2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L445)
 
 - [`archive\zip_entries_delete`](../../docs/core_catalog/bindings/archive.lm2#L526)
 
@@ -2471,6 +2725,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_58c22a1bf46c20dd).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: kuba_zip: zip_entries_delete](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L526)
+
 - [`archive\zip_entries_deletebyindex`](../../docs/core_catalog/bindings/archive.lm2#L672)
 
   Deletes zip archive entries.
@@ -2488,6 +2744,8 @@ Test execution status: `NOT_RUN`.
   Source: [zip.h:529](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L529) · [zip.h:537](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L537)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_7310ee83d2f9a8a6).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: kuba_zip: zip_entries_deletebyindex](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L537)
 
 - [`archive\zip_extract`](../../docs/core_catalog/bindings/archive.lm2#L313)
 
@@ -2507,6 +2765,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_d77a201e748c0329).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: kuba_zip: zip_extract](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L722)
+
 - [`archive\zip_stream_extract`](../../docs/core_catalog/bindings/archive.lm2#L409)
 
   Extracts a zip archive stream into directory.
@@ -2524,6 +2784,8 @@ Test execution status: `NOT_RUN`.
   Source: [zip.h:545](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L545) · [zip.h:563](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L563)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_4fa962875eff8aa2).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: kuba_zip: zip_stream_extract](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L563)
 
 ### Opening and finalizing archives
 
@@ -2550,6 +2812,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_045ea1790a6ee0bc).
 
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+
 - [`archive\SzArEx_Init`](../../docs/core_catalog/bindings/archive.lm2#L7376)
 
   **Call shape [`SzArEx_Init`](../../docs/core_catalog/bindings/archive.lm2#L7376):**
@@ -2563,6 +2827,8 @@ Test execution status: `NOT_RUN`.
   Source: [7z.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L135)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_e593529153a14804).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 - [`archive\SzArEx_Open`](../../docs/core_catalog/bindings/archive.lm2#L5885)
 
@@ -2580,6 +2846,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_095cda4e784a1bfd).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+
 - [`archive\mtar_close`](../../docs/core_catalog/bindings/archive.lm2#L8329)
 
   **Call shape [`mtar_close`](../../docs/core_catalog/bindings/archive.lm2#L8329):**
@@ -2593,6 +2861,8 @@ Test execution status: `NOT_RUN`.
   Source: [microtar.h:66](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L66)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_microtar.md#method-capi_cca171f37c2023c0).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Tar (computing)](https://en.wikipedia.org/wiki/Tar_%28computing%29) · [Repository: microtar: mtar_close](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L66)
 
 - [`archive\mtar_finalize`](../../docs/core_catalog/bindings/archive.lm2#L8334)
 
@@ -2608,6 +2878,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_microtar.md#method-capi_111876a16fbcacac).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Tar (computing)](https://en.wikipedia.org/wiki/Tar_%28computing%29) · [Repository: microtar: mtar_finalize](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L79)
+
 - [`archive\mtar_open`](../../docs/core_catalog/bindings/archive.lm2#L8207)
 
   **Call shape [`mtar_open`](../../docs/core_catalog/bindings/archive.lm2#L8207):**
@@ -2621,6 +2893,8 @@ Test execution status: `NOT_RUN`.
   Source: [microtar.h:65](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L65)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_microtar.md#method-capi_0ee291788cf66b28).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Tar (computing)](https://en.wikipedia.org/wiki/Tar_%28computing%29) · [Repository: microtar: mtar_open](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L65)
 
 - [`archive\mtar_rewind`](../../docs/core_catalog/bindings/archive.lm2#L8344)
 
@@ -2636,6 +2910,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_microtar.md#method-capi_06b4c6c00e0ad7a1).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Tar (computing)](https://en.wikipedia.org/wiki/Tar_%28computing%29) · [Repository: microtar: mtar_rewind](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L69)
+
 - [`archive\mtar_seek`](../../docs/core_catalog/bindings/archive.lm2#L8299)
 
   **Call shape [`mtar_seek`](../../docs/core_catalog/bindings/archive.lm2#L8299):**
@@ -2649,6 +2925,8 @@ Test execution status: `NOT_RUN`.
   Source: [microtar.h:68](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L68)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_microtar.md#method-capi_a978d58cd6b21922).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Tar (computing)](https://en.wikipedia.org/wiki/Tar_%28computing%29) · [Repository: microtar: mtar_seek](https://github.com/rxi/microtar/blob/956791770defa4d06696b30db276e88a09ad3538/src/microtar.h#L68)
 
 - [`archive\mz_zip_end`](../../docs/core_catalog/bindings/archive.lm2#L10231)
 
@@ -2666,6 +2944,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_21edc3a5dfdb25e9).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_end](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L353)
+
 - [`archive\mz_zip_read_archive_data`](../../docs/core_catalog/bindings/archive.lm2#L9454)
 
   Reads n bytes of raw archive data, starting at file offset file_ofs, to pBuf.
@@ -2681,6 +2961,8 @@ Test execution status: `NOT_RUN`.
   Source: [miniz_zip.h:251](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L251) · [miniz_zip.h:252](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L252)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_cfe6ba38ba6a2fd1).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_read_archive_data](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L252)
 
 - [`archive\mz_zip_reader_end`](../../docs/core_catalog/bindings/archive.lm2#L10245)
 
@@ -2698,6 +2980,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_df964912ef8e0cf4).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_end](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L233)
+
 - [`archive\mz_zip_reader_init`](../../docs/core_catalog/bindings/archive.lm2#L9437)
 
   These functions read and validate the archive's central directory.
@@ -2713,6 +2997,8 @@ Test execution status: `NOT_RUN`.
   Source: [miniz_zip.h:214](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L214) · [miniz_zip.h:215](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L215)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_e4c7bf92a2047e04).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_init](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L215)
 
 - [`archive\mz_zip_reader_init_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9673)
 
@@ -2730,6 +3016,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_7636df47a151009c).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_init_cfile](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L229)
+
 - [`archive\mz_zip_reader_init_file`](../../docs/core_catalog/bindings/archive.lm2#L9187)
 
   actual_archive_size is the true total size of the archive, which may be smaller than the file's actual size on disk. If zero the entire file is treated as the archive.
@@ -2746,6 +3034,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_3d02419a21deb369).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_init_file](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L223)
+
 - [`archive\mz_zip_reader_init_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L9235)
 
   **Call shape [`mz_zip_reader_init_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L9235):**
@@ -2760,6 +3050,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_0fa82d35d7c05e01).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_init_file_v2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L224)
+
 - [`archive\mz_zip_reader_init_mem`](../../docs/core_catalog/bindings/archive.lm2#L9356)
 
   **Call shape [`mz_zip_reader_init_mem`](../../docs/core_catalog/bindings/archive.lm2#L9356):**
@@ -2773,6 +3065,8 @@ Test execution status: `NOT_RUN`.
   Source: [miniz_zip.h:217](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L217)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_292fc6aa020da570).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_init_mem](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L217)
 
 - [`archive\mz_zip_reader_locate_file`](../../docs/core_catalog/bindings/archive.lm2#L8989)
 
@@ -2790,6 +3084,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_84c7483c28731ef1).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_locate_file](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L278)
+
 - [`archive\mz_zip_reader_locate_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L9007)
 
   **Call shape [`mz_zip_reader_locate_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L9007):**
@@ -2803,6 +3099,8 @@ Test execution status: `NOT_RUN`.
   Source: [miniz_zip.h:279](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L279)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_f4f78a04726e62a3).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_locate_file_v2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L279)
 
 - [`archive\mz_zip_writer_end`](../../docs/core_catalog/bindings/archive.lm2#L10252)
 
@@ -2820,6 +3118,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_20b479f72a9b9e72).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_end](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L429)
+
 - [`archive\mz_zip_writer_finalize_archive`](../../docs/core_catalog/bindings/archive.lm2#L10258)
 
   An archive must be manually finalized by calling this function for it to be valid.
@@ -2835,6 +3135,8 @@ Test execution status: `NOT_RUN`.
   Source: [miniz_zip.h:420](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L420) · [miniz_zip.h:421](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L421)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_70e24b1555acbb44).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_finalize_archive](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L421)
 
 - [`archive\mz_zip_writer_finalize_heap_archive`](../../docs/core_catalog/bindings/archive.lm2#L9705)
 
@@ -2852,6 +3154,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_9aa063607a9573ca).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_finalize_heap_archive](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L425)
+
 - [`archive\mz_zip_writer_init`](../../docs/core_catalog/bindings/archive.lm2#L9409)
 
   The output is streamable, i.e. file_ofs in mz_file_write_func always increases only by n
@@ -2868,6 +3172,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_5d3c30f1d34ec896).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_init](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L362)
+
 - [`archive\mz_zip_writer_init_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9656)
 
   **Call shape [`mz_zip_writer_init_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9656):**
@@ -2881,6 +3187,8 @@ Test execution status: `NOT_RUN`.
   Source: [miniz_zip.h:371](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L371)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_d3f3879afaa98d9e).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_init_cfile](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L371)
 
 - [`archive\mz_zip_writer_init_file`](../../docs/core_catalog/bindings/archive.lm2#L9201)
 
@@ -2896,6 +3204,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_67c431d4531c4df0).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_init_file](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L369)
+
 - [`archive\mz_zip_writer_init_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L9217)
 
   **Call shape [`mz_zip_writer_init_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L9217):**
@@ -2909,6 +3219,8 @@ Test execution status: `NOT_RUN`.
   Source: [miniz_zip.h:370](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L370)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_99d878f08204a54f).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_init_file_v2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L370)
 
 - [`archive\mz_zip_writer_init_from_reader`](../../docs/core_catalog/bindings/archive.lm2#L8934)
 
@@ -2926,6 +3238,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_d5809562365996a8).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_init_from_reader](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L380)
+
 - [`archive\mz_zip_writer_init_from_reader_v2`](../../docs/core_catalog/bindings/archive.lm2#L9158)
 
   **Call shape [`mz_zip_writer_init_from_reader_v2`](../../docs/core_catalog/bindings/archive.lm2#L9158):**
@@ -2939,6 +3253,8 @@ Test execution status: `NOT_RUN`.
   Source: [miniz_zip.h:381](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L381)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_f3820213b9243617).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_init_from_reader_v2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L381)
 
 - [`archive\mz_zip_writer_init_heap`](../../docs/core_catalog/bindings/archive.lm2#L9719)
 
@@ -2954,6 +3270,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_ea7a21b05a1a8db5).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_init_heap](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L365)
+
 - [`archive\mz_zip_writer_init_heap_v2`](../../docs/core_catalog/bindings/archive.lm2#L9735)
 
   **Call shape [`mz_zip_writer_init_heap_v2`](../../docs/core_catalog/bindings/archive.lm2#L9735):**
@@ -2968,6 +3286,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_d44c78959e5cd605).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_init_heap_v2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L366)
+
 - [`archive\mz_zip_writer_init_v2`](../../docs/core_catalog/bindings/archive.lm2#L9423)
 
   **Call shape [`mz_zip_writer_init_v2`](../../docs/core_catalog/bindings/archive.lm2#L9423):**
@@ -2981,6 +3301,8 @@ Test execution status: `NOT_RUN`.
   Source: [miniz_zip.h:363](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L363)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_db91236935cc660b).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_init_v2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L363)
 
 - [`archive\mz_zip_zero_struct`](../../docs/core_catalog/bindings/archive.lm2#L10348)
 
@@ -2998,6 +3320,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_0719b95f14a76238).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_zero_struct](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L239)
+
 - [`archive\unzClose`](../../docs/core_catalog/bindings/archive.lm2#L11699)
 
   Open a Zip file, like unz64Open, but provide a set of file low level API for read/write the zip file (see ioapi.h)
@@ -3013,6 +3337,8 @@ Test execution status: `NOT_RUN`.
   Source: [unzip.c:663](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L663) · [unzip.h:194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L194)
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_e62997b436c6391e).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 - [`archive\unzOpen`](../../docs/core_catalog/bindings/archive.lm2#L10720)
 
@@ -3030,6 +3356,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_7ffb05db4a74ddd6).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 - [`archive\unzOpen2`](../../docs/core_catalog/bindings/archive.lm2#L10852)
 
   Open a Zip file. path contain the full pathname (by example, on a Windows XP computer "c:\\zlib\\zlib113.zip" or on an Unix computer "zlib/zlib113.zip". If the zipfile cannot be opened (file don't exist or in not valid), the return value is NULL. Else, the return value is a unzFile Handle, usable with other function of this unzip package. the "64" function take a const void* pointer, because the path is just the value passed to the open64_file_func callback. Under Windows, if UNICODE is defined, using fill_fopen64_filefunc, the path is a pointer to a wide unicode string (LPCTSTR is LPCWSTR), so const char* does not describe the reality
@@ -3045,6 +3373,8 @@ Test execution status: `NOT_RUN`.
   Source: [unzip.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L169) · [unzip.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L185)
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_26f05af6945b412b).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 - [`archive\unzOpen2_64`](../../docs/core_catalog/bindings/archive.lm2#L10909)
 
@@ -3062,6 +3392,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_0cef6383b6d85974).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 - [`archive\unzOpen64`](../../docs/core_catalog/bindings/archive.lm2#L10740)
 
   **Call shape [`unzOpen64`](../../docs/core_catalog/bindings/archive.lm2#L10740):**
@@ -3075,6 +3407,8 @@ Test execution status: `NOT_RUN`.
   Source: [unzip.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L168)
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_df6cfdd7f86c6f30).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 - [`archive\unzRepair`](../../docs/core_catalog/bindings/archive.lm2#L10789)
 
@@ -3091,6 +3425,8 @@ Test execution status: `NOT_RUN`.
   Source: [mztools.h:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/mztools.h#L20) · [mztools.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/mztools.h#L25)
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_8eee807b56a7a573).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 - [`archive\zip_close`](../../docs/core_catalog/bindings/archive.lm2#L830)
 
@@ -3128,6 +3464,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_8ac385023df4bdf0).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: kuba_zip: zip_close](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L216)
+
 - [`archive\zip_create`](../../docs/core_catalog/bindings/archive.lm2#L295)
 
   Creates a new archive and puts files into a single zip archive.
@@ -3146,6 +3484,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_cd79a07b71af3108).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: kuba_zip: zip_create](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L699)
+
 - [`archive\zip_cstream_close`](../../docs/core_catalog/bindings/archive.lm2#L836)
 
   Closes the zip archive, releases resources - always finalize. This function is an alias for zip_close function.
@@ -3161,6 +3501,8 @@ Test execution status: `NOT_RUN`.
   Source: [zip.h:680](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L680) · [zip.h:686](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L686)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_51d14c89a1023d41).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: kuba_zip: zip_cstream_close](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L686)
 
 - [`archive\zip_cstream_open`](../../docs/core_catalog/bindings/archive.lm2#L490)
 
@@ -3179,6 +3521,8 @@ Test execution status: `NOT_RUN`.
   Source: [zip.h:645](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L645) · [zip.h:659](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L659)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_605708a1f79615e9).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: kuba_zip: zip_cstream_open](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L659)
 
 - [`archive\zip_open`](../../docs/core_catalog/bindings/archive.lm2#L330)
 
@@ -3218,6 +3562,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_04eb4cc70b84b6f0).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: kuba_zip: zip_open](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L159)
+
 - [`archive\zip_open_with_password`](../../docs/core_catalog/bindings/archive.lm2#L349)
 
   Opens zip archive with a password for encryption/decryption using Traditional PKWARE Encryption.
@@ -3256,6 +3602,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_91cecfc8b91873e3).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: kuba_zip: zip_open_with_password](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L191)
+
 - [`archive\zip_stream_close`](../../docs/core_catalog/bindings/archive.lm2#L842)
 
   Close zip archive releases resources.
@@ -3271,6 +3619,8 @@ Test execution status: `NOT_RUN`.
   Source: [zip.h:636](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L636) · [zip.h:643](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L643)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_852d4628b1e51572).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: kuba_zip: zip_stream_close](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L643)
 
 - [`archive\zip_stream_copy`](../../docs/core_catalog/bindings/archive.lm2#L628)
 
@@ -3290,6 +3640,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_3e8e7542a5e49038).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: kuba_zip: zip_stream_copy](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L633)
+
 - [`archive\zip_stream_open`](../../docs/core_catalog/bindings/archive.lm2#L429)
 
   Opens zip archive stream into memory.
@@ -3308,6 +3660,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_6cf5f7a2e65c7a2d).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: kuba_zip: zip_stream_open](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L584)
+
 - [`archive\zip_stream_open_with_password`](../../docs/core_catalog/bindings/archive.lm2#L449)
 
   Opens zip archive stream into memory with a password.
@@ -3325,6 +3679,8 @@ Test execution status: `NOT_RUN`.
   Source: [zip.h:587](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L587) · [zip.h:599](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L599)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_f55c5dab39ed07d4).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: kuba_zip: zip_stream_open_with_password](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L599)
 
 ### Files and byte streams
 
@@ -3349,6 +3705,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_1ae921a255d716a5).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+
 - [`archive\FileOutStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L7002)
 
   **Call shape [`FileOutStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L7002):**
@@ -3362,6 +3720,8 @@ Test execution status: `NOT_RUN`.
   Source: [7zFile.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L87)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_e5c38d8c75813511).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 - [`archive\FileSeqInStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L7011)
 
@@ -3377,6 +3737,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_ba03e4c3ec966d20).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+
 - [`archive\File_Close`](../../docs/core_catalog/bindings/archive.lm2#L7386)
 
   **Call shape [`File_Close`](../../docs/core_catalog/bindings/archive.lm2#L7386):**
@@ -3390,6 +3752,8 @@ Test execution status: `NOT_RUN`.
   Source: [7zFile.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L46)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_bfcf00c1bb1e0d60).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 - [`archive\File_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7398)
 
@@ -3407,6 +3771,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_cef4c69fcb86a3ed).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+
 - [`archive\File_GetLength`](../../docs/core_catalog/bindings/archive.lm2#L5955)
 
   **Call shape [`File_GetLength`](../../docs/core_catalog/bindings/archive.lm2#L5955):**
@@ -3420,6 +3786,8 @@ Test execution status: `NOT_RUN`.
   Source: [7zFile.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L55)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_1c281f14de85fefe).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 - [`archive\File_Read`](../../docs/core_catalog/bindings/archive.lm2#L5970)
 
@@ -3437,6 +3805,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_88b7ec68c55a7bc7).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+
 - [`archive\File_Seek`](../../docs/core_catalog/bindings/archive.lm2#L5943)
 
   **Call shape [`File_Seek`](../../docs/core_catalog/bindings/archive.lm2#L5943):**
@@ -3450,6 +3820,8 @@ Test execution status: `NOT_RUN`.
   Source: [7zFile.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L54)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_8adcec46ac4d9fed).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 - [`archive\File_Write`](../../docs/core_catalog/bindings/archive.lm2#L5929)
 
@@ -3467,6 +3839,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_2ac31661116890ca).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+
 - [`archive\InFile_Open`](../../docs/core_catalog/bindings/archive.lm2#L5908)
 
   **Call shape [`InFile_Open`](../../docs/core_catalog/bindings/archive.lm2#L5908):**
@@ -3480,6 +3854,8 @@ Test execution status: `NOT_RUN`.
   Source: [7zFile.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L39)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_9230b9fb3288f6ac).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 - [`archive\InFile_OpenW`](../../docs/core_catalog/bindings/archive.lm2#L5982)
 
@@ -3495,6 +3871,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_b9e19c1fd3036a0a).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+
 - [`archive\LookInStream_LookRead`](../../docs/core_catalog/bindings/archive.lm2#L4729)
 
   **Call shape [`LookInStream_LookRead`](../../docs/core_catalog/bindings/archive.lm2#L4729):**
@@ -3509,6 +3887,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_601d0a1570807f6a).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+
 - [`archive\LookInStream_Read`](../../docs/core_catalog/bindings/archive.lm2#L4743)
 
   **Call shape [`LookInStream_Read`](../../docs/core_catalog/bindings/archive.lm2#L4743):**
@@ -3522,6 +3902,8 @@ Test execution status: `NOT_RUN`.
   Source: [7zTypes.h:407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zTypes.h#L407)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_5d8f69b62c82dc20).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 - [`archive\LookInStream_Read2`](../../docs/core_catalog/bindings/archive.lm2#L4760)
 
@@ -3539,6 +3921,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_56f634c61f74c9bb).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+
 - [`archive\LookInStream_SeekTo`](../../docs/core_catalog/bindings/archive.lm2#L4715)
 
   **Call shape [`LookInStream_SeekTo`](../../docs/core_catalog/bindings/archive.lm2#L4715):**
@@ -3552,6 +3936,8 @@ Test execution status: `NOT_RUN`.
   Source: [7zTypes.h:403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zTypes.h#L403)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_abcac241f253cb48).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 - [`archive\OutFile_Open`](../../docs/core_catalog/bindings/archive.lm2#L5914)
 
@@ -3567,6 +3953,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_bb3fcdeabc8cc937).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+
 - [`archive\OutFile_OpenW`](../../docs/core_catalog/bindings/archive.lm2#L5988)
 
   **Call shape [`OutFile_OpenW`](../../docs/core_catalog/bindings/archive.lm2#L5988):**
@@ -3580,6 +3968,8 @@ Test execution status: `NOT_RUN`.
   Source: [7zFile.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L44)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_28118bd0c223b982).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 - [`archive\SeqInStream_ReadByte`](../../docs/core_catalog/bindings/archive.lm2#L4774)
 
@@ -3597,6 +3987,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_3af223889aafd1b0).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+
 - [`archive\SeqInStream_ReadMax`](../../docs/core_catalog/bindings/archive.lm2#L4789)
 
   try to read as much as avail in stream and limited by (*processedSize)
@@ -3612,6 +4004,8 @@ Test execution status: `NOT_RUN`.
   Source: [7zStream.c:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zStream.c#L1) · [7zTypes.h:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zTypes.h#L350)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_e604efaf8baf89a2).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 - [`archive\gzclearerr`](../../docs/core_catalog/bindings/archive.lm2#L12171)
 
@@ -3629,6 +4023,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_1810fb9c7e729028).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+
 - [`archive\gzclose`](../../docs/core_catalog/bindings/archive.lm2#L12111)
 
   Return true (1) if file is being copied directly while reading, or false (0) if file is a gzip stream being decompressed.
@@ -3644,6 +4040,8 @@ Test execution status: `NOT_RUN`.
   Source: [gzclose.c:8](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzclose.c#L8) · [zlib.h:1736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1736)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_6d54667e67cd07d8).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
 - [`archive\gzclose_r`](../../docs/core_catalog/bindings/archive.lm2#L12119)
 
@@ -3661,6 +4059,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_79a3d1a6a6c1cc3e).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+
 - [`archive\gzclose_w`](../../docs/core_catalog/bindings/archive.lm2#L12125)
 
   -- see zlib.h --
@@ -3676,6 +4076,8 @@ Test execution status: `NOT_RUN`.
   Source: [gzwrite.c:701](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzwrite.c#L701) · [zlib.h:1773](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1773)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_031f6828d460df24).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
 - [`archive\gzeof`](../../docs/core_catalog/bindings/archive.lm2#L12140)
 
@@ -3693,6 +4095,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_170b26f56b8111e3).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+
 - [`archive\gzflush`](../../docs/core_catalog/bindings/archive.lm2#L12277)
 
   Push c back onto the stream for file to be read as the first character on the next read. At least one character of push-back is always allowed. gzungetc() returns the character pushed, or -1 on failure. gzungetc() will fail if c is -1, and may fail if a character has been pushed but not read yet. If gzungetc is used immediately after gzopen or gzdopen, at least the output buffer size of pushed characters is allowed. (See gzbuffer above.) The pushed character will be discarded if the stream is repositioned with gzseek() or gzrewind().
@@ -3708,6 +4112,8 @@ Test execution status: `NOT_RUN`.
   Source: [gzwrite.c:637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzwrite.c#L637) · [zlib.h:1638](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1638)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_39c9b673b8c6afb6).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
 - [`archive\gzgetc`](../../docs/core_catalog/bindings/archive.lm2#L12147)
 
@@ -3725,6 +4131,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_be5fc5f0501c8383).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+
 - [`archive\gzgetc_`](../../docs/core_catalog/bindings/archive.lm2#L12153)
 
   backward compatibility
@@ -3737,9 +4145,11 @@ Test execution status: `NOT_RUN`.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [zlib.h:1971](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1971) · [zlib.h:1971](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1971)
+  Source: [zlib.h:1971](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1971)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_d9c28913cbc51c6e).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
 - [`archive\gzopen`](../../docs/core_catalog/bindings/archive.lm2#L12038)
 
@@ -3757,6 +4167,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_17cd3a7d21342928).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+
 - [`archive\gzopen64`](../../docs/core_catalog/bindings/archive.lm2#L12047)
 
   provide 64-bit offset functions if _LARGEFILE64_SOURCE defined, and/or change the regular functions to 64 bits if _FILE_OFFSET_BITS is 64 (if both are true, the application gets the *64 functions, and the regular functions are changed to 64 bits) -- in case these are set on systems without large file support, _LFS64_LARGEFILE must also be true, except on native Windows, where 64-bit offsets are always available
@@ -3772,6 +4184,8 @@ Test execution status: `NOT_RUN`.
   Source: [gzlib.c:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L297) · [zlib.h:1981](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1981)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_51bf3d064f33db40).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
 - [`archive\gzopen_w`](../../docs/core_catalog/bindings/archive.lm2#L12215)
 
@@ -3789,6 +4203,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_08c1d54b709ca484).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+
 - [`archive\gzprintf`](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_5b87b4f410281082)
 
   Compress and write nitems items of size size from buf to file, duplicating the interface of stdio's fwrite(), with size_t request and return types. If the library defines size_t, then z_size_t is identical to size_t. If not, then z_size_t is an unsigned integer type that can contain a pointer.
@@ -3798,6 +4214,8 @@ Test execution status: `NOT_RUN`.
   Source: [zlib.h:1538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1538) · [zlib.h:1556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1556)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_5b87b4f410281082).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
 - [`archive\gzputc`](../../docs/core_catalog/bindings/archive.lm2#L12262)
 
@@ -3815,6 +4233,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_3d5b0067bcb615e0).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+
 - [`archive\gzputs`](../../docs/core_catalog/bindings/archive.lm2#L12231)
 
   Convert, format, compress, and write the arguments (...) to file under control of the string format, as in fprintf. gzprintf returns the number of uncompressed bytes actually written, or a negative zlib error code in case of error. The number of uncompressed bytes written is limited to 8191, or one less than the buffer size given to gzbuffer(). The caller should assure that this limit is not exceeded. If it is exceeded, then gzprintf() will return an error (0) with nothing written.
@@ -3830,6 +4250,8 @@ Test execution status: `NOT_RUN`.
   Source: [gzwrite.c:364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzwrite.c#L364) · [zlib.h:1560](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1560)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_35d590cff62f0579).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
 - [`archive\gzread`](../../docs/core_catalog/bindings/archive.lm2#L12358)
 
@@ -3847,6 +4269,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_7dbf06d55aafa756).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+
 - [`archive\gzseek`](../../docs/core_catalog/bindings/archive.lm2#L12406)
 
   -- see zlib.h --
@@ -3862,6 +4286,8 @@ Test execution status: `NOT_RUN`.
   Source: [gzlib.c:441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L441) · [zlib.h:2027](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2027)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_87e00f770687a721).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
 - [`archive\gzseek64`](../../docs/core_catalog/bindings/archive.lm2#L12391)
 
@@ -3879,6 +4305,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_0b19132193476a02).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+
 - [`archive\gztell`](../../docs/core_catalog/bindings/archive.lm2#L12100)
 
   -- see zlib.h --
@@ -3894,6 +4322,8 @@ Test execution status: `NOT_RUN`.
   Source: [gzlib.c:464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L464) · [zlib.h:2028](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2028)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_298564dd244a2d0a).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
 - [`archive\gztell64`](../../docs/core_catalog/bindings/archive.lm2#L12084)
 
@@ -3911,6 +4341,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_d7b505a2f7facb20).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+
 - [`archive\gzwrite`](../../docs/core_catalog/bindings/archive.lm2#L12376)
 
   Read and decompress up to nitems items of size size from file into buf, otherwise operating as gzread() does. This duplicates the interface of stdio's fread(), with size_t request and return types. If the library defines size_t, then z_size_t is identical to size_t. If not, then z_size_t is an unsigned integer type that can contain a pointer.
@@ -3927,6 +4359,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_941515acb3004feb).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+
 - [`archive\zipWriteInFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L11593)
 
   Same than zipOpenNewFileInZip4, except versionMadeBy : value for Version made by field flag : value for flag field (compression level info will be added)
@@ -3942,6 +4376,8 @@ Test execution status: `NOT_RUN`.
   Source: [zip.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L308) · [zip.h:315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L315)
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_47af86519d9a5e47).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 ### Buffers and repeated-sequence matching
 
@@ -3967,6 +4403,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_f66efaa964e1378f).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+
 - [`archive\Bt3Zip_MatchFinder_Skip`](../../docs/core_catalog/bindings/archive.lm2#L5628)
 
   **Call shape [`Bt3Zip_MatchFinder_Skip`](../../docs/core_catalog/bindings/archive.lm2#L5628):**
@@ -3980,6 +4418,8 @@ Test execution status: `NOT_RUN`.
   Source: [LzFind.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFind.h#L153)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_f5de13fc57269c4c).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 - [`archive\Buf_Create`](../../docs/core_catalog/bindings/archive.lm2#L5315)
 
@@ -3995,6 +4435,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_0c38f24d9a2682f0).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+
 - [`archive\Buf_Free`](../../docs/core_catalog/bindings/archive.lm2#L5301)
 
   **Call shape [`Buf_Free`](../../docs/core_catalog/bindings/archive.lm2#L5301):**
@@ -4008,6 +4450,8 @@ Test execution status: `NOT_RUN`.
   Source: [7zBuf.h:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.h#L19)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_1b70b6dc7a2d51c0).
+
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 - [`archive\Buf_Init`](../../docs/core_catalog/bindings/archive.lm2#L6916)
 
@@ -4025,6 +4469,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_63c5cf29c35b6006).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+
 - [`archive\DynBuf_Construct`](../../docs/core_catalog/bindings/archive.lm2#L6954)
 
   7zBuf2.c -- Byte Buffer 2017-04-03 : Igor Pavlov : Public domain
@@ -4041,6 +4487,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_c48af674e304c716).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+
 - [`archive\DynBuf_Free`](../../docs/core_catalog/bindings/archive.lm2#L5326)
 
   **Call shape [`DynBuf_Free`](../../docs/core_catalog/bindings/archive.lm2#L5326):**
@@ -4054,6 +4502,8 @@ Test execution status: `NOT_RUN`.
   Source: [7zBuf.h:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.h#L31)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_80f32b08facb9c83).
+
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 - [`archive\DynBuf_SeekToBeg`](../../docs/core_catalog/bindings/archive.lm2#L6959)
 
@@ -4069,6 +4519,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_14104f65dd6358ab).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+
 - [`archive\DynBuf_Write`](../../docs/core_catalog/bindings/archive.lm2#L5342)
 
   **Call shape [`DynBuf_Write`](../../docs/core_catalog/bindings/archive.lm2#L5342):**
@@ -4082,6 +4534,8 @@ Test execution status: `NOT_RUN`.
   Source: [7zBuf.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.h#L30)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_98a720ba8fdfaefb).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 - [`archive\Hc3Zip_MatchFinder_GetMatches`](../../docs/core_catalog/bindings/archive.lm2#L5683)
 
@@ -4097,6 +4551,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_5d5cb52426b75b50).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+
 - [`archive\Hc3Zip_MatchFinder_Skip`](../../docs/core_catalog/bindings/archive.lm2#L5634)
 
   **Call shape [`Hc3Zip_MatchFinder_Skip`](../../docs/core_catalog/bindings/archive.lm2#L5634):**
@@ -4110,6 +4566,8 @@ Test execution status: `NOT_RUN`.
   Source: [LzFind.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFind.h#L154)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_3dc5590b434607c3).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 - [`archive\LZ4F_read`](../../docs/core_catalog/bindings/archive.lm2#L1984)
 
@@ -4131,6 +4589,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_be6f4b92f91ba64e).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
+
 - [`archive\LZ4F_readClose`](../../docs/core_catalog/bindings/archive.lm2#L2842)
 
   Close lz4file handle. `lz4f` must use LZ4_readOpen to set first.
@@ -4146,6 +4606,8 @@ Test execution status: `NOT_RUN`.
   Source: [lz4file.h:104](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L104) · [lz4file.h:108](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L108)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_67cb41926cdfbb18).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
 
 - [`archive\LZ4F_readOpen`](../../docs/core_catalog/bindings/archive.lm2#L2588)
 
@@ -4166,6 +4628,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_32e69b164d929bb7).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
+
 - [`archive\LZ4F_readOpen_advanced`](../../docs/core_catalog/bindings/archive.lm2#L2604)
 
   v1.11.0+ Same as LZ4F_readOpen(), with all allocations performed by @customMem : the handle, its buffers, and its decompression context, up to LZ4F_readClose().
@@ -4181,6 +4645,8 @@ Test execution status: `NOT_RUN`.
   Source: [lz4file.h:68](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L68) · [lz4file.h:72](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L72)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_027bf0813a7a4eb3).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
 
 - [`archive\LZ4F_seek`](../../docs/core_catalog/bindings/archive.lm2#L1965)
 
@@ -4201,6 +4667,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_66bf90bcd786c72d).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
+
 - [`archive\LZ4F_tell`](../../docs/core_catalog/bindings/archive.lm2#L2948)
 
   v1.11.0+
@@ -4219,6 +4687,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_c34335bc4eeab175).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
+
 - [`archive\LZ4F_write`](../../docs/core_catalog/bindings/archive.lm2#L2275)
 
   Write buffer to lz4file. `lz4f` must use LZ4F_writeOpen to set first. `buf` write data buffer. `size` write data buffer size.
@@ -4234,6 +4704,8 @@ Test execution status: `NOT_RUN`.
   Source: [lz4file.h:136](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L136) · [lz4file.h:142](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L142)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_f695ee67bdc6b0ed).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
 
 - [`archive\LZ4F_writeClose`](../../docs/core_catalog/bindings/archive.lm2#L2895)
 
@@ -4255,6 +4727,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_ca77e4e57f45a637).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
+
 - [`archive\LZ4F_writeOpen`](../../docs/core_catalog/bindings/archive.lm2#L2622)
 
   Opens an LZ4 file for writing. Note that the FILE* handle `fp` must be opened in write binary mode.
@@ -4274,6 +4748,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_9f7c9d1543b4b367).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
+
 - [`archive\LZ4F_writeOpen_advanced`](../../docs/core_catalog/bindings/archive.lm2#L2640)
 
   v1.11.0+ Same as LZ4F_writeOpen(), with all allocations performed by @customMem : the handle, its buffer, and its compression context, up to LZ4F_writeClose().
@@ -4290,6 +4766,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_01133ac1c3853fb0).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
+
 - [`archive\LookToRead2_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5353)
 
   **Call shape [`LookToRead2_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5353):**
@@ -4303,6 +4781,8 @@ Test execution status: `NOT_RUN`.
   Source: [7zTypes.h:423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zTypes.h#L423)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_e185c0c5cb4c4dcc).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 - [`archive\Ppmd7z_EncodeSymbols`](../../docs/core_catalog/bindings/archive.lm2#L5770)
 
@@ -4320,6 +4800,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_cffad1c5bc3d1803).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+
 - [`archive\Ppmd7z_Flush_RangeEnc`](../../docs/core_catalog/bindings/archive.lm2#L7293)
 
   **Call shape [`Ppmd7z_Flush_RangeEnc`](../../docs/core_catalog/bindings/archive.lm2#L7293):**
@@ -4333,6 +4815,8 @@ Test execution status: `NOT_RUN`.
   Source: [Ppmd7.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L175)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_7a7443e8c6e09c65).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 - [`archive\Ppmd7z_Init_RangeEnc`](../../docs/core_catalog/bindings/archive.lm2#L7298)
 
@@ -4348,6 +4832,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_dc4661165c5a4a2b).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+
 - [`archive\SecToLook_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L7324)
 
   **Call shape [`SecToLook_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L7324):**
@@ -4362,6 +4848,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_c83bc8c5436dd03e).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+
 - [`archive\SecToRead_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L7333)
 
   **Call shape [`SecToRead_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L7333):**
@@ -4375,6 +4863,8 @@ Test execution status: `NOT_RUN`.
   Source: [7zTypes.h:444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zTypes.h#L444)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_6c3761bb2a237aab).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 - [`archive\SzAlloc`](../../docs/core_catalog/bindings/archive.lm2#L4846)
 
@@ -4392,6 +4882,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_46dd6a691edb7b39).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+
 - [`archive\SzAllocTemp`](../../docs/core_catalog/bindings/archive.lm2#L4834)
 
   **Call shape [`SzAllocTemp`](../../docs/core_catalog/bindings/archive.lm2#L4834):**
@@ -4405,6 +4897,8 @@ Test execution status: `NOT_RUN`.
   Source: [7zAlloc.h:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zAlloc.h#L14)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_a8513a999a59f4c9).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 - [`archive\SzFree`](../../docs/core_catalog/bindings/archive.lm2#L4816)
 
@@ -4420,6 +4914,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_0fde5807fe2e6492).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+
 - [`archive\SzFreeTemp`](../../docs/core_catalog/bindings/archive.lm2#L4822)
 
   **Call shape [`SzFreeTemp`](../../docs/core_catalog/bindings/archive.lm2#L4822):**
@@ -4433,6 +4929,8 @@ Test execution status: `NOT_RUN`.
   Source: [7zAlloc.h:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zAlloc.h#L15)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_6380116b057a9c7a).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
 - [`archive\SzGetNextFolderItem`](../../docs/core_catalog/bindings/archive.lm2#L6000)
 
@@ -4448,6 +4946,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_b7c78653b4b87f51).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+
 - [`archive\fill_fopen64_filefunc`](../../docs/core_catalog/bindings/archive.lm2#L11617)
 
   **Call shape [`fill_fopen64_filefunc`](../../docs/core_catalog/bindings/archive.lm2#L11617):**
@@ -4461,6 +4961,8 @@ Test execution status: `NOT_RUN`.
   Source: [ioapi.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/ioapi.h#L149)
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_f85d4a1843b7361c).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 - [`archive\fill_fopen_filefunc`](../../docs/core_catalog/bindings/archive.lm2#L11626)
 
@@ -4476,6 +4978,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_36a8aa57a3417ebf).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 - [`archive\fill_zlib_filefunc64_32_def_from_filefunc32`](../../docs/core_catalog/bindings/archive.lm2#L10979)
 
   **Call shape [`fill_zlib_filefunc64_32_def_from_filefunc32`](../../docs/core_catalog/bindings/archive.lm2#L10979):**
@@ -4489,6 +4993,8 @@ Test execution status: `NOT_RUN`.
   Source: [ioapi.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/ioapi.h#L173)
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_9bd14a0bfea4b759).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 - [`archive\tdefl_create_comp_flags_from_zip_params`](../../docs/core_catalog/bindings/archive.lm2#L8450)
 
@@ -4506,6 +5012,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_fe101b284fd175d5).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: tdefl_create_comp_flags_from_zip_params](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L185)
+
 - [`archive\tdefl_write_image_to_png_file_in_memory`](../../docs/core_catalog/bindings/archive.lm2#L8568)
 
   **Call shape [`tdefl_write_image_to_png_file_in_memory`](../../docs/core_catalog/bindings/archive.lm2#L8568):**
@@ -4519,6 +5027,8 @@ Test execution status: `NOT_RUN`.
   Source: [miniz_tdef.h:73](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L73)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_8874763e3c9bfeae).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: tdefl_write_image_to_png_file_in_memory](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L73)
 
 - [`archive\tdefl_write_image_to_png_file_in_memory_ex`](../../docs/core_catalog/bindings/archive.lm2#L8592)
 
@@ -4536,6 +5046,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_cb266e447308f882).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: tdefl_write_image_to_png_file_in_memory_ex](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L72)
+
 - [`archive\zipAlreadyThere`](../../docs/core_catalog/bindings/archive.lm2#L11278)
 
   Return 0 if name is not in the central directory so far, 1 if it is, -1 if the central directory is invalid, -2 if out of memory, or ZIP_PARAMERROR if file is NULL.
@@ -4551,6 +5063,8 @@ Test execution status: `NOT_RUN`.
   Source: [zip.c:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.c#L467) · [zip.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L335)
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_117b749d313fa3eb).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 - [`archive\zipClose`](../../docs/core_catalog/bindings/archive.lm2#L11265)
 
@@ -4568,6 +5082,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_b6ce2a1878178583).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 - [`archive\zipCloseFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L11853)
 
   Write data in the zipfile
@@ -4583,6 +5099,8 @@ Test execution status: `NOT_RUN`.
   Source: [zip.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L318) · [zip.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L322)
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_ba5531c475088d1b).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 - [`archive\zipCloseFileInZipRaw`](../../docs/core_catalog/bindings/archive.lm2#L11608)
 
@@ -4600,6 +5118,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_33523d0cb3332d3e).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 - [`archive\zipCloseFileInZipRaw64`](../../docs/core_catalog/bindings/archive.lm2#L11251)
 
   **Call shape [`zipCloseFileInZipRaw64`](../../docs/core_catalog/bindings/archive.lm2#L11251):**
@@ -4614,6 +5134,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_cbfb00ff16015f23).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 - [`archive\zipOpen`](../../docs/core_catalog/bindings/archive.lm2#L10818)
 
   **Call shape [`zipOpen`](../../docs/core_catalog/bindings/archive.lm2#L10818):**
@@ -4627,6 +5149,8 @@ Test execution status: `NOT_RUN`.
   Source: [zip.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L117)
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_1cd9d54730ac100a).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 - [`archive\zipOpen2`](../../docs/core_catalog/bindings/archive.lm2#L10837)
 
@@ -4644,6 +5168,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_e6d33797337cf63e).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 - [`archive\zipOpen2_64`](../../docs/core_catalog/bindings/archive.lm2#L10896)
 
   **Call shape [`zipOpen2_64`](../../docs/core_catalog/bindings/archive.lm2#L10896):**
@@ -4657,6 +5183,8 @@ Test execution status: `NOT_RUN`.
   Source: [zip.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L143)
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_178e1f0e96ece663).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 - [`archive\zipOpen3`](../../docs/core_catalog/bindings/archive.lm2#L10880)
 
@@ -4672,6 +5200,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_f83ead02103c95db).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 - [`archive\zipOpen64`](../../docs/core_catalog/bindings/archive.lm2#L10864)
 
   **Call shape [`zipOpen64`](../../docs/core_catalog/bindings/archive.lm2#L10864):**
@@ -4685,6 +5215,8 @@ Test execution status: `NOT_RUN`.
   Source: [zip.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L118)
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_88278fe620d004fc).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 - [`archive\zipRemoveExtraInfoBlock`](../../docs/core_catalog/bindings/archive.lm2#L10924)
 
@@ -4701,5 +5233,7 @@ Test execution status: `NOT_RUN`.
   Source: [zip.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L349) · [zip.h:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L354)
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_23b4d34b529f338e).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 [All operator groups](../operators.en.md) · [Archives and compression](archive.en.md)

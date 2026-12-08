@@ -45,6 +45,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_e5b083b5177ef7f8).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Simplified perturbations models (англ.)](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Википедия: Астродинамика](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%B4%D0%B8%D0%BD%D0%B0%D0%BC%D0%B8%D0%BA%D0%B0) · [Репозиторий: sgp4: dpper](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L251)
+
 - [`orbit\dscom`](../../docs/core_catalog/bindings/orbit.lm2#L148)
 
   -----------------------------------------------------------------------------
@@ -60,6 +62,8 @@
   Источник: [SGP4.c:263](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L263) · [SGP4.h:260](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L260)
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_9b9904d9db6a9cfc).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Simplified perturbations models (англ.)](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Википедия: Астродинамика](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%B4%D0%B8%D0%BD%D0%B0%D0%BC%D0%B8%D0%BA%D0%B0) · [Репозиторий: sgp4: dscom](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L260)
 
 - [`orbit\dsinit`](../../docs/core_catalog/bindings/orbit.lm2#L162)
 
@@ -77,6 +81,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_fb4d76cc4ddbd5fc).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Simplified perturbations models (англ.)](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Википедия: Астродинамика](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%B4%D0%B8%D0%BD%D0%B0%D0%BC%D0%B8%D0%BA%D0%B0) · [Репозиторий: sgp4: dsinit](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L263)
+
 - [`orbit\dspace`](../../docs/core_catalog/bindings/orbit.lm2#L185)
 
   -----------------------------------------------------------------------------
@@ -93,6 +99,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_3ed810363f5a1837).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Simplified perturbations models (англ.)](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Википедия: Астродинамика](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%B4%D0%B8%D0%BD%D0%B0%D0%BC%D0%B8%D0%BA%D0%B0) · [Репозиторий: sgp4: dspace](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L265)
+
 - [`orbit\getgravconst`](../../docs/core_catalog/bindings/orbit.lm2#L221)
 
   -----------------------------------------------------------------------------
@@ -108,6 +116,8 @@
   Источник: [SGP4.c:1829](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L1829) · [SGP4.h:273](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L273)
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_335838512bf0a658).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Simplified perturbations models (англ.)](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Википедия: Астродинамика](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%B4%D0%B8%D0%BD%D0%B0%D0%BC%D0%B8%D0%BA%D0%B0) · [Репозиторий: sgp4: getgravconst](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L273)
 
 - [`orbit\gstime`](../../docs/core_catalog/bindings/orbit.lm2#L33)
 
@@ -133,6 +143,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_321d925afa0ec545).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Simplified perturbations models (англ.)](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Википедия: Астродинамика](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%B4%D0%B8%D0%BD%D0%B0%D0%BC%D0%B8%D0%BA%D0%B0) · [Репозиторий: sgp4: gstime](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L275)
+
 - [`orbit\initl`](../../docs/core_catalog/bindings/orbit.lm2#L174)
 
   -----------------------------------------------------------------------------
@@ -148,6 +160,8 @@
   Источник: [SGP4.c:1013](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L1013) · [SGP4.h:267](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L267)
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_c8c3fa1d86f6a2b3).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Simplified perturbations models (англ.)](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Википедия: Астродинамика](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%B4%D0%B8%D0%BD%D0%B0%D0%BC%D0%B8%D0%BA%D0%B0) · [Репозиторий: sgp4: initl](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L267)
 
 - [`orbit\jday`](../../docs/core_catalog/bindings/orbit.lm2#L209)
 
@@ -165,6 +179,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_66143cc0ee8ca1e7).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Simplified perturbations models (англ.)](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Википедия: Астродинамика](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%B4%D0%B8%D0%BD%D0%B0%D0%BC%D0%B8%D0%BA%D0%B0) · [Репозиторий: sgp4: jday](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L277)
+
 - [`orbit\sgp4_call`](../../docs/core_catalog/bindings/orbit.lm2#L238)
 
   -----------------------------------------------------------------------------
@@ -181,6 +197,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_8d2e944f9c998fbb).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Simplified perturbations models (англ.)](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Википедия: Астродинамика](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%B4%D0%B8%D0%BD%D0%B0%D0%BC%D0%B8%D0%BA%D0%B0) · [Репозиторий: sgp4: sgp4](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L271)
+
 - [`orbit\sgp4init`](../../docs/core_catalog/bindings/orbit.lm2#L46)
 
   -----------------------------------------------------------------------------
@@ -196,6 +214,8 @@
   Источник: [SGP4.c:1129](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L1129) · [SGP4.h:269](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L269)
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_e57a6d2055f8f964).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Simplified perturbations models (англ.)](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Википедия: Астродинамика](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%B4%D0%B8%D0%BD%D0%B0%D0%BC%D0%B8%D0%BA%D0%B0) · [Репозиторий: sgp4: sgp4init](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L269)
 
 <a id="example-capi_321d925afa0ec545"></a>
 ### Пример: `orbit\gstime`
@@ -251,6 +271,8 @@ C99Help_orbits_sgp4\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_140d403250088d3c).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Simplified perturbations models (англ.)](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Википедия: Астродинамика](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%B4%D0%B8%D0%BD%D0%B0%D0%BC%D0%B8%D0%BA%D0%B0) · [Репозиторий: sgp4: getRV](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/TLE.h#L34)
+
 - [`orbit\getRVForDate`](../../docs/core_catalog/bindings/orbit.lm2#L280)
 
   **Форма вызова [`getRVForDate`](../../docs/core_catalog/bindings/orbit.lm2#L280):**
@@ -264,6 +286,8 @@ C99Help_orbits_sgp4\Examples\usage\run()
   Источник: [TLE.h:32](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/TLE.h#L32)
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_11f80119cd8d76ac).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Simplified perturbations models (англ.)](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Википедия: Астродинамика](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%B4%D0%B8%D0%BD%D0%B0%D0%BC%D0%B8%D0%BA%D0%B0) · [Репозиторий: sgp4: getRVForDate](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/TLE.h#L32)
 
 - [`orbit\parseEpoch`](../../docs/core_catalog/bindings/orbit.lm2#L250)
 
@@ -279,6 +303,8 @@ C99Help_orbits_sgp4\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_0a7762e8915ff483).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Simplified perturbations models (англ.)](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Википедия: Астродинамика](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%B4%D0%B8%D0%BD%D0%B0%D0%BC%D0%B8%D0%BA%D0%B0) · [Репозиторий: sgp4: parseEpoch](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/TLE.h#L30)
+
 - [`orbit\parseLines`](../../docs/core_catalog/bindings/orbit.lm2#L293)
 
   **Форма вызова [`parseLines`](../../docs/core_catalog/bindings/orbit.lm2#L293):**
@@ -292,5 +318,7 @@ C99Help_orbits_sgp4\Examples\usage\run()
   Источник: [TLE.h:28](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/TLE.h#L28)
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_d70ec05929b7d3cb).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Simplified perturbations models (англ.)](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Википедия: Астродинамика](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%B4%D0%B8%D0%BD%D0%B0%D0%BC%D0%B8%D0%BA%D0%B0) · [Репозиторий: sgp4: parseLines](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/TLE.h#L28)
 
 [Все группы операторов](../operators.ru.md)

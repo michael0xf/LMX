@@ -6,6 +6,8 @@
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
+† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+
 <a id="method-capi_5afbbd2e0744d75a"></a>
 ## `tml_free`
 
@@ -34,6 +36,8 @@ audio\TinySoundFont\tml_free(input_f)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [tml.h:140](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tml.h#L140) · [tml.h:141](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tml.h#L141)
+
+**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_4ad8a8d6d2152512"></a>
@@ -70,6 +74,8 @@ audio\TinySoundFont\tml_get_info(input_first_message input_used_channels input_u
 
 Источник: [tml.h:127](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tml.h#L127) · [tml.h:135](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tml.h#L135)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+
 
 <a id="method-capi_7a84557756d9192b"></a>
 ## `tml_get_tempo_value`
@@ -99,6 +105,8 @@ audio\TinySoundFont\tml_get_tempo_value(input_set_tempo_message)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [tml.h:137](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tml.h#L137) · [tml.h:138](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tml.h#L138)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_ddc63b9a40b06947"></a>
@@ -130,6 +138,8 @@ audio\TinySoundFont\tml_load(input_stream)
 
 Источник: [tml.h:153](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tml.h#L153) · [tml.h:154](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tml.h#L154)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+
 
 <a id="method-capi_c493c7a42dd2b68f"></a>
 ## `tml_load_filename`
@@ -138,7 +148,7 @@ audio\TinySoundFont\tml_load(input_stream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `const_char_ptr` | — |
+| `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 
 **Тип результата LMX:** `@TMLDEF_tml_message`.
 
@@ -159,6 +169,8 @@ audio\TinySoundFont\tml_load_filename(input_filename)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [tml.h:120](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tml.h#L120) · [tml.h:121](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tml.h#L121)
+
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_8f224458342e90f4"></a>
@@ -191,6 +203,8 @@ audio\TinySoundFont\tml_load_memory(input_buffer input_size)
 
 Источник: [tml.h:124](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tml.h#L124) · [tml.h:125](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tml.h#L125)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+
 
 <a id="method-capi_89daeabab65789da"></a>
 ## `tml_load_tsf_stream`
@@ -221,6 +235,8 @@ audio\TinySoundFont\tml_load_tsf_stream(input_stream)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+
 
 <a id="method-capi_f2e9ece13cafbdf3"></a>
 ## `tsf_active_voice_count`
@@ -229,7 +245,7 @@ audio\TinySoundFont\tml_load_tsf_stream(input_stream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
 
 **Тип результата LMX:** `TSFDEF_int`.
 
@@ -251,6 +267,8 @@ audio\TinySoundFont\tsf_active_voice_count(input_f)
 
 Источник: [tsf.h:186](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L186) · [tsf.h:187](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L187)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+
 
 <a id="method-capi_85175a4c92ab2315"></a>
 ## `tsf_bank_get_presetname`
@@ -259,7 +277,7 @@ audio\TinySoundFont\tsf_active_voice_count(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@const_tsf` | — |
+| `f` | `@const_tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
 | `bank` | `int` | — |
 | `preset_number` | `int` | — |
 
@@ -283,6 +301,8 @@ audio\TinySoundFont\tsf_bank_get_presetname(input_f input_bank input_preset_numb
 
 Источник: [tsf.h:113](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L113) · [tsf.h:114](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L114)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+
 
 <a id="method-capi_ffac70403c7a305e"></a>
 ## `tsf_bank_note_off`
@@ -291,7 +311,7 @@ audio\TinySoundFont\tsf_bank_get_presetname(input_f input_bank input_preset_numb
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
 | `bank` | `int` | — |
 | `preset_number` | `int` | — |
 | `key` | `int` | — |
@@ -314,7 +334,7 @@ audio\TinySoundFont\tsf_bank_note_off(input_f input_bank input_preset_number inp
 
 Источник: [tsf.h:181](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L181)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_ca5d802ff3da1cf9"></a>
@@ -324,7 +344,7 @@ audio\TinySoundFont\tsf_bank_note_off(input_f input_bank input_preset_number inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
 | `bank` | `int` | — |
 | `preset_number` | `int` | — |
 | `key` | `int` | — |
@@ -348,7 +368,7 @@ audio\TinySoundFont\tsf_bank_note_on(input_f input_bank input_preset_number inpu
 
 Источник: [tsf.h:176](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L176)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_b8797dd94873af92"></a>
@@ -358,7 +378,7 @@ audio\TinySoundFont\tsf_bank_note_on(input_f input_bank input_preset_number inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
 | `channel` | `int` | — |
 
 **Тип результата LMX:** `TSFDEF_float`.
@@ -379,7 +399,7 @@ audio\TinySoundFont\tsf_channel_get_pan(input_f input_channel)
 
 Источник: [tsf.h:241](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L241)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Стереофония](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D1%84%D0%BE%D0%BD%D0%B8%D1%8F) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_0b936e162d73bae2"></a>
@@ -389,7 +409,7 @@ audio\TinySoundFont\tsf_channel_get_pan(input_f input_channel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
 | `channel` | `int` | — |
 
 **Тип результата LMX:** `TSFDEF_float`.
@@ -410,7 +430,7 @@ audio\TinySoundFont\tsf_channel_get_pitchrange(input_f input_channel)
 
 Источник: [tsf.h:244](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L244)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Стереофония](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D1%84%D0%BE%D0%BD%D0%B8%D1%8F) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_7177723fd49006ad"></a>
@@ -420,7 +440,7 @@ audio\TinySoundFont\tsf_channel_get_pitchrange(input_f input_channel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
 | `channel` | `int` | — |
 
 **Тип результата LMX:** `TSFDEF_int`.
@@ -441,7 +461,7 @@ audio\TinySoundFont\tsf_channel_get_pitchwheel(input_f input_channel)
 
 Источник: [tsf.h:243](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L243)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Стереофония](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D1%84%D0%BE%D0%BD%D0%B8%D1%8F) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_c05fcbbcaabccced"></a>
@@ -451,7 +471,7 @@ audio\TinySoundFont\tsf_channel_get_pitchwheel(input_f input_channel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
 | `channel` | `int` | — |
 
 **Тип результата LMX:** `TSFDEF_int`.
@@ -472,7 +492,7 @@ audio\TinySoundFont\tsf_channel_get_preset_bank(input_f input_channel)
 
 Источник: [tsf.h:239](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L239)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Стереофония](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D1%84%D0%BE%D0%BD%D0%B8%D1%8F) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_e497da609bd35e47"></a>
@@ -482,7 +502,7 @@ audio\TinySoundFont\tsf_channel_get_preset_bank(input_f input_channel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
 | `channel` | `int` | — |
 
 **Тип результата LMX:** `TSFDEF_int`.
@@ -505,6 +525,8 @@ audio\TinySoundFont\tsf_channel_get_preset_index(input_f input_channel)
 
 Источник: [tsf.h:237](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L237) · [tsf.h:238](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L238)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Стереофония](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D1%84%D0%BE%D0%BD%D0%B8%D1%8F) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+
 
 <a id="method-capi_054e2cf4591ee664"></a>
 ## `tsf_channel_get_preset_number`
@@ -513,7 +535,7 @@ audio\TinySoundFont\tsf_channel_get_preset_index(input_f input_channel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
 | `channel` | `int` | — |
 
 **Тип результата LMX:** `TSFDEF_int`.
@@ -534,7 +556,7 @@ audio\TinySoundFont\tsf_channel_get_preset_number(input_f input_channel)
 
 Источник: [tsf.h:240](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L240)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Стереофония](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D1%84%D0%BE%D0%BD%D0%B8%D1%8F) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_a22cdae3eeaf4418"></a>
@@ -544,7 +566,7 @@ audio\TinySoundFont\tsf_channel_get_preset_number(input_f input_channel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
 | `channel` | `int` | — |
 
 **Тип результата LMX:** `TSFDEF_float`.
@@ -565,7 +587,7 @@ audio\TinySoundFont\tsf_channel_get_tuning(input_f input_channel)
 
 Источник: [tsf.h:245](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L245)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Стереофония](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D1%84%D0%BE%D0%BD%D0%B8%D1%8F) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_4be8b14810c9ad54"></a>
@@ -575,7 +597,7 @@ audio\TinySoundFont\tsf_channel_get_tuning(input_f input_channel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
 | `channel` | `int` | — |
 
 **Тип результата LMX:** `TSFDEF_float`.
@@ -596,7 +618,7 @@ audio\TinySoundFont\tsf_channel_get_volume(input_f input_channel)
 
 Источник: [tsf.h:242](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L242)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Стереофония](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D1%84%D0%BE%D0%BD%D0%B8%D1%8F) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_c6546233be2c9254"></a>
@@ -606,7 +628,7 @@ audio\TinySoundFont\tsf_channel_get_volume(input_f input_channel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
 | `channel` | `int` | — |
 | `controller` | `int` | — |
 | `control_value` | `int` | — |
@@ -629,7 +651,7 @@ audio\TinySoundFont\tsf_channel_midi_control(input_f input_channel input_control
 
 Источник: [tsf.h:235](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L235)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Стереофония](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D1%84%D0%BE%D0%BD%D0%B8%D1%8F) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_194ec59560ebb39f"></a>
@@ -639,7 +661,7 @@ audio\TinySoundFont\tsf_channel_midi_control(input_f input_channel input_control
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
 | `channel` | `int` | — |
 | `key` | `int` | — |
 
@@ -661,7 +683,7 @@ audio\TinySoundFont\tsf_channel_note_off(input_f input_channel input_key)
 
 Источник: [tsf.h:229](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L229)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Стереофония](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D1%84%D0%BE%D0%BD%D0%B8%D1%8F) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_3c0f79d2ff75cf11"></a>
@@ -671,7 +693,7 @@ audio\TinySoundFont\tsf_channel_note_off(input_f input_channel input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
 | `channel` | `int` | — |
 
 **Тип результата LMX:** `TSFDEF_void`.
@@ -692,7 +714,7 @@ audio\TinySoundFont\tsf_channel_note_off_all(input_f input_channel)
 
 Источник: [tsf.h:230](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L230)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Стереофония](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D1%84%D0%BE%D0%BD%D0%B8%D1%8F) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_b32accd926dcfba4"></a>
@@ -702,7 +724,7 @@ audio\TinySoundFont\tsf_channel_note_off_all(input_f input_channel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
 | `channel` | `int` | номер канала |
 | `key` | `int` | обратите внимание, что значение между 0 и 127 (60  находится в середине C) |
 | `vel` | `float` | скорость как float между 0.0 (равна отметке) и 1.0 (полная) |
@@ -727,6 +749,8 @@ audio\TinySoundFont\tsf_channel_note_on(input_f input_channel input_key input_ve
 
 Источник: [tsf.h:223](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L223) · [tsf.h:228](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L228)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Стереофония](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D1%84%D0%BE%D0%BD%D0%B8%D1%8F) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+
 
 <a id="method-capi_4e5ebb1de501f411"></a>
 ## `tsf_channel_set_bank`
@@ -735,7 +759,7 @@ audio\TinySoundFont\tsf_channel_note_on(input_f input_channel input_key input_ve
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
 | `channel` | `int` | — |
 | `bank` | `int` | — |
 
@@ -757,7 +781,7 @@ audio\TinySoundFont\tsf_channel_set_bank(input_f input_channel input_bank)
 
 Источник: [tsf.h:214](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L214)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Стереофония](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D1%84%D0%BE%D0%BD%D0%B8%D1%8F) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_a524fcfe5fcab86e"></a>
@@ -767,7 +791,7 @@ audio\TinySoundFont\tsf_channel_set_bank(input_f input_channel input_bank)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
 | `channel` | `int` | — |
 | `bank` | `int` | — |
 | `preset_number` | `int` | — |
@@ -790,7 +814,7 @@ audio\TinySoundFont\tsf_channel_set_bank_preset(input_f input_channel input_bank
 
 Источник: [tsf.h:215](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L215)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Стереофония](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D1%84%D0%BE%D0%BD%D0%B8%D1%8F) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_04728fc46dade23e"></a>
@@ -800,7 +824,7 @@ audio\TinySoundFont\tsf_channel_set_bank_preset(input_f input_channel input_bank
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
 | `channel` | `int` | — |
 | `pan` | `float` | — |
 
@@ -822,7 +846,7 @@ audio\TinySoundFont\tsf_channel_set_pan(input_f input_channel input_pan)
 
 Источник: [tsf.h:216](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L216)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Стереофония](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D1%84%D0%BE%D0%BD%D0%B8%D1%8F) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_85d6991570e2b95d"></a>
@@ -832,7 +856,7 @@ audio\TinySoundFont\tsf_channel_set_pan(input_f input_channel input_pan)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
 | `channel` | `int` | — |
 | `pitch_range` | `float` | — |
 
@@ -854,7 +878,7 @@ audio\TinySoundFont\tsf_channel_set_pitchrange(input_f input_channel input_pitch
 
 Источник: [tsf.h:219](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L219)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Стереофония](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D1%84%D0%BE%D0%BD%D0%B8%D1%8F) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_146b47c5e1f98ed6"></a>
@@ -864,7 +888,7 @@ audio\TinySoundFont\tsf_channel_set_pitchrange(input_f input_channel input_pitch
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
 | `channel` | `int` | — |
 | `pitch_wheel` | `int` | — |
 
@@ -886,7 +910,7 @@ audio\TinySoundFont\tsf_channel_set_pitchwheel(input_f input_channel input_pitch
 
 Источник: [tsf.h:218](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L218)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Стереофония](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D1%84%D0%BE%D0%BD%D0%B8%D1%8F) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_3516db733864dbaa"></a>
@@ -896,7 +920,7 @@ audio\TinySoundFont\tsf_channel_set_pitchwheel(input_f input_channel input_pitch
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
 | `channel` | `int` | номер канала |
 | `preset_index` | `int` | index предустановки >= 0 и < tsf_get_presetcount() |
 
@@ -920,6 +944,8 @@ audio\TinySoundFont\tsf_channel_set_presetindex(input_f input_channel input_pres
 
 Источник: [tsf.h:198](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L198) · [tsf.h:212](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L212)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Стереофония](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D1%84%D0%BE%D0%BD%D0%B8%D1%8F) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+
 
 <a id="method-capi_d6e4eae2c1006f2f"></a>
 ## `tsf_channel_set_presetnumber`
@@ -928,7 +954,7 @@ audio\TinySoundFont\tsf_channel_set_presetindex(input_f input_channel input_pres
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
 | `channel` | `int` | — |
 | `preset_number` | `int` | — |
 | `CPP_DEFAULT0` | `int_flag_mididrums` | — |
@@ -951,7 +977,7 @@ audio\TinySoundFont\tsf_channel_set_presetnumber(input_f input_channel input_pre
 
 Источник: [tsf.h:213](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L213)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Стереофония](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D1%84%D0%BE%D0%BD%D0%B8%D1%8F) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_1bde72d49baceb0f"></a>
@@ -961,7 +987,7 @@ audio\TinySoundFont\tsf_channel_set_presetnumber(input_f input_channel input_pre
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
 | `channel` | `int` | — |
 | `flag_sustain` | `int` | — |
 
@@ -983,7 +1009,7 @@ audio\TinySoundFont\tsf_channel_set_sustain(input_f input_channel input_flag_sus
 
 Источник: [tsf.h:221](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L221)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Стереофония](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D1%84%D0%BE%D0%BD%D0%B8%D1%8F) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_881b6b9fbdd9bf25"></a>
@@ -993,7 +1019,7 @@ audio\TinySoundFont\tsf_channel_set_sustain(input_f input_channel input_flag_sus
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
 | `channel` | `int` | — |
 | `tuning` | `float` | — |
 
@@ -1015,7 +1041,7 @@ audio\TinySoundFont\tsf_channel_set_tuning(input_f input_channel input_tuning)
 
 Источник: [tsf.h:220](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L220)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Стереофония](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D1%84%D0%BE%D0%BD%D0%B8%D1%8F) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_e0247e4e8de2c29a"></a>
@@ -1025,7 +1051,7 @@ audio\TinySoundFont\tsf_channel_set_tuning(input_f input_channel input_tuning)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
 | `channel` | `int` | — |
 | `volume` | `float` | — |
 
@@ -1047,7 +1073,7 @@ audio\TinySoundFont\tsf_channel_set_volume(input_f input_channel input_volume)
 
 Источник: [tsf.h:217](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L217)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Стереофония](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D1%84%D0%BE%D0%BD%D0%B8%D1%8F) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_de912829bc4d2845"></a>
@@ -1057,7 +1083,7 @@ audio\TinySoundFont\tsf_channel_set_volume(input_f input_channel input_volume)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
 | `channel` | `int` | — |
 
 **Тип результата LMX:** `TSFDEF_void`.
@@ -1078,7 +1104,7 @@ audio\TinySoundFont\tsf_channel_sounds_off_all(input_f input_channel)
 
 Источник: [tsf.h:231](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L231)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Стереофония](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D1%84%D0%BE%D0%BD%D0%B8%D1%8F) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_25392c31f14654c5"></a>
@@ -1088,7 +1114,7 @@ audio\TinySoundFont\tsf_channel_sounds_off_all(input_f input_channel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
 
 **Тип результата LMX:** `TSFDEF_void`.
 
@@ -1110,6 +1136,8 @@ audio\TinySoundFont\tsf_close(input_f)
 
 Источник: [tsf.h:98](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L98) · [tsf.h:99](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L99)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+
 
 <a id="method-capi_df9a966c4510b295"></a>
 ## `tsf_copy`
@@ -1118,7 +1146,7 @@ audio\TinySoundFont\tsf_close(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
 
 **Тип результата LMX:** `@TSFDEF_tsf`.
 
@@ -1140,6 +1168,8 @@ audio\TinySoundFont\tsf_copy(input_f)
 
 Источник: [tsf.h:92](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L92) · [tsf.h:96](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L96)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+
 
 <a id="method-capi_1c8aa7870cef8a56"></a>
 ## `tsf_get_presetcount`
@@ -1148,7 +1178,7 @@ audio\TinySoundFont\tsf_copy(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@const_tsf` | — |
+| `f` | `@const_tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
 
 **Тип результата LMX:** `TSFDEF_int`.
 
@@ -1170,6 +1200,8 @@ audio\TinySoundFont\tsf_get_presetcount(input_f)
 
 Источник: [tsf.h:107](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L107) · [tsf.h:108](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L108)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+
 
 <a id="method-capi_486b056f147d2cf9"></a>
 ## `tsf_get_presetindex`
@@ -1178,7 +1210,7 @@ audio\TinySoundFont\tsf_get_presetcount(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@const_tsf` | — |
+| `f` | `@const_tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
 | `bank` | `int` | — |
 | `preset_number` | `int` | — |
 
@@ -1202,6 +1234,8 @@ audio\TinySoundFont\tsf_get_presetindex(input_f input_bank input_preset_number)
 
 Источник: [tsf.h:104](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L104) · [tsf.h:105](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L105)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+
 
 <a id="method-capi_8a4eb5f102dd917f"></a>
 ## `tsf_get_presetname`
@@ -1210,7 +1244,7 @@ audio\TinySoundFont\tsf_get_presetindex(input_f input_bank input_preset_number)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@const_tsf` | — |
+| `f` | `@const_tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
 | `preset_index` | `int` | — |
 
 **Тип результата LMX:** `@TSFDEF_const_char`.
@@ -1232,6 +1266,8 @@ audio\TinySoundFont\tsf_get_presetname(input_f input_preset_index)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [tsf.h:110](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L110) · [tsf.h:111](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L111)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_2d1cec361388f64c"></a>
@@ -1263,6 +1299,8 @@ audio\TinySoundFont\tsf_load(input_stream)
 
 Источник: [tsf.h:89](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L89) · [tsf.h:90](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L90)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+
 
 <a id="method-capi_eff01f1da4cf7ae6"></a>
 ## `tsf_load_filename`
@@ -1271,7 +1309,7 @@ audio\TinySoundFont\tsf_load(input_stream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `const_char_ptr` | — |
+| `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 
 **Тип результата LMX:** `@TSFDEF_tsf`.
 
@@ -1292,6 +1330,8 @@ audio\TinySoundFont\tsf_load_filename(input_filename)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [tsf.h:69](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L69) · [tsf.h:70](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L70)
+
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_bc1551804c844b00"></a>
@@ -1324,6 +1364,8 @@ audio\TinySoundFont\tsf_load_memory(input_buffer input_size)
 
 Источник: [tsf.h:73](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L73) · [tsf.h:74](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L74)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+
 
 <a id="method-capi_e7488aa46dd5910f"></a>
 ## `tsf_note_off`
@@ -1332,7 +1374,7 @@ audio\TinySoundFont\tsf_load_memory(input_buffer input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
 | `preset_index` | `int` | — |
 | `key` | `int` | — |
 
@@ -1356,6 +1398,8 @@ audio\TinySoundFont\tsf_note_off(input_f input_preset_index input_key)
 
 Источник: [tsf.h:178](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L178) · [tsf.h:180](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L180)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+
 
 <a id="method-capi_7b29f6374cd9f265"></a>
 ## `tsf_note_off_all`
@@ -1364,7 +1408,7 @@ audio\TinySoundFont\tsf_note_off(input_f input_preset_index input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
 
 **Тип результата LMX:** `TSFDEF_void`.
 
@@ -1386,6 +1430,8 @@ audio\TinySoundFont\tsf_note_off_all(input_f)
 
 Источник: [tsf.h:183](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L183) · [tsf.h:184](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L184)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+
 
 <a id="method-capi_ed4d04c2447d0540"></a>
 ## `tsf_note_on`
@@ -1394,7 +1440,7 @@ audio\TinySoundFont\tsf_note_off_all(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
 | `preset_index` | `int` | index предустановки >= 0 и < tsf_get_presetcount() |
 | `key` | `int` | обратите внимание, что значение между 0 и 127 (60  находится в середине C) |
 | `vel` | `float` | скорость как float между 0.0 (равна отметке) и 1.0 (полная) |
@@ -1419,6 +1465,8 @@ audio\TinySoundFont\tsf_note_on(input_f input_preset_index input_key input_vel)
 
 Источник: [tsf.h:167](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L167) · [tsf.h:175](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L175)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+
 
 <a id="method-capi_eb73428d6a125c45"></a>
 ## `tsf_render_float`
@@ -1427,7 +1475,7 @@ audio\TinySoundFont\tsf_note_on(input_f input_preset_index input_key input_vel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
 | `buffer` | `@float` | — |
 | `samples` | `int` | — |
 | `CPP_DEFAULT0` | `int_flag_mixing` | — |
@@ -1450,7 +1498,7 @@ audio\TinySoundFont\tsf_render_float(input_f input_buffer input_samples input_CP
 
 Источник: [tsf.h:196](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L196)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_35a64b7fc0b0dff8"></a>
@@ -1460,7 +1508,7 @@ audio\TinySoundFont\tsf_render_float(input_f input_buffer input_samples input_CP
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
 | `buffer` | `@short` | целевой buffer выборок размера * output_channels * sizeof(type) |
 | `samples` | `int` | количество образцов для рендеринга |
 | `CPP_DEFAULT0` | `int_flag_mixing` | — |
@@ -1485,6 +1533,8 @@ audio\TinySoundFont\tsf_render_short(input_f input_buffer input_samples input_CP
 
 Источник: [tsf.h:189](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L189) · [tsf.h:195](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L195)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+
 
 <a id="method-capi_67ce18d22980401c"></a>
 ## `tsf_reset`
@@ -1493,7 +1543,7 @@ audio\TinySoundFont\tsf_render_short(input_f input_buffer input_samples input_CP
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
 
 **Тип результата LMX:** `TSFDEF_void`.
 
@@ -1515,6 +1565,8 @@ audio\TinySoundFont\tsf_reset(input_f)
 
 Источник: [tsf.h:101](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L101) · [tsf.h:102](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L102)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+
 
 <a id="method-capi_bcd2e06d1ba68838"></a>
 ## `tsf_set_max_voices`
@@ -1523,7 +1575,7 @@ audio\TinySoundFont\tsf_reset(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
 | `max_voices` | `int` | максимальное число для предварительного выделения и установки ограничения на |
 
 **Тип результата LMX:** `TSFDEF_int`.
@@ -1546,6 +1598,8 @@ audio\TinySoundFont\tsf_set_max_voices(input_f input_max_voices)
 
 Источник: [tsf.h:160](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L160) · [tsf.h:165](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L165)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+
 
 <a id="method-capi_7119b990a0e5d12c"></a>
 ## `tsf_set_output`
@@ -1554,7 +1608,7 @@ audio\TinySoundFont\tsf_set_max_voices(input_f input_max_voices)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
 | `outputmode` | `enum_TSFOutputMode` | моно или стерео и как упорядочиваются данные стереоканала |
 | `samplerate` | `int` | количество выборок в секунду (выходная частота) |
 | `CPP_DEFAULT0` | `float_global_gain_db` | — |
@@ -1593,6 +1647,8 @@ audio\TinySoundFont\tsf_set_output(input_f input_outputmode input_samplerate inp
 
 Источник: [tsf.h:127](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L127) · [tsf.h:154](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L154)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+
 
 <a id="method-capi_0427211921e9adb4"></a>
 ## `tsf_set_volume`
@@ -1601,7 +1657,7 @@ audio\TinySoundFont\tsf_set_output(input_f input_outputmode input_samplerate inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | Состояние синтезатора SoundFont, включая инструменты и голоса. † |
 | `global_gain` | `float` | желаемый объем, где 1.0 равен 100% |
 
 **Тип результата LMX:** `TSFDEF_void`.
@@ -1623,3 +1679,5 @@ audio\TinySoundFont\tsf_set_volume(input_f input_global_gain)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [tsf.h:156](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L156) · [tsf.h:158](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L158)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)

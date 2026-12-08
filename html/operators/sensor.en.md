@@ -47,6 +47,8 @@ Open a sensor and obtain measurements before passing them to an orientation esti
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6550226b781facf6).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_CloseSensor](https://wiki.libsdl.org/SDL3/SDL_CloseSensor) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`sensor\GetSensorData`](../../docs/core_catalog/bindings/sensor.lm2#L1021)
 
   Get the current state of an opened sensor.
@@ -65,6 +67,8 @@ Open a sensor and obtain measurements before passing them to an orientation esti
   Source: [SDL_sensor.c:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/sensor/SDL_sensor.c#L475) · [SDL_sensor.h:275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h#L275)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_35fbd87682928b01).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetSensorData](https://wiki.libsdl.org/SDL3/SDL_GetSensorData) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`sensor\GetSensorFromID`](../../docs/core_catalog/bindings/sensor.lm2#L988)
 
@@ -85,6 +89,8 @@ Open a sensor and obtain measurements before passing them to an orientation esti
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_950165937fc50292).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetSensorFromID](https://wiki.libsdl.org/SDL3/SDL_GetSensorFromID) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`sensor\GetSensorID`](../../docs/core_catalog/bindings/sensor.lm2#L1053)
 
   Get the instance ID of a sensor.
@@ -103,6 +109,8 @@ Open a sensor and obtain measurements before passing them to an orientation esti
   Source: [SDL_sensor.c:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/sensor/SDL_sensor.c#L457) · [SDL_sensor.h:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h#L264)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a17c09194c9795fe).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetSensorID](https://wiki.libsdl.org/SDL3/SDL_GetSensorID) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`sensor\GetSensorName`](../../docs/core_catalog/bindings/sensor.lm2#L1075)
 
@@ -123,6 +131,8 @@ Open a sensor and obtain measurements before passing them to an orientation esti
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4a8f8ae1dc5b9b3f).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetSensorName](https://wiki.libsdl.org/SDL3/SDL_GetSensorName) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`sensor\GetSensorNameForID`](../../docs/core_catalog/bindings/sensor.lm2#L966)
 
   Get the implementation dependent name of a sensor.
@@ -141,6 +151,8 @@ Open a sensor and obtain measurements before passing them to an orientation esti
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8966b99c8352ffa6).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetSensorNameForID](https://wiki.libsdl.org/SDL3/SDL_GetSensorNameForID) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`sensor\GetSensorNonPortableType`](../../docs/core_catalog/bindings/sensor.lm2#L1086)
 
   Get the platform dependent type of a sensor.
@@ -158,6 +170,8 @@ Open a sensor and obtain measurements before passing them to an orientation esti
   Source: [SDL_sensor.c:439](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/sensor/SDL_sensor.c#L439) · [SDL_sensor.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h#L254)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7b5a7a1707768e01).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetSensorNonPortableType](https://wiki.libsdl.org/SDL3/SDL_GetSensorNonPortableType) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`sensor\GetSensorNonPortableTypeForID`](../../docs/core_catalog/bindings/sensor.lm2#L977)
 
@@ -178,6 +192,8 @@ Open a sensor and obtain measurements before passing them to an orientation esti
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_79f4dfc052322398).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetSensorNonPortableTypeForID](https://wiki.libsdl.org/SDL3/SDL_GetSensorNonPortableTypeForID) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`sensor\GetSensorProperties`](../../docs/core_catalog/bindings/sensor.lm2#L1042)
 
   Get the properties associated with a sensor.
@@ -196,6 +212,8 @@ Open a sensor and obtain measurements before passing them to an orientation esti
   Source: [SDL_sensor.h:221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h#L221) · [SDL_sensor.h:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h#L230)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f36eeb82a091742d).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetSensorProperties](https://wiki.libsdl.org/SDL3/SDL_GetSensorProperties) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`sensor\GetSensorType`](../../docs/core_catalog/bindings/sensor.lm2#L1064)
 
@@ -216,6 +234,8 @@ Open a sensor and obtain measurements before passing them to an orientation esti
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cc37b95b3eb3c10d).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetSensorType](https://wiki.libsdl.org/SDL3/SDL_GetSensorType) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`sensor\GetSensorTypeForID`](../../docs/core_catalog/bindings/sensor.lm2#L955)
 
   Get the type of a sensor.
@@ -234,6 +254,8 @@ Open a sensor and obtain measurements before passing them to an orientation esti
   Source: [SDL_sensor.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h#L173) · [SDL_sensor.h:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h#L184)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_00f401ece934abd5).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetSensorTypeForID](https://wiki.libsdl.org/SDL3/SDL_GetSensorTypeForID) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`sensor\GetSensors`](../../docs/core_catalog/bindings/sensor.lm2#L1108)
 
@@ -255,6 +277,8 @@ Open a sensor and obtain measurements before passing them to an orientation esti
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b052d524ffee5cf5).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetSensors](https://wiki.libsdl.org/SDL3/SDL_GetSensors) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`sensor\OpenSensor`](../../docs/core_catalog/bindings/sensor.lm2#L995)
 
   Open a sensor for use.
@@ -274,6 +298,8 @@ Open a sensor and obtain measurements before passing them to an orientation esti
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e1136487c5b20fe1).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_OpenSensor](https://wiki.libsdl.org/SDL3/SDL_OpenSensor) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`sensor\UpdateSensors`](../../docs/core_catalog/bindings/sensor.lm2#L1030)
 
   Update the current state of the open sensors.
@@ -289,6 +315,8 @@ Open a sensor and obtain measurements before passing them to an orientation esti
   Source: [SDL_sensor.h:299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h#L299) · [SDL_sensor.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h#L310)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dffc005f58b07d64).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_UpdateSensors](https://wiki.libsdl.org/SDL3/SDL_UpdateSensors) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 <a id="purpose-fusion"></a>
 ## Sensor fusion and orientation estimation
@@ -321,6 +349,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_42ea576fdd179681).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion: FusionAhrsGetEarthAcceleration](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.h#L127)
+
 - [`sensor\FusionAhrsGetFlags`](../../docs/core_catalog/bindings/sensor.lm2#L148)
 
   Returns the flags.
@@ -338,6 +368,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
   Source: [FusionAhrs.c:553](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.c#L553) · [FusionAhrs.h:131](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.h#L131)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_8e43735e0344f0a3).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion: FusionAhrsGetFlags](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.h#L131)
 
 - [`sensor\FusionAhrsGetGravity`](../../docs/core_catalog/bindings/sensor.lm2#L188)
 
@@ -357,6 +389,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_be1318cb7cc1a833).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion: FusionAhrsGetGravity](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.h#L123)
+
 - [`sensor\FusionAhrsGetInternalStates`](../../docs/core_catalog/bindings/sensor.lm2#L159)
 
   Returns the internal states.
@@ -374,6 +408,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
   Source: [FusionAhrs.c:536](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.c#L536) · [FusionAhrs.h:129](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.h#L129)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_31623832b395a578).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion: FusionAhrsGetInternalStates](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.h#L129)
 
 - [`sensor\FusionAhrsGetLinearAcceleration`](../../docs/core_catalog/bindings/sensor.lm2#L195)
 
@@ -393,6 +429,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_3271a64aea65db7a).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion: FusionAhrsGetLinearAcceleration](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.h#L125)
+
 - [`sensor\FusionAhrsGetQuaternion`](../../docs/core_catalog/bindings/sensor.lm2#L170)
 
   Returns the quaternion.
@@ -411,6 +449,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_5e37f6e3b0ff843b).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion: FusionAhrsGetQuaternion](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.h#L119)
+
 - [`sensor\FusionAhrsInitialise`](../../docs/core_catalog/bindings/sensor.lm2#L43)
 
   Initialises the AHRS structure.
@@ -426,6 +466,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
   Source: [FusionAhrs.c:65](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.c#L65) · [FusionAhrs.h:103](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.h#L103)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_c67c71481b79fcca).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion: FusionAhrsInitialise](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.h#L103)
 
 - [`sensor\FusionAhrsRestart`](../../docs/core_catalog/bindings/sensor.lm2#L49)
 
@@ -443,6 +485,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_7ff3f79cec07aebb).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion: FusionAhrsRestart](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.h#L109)
+
 - [`sensor\FusionAhrsSetHeading`](../../docs/core_catalog/bindings/sensor.lm2#L628)
 
   Sets the heading.
@@ -458,6 +502,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
   Source: [FusionAhrs.c:568](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.c#L568) · [FusionAhrs.h:133](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.h#L133)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_f5c7bea81bbc53e6).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion: FusionAhrsSetHeading](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.h#L133)
 
 - [`sensor\FusionAhrsSetQuaternion`](../../docs/core_catalog/bindings/sensor.lm2#L570)
 
@@ -475,6 +521,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_9fa27daae68e38bf).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion: FusionAhrsSetQuaternion](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.h#L121)
+
 - [`sensor\FusionAhrsSetSamplePeriod`](../../docs/core_catalog/bindings/sensor.lm2#L640)
 
   Sets the sample period. The sample period must be approximately equal to the current settings. This function is intended to be called before each algorithm update to compensate for gyroscope sample clock errors.
@@ -490,6 +538,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
   Source: [FusionAhrs.c:102](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.c#L102) · [FusionAhrs.h:107](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.h#L107)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_e44944b8c962200d).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion: FusionAhrsSetSamplePeriod](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.h#L107)
 
 - [`sensor\FusionAhrsSetSettings`](../../docs/core_catalog/bindings/sensor.lm2#L558)
 
@@ -507,6 +557,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_59fca9fc6c8a3e2f).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion: FusionAhrsSetSettings](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.h#L105)
+
 - [`sensor\FusionAhrsSkipStartup`](../../docs/core_catalog/bindings/sensor.lm2#L56)
 
   Skips startup. This function is intended to be called before the first algorithm update when the initial orientation is already known.
@@ -522,6 +574,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
   Source: [FusionAhrs.c:137](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.c#L137) · [FusionAhrs.h:111](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.h#L111)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_78a42c12935d4572).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion: FusionAhrsSkipStartup](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.h#L111)
 
 - [`sensor\FusionAhrsUpdate`](../../docs/core_catalog/bindings/sensor.lm2#L600)
 
@@ -539,6 +593,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_1cd9124b3ec908f2).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion: FusionAhrsUpdate](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.h#L113)
+
 - [`sensor\FusionAhrsUpdateExternalHeading`](../../docs/core_catalog/bindings/sensor.lm2#L616)
 
   Updates the AHRS algorithm using the gyroscope, accelerometer, and an external measurement of heading.
@@ -555,6 +611,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_8c2330c4add6a873).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion: FusionAhrsUpdateExternalHeading](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.h#L117)
+
 - [`sensor\FusionAhrsUpdateNoMagnetometer`](../../docs/core_catalog/bindings/sensor.lm2#L584)
 
   Updates the AHRS algorithm using the gyroscope and accelerometer.
@@ -570,6 +628,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
   Source: [FusionAhrs.c:427](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.c#L427) · [FusionAhrs.h:115](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.h#L115)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_54055d5cdb39db85).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion: FusionAhrsUpdateNoMagnetometer](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionAhrs.h#L115)
 
 - [`sensor\FusionBiasGetOffset`](../../docs/core_catalog/bindings/sensor.lm2#L227)
 
@@ -589,6 +649,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_be0112f7c0cc6633).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion: FusionBiasGetOffset](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionBias.h#L53)
+
 - [`sensor\FusionBiasInitialise`](../../docs/core_catalog/bindings/sensor.lm2#L76)
 
   Initialises the bias structure.
@@ -604,6 +666,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
   Source: [FusionBias.c:33](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionBias.c#L33) · [FusionBias.h:47](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionBias.h#L47)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_34fbc5f6932b6c23).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion: FusionBiasInitialise](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionBias.h#L47)
 
 - [`sensor\FusionBiasSetOffset`](../../docs/core_catalog/bindings/sensor.lm2#L679)
 
@@ -621,6 +685,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_9162f777b693ce80).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion: FusionBiasSetOffset](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionBias.h#L55)
+
 - [`sensor\FusionBiasSetSettings`](../../docs/core_catalog/bindings/sensor.lm2#L667)
 
   Sets the settings.
@@ -636,6 +702,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
   Source: [FusionBias.c:43](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionBias.c#L43) · [FusionBias.h:49](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionBias.h#L49)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_dbfb7945985828c5).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion: FusionBiasSetSettings](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionBias.h#L49)
 
 - [`sensor\FusionBiasUpdate`](../../docs/core_catalog/bindings/sensor.lm2#L655)
 
@@ -655,6 +723,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_59c9f5d3e31cdfd0).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion: FusionBiasUpdate](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionBias.h#L51)
+
 - [`sensor\FusionCompass`](../../docs/core_catalog/bindings/sensor.lm2#L799)
 
   Calculates magnetic heading.
@@ -672,6 +742,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
   Source: [FusionCompass.c:16](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionCompass.c#L16) · [FusionCompass.h:19](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionCompass.h#L19)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_6a728d8d6d52e9bc).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion](https://github.com/xioTechnologies/Fusion)
 
 - [`sensor\FusionModelInertial`](../../docs/core_catalog/bindings/sensor.lm2#L769)
 
@@ -691,6 +763,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_aa61c5d1e387690f).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion](https://github.com/xioTechnologies/Fusion)
+
 - [`sensor\FusionModelMagnetic`](../../docs/core_catalog/bindings/sensor.lm2#L751)
 
   Magnetometer sensor model.
@@ -708,6 +782,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
   Source: [FusionModel.h:31](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionModel.h#L31) · [FusionModel.h:38](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionModel.h#L38)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_4771c47c4edbc4f7).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion](https://github.com/xioTechnologies/Fusion)
 
 <a id="purpose-math"></a>
 ## Vectors, matrices and quaternions
@@ -736,6 +812,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_b18000eeb1985988).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion: FusionArcSin](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L145)
+
 - [`sensor\FusionDegreesToRadians`](../../docs/core_catalog/bindings/sensor.lm2#L512)
 
   Converts degrees to radians.
@@ -762,6 +840,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_dfee8ba25a523c7d).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion: FusionDegreesToRadians](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L123)
+
 - [`sensor\FusionFastInverseSqrt`](../../docs/core_catalog/bindings/sensor.lm2#L546)
 
   Calculates the reciprocal of the square root. See https://pizer.wordpress.com/2008/10/12/fast-inverse-square-root/
@@ -779,6 +859,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
   Source: [FusionMath.h:160](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L160) · [FusionMath.h:166](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L166)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_ec8de1bb8135359f).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion: FusionFastInverseSqrt](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L166)
 
 - [`sensor\FusionMatrixMultiply`](../../docs/core_catalog/bindings/sensor.lm2#L693)
 
@@ -798,6 +880,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_759132bf635fd23f).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion: FusionMatrixMultiply](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L512)
+
 - [`sensor\FusionMatrixScale`](../../docs/core_catalog/bindings/sensor.lm2#L707)
 
   Returns a scaled matrix.
@@ -815,6 +899,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
   Source: [FusionMath.h:483](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L483) · [FusionMath.h:489](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L489)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_4d7830d7412f265f).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion: FusionMatrixScale](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L489)
 
 - [`sensor\FusionQuaternionAdd`](../../docs/core_catalog/bindings/sensor.lm2#L283)
 
@@ -834,6 +920,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_b4c472f1e46a1b36).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion: FusionQuaternionAdd](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L347)
+
 - [`sensor\FusionQuaternionHadamard`](../../docs/core_catalog/bindings/sensor.lm2#L291)
 
   Returns the Hadamard (element-wise) product.
@@ -851,6 +939,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
   Source: [FusionMath.h:386](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L386) · [FusionMath.h:392](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L392)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_72c8501d62a919ac).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion: FusionQuaternionHadamard](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L392)
 
 - [`sensor\FusionQuaternionNorm`](../../docs/core_catalog/bindings/sensor.lm2#L343)
 
@@ -870,6 +960,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_201b67b38aa81548).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion: FusionQuaternionNorm](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L463)
+
 - [`sensor\FusionQuaternionNormSquared`](../../docs/core_catalog/bindings/sensor.lm2#L350)
 
   Returns the quaternion norm squared.
@@ -887,6 +979,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
   Source: [FusionMath.h:449](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L449) · [FusionMath.h:454](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L454)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_75befd6da64c69ed).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion: FusionQuaternionNormSquared](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L454)
 
 - [`sensor\FusionQuaternionNormalise`](../../docs/core_catalog/bindings/sensor.lm2#L332)
 
@@ -906,6 +1000,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_57cacfb8e74f78b1).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion: FusionQuaternionNormalise](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L472)
+
 - [`sensor\FusionQuaternionProduct`](../../docs/core_catalog/bindings/sensor.lm2#L299)
 
   Returns the quaternion product: a * b.
@@ -923,6 +1019,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
   Source: [FusionMath.h:404](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L404) · [FusionMath.h:410](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L410)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_6ae9c3e734513099).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion: FusionQuaternionProduct](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L410)
 
 - [`sensor\FusionQuaternionScale`](../../docs/core_catalog/bindings/sensor.lm2#L735)
 
@@ -942,6 +1040,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_9555842eeb11ffbf).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion: FusionQuaternionScale](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L365)
+
 - [`sensor\FusionQuaternionSum`](../../docs/core_catalog/bindings/sensor.lm2#L357)
 
   Returns the sum of the elements.
@@ -959,6 +1059,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
   Source: [FusionMath.h:377](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L377) · [FusionMath.h:382](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L382)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_2cf6f6c42310e9ac).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion: FusionQuaternionSum](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L382)
 
 - [`sensor\FusionQuaternionToEuler`](../../docs/core_catalog/bindings/sensor.lm2#L310)
 
@@ -978,6 +1080,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_03c4e193bdcaf6ff).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion: FusionQuaternionToEuler](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L571)
+
 - [`sensor\FusionQuaternionToMatrix`](../../docs/core_catalog/bindings/sensor.lm2#L321)
 
   Converts a quaternion to a rotation matrix.
@@ -995,6 +1099,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
   Source: [FusionMath.h:530](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L530) · [FusionMath.h:539](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L539)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_e0e0ed3c0b0faf65).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion: FusionQuaternionToMatrix](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L539)
 
 - [`sensor\FusionQuaternionVectorProduct`](../../docs/core_catalog/bindings/sensor.lm2#L721)
 
@@ -1014,6 +1120,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_be35048c3fefb59e).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion: FusionQuaternionVectorProduct](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L433)
+
 - [`sensor\FusionRadiansToDegrees`](../../docs/core_catalog/bindings/sensor.lm2#L523)
 
   Converts radians to degrees.
@@ -1031,6 +1139,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
   Source: [FusionMath.h:127](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L127) · [FusionMath.h:132](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L132)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_35c7a1c25d1d4f6d).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion: FusionRadiansToDegrees](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L132)
 
 - [`sensor\FusionVectorAdd`](../../docs/core_catalog/bindings/sensor.lm2#L403)
 
@@ -1050,6 +1160,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_c7ea014fad2437f9).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion: FusionVectorAdd](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L209)
+
 - [`sensor\FusionVectorCross`](../../docs/core_catalog/bindings/sensor.lm2#L411)
 
   Returns the cross product: a cross b.
@@ -1067,6 +1179,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
   Source: [FusionMath.h:280](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L280) · [FusionMath.h:286](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L286)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_7889087a92396a4d).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion: FusionVectorCross](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L286)
 
 - [`sensor\FusionVectorDot`](../../docs/core_catalog/bindings/sensor.lm2#L440)
 
@@ -1086,6 +1200,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_b6b28cbf2b9567e5).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion: FusionVectorDot](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L303)
+
 - [`sensor\FusionVectorEqual`](../../docs/core_catalog/bindings/sensor.lm2#L453)
 
   Returns true if the vectors are equal.
@@ -1103,6 +1219,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
   Source: [FusionMath.h:191](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L191) · [FusionMath.h:197](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L197)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_44f740c921eef6bc).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion: FusionVectorEqual](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L197)
 
 - [`sensor\FusionVectorHadamard`](../../docs/core_catalog/bindings/sensor.lm2#L419)
 
@@ -1122,6 +1240,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_20d9d586701c5734).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion: FusionVectorHadamard](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L269)
+
 - [`sensor\FusionVectorIsZero`](../../docs/core_catalog/bindings/sensor.lm2#L500)
 
   Returns true if the vector is zero.
@@ -1139,6 +1259,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
   Source: [FusionMath.h:182](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L182) · [FusionMath.h:187](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L187)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_dae2363464d74ddf).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion: FusionVectorIsZero](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L187)
 
 - [`sensor\FusionVectorNorm`](../../docs/core_catalog/bindings/sensor.lm2#L475)
 
@@ -1158,6 +1280,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_a9bea39014c06d51).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion: FusionVectorNorm](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L321)
+
 - [`sensor\FusionVectorNormSquared`](../../docs/core_catalog/bindings/sensor.lm2#L482)
 
   Returns the vector magnitude squared.
@@ -1175,6 +1299,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
   Source: [FusionMath.h:307](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L307) · [FusionMath.h:312](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L312)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_a94df8d27e4f179c).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion: FusionVectorNormSquared](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L312)
 
 - [`sensor\FusionVectorNormalise`](../../docs/core_catalog/bindings/sensor.lm2#L464)
 
@@ -1194,6 +1320,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_0b84d7006acb1d6e).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion: FusionVectorNormalise](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L330)
+
 - [`sensor\FusionVectorScale`](../../docs/core_catalog/bindings/sensor.lm2#L813)
 
   Returns a scaled vector.
@@ -1211,6 +1339,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
   Source: [FusionMath.h:237](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L237) · [FusionMath.h:243](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L243)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_be8af8241c0f719e).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion: FusionVectorScale](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L243)
 
 - [`sensor\FusionVectorSubtract`](../../docs/core_catalog/bindings/sensor.lm2#L427)
 
@@ -1230,6 +1360,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_76a3850b6af6b646).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion: FusionVectorSubtract](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L226)
+
 - [`sensor\FusionVectorSum`](../../docs/core_catalog/bindings/sensor.lm2#L489)
 
   Returns the sum of the elements.
@@ -1247,6 +1379,8 @@ AHRS state persists between measurements. After an update, obtain the orientatio
   Source: [FusionMath.h:254](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L254) · [FusionMath.h:259](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L259)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_c46b4c0d52f40eed).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion: FusionVectorSum](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L259)
 
 <a id="example-capi_dfee8ba25a523c7d"></a>
 ### Example: `sensor\FusionDegreesToRadians`
@@ -1300,6 +1434,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_05764c99e17b0f39).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion](https://github.com/xioTechnologies/Fusion)
+
 - [`sensor\FusionRemap`](../../docs/core_catalog/bindings/sensor.lm2#L783)
 
   Remaps the sensor axes to the body frame.
@@ -1318,6 +1454,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_2f13d24f58d1e3fa).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion](https://github.com/xioTechnologies/Fusion)
+
 - [`sensor\FusionRemapAlignmentToString`](../../docs/core_catalog/bindings/sensor.lm2#L379)
 
   Returns a string representation of the alignment.
@@ -1335,5 +1473,7 @@ Test execution status: `NOT_RUN`.
   Source: [FusionRemap.c:15](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionRemap.c#L15) · [FusionRemap.h:55](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionRemap.h#L55)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_6b842cf432c65c1e).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion](https://github.com/xioTechnologies/Fusion)
 
 [All operator groups](../operators.en.md)

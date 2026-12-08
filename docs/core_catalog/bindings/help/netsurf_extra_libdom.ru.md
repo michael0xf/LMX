@@ -6,6 +6,8 @@
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
+† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+
 <a id="method-capi_0dbb77b8862760f5"></a>
 ## `dom__html_select_element_add`
 
@@ -13,7 +15,7 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `select` | `@dom_html_select_element` | — |
+| `select` | `@dom_html_select_element` | Объект DOM, представляющий HTML-элемент select. † |
 | `ele` | `@struct_dom_html_element` | — |
 | `before` | `@struct_dom_html_element` | — |
 
@@ -36,6 +38,8 @@ document\dom\libdom\dom__html_select_element_add(input_select input_ele input_be
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [html_select_element.c:636](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_select_element.c#L636) · [html_select_element.h:75](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L75) · [html_select_element.h:76](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L76)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_30e61df7138c4ddc"></a>
@@ -68,6 +72,8 @@ document\dom\libdom\dom__html_select_element_get_options(input_ele input_col)
 
 Источник: [html_select_element.c:476](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_select_element.c#L476) · [html_select_element.h:43](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L43)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_26eda91c0dfe246a"></a>
 ## `dom_attr_get_bool`
@@ -98,6 +104,8 @@ document\dom\libdom\dom_attr_get_bool(input_a input_value)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [attr.c:332](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/attr.c#L332) · [attr.h:142](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L142)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_3d8a68f74dfa1983"></a>
@@ -130,6 +138,8 @@ document\dom\libdom\dom_attr_get_integer(input_a input_value)
 
 Источник: [attr.c:198](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/attr.c#L198) · [attr.h:138](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L138)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_e566f430eee3ffd6"></a>
 ## `dom_attr_get_name`
@@ -139,7 +149,7 @@ document\dom\libdom\dom_attr_get_integer(input_a input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `attr` | `@struct_dom_attr` | — |
-| `result` | `@@dom_string` | — |
+| `result` | `@@dom_string` | Значение свойства DOM `name`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -159,7 +169,7 @@ document\dom\libdom\dom_attr_get_name(input_attr input_result)
 
 Источник: [attr.h:53](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L53)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_0c3e374991e68880"></a>
@@ -190,6 +200,8 @@ document\dom\libdom\dom_attr_get_owner_element(input_attr input_result)
 
 Источник: [attr.h:86](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L86) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_95c13a912ab02a0f"></a>
 ## `dom_attr_get_schema_type_info`
@@ -199,7 +211,7 @@ document\dom\libdom\dom_attr_get_owner_element(input_attr input_result)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `attr` | `@struct_dom_attr` | — |
-| `result` | `@@struct_dom_type_info` | — |
+| `result` | `@@struct_dom_type_info` | Значение свойства DOM `schema_type_info`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -219,7 +231,7 @@ document\dom\libdom\dom_attr_get_schema_type_info(input_attr input_result)
 
 Источник: [attr.h:95](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L95)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_3c5182171d499ee1"></a>
@@ -252,6 +264,8 @@ document\dom\libdom\dom_attr_get_short(input_a input_value)
 
 Источник: [attr.c:265](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/attr.c#L265) · [attr.h:140](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L140)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_6862d2f09e1f662a"></a>
 ## `dom_attr_get_specified`
@@ -261,7 +275,7 @@ document\dom\libdom\dom_attr_get_short(input_a input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `attr` | `@struct_dom_attr` | — |
-| `result` | `@native_bool` | — |
+| `result` | `@native_bool` | Значение свойства DOM `specified`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -281,7 +295,7 @@ document\dom\libdom\dom_attr_get_specified(input_attr input_result)
 
 Источник: [attr.h:61](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L61)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_122ba09db486eb7e"></a>
@@ -328,6 +342,8 @@ document\dom\libdom\dom_attr_get_type(input_a)
 
 Источник: [attr.c:187](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/attr.c#L187) · [attr.h:113](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L113) · [attr.h:137](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L137)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_db536aeacf2af203"></a>
 ## `dom_attr_get_value`
@@ -337,7 +353,7 @@ document\dom\libdom\dom_attr_get_type(input_a)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `attr` | `@struct_dom_attr` | — |
-| `result` | `@@dom_string` | — |
+| `result` | `@@dom_string` | Значение свойства DOM `value`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -357,7 +373,7 @@ document\dom\libdom\dom_attr_get_value(input_attr input_result)
 
 Источник: [attr.h:70](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L70)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_091c9d78e3d5f3a2"></a>
@@ -390,6 +406,8 @@ document\dom\libdom\dom_attr_is_id(input_attr input_result)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_1845c03f8e4e9029"></a>
 ## `dom_attr_mark_readonly`
@@ -419,6 +437,8 @@ document\dom\libdom\dom_attr_mark_readonly(input_a)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [attr.c:399](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/attr.c#L399) · [attr.h:144](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L144) · [attr.h:145](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L145)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_9769bedb3c881030"></a>
@@ -451,6 +471,8 @@ document\dom\libdom\dom_attr_set_bool(input_a input_value)
 
 Источник: [attr.c:351](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/attr.c#L351) · [attr.h:143](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L143)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_492120e30e7467f5"></a>
 ## `dom_attr_set_integer`
@@ -481,6 +503,8 @@ document\dom\libdom\dom_attr_set_integer(input_a input_value)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [attr.c:217](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/attr.c#L217) · [attr.h:139](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L139)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_06a654ef9aee50c1"></a>
@@ -513,6 +537,8 @@ document\dom\libdom\dom_attr_set_short(input_a input_value)
 
 Источник: [attr.c:284](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/attr.c#L284) · [attr.h:141](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L141)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_c632eba367b2900d"></a>
 ## `dom_attr_set_value`
@@ -522,7 +548,7 @@ document\dom\libdom\dom_attr_set_short(input_a input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `attr` | `@struct_dom_attr` | — |
-| `value` | `@dom_string` | — |
+| `value` | `@dom_string` | Значение, присваиваемое свойству DOM `value`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -542,7 +568,7 @@ document\dom\libdom\dom_attr_set_value(input_attr input_value)
 
 Источник: [attr.h:78](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L78)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_1d6d073720039507"></a>
@@ -553,7 +579,7 @@ document\dom\libdom\dom_attr_set_value(input_attr input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `cdata` | `@struct_dom_characterdata` | — |
-| `data` | `@dom_string` | — |
+| `data` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -571,9 +597,9 @@ document\dom\libdom\dom_characterdata_append_data(input_cdata input_data)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [characterdata.h:88](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/characterdata.h#L88)
+Источник: [characterdata.h:88](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/characterdata.h#L88) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_94f5e5c5ccb9a247"></a>
@@ -607,6 +633,8 @@ document\dom\libdom\dom_characterdata_delete_data(input_cdata input_offset input
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_0af4432eb7753e86"></a>
 ## `dom_characterdata_get_data`
@@ -616,7 +644,7 @@ document\dom\libdom\dom_characterdata_delete_data(input_cdata input_offset input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `cdata` | `@struct_dom_characterdata` | — |
-| `data` | `@@dom_string` | — |
+| `data` | `@@dom_string` | Значение свойства DOM `data`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -636,7 +664,7 @@ document\dom\libdom\dom_characterdata_get_data(input_cdata input_data)
 
 Источник: [characterdata.h:48](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/characterdata.h#L48)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_1194f2b573e84593"></a>
@@ -647,7 +675,7 @@ document\dom\libdom\dom_characterdata_get_data(input_cdata input_data)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `cdata` | `@struct_dom_characterdata` | — |
-| `length` | `@dom_ulong` | — |
+| `length` | `@dom_ulong` | Значение свойства DOM `length`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -667,7 +695,7 @@ document\dom\libdom\dom_characterdata_get_length(input_cdata input_length)
 
 Источник: [characterdata.h:66](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/characterdata.h#L66)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_d64ac7982c61ce89"></a>
@@ -679,7 +707,7 @@ document\dom\libdom\dom_characterdata_get_length(input_cdata input_length)
 |---|---|---|
 | `cdata` | `@struct_dom_characterdata` | — |
 | `offset` | `uint32_t` | — |
-| `data` | `@dom_string` | — |
+| `data` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -697,9 +725,9 @@ document\dom\libdom\dom_characterdata_insert_data(input_cdata input_offset input
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [characterdata.h:97](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/characterdata.h#L97)
+Источник: [characterdata.h:97](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/characterdata.h#L97) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_4f46d35ec78ba941"></a>
@@ -712,7 +740,7 @@ document\dom\libdom\dom_characterdata_insert_data(input_cdata input_offset input
 | `cdata` | `@struct_dom_characterdata` | — |
 | `offset` | `uint32_t` | — |
 | `count` | `uint32_t` | — |
-| `data` | `@dom_string` | — |
+| `data` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -730,9 +758,9 @@ document\dom\libdom\dom_characterdata_replace_data(input_cdata input_offset inpu
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [characterdata.h:118](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/characterdata.h#L118)
+Источник: [characterdata.h:118](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/characterdata.h#L118) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_2e0c709e54be2d98"></a>
@@ -743,7 +771,7 @@ document\dom\libdom\dom_characterdata_replace_data(input_cdata input_offset inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `cdata` | `@struct_dom_characterdata` | — |
-| `data` | `@dom_string` | — |
+| `data` | `@dom_string` | Значение, присваиваемое свойству DOM `data`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -763,7 +791,7 @@ document\dom\libdom\dom_characterdata_set_data(input_cdata input_data)
 
 Источник: [characterdata.h:57](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/characterdata.h#L57)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_5678a36a5da6eeb7"></a>
@@ -776,7 +804,7 @@ document\dom\libdom\dom_characterdata_set_data(input_cdata input_data)
 | `cdata` | `@struct_dom_characterdata` | — |
 | `offset` | `uint32_t` | — |
 | `count` | `uint32_t` | — |
-| `data` | `@@dom_string` | — |
+| `data` | `@@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -794,9 +822,9 @@ document\dom\libdom\dom_characterdata_substring_data(input_cdata input_offset in
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [characterdata.h:75](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/characterdata.h#L75)
+Источник: [characterdata.h:75](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/characterdata.h#L75) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_f653a5e9efb81b41"></a>
@@ -828,6 +856,8 @@ document\dom\libdom\dom_document_adopt_node(input_doc input_node input_result)
 
 Источник: [document.h:415](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L415) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_ddc4f6b345b30f69"></a>
 ## `dom_document_create_attribute`
@@ -837,7 +867,7 @@ document\dom\libdom\dom_document_adopt_node(input_doc input_node input_result)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
-| `name` | `@dom_string` | — |
+| `name` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 | `result` | `@@struct_dom_attr` | — |
 
 **Тип результата LMX:** `dom_exception`.
@@ -856,7 +886,9 @@ document\dom\libdom\dom_document_create_attribute(input_doc input_name input_res
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [document.h:230](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L230) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
+Источник: [document.h:230](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L230) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_a2028d0e47ba53fb"></a>
@@ -867,8 +899,8 @@ document\dom\libdom\dom_document_create_attribute(input_doc input_name input_res
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
-| `namespace` | `@dom_string` | — |
-| `qname` | `@dom_string` | — |
+| `namespace` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
+| `qname` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 | `result` | `@@struct_dom_attr` | — |
 
 **Тип результата LMX:** `dom_exception`.
@@ -887,7 +919,9 @@ document\dom\libdom\dom_document_create_attribute_ns(input_doc input_namespace i
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [document.h:288](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L288) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
+Источник: [document.h:288](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L288) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_8bd5fdfe3b73597a"></a>
@@ -898,7 +932,7 @@ document\dom\libdom\dom_document_create_attribute_ns(input_doc input_namespace i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
-| `data` | `@dom_string` | — |
+| `data` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 | `result` | `@@struct_dom_cdata_section` | — |
 
 **Тип результата LMX:** `dom_exception`.
@@ -917,7 +951,9 @@ document\dom\libdom\dom_document_create_cdata_section(input_doc input_data input
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [document.h:205](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L205) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
+Источник: [document.h:205](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L205) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_98fc7a2ee51d86b5"></a>
@@ -928,7 +964,7 @@ document\dom\libdom\dom_document_create_cdata_section(input_doc input_data input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
-| `data` | `@dom_string` | — |
+| `data` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 | `result` | `@@struct_dom_comment` | — |
 
 **Тип результата LMX:** `dom_exception`.
@@ -947,7 +983,9 @@ document\dom\libdom\dom_document_create_comment(input_doc input_data input_resul
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [document.h:194](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L194) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
+Источник: [document.h:194](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L194) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_9b60990a77d2353f"></a>
@@ -978,6 +1016,8 @@ document\dom\libdom\dom_document_create_document_fragment(input_doc input_result
 
 Источник: [document.h:172](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L172) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_1851bbb85c0840cf"></a>
 ## `dom_document_create_element`
@@ -987,7 +1027,7 @@ document\dom\libdom\dom_document_create_document_fragment(input_doc input_result
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
-| `tag_name` | `@dom_string` | — |
+| `tag_name` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 | `result` | `@@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
 
 **Тип результата LMX:** `dom_exception`.
@@ -1006,7 +1046,9 @@ document\dom\libdom\dom_document_create_element(input_doc input_tag_name input_r
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [document.h:161](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L161) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
+Источник: [document.h:161](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L161) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_f247e4be0e7e1059"></a>
@@ -1017,8 +1059,8 @@ document\dom\libdom\dom_document_create_element(input_doc input_tag_name input_r
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
-| `namespace` | `@dom_string` | — |
-| `qname` | `@dom_string` | — |
+| `namespace` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
+| `qname` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 | `result` | `@@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
 
 **Тип результата LMX:** `dom_exception`.
@@ -1037,7 +1079,9 @@ document\dom\libdom\dom_document_create_element_ns(input_doc input_namespace inp
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [document.h:275](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L275) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
+Источник: [document.h:275](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L275) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_4263f8b82ae56667"></a>
@@ -1048,7 +1092,7 @@ document\dom\libdom\dom_document_create_element_ns(input_doc input_namespace inp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
-| `name` | `@dom_string` | — |
+| `name` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 | `result` | `@@struct_dom_entity_reference` | — |
 
 **Тип результата LMX:** `dom_exception`.
@@ -1067,7 +1111,9 @@ document\dom\libdom\dom_document_create_entity_reference(input_doc input_name in
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [document.h:241](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L241) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
+Источник: [document.h:241](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L241) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_2d6e868d2ac76a12"></a>
@@ -1078,8 +1124,8 @@ document\dom\libdom\dom_document_create_entity_reference(input_doc input_name in
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
-| `target` | `@dom_string` | — |
-| `data` | `@dom_string` | — |
+| `target` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
+| `data` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 | `result` | `@@struct_dom_processing_instruction` | — |
 
 **Тип результата LMX:** `dom_exception`.
@@ -1098,7 +1144,9 @@ document\dom\libdom\dom_document_create_processing_instruction(input_doc input_t
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [document.h:216](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L216) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
+Источник: [document.h:216](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L216) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_71d1970be4014ea5"></a>
@@ -1109,7 +1157,7 @@ document\dom\libdom\dom_document_create_processing_instruction(input_doc input_t
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
-| `data` | `@dom_string` | — |
+| `data` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 | `result` | `@@struct_dom_text` | — |
 
 **Тип результата LMX:** `dom_exception`.
@@ -1128,7 +1176,9 @@ document\dom\libdom\dom_document_create_text_node(input_doc input_data input_res
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [document.h:183](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L183) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
+Источник: [document.h:183](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L183) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_0fada98327dd9abe"></a>
@@ -1139,7 +1189,7 @@ document\dom\libdom\dom_document_create_text_node(input_doc input_data input_res
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
-| `result` | `@@struct_dom_document_type` | — |
+| `result` | `@@struct_dom_document_type` | Значение свойства DOM `doctype`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -1158,6 +1208,8 @@ document\dom\libdom\dom_document_get_doctype(input_doc input_result)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [document.h:133](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L133) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_1bf897f0e0832027"></a>
@@ -1188,6 +1240,8 @@ document\dom\libdom\dom_document_get_document_element(input_doc input_result)
 
 Источник: [document.h:151](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L151) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_c9ee7995830edae0"></a>
 ## `dom_document_get_dom_config`
@@ -1197,7 +1251,7 @@ document\dom\libdom\dom_document_get_document_element(input_doc input_result)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
-| `result` | `@@struct_dom_configuration` | — |
+| `result` | `@@struct_dom_configuration` | Значение свойства DOM `dom_config`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -1217,6 +1271,8 @@ document\dom\libdom\dom_document_get_dom_config(input_doc input_result)
 
 Источник: [document.h:424](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L424) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_c598ba829fec7a78"></a>
 ## `dom_document_get_element_by_id`
@@ -1226,7 +1282,7 @@ document\dom\libdom\dom_document_get_dom_config(input_doc input_result)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
-| `id` | `@dom_string` | — |
+| `id` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 | `result` | `@@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
 
 **Тип результата LMX:** `dom_exception`.
@@ -1245,7 +1301,9 @@ document\dom\libdom\dom_document_get_element_by_id(input_doc input_id input_resu
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [document.h:312](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L312) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
+Источник: [document.h:312](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L312) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_3678ac13be0273d7"></a>
@@ -1256,8 +1314,8 @@ document\dom\libdom\dom_document_get_element_by_id(input_doc input_id input_resu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
-| `tagname` | `@dom_string` | — |
-| `result` | `@@struct_dom_nodelist` | — |
+| `tagname` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
+| `result` | `@@struct_dom_nodelist` | Упорядоченная коллекция узлов DOM. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -1275,7 +1333,9 @@ document\dom\libdom\dom_document_get_elements_by_tag_name(input_doc input_tagnam
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [document.h:253](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L253) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
+Источник: [document.h:253](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L253) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_1b33e7599c79e20e"></a>
@@ -1286,9 +1346,9 @@ document\dom\libdom\dom_document_get_elements_by_tag_name(input_doc input_tagnam
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
-| `namespace` | `@dom_string` | — |
-| `localname` | `@dom_string` | — |
-| `result` | `@@struct_dom_nodelist` | — |
+| `namespace` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
+| `localname` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
+| `result` | `@@struct_dom_nodelist` | Упорядоченная коллекция узлов DOM. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -1306,7 +1366,9 @@ document\dom\libdom\dom_document_get_elements_by_tag_name_ns(input_doc input_nam
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [document.h:300](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L300) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
+Источник: [document.h:300](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L300) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_cae7e7e37a15303e"></a>
@@ -1317,7 +1379,7 @@ document\dom\libdom\dom_document_get_elements_by_tag_name_ns(input_doc input_nam
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
-| `result` | `@@dom_implementation` | — |
+| `result` | `@@dom_implementation` | Значение свойства DOM `implementation`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -1337,6 +1399,8 @@ document\dom\libdom\dom_document_get_implementation(input_doc input_result)
 
 Источник: [document.h:142](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L142) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_6e4bf9ae39c65aa6"></a>
 ## `dom_document_get_input_encoding`
@@ -1346,7 +1410,7 @@ document\dom\libdom\dom_document_get_implementation(input_doc input_result)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
-| `result` | `@@dom_string` | — |
+| `result` | `@@dom_string` | Значение свойства DOM `input_encoding`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -1366,6 +1430,8 @@ document\dom\libdom\dom_document_get_input_encoding(input_doc input_result)
 
 Источник: [document.h:323](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L323) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_a1ebfcbe4a5ad8a3"></a>
 ## `dom_document_get_quirks_mode`
@@ -1375,7 +1441,7 @@ document\dom\libdom\dom_document_get_input_encoding(input_doc input_result)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `doc` | `@dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
-| `result` | `@dom_document_quirks_mode` | — |
+| `result` | `@dom_document_quirks_mode` | Значение свойства DOM `quirks_mode`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -1395,6 +1461,8 @@ document\dom\libdom\dom_document_get_quirks_mode(input_doc input_result)
 
 Источник: [document.h:453](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L453) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_6efa0295ddc79b0e"></a>
 ## `dom_document_get_strict_error_checking`
@@ -1404,7 +1472,7 @@ document\dom\libdom\dom_document_get_quirks_mode(input_doc input_result)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
-| `result` | `@native_bool` | — |
+| `result` | `@native_bool` | Значение свойства DOM `strict_error_checking`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -1424,6 +1492,8 @@ document\dom\libdom\dom_document_get_strict_error_checking(input_doc input_resul
 
 Источник: [document.h:377](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L377) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_255d1a837001c499"></a>
 ## `dom_document_get_uri`
@@ -1433,7 +1503,7 @@ document\dom\libdom\dom_document_get_strict_error_checking(input_doc input_resul
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
-| `result` | `@@dom_string` | — |
+| `result` | `@@dom_string` | Значение свойства DOM `uri`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -1453,6 +1523,8 @@ document\dom\libdom\dom_document_get_uri(input_doc input_result)
 
 Источник: [document.h:397](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L397) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_b67da83fdb406b51"></a>
 ## `dom_document_get_xml_encoding`
@@ -1462,7 +1534,7 @@ document\dom\libdom\dom_document_get_uri(input_doc input_result)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
-| `result` | `@@dom_string` | — |
+| `result` | `@@dom_string` | Значение свойства DOM `xml_encoding`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -1482,6 +1554,8 @@ document\dom\libdom\dom_document_get_xml_encoding(input_doc input_result)
 
 Источник: [document.h:332](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L332) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_b8400e25db2c1d57"></a>
 ## `dom_document_get_xml_standalone`
@@ -1491,7 +1565,7 @@ document\dom\libdom\dom_document_get_xml_encoding(input_doc input_result)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
-| `result` | `@native_bool` | — |
+| `result` | `@native_bool` | Значение свойства DOM `xml_standalone`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -1511,6 +1585,8 @@ document\dom\libdom\dom_document_get_xml_standalone(input_doc input_result)
 
 Источник: [document.h:341](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L341) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_67077679e279ca23"></a>
 ## `dom_document_get_xml_version`
@@ -1520,7 +1596,7 @@ document\dom\libdom\dom_document_get_xml_standalone(input_doc input_result)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
-| `result` | `@@dom_string` | — |
+| `result` | `@@dom_string` | Значение свойства DOM `xml_version`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -1539,6 +1615,8 @@ document\dom\libdom\dom_document_get_xml_version(input_doc input_result)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [document.h:359](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L359) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_7204e295937a1fcf"></a>
@@ -1571,6 +1649,8 @@ document\dom\libdom\dom_document_import_node(input_doc input_node input_deep inp
 
 Источник: [document.h:265](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L265) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_ebbf5e7047cfd6d0"></a>
 ## `dom_document_normalize`
@@ -1599,6 +1679,8 @@ document\dom\libdom\dom_document_normalize(input_doc)
 
 Источник: [document.h:433](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L433) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_b157ca2889c79eee"></a>
 ## `dom_document_rename_node`
@@ -1609,8 +1691,8 @@ document\dom\libdom\dom_document_normalize(input_doc)
 |---|---|---|
 | `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
 | `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
-| `namespace` | `@dom_string` | — |
-| `qname` | `@dom_string` | — |
+| `namespace` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
+| `qname` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 | `result` | `@@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
 
 **Тип результата LMX:** `dom_exception`.
@@ -1629,7 +1711,9 @@ document\dom\libdom\dom_document_rename_node(input_doc input_node input_namespac
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [document.h:440](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L440) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
+Источник: [document.h:440](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L440) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_d9925e1343040494"></a>
@@ -1640,7 +1724,7 @@ document\dom\libdom\dom_document_rename_node(input_doc input_node input_namespac
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `doc` | `@dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
-| `quirks` | `dom_document_quirks_mode` | — |
+| `quirks` | `dom_document_quirks_mode` | Значение, присваиваемое свойству DOM `quirks_mode`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -1660,6 +1744,8 @@ document\dom\libdom\dom_document_set_quirks_mode(input_doc input_quirks)
 
 Источник: [document.h:462](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L462) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_e118e5a4d721a82e"></a>
 ## `dom_document_set_strict_error_checking`
@@ -1669,7 +1755,7 @@ document\dom\libdom\dom_document_set_quirks_mode(input_doc input_quirks)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
-| `strict` | `native_bool` | — |
+| `strict` | `native_bool` | Значение, присваиваемое свойству DOM `strict_error_checking`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -1689,6 +1775,8 @@ document\dom\libdom\dom_document_set_strict_error_checking(input_doc input_stric
 
 Источник: [document.h:387](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L387) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_d4ea939e7bf0e3f1"></a>
 ## `dom_document_set_uri`
@@ -1698,7 +1786,7 @@ document\dom\libdom\dom_document_set_strict_error_checking(input_doc input_stric
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
-| `uri` | `@dom_string` | — |
+| `uri` | `@dom_string` | Значение, присваиваемое свойству DOM `uri`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -1718,6 +1806,8 @@ document\dom\libdom\dom_document_set_uri(input_doc input_uri)
 
 Источник: [document.h:406](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L406) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_a3d47652c366015f"></a>
 ## `dom_document_set_xml_standalone`
@@ -1727,7 +1817,7 @@ document\dom\libdom\dom_document_set_uri(input_doc input_uri)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
-| `standalone` | `native_bool` | — |
+| `standalone` | `native_bool` | Значение, присваиваемое свойству DOM `xml_standalone`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -1747,6 +1837,8 @@ document\dom\libdom\dom_document_set_xml_standalone(input_doc input_standalone)
 
 Источник: [document.h:350](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L350) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_2a7ceae207b74be8"></a>
 ## `dom_document_set_xml_version`
@@ -1756,7 +1848,7 @@ document\dom\libdom\dom_document_set_xml_standalone(input_doc input_standalone)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `doc` | `@struct_dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
-| `version` | `@dom_string` | — |
+| `version` | `@dom_string` | Значение, присваиваемое свойству DOM `xml_version`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -1776,6 +1868,8 @@ document\dom\libdom\dom_document_set_xml_version(input_doc input_version)
 
 Источник: [document.h:368](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L368) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_2cc7b6e4246aa76e"></a>
 ## `dom_document_type_get_entities`
@@ -1785,7 +1879,7 @@ document\dom\libdom\dom_document_set_xml_version(input_doc input_version)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `doc_type` | `@struct_dom_document_type` | — |
-| `result` | `@@struct_dom_namednodemap` | — |
+| `result` | `@@struct_dom_namednodemap` | Значение свойства DOM `entities`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -1805,7 +1899,7 @@ document\dom\libdom\dom_document_type_get_entities(input_doc_type input_result)
 
 Источник: [document_type.h:51](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document_type.h#L51)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_ed9678d10db7a547"></a>
@@ -1816,7 +1910,7 @@ document\dom\libdom\dom_document_type_get_entities(input_doc_type input_result)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `doc_type` | `@struct_dom_document_type` | — |
-| `result` | `@@dom_string` | — |
+| `result` | `@@dom_string` | Значение свойства DOM `internal_subset`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -1836,7 +1930,7 @@ document\dom\libdom\dom_document_type_get_internal_subset(input_doc_type input_r
 
 Источник: [document_type.h:93](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document_type.h#L93)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e3dc42a6f6df72fa"></a>
@@ -1847,7 +1941,7 @@ document\dom\libdom\dom_document_type_get_internal_subset(input_doc_type input_r
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `doc_type` | `@struct_dom_document_type` | — |
-| `result` | `@@dom_string` | — |
+| `result` | `@@dom_string` | Значение свойства DOM `name`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -1867,7 +1961,7 @@ document\dom\libdom\dom_document_type_get_name(input_doc_type input_result)
 
 Источник: [document_type.h:42](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document_type.h#L42)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_a73cc3ddfe24f92d"></a>
@@ -1878,7 +1972,7 @@ document\dom\libdom\dom_document_type_get_name(input_doc_type input_result)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `doc_type` | `@struct_dom_document_type` | — |
-| `result` | `@@struct_dom_namednodemap` | — |
+| `result` | `@@struct_dom_namednodemap` | Значение свойства DOM `notations`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -1898,7 +1992,7 @@ document\dom\libdom\dom_document_type_get_notations(input_doc_type input_result)
 
 Источник: [document_type.h:61](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document_type.h#L61)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_5833d6487a7f1125"></a>
@@ -1909,7 +2003,7 @@ document\dom\libdom\dom_document_type_get_notations(input_doc_type input_result)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `doc_type` | `@struct_dom_document_type` | — |
-| `result` | `@@dom_string` | — |
+| `result` | `@@dom_string` | Значение свойства DOM `public_id`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -1929,7 +2023,7 @@ document\dom\libdom\dom_document_type_get_public_id(input_doc_type input_result)
 
 Источник: [document_type.h:71](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document_type.h#L71)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_ee51f25d9647870c"></a>
@@ -1940,7 +2034,7 @@ document\dom\libdom\dom_document_type_get_public_id(input_doc_type input_result)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `doc_type` | `@struct_dom_document_type` | — |
-| `result` | `@@dom_string` | — |
+| `result` | `@@dom_string` | Значение свойства DOM `system_id`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -1960,7 +2054,7 @@ document\dom\libdom\dom_document_type_get_system_id(input_doc_type input_result)
 
 Источник: [document_type.h:82](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document_type.h#L82)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_63b27f49a256f409"></a>
@@ -1971,8 +2065,8 @@ document\dom\libdom\dom_document_type_get_system_id(input_doc_type input_result)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `element` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
-| `name` | `@dom_string` | — |
-| `value` | `@@dom_string` | — |
+| `name` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
+| `value` | `@@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -1990,7 +2084,9 @@ document\dom\libdom\dom_element_get_attribute(input_element input_name input_val
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [element.h:110](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L110) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
+Источник: [element.h:110](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L110) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_506af204a507df65"></a>
@@ -2001,7 +2097,7 @@ document\dom\libdom\dom_element_get_attribute(input_element input_name input_val
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `element` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
-| `name` | `@dom_string` | — |
+| `name` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 | `result` | `@@struct_dom_attr` | — |
 
 **Тип результата LMX:** `dom_exception`.
@@ -2020,7 +2116,9 @@ document\dom\libdom\dom_element_get_attribute_node(input_element input_name inpu
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [element.h:139](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L139) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
+Источник: [element.h:139](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L139) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_a779cd9203e83f6d"></a>
@@ -2031,8 +2129,8 @@ document\dom\libdom\dom_element_get_attribute_node(input_element input_name inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `element` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
-| `namespace` | `@dom_string` | — |
-| `localname` | `@dom_string` | — |
+| `namespace` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
+| `localname` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 | `result` | `@@struct_dom_attr` | — |
 
 **Тип результата LMX:** `dom_exception`.
@@ -2051,7 +2149,9 @@ document\dom\libdom\dom_element_get_attribute_node_ns(input_element input_namesp
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [element.h:224](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L224) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
+Источник: [element.h:224](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L224) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_bb9371a2e72ae775"></a>
@@ -2062,9 +2162,9 @@ document\dom\libdom\dom_element_get_attribute_node_ns(input_element input_namesp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `element` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
-| `namespace` | `@dom_string` | — |
-| `localname` | `@dom_string` | — |
-| `value` | `@@dom_string` | — |
+| `namespace` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
+| `localname` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
+| `value` | `@@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -2082,7 +2182,9 @@ document\dom\libdom\dom_element_get_attribute_ns(input_element input_namespace i
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [element.h:186](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L186) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
+Источник: [element.h:186](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L186) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_97674c07cd1f7721"></a>
@@ -2094,7 +2196,7 @@ document\dom\libdom\dom_element_get_attribute_ns(input_element input_namespace i
 |---|---|---|
 | `element` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
 | `classes` | `@@@lwc_string` | — |
-| `n_classes` | `@uint32_t` | — |
+| `n_classes` | `@uint32_t` | Количество элементов `classes`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -2114,6 +2216,8 @@ document\dom\libdom\dom_element_get_classes(input_element input_classes input_n_
 
 Источник: [element.h:327](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L327) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_e7d4e7f1bedd051d"></a>
 ## `dom_element_get_elements_by_tag_name`
@@ -2123,8 +2227,8 @@ document\dom\libdom\dom_element_get_classes(input_element input_classes input_n_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `element` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
-| `name` | `@dom_string` | — |
-| `result` | `@@struct_dom_nodelist` | — |
+| `name` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
+| `result` | `@@struct_dom_nodelist` | Упорядоченная коллекция узлов DOM. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -2142,7 +2246,9 @@ document\dom\libdom\dom_element_get_elements_by_tag_name(input_element input_nam
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [element.h:174](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L174) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
+Источник: [element.h:174](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L174) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_178471c2c100863d"></a>
@@ -2153,9 +2259,9 @@ document\dom\libdom\dom_element_get_elements_by_tag_name(input_element input_nam
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `element` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
-| `namespace` | `@dom_string` | — |
-| `localname` | `@dom_string` | — |
-| `result` | `@@struct_dom_nodelist` | — |
+| `namespace` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
+| `localname` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
+| `result` | `@@struct_dom_nodelist` | Упорядоченная коллекция узлов DOM. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -2173,7 +2279,9 @@ document\dom\libdom\dom_element_get_elements_by_tag_name_ns(input_element input_
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [element.h:249](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L249) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
+Источник: [element.h:249](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L249) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_55fff20364cef41d"></a>
@@ -2184,7 +2292,7 @@ document\dom\libdom\dom_element_get_elements_by_tag_name_ns(input_element input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `element` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
-| `result` | `@@struct_dom_type_info` | — |
+| `result` | `@@struct_dom_type_info` | Значение свойства DOM `schema_type_info`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -2204,6 +2312,8 @@ document\dom\libdom\dom_element_get_schema_type_info(input_element input_result)
 
 Источник: [element.h:282](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L282) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_f891be09c8fdb3a9"></a>
 ## `dom_element_get_tag_name`
@@ -2213,7 +2323,7 @@ document\dom\libdom\dom_element_get_schema_type_info(input_element input_result)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `element` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
-| `name` | `@@dom_string` | — |
+| `name` | `@@dom_string` | Значение свойства DOM `tag_name`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -2233,6 +2343,8 @@ document\dom\libdom\dom_element_get_tag_name(input_element input_name)
 
 Источник: [element.h:101](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L101) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_1e133bc47d52fd59"></a>
 ## `dom_element_has_attribute`
@@ -2242,7 +2354,7 @@ document\dom\libdom\dom_element_get_tag_name(input_element input_name)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `element` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
-| `name` | `@dom_string` | — |
+| `name` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 | `result` | `@native_bool` | — |
 
 **Тип результата LMX:** `dom_exception`.
@@ -2261,7 +2373,9 @@ document\dom\libdom\dom_element_has_attribute(input_element input_name input_res
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [element.h:261](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L261) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
+Источник: [element.h:261](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L261) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_2a1592bf093689cb"></a>
@@ -2272,8 +2386,8 @@ document\dom\libdom\dom_element_has_attribute(input_element input_name input_res
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `element` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
-| `namespace` | `@dom_string` | — |
-| `localname` | `@dom_string` | — |
+| `namespace` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
+| `localname` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 | `result` | `@native_bool` | — |
 
 **Тип результата LMX:** `dom_exception`.
@@ -2292,7 +2406,9 @@ document\dom\libdom\dom_element_has_attribute_ns(input_element input_namespace i
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [element.h:271](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L271) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
+Источник: [element.h:271](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L271) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_d6bc549fae862c4b"></a>
@@ -2323,6 +2439,8 @@ document\dom\libdom\dom_element_has_class(input_element input_name input_match)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [element.h:338](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L338) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_fab0ecfb28b3dca3"></a>
@@ -2360,6 +2478,8 @@ document\dom\libdom\dom_element_named_ancestor_node(input_element input_name inp
 
 Источник: [element.c:1232](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/element.c#L1232) · [element.h:349](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L349) · [element.h:353](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L353)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_777111b93bb54270"></a>
 ## `dom_element_named_parent_node`
@@ -2394,6 +2514,8 @@ document\dom\libdom\dom_element_named_parent_node(input_element input_name input
 
 Источник: [element.c:1264](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/element.c#L1264) · [element.h:355](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L355)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_33c5b23bb0129325"></a>
 ## `dom_element_parent_node`
@@ -2427,6 +2549,8 @@ document\dom\libdom\dom_element_parent_node(input_element input_parent)
 
 Источник: [element.c:1296](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/element.c#L1296) · [element.h:357](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L357)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_7ad16409dcfd34ee"></a>
 ## `dom_element_remove_attribute`
@@ -2436,7 +2560,7 @@ document\dom\libdom\dom_element_parent_node(input_element input_parent)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `element` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
-| `name` | `@dom_string` | — |
+| `name` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -2454,7 +2578,9 @@ document\dom\libdom\dom_element_remove_attribute(input_element input_name)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [element.h:130](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L130) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
+Источник: [element.h:130](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L130) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_77a855e42aa6513a"></a>
@@ -2486,6 +2612,8 @@ document\dom\libdom\dom_element_remove_attribute_node(input_element input_attr i
 
 Источник: [element.h:161](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L161) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_4610e6cd31d21006"></a>
 ## `dom_element_remove_attribute_ns`
@@ -2495,8 +2623,8 @@ document\dom\libdom\dom_element_remove_attribute_node(input_element input_attr i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `element` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
-| `namespace` | `@dom_string` | — |
-| `localname` | `@dom_string` | — |
+| `namespace` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
+| `localname` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -2514,7 +2642,9 @@ document\dom\libdom\dom_element_remove_attribute_ns(input_element input_namespac
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [element.h:211](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L211) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
+Источник: [element.h:211](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L211) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_0d065530cba1f768"></a>
@@ -2525,8 +2655,8 @@ document\dom\libdom\dom_element_remove_attribute_ns(input_element input_namespac
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `element` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
-| `name` | `@dom_string` | — |
-| `value` | `@dom_string` | — |
+| `name` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
+| `value` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -2544,7 +2674,9 @@ document\dom\libdom\dom_element_set_attribute(input_element input_name input_val
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [element.h:120](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L120) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
+Источник: [element.h:120](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L120) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_b4802ee0d0c1a0a1"></a>
@@ -2576,6 +2708,8 @@ document\dom\libdom\dom_element_set_attribute_node(input_element input_attr inpu
 
 Источник: [element.h:150](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L150) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_d754cc492c3e88c7"></a>
 ## `dom_element_set_attribute_node_ns`
@@ -2606,6 +2740,8 @@ document\dom\libdom\dom_element_set_attribute_node_ns(input_element input_attr i
 
 Источник: [element.h:237](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L237) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_d1b23f59e8844280"></a>
 ## `dom_element_set_attribute_ns`
@@ -2615,9 +2751,9 @@ document\dom\libdom\dom_element_set_attribute_node_ns(input_element input_attr i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `element` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
-| `namespace` | `@dom_string` | — |
-| `qname` | `@dom_string` | — |
-| `value` | `@dom_string` | — |
+| `namespace` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
+| `qname` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
+| `value` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -2635,7 +2771,9 @@ document\dom\libdom\dom_element_set_attribute_ns(input_element input_namespace i
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [element.h:198](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L198) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
+Источник: [element.h:198](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L198) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_85765c2336835ef0"></a>
@@ -2646,7 +2784,7 @@ document\dom\libdom\dom_element_set_attribute_ns(input_element input_namespace i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `element` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
-| `name` | `@dom_string` | — |
+| `name` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 | `is_id` | `native_bool` | — |
 
 **Тип результата LMX:** `dom_exception`.
@@ -2665,7 +2803,9 @@ document\dom\libdom\dom_element_set_id_attribute(input_element input_name input_
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [element.h:292](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L292) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
+Источник: [element.h:292](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L292) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_be09fde8d9fc661d"></a>
@@ -2697,6 +2837,8 @@ document\dom\libdom\dom_element_set_id_attribute_node(input_element input_id_att
 
 Источник: [element.h:315](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L315) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_31ec81eed244b2f3"></a>
 ## `dom_element_set_id_attribute_ns`
@@ -2706,8 +2848,8 @@ document\dom\libdom\dom_element_set_id_attribute_node(input_element input_id_att
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `element` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
-| `namespace` | `@dom_string` | — |
-| `localname` | `@dom_string` | — |
+| `namespace` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
+| `localname` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 | `is_id` | `native_bool` | — |
 
 **Тип результата LMX:** `dom_exception`.
@@ -2726,7 +2868,9 @@ document\dom\libdom\dom_element_set_id_attribute_ns(input_element input_namespac
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [element.h:303](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L303) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
+Источник: [element.h:303](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L303) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_536dc7fd13111ce2"></a>
@@ -2760,6 +2904,8 @@ document\dom\libdom\dom_event_listener_create(input_handler input_pw input_liste
 
 Источник: [event_listener.c:13](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/events/event_listener.c#L13) · [event_listener.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/events/event_listener.h#L20)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: DOM event (англ.)](https://en.wikipedia.org/wiki/DOM_event) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_c9fc7253b6267b89"></a>
 ## `dom_event_listener_ref`
@@ -2787,6 +2933,8 @@ document\dom\libdom\dom_event_listener_ref(input_listener)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [event_listener.c:38](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/events/event_listener.c#L38) · [event_listener.h:23](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/events/event_listener.h#L23)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: DOM event (англ.)](https://en.wikipedia.org/wiki/DOM_event) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_37f3be83ffb6c985"></a>
@@ -2816,6 +2964,8 @@ document\dom\libdom\dom_event_listener_unref(input_listener)
 
 Источник: [event_listener.c:48](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/events/event_listener.c#L48) · [event_listener.h:24](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/events/event_listener.h#L24)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: DOM event (англ.)](https://en.wikipedia.org/wiki/DOM_event) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_cd975816a48092a8"></a>
 ## `dom_event_target_add_event_listener`
@@ -2825,7 +2975,7 @@ document\dom\libdom\dom_event_listener_unref(input_listener)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `et` | `@dom_event_target` | — |
-| `type` | `@dom_string` | — |
+| `type` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 | `listener` | `@struct_dom_event_listener` | — |
 | `capture` | `native_bool` | — |
 
@@ -2845,9 +2995,9 @@ document\dom\libdom\dom_event_target_add_event_listener(input_et input_type inpu
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [event_target.h:48](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/events/event_target.h#L48)
+Источник: [event_target.h:48](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/events/event_target.h#L48) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: DOM event (англ.)](https://en.wikipedia.org/wiki/DOM_event) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e055b1cdb3d84e96"></a>
@@ -2858,8 +3008,8 @@ document\dom\libdom\dom_event_target_add_event_listener(input_et input_type inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `et` | `@dom_event_target` | — |
-| `namespace` | `@dom_string` | — |
-| `type` | `@dom_string` | — |
+| `namespace` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
+| `type` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 | `listener` | `@struct_dom_event_listener` | — |
 | `capture` | `native_bool` | — |
 
@@ -2879,9 +3029,9 @@ document\dom\libdom\dom_event_target_add_event_listener_ns(input_et input_namesp
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [event_target.h:82](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/events/event_target.h#L82)
+Источник: [event_target.h:82](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/events/event_target.h#L82) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: DOM event (англ.)](https://en.wikipedia.org/wiki/DOM_event) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_96ff3a9d04ae7e04"></a>
@@ -2892,7 +3042,7 @@ document\dom\libdom\dom_event_target_add_event_listener_ns(input_et input_namesp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `et` | `@dom_event_target` | — |
-| `evt` | `@struct_dom_event` | — |
+| `evt` | `@struct_dom_event` | Объект события DOM для доставки события обработчикам. † |
 | `success` | `@native_bool` | — |
 
 **Тип результата LMX:** `dom_exception`.
@@ -2913,7 +3063,7 @@ document\dom\libdom\dom_event_target_dispatch_event(input_et input_evt input_suc
 
 Источник: [event_target.h:72](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/events/event_target.h#L72)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: DOM event (англ.)](https://en.wikipedia.org/wiki/DOM_event) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_292c257040ea58cb"></a>
@@ -2924,7 +3074,7 @@ document\dom\libdom\dom_event_target_dispatch_event(input_et input_evt input_suc
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `et` | `@dom_event_target` | — |
-| `type` | `@dom_string` | — |
+| `type` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 | `listener` | `@struct_dom_event_listener` | — |
 | `capture` | `native_bool` | — |
 
@@ -2944,9 +3094,9 @@ document\dom\libdom\dom_event_target_remove_event_listener(input_et input_type i
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [event_target.h:60](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/events/event_target.h#L60)
+Источник: [event_target.h:60](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/events/event_target.h#L60) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: DOM event (англ.)](https://en.wikipedia.org/wiki/DOM_event) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_34c6d13115e62a69"></a>
@@ -2957,8 +3107,8 @@ document\dom\libdom\dom_event_target_remove_event_listener(input_et input_type i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `et` | `@dom_event_target` | — |
-| `namespace` | `@dom_string` | — |
-| `type` | `@dom_string` | — |
+| `namespace` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
+| `type` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 | `listener` | `@struct_dom_event_listener` | — |
 | `capture` | `native_bool` | — |
 
@@ -2978,9 +3128,9 @@ document\dom\libdom\dom_event_target_remove_event_listener_ns(input_et input_nam
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [event_target.h:96](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/events/event_target.h#L96)
+Источник: [event_target.h:96](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/events/event_target.h#L96) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: DOM event (англ.)](https://en.wikipedia.org/wiki/DOM_event) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_899d4ab586609ca0"></a>
@@ -3012,6 +3162,8 @@ document\dom\libdom\dom_html_anchor_element_blur(input_ele)
 
 Источник: [html_anchor_element.c:215](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_anchor_element.c#L215) · [html_anchor_element.h:91](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_anchor_element.h#L91)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_747f18fe5a8e37c3"></a>
 ## `dom_html_anchor_element_focus`
@@ -3042,6 +3194,8 @@ document\dom\libdom\dom_html_anchor_element_focus(input_ele)
 
 Источник: [html_anchor_element.c:235](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_anchor_element.c#L235) · [html_anchor_element.h:92](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_anchor_element.h#L92)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_4c45c5ffdbfbd5c3"></a>
 ## `dom_html_anchor_element_get_access_key`
@@ -3050,8 +3204,8 @@ document\dom\libdom\dom_html_anchor_element_focus(input_ele)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `anchor` | `@dom_html_anchor_element` | — |
-| `access_key` | `@@dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | Объект DOM, представляющий HTML-элемент a. † |
+| `access_key` | `@@dom_string` | Значение свойства DOM `access_key`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -3071,7 +3225,7 @@ document\dom\libdom\dom_html_anchor_element_get_access_key(input_anchor input_ac
 
 Источник: [html_anchor_element.h:19](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_anchor_element.h#L19)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_f4f1462c341834bd"></a>
@@ -3081,8 +3235,8 @@ document\dom\libdom\dom_html_anchor_element_get_access_key(input_anchor input_ac
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `anchor` | `@dom_html_anchor_element` | — |
-| `charset` | `@@dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | Объект DOM, представляющий HTML-элемент a. † |
+| `charset` | `@@dom_string` | Значение свойства DOM `charset`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -3102,7 +3256,7 @@ document\dom\libdom\dom_html_anchor_element_get_charset(input_anchor input_chars
 
 Источник: [html_anchor_element.h:25](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_anchor_element.h#L25)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_355d77c67ba554e9"></a>
@@ -3112,8 +3266,8 @@ document\dom\libdom\dom_html_anchor_element_get_charset(input_anchor input_chars
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `anchor` | `@dom_html_anchor_element` | — |
-| `coords` | `@@dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | Объект DOM, представляющий HTML-элемент a. † |
+| `coords` | `@@dom_string` | Значение свойства DOM `coords`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -3133,7 +3287,7 @@ document\dom\libdom\dom_html_anchor_element_get_coords(input_anchor input_coords
 
 Источник: [html_anchor_element.h:31](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_anchor_element.h#L31)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_c5459aca86bea2ad"></a>
@@ -3143,8 +3297,8 @@ document\dom\libdom\dom_html_anchor_element_get_coords(input_anchor input_coords
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `anchor` | `@dom_html_anchor_element` | — |
-| `href` | `@@dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | Объект DOM, представляющий HTML-элемент a. † |
+| `href` | `@@dom_string` | Значение свойства DOM `href`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -3164,7 +3318,7 @@ document\dom\libdom\dom_html_anchor_element_get_href(input_anchor input_href)
 
 Источник: [html_anchor_element.h:37](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_anchor_element.h#L37)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e8fb38519187c830"></a>
@@ -3174,8 +3328,8 @@ document\dom\libdom\dom_html_anchor_element_get_href(input_anchor input_href)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `anchor` | `@dom_html_anchor_element` | — |
-| `hreflang` | `@@dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | Объект DOM, представляющий HTML-элемент a. † |
+| `hreflang` | `@@dom_string` | Значение свойства DOM `hreflang`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -3195,7 +3349,7 @@ document\dom\libdom\dom_html_anchor_element_get_hreflang(input_anchor input_href
 
 Источник: [html_anchor_element.h:43](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_anchor_element.h#L43)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_f9d651d32e5c2ff3"></a>
@@ -3205,8 +3359,8 @@ document\dom\libdom\dom_html_anchor_element_get_hreflang(input_anchor input_href
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `anchor` | `@dom_html_anchor_element` | — |
-| `name` | `@@dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | Объект DOM, представляющий HTML-элемент a. † |
+| `name` | `@@dom_string` | Значение свойства DOM `name`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -3226,7 +3380,7 @@ document\dom\libdom\dom_html_anchor_element_get_name(input_anchor input_name)
 
 Источник: [html_anchor_element.h:49](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_anchor_element.h#L49)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_b1a2c6b1c8d41201"></a>
@@ -3236,8 +3390,8 @@ document\dom\libdom\dom_html_anchor_element_get_name(input_anchor input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `anchor` | `@dom_html_anchor_element` | — |
-| `rel` | `@@dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | Объект DOM, представляющий HTML-элемент a. † |
+| `rel` | `@@dom_string` | Значение свойства DOM `rel`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -3257,7 +3411,7 @@ document\dom\libdom\dom_html_anchor_element_get_rel(input_anchor input_rel)
 
 Источник: [html_anchor_element.h:55](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_anchor_element.h#L55)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_fa9f4a74b0488dd0"></a>
@@ -3267,8 +3421,8 @@ document\dom\libdom\dom_html_anchor_element_get_rel(input_anchor input_rel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `anchor` | `@dom_html_anchor_element` | — |
-| `rev` | `@@dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | Объект DOM, представляющий HTML-элемент a. † |
+| `rev` | `@@dom_string` | Значение свойства DOM `rev`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -3288,7 +3442,7 @@ document\dom\libdom\dom_html_anchor_element_get_rev(input_anchor input_rev)
 
 Источник: [html_anchor_element.h:61](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_anchor_element.h#L61)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_4b89147f3a5392be"></a>
@@ -3298,8 +3452,8 @@ document\dom\libdom\dom_html_anchor_element_get_rev(input_anchor input_rev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `anchor` | `@dom_html_anchor_element` | — |
-| `shape` | `@@dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | Объект DOM, представляющий HTML-элемент a. † |
+| `shape` | `@@dom_string` | Значение свойства DOM `shape`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -3319,7 +3473,7 @@ document\dom\libdom\dom_html_anchor_element_get_shape(input_anchor input_shape)
 
 Источник: [html_anchor_element.h:67](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_anchor_element.h#L67)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_0eb7a4ce7d8640eb"></a>
@@ -3329,8 +3483,8 @@ document\dom\libdom\dom_html_anchor_element_get_shape(input_anchor input_shape)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `anchor` | `@dom_html_anchor_element` | — |
-| `tab_index` | `@int32_t` | — |
+| `anchor` | `@dom_html_anchor_element` | Объект DOM, представляющий HTML-элемент a. † |
+| `tab_index` | `@int32_t` | Значение свойства DOM `tab_index`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -3350,7 +3504,7 @@ document\dom\libdom\dom_html_anchor_element_get_tab_index(input_anchor input_tab
 
 Источник: [html_anchor_element.h:85](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_anchor_element.h#L85)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_cd0115015592ee57"></a>
@@ -3360,8 +3514,8 @@ document\dom\libdom\dom_html_anchor_element_get_tab_index(input_anchor input_tab
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `anchor` | `@dom_html_anchor_element` | — |
-| `target` | `@@dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | Объект DOM, представляющий HTML-элемент a. † |
+| `target` | `@@dom_string` | Значение свойства DOM `target`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -3381,7 +3535,7 @@ document\dom\libdom\dom_html_anchor_element_get_target(input_anchor input_target
 
 Источник: [html_anchor_element.h:73](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_anchor_element.h#L73)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_b2bc7b3ae7efa669"></a>
@@ -3391,8 +3545,8 @@ document\dom\libdom\dom_html_anchor_element_get_target(input_anchor input_target
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `anchor` | `@dom_html_anchor_element` | — |
-| `type` | `@@dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | Объект DOM, представляющий HTML-элемент a. † |
+| `type` | `@@dom_string` | Значение свойства DOM `type`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -3412,7 +3566,7 @@ document\dom\libdom\dom_html_anchor_element_get_type(input_anchor input_type)
 
 Источник: [html_anchor_element.h:79](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_anchor_element.h#L79)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_277659759e5e58ca"></a>
@@ -3422,8 +3576,8 @@ document\dom\libdom\dom_html_anchor_element_get_type(input_anchor input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `anchor` | `@dom_html_anchor_element` | — |
-| `access_key` | `@dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | Объект DOM, представляющий HTML-элемент a. † |
+| `access_key` | `@dom_string` | Значение, присваиваемое свойству DOM `access_key`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -3443,7 +3597,7 @@ document\dom\libdom\dom_html_anchor_element_set_access_key(input_anchor input_ac
 
 Источник: [html_anchor_element.h:22](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_anchor_element.h#L22)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_12a9a37f24897d22"></a>
@@ -3453,8 +3607,8 @@ document\dom\libdom\dom_html_anchor_element_set_access_key(input_anchor input_ac
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `anchor` | `@dom_html_anchor_element` | — |
-| `charset` | `@dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | Объект DOM, представляющий HTML-элемент a. † |
+| `charset` | `@dom_string` | Значение, присваиваемое свойству DOM `charset`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -3474,7 +3628,7 @@ document\dom\libdom\dom_html_anchor_element_set_charset(input_anchor input_chars
 
 Источник: [html_anchor_element.h:28](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_anchor_element.h#L28)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_459926aefd8fd8f8"></a>
@@ -3484,8 +3638,8 @@ document\dom\libdom\dom_html_anchor_element_set_charset(input_anchor input_chars
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `anchor` | `@dom_html_anchor_element` | — |
-| `coords` | `@dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | Объект DOM, представляющий HTML-элемент a. † |
+| `coords` | `@dom_string` | Значение, присваиваемое свойству DOM `coords`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -3505,7 +3659,7 @@ document\dom\libdom\dom_html_anchor_element_set_coords(input_anchor input_coords
 
 Источник: [html_anchor_element.h:34](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_anchor_element.h#L34)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_a541bb40c3b0806a"></a>
@@ -3515,8 +3669,8 @@ document\dom\libdom\dom_html_anchor_element_set_coords(input_anchor input_coords
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `anchor` | `@dom_html_anchor_element` | — |
-| `href` | `@dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | Объект DOM, представляющий HTML-элемент a. † |
+| `href` | `@dom_string` | Значение, присваиваемое свойству DOM `href`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -3536,7 +3690,7 @@ document\dom\libdom\dom_html_anchor_element_set_href(input_anchor input_href)
 
 Источник: [html_anchor_element.h:40](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_anchor_element.h#L40)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_1686f7517785dcae"></a>
@@ -3546,8 +3700,8 @@ document\dom\libdom\dom_html_anchor_element_set_href(input_anchor input_href)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `anchor` | `@dom_html_anchor_element` | — |
-| `hreflang` | `@dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | Объект DOM, представляющий HTML-элемент a. † |
+| `hreflang` | `@dom_string` | Значение, присваиваемое свойству DOM `hreflang`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -3567,7 +3721,7 @@ document\dom\libdom\dom_html_anchor_element_set_hreflang(input_anchor input_href
 
 Источник: [html_anchor_element.h:46](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_anchor_element.h#L46)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_28b9cc11300b2b2f"></a>
@@ -3577,8 +3731,8 @@ document\dom\libdom\dom_html_anchor_element_set_hreflang(input_anchor input_href
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `anchor` | `@dom_html_anchor_element` | — |
-| `name` | `@dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | Объект DOM, представляющий HTML-элемент a. † |
+| `name` | `@dom_string` | Значение, присваиваемое свойству DOM `name`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -3598,7 +3752,7 @@ document\dom\libdom\dom_html_anchor_element_set_name(input_anchor input_name)
 
 Источник: [html_anchor_element.h:52](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_anchor_element.h#L52)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_cb1031319d69cb53"></a>
@@ -3608,8 +3762,8 @@ document\dom\libdom\dom_html_anchor_element_set_name(input_anchor input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `anchor` | `@dom_html_anchor_element` | — |
-| `rel` | `@dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | Объект DOM, представляющий HTML-элемент a. † |
+| `rel` | `@dom_string` | Значение, присваиваемое свойству DOM `rel`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -3629,7 +3783,7 @@ document\dom\libdom\dom_html_anchor_element_set_rel(input_anchor input_rel)
 
 Источник: [html_anchor_element.h:58](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_anchor_element.h#L58)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_345bf7461453cf5d"></a>
@@ -3639,8 +3793,8 @@ document\dom\libdom\dom_html_anchor_element_set_rel(input_anchor input_rel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `anchor` | `@dom_html_anchor_element` | — |
-| `rev` | `@dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | Объект DOM, представляющий HTML-элемент a. † |
+| `rev` | `@dom_string` | Значение, присваиваемое свойству DOM `rev`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -3660,7 +3814,7 @@ document\dom\libdom\dom_html_anchor_element_set_rev(input_anchor input_rev)
 
 Источник: [html_anchor_element.h:64](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_anchor_element.h#L64)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_1957f6786cf5ce22"></a>
@@ -3670,8 +3824,8 @@ document\dom\libdom\dom_html_anchor_element_set_rev(input_anchor input_rev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `anchor` | `@dom_html_anchor_element` | — |
-| `shape` | `@dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | Объект DOM, представляющий HTML-элемент a. † |
+| `shape` | `@dom_string` | Значение, присваиваемое свойству DOM `shape`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -3691,7 +3845,7 @@ document\dom\libdom\dom_html_anchor_element_set_shape(input_anchor input_shape)
 
 Источник: [html_anchor_element.h:70](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_anchor_element.h#L70)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_4ec0da3f1e2196a2"></a>
@@ -3701,8 +3855,8 @@ document\dom\libdom\dom_html_anchor_element_set_shape(input_anchor input_shape)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `anchor` | `@dom_html_anchor_element` | — |
-| `tab_index` | `uint32_t` | — |
+| `anchor` | `@dom_html_anchor_element` | Объект DOM, представляющий HTML-элемент a. † |
+| `tab_index` | `uint32_t` | Значение, присваиваемое свойству DOM `tab_index`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -3722,7 +3876,7 @@ document\dom\libdom\dom_html_anchor_element_set_tab_index(input_anchor input_tab
 
 Источник: [html_anchor_element.h:88](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_anchor_element.h#L88)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_9c2440feae9c2cfa"></a>
@@ -3732,8 +3886,8 @@ document\dom\libdom\dom_html_anchor_element_set_tab_index(input_anchor input_tab
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `anchor` | `@dom_html_anchor_element` | — |
-| `target` | `@dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | Объект DOM, представляющий HTML-элемент a. † |
+| `target` | `@dom_string` | Значение, присваиваемое свойству DOM `target`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -3753,7 +3907,7 @@ document\dom\libdom\dom_html_anchor_element_set_target(input_anchor input_target
 
 Источник: [html_anchor_element.h:76](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_anchor_element.h#L76)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_fec46ff5595e952e"></a>
@@ -3763,8 +3917,8 @@ document\dom\libdom\dom_html_anchor_element_set_target(input_anchor input_target
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `anchor` | `@dom_html_anchor_element` | — |
-| `type` | `@dom_string` | — |
+| `anchor` | `@dom_html_anchor_element` | Объект DOM, представляющий HTML-элемент a. † |
+| `type` | `@dom_string` | Значение, присваиваемое свойству DOM `type`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -3784,7 +3938,7 @@ document\dom\libdom\dom_html_anchor_element_set_type(input_anchor input_type)
 
 Источник: [html_anchor_element.h:82](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_anchor_element.h#L82)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e95fbe12f3290871"></a>
@@ -3794,8 +3948,8 @@ document\dom\libdom\dom_html_anchor_element_set_type(input_anchor input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `applet` | `@dom_html_applet_element` | — |
-| `align` | `@@dom_string` | — |
+| `applet` | `@dom_html_applet_element` | Объект DOM, представляющий HTML-элемент applet. † |
+| `align` | `@@dom_string` | Значение свойства DOM `align`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -3815,7 +3969,7 @@ document\dom\libdom\dom_html_applet_element_get_align(input_applet input_align)
 
 Источник: [html_applet_element.h:18](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_applet_element.h#L18)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e4277c81cb894bd6"></a>
@@ -3825,8 +3979,8 @@ document\dom\libdom\dom_html_applet_element_get_align(input_applet input_align)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `applet` | `@dom_html_applet_element` | — |
-| `alt` | `@@dom_string` | — |
+| `applet` | `@dom_html_applet_element` | Объект DOM, представляющий HTML-элемент applet. † |
+| `alt` | `@@dom_string` | Значение свойства DOM `alt`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -3846,7 +4000,7 @@ document\dom\libdom\dom_html_applet_element_get_alt(input_applet input_alt)
 
 Источник: [html_applet_element.h:24](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_applet_element.h#L24)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_bc25afaabdd380c9"></a>
@@ -3856,8 +4010,8 @@ document\dom\libdom\dom_html_applet_element_get_alt(input_applet input_alt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `applet` | `@dom_html_applet_element` | — |
-| `archive` | `@@dom_string` | — |
+| `applet` | `@dom_html_applet_element` | Объект DOM, представляющий HTML-элемент applet. † |
+| `archive` | `@@dom_string` | Значение свойства DOM `archive`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -3877,7 +4031,7 @@ document\dom\libdom\dom_html_applet_element_get_archive(input_applet input_archi
 
 Источник: [html_applet_element.h:30](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_applet_element.h#L30)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_26ec02615962639b"></a>
@@ -3887,8 +4041,8 @@ document\dom\libdom\dom_html_applet_element_get_archive(input_applet input_archi
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `applet` | `@dom_html_applet_element` | — |
-| `code` | `@@dom_string` | — |
+| `applet` | `@dom_html_applet_element` | Объект DOM, представляющий HTML-элемент applet. † |
+| `code` | `@@dom_string` | Значение свойства DOM `code`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -3908,7 +4062,7 @@ document\dom\libdom\dom_html_applet_element_get_code(input_applet input_code)
 
 Источник: [html_applet_element.h:36](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_applet_element.h#L36)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_7a583943cfc63ab5"></a>
@@ -3918,8 +4072,8 @@ document\dom\libdom\dom_html_applet_element_get_code(input_applet input_code)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `applet` | `@dom_html_applet_element` | — |
-| `code_base` | `@@dom_string` | — |
+| `applet` | `@dom_html_applet_element` | Объект DOM, представляющий HTML-элемент applet. † |
+| `code_base` | `@@dom_string` | Значение свойства DOM `code_base`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -3939,7 +4093,7 @@ document\dom\libdom\dom_html_applet_element_get_code_base(input_applet input_cod
 
 Источник: [html_applet_element.h:42](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_applet_element.h#L42)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_48f040743750322d"></a>
@@ -3949,8 +4103,8 @@ document\dom\libdom\dom_html_applet_element_get_code_base(input_applet input_cod
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `applet` | `@dom_html_applet_element` | — |
-| `height` | `@@dom_string` | — |
+| `applet` | `@dom_html_applet_element` | Объект DOM, представляющий HTML-элемент applet. † |
+| `height` | `@@dom_string` | Значение свойства DOM `height`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -3970,7 +4124,7 @@ document\dom\libdom\dom_html_applet_element_get_height(input_applet input_height
 
 Источник: [html_applet_element.h:48](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_applet_element.h#L48)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_585c9fdc5a49fa5b"></a>
@@ -3980,8 +4134,8 @@ document\dom\libdom\dom_html_applet_element_get_height(input_applet input_height
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `applet` | `@dom_html_applet_element` | — |
-| `hspace` | `@int32_t` | — |
+| `applet` | `@dom_html_applet_element` | Объект DOM, представляющий HTML-элемент applet. † |
+| `hspace` | `@int32_t` | Значение свойства DOM `hspace`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -4001,7 +4155,7 @@ document\dom\libdom\dom_html_applet_element_get_hspace(input_applet input_hspace
 
 Источник: [html_applet_element.h:73](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_applet_element.h#L73)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_8614e609e670469f"></a>
@@ -4011,8 +4165,8 @@ document\dom\libdom\dom_html_applet_element_get_hspace(input_applet input_hspace
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `applet` | `@dom_html_applet_element` | — |
-| `name` | `@@dom_string` | — |
+| `applet` | `@dom_html_applet_element` | Объект DOM, представляющий HTML-элемент applet. † |
+| `name` | `@@dom_string` | Значение свойства DOM `name`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -4032,7 +4186,7 @@ document\dom\libdom\dom_html_applet_element_get_name(input_applet input_name)
 
 Источник: [html_applet_element.h:54](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_applet_element.h#L54)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_b0bb63b174e980f5"></a>
@@ -4042,8 +4196,8 @@ document\dom\libdom\dom_html_applet_element_get_name(input_applet input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `applet` | `@dom_html_applet_element` | — |
-| `object` | `@@dom_string` | — |
+| `applet` | `@dom_html_applet_element` | Объект DOM, представляющий HTML-элемент applet. † |
+| `object` | `@@dom_string` | Значение свойства DOM `object`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -4063,7 +4217,7 @@ document\dom\libdom\dom_html_applet_element_get_object(input_applet input_object
 
 Источник: [html_applet_element.h:60](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_applet_element.h#L60)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_67cb26c0d6c2de64"></a>
@@ -4073,8 +4227,8 @@ document\dom\libdom\dom_html_applet_element_get_object(input_applet input_object
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `applet` | `@dom_html_applet_element` | — |
-| `vspace` | `@int32_t` | — |
+| `applet` | `@dom_html_applet_element` | Объект DOM, представляющий HTML-элемент applet. † |
+| `vspace` | `@int32_t` | Значение свойства DOM `vspace`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -4094,7 +4248,7 @@ document\dom\libdom\dom_html_applet_element_get_vspace(input_applet input_vspace
 
 Источник: [html_applet_element.h:79](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_applet_element.h#L79)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e1ad37c830d5739a"></a>
@@ -4104,8 +4258,8 @@ document\dom\libdom\dom_html_applet_element_get_vspace(input_applet input_vspace
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `applet` | `@dom_html_applet_element` | — |
-| `width` | `@@dom_string` | — |
+| `applet` | `@dom_html_applet_element` | Объект DOM, представляющий HTML-элемент applet. † |
+| `width` | `@@dom_string` | Значение свойства DOM `width`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -4125,7 +4279,7 @@ document\dom\libdom\dom_html_applet_element_get_width(input_applet input_width)
 
 Источник: [html_applet_element.h:66](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_applet_element.h#L66)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_f8e447bcad59c5c8"></a>
@@ -4135,8 +4289,8 @@ document\dom\libdom\dom_html_applet_element_get_width(input_applet input_width)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `applet` | `@dom_html_applet_element` | — |
-| `align` | `@dom_string` | — |
+| `applet` | `@dom_html_applet_element` | Объект DOM, представляющий HTML-элемент applet. † |
+| `align` | `@dom_string` | Значение, присваиваемое свойству DOM `align`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -4156,7 +4310,7 @@ document\dom\libdom\dom_html_applet_element_set_align(input_applet input_align)
 
 Источник: [html_applet_element.h:21](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_applet_element.h#L21)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e83b2d16d33e357a"></a>
@@ -4166,8 +4320,8 @@ document\dom\libdom\dom_html_applet_element_set_align(input_applet input_align)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `applet` | `@dom_html_applet_element` | — |
-| `alt` | `@dom_string` | — |
+| `applet` | `@dom_html_applet_element` | Объект DOM, представляющий HTML-элемент applet. † |
+| `alt` | `@dom_string` | Значение, присваиваемое свойству DOM `alt`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -4187,7 +4341,7 @@ document\dom\libdom\dom_html_applet_element_set_alt(input_applet input_alt)
 
 Источник: [html_applet_element.h:27](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_applet_element.h#L27)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_201b8602c517d595"></a>
@@ -4197,8 +4351,8 @@ document\dom\libdom\dom_html_applet_element_set_alt(input_applet input_alt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `applet` | `@dom_html_applet_element` | — |
-| `archive` | `@dom_string` | — |
+| `applet` | `@dom_html_applet_element` | Объект DOM, представляющий HTML-элемент applet. † |
+| `archive` | `@dom_string` | Значение, присваиваемое свойству DOM `archive`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -4218,7 +4372,7 @@ document\dom\libdom\dom_html_applet_element_set_archive(input_applet input_archi
 
 Источник: [html_applet_element.h:33](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_applet_element.h#L33)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_1c87a0c604cf82a3"></a>
@@ -4228,8 +4382,8 @@ document\dom\libdom\dom_html_applet_element_set_archive(input_applet input_archi
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `applet` | `@dom_html_applet_element` | — |
-| `code` | `@dom_string` | — |
+| `applet` | `@dom_html_applet_element` | Объект DOM, представляющий HTML-элемент applet. † |
+| `code` | `@dom_string` | Значение, присваиваемое свойству DOM `code`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -4249,7 +4403,7 @@ document\dom\libdom\dom_html_applet_element_set_code(input_applet input_code)
 
 Источник: [html_applet_element.h:39](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_applet_element.h#L39)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_a14110a672df7ca7"></a>
@@ -4259,8 +4413,8 @@ document\dom\libdom\dom_html_applet_element_set_code(input_applet input_code)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `applet` | `@dom_html_applet_element` | — |
-| `code_base` | `@dom_string` | — |
+| `applet` | `@dom_html_applet_element` | Объект DOM, представляющий HTML-элемент applet. † |
+| `code_base` | `@dom_string` | Значение, присваиваемое свойству DOM `code_base`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -4280,7 +4434,7 @@ document\dom\libdom\dom_html_applet_element_set_code_base(input_applet input_cod
 
 Источник: [html_applet_element.h:45](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_applet_element.h#L45)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_0b1bbf46a58e38d2"></a>
@@ -4290,8 +4444,8 @@ document\dom\libdom\dom_html_applet_element_set_code_base(input_applet input_cod
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `applet` | `@dom_html_applet_element` | — |
-| `height` | `@dom_string` | — |
+| `applet` | `@dom_html_applet_element` | Объект DOM, представляющий HTML-элемент applet. † |
+| `height` | `@dom_string` | Значение, присваиваемое свойству DOM `height`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -4311,7 +4465,7 @@ document\dom\libdom\dom_html_applet_element_set_height(input_applet input_height
 
 Источник: [html_applet_element.h:51](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_applet_element.h#L51)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e549f659607dadfc"></a>
@@ -4321,8 +4475,8 @@ document\dom\libdom\dom_html_applet_element_set_height(input_applet input_height
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `applet` | `@dom_html_applet_element` | — |
-| `hspace` | `uint32_t` | — |
+| `applet` | `@dom_html_applet_element` | Объект DOM, представляющий HTML-элемент applet. † |
+| `hspace` | `uint32_t` | Значение, присваиваемое свойству DOM `hspace`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -4342,7 +4496,7 @@ document\dom\libdom\dom_html_applet_element_set_hspace(input_applet input_hspace
 
 Источник: [html_applet_element.h:76](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_applet_element.h#L76)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_c302ac4cb9e1a77b"></a>
@@ -4352,8 +4506,8 @@ document\dom\libdom\dom_html_applet_element_set_hspace(input_applet input_hspace
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `applet` | `@dom_html_applet_element` | — |
-| `name` | `@dom_string` | — |
+| `applet` | `@dom_html_applet_element` | Объект DOM, представляющий HTML-элемент applet. † |
+| `name` | `@dom_string` | Значение, присваиваемое свойству DOM `name`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -4373,7 +4527,7 @@ document\dom\libdom\dom_html_applet_element_set_name(input_applet input_name)
 
 Источник: [html_applet_element.h:57](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_applet_element.h#L57)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_2d448f128c2005fc"></a>
@@ -4383,8 +4537,8 @@ document\dom\libdom\dom_html_applet_element_set_name(input_applet input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `applet` | `@dom_html_applet_element` | — |
-| `object` | `@dom_string` | — |
+| `applet` | `@dom_html_applet_element` | Объект DOM, представляющий HTML-элемент applet. † |
+| `object` | `@dom_string` | Значение, присваиваемое свойству DOM `object`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -4404,7 +4558,7 @@ document\dom\libdom\dom_html_applet_element_set_object(input_applet input_object
 
 Источник: [html_applet_element.h:63](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_applet_element.h#L63)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_f7b45e36b30f1d71"></a>
@@ -4414,8 +4568,8 @@ document\dom\libdom\dom_html_applet_element_set_object(input_applet input_object
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `applet` | `@dom_html_applet_element` | — |
-| `vspace` | `uint32_t` | — |
+| `applet` | `@dom_html_applet_element` | Объект DOM, представляющий HTML-элемент applet. † |
+| `vspace` | `uint32_t` | Значение, присваиваемое свойству DOM `vspace`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -4435,7 +4589,7 @@ document\dom\libdom\dom_html_applet_element_set_vspace(input_applet input_vspace
 
 Источник: [html_applet_element.h:82](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_applet_element.h#L82)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_033e9387b1a93a81"></a>
@@ -4445,8 +4599,8 @@ document\dom\libdom\dom_html_applet_element_set_vspace(input_applet input_vspace
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `applet` | `@dom_html_applet_element` | — |
-| `width` | `@dom_string` | — |
+| `applet` | `@dom_html_applet_element` | Объект DOM, представляющий HTML-элемент applet. † |
+| `width` | `@dom_string` | Значение, присваиваемое свойству DOM `width`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -4466,7 +4620,7 @@ document\dom\libdom\dom_html_applet_element_set_width(input_applet input_width)
 
 Источник: [html_applet_element.h:69](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_applet_element.h#L69)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_525c3b81f1460a7a"></a>
@@ -4476,8 +4630,8 @@ document\dom\libdom\dom_html_applet_element_set_width(input_applet input_width)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `area` | `@dom_html_area_element` | — |
-| `access_key` | `@@dom_string` | — |
+| `area` | `@dom_html_area_element` | Объект DOM, представляющий HTML-элемент area. † |
+| `access_key` | `@@dom_string` | Значение свойства DOM `access_key`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -4497,7 +4651,7 @@ document\dom\libdom\dom_html_area_element_get_access_key(input_area input_access
 
 Источник: [html_area_element.h:21](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_area_element.h#L21)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e254de453bfd0fc4"></a>
@@ -4507,8 +4661,8 @@ document\dom\libdom\dom_html_area_element_get_access_key(input_area input_access
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `area` | `@dom_html_area_element` | — |
-| `alt` | `@@dom_string` | — |
+| `area` | `@dom_html_area_element` | Объект DOM, представляющий HTML-элемент area. † |
+| `alt` | `@@dom_string` | Значение свойства DOM `alt`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -4528,7 +4682,7 @@ document\dom\libdom\dom_html_area_element_get_alt(input_area input_alt)
 
 Источник: [html_area_element.h:27](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_area_element.h#L27)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_c3c2bd8055644647"></a>
@@ -4538,8 +4692,8 @@ document\dom\libdom\dom_html_area_element_get_alt(input_area input_alt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `area` | `@dom_html_area_element` | — |
-| `coords` | `@@dom_string` | — |
+| `area` | `@dom_html_area_element` | Объект DOM, представляющий HTML-элемент area. † |
+| `coords` | `@@dom_string` | Значение свойства DOM `coords`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -4559,7 +4713,7 @@ document\dom\libdom\dom_html_area_element_get_coords(input_area input_coords)
 
 Источник: [html_area_element.h:33](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_area_element.h#L33)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e90d15f423aed1a3"></a>
@@ -4569,8 +4723,8 @@ document\dom\libdom\dom_html_area_element_get_coords(input_area input_coords)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `area` | `@dom_html_area_element` | — |
-| `href` | `@@dom_string` | — |
+| `area` | `@dom_html_area_element` | Объект DOM, представляющий HTML-элемент area. † |
+| `href` | `@@dom_string` | Значение свойства DOM `href`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -4590,7 +4744,7 @@ document\dom\libdom\dom_html_area_element_get_href(input_area input_href)
 
 Источник: [html_area_element.h:39](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_area_element.h#L39)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_68a6dc2cd760a53b"></a>
@@ -4623,6 +4777,8 @@ document\dom\libdom\dom_html_area_element_get_no_href(input_ele input_no_href)
 
 Источник: [html_area_element.c:87](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_area_element.c#L87) · [html_area_element.h:45](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_area_element.h#L45)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_f7fabd8da10472cc"></a>
 ## `dom_html_area_element_get_shape`
@@ -4631,8 +4787,8 @@ document\dom\libdom\dom_html_area_element_get_no_href(input_ele input_no_href)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `area` | `@dom_html_area_element` | — |
-| `shape` | `@@dom_string` | — |
+| `area` | `@dom_html_area_element` | Объект DOM, представляющий HTML-элемент area. † |
+| `shape` | `@@dom_string` | Значение свойства DOM `shape`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -4652,7 +4808,7 @@ document\dom\libdom\dom_html_area_element_get_shape(input_area input_shape)
 
 Источник: [html_area_element.h:51](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_area_element.h#L51)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_769a1e7e35b3fcea"></a>
@@ -4662,8 +4818,8 @@ document\dom\libdom\dom_html_area_element_get_shape(input_area input_shape)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `area` | `@dom_html_area_element` | — |
-| `tab_index` | `@int32_t` | — |
+| `area` | `@dom_html_area_element` | Объект DOM, представляющий HTML-элемент area. † |
+| `tab_index` | `@int32_t` | Значение свойства DOM `tab_index`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -4685,6 +4841,8 @@ document\dom\libdom\dom_html_area_element_get_tab_index(input_area input_tab_ind
 
 Источник: [html_area_element.c:115](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_area_element.c#L115) · [html_area_element.h:57](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_area_element.h#L57)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_145165345fde7088"></a>
 ## `dom_html_area_element_get_target`
@@ -4693,8 +4851,8 @@ document\dom\libdom\dom_html_area_element_get_tab_index(input_area input_tab_ind
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `area` | `@dom_html_area_element` | — |
-| `target` | `@@dom_string` | — |
+| `area` | `@dom_html_area_element` | Объект DOM, представляющий HTML-элемент area. † |
+| `target` | `@@dom_string` | Значение свойства DOM `target`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -4714,7 +4872,7 @@ document\dom\libdom\dom_html_area_element_get_target(input_area input_target)
 
 Источник: [html_area_element.h:63](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_area_element.h#L63)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_4d8f79ee46a59a07"></a>
@@ -4724,8 +4882,8 @@ document\dom\libdom\dom_html_area_element_get_target(input_area input_target)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `area` | `@dom_html_area_element` | — |
-| `access_key` | `@dom_string` | — |
+| `area` | `@dom_html_area_element` | Объект DOM, представляющий HTML-элемент area. † |
+| `access_key` | `@dom_string` | Значение, присваиваемое свойству DOM `access_key`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -4745,7 +4903,7 @@ document\dom\libdom\dom_html_area_element_set_access_key(input_area input_access
 
 Источник: [html_area_element.h:24](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_area_element.h#L24)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_65cc76a2bd0be029"></a>
@@ -4755,8 +4913,8 @@ document\dom\libdom\dom_html_area_element_set_access_key(input_area input_access
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `area` | `@dom_html_area_element` | — |
-| `alt` | `@dom_string` | — |
+| `area` | `@dom_html_area_element` | Объект DOM, представляющий HTML-элемент area. † |
+| `alt` | `@dom_string` | Значение, присваиваемое свойству DOM `alt`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -4776,7 +4934,7 @@ document\dom\libdom\dom_html_area_element_set_alt(input_area input_alt)
 
 Источник: [html_area_element.h:30](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_area_element.h#L30)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_10e8b9baecd7fbe0"></a>
@@ -4786,8 +4944,8 @@ document\dom\libdom\dom_html_area_element_set_alt(input_area input_alt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `area` | `@dom_html_area_element` | — |
-| `coords` | `@dom_string` | — |
+| `area` | `@dom_html_area_element` | Объект DOM, представляющий HTML-элемент area. † |
+| `coords` | `@dom_string` | Значение, присваиваемое свойству DOM `coords`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -4807,7 +4965,7 @@ document\dom\libdom\dom_html_area_element_set_coords(input_area input_coords)
 
 Источник: [html_area_element.h:36](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_area_element.h#L36)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_8e7b31164993952b"></a>
@@ -4817,8 +4975,8 @@ document\dom\libdom\dom_html_area_element_set_coords(input_area input_coords)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `area` | `@dom_html_area_element` | — |
-| `href` | `@dom_string` | — |
+| `area` | `@dom_html_area_element` | Объект DOM, представляющий HTML-элемент area. † |
+| `href` | `@dom_string` | Значение, присваиваемое свойству DOM `href`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -4838,7 +4996,7 @@ document\dom\libdom\dom_html_area_element_set_href(input_area input_href)
 
 Источник: [html_area_element.h:42](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_area_element.h#L42)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_757fb3bdfb587d7f"></a>
@@ -4871,6 +5029,8 @@ document\dom\libdom\dom_html_area_element_set_no_href(input_ele input_no_href)
 
 Источник: [html_area_element.c:101](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_area_element.c#L101) · [html_area_element.h:48](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_area_element.h#L48)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_d6f4603bf387b11d"></a>
 ## `dom_html_area_element_set_shape`
@@ -4879,8 +5039,8 @@ document\dom\libdom\dom_html_area_element_set_no_href(input_ele input_no_href)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `area` | `@dom_html_area_element` | — |
-| `shape` | `@dom_string` | — |
+| `area` | `@dom_html_area_element` | Объект DOM, представляющий HTML-элемент area. † |
+| `shape` | `@dom_string` | Значение, присваиваемое свойству DOM `shape`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -4900,7 +5060,7 @@ document\dom\libdom\dom_html_area_element_set_shape(input_area input_shape)
 
 Источник: [html_area_element.h:54](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_area_element.h#L54)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_9623214bc527cb72"></a>
@@ -4910,8 +5070,8 @@ document\dom\libdom\dom_html_area_element_set_shape(input_area input_shape)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `area` | `@dom_html_area_element` | — |
-| `tab_index` | `uint32_t` | — |
+| `area` | `@dom_html_area_element` | Объект DOM, представляющий HTML-элемент area. † |
+| `tab_index` | `uint32_t` | Значение, присваиваемое свойству DOM `tab_index`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -4933,6 +5093,8 @@ document\dom\libdom\dom_html_area_element_set_tab_index(input_area input_tab_ind
 
 Источник: [html_area_element.c:129](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_area_element.c#L129) · [html_area_element.h:60](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_area_element.h#L60)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_19e3504ee22a92d6"></a>
 ## `dom_html_area_element_set_target`
@@ -4941,8 +5103,8 @@ document\dom\libdom\dom_html_area_element_set_tab_index(input_area input_tab_ind
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `area` | `@dom_html_area_element` | — |
-| `target` | `@dom_string` | — |
+| `area` | `@dom_html_area_element` | Объект DOM, представляющий HTML-элемент area. † |
+| `target` | `@dom_string` | Значение, присваиваемое свойству DOM `target`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -4962,7 +5124,7 @@ document\dom\libdom\dom_html_area_element_set_target(input_area input_target)
 
 Источник: [html_area_element.h:66](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_area_element.h#L66)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_19dd6a0c35ae7ec1"></a>
@@ -4972,8 +5134,8 @@ document\dom\libdom\dom_html_area_element_set_target(input_area input_target)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_base_element` | — |
-| `href` | `@@dom_string` | — |
+| `element` | `@dom_html_base_element` | Объект DOM, представляющий HTML-элемент base. † |
+| `href` | `@@dom_string` | Значение свойства DOM `href`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -4993,7 +5155,7 @@ document\dom\libdom\dom_html_base_element_get_href(input_element input_href)
 
 Источник: [html_base_element.h:17](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_base_element.h#L17)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_1408a9bad95dd18c"></a>
@@ -5003,8 +5165,8 @@ document\dom\libdom\dom_html_base_element_get_href(input_element input_href)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_base_element` | — |
-| `target` | `@@dom_string` | — |
+| `element` | `@dom_html_base_element` | Объект DOM, представляющий HTML-элемент base. † |
+| `target` | `@@dom_string` | Значение свойства DOM `target`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -5024,7 +5186,7 @@ document\dom\libdom\dom_html_base_element_get_target(input_element input_target)
 
 Источник: [html_base_element.h:23](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_base_element.h#L23)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_4a409fd6f1294959"></a>
@@ -5034,8 +5196,8 @@ document\dom\libdom\dom_html_base_element_get_target(input_element input_target)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_base_element` | — |
-| `href` | `@dom_string` | — |
+| `element` | `@dom_html_base_element` | Объект DOM, представляющий HTML-элемент base. † |
+| `href` | `@dom_string` | Значение, присваиваемое свойству DOM `href`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -5055,7 +5217,7 @@ document\dom\libdom\dom_html_base_element_set_href(input_element input_href)
 
 Источник: [html_base_element.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_base_element.h#L20)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_53d5854f8f5e6929"></a>
@@ -5065,8 +5227,8 @@ document\dom\libdom\dom_html_base_element_set_href(input_element input_href)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_base_element` | — |
-| `target` | `@dom_string` | — |
+| `element` | `@dom_html_base_element` | Объект DOM, представляющий HTML-элемент base. † |
+| `target` | `@dom_string` | Значение, присваиваемое свойству DOM `target`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -5086,7 +5248,7 @@ document\dom\libdom\dom_html_base_element_set_target(input_element input_target)
 
 Источник: [html_base_element.h:26](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_base_element.h#L26)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_0edc7dc2d3bcf1a1"></a>
@@ -5097,7 +5259,7 @@ document\dom\libdom\dom_html_base_element_set_target(input_element input_target)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `element` | `@dom_html_base_font_element` | — |
-| `color` | `@@dom_string` | — |
+| `color` | `@@dom_string` | Значение свойства DOM `color`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -5117,7 +5279,7 @@ document\dom\libdom\dom_html_base_font_element_get_color(input_element input_col
 
 Источник: [html_basefont_element.h:23](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_basefont_element.h#L23)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_07d69b9359414724"></a>
@@ -5128,7 +5290,7 @@ document\dom\libdom\dom_html_base_font_element_get_color(input_element input_col
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `element` | `@dom_html_base_font_element` | — |
-| `face` | `@@dom_string` | — |
+| `face` | `@@dom_string` | Значение свойства DOM `face`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -5148,7 +5310,7 @@ document\dom\libdom\dom_html_base_font_element_get_face(input_element input_face
 
 Источник: [html_basefont_element.h:29](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_basefont_element.h#L29)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_4bb710229128f42f"></a>
@@ -5159,7 +5321,7 @@ document\dom\libdom\dom_html_base_font_element_get_face(input_element input_face
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `element` | `@dom_html_base_font_element` | object dom_html_base_font_element |
-| `size` | `@int32_t` | — |
+| `size` | `@int32_t` | Значение свойства DOM `size`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -5181,6 +5343,8 @@ document\dom\libdom\dom_html_base_font_element_get_size(input_element input_size
 
 Источник: [html_basefont_element.c:87](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_basefont_element.c#L87) · [html_basefont_element.h:17](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_basefont_element.h#L17)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_0a9aa90cf2bd5587"></a>
 ## `dom_html_base_font_element_set_color`
@@ -5190,7 +5354,7 @@ document\dom\libdom\dom_html_base_font_element_get_size(input_element input_size
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `element` | `@dom_html_base_font_element` | — |
-| `color` | `@dom_string` | — |
+| `color` | `@dom_string` | Значение, присваиваемое свойству DOM `color`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -5210,7 +5374,7 @@ document\dom\libdom\dom_html_base_font_element_set_color(input_element input_col
 
 Источник: [html_basefont_element.h:26](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_basefont_element.h#L26)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_74f486afd300f24d"></a>
@@ -5221,7 +5385,7 @@ document\dom\libdom\dom_html_base_font_element_set_color(input_element input_col
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `element` | `@dom_html_base_font_element` | — |
-| `face` | `@dom_string` | — |
+| `face` | `@dom_string` | Значение, присваиваемое свойству DOM `face`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -5241,7 +5405,7 @@ document\dom\libdom\dom_html_base_font_element_set_face(input_element input_face
 
 Источник: [html_basefont_element.h:32](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_basefont_element.h#L32)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_4f78f3014bcacf6b"></a>
@@ -5252,7 +5416,7 @@ document\dom\libdom\dom_html_base_font_element_set_face(input_element input_face
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `element` | `@dom_html_base_font_element` | object dom_html_base_font_element |
-| `size` | `uint32_t` | — |
+| `size` | `uint32_t` | Значение, присваиваемое свойству DOM `size`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -5274,6 +5438,8 @@ document\dom\libdom\dom_html_base_font_element_set_size(input_element input_size
 
 Источник: [html_basefont_element.c:99](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_basefont_element.c#L99) · [html_basefont_element.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_basefont_element.h#L20)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_7e1039fad3743f41"></a>
 ## `dom_html_body_element_get_a_link`
@@ -5282,8 +5448,8 @@ document\dom\libdom\dom_html_base_font_element_set_size(input_element input_size
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_body_element` | — |
-| `a_link` | `@@dom_string` | — |
+| `ele` | `@dom_html_body_element` | Объект DOM, представляющий HTML-элемент body. † |
+| `a_link` | `@@dom_string` | Значение свойства DOM `a_link`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -5303,7 +5469,7 @@ document\dom\libdom\dom_html_body_element_get_a_link(input_ele input_a_link)
 
 Источник: [html_body_element.h:16](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_body_element.h#L16)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_bba7c04a10b3d898"></a>
@@ -5313,8 +5479,8 @@ document\dom\libdom\dom_html_body_element_get_a_link(input_ele input_a_link)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_body_element` | — |
-| `background` | `@@dom_string` | — |
+| `ele` | `@dom_html_body_element` | Объект DOM, представляющий HTML-элемент body. † |
+| `background` | `@@dom_string` | Значение свойства DOM `background`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -5334,7 +5500,7 @@ document\dom\libdom\dom_html_body_element_get_background(input_ele input_backgro
 
 Источник: [html_body_element.h:28](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_body_element.h#L28)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_94aed3daebf1b13f"></a>
@@ -5344,8 +5510,8 @@ document\dom\libdom\dom_html_body_element_get_background(input_ele input_backgro
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_body_element` | — |
-| `bg_color` | `@@dom_string` | — |
+| `ele` | `@dom_html_body_element` | Объект DOM, представляющий HTML-элемент body. † |
+| `bg_color` | `@@dom_string` | Значение свойства DOM `bg_color`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -5365,7 +5531,7 @@ document\dom\libdom\dom_html_body_element_get_bg_color(input_ele input_bg_color)
 
 Источник: [html_body_element.h:34](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_body_element.h#L34)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_72fd89a7a796a468"></a>
@@ -5375,8 +5541,8 @@ document\dom\libdom\dom_html_body_element_get_bg_color(input_ele input_bg_color)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_body_element` | — |
-| `link` | `@@dom_string` | — |
+| `ele` | `@dom_html_body_element` | Объект DOM, представляющий HTML-элемент body. † |
+| `link` | `@@dom_string` | Значение свойства DOM `link`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -5396,7 +5562,7 @@ document\dom\libdom\dom_html_body_element_get_link(input_ele input_link)
 
 Источник: [html_body_element.h:40](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_body_element.h#L40)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_b78e80036c8c3c9a"></a>
@@ -5406,8 +5572,8 @@ document\dom\libdom\dom_html_body_element_get_link(input_ele input_link)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_body_element` | — |
-| `text` | `@@dom_string` | — |
+| `ele` | `@dom_html_body_element` | Объект DOM, представляющий HTML-элемент body. † |
+| `text` | `@@dom_string` | Значение свойства DOM `text`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -5427,7 +5593,7 @@ document\dom\libdom\dom_html_body_element_get_text(input_ele input_text)
 
 Источник: [html_body_element.h:46](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_body_element.h#L46)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_457ba65d8a110718"></a>
@@ -5437,8 +5603,8 @@ document\dom\libdom\dom_html_body_element_get_text(input_ele input_text)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_body_element` | — |
-| `v_link` | `@@dom_string` | — |
+| `ele` | `@dom_html_body_element` | Объект DOM, представляющий HTML-элемент body. † |
+| `v_link` | `@@dom_string` | Значение свойства DOM `v_link`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -5458,7 +5624,7 @@ document\dom\libdom\dom_html_body_element_get_v_link(input_ele input_v_link)
 
 Источник: [html_body_element.h:22](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_body_element.h#L22)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_8e32b466b0a75950"></a>
@@ -5468,8 +5634,8 @@ document\dom\libdom\dom_html_body_element_get_v_link(input_ele input_v_link)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_body_element` | — |
-| `a_link` | `@dom_string` | — |
+| `ele` | `@dom_html_body_element` | Объект DOM, представляющий HTML-элемент body. † |
+| `a_link` | `@dom_string` | Значение, присваиваемое свойству DOM `a_link`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -5489,7 +5655,7 @@ document\dom\libdom\dom_html_body_element_set_a_link(input_ele input_a_link)
 
 Источник: [html_body_element.h:19](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_body_element.h#L19)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_f2f0ae64158fb7d9"></a>
@@ -5499,8 +5665,8 @@ document\dom\libdom\dom_html_body_element_set_a_link(input_ele input_a_link)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_body_element` | — |
-| `background` | `@dom_string` | — |
+| `ele` | `@dom_html_body_element` | Объект DOM, представляющий HTML-элемент body. † |
+| `background` | `@dom_string` | Значение, присваиваемое свойству DOM `background`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -5520,7 +5686,7 @@ document\dom\libdom\dom_html_body_element_set_background(input_ele input_backgro
 
 Источник: [html_body_element.h:31](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_body_element.h#L31)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_46dffe23a80333bc"></a>
@@ -5530,8 +5696,8 @@ document\dom\libdom\dom_html_body_element_set_background(input_ele input_backgro
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_body_element` | — |
-| `bg_color` | `@dom_string` | — |
+| `ele` | `@dom_html_body_element` | Объект DOM, представляющий HTML-элемент body. † |
+| `bg_color` | `@dom_string` | Значение, присваиваемое свойству DOM `bg_color`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -5551,7 +5717,7 @@ document\dom\libdom\dom_html_body_element_set_bg_color(input_ele input_bg_color)
 
 Источник: [html_body_element.h:37](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_body_element.h#L37)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_2258a054e7af04dd"></a>
@@ -5561,8 +5727,8 @@ document\dom\libdom\dom_html_body_element_set_bg_color(input_ele input_bg_color)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_body_element` | — |
-| `link` | `@dom_string` | — |
+| `ele` | `@dom_html_body_element` | Объект DOM, представляющий HTML-элемент body. † |
+| `link` | `@dom_string` | Значение, присваиваемое свойству DOM `link`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -5582,7 +5748,7 @@ document\dom\libdom\dom_html_body_element_set_link(input_ele input_link)
 
 Источник: [html_body_element.h:43](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_body_element.h#L43)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_edf560074a2de5c1"></a>
@@ -5592,8 +5758,8 @@ document\dom\libdom\dom_html_body_element_set_link(input_ele input_link)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_body_element` | — |
-| `text` | `@dom_string` | — |
+| `ele` | `@dom_html_body_element` | Объект DOM, представляющий HTML-элемент body. † |
+| `text` | `@dom_string` | Значение, присваиваемое свойству DOM `text`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -5613,7 +5779,7 @@ document\dom\libdom\dom_html_body_element_set_text(input_ele input_text)
 
 Источник: [html_body_element.h:49](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_body_element.h#L49)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_7581ab1f1024b9db"></a>
@@ -5623,8 +5789,8 @@ document\dom\libdom\dom_html_body_element_set_text(input_ele input_text)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_body_element` | — |
-| `v_link` | `@dom_string` | — |
+| `ele` | `@dom_html_body_element` | Объект DOM, представляющий HTML-элемент body. † |
+| `v_link` | `@dom_string` | Значение, присваиваемое свойству DOM `v_link`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -5644,7 +5810,7 @@ document\dom\libdom\dom_html_body_element_set_v_link(input_ele input_v_link)
 
 Источник: [html_body_element.h:25](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_body_element.h#L25)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_52f2fff9419da087"></a>
@@ -5654,8 +5820,8 @@ document\dom\libdom\dom_html_body_element_set_v_link(input_ele input_v_link)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_br_element` | — |
-| `clear` | `@@dom_string` | — |
+| `ele` | `@dom_html_br_element` | Объект DOM, представляющий HTML-элемент br. † |
+| `clear` | `@@dom_string` | Значение свойства DOM `clear`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -5675,7 +5841,7 @@ document\dom\libdom\dom_html_br_element_get_clear(input_ele input_clear)
 
 Источник: [html_br_element.h:17](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_br_element.h#L17)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_a59a8367e7a42c29"></a>
@@ -5685,8 +5851,8 @@ document\dom\libdom\dom_html_br_element_get_clear(input_ele input_clear)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_br_element` | — |
-| `clear` | `@dom_string` | — |
+| `ele` | `@dom_html_br_element` | Объект DOM, представляющий HTML-элемент br. † |
+| `clear` | `@dom_string` | Значение, присваиваемое свойству DOM `clear`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -5706,7 +5872,7 @@ document\dom\libdom\dom_html_br_element_set_clear(input_ele input_clear)
 
 Источник: [html_br_element.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_br_element.h#L20)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_60208146b16e27cc"></a>
@@ -5716,8 +5882,8 @@ document\dom\libdom\dom_html_br_element_set_clear(input_ele input_clear)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `button` | `@dom_html_button_element` | — |
-| `access_key` | `@@dom_string` | — |
+| `button` | `@dom_html_button_element` | Объект DOM, представляющий HTML-элемент button. † |
+| `access_key` | `@@dom_string` | Значение свойства DOM `access_key`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -5737,7 +5903,7 @@ document\dom\libdom\dom_html_button_element_get_access_key(input_button input_ac
 
 Источник: [html_button_element.h:21](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_button_element.h#L21)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_4dae1c164648a04e"></a>
@@ -5770,6 +5936,8 @@ document\dom\libdom\dom_html_button_element_get_disabled(input_button input_disa
 
 Источник: [html_button_element.c:92](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_button_element.c#L92) · [html_button_element.h:27](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_button_element.h#L27)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_539bd056c605830e"></a>
 ## `dom_html_button_element_get_form`
@@ -5778,8 +5946,8 @@ document\dom\libdom\dom_html_button_element_get_disabled(input_button input_disa
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `button` | `@dom_html_button_element` | — |
-| `form` | `@@dom_html_form_element` | — |
+| `button` | `@dom_html_button_element` | Объект DOM, представляющий HTML-элемент button. † |
+| `form` | `@@dom_html_form_element` | Значение свойства DOM `form`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -5799,7 +5967,7 @@ document\dom\libdom\dom_html_button_element_get_form(input_button input_form)
 
 Источник: [html_button_element.h:18](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_button_element.h#L18)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_11e5d54dbb4f8cb7"></a>
@@ -5809,8 +5977,8 @@ document\dom\libdom\dom_html_button_element_get_form(input_button input_form)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `button` | `@dom_html_button_element` | — |
-| `name` | `@@dom_string` | — |
+| `button` | `@dom_html_button_element` | Объект DOM, представляющий HTML-элемент button. † |
+| `name` | `@@dom_string` | Значение свойства DOM `name`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -5830,7 +5998,7 @@ document\dom\libdom\dom_html_button_element_get_name(input_button input_name)
 
 Источник: [html_button_element.h:33](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_button_element.h#L33)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_08c336c79b821f00"></a>
@@ -5840,8 +6008,8 @@ document\dom\libdom\dom_html_button_element_get_name(input_button input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `button` | `@dom_html_button_element` | — |
-| `tab_index` | `@int32_t` | — |
+| `button` | `@dom_html_button_element` | Объект DOM, представляющий HTML-элемент button. † |
+| `tab_index` | `@int32_t` | Значение свойства DOM `tab_index`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -5861,7 +6029,7 @@ document\dom\libdom\dom_html_button_element_get_tab_index(input_button input_tab
 
 Источник: [html_button_element.h:39](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_button_element.h#L39)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_f20f751dc5fc6f32"></a>
@@ -5871,8 +6039,8 @@ document\dom\libdom\dom_html_button_element_get_tab_index(input_button input_tab
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `button` | `@dom_html_button_element` | — |
-| `type` | `@@dom_string` | — |
+| `button` | `@dom_html_button_element` | Объект DOM, представляющий HTML-элемент button. † |
+| `type` | `@@dom_string` | Значение свойства DOM `type`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -5892,7 +6060,7 @@ document\dom\libdom\dom_html_button_element_get_type(input_button input_type)
 
 Источник: [html_button_element.h:45](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_button_element.h#L45)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_4949959d8f9c6872"></a>
@@ -5902,8 +6070,8 @@ document\dom\libdom\dom_html_button_element_get_type(input_button input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `button` | `@dom_html_button_element` | — |
-| `value` | `@@dom_string` | — |
+| `button` | `@dom_html_button_element` | Объект DOM, представляющий HTML-элемент button. † |
+| `value` | `@@dom_string` | Значение свойства DOM `value`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -5923,7 +6091,7 @@ document\dom\libdom\dom_html_button_element_get_value(input_button input_value)
 
 Источник: [html_button_element.h:48](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_button_element.h#L48)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_4b16a01033af5df4"></a>
@@ -5933,8 +6101,8 @@ document\dom\libdom\dom_html_button_element_get_value(input_button input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `button` | `@dom_html_button_element` | — |
-| `access_key` | `@dom_string` | — |
+| `button` | `@dom_html_button_element` | Объект DOM, представляющий HTML-элемент button. † |
+| `access_key` | `@dom_string` | Значение, присваиваемое свойству DOM `access_key`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -5954,7 +6122,7 @@ document\dom\libdom\dom_html_button_element_set_access_key(input_button input_ac
 
 Источник: [html_button_element.h:24](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_button_element.h#L24)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e5d19e4905587996"></a>
@@ -5987,6 +6155,8 @@ document\dom\libdom\dom_html_button_element_set_disabled(input_button input_disa
 
 Источник: [html_button_element.c:106](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_button_element.c#L106) · [html_button_element.h:30](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_button_element.h#L30)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_5ea35bc137f167ca"></a>
 ## `dom_html_button_element_set_name`
@@ -5995,8 +6165,8 @@ document\dom\libdom\dom_html_button_element_set_disabled(input_button input_disa
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `button` | `@dom_html_button_element` | — |
-| `name` | `@dom_string` | — |
+| `button` | `@dom_html_button_element` | Объект DOM, представляющий HTML-элемент button. † |
+| `name` | `@dom_string` | Значение, присваиваемое свойству DOM `name`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -6016,7 +6186,7 @@ document\dom\libdom\dom_html_button_element_set_name(input_button input_name)
 
 Источник: [html_button_element.h:36](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_button_element.h#L36)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_5459ca240bfbbb7e"></a>
@@ -6026,8 +6196,8 @@ document\dom\libdom\dom_html_button_element_set_name(input_button input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `button` | `@dom_html_button_element` | — |
-| `tab_index` | `uint32_t` | — |
+| `button` | `@dom_html_button_element` | Объект DOM, представляющий HTML-элемент button. † |
+| `tab_index` | `uint32_t` | Значение, присваиваемое свойству DOM `tab_index`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -6047,7 +6217,7 @@ document\dom\libdom\dom_html_button_element_set_tab_index(input_button input_tab
 
 Источник: [html_button_element.h:42](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_button_element.h#L42)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_8d57456a6152ba3e"></a>
@@ -6057,8 +6227,8 @@ document\dom\libdom\dom_html_button_element_set_tab_index(input_button input_tab
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `button` | `@dom_html_button_element` | — |
-| `value` | `@dom_string` | — |
+| `button` | `@dom_html_button_element` | Объект DOM, представляющий HTML-элемент button. † |
+| `value` | `@dom_string` | Значение, присваиваемое свойству DOM `value`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -6078,7 +6248,7 @@ document\dom\libdom\dom_html_button_element_set_value(input_button input_value)
 
 Источник: [html_button_element.h:51](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_button_element.h#L51)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_7506bc762961fdf0"></a>
@@ -6088,8 +6258,8 @@ document\dom\libdom\dom_html_button_element_set_value(input_button input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@dom_html_canvas_element` | — |
-| `height` | `@dom_ulong` | — |
+| `object` | `@dom_html_canvas_element` | Объект DOM, представляющий HTML-элемент canvas. † |
+| `height` | `@dom_ulong` | Значение свойства DOM `height`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -6109,7 +6279,7 @@ document\dom\libdom\dom_html_canvas_element_get_height(input_object input_height
 
 Источник: [html_canvas_element.h:24](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_canvas_element.h#L24)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_3bdd9f33eab8b617"></a>
@@ -6119,8 +6289,8 @@ document\dom\libdom\dom_html_canvas_element_get_height(input_object input_height
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@dom_html_canvas_element` | — |
-| `width` | `@dom_ulong` | — |
+| `object` | `@dom_html_canvas_element` | Объект DOM, представляющий HTML-элемент canvas. † |
+| `width` | `@dom_ulong` | Значение свойства DOM `width`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -6142,6 +6312,8 @@ document\dom\libdom\dom_html_canvas_element_get_width(input_object input_width)
 
 Источник: [html_canvas_element.c:148](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_canvas_element.c#L148) · [html_canvas_element.h:18](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_canvas_element.h#L18)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_43cb1eeaa0103340"></a>
 ## `dom_html_canvas_element_set_height`
@@ -6150,8 +6322,8 @@ document\dom\libdom\dom_html_canvas_element_get_width(input_object input_width)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@dom_html_canvas_element` | — |
-| `height` | `dom_ulong` | — |
+| `object` | `@dom_html_canvas_element` | Объект DOM, представляющий HTML-элемент canvas. † |
+| `height` | `dom_ulong` | Значение, присваиваемое свойству DOM `height`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -6171,7 +6343,7 @@ document\dom\libdom\dom_html_canvas_element_set_height(input_object input_height
 
 Источник: [html_canvas_element.h:27](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_canvas_element.h#L27)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_1262434212fc57ac"></a>
@@ -6181,8 +6353,8 @@ document\dom\libdom\dom_html_canvas_element_set_height(input_object input_height
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@dom_html_canvas_element` | — |
-| `width` | `dom_ulong` | — |
+| `object` | `@dom_html_canvas_element` | Объект DOM, представляющий HTML-элемент canvas. † |
+| `width` | `dom_ulong` | Значение, присваиваемое свойству DOM `width`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -6202,7 +6374,7 @@ document\dom\libdom\dom_html_canvas_element_set_width(input_object input_width)
 
 Источник: [html_canvas_element.h:21](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_canvas_element.h#L21)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e5ac8d8709e7ed8b"></a>
@@ -6234,6 +6406,8 @@ document\dom\libdom\dom_html_collection_get_length(input_col input_len)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [html_collection.c:109](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_collection.c#L109) · [html_collection.h:18](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_collection.h#L18)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_8b80a3f693bf0f14"></a>
@@ -6267,6 +6441,8 @@ document\dom\libdom\dom_html_collection_item(input_col input_index input_node)
 
 Источник: [html_collection.c:152](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_collection.c#L152) · [html_collection.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_collection.h#L20)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_5771697c4bcef093"></a>
 ## `dom_html_collection_named_item`
@@ -6299,6 +6475,8 @@ document\dom\libdom\dom_html_collection_named_item(input_col input_name input_no
 
 Источник: [html_collection.c:204](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_collection.c#L204) · [html_collection.h:22](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_collection.h#L22)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_a7deca7081003c9e"></a>
 ## `dom_html_collection_ref`
@@ -6327,6 +6505,8 @@ document\dom\libdom\dom_html_collection_ref(input_col)
 
 Источник: [html_collection.c:287](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_collection.c#L287) · [html_collection.h:25](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_collection.h#L25)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_be6f5ab1bcc698e1"></a>
 ## `dom_html_collection_unref`
@@ -6354,6 +6534,8 @@ document\dom\libdom\dom_html_collection_unref(input_col)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [html_collection.c:300](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_collection.c#L300) · [html_collection.h:26](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_collection.h#L26)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_30bb81c92eebf48d"></a>
@@ -6386,6 +6568,8 @@ document\dom\libdom\dom_html_directory_element_get_compact(input_ele input_compa
 
 Источник: [html_directory_element.c:87](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_directory_element.c#L87) · [html_directory_element.h:17](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_directory_element.h#L17)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_0541ef510d5f5a79"></a>
 ## `dom_html_directory_element_set_compact`
@@ -6417,6 +6601,8 @@ document\dom\libdom\dom_html_directory_element_set_compact(input_ele input_compa
 
 Источник: [html_directory_element.c:101](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_directory_element.c#L101) · [html_directory_element.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_directory_element.h#L20)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_1034ffc9327b81f8"></a>
 ## `dom_html_div_element_get_align`
@@ -6425,8 +6611,8 @@ document\dom\libdom\dom_html_directory_element_set_compact(input_ele input_compa
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_div_element` | — |
-| `align` | `@@dom_string` | — |
+| `element` | `@dom_html_div_element` | Объект DOM, представляющий HTML-элемент div. † |
+| `align` | `@@dom_string` | Значение свойства DOM `align`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -6446,7 +6632,7 @@ document\dom\libdom\dom_html_div_element_get_align(input_element input_align)
 
 Источник: [html_div_element.h:17](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_div_element.h#L17)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_8b573cc7c1b2bf65"></a>
@@ -6456,8 +6642,8 @@ document\dom\libdom\dom_html_div_element_get_align(input_element input_align)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_div_element` | — |
-| `align` | `@dom_string` | — |
+| `element` | `@dom_html_div_element` | Объект DOM, представляющий HTML-элемент div. † |
+| `align` | `@dom_string` | Значение, присваиваемое свойству DOM `align`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -6477,7 +6663,7 @@ document\dom\libdom\dom_html_div_element_set_align(input_element input_align)
 
 Источник: [html_div_element.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_div_element.h#L20)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_7734260b7dfbc7c7"></a>
@@ -6510,6 +6696,8 @@ document\dom\libdom\dom_html_dlist_element_get_compact(input_ele input_compact)
 
 Источник: [html_dlist_element.c:87](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_dlist_element.c#L87) · [html_dlist_element.h:17](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_dlist_element.h#L17)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_0571ac96515a62ae"></a>
 ## `dom_html_dlist_element_set_compact`
@@ -6541,6 +6729,8 @@ document\dom\libdom\dom_html_dlist_element_set_compact(input_ele input_compact)
 
 Источник: [html_dlist_element.c:101](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_dlist_element.c#L101) · [html_dlist_element.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_dlist_element.h#L20)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_2d6042ca4a9a953a"></a>
 ## `dom_html_document_close`
@@ -6549,7 +6739,7 @@ document\dom\libdom\dom_html_dlist_element_set_compact(input_ele input_compact)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `@dom_html_document` | — |
+| `doc` | `@dom_html_document` | Объект HTML-документа в дереве DOM. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -6569,7 +6759,7 @@ document\dom\libdom\dom_html_document_close(input_doc)
 
 Источник: [html_document.h:207](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_document.h#L207)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_3d78ec3df0e4ddb0"></a>
@@ -6579,8 +6769,8 @@ document\dom\libdom\dom_html_document_close(input_doc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `@dom_html_document` | — |
-| `col` | `@@struct_dom_html_collection` | — |
+| `doc` | `@dom_html_document` | Объект HTML-документа в дереве DOM. † |
+| `col` | `@@struct_dom_html_collection` | Значение свойства DOM `anchors`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -6600,7 +6790,7 @@ document\dom\libdom\dom_html_document_get_anchors(input_doc input_col)
 
 Источник: [html_document.h:170](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_document.h#L170)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_b86a4433545359bb"></a>
@@ -6610,8 +6800,8 @@ document\dom\libdom\dom_html_document_get_anchors(input_doc input_col)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `@dom_html_document` | — |
-| `col` | `@@struct_dom_html_collection` | — |
+| `doc` | `@dom_html_document` | Объект HTML-документа в дереве DOM. † |
+| `col` | `@@struct_dom_html_collection` | Значение свойства DOM `applets`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -6631,7 +6821,7 @@ document\dom\libdom\dom_html_document_get_applets(input_doc input_col)
 
 Источник: [html_document.h:140](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_document.h#L140)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_56d95ac8aa64b198"></a>
@@ -6641,8 +6831,8 @@ document\dom\libdom\dom_html_document_get_applets(input_doc input_col)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `@dom_html_document` | — |
-| `body` | `@@struct_dom_html_element` | — |
+| `doc` | `@dom_html_document` | Объект HTML-документа в дереве DOM. † |
+| `body` | `@@struct_dom_html_element` | Значение свойства DOM `body`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -6662,7 +6852,7 @@ document\dom\libdom\dom_html_document_get_body(input_doc input_body)
 
 Источник: [html_document.h:110](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_document.h#L110)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_b34e55e1ee395d36"></a>
@@ -6672,8 +6862,8 @@ document\dom\libdom\dom_html_document_get_body(input_doc input_body)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `@dom_html_document` | — |
-| `cookie` | `@@dom_string` | — |
+| `doc` | `@dom_html_document` | Объект HTML-документа в дереве DOM. † |
+| `cookie` | `@@dom_string` | Значение свойства DOM `cookie`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -6693,7 +6883,7 @@ document\dom\libdom\dom_html_document_get_cookie(input_doc input_cookie)
 
 Источник: [html_document.h:180](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_document.h#L180)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_a71fc049f61d4f06"></a>
@@ -6703,8 +6893,8 @@ document\dom\libdom\dom_html_document_get_cookie(input_doc input_cookie)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `@dom_html_document` | — |
-| `domain` | `@@dom_string` | — |
+| `doc` | `@dom_html_document` | Объект HTML-документа в дереве DOM. † |
+| `domain` | `@@dom_string` | Значение свойства DOM `domain`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -6724,7 +6914,7 @@ document\dom\libdom\dom_html_document_get_domain(input_doc input_domain)
 
 Источник: [html_document.h:92](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_document.h#L92)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_1a0b65d6f670348a"></a>
@@ -6734,9 +6924,9 @@ document\dom\libdom\dom_html_document_get_domain(input_doc input_domain)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `@dom_html_document` | — |
-| `name` | `@dom_string` | — |
-| `list` | `@@struct_dom_nodelist` | — |
+| `doc` | `@dom_html_document` | Объект HTML-документа в дереве DOM. † |
+| `name` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
+| `list` | `@@struct_dom_nodelist` | Упорядоченная коллекция узлов DOM. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -6754,9 +6944,9 @@ document\dom\libdom\dom_html_document_get_elements_by_name(input_doc input_name 
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [html_document.h:234](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_document.h#L234)
+Источник: [html_document.h:234](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_document.h#L234) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_758854657d378332"></a>
@@ -6766,8 +6956,8 @@ document\dom\libdom\dom_html_document_get_elements_by_name(input_doc input_name 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `@dom_html_document` | — |
-| `col` | `@@struct_dom_html_collection` | — |
+| `doc` | `@dom_html_document` | Объект HTML-документа в дереве DOM. † |
+| `col` | `@@struct_dom_html_collection` | Значение свойства DOM `forms`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -6787,7 +6977,7 @@ document\dom\libdom\dom_html_document_get_forms(input_doc input_col)
 
 Источник: [html_document.h:160](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_document.h#L160)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_4d54578bfff6911d"></a>
@@ -6797,8 +6987,8 @@ document\dom\libdom\dom_html_document_get_forms(input_doc input_col)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `@dom_html_document` | — |
-| `col` | `@@struct_dom_html_collection` | — |
+| `doc` | `@dom_html_document` | Объект HTML-документа в дереве DOM. † |
+| `col` | `@@struct_dom_html_collection` | Значение свойства DOM `images`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -6818,7 +7008,7 @@ document\dom\libdom\dom_html_document_get_images(input_doc input_col)
 
 Источник: [html_document.h:130](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_document.h#L130)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_c7f1e860cde6bd7b"></a>
@@ -6828,8 +7018,8 @@ document\dom\libdom\dom_html_document_get_images(input_doc input_col)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `@dom_html_document` | — |
-| `col` | `@@struct_dom_html_collection` | — |
+| `doc` | `@dom_html_document` | Объект HTML-документа в дереве DOM. † |
+| `col` | `@@struct_dom_html_collection` | Значение свойства DOM `links`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -6849,7 +7039,7 @@ document\dom\libdom\dom_html_document_get_links(input_doc input_col)
 
 Источник: [html_document.h:150](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_document.h#L150)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_c31774732d48d57b"></a>
@@ -6859,8 +7049,8 @@ document\dom\libdom\dom_html_document_get_links(input_doc input_col)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `@dom_html_document` | — |
-| `referrer` | `@@dom_string` | — |
+| `doc` | `@dom_html_document` | Объект HTML-документа в дереве DOM. † |
+| `referrer` | `@@dom_string` | Значение свойства DOM `referrer`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -6880,7 +7070,7 @@ document\dom\libdom\dom_html_document_get_referrer(input_doc input_referrer)
 
 Источник: [html_document.h:83](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_document.h#L83)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_2266bd3d818feb4f"></a>
@@ -6890,8 +7080,8 @@ document\dom\libdom\dom_html_document_get_referrer(input_doc input_referrer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `@dom_html_document` | — |
-| `title` | `@@dom_string` | — |
+| `doc` | `@dom_html_document` | Объект HTML-документа в дереве DOM. † |
+| `title` | `@@dom_string` | Значение свойства DOM `title`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -6911,7 +7101,7 @@ document\dom\libdom\dom_html_document_get_title(input_doc input_title)
 
 Источник: [html_document.h:65](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_document.h#L65)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_40974c8e2e7ba94e"></a>
@@ -6921,8 +7111,8 @@ document\dom\libdom\dom_html_document_get_title(input_doc input_title)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `@dom_html_document` | — |
-| `url` | `@@dom_string` | — |
+| `doc` | `@dom_html_document` | Объект HTML-документа в дереве DOM. † |
+| `url` | `@@dom_string` | Значение свойства DOM `url`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -6942,7 +7132,7 @@ document\dom\libdom\dom_html_document_get_url(input_doc input_url)
 
 Источник: [html_document.h:101](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_document.h#L101)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_79a280436ef449d3"></a>
@@ -6952,7 +7142,7 @@ document\dom\libdom\dom_html_document_get_url(input_doc input_url)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `@dom_html_document` | — |
+| `doc` | `@dom_html_document` | Объект HTML-документа в дереве DOM. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -6972,7 +7162,7 @@ document\dom\libdom\dom_html_document_open(input_doc)
 
 Источник: [html_document.h:199](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_document.h#L199)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_745ecf98400d488e"></a>
@@ -6982,8 +7172,8 @@ document\dom\libdom\dom_html_document_open(input_doc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `@dom_html_document` | — |
-| `body` | `@struct_dom_html_element` | — |
+| `doc` | `@dom_html_document` | Объект HTML-документа в дереве DOM. † |
+| `body` | `@struct_dom_html_element` | Значение, присваиваемое свойству DOM `body`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -7003,7 +7193,7 @@ document\dom\libdom\dom_html_document_set_body(input_doc input_body)
 
 Источник: [html_document.h:120](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_document.h#L120)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_cd5438b90f324930"></a>
@@ -7013,8 +7203,8 @@ document\dom\libdom\dom_html_document_set_body(input_doc input_body)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `@dom_html_document` | — |
-| `cookie` | `@dom_string` | — |
+| `doc` | `@dom_html_document` | Объект HTML-документа в дереве DOM. † |
+| `cookie` | `@dom_string` | Значение, присваиваемое свойству DOM `cookie`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -7034,7 +7224,7 @@ document\dom\libdom\dom_html_document_set_cookie(input_doc input_cookie)
 
 Источник: [html_document.h:189](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_document.h#L189)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_d593904c4ce769ef"></a>
@@ -7044,8 +7234,8 @@ document\dom\libdom\dom_html_document_set_cookie(input_doc input_cookie)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `@dom_html_document` | — |
-| `title` | `@dom_string` | — |
+| `doc` | `@dom_html_document` | Объект HTML-документа в дереве DOM. † |
+| `title` | `@dom_string` | Значение, присваиваемое свойству DOM `title`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -7065,7 +7255,7 @@ document\dom\libdom\dom_html_document_set_title(input_doc input_title)
 
 Источник: [html_document.h:74](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_document.h#L74)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_83eaad055c43b203"></a>
@@ -7075,8 +7265,8 @@ document\dom\libdom\dom_html_document_set_title(input_doc input_title)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `@dom_html_document` | — |
-| `text` | `@dom_string` | — |
+| `doc` | `@dom_html_document` | Объект HTML-документа в дереве DOM. † |
+| `text` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -7094,9 +7284,9 @@ document\dom\libdom\dom_html_document_write(input_doc input_text)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [html_document.h:216](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_document.h#L216)
+Источник: [html_document.h:216](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_document.h#L216) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_8d22767131226816"></a>
@@ -7106,8 +7296,8 @@ document\dom\libdom\dom_html_document_write(input_doc input_text)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `doc` | `@dom_html_document` | — |
-| `text` | `@dom_string` | — |
+| `doc` | `@dom_html_document` | Объект HTML-документа в дереве DOM. † |
+| `text` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -7125,9 +7315,9 @@ document\dom\libdom\dom_html_document_writeln(input_doc input_text)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [html_document.h:225](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_document.h#L225)
+Источник: [html_document.h:225](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_document.h#L225) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_5d7b89e1938a1080"></a>
@@ -7138,7 +7328,7 @@ document\dom\libdom\dom_html_document_writeln(input_doc input_text)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `element` | `@struct_dom_html_element` | — |
-| `class_name` | `@@dom_string` | — |
+| `class_name` | `@@dom_string` | Значение свойства DOM `class_name`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -7158,7 +7348,7 @@ document\dom\libdom\dom_html_element_get_class_name(input_element input_class_na
 
 Источник: [html_element.h:129](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_element.h#L129)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_5f8ab384c83a01a9"></a>
@@ -7169,7 +7359,7 @@ document\dom\libdom\dom_html_element_get_class_name(input_element input_class_na
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `element` | `@struct_dom_html_element` | — |
-| `dir` | `@@dom_string` | — |
+| `dir` | `@@dom_string` | Значение свойства DOM `dir`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -7189,7 +7379,7 @@ document\dom\libdom\dom_html_element_get_dir(input_element input_dir)
 
 Источник: [html_element.h:111](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_element.h#L111)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_efc529c4d165a2d3"></a>
@@ -7200,7 +7390,7 @@ document\dom\libdom\dom_html_element_get_dir(input_element input_dir)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `element` | `@struct_dom_html_element` | — |
-| `id` | `@@dom_string` | — |
+| `id` | `@@dom_string` | Значение свойства DOM `id`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -7220,7 +7410,7 @@ document\dom\libdom\dom_html_element_get_id(input_element input_id)
 
 Источник: [html_element.h:57](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_element.h#L57)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_cea6d9c57a485848"></a>
@@ -7231,7 +7421,7 @@ document\dom\libdom\dom_html_element_get_id(input_element input_id)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `element` | `@struct_dom_html_element` | — |
-| `lang` | `@@dom_string` | — |
+| `lang` | `@@dom_string` | Значение свойства DOM `lang`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -7251,7 +7441,7 @@ document\dom\libdom\dom_html_element_get_lang(input_element input_lang)
 
 Источник: [html_element.h:93](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_element.h#L93)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_838ea88fa33e7c3f"></a>
@@ -7262,7 +7452,7 @@ document\dom\libdom\dom_html_element_get_lang(input_element input_lang)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `element` | `@const_struct_dom_html_element` | — |
-| `type` | `@dom_html_element_type` | — |
+| `type` | `@dom_html_element_type` | Значение свойства DOM `tag_type`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -7282,7 +7472,7 @@ document\dom\libdom\dom_html_element_get_tag_type(input_element input_type)
 
 Источник: [html_element.h:149](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_element.h#L149)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_b0b3157715cea927"></a>
@@ -7293,7 +7483,7 @@ document\dom\libdom\dom_html_element_get_tag_type(input_element input_type)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `element` | `@struct_dom_html_element` | — |
-| `title` | `@@dom_string` | — |
+| `title` | `@@dom_string` | Значение свойства DOM `title`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -7313,7 +7503,7 @@ document\dom\libdom\dom_html_element_get_title(input_element input_title)
 
 Источник: [html_element.h:75](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_element.h#L75)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_8c84e56bda071e8f"></a>
@@ -7324,7 +7514,7 @@ document\dom\libdom\dom_html_element_get_title(input_element input_title)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `element` | `@struct_dom_html_element` | — |
-| `class_name` | `@dom_string` | — |
+| `class_name` | `@dom_string` | Значение, присваиваемое свойству DOM `class_name`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -7344,7 +7534,7 @@ document\dom\libdom\dom_html_element_set_class_name(input_element input_class_na
 
 Источник: [html_element.h:139](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_element.h#L139)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_faa5bbbf4169e4b6"></a>
@@ -7355,7 +7545,7 @@ document\dom\libdom\dom_html_element_set_class_name(input_element input_class_na
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `element` | `@struct_dom_html_element` | — |
-| `dir` | `@dom_string` | — |
+| `dir` | `@dom_string` | Значение, присваиваемое свойству DOM `dir`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -7375,7 +7565,7 @@ document\dom\libdom\dom_html_element_set_dir(input_element input_dir)
 
 Источник: [html_element.h:120](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_element.h#L120)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_c511003290f86e7d"></a>
@@ -7386,7 +7576,7 @@ document\dom\libdom\dom_html_element_set_dir(input_element input_dir)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `element` | `@struct_dom_html_element` | — |
-| `id` | `@dom_string` | — |
+| `id` | `@dom_string` | Значение, присваиваемое свойству DOM `id`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -7406,7 +7596,7 @@ document\dom\libdom\dom_html_element_set_id(input_element input_id)
 
 Источник: [html_element.h:66](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_element.h#L66)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_b8988dd36e8f1fde"></a>
@@ -7417,7 +7607,7 @@ document\dom\libdom\dom_html_element_set_id(input_element input_id)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `element` | `@struct_dom_html_element` | — |
-| `lang` | `@dom_string` | — |
+| `lang` | `@dom_string` | Значение, присваиваемое свойству DOM `lang`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -7437,7 +7627,7 @@ document\dom\libdom\dom_html_element_set_lang(input_element input_lang)
 
 Источник: [html_element.h:102](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_element.h#L102)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_2a359cd288f3e06b"></a>
@@ -7448,7 +7638,7 @@ document\dom\libdom\dom_html_element_set_lang(input_element input_lang)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `element` | `@struct_dom_html_element` | — |
-| `title` | `@dom_string` | — |
+| `title` | `@dom_string` | Значение, присваиваемое свойству DOM `title`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -7468,7 +7658,7 @@ document\dom\libdom\dom_html_element_set_title(input_element input_title)
 
 Источник: [html_element.h:84](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_element.h#L84)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_f2be6f0c4f588a55"></a>
@@ -7501,6 +7691,8 @@ document\dom\libdom\dom_html_field_set_element_get_form(input_ele input_form)
 
 Источник: [html_fieldset_element.c:147](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_fieldset_element.c#L147) · [html_fieldset_element.h:21](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_fieldset_element.h#L21)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_ccd0616aff9f3258"></a>
 ## `dom_html_font_element_get_color`
@@ -7509,8 +7701,8 @@ document\dom\libdom\dom_html_field_set_element_get_form(input_ele input_form)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_font_element` | — |
-| `color` | `@@dom_string` | — |
+| `ele` | `@dom_html_font_element` | Объект DOM, представляющий HTML-элемент font. † |
+| `color` | `@@dom_string` | Значение свойства DOM `color`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -7530,7 +7722,7 @@ document\dom\libdom\dom_html_font_element_get_color(input_ele input_color)
 
 Источник: [html_font_element.h:17](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_font_element.h#L17)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_5d14c0149a7e3d9b"></a>
@@ -7540,8 +7732,8 @@ document\dom\libdom\dom_html_font_element_get_color(input_ele input_color)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_font_element` | — |
-| `face` | `@@dom_string` | — |
+| `ele` | `@dom_html_font_element` | Объект DOM, представляющий HTML-элемент font. † |
+| `face` | `@@dom_string` | Значение свойства DOM `face`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -7561,7 +7753,7 @@ document\dom\libdom\dom_html_font_element_get_face(input_ele input_face)
 
 Источник: [html_font_element.h:23](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_font_element.h#L23)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_c6615621f33c405b"></a>
@@ -7571,8 +7763,8 @@ document\dom\libdom\dom_html_font_element_get_face(input_ele input_face)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_font_element` | — |
-| `size` | `@@dom_string` | — |
+| `ele` | `@dom_html_font_element` | Объект DOM, представляющий HTML-элемент font. † |
+| `size` | `@@dom_string` | Значение свойства DOM `size`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -7592,7 +7784,7 @@ document\dom\libdom\dom_html_font_element_get_size(input_ele input_size)
 
 Источник: [html_font_element.h:29](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_font_element.h#L29)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e47ac0d09da1a4d7"></a>
@@ -7602,8 +7794,8 @@ document\dom\libdom\dom_html_font_element_get_size(input_ele input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_font_element` | — |
-| `color` | `@dom_string` | — |
+| `ele` | `@dom_html_font_element` | Объект DOM, представляющий HTML-элемент font. † |
+| `color` | `@dom_string` | Значение, присваиваемое свойству DOM `color`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -7623,7 +7815,7 @@ document\dom\libdom\dom_html_font_element_set_color(input_ele input_color)
 
 Источник: [html_font_element.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_font_element.h#L20)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e8f7589cf5ffd6df"></a>
@@ -7633,8 +7825,8 @@ document\dom\libdom\dom_html_font_element_set_color(input_ele input_color)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_font_element` | — |
-| `face` | `@dom_string` | — |
+| `ele` | `@dom_html_font_element` | Объект DOM, представляющий HTML-элемент font. † |
+| `face` | `@dom_string` | Значение, присваиваемое свойству DOM `face`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -7654,7 +7846,7 @@ document\dom\libdom\dom_html_font_element_set_face(input_ele input_face)
 
 Источник: [html_font_element.h:26](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_font_element.h#L26)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_d3a50cd451e126ca"></a>
@@ -7664,8 +7856,8 @@ document\dom\libdom\dom_html_font_element_set_face(input_ele input_face)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_font_element` | — |
-| `size` | `@dom_string` | — |
+| `ele` | `@dom_html_font_element` | Объект DOM, представляющий HTML-элемент font. † |
+| `size` | `@dom_string` | Значение, присваиваемое свойству DOM `size`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -7685,7 +7877,7 @@ document\dom\libdom\dom_html_font_element_set_size(input_ele input_size)
 
 Источник: [html_font_element.h:32](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_font_element.h#L32)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_cf7f068a88a7bdf1"></a>
@@ -7695,8 +7887,8 @@ document\dom\libdom\dom_html_font_element_set_size(input_ele input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_form_element` | — |
-| `accept_charset` | `@@dom_string` | — |
+| `ele` | `@dom_html_form_element` | Объект DOM, представляющий HTML-элемент form. † |
+| `accept_charset` | `@@dom_string` | Значение свойства DOM `accept_charset`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -7716,7 +7908,7 @@ document\dom\libdom\dom_html_form_element_get_accept_charset(input_ele input_acc
 
 Источник: [html_form_element.h:23](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_form_element.h#L23)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_511731d00cf621d7"></a>
@@ -7726,8 +7918,8 @@ document\dom\libdom\dom_html_form_element_get_accept_charset(input_ele input_acc
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_form_element` | — |
-| `action` | `@@dom_string` | — |
+| `ele` | `@dom_html_form_element` | Объект DOM, представляющий HTML-элемент form. † |
+| `action` | `@@dom_string` | Значение свойства DOM `action`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -7747,7 +7939,7 @@ document\dom\libdom\dom_html_form_element_get_action(input_ele input_action)
 
 Источник: [html_form_element.h:29](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_form_element.h#L29)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_1687bde682a20db7"></a>
@@ -7780,6 +7972,8 @@ document\dom\libdom\dom_html_form_element_get_elements(input_ele input_col)
 
 Источник: [html_form_element.c:162](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_form_element.c#L162) · [html_form_element.h:18](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_form_element.h#L18)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_bb84e603a43c6775"></a>
 ## `dom_html_form_element_get_enctype`
@@ -7788,8 +7982,8 @@ document\dom\libdom\dom_html_form_element_get_elements(input_ele input_col)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_form_element` | — |
-| `enctype` | `@@dom_string` | — |
+| `ele` | `@dom_html_form_element` | Объект DOM, представляющий HTML-элемент form. † |
+| `enctype` | `@@dom_string` | Значение свойства DOM `enctype`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -7809,7 +8003,7 @@ document\dom\libdom\dom_html_form_element_get_enctype(input_ele input_enctype)
 
 Источник: [html_form_element.h:35](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_form_element.h#L35)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_28592d1167b2e5cd"></a>
@@ -7842,6 +8036,8 @@ document\dom\libdom\dom_html_form_element_get_length(input_ele input_len)
 
 Источник: [html_form_element.c:182](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_form_element.c#L182) · [html_form_element.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_form_element.h#L20)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_de9e437feb9669e9"></a>
 ## `dom_html_form_element_get_method`
@@ -7850,8 +8046,8 @@ document\dom\libdom\dom_html_form_element_get_length(input_ele input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_form_element` | — |
-| `method` | `@@dom_string` | — |
+| `ele` | `@dom_html_form_element` | Объект DOM, представляющий HTML-элемент form. † |
+| `method` | `@@dom_string` | Значение свойства DOM `method`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -7871,7 +8067,7 @@ document\dom\libdom\dom_html_form_element_get_method(input_ele input_method)
 
 Источник: [html_form_element.h:41](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_form_element.h#L41)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_748cf4e2c7674602"></a>
@@ -7881,8 +8077,8 @@ document\dom\libdom\dom_html_form_element_get_method(input_ele input_method)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_form_element` | — |
-| `target` | `@@dom_string` | — |
+| `ele` | `@dom_html_form_element` | Объект DOM, представляющий HTML-элемент form. † |
+| `target` | `@@dom_string` | Значение свойства DOM `target`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -7902,7 +8098,7 @@ document\dom\libdom\dom_html_form_element_get_target(input_ele input_target)
 
 Источник: [html_form_element.h:47](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_form_element.h#L47)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_a4caa5f9232517cf"></a>
@@ -7934,6 +8130,8 @@ document\dom\libdom\dom_html_form_element_reset(input_ele)
 
 Источник: [html_form_element.c:275](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_form_element.c#L275) · [html_form_element.h:54](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_form_element.h#L54)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_c246d2a418376b82"></a>
 ## `dom_html_form_element_set_accept_charset`
@@ -7942,8 +8140,8 @@ document\dom\libdom\dom_html_form_element_reset(input_ele)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_form_element` | — |
-| `accept_charset` | `@dom_string` | — |
+| `ele` | `@dom_html_form_element` | Объект DOM, представляющий HTML-элемент form. † |
+| `accept_charset` | `@dom_string` | Значение, присваиваемое свойству DOM `accept_charset`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -7963,7 +8161,7 @@ document\dom\libdom\dom_html_form_element_set_accept_charset(input_ele input_acc
 
 Источник: [html_form_element.h:26](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_form_element.h#L26)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_85ae3ed7f4bade9e"></a>
@@ -7973,8 +8171,8 @@ document\dom\libdom\dom_html_form_element_set_accept_charset(input_ele input_acc
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_form_element` | — |
-| `action` | `@dom_string` | — |
+| `ele` | `@dom_html_form_element` | Объект DOM, представляющий HTML-элемент form. † |
+| `action` | `@dom_string` | Значение, присваиваемое свойству DOM `action`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -7994,7 +8192,7 @@ document\dom\libdom\dom_html_form_element_set_action(input_ele input_action)
 
 Источник: [html_form_element.h:32](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_form_element.h#L32)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_7cbdae01e628c791"></a>
@@ -8004,8 +8202,8 @@ document\dom\libdom\dom_html_form_element_set_action(input_ele input_action)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_form_element` | — |
-| `enctype` | `@dom_string` | — |
+| `ele` | `@dom_html_form_element` | Объект DOM, представляющий HTML-элемент form. † |
+| `enctype` | `@dom_string` | Значение, присваиваемое свойству DOM `enctype`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -8025,7 +8223,7 @@ document\dom\libdom\dom_html_form_element_set_enctype(input_ele input_enctype)
 
 Источник: [html_form_element.h:38](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_form_element.h#L38)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_149d134424d6c3e6"></a>
@@ -8035,8 +8233,8 @@ document\dom\libdom\dom_html_form_element_set_enctype(input_ele input_enctype)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_form_element` | — |
-| `method` | `@dom_string` | — |
+| `ele` | `@dom_html_form_element` | Объект DOM, представляющий HTML-элемент form. † |
+| `method` | `@dom_string` | Значение, присваиваемое свойству DOM `method`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -8056,7 +8254,7 @@ document\dom\libdom\dom_html_form_element_set_method(input_ele input_method)
 
 Источник: [html_form_element.h:44](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_form_element.h#L44)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_9abb2c28aa279855"></a>
@@ -8066,8 +8264,8 @@ document\dom\libdom\dom_html_form_element_set_method(input_ele input_method)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_form_element` | — |
-| `target` | `@dom_string` | — |
+| `ele` | `@dom_html_form_element` | Объект DOM, представляющий HTML-элемент form. † |
+| `target` | `@dom_string` | Значение, присваиваемое свойству DOM `target`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -8087,7 +8285,7 @@ document\dom\libdom\dom_html_form_element_set_target(input_ele input_target)
 
 Источник: [html_form_element.h:50](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_form_element.h#L50)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_c78042ced323cd5e"></a>
@@ -8119,6 +8317,8 @@ document\dom\libdom\dom_html_form_element_submit(input_ele)
 
 Источник: [html_form_element.c:253](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_form_element.c#L253) · [html_form_element.h:53](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_form_element.h#L53)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_95730103e6e00902"></a>
 ## `dom_html_frame_element_get_content_document`
@@ -8127,7 +8327,7 @@ document\dom\libdom\dom_html_form_element_submit(input_ele)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_frame_element` | — |
+| `ele` | `@dom_html_frame_element` | Объект DOM, представляющий HTML-элемент frame. † |
 | `content_document` | `@@dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
 
 **Тип результата LMX:** `dom_exception`.
@@ -8148,6 +8348,8 @@ document\dom\libdom\dom_html_frame_element_get_content_document(input_ele input_
 
 Источник: [html_frame_element.h:66](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_frame_element.h#L66) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_9531d9e1230ee56f"></a>
 ## `dom_html_frame_element_get_frame_border`
@@ -8156,8 +8358,8 @@ document\dom\libdom\dom_html_frame_element_get_content_document(input_ele input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_frame_element` | — |
-| `frame_border` | `@@dom_string` | — |
+| `element` | `@dom_html_frame_element` | Объект DOM, представляющий HTML-элемент frame. † |
+| `frame_border` | `@@dom_string` | Значение свойства DOM `frame_border`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -8177,7 +8379,7 @@ document\dom\libdom\dom_html_frame_element_get_frame_border(input_element input_
 
 Источник: [html_frame_element.h:18](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_frame_element.h#L18)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_1450ffecbc2dadf2"></a>
@@ -8187,8 +8389,8 @@ document\dom\libdom\dom_html_frame_element_get_frame_border(input_element input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_frame_element` | — |
-| `long_desc` | `@@dom_string` | — |
+| `ele` | `@dom_html_frame_element` | Объект DOM, представляющий HTML-элемент frame. † |
+| `long_desc` | `@@dom_string` | Значение свойства DOM `long_desc`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -8208,7 +8410,7 @@ document\dom\libdom\dom_html_frame_element_get_long_desc(input_ele input_long_de
 
 Источник: [html_frame_element.h:27](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_frame_element.h#L27)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_f4b79445e6feb6b7"></a>
@@ -8218,8 +8420,8 @@ document\dom\libdom\dom_html_frame_element_get_long_desc(input_ele input_long_de
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_frame_element` | — |
-| `margin_height` | `@@dom_string` | — |
+| `element` | `@dom_html_frame_element` | Объект DOM, представляющий HTML-элемент frame. † |
+| `margin_height` | `@@dom_string` | Значение свойства DOM `margin_height`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -8239,7 +8441,7 @@ document\dom\libdom\dom_html_frame_element_get_margin_height(input_element input
 
 Источник: [html_frame_element.h:30](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_frame_element.h#L30)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_9b2558f25b1e4077"></a>
@@ -8249,8 +8451,8 @@ document\dom\libdom\dom_html_frame_element_get_margin_height(input_element input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_frame_element` | — |
-| `margin_width` | `@@dom_string` | — |
+| `element` | `@dom_html_frame_element` | Объект DOM, представляющий HTML-элемент frame. † |
+| `margin_width` | `@@dom_string` | Значение свойства DOM `margin_width`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -8270,7 +8472,7 @@ document\dom\libdom\dom_html_frame_element_get_margin_width(input_element input_
 
 Источник: [html_frame_element.h:36](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_frame_element.h#L36)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_cab28fb174e148d6"></a>
@@ -8280,8 +8482,8 @@ document\dom\libdom\dom_html_frame_element_get_margin_width(input_element input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_frame_element` | — |
-| `name` | `@@dom_string` | — |
+| `element` | `@dom_html_frame_element` | Объект DOM, представляющий HTML-элемент frame. † |
+| `name` | `@@dom_string` | Значение свойства DOM `name`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -8301,7 +8503,7 @@ document\dom\libdom\dom_html_frame_element_get_name(input_element input_name)
 
 Источник: [html_frame_element.h:42](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_frame_element.h#L42)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_24cebd5d3228323e"></a>
@@ -8334,6 +8536,8 @@ document\dom\libdom\dom_html_frame_element_get_no_resize(input_ele input_no_resi
 
 Источник: [html_frame_element.c:87](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_frame_element.c#L87) · [html_frame_element.h:63](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_frame_element.h#L63)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_f78c74dc371f36d4"></a>
 ## `dom_html_frame_element_get_scrolling`
@@ -8342,8 +8546,8 @@ document\dom\libdom\dom_html_frame_element_get_no_resize(input_ele input_no_resi
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_frame_element` | — |
-| `scrolling` | `@@dom_string` | — |
+| `element` | `@dom_html_frame_element` | Объект DOM, представляющий HTML-элемент frame. † |
+| `scrolling` | `@@dom_string` | Значение свойства DOM `scrolling`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -8363,7 +8567,7 @@ document\dom\libdom\dom_html_frame_element_get_scrolling(input_element input_scr
 
 Источник: [html_frame_element.h:48](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_frame_element.h#L48)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_7672d615ad4cd300"></a>
@@ -8373,8 +8577,8 @@ document\dom\libdom\dom_html_frame_element_get_scrolling(input_element input_scr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_frame_element` | — |
-| `src` | `@@dom_string` | — |
+| `element` | `@dom_html_frame_element` | Объект DOM, представляющий HTML-элемент frame. † |
+| `src` | `@@dom_string` | Значение свойства DOM `src`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -8394,7 +8598,7 @@ document\dom\libdom\dom_html_frame_element_get_src(input_element input_src)
 
 Источник: [html_frame_element.h:54](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_frame_element.h#L54)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_72886db98b1e9540"></a>
@@ -8404,8 +8608,8 @@ document\dom\libdom\dom_html_frame_element_get_src(input_element input_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_frame_element` | — |
-| `frame_border` | `@dom_string` | — |
+| `element` | `@dom_html_frame_element` | Объект DOM, представляющий HTML-элемент frame. † |
+| `frame_border` | `@dom_string` | Значение, присваиваемое свойству DOM `frame_border`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -8425,7 +8629,7 @@ document\dom\libdom\dom_html_frame_element_set_frame_border(input_element input_
 
 Источник: [html_frame_element.h:21](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_frame_element.h#L21)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_a5050c28d6db130b"></a>
@@ -8435,8 +8639,8 @@ document\dom\libdom\dom_html_frame_element_set_frame_border(input_element input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_frame_element` | — |
-| `long_desc` | `@dom_string` | — |
+| `ele` | `@dom_html_frame_element` | Объект DOM, представляющий HTML-элемент frame. † |
+| `long_desc` | `@dom_string` | Значение, присваиваемое свойству DOM `long_desc`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -8456,7 +8660,7 @@ document\dom\libdom\dom_html_frame_element_set_long_desc(input_ele input_long_de
 
 Источник: [html_frame_element.h:24](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_frame_element.h#L24)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_5deb98598541e078"></a>
@@ -8466,8 +8670,8 @@ document\dom\libdom\dom_html_frame_element_set_long_desc(input_ele input_long_de
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_frame_element` | — |
-| `margin_height` | `@dom_string` | — |
+| `element` | `@dom_html_frame_element` | Объект DOM, представляющий HTML-элемент frame. † |
+| `margin_height` | `@dom_string` | Значение, присваиваемое свойству DOM `margin_height`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -8487,7 +8691,7 @@ document\dom\libdom\dom_html_frame_element_set_margin_height(input_element input
 
 Источник: [html_frame_element.h:33](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_frame_element.h#L33)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_b4d6d1af58a17167"></a>
@@ -8497,8 +8701,8 @@ document\dom\libdom\dom_html_frame_element_set_margin_height(input_element input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_frame_element` | — |
-| `margin_width` | `@dom_string` | — |
+| `element` | `@dom_html_frame_element` | Объект DOM, представляющий HTML-элемент frame. † |
+| `margin_width` | `@dom_string` | Значение, присваиваемое свойству DOM `margin_width`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -8518,7 +8722,7 @@ document\dom\libdom\dom_html_frame_element_set_margin_width(input_element input_
 
 Источник: [html_frame_element.h:39](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_frame_element.h#L39)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_b0de56843edd022b"></a>
@@ -8528,8 +8732,8 @@ document\dom\libdom\dom_html_frame_element_set_margin_width(input_element input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_frame_element` | — |
-| `name` | `@dom_string` | — |
+| `element` | `@dom_html_frame_element` | Объект DOM, представляющий HTML-элемент frame. † |
+| `name` | `@dom_string` | Значение, присваиваемое свойству DOM `name`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -8549,7 +8753,7 @@ document\dom\libdom\dom_html_frame_element_set_name(input_element input_name)
 
 Источник: [html_frame_element.h:45](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_frame_element.h#L45)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_7125bfbb82eca3ff"></a>
@@ -8582,6 +8786,8 @@ document\dom\libdom\dom_html_frame_element_set_no_resize(input_ele input_no_resi
 
 Источник: [html_frame_element.c:101](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_frame_element.c#L101) · [html_frame_element.h:60](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_frame_element.h#L60)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_9392a28ee25c092a"></a>
 ## `dom_html_frame_element_set_scrolling`
@@ -8590,8 +8796,8 @@ document\dom\libdom\dom_html_frame_element_set_no_resize(input_ele input_no_resi
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_frame_element` | — |
-| `scrolling` | `@dom_string` | — |
+| `element` | `@dom_html_frame_element` | Объект DOM, представляющий HTML-элемент frame. † |
+| `scrolling` | `@dom_string` | Значение, присваиваемое свойству DOM `scrolling`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -8611,7 +8817,7 @@ document\dom\libdom\dom_html_frame_element_set_scrolling(input_element input_scr
 
 Источник: [html_frame_element.h:51](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_frame_element.h#L51)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_b1c353ac0edb6c9c"></a>
@@ -8621,8 +8827,8 @@ document\dom\libdom\dom_html_frame_element_set_scrolling(input_element input_scr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_frame_element` | — |
-| `src` | `@dom_string` | — |
+| `element` | `@dom_html_frame_element` | Объект DOM, представляющий HTML-элемент frame. † |
+| `src` | `@dom_string` | Значение, присваиваемое свойству DOM `src`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -8642,7 +8848,7 @@ document\dom\libdom\dom_html_frame_element_set_src(input_element input_src)
 
 Источник: [html_frame_element.h:57](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_frame_element.h#L57)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_60dbdcf2520fa3b3"></a>
@@ -8653,7 +8859,7 @@ document\dom\libdom\dom_html_frame_element_set_src(input_element input_src)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ele` | `@dom_html_frame_set_element` | — |
-| `cols` | `@@dom_string` | — |
+| `cols` | `@@dom_string` | Значение, присваиваемое свойству DOM `element_get_cols`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -8673,7 +8879,7 @@ document\dom\libdom\dom_html_frame_set_element_get_cols(input_ele input_cols)
 
 Источник: [html_frameset_element.h:26](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_frameset_element.h#L26)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_11dbe57f0d2cd84b"></a>
@@ -8684,7 +8890,7 @@ document\dom\libdom\dom_html_frame_set_element_get_cols(input_ele input_cols)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `element` | `@dom_html_frame_set_element` | — |
-| `rows` | `@@dom_string` | — |
+| `rows` | `@@dom_string` | Значение, присваиваемое свойству DOM `element_get_rows`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -8704,7 +8910,7 @@ document\dom\libdom\dom_html_frame_set_element_get_rows(input_element input_rows
 
 Источник: [html_frameset_element.h:17](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_frameset_element.h#L17)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_50adab5fbbfd110c"></a>
@@ -8715,7 +8921,7 @@ document\dom\libdom\dom_html_frame_set_element_get_rows(input_element input_rows
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ele` | `@dom_html_frame_set_element` | — |
-| `cols` | `@dom_string` | — |
+| `cols` | `@dom_string` | Значение, присваиваемое свойству DOM `element_set_cols`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -8735,7 +8941,7 @@ document\dom\libdom\dom_html_frame_set_element_set_cols(input_ele input_cols)
 
 Источник: [html_frameset_element.h:23](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_frameset_element.h#L23)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_9545585bb9ffce9a"></a>
@@ -8746,7 +8952,7 @@ document\dom\libdom\dom_html_frame_set_element_set_cols(input_ele input_cols)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `element` | `@dom_html_frame_set_element` | — |
-| `rows` | `@dom_string` | — |
+| `rows` | `@dom_string` | Значение, присваиваемое свойству DOM `element_set_rows`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -8766,7 +8972,7 @@ document\dom\libdom\dom_html_frame_set_element_set_rows(input_element input_rows
 
 Источник: [html_frameset_element.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_frameset_element.h#L20)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_4c6774ccef3fffde"></a>
@@ -8776,8 +8982,8 @@ document\dom\libdom\dom_html_frame_set_element_set_rows(input_element input_rows
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@struct_dom_html_head_element` | — |
-| `profile` | `@@dom_string` | — |
+| `element` | `@struct_dom_html_head_element` | Объект DOM, представляющий HTML-элемент head. † |
+| `profile` | `@@dom_string` | Значение свойства DOM `profile`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -8797,7 +9003,7 @@ document\dom\libdom\dom_html_head_element_get_profile(input_element input_profil
 
 Источник: [html_head_element.h:15](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_head_element.h#L15)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_85027bce02526144"></a>
@@ -8807,8 +9013,8 @@ document\dom\libdom\dom_html_head_element_get_profile(input_element input_profil
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@struct_dom_html_head_element` | — |
-| `profile` | `@dom_string` | — |
+| `element` | `@struct_dom_html_head_element` | Объект DOM, представляющий HTML-элемент head. † |
+| `profile` | `@dom_string` | Значение, присваиваемое свойству DOM `profile`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -8828,7 +9034,7 @@ document\dom\libdom\dom_html_head_element_set_profile(input_element input_profil
 
 Источник: [html_head_element.h:17](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_head_element.h#L17)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_2d1656782be4e8c1"></a>
@@ -8838,8 +9044,8 @@ document\dom\libdom\dom_html_head_element_set_profile(input_element input_profil
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_heading_element` | — |
-| `align` | `@@dom_string` | — |
+| `element` | `@dom_html_heading_element` | Объект DOM, представляющий HTML-элемент heading. † |
+| `align` | `@@dom_string` | Значение свойства DOM `align`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -8859,7 +9065,7 @@ document\dom\libdom\dom_html_heading_element_get_align(input_element input_align
 
 Источник: [html_heading_element.h:17](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_heading_element.h#L17)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_3a7a6024aa0629e6"></a>
@@ -8869,8 +9075,8 @@ document\dom\libdom\dom_html_heading_element_get_align(input_element input_align
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_heading_element` | — |
-| `align` | `@dom_string` | — |
+| `element` | `@dom_html_heading_element` | Объект DOM, представляющий HTML-элемент heading. † |
+| `align` | `@dom_string` | Значение, присваиваемое свойству DOM `align`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -8890,7 +9096,7 @@ document\dom\libdom\dom_html_heading_element_set_align(input_element input_align
 
 Источник: [html_heading_element.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_heading_element.h#L20)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_1abaed40a53ea318"></a>
@@ -8900,8 +9106,8 @@ document\dom\libdom\dom_html_heading_element_set_align(input_element input_align
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_hr_element` | — |
-| `align` | `@@dom_string` | — |
+| `element` | `@dom_html_hr_element` | Объект DOM, представляющий HTML-элемент hr. † |
+| `align` | `@@dom_string` | Значение свойства DOM `align`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -8921,7 +9127,7 @@ document\dom\libdom\dom_html_hr_element_get_align(input_element input_align)
 
 Источник: [html_hr_element.h:23](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_hr_element.h#L23)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_2bff823caddce32d"></a>
@@ -8954,6 +9160,8 @@ document\dom\libdom\dom_html_hr_element_get_no_shade(input_ele input_no_shade)
 
 Источник: [html_hr_element.c:87](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_hr_element.c#L87) · [html_hr_element.h:17](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_hr_element.h#L17)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_ec9ee0c6585beed3"></a>
 ## `dom_html_hr_element_get_size`
@@ -8962,8 +9170,8 @@ document\dom\libdom\dom_html_hr_element_get_no_shade(input_ele input_no_shade)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_hr_element` | — |
-| `size` | `@@dom_string` | — |
+| `element` | `@dom_html_hr_element` | Объект DOM, представляющий HTML-элемент hr. † |
+| `size` | `@@dom_string` | Значение свойства DOM `size`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -8983,7 +9191,7 @@ document\dom\libdom\dom_html_hr_element_get_size(input_element input_size)
 
 Источник: [html_hr_element.h:29](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_hr_element.h#L29)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_12ea7eb98d1cfbc2"></a>
@@ -8993,8 +9201,8 @@ document\dom\libdom\dom_html_hr_element_get_size(input_element input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_hr_element` | — |
-| `width` | `@@dom_string` | — |
+| `ele` | `@dom_html_hr_element` | Объект DOM, представляющий HTML-элемент hr. † |
+| `width` | `@@dom_string` | Значение свойства DOM `width`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -9014,7 +9222,7 @@ document\dom\libdom\dom_html_hr_element_get_width(input_ele input_width)
 
 Источник: [html_hr_element.h:35](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_hr_element.h#L35)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_6f954e5e74ae7a70"></a>
@@ -9024,8 +9232,8 @@ document\dom\libdom\dom_html_hr_element_get_width(input_ele input_width)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_hr_element` | — |
-| `align` | `@dom_string` | — |
+| `element` | `@dom_html_hr_element` | Объект DOM, представляющий HTML-элемент hr. † |
+| `align` | `@dom_string` | Значение, присваиваемое свойству DOM `align`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -9045,7 +9253,7 @@ document\dom\libdom\dom_html_hr_element_set_align(input_element input_align)
 
 Источник: [html_hr_element.h:26](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_hr_element.h#L26)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_c9827d1b750fce76"></a>
@@ -9078,6 +9286,8 @@ document\dom\libdom\dom_html_hr_element_set_no_shade(input_ele input_no_shade)
 
 Источник: [html_hr_element.c:101](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_hr_element.c#L101) · [html_hr_element.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_hr_element.h#L20)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_6b2d5728f392a516"></a>
 ## `dom_html_hr_element_set_size`
@@ -9086,8 +9296,8 @@ document\dom\libdom\dom_html_hr_element_set_no_shade(input_ele input_no_shade)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_hr_element` | — |
-| `size` | `@dom_string` | — |
+| `ele` | `@dom_html_hr_element` | Объект DOM, представляющий HTML-элемент hr. † |
+| `size` | `@dom_string` | Значение, присваиваемое свойству DOM `size`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -9107,7 +9317,7 @@ document\dom\libdom\dom_html_hr_element_set_size(input_ele input_size)
 
 Источник: [html_hr_element.h:32](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_hr_element.h#L32)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_a84edb39711baccc"></a>
@@ -9117,8 +9327,8 @@ document\dom\libdom\dom_html_hr_element_set_size(input_ele input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_hr_element` | — |
-| `width` | `@dom_string` | — |
+| `ele` | `@dom_html_hr_element` | Объект DOM, представляющий HTML-элемент hr. † |
+| `width` | `@dom_string` | Значение, присваиваемое свойству DOM `width`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -9138,7 +9348,7 @@ document\dom\libdom\dom_html_hr_element_set_width(input_ele input_width)
 
 Источник: [html_hr_element.h:38](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_hr_element.h#L38)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_7b6dee0ec45cb7dc"></a>
@@ -9148,8 +9358,8 @@ document\dom\libdom\dom_html_hr_element_set_width(input_ele input_width)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@struct_dom_html_html_element` | — |
-| `version` | `@@dom_string` | — |
+| `element` | `@struct_dom_html_html_element` | Объект DOM, представляющий HTML-элемент html. † |
+| `version` | `@@dom_string` | Значение свойства DOM `version`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -9169,7 +9379,7 @@ document\dom\libdom\dom_html_html_element_get_version(input_element input_versio
 
 Источник: [html_html_element.h:15](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_html_element.h#L15)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e2c650457db8d7ed"></a>
@@ -9179,8 +9389,8 @@ document\dom\libdom\dom_html_html_element_get_version(input_element input_versio
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@struct_dom_html_html_element` | — |
-| `version` | `@dom_string` | — |
+| `element` | `@struct_dom_html_html_element` | Объект DOM, представляющий HTML-элемент html. † |
+| `version` | `@dom_string` | Значение, присваиваемое свойству DOM `version`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -9200,7 +9410,7 @@ document\dom\libdom\dom_html_html_element_set_version(input_element input_versio
 
 Источник: [html_html_element.h:17](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_html_element.h#L17)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_50cee3c4d4c2950b"></a>
@@ -9210,8 +9420,8 @@ document\dom\libdom\dom_html_html_element_set_version(input_element input_versio
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_iframe_element` | — |
-| `align` | `@@dom_string` | — |
+| `element` | `@dom_html_iframe_element` | Объект DOM, представляющий HTML-элемент iframe. † |
+| `align` | `@@dom_string` | Значение свойства DOM `align`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -9231,7 +9441,7 @@ document\dom\libdom\dom_html_iframe_element_get_align(input_element input_align)
 
 Источник: [html_iframe_element.h:24](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_iframe_element.h#L24)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e9d2dc7bfb2ea65d"></a>
@@ -9264,6 +9474,8 @@ document\dom\libdom\dom_html_iframe_element_get_content_document(input_ele input
 
 Источник: [html_iframe_element.c:199](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_iframe_element.c#L199) · [html_iframe_element.h:78](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_iframe_element.h#L78)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_93d4605cb708bae3"></a>
 ## `dom_html_iframe_element_get_frame_border`
@@ -9272,8 +9484,8 @@ document\dom\libdom\dom_html_iframe_element_get_content_document(input_ele input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_iframe_element` | — |
-| `frame_border` | `@@dom_string` | — |
+| `element` | `@dom_html_iframe_element` | Объект DOM, представляющий HTML-элемент iframe. † |
+| `frame_border` | `@@dom_string` | Значение свойства DOM `frame_border`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -9293,7 +9505,7 @@ document\dom\libdom\dom_html_iframe_element_get_frame_border(input_element input
 
 Источник: [html_iframe_element.h:18](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_iframe_element.h#L18)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_1447aa2fc6f5762b"></a>
@@ -9303,8 +9515,8 @@ document\dom\libdom\dom_html_iframe_element_get_frame_border(input_element input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_iframe_element` | — |
-| `height` | `@@dom_string` | — |
+| `element` | `@dom_html_iframe_element` | Объект DOM, представляющий HTML-элемент iframe. † |
+| `height` | `@@dom_string` | Значение свойства DOM `height`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -9324,7 +9536,7 @@ document\dom\libdom\dom_html_iframe_element_get_height(input_element input_heigh
 
 Источник: [html_iframe_element.h:66](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_iframe_element.h#L66)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_810188a857e656bb"></a>
@@ -9334,8 +9546,8 @@ document\dom\libdom\dom_html_iframe_element_get_height(input_element input_heigh
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_iframe_element` | — |
-| `long_desc` | `@@dom_string` | — |
+| `ele` | `@dom_html_iframe_element` | Объект DOM, представляющий HTML-элемент iframe. † |
+| `long_desc` | `@@dom_string` | Значение свойства DOM `long_desc`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -9355,7 +9567,7 @@ document\dom\libdom\dom_html_iframe_element_get_long_desc(input_ele input_long_d
 
 Источник: [html_iframe_element.h:33](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_iframe_element.h#L33)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_bd33570d632c5bb7"></a>
@@ -9365,8 +9577,8 @@ document\dom\libdom\dom_html_iframe_element_get_long_desc(input_ele input_long_d
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_iframe_element` | — |
-| `margin_height` | `@@dom_string` | — |
+| `element` | `@dom_html_iframe_element` | Объект DOM, представляющий HTML-элемент iframe. † |
+| `margin_height` | `@@dom_string` | Значение свойства DOM `margin_height`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -9386,7 +9598,7 @@ document\dom\libdom\dom_html_iframe_element_get_margin_height(input_element inpu
 
 Источник: [html_iframe_element.h:36](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_iframe_element.h#L36)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e4ad5a8355bccb5f"></a>
@@ -9396,8 +9608,8 @@ document\dom\libdom\dom_html_iframe_element_get_margin_height(input_element inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_iframe_element` | — |
-| `margin_width` | `@@dom_string` | — |
+| `element` | `@dom_html_iframe_element` | Объект DOM, представляющий HTML-элемент iframe. † |
+| `margin_width` | `@@dom_string` | Значение свойства DOM `margin_width`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -9417,7 +9629,7 @@ document\dom\libdom\dom_html_iframe_element_get_margin_width(input_element input
 
 Источник: [html_iframe_element.h:42](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_iframe_element.h#L42)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_bb5a418e38a6c4dc"></a>
@@ -9427,8 +9639,8 @@ document\dom\libdom\dom_html_iframe_element_get_margin_width(input_element input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_iframe_element` | — |
-| `name` | `@@dom_string` | — |
+| `element` | `@dom_html_iframe_element` | Объект DOM, представляющий HTML-элемент iframe. † |
+| `name` | `@@dom_string` | Значение свойства DOM `name`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -9448,7 +9660,7 @@ document\dom\libdom\dom_html_iframe_element_get_name(input_element input_name)
 
 Источник: [html_iframe_element.h:48](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_iframe_element.h#L48)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_88e8cb1cd59e35c6"></a>
@@ -9458,8 +9670,8 @@ document\dom\libdom\dom_html_iframe_element_get_name(input_element input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_iframe_element` | — |
-| `scrolling` | `@@dom_string` | — |
+| `element` | `@dom_html_iframe_element` | Объект DOM, представляющий HTML-элемент iframe. † |
+| `scrolling` | `@@dom_string` | Значение свойства DOM `scrolling`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -9479,7 +9691,7 @@ document\dom\libdom\dom_html_iframe_element_get_scrolling(input_element input_sc
 
 Источник: [html_iframe_element.h:54](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_iframe_element.h#L54)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_048b0649a5b819b4"></a>
@@ -9489,8 +9701,8 @@ document\dom\libdom\dom_html_iframe_element_get_scrolling(input_element input_sc
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_iframe_element` | — |
-| `src` | `@@dom_string` | — |
+| `element` | `@dom_html_iframe_element` | Объект DOM, представляющий HTML-элемент iframe. † |
+| `src` | `@@dom_string` | Значение свойства DOM `src`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -9510,7 +9722,7 @@ document\dom\libdom\dom_html_iframe_element_get_src(input_element input_src)
 
 Источник: [html_iframe_element.h:60](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_iframe_element.h#L60)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_c05700b3c33bb5db"></a>
@@ -9520,8 +9732,8 @@ document\dom\libdom\dom_html_iframe_element_get_src(input_element input_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_iframe_element` | — |
-| `width` | `@@dom_string` | — |
+| `element` | `@dom_html_iframe_element` | Объект DOM, представляющий HTML-элемент iframe. † |
+| `width` | `@@dom_string` | Значение свойства DOM `width`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -9541,7 +9753,7 @@ document\dom\libdom\dom_html_iframe_element_get_width(input_element input_width)
 
 Источник: [html_iframe_element.h:72](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_iframe_element.h#L72)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_a6359f6226d10801"></a>
@@ -9551,8 +9763,8 @@ document\dom\libdom\dom_html_iframe_element_get_width(input_element input_width)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_iframe_element` | — |
-| `align` | `@dom_string` | — |
+| `element` | `@dom_html_iframe_element` | Объект DOM, представляющий HTML-элемент iframe. † |
+| `align` | `@dom_string` | Значение, присваиваемое свойству DOM `align`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -9572,7 +9784,7 @@ document\dom\libdom\dom_html_iframe_element_set_align(input_element input_align)
 
 Источник: [html_iframe_element.h:27](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_iframe_element.h#L27)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_a1feda9872e30cb5"></a>
@@ -9582,8 +9794,8 @@ document\dom\libdom\dom_html_iframe_element_set_align(input_element input_align)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_iframe_element` | — |
-| `frame_border` | `@dom_string` | — |
+| `element` | `@dom_html_iframe_element` | Объект DOM, представляющий HTML-элемент iframe. † |
+| `frame_border` | `@dom_string` | Значение, присваиваемое свойству DOM `frame_border`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -9603,7 +9815,7 @@ document\dom\libdom\dom_html_iframe_element_set_frame_border(input_element input
 
 Источник: [html_iframe_element.h:21](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_iframe_element.h#L21)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_28f2d2b90243a398"></a>
@@ -9613,8 +9825,8 @@ document\dom\libdom\dom_html_iframe_element_set_frame_border(input_element input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_iframe_element` | — |
-| `height` | `@dom_string` | — |
+| `element` | `@dom_html_iframe_element` | Объект DOM, представляющий HTML-элемент iframe. † |
+| `height` | `@dom_string` | Значение, присваиваемое свойству DOM `height`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -9634,7 +9846,7 @@ document\dom\libdom\dom_html_iframe_element_set_height(input_element input_heigh
 
 Источник: [html_iframe_element.h:69](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_iframe_element.h#L69)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_fe3c955b486c20e4"></a>
@@ -9644,8 +9856,8 @@ document\dom\libdom\dom_html_iframe_element_set_height(input_element input_heigh
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_iframe_element` | — |
-| `long_desc` | `@dom_string` | — |
+| `ele` | `@dom_html_iframe_element` | Объект DOM, представляющий HTML-элемент iframe. † |
+| `long_desc` | `@dom_string` | Значение, присваиваемое свойству DOM `long_desc`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -9665,7 +9877,7 @@ document\dom\libdom\dom_html_iframe_element_set_long_desc(input_ele input_long_d
 
 Источник: [html_iframe_element.h:30](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_iframe_element.h#L30)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_a5b74775b0491fe4"></a>
@@ -9675,8 +9887,8 @@ document\dom\libdom\dom_html_iframe_element_set_long_desc(input_ele input_long_d
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_iframe_element` | — |
-| `margin_height` | `@dom_string` | — |
+| `element` | `@dom_html_iframe_element` | Объект DOM, представляющий HTML-элемент iframe. † |
+| `margin_height` | `@dom_string` | Значение, присваиваемое свойству DOM `margin_height`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -9696,7 +9908,7 @@ document\dom\libdom\dom_html_iframe_element_set_margin_height(input_element inpu
 
 Источник: [html_iframe_element.h:39](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_iframe_element.h#L39)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_64a5e0daeb352054"></a>
@@ -9706,8 +9918,8 @@ document\dom\libdom\dom_html_iframe_element_set_margin_height(input_element inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_iframe_element` | — |
-| `margin_width` | `@dom_string` | — |
+| `element` | `@dom_html_iframe_element` | Объект DOM, представляющий HTML-элемент iframe. † |
+| `margin_width` | `@dom_string` | Значение, присваиваемое свойству DOM `margin_width`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -9727,7 +9939,7 @@ document\dom\libdom\dom_html_iframe_element_set_margin_width(input_element input
 
 Источник: [html_iframe_element.h:45](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_iframe_element.h#L45)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_87781663236e25e8"></a>
@@ -9737,8 +9949,8 @@ document\dom\libdom\dom_html_iframe_element_set_margin_width(input_element input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_iframe_element` | — |
-| `name` | `@dom_string` | — |
+| `element` | `@dom_html_iframe_element` | Объект DOM, представляющий HTML-элемент iframe. † |
+| `name` | `@dom_string` | Значение, присваиваемое свойству DOM `name`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -9758,7 +9970,7 @@ document\dom\libdom\dom_html_iframe_element_set_name(input_element input_name)
 
 Источник: [html_iframe_element.h:51](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_iframe_element.h#L51)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_a3c3201529f8a0d5"></a>
@@ -9768,8 +9980,8 @@ document\dom\libdom\dom_html_iframe_element_set_name(input_element input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_iframe_element` | — |
-| `scrolling` | `@dom_string` | — |
+| `element` | `@dom_html_iframe_element` | Объект DOM, представляющий HTML-элемент iframe. † |
+| `scrolling` | `@dom_string` | Значение, присваиваемое свойству DOM `scrolling`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -9789,7 +10001,7 @@ document\dom\libdom\dom_html_iframe_element_set_scrolling(input_element input_sc
 
 Источник: [html_iframe_element.h:57](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_iframe_element.h#L57)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_70ef1e8a7c10e6b0"></a>
@@ -9799,8 +10011,8 @@ document\dom\libdom\dom_html_iframe_element_set_scrolling(input_element input_sc
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_iframe_element` | — |
-| `src` | `@dom_string` | — |
+| `element` | `@dom_html_iframe_element` | Объект DOM, представляющий HTML-элемент iframe. † |
+| `src` | `@dom_string` | Значение, присваиваемое свойству DOM `src`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -9820,7 +10032,7 @@ document\dom\libdom\dom_html_iframe_element_set_src(input_element input_src)
 
 Источник: [html_iframe_element.h:63](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_iframe_element.h#L63)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_027d2b6b63600135"></a>
@@ -9830,8 +10042,8 @@ document\dom\libdom\dom_html_iframe_element_set_src(input_element input_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_iframe_element` | — |
-| `width` | `@dom_string` | — |
+| `element` | `@dom_html_iframe_element` | Объект DOM, представляющий HTML-элемент iframe. † |
+| `width` | `@dom_string` | Значение, присваиваемое свойству DOM `width`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -9851,7 +10063,7 @@ document\dom\libdom\dom_html_iframe_element_set_width(input_element input_width)
 
 Источник: [html_iframe_element.h:75](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_iframe_element.h#L75)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_4e59ab68e8ad3d79"></a>
@@ -9861,8 +10073,8 @@ document\dom\libdom\dom_html_iframe_element_set_width(input_element input_width)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@dom_html_image_element` | — |
-| `align` | `@@dom_string` | — |
+| `image` | `@dom_html_image_element` | Объект DOM, представляющий HTML-элемент img. † |
+| `align` | `@@dom_string` | Значение свойства DOM `align`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -9882,7 +10094,7 @@ document\dom\libdom\dom_html_image_element_get_align(input_image input_align)
 
 Источник: [html_image_element.h:26](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_image_element.h#L26)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_270ae065e89b3a5f"></a>
@@ -9892,8 +10104,8 @@ document\dom\libdom\dom_html_image_element_get_align(input_image input_align)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@dom_html_image_element` | — |
-| `alt` | `@@dom_string` | — |
+| `image` | `@dom_html_image_element` | Объект DOM, представляющий HTML-элемент img. † |
+| `alt` | `@@dom_string` | Значение свойства DOM `alt`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -9913,7 +10125,7 @@ document\dom\libdom\dom_html_image_element_get_alt(input_image input_alt)
 
 Источник: [html_image_element.h:32](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_image_element.h#L32)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_d67268888aa1406d"></a>
@@ -9923,8 +10135,8 @@ document\dom\libdom\dom_html_image_element_get_alt(input_image input_alt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@dom_html_image_element` | — |
-| `border` | `@@dom_string` | — |
+| `image` | `@dom_html_image_element` | Объект DOM, представляющий HTML-элемент img. † |
+| `border` | `@@dom_string` | Значение свойства DOM `border`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -9944,7 +10156,7 @@ document\dom\libdom\dom_html_image_element_get_border(input_image input_border)
 
 Источник: [html_image_element.h:38](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_image_element.h#L38)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_c5dbd08a5802f8f0"></a>
@@ -9954,8 +10166,8 @@ document\dom\libdom\dom_html_image_element_get_border(input_image input_border)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@dom_html_image_element` | — |
-| `height` | `@dom_ulong` | — |
+| `image` | `@dom_html_image_element` | Объект DOM, представляющий HTML-элемент img. † |
+| `height` | `@dom_ulong` | Значение свойства DOM `height`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -9975,7 +10187,7 @@ document\dom\libdom\dom_html_image_element_get_height(input_image input_height)
 
 Источник: [html_image_element.h:62](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_image_element.h#L62)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_70628f97947afbf0"></a>
@@ -9985,8 +10197,8 @@ document\dom\libdom\dom_html_image_element_get_height(input_image input_height)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@dom_html_image_element` | — |
-| `hspace` | `@dom_ulong` | — |
+| `image` | `@dom_html_image_element` | Объект DOM, представляющий HTML-элемент img. † |
+| `hspace` | `@dom_ulong` | Значение свойства DOM `hspace`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -10006,7 +10218,7 @@ document\dom\libdom\dom_html_image_element_get_hspace(input_image input_hspace)
 
 Источник: [html_image_element.h:68](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_image_element.h#L68)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_6bfc9964ffe6aa22"></a>
@@ -10039,6 +10251,8 @@ document\dom\libdom\dom_html_image_element_get_is_map(input_ele input_is_map)
 
 Источник: [html_image_element.c:252](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_image_element.c#L252) · [html_image_element.h:86](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_image_element.h#L86)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_6a9bfbc1f91a6289"></a>
 ## `dom_html_image_element_get_long_desc`
@@ -10047,8 +10261,8 @@ document\dom\libdom\dom_html_image_element_get_is_map(input_ele input_is_map)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@dom_html_image_element` | — |
-| `long_desc` | `@@dom_string` | — |
+| `image` | `@dom_html_image_element` | Объект DOM, представляющий HTML-элемент img. † |
+| `long_desc` | `@@dom_string` | Значение свойства DOM `long_desc`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -10068,7 +10282,7 @@ document\dom\libdom\dom_html_image_element_get_long_desc(input_image input_long_
 
 Источник: [html_image_element.h:44](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_image_element.h#L44)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_1bcc6c8a1584e411"></a>
@@ -10078,8 +10292,8 @@ document\dom\libdom\dom_html_image_element_get_long_desc(input_image input_long_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@dom_html_image_element` | — |
-| `name` | `@@dom_string` | — |
+| `image` | `@dom_html_image_element` | Объект DOM, представляющий HTML-элемент img. † |
+| `name` | `@@dom_string` | Значение свойства DOM `name`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -10099,7 +10313,7 @@ document\dom\libdom\dom_html_image_element_get_name(input_image input_name)
 
 Источник: [html_image_element.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_image_element.h#L20)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_7fbd190f9ffd8440"></a>
@@ -10109,8 +10323,8 @@ document\dom\libdom\dom_html_image_element_get_name(input_image input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@dom_html_image_element` | — |
-| `src` | `@@dom_string` | — |
+| `image` | `@dom_html_image_element` | Объект DOM, представляющий HTML-элемент img. † |
+| `src` | `@@dom_string` | Значение свойства DOM `src`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -10130,7 +10344,7 @@ document\dom\libdom\dom_html_image_element_get_src(input_image input_src)
 
 Источник: [html_image_element.h:50](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_image_element.h#L50)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_2356923ddb028de1"></a>
@@ -10140,8 +10354,8 @@ document\dom\libdom\dom_html_image_element_get_src(input_image input_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@dom_html_image_element` | — |
-| `use_map` | `@@dom_string` | — |
+| `image` | `@dom_html_image_element` | Объект DOM, представляющий HTML-элемент img. † |
+| `use_map` | `@@dom_string` | Значение свойства DOM `use_map`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -10161,7 +10375,7 @@ document\dom\libdom\dom_html_image_element_get_use_map(input_image input_use_map
 
 Источник: [html_image_element.h:56](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_image_element.h#L56)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_657f2fa93ffc765c"></a>
@@ -10171,8 +10385,8 @@ document\dom\libdom\dom_html_image_element_get_use_map(input_image input_use_map
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@dom_html_image_element` | — |
-| `vspace` | `@dom_ulong` | — |
+| `image` | `@dom_html_image_element` | Объект DOM, представляющий HTML-элемент img. † |
+| `vspace` | `@dom_ulong` | Значение свойства DOM `vspace`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -10192,7 +10406,7 @@ document\dom\libdom\dom_html_image_element_get_vspace(input_image input_vspace)
 
 Источник: [html_image_element.h:74](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_image_element.h#L74)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_3b29c50e550657ae"></a>
@@ -10202,8 +10416,8 @@ document\dom\libdom\dom_html_image_element_get_vspace(input_image input_vspace)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@dom_html_image_element` | — |
-| `width` | `@dom_ulong` | — |
+| `image` | `@dom_html_image_element` | Объект DOM, представляющий HTML-элемент img. † |
+| `width` | `@dom_ulong` | Значение свойства DOM `width`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -10223,7 +10437,7 @@ document\dom\libdom\dom_html_image_element_get_width(input_image input_width)
 
 Источник: [html_image_element.h:80](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_image_element.h#L80)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e829e32044e877d7"></a>
@@ -10233,8 +10447,8 @@ document\dom\libdom\dom_html_image_element_get_width(input_image input_width)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@dom_html_image_element` | — |
-| `align` | `@dom_string` | — |
+| `image` | `@dom_html_image_element` | Объект DOM, представляющий HTML-элемент img. † |
+| `align` | `@dom_string` | Значение, присваиваемое свойству DOM `align`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -10254,7 +10468,7 @@ document\dom\libdom\dom_html_image_element_set_align(input_image input_align)
 
 Источник: [html_image_element.h:29](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_image_element.h#L29)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_873a69dfdc8a3147"></a>
@@ -10264,8 +10478,8 @@ document\dom\libdom\dom_html_image_element_set_align(input_image input_align)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@dom_html_image_element` | — |
-| `alt` | `@dom_string` | — |
+| `image` | `@dom_html_image_element` | Объект DOM, представляющий HTML-элемент img. † |
+| `alt` | `@dom_string` | Значение, присваиваемое свойству DOM `alt`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -10285,7 +10499,7 @@ document\dom\libdom\dom_html_image_element_set_alt(input_image input_alt)
 
 Источник: [html_image_element.h:35](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_image_element.h#L35)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_4c35775acd8e41df"></a>
@@ -10295,8 +10509,8 @@ document\dom\libdom\dom_html_image_element_set_alt(input_image input_alt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@dom_html_image_element` | — |
-| `border` | `@dom_string` | — |
+| `image` | `@dom_html_image_element` | Объект DOM, представляющий HTML-элемент img. † |
+| `border` | `@dom_string` | Значение, присваиваемое свойству DOM `border`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -10316,7 +10530,7 @@ document\dom\libdom\dom_html_image_element_set_border(input_image input_border)
 
 Источник: [html_image_element.h:41](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_image_element.h#L41)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_6271f66bb712f65f"></a>
@@ -10326,8 +10540,8 @@ document\dom\libdom\dom_html_image_element_set_border(input_image input_border)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@dom_html_image_element` | — |
-| `height` | `dom_ulong` | — |
+| `image` | `@dom_html_image_element` | Объект DOM, представляющий HTML-элемент img. † |
+| `height` | `dom_ulong` | Значение, присваиваемое свойству DOM `height`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -10347,7 +10561,7 @@ document\dom\libdom\dom_html_image_element_set_height(input_image input_height)
 
 Источник: [html_image_element.h:65](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_image_element.h#L65)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_5f17c7e3146e84d0"></a>
@@ -10357,8 +10571,8 @@ document\dom\libdom\dom_html_image_element_set_height(input_image input_height)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@dom_html_image_element` | — |
-| `hspace` | `dom_ulong` | — |
+| `image` | `@dom_html_image_element` | Объект DOM, представляющий HTML-элемент img. † |
+| `hspace` | `dom_ulong` | Значение, присваиваемое свойству DOM `hspace`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -10378,7 +10592,7 @@ document\dom\libdom\dom_html_image_element_set_hspace(input_image input_hspace)
 
 Источник: [html_image_element.h:71](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_image_element.h#L71)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_49c47008ed6c8ad9"></a>
@@ -10411,6 +10625,8 @@ document\dom\libdom\dom_html_image_element_set_is_map(input_ele input_is_map)
 
 Источник: [html_image_element.c:266](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_image_element.c#L266) · [html_image_element.h:89](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_image_element.h#L89)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_44fe7d51fb490555"></a>
 ## `dom_html_image_element_set_long_desc`
@@ -10419,8 +10635,8 @@ document\dom\libdom\dom_html_image_element_set_is_map(input_ele input_is_map)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@dom_html_image_element` | — |
-| `long_desc` | `@dom_string` | — |
+| `image` | `@dom_html_image_element` | Объект DOM, представляющий HTML-элемент img. † |
+| `long_desc` | `@dom_string` | Значение, присваиваемое свойству DOM `long_desc`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -10440,7 +10656,7 @@ document\dom\libdom\dom_html_image_element_set_long_desc(input_image input_long_
 
 Источник: [html_image_element.h:47](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_image_element.h#L47)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_52d897eb37042889"></a>
@@ -10450,8 +10666,8 @@ document\dom\libdom\dom_html_image_element_set_long_desc(input_image input_long_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@dom_html_image_element` | — |
-| `name` | `@dom_string` | — |
+| `image` | `@dom_html_image_element` | Объект DOM, представляющий HTML-элемент img. † |
+| `name` | `@dom_string` | Значение, присваиваемое свойству DOM `name`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -10471,7 +10687,7 @@ document\dom\libdom\dom_html_image_element_set_name(input_image input_name)
 
 Источник: [html_image_element.h:23](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_image_element.h#L23)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_0c360c6e7ccb9466"></a>
@@ -10481,8 +10697,8 @@ document\dom\libdom\dom_html_image_element_set_name(input_image input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@dom_html_image_element` | — |
-| `src` | `@dom_string` | — |
+| `image` | `@dom_html_image_element` | Объект DOM, представляющий HTML-элемент img. † |
+| `src` | `@dom_string` | Значение, присваиваемое свойству DOM `src`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -10502,7 +10718,7 @@ document\dom\libdom\dom_html_image_element_set_src(input_image input_src)
 
 Источник: [html_image_element.h:53](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_image_element.h#L53)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_ba920c62b60384cb"></a>
@@ -10512,8 +10728,8 @@ document\dom\libdom\dom_html_image_element_set_src(input_image input_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@dom_html_image_element` | — |
-| `use_map` | `@dom_string` | — |
+| `image` | `@dom_html_image_element` | Объект DOM, представляющий HTML-элемент img. † |
+| `use_map` | `@dom_string` | Значение, присваиваемое свойству DOM `use_map`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -10533,7 +10749,7 @@ document\dom\libdom\dom_html_image_element_set_use_map(input_image input_use_map
 
 Источник: [html_image_element.h:59](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_image_element.h#L59)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_b9fac7d69d80931e"></a>
@@ -10543,8 +10759,8 @@ document\dom\libdom\dom_html_image_element_set_use_map(input_image input_use_map
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@dom_html_image_element` | — |
-| `vspace` | `dom_ulong` | — |
+| `image` | `@dom_html_image_element` | Объект DOM, представляющий HTML-элемент img. † |
+| `vspace` | `dom_ulong` | Значение, присваиваемое свойству DOM `vspace`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -10564,7 +10780,7 @@ document\dom\libdom\dom_html_image_element_set_vspace(input_image input_vspace)
 
 Источник: [html_image_element.h:77](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_image_element.h#L77)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_bf01553d280e449b"></a>
@@ -10574,8 +10790,8 @@ document\dom\libdom\dom_html_image_element_set_vspace(input_image input_vspace)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@dom_html_image_element` | — |
-| `width` | `dom_ulong` | — |
+| `image` | `@dom_html_image_element` | Объект DOM, представляющий HTML-элемент img. † |
+| `width` | `dom_ulong` | Значение, присваиваемое свойству DOM `width`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -10595,7 +10811,7 @@ document\dom\libdom\dom_html_image_element_set_width(input_image input_width)
 
 Источник: [html_image_element.h:83](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_image_element.h#L83)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_55465c380e16d950"></a>
@@ -10627,6 +10843,8 @@ document\dom\libdom\dom_html_input_element_blur(input_ele)
 
 Источник: [html_input_element.c:463](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_input_element.c#L463) · [html_input_element.h:122](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L122)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_input_element_blur](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L122)
+
 
 <a id="method-capi_f5814ba39534c6c3"></a>
 ## `dom_html_input_element_click`
@@ -10656,6 +10874,8 @@ document\dom\libdom\dom_html_input_element_click(input_ele)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [html_input_element.c:523](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_input_element.c#L523) · [html_input_element.h:125](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L125)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_input_element_click](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L125)
 
 
 <a id="method-capi_6786063f49a1ee52"></a>
@@ -10687,6 +10907,8 @@ document\dom\libdom\dom_html_input_element_focus(input_ele)
 
 Источник: [html_input_element.c:483](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_input_element.c#L483) · [html_input_element.h:123](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L123)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_input_element_focus](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L123)
+
 
 <a id="method-capi_7ca57ad5a28fb272"></a>
 ## `dom_html_input_element_get_accept`
@@ -10695,8 +10917,8 @@ document\dom\libdom\dom_html_input_element_focus(input_ele)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@dom_html_input_element` | — |
-| `accept` | `@@dom_string` | — |
+| `input` | `@dom_html_input_element` | Объект DOM, представляющий HTML-элемент input. † |
+| `accept` | `@@dom_string` | Значение свойства DOM `accept`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -10716,7 +10938,7 @@ document\dom\libdom\dom_html_input_element_get_accept(input_input input_accept)
 
 Источник: [html_input_element.h:35](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L35)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_input_element_get_accept](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L35)
 
 
 <a id="method-capi_7153e33a136344b7"></a>
@@ -10726,8 +10948,8 @@ document\dom\libdom\dom_html_input_element_get_accept(input_input input_accept)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@dom_html_input_element` | — |
-| `access_key` | `@@dom_string` | — |
+| `input` | `@dom_html_input_element` | Объект DOM, представляющий HTML-элемент input. † |
+| `access_key` | `@@dom_string` | Значение свойства DOM `access_key`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -10747,7 +10969,7 @@ document\dom\libdom\dom_html_input_element_get_access_key(input_input input_acce
 
 Источник: [html_input_element.h:41](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L41)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_input_element_get_access_key](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L41)
 
 
 <a id="method-capi_390a8211bc3367d0"></a>
@@ -10757,8 +10979,8 @@ document\dom\libdom\dom_html_input_element_get_access_key(input_input input_acce
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@dom_html_input_element` | — |
-| `align` | `@@dom_string` | — |
+| `input` | `@dom_html_input_element` | Объект DOM, представляющий HTML-элемент input. † |
+| `align` | `@@dom_string` | Значение свойства DOM `align`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -10778,7 +11000,7 @@ document\dom\libdom\dom_html_input_element_get_align(input_input input_align)
 
 Источник: [html_input_element.h:47](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L47)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_input_element_get_align](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L47)
 
 
 <a id="method-capi_18f02fae6dd59242"></a>
@@ -10788,8 +11010,8 @@ document\dom\libdom\dom_html_input_element_get_align(input_input input_align)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@dom_html_input_element` | — |
-| `alt` | `@@dom_string` | — |
+| `input` | `@dom_html_input_element` | Объект DOM, представляющий HTML-элемент input. † |
+| `alt` | `@@dom_string` | Значение свойства DOM `alt`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -10809,7 +11031,7 @@ document\dom\libdom\dom_html_input_element_get_alt(input_input input_alt)
 
 Источник: [html_input_element.h:53](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L53)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_input_element_get_alt](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L53)
 
 
 <a id="method-capi_382893322c54de57"></a>
@@ -10820,7 +11042,7 @@ document\dom\libdom\dom_html_input_element_get_alt(input_input input_alt)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `input` | `@dom_html_input_element` | object dom_html_input_element |
-| `checked` | `@native_bool` | — |
+| `checked` | `@native_bool` | Значение свойства DOM `checked`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -10842,6 +11064,8 @@ document\dom\libdom\dom_html_input_element_get_checked(input_input input_checked
 
 Источник: [html_input_element.c:159](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_input_element.c#L159) · [html_input_element.h:59](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L59)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_input_element_get_checked](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L59)
+
 
 <a id="method-capi_6d67032cc2a46a01"></a>
 ## `dom_html_input_element_get_default_checked`
@@ -10851,7 +11075,7 @@ document\dom\libdom\dom_html_input_element_get_checked(input_input input_checked
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `input` | `@dom_html_input_element` | object dom_html_input_element |
-| `default_checked` | `@native_bool` | — |
+| `default_checked` | `@native_bool` | Значение свойства DOM `default_checked`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -10873,6 +11097,8 @@ document\dom\libdom\dom_html_input_element_get_default_checked(input_input input
 
 Источник: [html_input_element.c:232](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_input_element.c#L232) · [html_input_element.h:26](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L26)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_input_element_get_default_checked](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L26)
+
 
 <a id="method-capi_7fda0491e39f2897"></a>
 ## `dom_html_input_element_get_default_value`
@@ -10882,7 +11108,7 @@ document\dom\libdom\dom_html_input_element_get_default_checked(input_input input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `input` | `@dom_html_input_element` | object dom_html_input_element |
-| `default_value` | `@@dom_string` | — |
+| `default_value` | `@@dom_string` | Значение свойства DOM `default_value`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -10903,6 +11129,8 @@ document\dom\libdom\dom_html_input_element_get_default_value(input_input input_d
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [html_input_element.c:192](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_input_element.c#L192) · [html_input_element.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L20)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_input_element_get_default_value](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L20)
 
 
 <a id="method-capi_2cd56a0038463e07"></a>
@@ -10935,6 +11163,8 @@ document\dom\libdom\dom_html_input_element_get_disabled(input_input input_disabl
 
 Источник: [html_input_element.c:103](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_input_element.c#L103) · [html_input_element.h:65](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L65)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_input_element_get_disabled](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L65)
+
 
 <a id="method-capi_0d3f24070fdf8bbb"></a>
 ## `dom_html_input_element_get_form`
@@ -10943,8 +11173,8 @@ document\dom\libdom\dom_html_input_element_get_disabled(input_input input_disabl
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@dom_html_input_element` | — |
-| `form` | `@@dom_html_form_element` | — |
+| `input` | `@dom_html_input_element` | Объект DOM, представляющий HTML-элемент input. † |
+| `form` | `@@dom_html_form_element` | Значение свойства DOM `form`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -10964,7 +11194,7 @@ document\dom\libdom\dom_html_input_element_get_form(input_input input_form)
 
 Источник: [html_input_element.h:32](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L32)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_input_element_get_form](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L32)
 
 
 <a id="method-capi_b8b4940db58b1269"></a>
@@ -10974,8 +11204,8 @@ document\dom\libdom\dom_html_input_element_get_form(input_input input_form)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@dom_html_input_element` | — |
-| `max_length` | `@int32_t` | — |
+| `input` | `@dom_html_input_element` | Объект DOM, представляющий HTML-элемент input. † |
+| `max_length` | `@int32_t` | Значение свойства DOM `max_length`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -10995,7 +11225,7 @@ document\dom\libdom\dom_html_input_element_get_max_length(input_input input_max_
 
 Источник: [html_input_element.h:71](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L71)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_input_element_get_max_length](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L71)
 
 
 <a id="method-capi_e9c637c65ca4e62b"></a>
@@ -11005,8 +11235,8 @@ document\dom\libdom\dom_html_input_element_get_max_length(input_input input_max_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@dom_html_input_element` | — |
-| `name` | `@@dom_string` | — |
+| `input` | `@dom_html_input_element` | Объект DOM, представляющий HTML-элемент input. † |
+| `name` | `@@dom_string` | Значение свойства DOM `name`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -11026,7 +11256,7 @@ document\dom\libdom\dom_html_input_element_get_name(input_input input_name)
 
 Источник: [html_input_element.h:77](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L77)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_input_element_get_name](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L77)
 
 
 <a id="method-capi_ede9d40d39a46322"></a>
@@ -11037,7 +11267,7 @@ document\dom\libdom\dom_html_input_element_get_name(input_input input_name)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `input` | `@dom_html_input_element` | object dom_html_input_element |
-| `read_only` | `@native_bool` | — |
+| `read_only` | `@native_bool` | Значение свойства DOM `read_only`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -11059,6 +11289,8 @@ document\dom\libdom\dom_html_input_element_get_read_only(input_input input_read_
 
 Источник: [html_input_element.c:131](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_input_element.c#L131) · [html_input_element.h:83](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L83)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_input_element_get_read_only](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L83)
+
 
 <a id="method-capi_ebd2ef10d7ef2f3d"></a>
 ## `dom_html_input_element_get_size`
@@ -11067,8 +11299,8 @@ document\dom\libdom\dom_html_input_element_get_read_only(input_input input_read_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@dom_html_input_element` | — |
-| `size` | `@dom_ulong` | — |
+| `input` | `@dom_html_input_element` | Объект DOM, представляющий HTML-элемент input. † |
+| `size` | `@dom_ulong` | Значение свойства DOM `size`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -11088,7 +11320,7 @@ document\dom\libdom\dom_html_input_element_get_size(input_input input_size)
 
 Источник: [html_input_element.h:89](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L89)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_input_element_get_size](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L89)
 
 
 <a id="method-capi_6c7d45c526673c73"></a>
@@ -11098,8 +11330,8 @@ document\dom\libdom\dom_html_input_element_get_size(input_input input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@dom_html_input_element` | — |
-| `src` | `@@dom_string` | — |
+| `input` | `@dom_html_input_element` | Объект DOM, представляющий HTML-элемент input. † |
+| `src` | `@@dom_string` | Значение свойства DOM `src`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -11119,7 +11351,7 @@ document\dom\libdom\dom_html_input_element_get_src(input_input input_src)
 
 Источник: [html_input_element.h:95](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L95)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_input_element_get_src](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L95)
 
 
 <a id="method-capi_722e2265af08847f"></a>
@@ -11129,8 +11361,8 @@ document\dom\libdom\dom_html_input_element_get_src(input_input input_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@dom_html_input_element` | — |
-| `tab_index` | `@int32_t` | — |
+| `input` | `@dom_html_input_element` | Объект DOM, представляющий HTML-элемент input. † |
+| `tab_index` | `@int32_t` | Значение свойства DOM `tab_index`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -11150,7 +11382,7 @@ document\dom\libdom\dom_html_input_element_get_tab_index(input_input input_tab_i
 
 Источник: [html_input_element.h:101](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L101)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_input_element_get_tab_index](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L101)
 
 
 <a id="method-capi_8455057e974dcab1"></a>
@@ -11160,8 +11392,8 @@ document\dom\libdom\dom_html_input_element_get_tab_index(input_input input_tab_i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@dom_html_input_element` | — |
-| `type` | `@@dom_string` | — |
+| `input` | `@dom_html_input_element` | Объект DOM, представляющий HTML-элемент input. † |
+| `type` | `@@dom_string` | Значение свойства DOM `type`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -11181,7 +11413,7 @@ document\dom\libdom\dom_html_input_element_get_type(input_input input_type)
 
 Источник: [html_input_element.h:107](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L107)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_input_element_get_type](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L107)
 
 
 <a id="method-capi_401414b6842cf83e"></a>
@@ -11191,8 +11423,8 @@ document\dom\libdom\dom_html_input_element_get_type(input_input input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@dom_html_input_element` | — |
-| `use_map` | `@@dom_string` | — |
+| `input` | `@dom_html_input_element` | Объект DOM, представляющий HTML-элемент input. † |
+| `use_map` | `@@dom_string` | Значение свойства DOM `use_map`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -11212,7 +11444,7 @@ document\dom\libdom\dom_html_input_element_get_use_map(input_input input_use_map
 
 Источник: [html_input_element.h:110](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L110)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_input_element_get_use_map](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L110)
 
 
 <a id="method-capi_ef69e3801d2bf568"></a>
@@ -11222,8 +11454,8 @@ document\dom\libdom\dom_html_input_element_get_use_map(input_input input_use_map
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@dom_html_input_element` | — |
-| `value` | `@@dom_string` | — |
+| `input` | `@dom_html_input_element` | Объект DOM, представляющий HTML-элемент input. † |
+| `value` | `@@dom_string` | Значение свойства DOM `value`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -11243,7 +11475,7 @@ document\dom\libdom\dom_html_input_element_get_value(input_input input_value)
 
 Источник: [html_input_element.h:116](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L116)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_input_element_get_value](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L116)
 
 
 <a id="method-capi_0cdcd96195f1c242"></a>
@@ -11275,6 +11507,8 @@ document\dom\libdom\dom_html_input_element_select(input_ele)
 
 Источник: [html_input_element.c:503](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_input_element.c#L503) · [html_input_element.h:124](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L124)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_input_element_select](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L124)
+
 
 <a id="method-capi_676c5496b7514b67"></a>
 ## `dom_html_input_element_set_accept`
@@ -11283,8 +11517,8 @@ document\dom\libdom\dom_html_input_element_select(input_ele)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@dom_html_input_element` | — |
-| `accept` | `@dom_string` | — |
+| `input` | `@dom_html_input_element` | Объект DOM, представляющий HTML-элемент input. † |
+| `accept` | `@dom_string` | Значение, присваиваемое свойству DOM `accept`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -11304,7 +11538,7 @@ document\dom\libdom\dom_html_input_element_set_accept(input_input input_accept)
 
 Источник: [html_input_element.h:38](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L38)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_input_element_set_accept](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L38)
 
 
 <a id="method-capi_36d7faa55b8e6f22"></a>
@@ -11314,8 +11548,8 @@ document\dom\libdom\dom_html_input_element_set_accept(input_input input_accept)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@dom_html_input_element` | — |
-| `access_key` | `@dom_string` | — |
+| `input` | `@dom_html_input_element` | Объект DOM, представляющий HTML-элемент input. † |
+| `access_key` | `@dom_string` | Значение, присваиваемое свойству DOM `access_key`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -11335,7 +11569,7 @@ document\dom\libdom\dom_html_input_element_set_access_key(input_input input_acce
 
 Источник: [html_input_element.h:44](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L44)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_input_element_set_access_key](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L44)
 
 
 <a id="method-capi_482d13d40748a60b"></a>
@@ -11345,8 +11579,8 @@ document\dom\libdom\dom_html_input_element_set_access_key(input_input input_acce
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@dom_html_input_element` | — |
-| `align` | `@dom_string` | — |
+| `input` | `@dom_html_input_element` | Объект DOM, представляющий HTML-элемент input. † |
+| `align` | `@dom_string` | Значение, присваиваемое свойству DOM `align`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -11366,7 +11600,7 @@ document\dom\libdom\dom_html_input_element_set_align(input_input input_align)
 
 Источник: [html_input_element.h:50](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L50)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_input_element_set_align](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L50)
 
 
 <a id="method-capi_6d966aa62c648f77"></a>
@@ -11376,8 +11610,8 @@ document\dom\libdom\dom_html_input_element_set_align(input_input input_align)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@dom_html_input_element` | — |
-| `alt` | `@dom_string` | — |
+| `input` | `@dom_html_input_element` | Объект DOM, представляющий HTML-элемент input. † |
+| `alt` | `@dom_string` | Значение, присваиваемое свойству DOM `alt`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -11397,7 +11631,7 @@ document\dom\libdom\dom_html_input_element_set_alt(input_input input_alt)
 
 Источник: [html_input_element.h:56](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L56)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_input_element_set_alt](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L56)
 
 
 <a id="method-capi_2425e0d08692d18a"></a>
@@ -11408,7 +11642,7 @@ document\dom\libdom\dom_html_input_element_set_alt(input_input input_alt)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `input` | `@dom_html_input_element` | object dom_html_input_element |
-| `checked` | `native_bool` | — |
+| `checked` | `native_bool` | Значение, присваиваемое свойству DOM `checked`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -11430,6 +11664,8 @@ document\dom\libdom\dom_html_input_element_set_checked(input_input input_checked
 
 Источник: [html_input_element.c:178](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_input_element.c#L178) · [html_input_element.h:62](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L62)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_input_element_set_checked](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L62)
+
 
 <a id="method-capi_2ec129e88aa6052e"></a>
 ## `dom_html_input_element_set_default_checked`
@@ -11439,7 +11675,7 @@ document\dom\libdom\dom_html_input_element_set_checked(input_input input_checked
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `input` | `@dom_html_input_element` | object dom_html_input_element |
-| `default_checked` | `native_bool` | — |
+| `default_checked` | `native_bool` | Значение, присваиваемое свойству DOM `default_checked`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -11461,6 +11697,8 @@ document\dom\libdom\dom_html_input_element_set_default_checked(input_input input
 
 Источник: [html_input_element.c:247](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_input_element.c#L247) · [html_input_element.h:29](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L29)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_input_element_set_default_checked](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L29)
+
 
 <a id="method-capi_8f4bc41b617746d9"></a>
 ## `dom_html_input_element_set_default_value`
@@ -11470,7 +11708,7 @@ document\dom\libdom\dom_html_input_element_set_default_checked(input_input input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `input` | `@dom_html_input_element` | object dom_html_input_element |
-| `default_value` | `@dom_string` | — |
+| `default_value` | `@dom_string` | Значение, присваиваемое свойству DOM `default_value`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -11491,6 +11729,8 @@ document\dom\libdom\dom_html_input_element_set_default_value(input_input input_d
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [html_input_element.c:210](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_input_element.c#L210) · [html_input_element.h:23](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L23)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_input_element_set_default_value](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L23)
 
 
 <a id="method-capi_931ef66083aee89a"></a>
@@ -11523,6 +11763,8 @@ document\dom\libdom\dom_html_input_element_set_disabled(input_input input_disabl
 
 Источник: [html_input_element.c:117](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_input_element.c#L117) · [html_input_element.h:68](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L68)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_input_element_set_disabled](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L68)
+
 
 <a id="method-capi_4758bbbf1a5d2fb2"></a>
 ## `dom_html_input_element_set_max_length`
@@ -11531,8 +11773,8 @@ document\dom\libdom\dom_html_input_element_set_disabled(input_input input_disabl
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@dom_html_input_element` | — |
-| `max_length` | `uint32_t` | — |
+| `input` | `@dom_html_input_element` | Объект DOM, представляющий HTML-элемент input. † |
+| `max_length` | `uint32_t` | Значение, присваиваемое свойству DOM `max_length`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -11552,7 +11794,7 @@ document\dom\libdom\dom_html_input_element_set_max_length(input_input input_max_
 
 Источник: [html_input_element.h:74](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L74)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_input_element_set_max_length](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L74)
 
 
 <a id="method-capi_b902b24ebb479cfd"></a>
@@ -11562,8 +11804,8 @@ document\dom\libdom\dom_html_input_element_set_max_length(input_input input_max_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@dom_html_input_element` | — |
-| `name` | `@dom_string` | — |
+| `input` | `@dom_html_input_element` | Объект DOM, представляющий HTML-элемент input. † |
+| `name` | `@dom_string` | Значение, присваиваемое свойству DOM `name`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -11583,7 +11825,7 @@ document\dom\libdom\dom_html_input_element_set_name(input_input input_name)
 
 Источник: [html_input_element.h:80](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L80)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_input_element_set_name](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L80)
 
 
 <a id="method-capi_33674863fbfd973e"></a>
@@ -11594,7 +11836,7 @@ document\dom\libdom\dom_html_input_element_set_name(input_input input_name)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `input` | `@dom_html_input_element` | object dom_html_input_element |
-| `read_only` | `native_bool` | — |
+| `read_only` | `native_bool` | Значение, присваиваемое свойству DOM `read_only`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -11616,6 +11858,8 @@ document\dom\libdom\dom_html_input_element_set_read_only(input_input input_read_
 
 Источник: [html_input_element.c:145](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_input_element.c#L145) · [html_input_element.h:86](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L86)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_input_element_set_read_only](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L86)
+
 
 <a id="method-capi_d638dec61d6b0114"></a>
 ## `dom_html_input_element_set_size`
@@ -11624,8 +11868,8 @@ document\dom\libdom\dom_html_input_element_set_read_only(input_input input_read_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@dom_html_input_element` | — |
-| `size` | `dom_ulong` | — |
+| `input` | `@dom_html_input_element` | Объект DOM, представляющий HTML-элемент input. † |
+| `size` | `dom_ulong` | Значение, присваиваемое свойству DOM `size`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -11645,7 +11889,7 @@ document\dom\libdom\dom_html_input_element_set_size(input_input input_size)
 
 Источник: [html_input_element.h:92](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L92)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_input_element_set_size](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L92)
 
 
 <a id="method-capi_8b69e9358d3491e7"></a>
@@ -11655,8 +11899,8 @@ document\dom\libdom\dom_html_input_element_set_size(input_input input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@dom_html_input_element` | — |
-| `src` | `@dom_string` | — |
+| `input` | `@dom_html_input_element` | Объект DOM, представляющий HTML-элемент input. † |
+| `src` | `@dom_string` | Значение, присваиваемое свойству DOM `src`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -11676,7 +11920,7 @@ document\dom\libdom\dom_html_input_element_set_src(input_input input_src)
 
 Источник: [html_input_element.h:98](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L98)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_input_element_set_src](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L98)
 
 
 <a id="method-capi_801c60260a23a4a3"></a>
@@ -11686,8 +11930,8 @@ document\dom\libdom\dom_html_input_element_set_src(input_input input_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@dom_html_input_element` | — |
-| `tab_index` | `uint32_t` | — |
+| `input` | `@dom_html_input_element` | Объект DOM, представляющий HTML-элемент input. † |
+| `tab_index` | `uint32_t` | Значение, присваиваемое свойству DOM `tab_index`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -11707,7 +11951,7 @@ document\dom\libdom\dom_html_input_element_set_tab_index(input_input input_tab_i
 
 Источник: [html_input_element.h:104](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L104)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_input_element_set_tab_index](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L104)
 
 
 <a id="method-capi_b16655879bbcc0ce"></a>
@@ -11717,8 +11961,8 @@ document\dom\libdom\dom_html_input_element_set_tab_index(input_input input_tab_i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@dom_html_input_element` | — |
-| `use_map` | `@dom_string` | — |
+| `input` | `@dom_html_input_element` | Объект DOM, представляющий HTML-элемент input. † |
+| `use_map` | `@dom_string` | Значение, присваиваемое свойству DOM `use_map`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -11738,7 +11982,7 @@ document\dom\libdom\dom_html_input_element_set_use_map(input_input input_use_map
 
 Источник: [html_input_element.h:113](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L113)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_input_element_set_use_map](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L113)
 
 
 <a id="method-capi_3eeed90a8ad2a9a5"></a>
@@ -11748,8 +11992,8 @@ document\dom\libdom\dom_html_input_element_set_use_map(input_input input_use_map
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@dom_html_input_element` | — |
-| `value` | `@dom_string` | — |
+| `input` | `@dom_html_input_element` | Объект DOM, представляющий HTML-элемент input. † |
+| `value` | `@dom_string` | Значение, присваиваемое свойству DOM `value`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -11769,7 +12013,7 @@ document\dom\libdom\dom_html_input_element_set_value(input_input input_value)
 
 Источник: [html_input_element.h:119](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L119)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_input_element_set_value](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_input_element.h#L119)
 
 
 <a id="method-capi_47daf23bcb4b4c70"></a>
@@ -11802,6 +12046,8 @@ document\dom\libdom\dom_html_isindex_element_get_form(input_ele input_form)
 
 Источник: [html_isindex_element.c:188](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_isindex_element.c#L188) · [html_isindex_element.h:23](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_isindex_element.h#L23)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_9293c2578e0adf88"></a>
 ## `dom_html_isindex_element_get_prompt`
@@ -11810,8 +12056,8 @@ document\dom\libdom\dom_html_isindex_element_get_form(input_ele input_form)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_isindex_element` | — |
-| `prompt` | `@@dom_string` | — |
+| `ele` | `@dom_html_isindex_element` | Объект DOM, представляющий HTML-элемент isindex. † |
+| `prompt` | `@@dom_string` | Значение свойства DOM `prompt`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -11831,7 +12077,7 @@ document\dom\libdom\dom_html_isindex_element_get_prompt(input_ele input_prompt)
 
 Источник: [html_isindex_element.h:26](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_isindex_element.h#L26)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_f2f515a745ad74de"></a>
@@ -11841,8 +12087,8 @@ document\dom\libdom\dom_html_isindex_element_get_prompt(input_ele input_prompt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_isindex_element` | — |
-| `prompt` | `@dom_string` | — |
+| `ele` | `@dom_html_isindex_element` | Объект DOM, представляющий HTML-элемент isindex. † |
+| `prompt` | `@dom_string` | Значение, присваиваемое свойству DOM `prompt`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -11862,7 +12108,7 @@ document\dom\libdom\dom_html_isindex_element_set_prompt(input_ele input_prompt)
 
 Источник: [html_isindex_element.h:29](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_isindex_element.h#L29)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_8be4cbea49bd8977"></a>
@@ -11872,8 +12118,8 @@ document\dom\libdom\dom_html_isindex_element_set_prompt(input_ele input_prompt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_label_element` | — |
-| `access_key` | `@@dom_string` | — |
+| `ele` | `@dom_html_label_element` | Объект DOM, представляющий HTML-элемент label. † |
+| `access_key` | `@@dom_string` | Значение свойства DOM `access_key`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -11893,7 +12139,7 @@ document\dom\libdom\dom_html_label_element_get_access_key(input_ele input_access
 
 Источник: [html_label_element.h:19](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_label_element.h#L19)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_b42e50bc2d8e7d76"></a>
@@ -11926,6 +12172,8 @@ document\dom\libdom\dom_html_label_element_get_form(input_ele input_form)
 
 Источник: [html_label_element.c:145](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_label_element.c#L145) · [html_label_element.h:29](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_label_element.h#L29)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_21dc87df11428144"></a>
 ## `dom_html_label_element_get_html_for`
@@ -11934,8 +12182,8 @@ document\dom\libdom\dom_html_label_element_get_form(input_ele input_form)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_label_element` | — |
-| `html_for` | `@@dom_string` | — |
+| `ele` | `@dom_html_label_element` | Объект DOM, представляющий HTML-элемент label. † |
+| `html_for` | `@@dom_string` | Значение свойства DOM `html_for`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -11955,7 +12203,7 @@ document\dom\libdom\dom_html_label_element_get_html_for(input_ele input_html_for
 
 Источник: [html_label_element.h:24](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_label_element.h#L24)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_726bcc992c9cba30"></a>
@@ -11965,8 +12213,8 @@ document\dom\libdom\dom_html_label_element_get_html_for(input_ele input_html_for
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_label_element` | — |
-| `access_key` | `@dom_string` | — |
+| `ele` | `@dom_html_label_element` | Объект DOM, представляющий HTML-элемент label. † |
+| `access_key` | `@dom_string` | Значение, присваиваемое свойству DOM `access_key`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -11986,7 +12234,7 @@ document\dom\libdom\dom_html_label_element_set_access_key(input_ele input_access
 
 Источник: [html_label_element.h:21](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_label_element.h#L21)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_9665f8ece46a1e88"></a>
@@ -11996,8 +12244,8 @@ document\dom\libdom\dom_html_label_element_set_access_key(input_ele input_access
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_label_element` | — |
-| `html_for` | `@dom_string` | — |
+| `ele` | `@dom_html_label_element` | Объект DOM, представляющий HTML-элемент label. † |
+| `html_for` | `@dom_string` | Значение, присваиваемое свойству DOM `html_for`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -12017,7 +12265,7 @@ document\dom\libdom\dom_html_label_element_set_html_for(input_ele input_html_for
 
 Источник: [html_label_element.h:26](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_label_element.h#L26)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_b409000bba9f9df5"></a>
@@ -12027,8 +12275,8 @@ document\dom\libdom\dom_html_label_element_set_html_for(input_ele input_html_for
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_legend_element` | — |
-| `access_key` | `@@dom_string` | — |
+| `element` | `@dom_html_legend_element` | Объект DOM, представляющий HTML-элемент legend. † |
+| `access_key` | `@@dom_string` | Значение свойства DOM `access_key`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -12048,7 +12296,7 @@ document\dom\libdom\dom_html_legend_element_get_access_key(input_element input_a
 
 Источник: [html_legend_element.h:22](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_legend_element.h#L22)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e46ffbce9863e02a"></a>
@@ -12058,8 +12306,8 @@ document\dom\libdom\dom_html_legend_element_get_access_key(input_element input_a
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_legend_element` | — |
-| `align` | `@@dom_string` | — |
+| `element` | `@dom_html_legend_element` | Объект DOM, представляющий HTML-элемент legend. † |
+| `align` | `@@dom_string` | Значение свойства DOM `align`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -12079,7 +12327,7 @@ document\dom\libdom\dom_html_legend_element_get_align(input_element input_align)
 
 Источник: [html_legend_element.h:28](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_legend_element.h#L28)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_c64015770f9fc4ec"></a>
@@ -12112,6 +12360,8 @@ document\dom\libdom\dom_html_legend_element_get_form(input_ele input_form)
 
 Источник: [html_legend_element.c:89](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_legend_element.c#L89) · [html_legend_element.h:19](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_legend_element.h#L19)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_70b2d557b411a381"></a>
 ## `dom_html_legend_element_set_access_key`
@@ -12120,8 +12370,8 @@ document\dom\libdom\dom_html_legend_element_get_form(input_ele input_form)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_legend_element` | — |
-| `access_key` | `@dom_string` | — |
+| `element` | `@dom_html_legend_element` | Объект DOM, представляющий HTML-элемент legend. † |
+| `access_key` | `@dom_string` | Значение, присваиваемое свойству DOM `access_key`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -12141,7 +12391,7 @@ document\dom\libdom\dom_html_legend_element_set_access_key(input_element input_a
 
 Источник: [html_legend_element.h:25](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_legend_element.h#L25)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_36d3b3942eee1b96"></a>
@@ -12151,8 +12401,8 @@ document\dom\libdom\dom_html_legend_element_set_access_key(input_element input_a
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_legend_element` | — |
-| `align` | `@dom_string` | — |
+| `ele` | `@dom_html_legend_element` | Объект DOM, представляющий HTML-элемент legend. † |
+| `align` | `@dom_string` | Значение, присваиваемое свойству DOM `align`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -12172,7 +12422,7 @@ document\dom\libdom\dom_html_legend_element_set_align(input_ele input_align)
 
 Источник: [html_legend_element.h:31](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_legend_element.h#L31)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_bb6078bd07e44dbf"></a>
@@ -12182,8 +12432,8 @@ document\dom\libdom\dom_html_legend_element_set_align(input_ele input_align)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_li_element` | — |
-| `type` | `@@dom_string` | — |
+| `ele` | `@dom_html_li_element` | Объект DOM, представляющий HTML-элемент li. † |
+| `type` | `@@dom_string` | Значение свойства DOM `type`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -12203,7 +12453,7 @@ document\dom\libdom\dom_html_li_element_get_type(input_ele input_type)
 
 Источник: [html_li_element.h:25](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_li_element.h#L25)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_0521480ab0582fd7"></a>
@@ -12214,7 +12464,7 @@ document\dom\libdom\dom_html_li_element_get_type(input_ele input_type)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ele` | `@dom_html_li_element` | object dom_html_li_element |
-| `value` | `@dom_long` | — |
+| `value` | `@dom_long` | Значение свойства DOM `value`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -12236,6 +12486,8 @@ document\dom\libdom\dom_html_li_element_get_value(input_ele input_value)
 
 Источник: [html_li_element.c:87](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_li_element.c#L87) · [html_li_element.h:19](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_li_element.h#L19)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_2cab307926b1f108"></a>
 ## `dom_html_li_element_set_type`
@@ -12244,8 +12496,8 @@ document\dom\libdom\dom_html_li_element_get_value(input_ele input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_li_element` | — |
-| `type` | `@dom_string` | — |
+| `ele` | `@dom_html_li_element` | Объект DOM, представляющий HTML-элемент li. † |
+| `type` | `@dom_string` | Значение, присваиваемое свойству DOM `type`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -12265,7 +12517,7 @@ document\dom\libdom\dom_html_li_element_set_type(input_ele input_type)
 
 Источник: [html_li_element.h:28](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_li_element.h#L28)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_0c1556691d23648a"></a>
@@ -12276,7 +12528,7 @@ document\dom\libdom\dom_html_li_element_set_type(input_ele input_type)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ele` | `@dom_html_li_element` | object dom_html_li_element |
-| `value` | `dom_long` | — |
+| `value` | `dom_long` | Значение, присваиваемое свойству DOM `value`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -12298,6 +12550,8 @@ document\dom\libdom\dom_html_li_element_set_value(input_ele input_value)
 
 Источник: [html_li_element.c:99](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_li_element.c#L99) · [html_li_element.h:22](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_li_element.h#L22)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_ceb51e58f3a0c9b8"></a>
 ## `dom_html_link_element_get_charset`
@@ -12306,8 +12560,8 @@ document\dom\libdom\dom_html_li_element_set_value(input_ele input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_link_element` | — |
-| `charset` | `@@dom_string` | — |
+| `ele` | `@dom_html_link_element` | Объект DOM, представляющий HTML-элемент link. † |
+| `charset` | `@@dom_string` | Значение свойства DOM `charset`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -12327,7 +12581,7 @@ document\dom\libdom\dom_html_link_element_get_charset(input_ele input_charset)
 
 Источник: [html_link_element.h:23](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_link_element.h#L23)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_7da1ed8c9cd5c8e6"></a>
@@ -12360,6 +12614,8 @@ document\dom\libdom\dom_html_link_element_get_disabled(input_ele input_disabled)
 
 Источник: [html_link_element.c:88](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_link_element.c#L88) · [html_link_element.h:17](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_link_element.h#L17)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_2a5d5be5f32e7f01"></a>
 ## `dom_html_link_element_get_href`
@@ -12368,8 +12624,8 @@ document\dom\libdom\dom_html_link_element_get_disabled(input_ele input_disabled)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_link_element` | — |
-| `href` | `@@dom_string` | — |
+| `ele` | `@dom_html_link_element` | Объект DOM, представляющий HTML-элемент link. † |
+| `href` | `@@dom_string` | Значение свойства DOM `href`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -12389,7 +12645,7 @@ document\dom\libdom\dom_html_link_element_get_href(input_ele input_href)
 
 Источник: [html_link_element.h:29](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_link_element.h#L29)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_52919d4f14701941"></a>
@@ -12399,8 +12655,8 @@ document\dom\libdom\dom_html_link_element_get_href(input_ele input_href)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_link_element` | — |
-| `hreflang` | `@@dom_string` | — |
+| `ele` | `@dom_html_link_element` | Объект DOM, представляющий HTML-элемент link. † |
+| `hreflang` | `@@dom_string` | Значение свойства DOM `hreflang`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -12420,7 +12676,7 @@ document\dom\libdom\dom_html_link_element_get_hreflang(input_ele input_hreflang)
 
 Источник: [html_link_element.h:35](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_link_element.h#L35)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_aefe105bb496c3de"></a>
@@ -12430,8 +12686,8 @@ document\dom\libdom\dom_html_link_element_get_hreflang(input_ele input_hreflang)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_link_element` | — |
-| `media` | `@@dom_string` | — |
+| `ele` | `@dom_html_link_element` | Объект DOM, представляющий HTML-элемент link. † |
+| `media` | `@@dom_string` | Значение свойства DOM `media`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -12451,7 +12707,7 @@ document\dom\libdom\dom_html_link_element_get_media(input_ele input_media)
 
 Источник: [html_link_element.h:41](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_link_element.h#L41)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_5f480c82c7595279"></a>
@@ -12461,8 +12717,8 @@ document\dom\libdom\dom_html_link_element_get_media(input_ele input_media)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_link_element` | — |
-| `rel` | `@@dom_string` | — |
+| `ele` | `@dom_html_link_element` | Объект DOM, представляющий HTML-элемент link. † |
+| `rel` | `@@dom_string` | Значение свойства DOM `rel`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -12482,7 +12738,7 @@ document\dom\libdom\dom_html_link_element_get_rel(input_ele input_rel)
 
 Источник: [html_link_element.h:47](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_link_element.h#L47)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_75dbc5adb35feaef"></a>
@@ -12492,8 +12748,8 @@ document\dom\libdom\dom_html_link_element_get_rel(input_ele input_rel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_link_element` | — |
-| `rev` | `@@dom_string` | — |
+| `ele` | `@dom_html_link_element` | Объект DOM, представляющий HTML-элемент link. † |
+| `rev` | `@@dom_string` | Значение свойства DOM `rev`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -12513,7 +12769,7 @@ document\dom\libdom\dom_html_link_element_get_rev(input_ele input_rev)
 
 Источник: [html_link_element.h:53](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_link_element.h#L53)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_c7125f17f4940eab"></a>
@@ -12523,8 +12779,8 @@ document\dom\libdom\dom_html_link_element_get_rev(input_ele input_rev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_link_element` | — |
-| `target` | `@@dom_string` | — |
+| `ele` | `@dom_html_link_element` | Объект DOM, представляющий HTML-элемент link. † |
+| `target` | `@@dom_string` | Значение свойства DOM `target`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -12544,7 +12800,7 @@ document\dom\libdom\dom_html_link_element_get_target(input_ele input_target)
 
 Источник: [html_link_element.h:59](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_link_element.h#L59)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_4a1ce7a8f921027d"></a>
@@ -12554,8 +12810,8 @@ document\dom\libdom\dom_html_link_element_get_target(input_ele input_target)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_link_element` | — |
-| `type` | `@@dom_string` | — |
+| `ele` | `@dom_html_link_element` | Объект DOM, представляющий HTML-элемент link. † |
+| `type` | `@@dom_string` | Значение свойства DOM `type`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -12575,7 +12831,7 @@ document\dom\libdom\dom_html_link_element_get_type(input_ele input_type)
 
 Источник: [html_link_element.h:65](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_link_element.h#L65)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_abf16f58a7222a2f"></a>
@@ -12585,8 +12841,8 @@ document\dom\libdom\dom_html_link_element_get_type(input_ele input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_link_element` | — |
-| `charset` | `@dom_string` | — |
+| `ele` | `@dom_html_link_element` | Объект DOM, представляющий HTML-элемент link. † |
+| `charset` | `@dom_string` | Значение, присваиваемое свойству DOM `charset`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -12606,7 +12862,7 @@ document\dom\libdom\dom_html_link_element_set_charset(input_ele input_charset)
 
 Источник: [html_link_element.h:26](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_link_element.h#L26)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_38a255db1e79acb2"></a>
@@ -12639,6 +12895,8 @@ document\dom\libdom\dom_html_link_element_set_disabled(input_ele input_disabled)
 
 Источник: [html_link_element.c:102](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_link_element.c#L102) · [html_link_element.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_link_element.h#L20)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_38a94e49a11de336"></a>
 ## `dom_html_link_element_set_href`
@@ -12647,8 +12905,8 @@ document\dom\libdom\dom_html_link_element_set_disabled(input_ele input_disabled)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_link_element` | — |
-| `href` | `@dom_string` | — |
+| `ele` | `@dom_html_link_element` | Объект DOM, представляющий HTML-элемент link. † |
+| `href` | `@dom_string` | Значение, присваиваемое свойству DOM `href`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -12668,7 +12926,7 @@ document\dom\libdom\dom_html_link_element_set_href(input_ele input_href)
 
 Источник: [html_link_element.h:32](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_link_element.h#L32)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_96ad213cb6e9453a"></a>
@@ -12678,8 +12936,8 @@ document\dom\libdom\dom_html_link_element_set_href(input_ele input_href)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_link_element` | — |
-| `hreflang` | `@dom_string` | — |
+| `ele` | `@dom_html_link_element` | Объект DOM, представляющий HTML-элемент link. † |
+| `hreflang` | `@dom_string` | Значение, присваиваемое свойству DOM `hreflang`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -12699,7 +12957,7 @@ document\dom\libdom\dom_html_link_element_set_hreflang(input_ele input_hreflang)
 
 Источник: [html_link_element.h:38](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_link_element.h#L38)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_f1cd2519116c12fe"></a>
@@ -12709,8 +12967,8 @@ document\dom\libdom\dom_html_link_element_set_hreflang(input_ele input_hreflang)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_link_element` | — |
-| `media` | `@dom_string` | — |
+| `ele` | `@dom_html_link_element` | Объект DOM, представляющий HTML-элемент link. † |
+| `media` | `@dom_string` | Значение, присваиваемое свойству DOM `media`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -12730,7 +12988,7 @@ document\dom\libdom\dom_html_link_element_set_media(input_ele input_media)
 
 Источник: [html_link_element.h:44](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_link_element.h#L44)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_9eb0e54bab615c21"></a>
@@ -12740,8 +12998,8 @@ document\dom\libdom\dom_html_link_element_set_media(input_ele input_media)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_link_element` | — |
-| `rel` | `@dom_string` | — |
+| `ele` | `@dom_html_link_element` | Объект DOM, представляющий HTML-элемент link. † |
+| `rel` | `@dom_string` | Значение, присваиваемое свойству DOM `rel`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -12761,7 +13019,7 @@ document\dom\libdom\dom_html_link_element_set_rel(input_ele input_rel)
 
 Источник: [html_link_element.h:50](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_link_element.h#L50)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_a32e0766f7960cad"></a>
@@ -12771,8 +13029,8 @@ document\dom\libdom\dom_html_link_element_set_rel(input_ele input_rel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_link_element` | — |
-| `rev` | `@dom_string` | — |
+| `ele` | `@dom_html_link_element` | Объект DOM, представляющий HTML-элемент link. † |
+| `rev` | `@dom_string` | Значение, присваиваемое свойству DOM `rev`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -12792,7 +13050,7 @@ document\dom\libdom\dom_html_link_element_set_rev(input_ele input_rev)
 
 Источник: [html_link_element.h:56](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_link_element.h#L56)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_23b282b9bf008455"></a>
@@ -12802,8 +13060,8 @@ document\dom\libdom\dom_html_link_element_set_rev(input_ele input_rev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_link_element` | — |
-| `target` | `@dom_string` | — |
+| `ele` | `@dom_html_link_element` | Объект DOM, представляющий HTML-элемент link. † |
+| `target` | `@dom_string` | Значение, присваиваемое свойству DOM `target`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -12823,7 +13081,7 @@ document\dom\libdom\dom_html_link_element_set_target(input_ele input_target)
 
 Источник: [html_link_element.h:62](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_link_element.h#L62)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_244a6647ebe9ec62"></a>
@@ -12833,8 +13091,8 @@ document\dom\libdom\dom_html_link_element_set_target(input_ele input_target)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_link_element` | — |
-| `type` | `@dom_string` | — |
+| `ele` | `@dom_html_link_element` | Объект DOM, представляющий HTML-элемент link. † |
+| `type` | `@dom_string` | Значение, присваиваемое свойству DOM `type`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -12854,7 +13112,7 @@ document\dom\libdom\dom_html_link_element_set_type(input_ele input_type)
 
 Источник: [html_link_element.h:68](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_link_element.h#L68)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_d0798b1968b3f98f"></a>
@@ -12887,6 +13145,8 @@ document\dom\libdom\dom_html_map_element_get_areas(input_ele input_areas)
 
 Источник: [html_map_element.c:205](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_map_element.c#L205) · [html_map_element.h:25](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_map_element.h#L25)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_6af88a98190ca9c8"></a>
 ## `dom_html_map_element_get_name`
@@ -12895,8 +13155,8 @@ document\dom\libdom\dom_html_map_element_get_areas(input_ele input_areas)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_map_element` | — |
-| `name` | `@@dom_string` | — |
+| `ele` | `@dom_html_map_element` | Объект DOM, представляющий HTML-элемент map. † |
+| `name` | `@@dom_string` | Значение свойства DOM `name`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -12916,7 +13176,7 @@ document\dom\libdom\dom_html_map_element_get_name(input_ele input_name)
 
 Источник: [html_map_element.h:19](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_map_element.h#L19)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_cea96c66c5894016"></a>
@@ -12926,8 +13186,8 @@ document\dom\libdom\dom_html_map_element_get_name(input_ele input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_map_element` | — |
-| `name` | `@dom_string` | — |
+| `ele` | `@dom_html_map_element` | Объект DOM, представляющий HTML-элемент map. † |
+| `name` | `@dom_string` | Значение, присваиваемое свойству DOM `name`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -12947,7 +13207,7 @@ document\dom\libdom\dom_html_map_element_set_name(input_ele input_name)
 
 Источник: [html_map_element.h:22](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_map_element.h#L22)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_31025f73f526ada3"></a>
@@ -12980,6 +13240,8 @@ document\dom\libdom\dom_html_menu_element_get_compact(input_ele input_compact)
 
 Источник: [html_menu_element.c:87](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_menu_element.c#L87) · [html_menu_element.h:17](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_menu_element.h#L17)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_6b3e802bbe7b39a0"></a>
 ## `dom_html_menu_element_set_compact`
@@ -13011,6 +13273,8 @@ document\dom\libdom\dom_html_menu_element_set_compact(input_ele input_compact)
 
 Источник: [html_menu_element.c:101](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_menu_element.c#L101) · [html_menu_element.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_menu_element.h#L20)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_5af734f40497c23d"></a>
 ## `dom_html_meta_element_get_content`
@@ -13019,8 +13283,8 @@ document\dom\libdom\dom_html_menu_element_set_compact(input_ele input_compact)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_meta_element` | — |
-| `content` | `@@dom_string` | — |
+| `ele` | `@dom_html_meta_element` | Объект DOM, представляющий HTML-элемент meta. † |
+| `content` | `@@dom_string` | Значение свойства DOM `content`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -13040,7 +13304,7 @@ document\dom\libdom\dom_html_meta_element_get_content(input_ele input_content)
 
 Источник: [html_meta_element.h:15](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_meta_element.h#L15)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_004bc4421db0f779"></a>
@@ -13050,8 +13314,8 @@ document\dom\libdom\dom_html_meta_element_get_content(input_ele input_content)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_meta_element` | — |
-| `http_equiv` | `@@dom_string` | — |
+| `ele` | `@dom_html_meta_element` | Объект DOM, представляющий HTML-элемент meta. † |
+| `http_equiv` | `@@dom_string` | Значение свойства DOM `http_equiv`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -13071,7 +13335,7 @@ document\dom\libdom\dom_html_meta_element_get_http_equiv(input_ele input_http_eq
 
 Источник: [html_meta_element.h:21](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_meta_element.h#L21)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_7cbdca6dab67646a"></a>
@@ -13081,8 +13345,8 @@ document\dom\libdom\dom_html_meta_element_get_http_equiv(input_ele input_http_eq
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_meta_element` | — |
-| `name` | `@@dom_string` | — |
+| `ele` | `@dom_html_meta_element` | Объект DOM, представляющий HTML-элемент meta. † |
+| `name` | `@@dom_string` | Значение свойства DOM `name`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -13102,7 +13366,7 @@ document\dom\libdom\dom_html_meta_element_get_name(input_ele input_name)
 
 Источник: [html_meta_element.h:27](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_meta_element.h#L27)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_eb3171381a113d44"></a>
@@ -13112,8 +13376,8 @@ document\dom\libdom\dom_html_meta_element_get_name(input_ele input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_meta_element` | — |
-| `scheme` | `@@dom_string` | — |
+| `ele` | `@dom_html_meta_element` | Объект DOM, представляющий HTML-элемент meta. † |
+| `scheme` | `@@dom_string` | Значение свойства DOM `scheme`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -13133,7 +13397,7 @@ document\dom\libdom\dom_html_meta_element_get_scheme(input_ele input_scheme)
 
 Источник: [html_meta_element.h:33](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_meta_element.h#L33)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_c119d16d02f9cb56"></a>
@@ -13143,8 +13407,8 @@ document\dom\libdom\dom_html_meta_element_get_scheme(input_ele input_scheme)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_meta_element` | — |
-| `content` | `@dom_string` | — |
+| `ele` | `@dom_html_meta_element` | Объект DOM, представляющий HTML-элемент meta. † |
+| `content` | `@dom_string` | Значение, присваиваемое свойству DOM `content`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -13164,7 +13428,7 @@ document\dom\libdom\dom_html_meta_element_set_content(input_ele input_content)
 
 Источник: [html_meta_element.h:18](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_meta_element.h#L18)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_64cab9d07cabad98"></a>
@@ -13174,8 +13438,8 @@ document\dom\libdom\dom_html_meta_element_set_content(input_ele input_content)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_meta_element` | — |
-| `http_equiv` | `@dom_string` | — |
+| `ele` | `@dom_html_meta_element` | Объект DOM, представляющий HTML-элемент meta. † |
+| `http_equiv` | `@dom_string` | Значение, присваиваемое свойству DOM `http_equiv`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -13195,7 +13459,7 @@ document\dom\libdom\dom_html_meta_element_set_http_equiv(input_ele input_http_eq
 
 Источник: [html_meta_element.h:24](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_meta_element.h#L24)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_25f46a2611f526b8"></a>
@@ -13205,8 +13469,8 @@ document\dom\libdom\dom_html_meta_element_set_http_equiv(input_ele input_http_eq
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_meta_element` | — |
-| `name` | `@dom_string` | — |
+| `ele` | `@dom_html_meta_element` | Объект DOM, представляющий HTML-элемент meta. † |
+| `name` | `@dom_string` | Значение, присваиваемое свойству DOM `name`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -13226,7 +13490,7 @@ document\dom\libdom\dom_html_meta_element_set_name(input_ele input_name)
 
 Источник: [html_meta_element.h:30](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_meta_element.h#L30)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_6f8d1c4c5877f752"></a>
@@ -13236,8 +13500,8 @@ document\dom\libdom\dom_html_meta_element_set_name(input_ele input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_meta_element` | — |
-| `scheme` | `@dom_string` | — |
+| `ele` | `@dom_html_meta_element` | Объект DOM, представляющий HTML-элемент meta. † |
+| `scheme` | `@dom_string` | Значение, присваиваемое свойству DOM `scheme`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -13257,7 +13521,7 @@ document\dom\libdom\dom_html_meta_element_set_scheme(input_ele input_scheme)
 
 Источник: [html_meta_element.h:36](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_meta_element.h#L36)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_83bb31acadd4ec2f"></a>
@@ -13267,8 +13531,8 @@ document\dom\libdom\dom_html_meta_element_set_scheme(input_ele input_scheme)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_mod_element` | — |
-| `cite` | `@@dom_string` | — |
+| `ele` | `@dom_html_mod_element` | Объект DOM, представляющий HTML-элемент ins/del. † |
+| `cite` | `@@dom_string` | Значение свойства DOM `cite`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -13288,7 +13552,7 @@ document\dom\libdom\dom_html_mod_element_get_cite(input_ele input_cite)
 
 Источник: [html_mod_element.h:17](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_mod_element.h#L17)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e19d3891d29e9588"></a>
@@ -13298,8 +13562,8 @@ document\dom\libdom\dom_html_mod_element_get_cite(input_ele input_cite)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_mod_element` | — |
-| `date_time` | `@@dom_string` | — |
+| `ele` | `@dom_html_mod_element` | Объект DOM, представляющий HTML-элемент ins/del. † |
+| `date_time` | `@@dom_string` | Значение свойства DOM `date_time`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -13319,7 +13583,7 @@ document\dom\libdom\dom_html_mod_element_get_date_time(input_ele input_date_time
 
 Источник: [html_mod_element.h:23](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_mod_element.h#L23)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_b25532eca33301d4"></a>
@@ -13329,8 +13593,8 @@ document\dom\libdom\dom_html_mod_element_get_date_time(input_ele input_date_time
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_mod_element` | — |
-| `cite` | `@dom_string` | — |
+| `ele` | `@dom_html_mod_element` | Объект DOM, представляющий HTML-элемент ins/del. † |
+| `cite` | `@dom_string` | Значение, присваиваемое свойству DOM `cite`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -13350,7 +13614,7 @@ document\dom\libdom\dom_html_mod_element_set_cite(input_ele input_cite)
 
 Источник: [html_mod_element.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_mod_element.h#L20)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_c34e5c5b5f949d95"></a>
@@ -13360,8 +13624,8 @@ document\dom\libdom\dom_html_mod_element_set_cite(input_ele input_cite)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_mod_element` | — |
-| `date_time` | `@dom_string` | — |
+| `ele` | `@dom_html_mod_element` | Объект DOM, представляющий HTML-элемент ins/del. † |
+| `date_time` | `@dom_string` | Значение, присваиваемое свойству DOM `date_time`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -13381,7 +13645,7 @@ document\dom\libdom\dom_html_mod_element_set_date_time(input_ele input_date_time
 
 Источник: [html_mod_element.h:26](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_mod_element.h#L26)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_a2842094c11291b9"></a>
@@ -13391,8 +13655,8 @@ document\dom\libdom\dom_html_mod_element_set_date_time(input_ele input_date_time
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `align` | `@@dom_string` | — |
+| `object` | `@dom_html_object_element` | Объект DOM, представляющий HTML-элемент object. † |
+| `align` | `@@dom_string` | Значение свойства DOM `align`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -13412,7 +13676,7 @@ document\dom\libdom\dom_html_object_element_get_align(input_object input_align)
 
 Источник: [html_object_element.h:30](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L30)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_object_element_get_align](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L30)
 
 
 <a id="method-capi_13be4bffc367081e"></a>
@@ -13422,8 +13686,8 @@ document\dom\libdom\dom_html_object_element_get_align(input_object input_align)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `archive` | `@@dom_string` | — |
+| `object` | `@dom_html_object_element` | Объект DOM, представляющий HTML-элемент object. † |
+| `archive` | `@@dom_string` | Значение свойства DOM `archive`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -13443,7 +13707,7 @@ document\dom\libdom\dom_html_object_element_get_archive(input_object input_archi
 
 Источник: [html_object_element.h:36](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L36)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_object_element_get_archive](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L36)
 
 
 <a id="method-capi_398c693a057404de"></a>
@@ -13453,8 +13717,8 @@ document\dom\libdom\dom_html_object_element_get_archive(input_object input_archi
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `border` | `@@dom_string` | — |
+| `object` | `@dom_html_object_element` | Объект DOM, представляющий HTML-элемент object. † |
+| `border` | `@@dom_string` | Значение свойства DOM `border`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -13474,7 +13738,7 @@ document\dom\libdom\dom_html_object_element_get_border(input_object input_border
 
 Источник: [html_object_element.h:42](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L42)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_object_element_get_border](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L42)
 
 
 <a id="method-capi_55ede9614fdf5094"></a>
@@ -13484,8 +13748,8 @@ document\dom\libdom\dom_html_object_element_get_border(input_object input_border
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `code` | `@@dom_string` | — |
+| `object` | `@dom_html_object_element` | Объект DOM, представляющий HTML-элемент object. † |
+| `code` | `@@dom_string` | Значение свойства DOM `code`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -13505,7 +13769,7 @@ document\dom\libdom\dom_html_object_element_get_code(input_object input_code)
 
 Источник: [html_object_element.h:24](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L24)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_object_element_get_code](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L24)
 
 
 <a id="method-capi_16950719823a6fa2"></a>
@@ -13515,8 +13779,8 @@ document\dom\libdom\dom_html_object_element_get_code(input_object input_code)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `code_base` | `@@dom_string` | — |
+| `object` | `@dom_html_object_element` | Объект DOM, представляющий HTML-элемент object. † |
+| `code_base` | `@@dom_string` | Значение свойства DOM `code_base`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -13536,7 +13800,7 @@ document\dom\libdom\dom_html_object_element_get_code_base(input_object input_cod
 
 Источник: [html_object_element.h:48](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L48)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_object_element_get_code_base](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L48)
 
 
 <a id="method-capi_17f4bd675617e476"></a>
@@ -13546,8 +13810,8 @@ document\dom\libdom\dom_html_object_element_get_code_base(input_object input_cod
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `code_type` | `@@dom_string` | — |
+| `object` | `@dom_html_object_element` | Объект DOM, представляющий HTML-элемент object. † |
+| `code_type` | `@@dom_string` | Значение свойства DOM `code_type`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -13567,7 +13831,7 @@ document\dom\libdom\dom_html_object_element_get_code_type(input_object input_cod
 
 Источник: [html_object_element.h:54](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L54)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_object_element_get_code_type](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L54)
 
 
 <a id="method-capi_2be378bc177468d9"></a>
@@ -13577,7 +13841,7 @@ document\dom\libdom\dom_html_object_element_get_code_type(input_object input_cod
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
+| `object` | `@dom_html_object_element` | Объект DOM, представляющий HTML-элемент object. † |
 | `content_document` | `@@dom_document` | Объект документа DOM: узел документа и общие для документа URI, списки узлов и состояние событий. |
 
 **Тип результата LMX:** `dom_exception`.
@@ -13598,6 +13862,8 @@ document\dom\libdom\dom_html_object_element_get_content_document(input_object in
 
 Источник: [html_object_element.h:126](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L126) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_object_element_get_content_document](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L126)
+
 
 <a id="method-capi_0407533a87107d31"></a>
 ## `dom_html_object_element_get_data`
@@ -13606,8 +13872,8 @@ document\dom\libdom\dom_html_object_element_get_content_document(input_object in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `data` | `@@dom_string` | — |
+| `object` | `@dom_html_object_element` | Объект DOM, представляющий HTML-элемент object. † |
+| `data` | `@@dom_string` | Значение свойства DOM `data`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -13627,7 +13893,7 @@ document\dom\libdom\dom_html_object_element_get_data(input_object input_data)
 
 Источник: [html_object_element.h:60](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L60)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_object_element_get_data](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L60)
 
 
 <a id="method-capi_c5c8ddff79c1b447"></a>
@@ -13637,8 +13903,8 @@ document\dom\libdom\dom_html_object_element_get_data(input_object input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_object_element` | — |
-| `declare` | `@native_bool` | — |
+| `ele` | `@dom_html_object_element` | Объект DOM, представляющий HTML-элемент object. † |
+| `declare` | `@native_bool` | Значение свойства DOM `declare`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -13658,7 +13924,7 @@ document\dom\libdom\dom_html_object_element_get_declare(input_ele input_declare)
 
 Источник: [html_object_element.h:66](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L66)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_object_element_get_declare](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L66)
 
 
 <a id="method-capi_63617727dbe9cafd"></a>
@@ -13668,8 +13934,8 @@ document\dom\libdom\dom_html_object_element_get_declare(input_ele input_declare)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_object_element` | — |
-| `form` | `@@dom_html_form_element` | — |
+| `ele` | `@dom_html_object_element` | Объект DOM, представляющий HTML-элемент object. † |
+| `form` | `@@dom_html_form_element` | Значение свойства DOM `form`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -13689,7 +13955,7 @@ document\dom\libdom\dom_html_object_element_get_form(input_ele input_form)
 
 Источник: [html_object_element.h:21](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L21)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_object_element_get_form](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L21)
 
 
 <a id="method-capi_3a60761464e4e066"></a>
@@ -13699,8 +13965,8 @@ document\dom\libdom\dom_html_object_element_get_form(input_ele input_form)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `height` | `@@dom_string` | — |
+| `object` | `@dom_html_object_element` | Объект DOM, представляющий HTML-элемент object. † |
+| `height` | `@@dom_string` | Значение свойства DOM `height`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -13720,7 +13986,7 @@ document\dom\libdom\dom_html_object_element_get_height(input_object input_height
 
 Источник: [html_object_element.h:72](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L72)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_object_element_get_height](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L72)
 
 
 <a id="method-capi_cfe511fbca34bd21"></a>
@@ -13730,8 +13996,8 @@ document\dom\libdom\dom_html_object_element_get_height(input_object input_height
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `hspace` | `@int32_t` | — |
+| `object` | `@dom_html_object_element` | Объект DOM, представляющий HTML-элемент object. † |
+| `hspace` | `@int32_t` | Значение свойства DOM `hspace`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -13751,7 +14017,7 @@ document\dom\libdom\dom_html_object_element_get_hspace(input_object input_hspace
 
 Источник: [html_object_element.h:108](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L108)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_object_element_get_hspace](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L108)
 
 
 <a id="method-capi_f512721edaa8532e"></a>
@@ -13761,8 +14027,8 @@ document\dom\libdom\dom_html_object_element_get_hspace(input_object input_hspace
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `name` | `@@dom_string` | — |
+| `object` | `@dom_html_object_element` | Объект DOM, представляющий HTML-элемент object. † |
+| `name` | `@@dom_string` | Значение свойства DOM `name`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -13782,7 +14048,7 @@ document\dom\libdom\dom_html_object_element_get_name(input_object input_name)
 
 Источник: [html_object_element.h:78](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L78)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_object_element_get_name](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L78)
 
 
 <a id="method-capi_5c2c26b4e5336b81"></a>
@@ -13792,8 +14058,8 @@ document\dom\libdom\dom_html_object_element_get_name(input_object input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `standby` | `@@dom_string` | — |
+| `object` | `@dom_html_object_element` | Объект DOM, представляющий HTML-элемент object. † |
+| `standby` | `@@dom_string` | Значение свойства DOM `standby`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -13813,7 +14079,7 @@ document\dom\libdom\dom_html_object_element_get_standby(input_object input_stand
 
 Источник: [html_object_element.h:84](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L84)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_object_element_get_standby](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L84)
 
 
 <a id="method-capi_d49732ad2012a1c5"></a>
@@ -13823,8 +14089,8 @@ document\dom\libdom\dom_html_object_element_get_standby(input_object input_stand
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `tab_index` | `@int32_t` | — |
+| `object` | `@dom_html_object_element` | Объект DOM, представляющий HTML-элемент object. † |
+| `tab_index` | `@int32_t` | Значение свойства DOM `tab_index`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -13844,7 +14110,7 @@ document\dom\libdom\dom_html_object_element_get_tab_index(input_object input_tab
 
 Источник: [html_object_element.h:114](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L114)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_object_element_get_tab_index](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L114)
 
 
 <a id="method-capi_259e17b97aa8432f"></a>
@@ -13854,8 +14120,8 @@ document\dom\libdom\dom_html_object_element_get_tab_index(input_object input_tab
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `type` | `@@dom_string` | — |
+| `object` | `@dom_html_object_element` | Объект DOM, представляющий HTML-элемент object. † |
+| `type` | `@@dom_string` | Значение свойства DOM `type`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -13875,7 +14141,7 @@ document\dom\libdom\dom_html_object_element_get_type(input_object input_type)
 
 Источник: [html_object_element.h:90](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L90)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_object_element_get_type](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L90)
 
 
 <a id="method-capi_fd53723288836a62"></a>
@@ -13885,8 +14151,8 @@ document\dom\libdom\dom_html_object_element_get_type(input_object input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `use_map` | `@@dom_string` | — |
+| `object` | `@dom_html_object_element` | Объект DOM, представляющий HTML-элемент object. † |
+| `use_map` | `@@dom_string` | Значение свойства DOM `use_map`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -13906,7 +14172,7 @@ document\dom\libdom\dom_html_object_element_get_use_map(input_object input_use_m
 
 Источник: [html_object_element.h:96](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L96)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_object_element_get_use_map](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L96)
 
 
 <a id="method-capi_545d02f402d0fe8f"></a>
@@ -13916,8 +14182,8 @@ document\dom\libdom\dom_html_object_element_get_use_map(input_object input_use_m
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `vspace` | `@int32_t` | — |
+| `object` | `@dom_html_object_element` | Объект DOM, представляющий HTML-элемент object. † |
+| `vspace` | `@int32_t` | Значение свойства DOM `vspace`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -13937,7 +14203,7 @@ document\dom\libdom\dom_html_object_element_get_vspace(input_object input_vspace
 
 Источник: [html_object_element.h:120](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L120)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_object_element_get_vspace](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L120)
 
 
 <a id="method-capi_320991ecd1590978"></a>
@@ -13947,8 +14213,8 @@ document\dom\libdom\dom_html_object_element_get_vspace(input_object input_vspace
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `width` | `@@dom_string` | — |
+| `object` | `@dom_html_object_element` | Объект DOM, представляющий HTML-элемент object. † |
+| `width` | `@@dom_string` | Значение свойства DOM `width`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -13968,7 +14234,7 @@ document\dom\libdom\dom_html_object_element_get_width(input_object input_width)
 
 Источник: [html_object_element.h:102](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L102)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_object_element_get_width](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L102)
 
 
 <a id="method-capi_da5db566effda1d8"></a>
@@ -13978,8 +14244,8 @@ document\dom\libdom\dom_html_object_element_get_width(input_object input_width)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `align` | `@dom_string` | — |
+| `object` | `@dom_html_object_element` | Объект DOM, представляющий HTML-элемент object. † |
+| `align` | `@dom_string` | Значение, присваиваемое свойству DOM `align`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -13999,7 +14265,7 @@ document\dom\libdom\dom_html_object_element_set_align(input_object input_align)
 
 Источник: [html_object_element.h:33](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L33)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_object_element_set_align](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L33)
 
 
 <a id="method-capi_f4fb71d98ea3ce46"></a>
@@ -14009,8 +14275,8 @@ document\dom\libdom\dom_html_object_element_set_align(input_object input_align)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `archive` | `@dom_string` | — |
+| `object` | `@dom_html_object_element` | Объект DOM, представляющий HTML-элемент object. † |
+| `archive` | `@dom_string` | Значение, присваиваемое свойству DOM `archive`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -14030,7 +14296,7 @@ document\dom\libdom\dom_html_object_element_set_archive(input_object input_archi
 
 Источник: [html_object_element.h:39](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L39)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_object_element_set_archive](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L39)
 
 
 <a id="method-capi_92469c796b6ff96d"></a>
@@ -14040,8 +14306,8 @@ document\dom\libdom\dom_html_object_element_set_archive(input_object input_archi
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `border` | `@dom_string` | — |
+| `object` | `@dom_html_object_element` | Объект DOM, представляющий HTML-элемент object. † |
+| `border` | `@dom_string` | Значение, присваиваемое свойству DOM `border`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -14061,7 +14327,7 @@ document\dom\libdom\dom_html_object_element_set_border(input_object input_border
 
 Источник: [html_object_element.h:45](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L45)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_object_element_set_border](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L45)
 
 
 <a id="method-capi_a7215c826d99e40b"></a>
@@ -14071,8 +14337,8 @@ document\dom\libdom\dom_html_object_element_set_border(input_object input_border
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `code` | `@dom_string` | — |
+| `object` | `@dom_html_object_element` | Объект DOM, представляющий HTML-элемент object. † |
+| `code` | `@dom_string` | Значение, присваиваемое свойству DOM `code`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -14092,7 +14358,7 @@ document\dom\libdom\dom_html_object_element_set_code(input_object input_code)
 
 Источник: [html_object_element.h:27](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L27)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_object_element_set_code](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L27)
 
 
 <a id="method-capi_47f2b12cf3e0f2c4"></a>
@@ -14102,8 +14368,8 @@ document\dom\libdom\dom_html_object_element_set_code(input_object input_code)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `code_base` | `@dom_string` | — |
+| `object` | `@dom_html_object_element` | Объект DOM, представляющий HTML-элемент object. † |
+| `code_base` | `@dom_string` | Значение, присваиваемое свойству DOM `code_base`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -14123,7 +14389,7 @@ document\dom\libdom\dom_html_object_element_set_code_base(input_object input_cod
 
 Источник: [html_object_element.h:51](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L51)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_object_element_set_code_base](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L51)
 
 
 <a id="method-capi_8254ee7065b1c4ce"></a>
@@ -14133,8 +14399,8 @@ document\dom\libdom\dom_html_object_element_set_code_base(input_object input_cod
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `code_type` | `@dom_string` | — |
+| `object` | `@dom_html_object_element` | Объект DOM, представляющий HTML-элемент object. † |
+| `code_type` | `@dom_string` | Значение, присваиваемое свойству DOM `code_type`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -14154,7 +14420,7 @@ document\dom\libdom\dom_html_object_element_set_code_type(input_object input_cod
 
 Источник: [html_object_element.h:57](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L57)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_object_element_set_code_type](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L57)
 
 
 <a id="method-capi_e40494dda87b8690"></a>
@@ -14164,8 +14430,8 @@ document\dom\libdom\dom_html_object_element_set_code_type(input_object input_cod
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `data` | `@dom_string` | — |
+| `object` | `@dom_html_object_element` | Объект DOM, представляющий HTML-элемент object. † |
+| `data` | `@dom_string` | Значение, присваиваемое свойству DOM `data`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -14185,7 +14451,7 @@ document\dom\libdom\dom_html_object_element_set_data(input_object input_data)
 
 Источник: [html_object_element.h:63](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L63)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_object_element_set_data](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L63)
 
 
 <a id="method-capi_977989ab3a244f45"></a>
@@ -14195,8 +14461,8 @@ document\dom\libdom\dom_html_object_element_set_data(input_object input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_object_element` | — |
-| `declare` | `native_bool` | — |
+| `ele` | `@dom_html_object_element` | Объект DOM, представляющий HTML-элемент object. † |
+| `declare` | `native_bool` | Значение, присваиваемое свойству DOM `declare`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -14216,7 +14482,7 @@ document\dom\libdom\dom_html_object_element_set_declare(input_ele input_declare)
 
 Источник: [html_object_element.h:69](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L69)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_object_element_set_declare](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L69)
 
 
 <a id="method-capi_d66c1efe398f7950"></a>
@@ -14226,8 +14492,8 @@ document\dom\libdom\dom_html_object_element_set_declare(input_ele input_declare)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `height` | `@dom_string` | — |
+| `object` | `@dom_html_object_element` | Объект DOM, представляющий HTML-элемент object. † |
+| `height` | `@dom_string` | Значение, присваиваемое свойству DOM `height`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -14247,7 +14513,7 @@ document\dom\libdom\dom_html_object_element_set_height(input_object input_height
 
 Источник: [html_object_element.h:75](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L75)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_object_element_set_height](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L75)
 
 
 <a id="method-capi_6d43ed3cfdb9b044"></a>
@@ -14257,8 +14523,8 @@ document\dom\libdom\dom_html_object_element_set_height(input_object input_height
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `hspace` | `uint32_t` | — |
+| `object` | `@dom_html_object_element` | Объект DOM, представляющий HTML-элемент object. † |
+| `hspace` | `uint32_t` | Значение, присваиваемое свойству DOM `hspace`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -14278,7 +14544,7 @@ document\dom\libdom\dom_html_object_element_set_hspace(input_object input_hspace
 
 Источник: [html_object_element.h:111](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L111)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_object_element_set_hspace](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L111)
 
 
 <a id="method-capi_ff4b325b906e02b8"></a>
@@ -14288,8 +14554,8 @@ document\dom\libdom\dom_html_object_element_set_hspace(input_object input_hspace
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `name` | `@dom_string` | — |
+| `object` | `@dom_html_object_element` | Объект DOM, представляющий HTML-элемент object. † |
+| `name` | `@dom_string` | Значение, присваиваемое свойству DOM `name`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -14309,7 +14575,7 @@ document\dom\libdom\dom_html_object_element_set_name(input_object input_name)
 
 Источник: [html_object_element.h:81](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L81)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_object_element_set_name](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L81)
 
 
 <a id="method-capi_0f72ad3ccabdab38"></a>
@@ -14319,8 +14585,8 @@ document\dom\libdom\dom_html_object_element_set_name(input_object input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `standby` | `@dom_string` | — |
+| `object` | `@dom_html_object_element` | Объект DOM, представляющий HTML-элемент object. † |
+| `standby` | `@dom_string` | Значение, присваиваемое свойству DOM `standby`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -14340,7 +14606,7 @@ document\dom\libdom\dom_html_object_element_set_standby(input_object input_stand
 
 Источник: [html_object_element.h:87](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L87)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_object_element_set_standby](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L87)
 
 
 <a id="method-capi_46c8aed4972cfabc"></a>
@@ -14350,8 +14616,8 @@ document\dom\libdom\dom_html_object_element_set_standby(input_object input_stand
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `tab_index` | `uint32_t` | — |
+| `object` | `@dom_html_object_element` | Объект DOM, представляющий HTML-элемент object. † |
+| `tab_index` | `uint32_t` | Значение, присваиваемое свойству DOM `tab_index`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -14371,7 +14637,7 @@ document\dom\libdom\dom_html_object_element_set_tab_index(input_object input_tab
 
 Источник: [html_object_element.h:117](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L117)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_object_element_set_tab_index](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L117)
 
 
 <a id="method-capi_130cc9f7adec57be"></a>
@@ -14381,8 +14647,8 @@ document\dom\libdom\dom_html_object_element_set_tab_index(input_object input_tab
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `type` | `@dom_string` | — |
+| `object` | `@dom_html_object_element` | Объект DOM, представляющий HTML-элемент object. † |
+| `type` | `@dom_string` | Значение, присваиваемое свойству DOM `type`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -14402,7 +14668,7 @@ document\dom\libdom\dom_html_object_element_set_type(input_object input_type)
 
 Источник: [html_object_element.h:93](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L93)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_object_element_set_type](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L93)
 
 
 <a id="method-capi_6cdd4867e13fad46"></a>
@@ -14412,8 +14678,8 @@ document\dom\libdom\dom_html_object_element_set_type(input_object input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `use_map` | `@dom_string` | — |
+| `object` | `@dom_html_object_element` | Объект DOM, представляющий HTML-элемент object. † |
+| `use_map` | `@dom_string` | Значение, присваиваемое свойству DOM `use_map`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -14433,7 +14699,7 @@ document\dom\libdom\dom_html_object_element_set_use_map(input_object input_use_m
 
 Источник: [html_object_element.h:99](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L99)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_object_element_set_use_map](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L99)
 
 
 <a id="method-capi_e894325f432c4106"></a>
@@ -14443,8 +14709,8 @@ document\dom\libdom\dom_html_object_element_set_use_map(input_object input_use_m
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `vspace` | `uint32_t` | — |
+| `object` | `@dom_html_object_element` | Объект DOM, представляющий HTML-элемент object. † |
+| `vspace` | `uint32_t` | Значение, присваиваемое свойству DOM `vspace`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -14464,7 +14730,7 @@ document\dom\libdom\dom_html_object_element_set_vspace(input_object input_vspace
 
 Источник: [html_object_element.h:123](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L123)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_object_element_set_vspace](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L123)
 
 
 <a id="method-capi_083c827596cc8a08"></a>
@@ -14474,8 +14740,8 @@ document\dom\libdom\dom_html_object_element_set_vspace(input_object input_vspace
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@dom_html_object_element` | — |
-| `width` | `@dom_string` | — |
+| `object` | `@dom_html_object_element` | Объект DOM, представляющий HTML-элемент object. † |
+| `width` | `@dom_string` | Значение, присваиваемое свойству DOM `width`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -14495,7 +14761,7 @@ document\dom\libdom\dom_html_object_element_set_width(input_object input_width)
 
 Источник: [html_object_element.h:105](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L105)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_html_object_element_set_width](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_object_element.h#L105)
 
 
 <a id="method-capi_627845216757a3d8"></a>
@@ -14506,7 +14772,7 @@ document\dom\libdom\dom_html_object_element_set_width(input_object input_width)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ele` | `@dom_html_olist_element` | object dom_html_olist_element |
-| `compact` | `@native_bool` | — |
+| `compact` | `@native_bool` | Значение свойства DOM `compact`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -14528,6 +14794,8 @@ document\dom\libdom\dom_html_olist_element_get_compact(input_ele input_compact)
 
 Источник: [html_olist_element.c:87](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_olist_element.c#L87) · [html_olist_element.h:18](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_olist_element.h#L18)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_23a36ed829811be4"></a>
 ## `dom_html_olist_element_get_start`
@@ -14537,7 +14805,7 @@ document\dom\libdom\dom_html_olist_element_get_compact(input_ele input_compact)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ele` | `@dom_html_olist_element` | object dom_html_olist_element |
-| `start` | `@dom_long` | — |
+| `start` | `@dom_long` | Значение свойства DOM `start`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -14559,6 +14827,8 @@ document\dom\libdom\dom_html_olist_element_get_start(input_ele input_start)
 
 Источник: [html_olist_element.c:111](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_olist_element.c#L111) · [html_olist_element.h:24](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_olist_element.h#L24)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_84c97fa240693846"></a>
 ## `dom_html_olist_element_get_type`
@@ -14567,8 +14837,8 @@ document\dom\libdom\dom_html_olist_element_get_start(input_ele input_start)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_olist_element` | — |
-| `type` | `@@dom_string` | — |
+| `ele` | `@dom_html_olist_element` | Объект DOM, представляющий HTML-элемент ol. † |
+| `type` | `@@dom_string` | Значение свойства DOM `type`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -14588,7 +14858,7 @@ document\dom\libdom\dom_html_olist_element_get_type(input_ele input_type)
 
 Источник: [html_olist_element.h:30](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_olist_element.h#L30)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_8608881e7ec0779b"></a>
@@ -14599,7 +14869,7 @@ document\dom\libdom\dom_html_olist_element_get_type(input_ele input_type)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ele` | `@dom_html_olist_element` | object dom_html_olist_element |
-| `compact` | `native_bool` | — |
+| `compact` | `native_bool` | Значение, присваиваемое свойству DOM `compact`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -14621,6 +14891,8 @@ document\dom\libdom\dom_html_olist_element_set_compact(input_ele input_compact)
 
 Источник: [html_olist_element.c:99](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_olist_element.c#L99) · [html_olist_element.h:21](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_olist_element.h#L21)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_8edcbe65c25e0f9e"></a>
 ## `dom_html_olist_element_set_start`
@@ -14630,7 +14902,7 @@ document\dom\libdom\dom_html_olist_element_set_compact(input_ele input_compact)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ele` | `@dom_html_olist_element` | object dom_html_olist_element |
-| `start` | `dom_long` | — |
+| `start` | `dom_long` | Значение, присваиваемое свойству DOM `start`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -14652,6 +14924,8 @@ document\dom\libdom\dom_html_olist_element_set_start(input_ele input_start)
 
 Источник: [html_olist_element.c:123](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_olist_element.c#L123) · [html_olist_element.h:27](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_olist_element.h#L27)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_56028b3332958680"></a>
 ## `dom_html_olist_element_set_type`
@@ -14660,8 +14934,8 @@ document\dom\libdom\dom_html_olist_element_set_start(input_ele input_start)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_olist_element` | — |
-| `type` | `@dom_string` | — |
+| `ele` | `@dom_html_olist_element` | Объект DOM, представляющий HTML-элемент ol. † |
+| `type` | `@dom_string` | Значение, присваиваемое свойству DOM `type`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -14681,7 +14955,7 @@ document\dom\libdom\dom_html_olist_element_set_type(input_ele input_type)
 
 Источник: [html_olist_element.h:33](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_olist_element.h#L33)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_2809e42120f79bc3"></a>
@@ -14714,6 +14988,8 @@ document\dom\libdom\dom_html_opt_group_element_get_disabled(input_opt_group inpu
 
 Источник: [html_opt_group_element.c:90](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_opt_group_element.c#L90) · [html_opt_group_element.h:21](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_opt_group_element.h#L21)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_ddccbd493f1616c9"></a>
 ## `dom_html_opt_group_element_get_form`
@@ -14722,8 +14998,8 @@ document\dom\libdom\dom_html_opt_group_element_get_disabled(input_opt_group inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `opt_group` | `@dom_html_opt_group_element` | — |
-| `form` | `@@dom_html_form_element` | — |
+| `opt_group` | `@dom_html_opt_group_element` | Объект DOM, представляющий HTML-элемент optgroup. † |
+| `form` | `@@dom_html_form_element` | Значение свойства DOM `form`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -14737,7 +15013,7 @@ dom_exception dom_html_opt_group_element_get_form ( dom_html_opt_group_element *
 
 Источник: [html_opt_group_element.h:18](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_opt_group_element.h#L18)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_4d80d1b6826934ae"></a>
@@ -14747,8 +15023,8 @@ dom_exception dom_html_opt_group_element_get_form ( dom_html_opt_group_element *
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `opt_group` | `@dom_html_opt_group_element` | — |
-| `label` | `@@dom_string` | — |
+| `opt_group` | `@dom_html_opt_group_element` | Объект DOM, представляющий HTML-элемент optgroup. † |
+| `label` | `@@dom_string` | Значение свойства DOM `label`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -14768,7 +15044,7 @@ document\dom\libdom\dom_html_opt_group_element_get_label(input_opt_group input_l
 
 Источник: [html_opt_group_element.h:27](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_opt_group_element.h#L27)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_711d37fbaef524e9"></a>
@@ -14801,6 +15077,8 @@ document\dom\libdom\dom_html_opt_group_element_set_disabled(input_opt_group inpu
 
 Источник: [html_opt_group_element.c:104](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_opt_group_element.c#L104) · [html_opt_group_element.h:24](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_opt_group_element.h#L24)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_0900db0ebfb5e66d"></a>
 ## `dom_html_opt_group_element_set_label`
@@ -14809,8 +15087,8 @@ document\dom\libdom\dom_html_opt_group_element_set_disabled(input_opt_group inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `opt_group` | `@dom_html_opt_group_element` | — |
-| `label` | `@dom_string` | — |
+| `opt_group` | `@dom_html_opt_group_element` | Объект DOM, представляющий HTML-элемент optgroup. † |
+| `label` | `@dom_string` | Значение, присваиваемое свойству DOM `label`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -14830,7 +15108,7 @@ document\dom\libdom\dom_html_opt_group_element_set_label(input_opt_group input_l
 
 Источник: [html_opt_group_element.h:30](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_opt_group_element.h#L30)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_6064da74e61ddc54"></a>
@@ -14863,6 +15141,8 @@ document\dom\libdom\dom_html_option_element_get_default_selected(input_option in
 
 Источник: [html_option_element.c:123](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_option_element.c#L123) · [html_option_element.h:21](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_option_element.h#L21)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_953bb1c777e43382"></a>
 ## `dom_html_option_element_get_disabled`
@@ -14894,6 +15174,8 @@ document\dom\libdom\dom_html_option_element_get_disabled(input_option input_disa
 
 Источник: [html_option_element.c:274](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_option_element.c#L274) · [html_option_element.h:33](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_option_element.h#L33)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_28613e4d7584f674"></a>
 ## `dom_html_option_element_get_form`
@@ -14902,8 +15184,8 @@ document\dom\libdom\dom_html_option_element_get_disabled(input_option input_disa
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `option` | `@dom_html_option_element` | — |
-| `form` | `@@dom_html_form_element` | — |
+| `option` | `@dom_html_option_element` | Объект DOM, представляющий HTML-элемент option. † |
+| `form` | `@@dom_html_form_element` | Значение свойства DOM `form`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -14924,6 +15206,8 @@ document\dom\libdom\dom_html_option_element_get_form(input_option input_form)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [html_option_element.c:93](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_option_element.c#L93) · [html_option_element.h:18](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_option_element.h#L18)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_c5a177184d7d8e78"></a>
@@ -14956,6 +15240,8 @@ document\dom\libdom\dom_html_option_element_get_index(input_option input_index)
 
 Источник: [html_option_element.c:248](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_option_element.c#L248) · [html_option_element.h:30](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_option_element.h#L30)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_f37746753c57f07e"></a>
 ## `dom_html_option_element_get_label`
@@ -14986,6 +15272,8 @@ document\dom\libdom\dom_html_option_element_get_label(input_option input_label)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [html_option_element.c:302](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_option_element.c#L302) · [html_option_element.h:39](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_option_element.h#L39)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_6e42eb4232eee980"></a>
@@ -15018,6 +15306,8 @@ document\dom\libdom\dom_html_option_element_get_selected(input_option input_sele
 
 Источник: [html_option_element.c:338](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_option_element.c#L338) · [html_option_element.h:45](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_option_element.h#L45)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_fc27b625ad228843"></a>
 ## `dom_html_option_element_get_text`
@@ -15048,6 +15338,8 @@ document\dom\libdom\dom_html_option_element_get_text(input_option input_text)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [html_option_element.c:234](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_option_element.c#L234) · [html_option_element.h:27](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_option_element.h#L27)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_ebb5b5fc905c9d34"></a>
@@ -15080,6 +15372,8 @@ document\dom\libdom\dom_html_option_element_get_value(input_option input_value)
 
 Источник: [html_option_element.c:366](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_option_element.c#L366) · [html_option_element.h:51](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_option_element.h#L51)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_df040ba60c044e13"></a>
 ## `dom_html_option_element_set_default_selected`
@@ -15110,6 +15404,8 @@ document\dom\libdom\dom_html_option_element_set_default_selected(input_option in
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [html_option_element.c:138](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_option_element.c#L138) · [html_option_element.h:24](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_option_element.h#L24)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_fd1ee1bc775e5e4f"></a>
@@ -15142,6 +15438,8 @@ document\dom\libdom\dom_html_option_element_set_disabled(input_option input_disa
 
 Источник: [html_option_element.c:288](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_option_element.c#L288) · [html_option_element.h:36](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_option_element.h#L36)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_a4eee432c9262df7"></a>
 ## `dom_html_option_element_set_label`
@@ -15172,6 +15470,8 @@ document\dom\libdom\dom_html_option_element_set_label(input_option input_label)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [html_option_element.c:320](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_option_element.c#L320) · [html_option_element.h:42](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_option_element.h#L42)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_19b85361600d53a0"></a>
@@ -15204,6 +15504,8 @@ document\dom\libdom\dom_html_option_element_set_selected(input_option input_sele
 
 Источник: [html_option_element.c:352](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_option_element.c#L352) · [html_option_element.h:48](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_option_element.h#L48)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_3e97334399bfadd4"></a>
 ## `dom_html_option_element_set_value`
@@ -15235,6 +15537,8 @@ document\dom\libdom\dom_html_option_element_set_value(input_option input_value)
 
 Источник: [html_option_element.c:395](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_option_element.c#L395) · [html_option_element.h:54](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_option_element.h#L54)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_b9cd26c0e24f905c"></a>
 ## `dom_html_options_collection_get_length`
@@ -15265,6 +15569,8 @@ document\dom\libdom\dom_html_options_collection_get_length(input_col input_len)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [html_options_collection.c:90](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_options_collection.c#L90) · [html_options_collection.h:18](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_options_collection.h#L18)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_efc58562932d9a07"></a>
@@ -15298,6 +15604,8 @@ document\dom\libdom\dom_html_options_collection_item(input_col input_index input
 
 Источник: [html_options_collection.c:120](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_options_collection.c#L120) · [html_options_collection.h:22](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_options_collection.h#L22)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_01728e8500111ac8"></a>
 ## `dom_html_options_collection_named_item`
@@ -15330,6 +15638,8 @@ document\dom\libdom\dom_html_options_collection_named_item(input_col input_name 
 
 Источник: [html_options_collection.c:134](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_options_collection.c#L134) · [html_options_collection.h:25](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_options_collection.h#L25)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_d182eee94abb5bfe"></a>
 ## `dom_html_options_collection_ref`
@@ -15359,6 +15669,8 @@ document\dom\libdom\dom_html_options_collection_ref(input_col)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [html_options_collection.c:214](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_options_collection.c#L214) · [html_options_collection.h:29](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_options_collection.h#L29)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_f2f4baafd8a6c2be"></a>
@@ -15391,6 +15703,8 @@ document\dom\libdom\dom_html_options_collection_set_length(input_col input_len)
 
 Источник: [html_options_collection.c:103](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_options_collection.c#L103) · [html_options_collection.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_options_collection.h#L20)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_1c8e692e399103c1"></a>
 ## `dom_html_options_collection_unref`
@@ -15421,6 +15735,8 @@ document\dom\libdom\dom_html_options_collection_unref(input_col)
 
 Источник: [html_options_collection.c:227](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_options_collection.c#L227) · [html_options_collection.h:30](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_options_collection.h#L30)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_d331d9a9e74d1387"></a>
 ## `dom_html_paragraph_element_get_align`
@@ -15429,8 +15745,8 @@ document\dom\libdom\dom_html_options_collection_unref(input_col)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_paragraph_element` | — |
-| `align` | `@@dom_string` | — |
+| `element` | `@dom_html_paragraph_element` | Объект DOM, представляющий HTML-элемент p. † |
+| `align` | `@@dom_string` | Значение свойства DOM `align`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -15450,7 +15766,7 @@ document\dom\libdom\dom_html_paragraph_element_get_align(input_element input_ali
 
 Источник: [html_paragraph_element.h:17](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_paragraph_element.h#L17)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_24853993c2922203"></a>
@@ -15460,8 +15776,8 @@ document\dom\libdom\dom_html_paragraph_element_get_align(input_element input_ali
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_paragraph_element` | — |
-| `align` | `@dom_string` | — |
+| `element` | `@dom_html_paragraph_element` | Объект DOM, представляющий HTML-элемент p. † |
+| `align` | `@dom_string` | Значение, присваиваемое свойству DOM `align`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -15481,7 +15797,7 @@ document\dom\libdom\dom_html_paragraph_element_set_align(input_element input_ali
 
 Источник: [html_paragraph_element.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_paragraph_element.h#L20)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_686bb1682e00f2a2"></a>
@@ -15491,8 +15807,8 @@ document\dom\libdom\dom_html_paragraph_element_set_align(input_element input_ali
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_param_element` | — |
-| `name` | `@@dom_string` | — |
+| `element` | `@dom_html_param_element` | Объект DOM, представляющий HTML-элемент param. † |
+| `name` | `@@dom_string` | Значение свойства DOM `name`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -15512,7 +15828,7 @@ document\dom\libdom\dom_html_param_element_get_name(input_element input_name)
 
 Источник: [html_param_element.h:17](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_param_element.h#L17)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_c5e9f4f3c793d490"></a>
@@ -15522,8 +15838,8 @@ document\dom\libdom\dom_html_param_element_get_name(input_element input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_param_element` | — |
-| `type` | `@@dom_string` | — |
+| `element` | `@dom_html_param_element` | Объект DOM, представляющий HTML-элемент param. † |
+| `type` | `@@dom_string` | Значение свойства DOM `type`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -15543,7 +15859,7 @@ document\dom\libdom\dom_html_param_element_get_type(input_element input_type)
 
 Источник: [html_param_element.h:23](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_param_element.h#L23)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_ff15db6b376d8f6f"></a>
@@ -15553,8 +15869,8 @@ document\dom\libdom\dom_html_param_element_get_type(input_element input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_param_element` | — |
-| `value` | `@@dom_string` | — |
+| `ele` | `@dom_html_param_element` | Объект DOM, представляющий HTML-элемент param. † |
+| `value` | `@@dom_string` | Значение свойства DOM `value`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -15574,7 +15890,7 @@ document\dom\libdom\dom_html_param_element_get_value(input_ele input_value)
 
 Источник: [html_param_element.h:29](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_param_element.h#L29)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e7bd58ba8e5fd4af"></a>
@@ -15584,8 +15900,8 @@ document\dom\libdom\dom_html_param_element_get_value(input_ele input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_param_element` | — |
-| `value_type` | `@@dom_string` | — |
+| `ele` | `@dom_html_param_element` | Объект DOM, представляющий HTML-элемент param. † |
+| `value_type` | `@@dom_string` | Значение свойства DOM `value_type`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -15605,7 +15921,7 @@ document\dom\libdom\dom_html_param_element_get_value_type(input_ele input_value_
 
 Источник: [html_param_element.h:35](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_param_element.h#L35)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_1fa0071ee2ee6958"></a>
@@ -15615,8 +15931,8 @@ document\dom\libdom\dom_html_param_element_get_value_type(input_ele input_value_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_param_element` | — |
-| `name` | `@dom_string` | — |
+| `element` | `@dom_html_param_element` | Объект DOM, представляющий HTML-элемент param. † |
+| `name` | `@dom_string` | Значение, присваиваемое свойству DOM `name`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -15636,7 +15952,7 @@ document\dom\libdom\dom_html_param_element_set_name(input_element input_name)
 
 Источник: [html_param_element.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_param_element.h#L20)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e4a15f00f5a709c0"></a>
@@ -15646,8 +15962,8 @@ document\dom\libdom\dom_html_param_element_set_name(input_element input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_param_element` | — |
-| `type` | `@dom_string` | — |
+| `ele` | `@dom_html_param_element` | Объект DOM, представляющий HTML-элемент param. † |
+| `type` | `@dom_string` | Значение, присваиваемое свойству DOM `type`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -15667,7 +15983,7 @@ document\dom\libdom\dom_html_param_element_set_type(input_ele input_type)
 
 Источник: [html_param_element.h:26](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_param_element.h#L26)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_2d0c4450e4a2e349"></a>
@@ -15677,8 +15993,8 @@ document\dom\libdom\dom_html_param_element_set_type(input_ele input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_param_element` | — |
-| `value` | `@dom_string` | — |
+| `ele` | `@dom_html_param_element` | Объект DOM, представляющий HTML-элемент param. † |
+| `value` | `@dom_string` | Значение, присваиваемое свойству DOM `value`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -15698,7 +16014,7 @@ document\dom\libdom\dom_html_param_element_set_value(input_ele input_value)
 
 Источник: [html_param_element.h:32](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_param_element.h#L32)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_248a8758a30142cf"></a>
@@ -15708,8 +16024,8 @@ document\dom\libdom\dom_html_param_element_set_value(input_ele input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_param_element` | — |
-| `value_type` | `@dom_string` | — |
+| `ele` | `@dom_html_param_element` | Объект DOM, представляющий HTML-элемент param. † |
+| `value_type` | `@dom_string` | Значение, присваиваемое свойству DOM `value_type`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -15729,7 +16045,7 @@ document\dom\libdom\dom_html_param_element_set_value_type(input_ele input_value_
 
 Источник: [html_param_element.h:38](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_param_element.h#L38)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_59e9bc499e30e9f1"></a>
@@ -15740,7 +16056,7 @@ document\dom\libdom\dom_html_param_element_set_value_type(input_ele input_value_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `element` | `@dom_html_pre_element` | object dom_html_pre_element |
-| `width` | `@dom_long` | — |
+| `width` | `@dom_long` | Значение свойства DOM `width`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -15762,6 +16078,8 @@ document\dom\libdom\dom_html_pre_element_get_width(input_element input_width)
 
 Источник: [html_pre_element.c:87](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_pre_element.c#L87) · [html_pre_element.h:19](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_pre_element.h#L19)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_8e8e71714324d2a8"></a>
 ## `dom_html_pre_element_set_width`
@@ -15771,7 +16089,7 @@ document\dom\libdom\dom_html_pre_element_get_width(input_element input_width)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `element` | `@dom_html_pre_element` | object dom_html_pre_element |
-| `width` | `dom_long` | — |
+| `width` | `dom_long` | Значение, присваиваемое свойству DOM `width`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -15793,6 +16111,8 @@ document\dom\libdom\dom_html_pre_element_set_width(input_element input_width)
 
 Источник: [html_pre_element.c:99](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_pre_element.c#L99) · [html_pre_element.h:22](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_pre_element.h#L22)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_bf03b70c1c4007fe"></a>
 ## `dom_html_quote_element_get_cite`
@@ -15801,8 +16121,8 @@ document\dom\libdom\dom_html_pre_element_set_width(input_element input_width)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_quote_element` | — |
-| `cite` | `@@dom_string` | — |
+| `element` | `@dom_html_quote_element` | Объект DOM, представляющий HTML-элемент q/blockquote. † |
+| `cite` | `@@dom_string` | Значение свойства DOM `cite`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -15822,7 +16142,7 @@ document\dom\libdom\dom_html_quote_element_get_cite(input_element input_cite)
 
 Источник: [html_quote_element.h:17](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_quote_element.h#L17)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_2e34944334faae38"></a>
@@ -15832,8 +16152,8 @@ document\dom\libdom\dom_html_quote_element_get_cite(input_element input_cite)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_quote_element` | — |
-| `cite` | `@dom_string` | — |
+| `element` | `@dom_html_quote_element` | Объект DOM, представляющий HTML-элемент q/blockquote. † |
+| `cite` | `@dom_string` | Значение, присваиваемое свойству DOM `cite`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -15853,7 +16173,7 @@ document\dom\libdom\dom_html_quote_element_set_cite(input_element input_cite)
 
 Источник: [html_quote_element.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_quote_element.h#L20)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_14d70a3053cc4998"></a>
@@ -15886,6 +16206,8 @@ document\dom\libdom\dom_html_script_element_get_async(input_ele input_async)
 
 Источник: [html_script_element.c:223](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_script_element.c#L223) · [html_script_element.h:39](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_script_element.h#L39)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_140eb60c24f406d1"></a>
 ## `dom_html_script_element_get_charset`
@@ -15894,8 +16216,8 @@ document\dom\libdom\dom_html_script_element_get_async(input_ele input_async)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_script_element` | — |
-| `charset` | `@@dom_string` | — |
+| `ele` | `@dom_html_script_element` | Объект DOM, представляющий HTML-элемент script. † |
+| `charset` | `@@dom_string` | Значение свойства DOM `charset`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -15915,7 +16237,7 @@ document\dom\libdom\dom_html_script_element_get_charset(input_ele input_charset)
 
 Источник: [html_script_element.h:63](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_script_element.h#L63)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_d91acd652e37defc"></a>
@@ -15948,6 +16270,8 @@ document\dom\libdom\dom_html_script_element_get_defer(input_ele input_defer)
 
 Источник: [html_script_element.c:195](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_script_element.c#L195) · [html_script_element.h:33](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_script_element.h#L33)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_50e8ebaebb4186e0"></a>
 ## `dom_html_script_element_get_event`
@@ -15956,8 +16280,8 @@ document\dom\libdom\dom_html_script_element_get_defer(input_ele input_defer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_script_element` | — |
-| `event` | `@@dom_string` | — |
+| `element` | `@dom_html_script_element` | Объект DOM, представляющий HTML-элемент script. † |
+| `event` | `@@dom_string` | Значение свойства DOM `event`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -15977,7 +16301,7 @@ document\dom\libdom\dom_html_script_element_get_event(input_element input_event)
 
 Источник: [html_script_element.h:57](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_script_element.h#L57)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: DOM event (англ.)](https://en.wikipedia.org/wiki/DOM_event) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_0bebd2df0553fb1a"></a>
@@ -16010,6 +16334,8 @@ document\dom\libdom\dom_html_script_element_get_flags(input_ele input_flags)
 
 Источник: [html_script_element.c:279](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_script_element.c#L279) · [html_script_element.h:27](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_script_element.h#L27)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_2efbf7ca99e61e2e"></a>
 ## `dom_html_script_element_get_html_for`
@@ -16018,8 +16344,8 @@ document\dom\libdom\dom_html_script_element_get_flags(input_ele input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_script_element` | — |
-| `html_for` | `@@dom_string` | — |
+| `element` | `@dom_html_script_element` | Объект DOM, представляющий HTML-элемент script. † |
+| `html_for` | `@@dom_string` | Значение свойства DOM `html_for`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -16039,7 +16365,7 @@ document\dom\libdom\dom_html_script_element_get_html_for(input_element input_htm
 
 Источник: [html_script_element.h:51](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_script_element.h#L51)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_c1a785346584cae6"></a>
@@ -16049,8 +16375,8 @@ document\dom\libdom\dom_html_script_element_get_html_for(input_element input_htm
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_script_element` | — |
-| `src` | `@@dom_string` | — |
+| `ele` | `@dom_html_script_element` | Объект DOM, представляющий HTML-элемент script. † |
+| `src` | `@@dom_string` | Значение свойства DOM `src`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -16070,7 +16396,7 @@ document\dom\libdom\dom_html_script_element_get_src(input_ele input_src)
 
 Источник: [html_script_element.h:69](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_script_element.h#L69)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_a18aef44e8a5188b"></a>
@@ -16103,6 +16429,8 @@ document\dom\libdom\dom_html_script_element_get_text(input_element input_text)
 
 Источник: [html_script_element.c:251](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_script_element.c#L251) · [html_script_element.h:45](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_script_element.h#L45)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_35b32f9fbc35b974"></a>
 ## `dom_html_script_element_get_type`
@@ -16111,8 +16439,8 @@ document\dom\libdom\dom_html_script_element_get_text(input_element input_text)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_script_element` | — |
-| `type` | `@@dom_string` | — |
+| `ele` | `@dom_html_script_element` | Объект DOM, представляющий HTML-элемент script. † |
+| `type` | `@@dom_string` | Значение свойства DOM `type`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -16132,7 +16460,7 @@ document\dom\libdom\dom_html_script_element_get_type(input_ele input_type)
 
 Источник: [html_script_element.h:75](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_script_element.h#L75)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_9d7db2515ec738fa"></a>
@@ -16165,6 +16493,8 @@ document\dom\libdom\dom_html_script_element_set_async(input_ele input_async)
 
 Источник: [html_script_element.c:237](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_script_element.c#L237) · [html_script_element.h:42](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_script_element.h#L42)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_31d803238e17a5d8"></a>
 ## `dom_html_script_element_set_charset`
@@ -16173,8 +16503,8 @@ document\dom\libdom\dom_html_script_element_set_async(input_ele input_async)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_script_element` | — |
-| `charset` | `@dom_string` | — |
+| `ele` | `@dom_html_script_element` | Объект DOM, представляющий HTML-элемент script. † |
+| `charset` | `@dom_string` | Значение, присваиваемое свойству DOM `charset`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -16194,7 +16524,7 @@ document\dom\libdom\dom_html_script_element_set_charset(input_ele input_charset)
 
 Источник: [html_script_element.h:66](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_script_element.h#L66)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_12478cd0f63b29a0"></a>
@@ -16227,6 +16557,8 @@ document\dom\libdom\dom_html_script_element_set_defer(input_ele input_defer)
 
 Источник: [html_script_element.c:209](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_script_element.c#L209) · [html_script_element.h:36](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_script_element.h#L36)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_09a5bb87eae0c804"></a>
 ## `dom_html_script_element_set_event`
@@ -16235,8 +16567,8 @@ document\dom\libdom\dom_html_script_element_set_defer(input_ele input_defer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_script_element` | — |
-| `event` | `@dom_string` | — |
+| `ele` | `@dom_html_script_element` | Объект DOM, представляющий HTML-элемент script. † |
+| `event` | `@dom_string` | Значение, присваиваемое свойству DOM `event`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -16256,7 +16588,7 @@ document\dom\libdom\dom_html_script_element_set_event(input_ele input_event)
 
 Источник: [html_script_element.h:60](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_script_element.h#L60)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: DOM event (англ.)](https://en.wikipedia.org/wiki/DOM_event) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_13bcd835af4136e3"></a>
@@ -16289,6 +16621,8 @@ document\dom\libdom\dom_html_script_element_set_flags(input_ele input_flags)
 
 Источник: [html_script_element.c:298](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_script_element.c#L298) · [html_script_element.h:30](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_script_element.h#L30)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_d8ec4c56e86144ff"></a>
 ## `dom_html_script_element_set_html_for`
@@ -16297,8 +16631,8 @@ document\dom\libdom\dom_html_script_element_set_flags(input_ele input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_script_element` | — |
-| `html_for` | `@dom_string` | — |
+| `element` | `@dom_html_script_element` | Объект DOM, представляющий HTML-элемент script. † |
+| `html_for` | `@dom_string` | Значение, присваиваемое свойству DOM `html_for`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -16318,7 +16652,7 @@ document\dom\libdom\dom_html_script_element_set_html_for(input_element input_htm
 
 Источник: [html_script_element.h:54](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_script_element.h#L54)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e9d73bd2799da372"></a>
@@ -16328,8 +16662,8 @@ document\dom\libdom\dom_html_script_element_set_html_for(input_element input_htm
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_script_element` | — |
-| `src` | `@dom_string` | — |
+| `ele` | `@dom_html_script_element` | Объект DOM, представляющий HTML-элемент script. † |
+| `src` | `@dom_string` | Значение, присваиваемое свойству DOM `src`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -16349,7 +16683,7 @@ document\dom\libdom\dom_html_script_element_set_src(input_ele input_src)
 
 Источник: [html_script_element.h:72](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_script_element.h#L72)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_ed7a68525e8bfe1b"></a>
@@ -16382,6 +16716,8 @@ document\dom\libdom\dom_html_script_element_set_text(input_element input_text)
 
 Источник: [html_script_element.c:265](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_script_element.c#L265) · [html_script_element.h:48](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_script_element.h#L48)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_8035f33ac346d87f"></a>
 ## `dom_html_script_element_set_type`
@@ -16390,8 +16726,8 @@ document\dom\libdom\dom_html_script_element_set_text(input_element input_text)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_script_element` | — |
-| `type` | `@dom_string` | — |
+| `ele` | `@dom_html_script_element` | Объект DOM, представляющий HTML-элемент script. † |
+| `type` | `@dom_string` | Значение, присваиваемое свойству DOM `type`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -16411,7 +16747,7 @@ document\dom\libdom\dom_html_script_element_set_type(input_ele input_type)
 
 Источник: [html_script_element.h:78](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_script_element.h#L78)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_ae2fef6cdc3bf79b"></a>
@@ -16443,6 +16779,8 @@ document\dom\libdom\dom_html_select_element_blur(input_ele)
 
 Источник: [html_select_element.c:687](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_select_element.c#L687) · [html_select_element.h:84](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L84)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_bff1061d97c5f181"></a>
 ## `dom_html_select_element_focus`
@@ -16472,6 +16810,8 @@ document\dom\libdom\dom_html_select_element_focus(input_ele)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [html_select_element.c:707](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_select_element.c#L707) · [html_select_element.h:85](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L85)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_f6e2d958cf0e1ec0"></a>
@@ -16504,6 +16844,8 @@ document\dom\libdom\dom_html_select_element_get_disabled(input_ele input_disable
 
 Источник: [html_select_element.c:490](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_select_element.c#L490) · [html_select_element.h:50](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L50)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_2700b8990220d450"></a>
 ## `dom_html_select_element_get_form`
@@ -16534,6 +16876,8 @@ document\dom\libdom\dom_html_select_element_get_form(input_ele input_form)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [html_select_element.c:458](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_select_element.c#L458) · [html_select_element.h:40](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L40)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_7dab384888552642"></a>
@@ -16566,6 +16910,8 @@ document\dom\libdom\dom_html_select_element_get_length(input_ele input_len)
 
 Источник: [html_select_element.c:416](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_select_element.c#L416) · [html_select_element.h:35](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L35)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_8a40ba97213a57e3"></a>
 ## `dom_html_select_element_get_multiple`
@@ -16596,6 +16942,8 @@ document\dom\libdom\dom_html_select_element_get_multiple(input_ele input_multipl
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [html_select_element.c:518](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_select_element.c#L518) · [html_select_element.h:55](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L55)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_dbd2c5732153f61c"></a>
@@ -16628,6 +16976,8 @@ document\dom\libdom\dom_html_select_element_get_name(input_ele input_name)
 
 Источник: [html_select_element.c:546](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_select_element.c#L546) · [html_select_element.h:60](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L60)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_2db8606d1ad09627"></a>
 ## `dom_html_select_element_get_selected_index`
@@ -16658,6 +17008,8 @@ document\dom\libdom\dom_html_select_element_get_selected_index(input_ele input_i
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [html_select_element.c:199](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_select_element.c#L199) · [html_select_element.h:25](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L25)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_2f7aac0e6793d12e"></a>
@@ -16690,6 +17042,8 @@ document\dom\libdom\dom_html_select_element_get_size(input_ele input_size)
 
 Источник: [html_select_element.c:579](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_select_element.c#L579) · [html_select_element.h:65](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L65)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_9c3174129deb0c8f"></a>
 ## `dom_html_select_element_get_tab_index`
@@ -16720,6 +17074,8 @@ document\dom\libdom\dom_html_select_element_get_tab_index(input_ele input_tab_in
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [html_select_element.c:607](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_select_element.c#L607) · [html_select_element.h:70](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L70)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e4f5fb370fb547a6"></a>
@@ -16752,6 +17108,8 @@ document\dom\libdom\dom_html_select_element_get_type(input_ele input_type)
 
 Источник: [html_select_element.c:173](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_select_element.c#L173) · [html_select_element.h:22](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L22)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_7b009e187169dd64"></a>
 ## `dom_html_select_element_get_value`
@@ -16783,6 +17141,8 @@ document\dom\libdom\dom_html_select_element_get_value(input_ele input_value)
 
 Источник: [html_select_element.c:296](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_select_element.c#L296) · [html_select_element.h:30](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L30)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_f1c90ccabe7672af"></a>
 ## `dom_html_select_element_remove`
@@ -16791,7 +17151,7 @@ document\dom\libdom\dom_html_select_element_get_value(input_ele input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_select_element` | — |
+| `ele` | `@dom_html_select_element` | Объект DOM, представляющий HTML-элемент select. † |
 | `index` | `int32_t` | — |
 
 **Тип результата LMX:** `dom_exception`.
@@ -16812,7 +17172,7 @@ document\dom\libdom\dom_html_select_element_remove(input_ele input_index)
 
 Источник: [html_select_element.h:82](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L82)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_313f2d68462bba87"></a>
@@ -16844,6 +17204,8 @@ document\dom\libdom\dom_html_select_element_set_disabled(input_ele input_disable
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [html_select_element.c:504](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_select_element.c#L504) · [html_select_element.h:52](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L52)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_9459654aa2d4df38"></a>
@@ -16878,6 +17240,8 @@ document\dom\libdom\dom_html_select_element_set_length(input_ele input_len)
 
 Источник: [html_select_element.c:440](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_select_element.c#L440) · [html_select_element.h:37](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L37)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_aca48347373e92de"></a>
 ## `dom_html_select_element_set_multiple`
@@ -16908,6 +17272,8 @@ document\dom\libdom\dom_html_select_element_set_multiple(input_ele input_multipl
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [html_select_element.c:532](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_select_element.c#L532) · [html_select_element.h:57](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L57)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_013cd27fd0d87091"></a>
@@ -16940,6 +17306,8 @@ document\dom\libdom\dom_html_select_element_set_name(input_ele input_name)
 
 Источник: [html_select_element.c:562](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_select_element.c#L562) · [html_select_element.h:62](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L62)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_687b7f7b915f167a"></a>
 ## `dom_html_select_element_set_selected_index`
@@ -16970,6 +17338,8 @@ document\dom\libdom\dom_html_select_element_set_selected_index(input_ele input_i
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [html_select_element.c:257](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_select_element.c#L257) · [html_select_element.h:27](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L27)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_3d4d14ddae1d214d"></a>
@@ -17002,6 +17372,8 @@ document\dom\libdom\dom_html_select_element_set_size(input_ele input_size)
 
 Источник: [html_select_element.c:593](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_select_element.c#L593) · [html_select_element.h:67](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L67)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_50893561f482bab5"></a>
 ## `dom_html_select_element_set_tab_index`
@@ -17032,6 +17404,8 @@ document\dom\libdom\dom_html_select_element_set_tab_index(input_ele input_tab_in
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [html_select_element.c:621](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_select_element.c#L621) · [html_select_element.h:72](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L72)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_63bb3f731f5c16d9"></a>
@@ -17064,6 +17438,8 @@ document\dom\libdom\dom_html_select_element_set_value(input_ele input_value)
 
 Источник: [html_select_element.c:356](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_select_element.c#L356) · [html_select_element.h:32](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_select_element.h#L32)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_a953227ae1c3ade5"></a>
 ## `dom_html_style_element_get_disabled`
@@ -17095,6 +17471,8 @@ document\dom\libdom\dom_html_style_element_get_disabled(input_ele input_disabled
 
 Источник: [html_style_element.c:186](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_style_element.c#L186) · [html_style_element.h:17](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_style_element.h#L17)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_ee8e0c707531e0a7"></a>
 ## `dom_html_style_element_get_media`
@@ -17103,8 +17481,8 @@ document\dom\libdom\dom_html_style_element_get_disabled(input_ele input_disabled
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_style_element` | — |
-| `media` | `@@dom_string` | — |
+| `ele` | `@dom_html_style_element` | Объект DOM, представляющий HTML-элемент style. † |
+| `media` | `@@dom_string` | Значение свойства DOM `media`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -17124,7 +17502,7 @@ document\dom\libdom\dom_html_style_element_get_media(input_ele input_media)
 
 Источник: [html_style_element.h:23](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_style_element.h#L23)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_6dbfc8a4ece276c1"></a>
@@ -17134,8 +17512,8 @@ document\dom\libdom\dom_html_style_element_get_media(input_ele input_media)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_style_element` | — |
-| `type` | `@@dom_string` | — |
+| `ele` | `@dom_html_style_element` | Объект DOM, представляющий HTML-элемент style. † |
+| `type` | `@@dom_string` | Значение свойства DOM `type`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -17155,7 +17533,7 @@ document\dom\libdom\dom_html_style_element_get_type(input_ele input_type)
 
 Источник: [html_style_element.h:29](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_style_element.h#L29)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_a126254fad832068"></a>
@@ -17188,6 +17566,8 @@ document\dom\libdom\dom_html_style_element_set_disabled(input_ele input_disabled
 
 Источник: [html_style_element.c:200](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_style_element.c#L200) · [html_style_element.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_style_element.h#L20)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_83a5eb617cd907ac"></a>
 ## `dom_html_style_element_set_media`
@@ -17196,8 +17576,8 @@ document\dom\libdom\dom_html_style_element_set_disabled(input_ele input_disabled
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_style_element` | — |
-| `media` | `@dom_string` | — |
+| `ele` | `@dom_html_style_element` | Объект DOM, представляющий HTML-элемент style. † |
+| `media` | `@dom_string` | Значение, присваиваемое свойству DOM `media`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -17217,7 +17597,7 @@ document\dom\libdom\dom_html_style_element_set_media(input_ele input_media)
 
 Источник: [html_style_element.h:26](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_style_element.h#L26)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_89ed5f2db4086f3c"></a>
@@ -17227,8 +17607,8 @@ document\dom\libdom\dom_html_style_element_set_media(input_ele input_media)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ele` | `@dom_html_style_element` | — |
-| `type` | `@dom_string` | — |
+| `ele` | `@dom_html_style_element` | Объект DOM, представляющий HTML-элемент style. † |
+| `type` | `@dom_string` | Значение, присваиваемое свойству DOM `type`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -17248,7 +17628,7 @@ document\dom\libdom\dom_html_style_element_set_type(input_ele input_type)
 
 Источник: [html_style_element.h:32](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_style_element.h#L32)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_92c26a22fb15da4d"></a>
@@ -17258,8 +17638,8 @@ document\dom\libdom\dom_html_style_element_set_type(input_ele input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_table_caption_element` | — |
-| `align` | `@@dom_string` | — |
+| `element` | `@dom_html_table_caption_element` | Объект DOM, представляющий HTML-элемент caption. † |
+| `align` | `@@dom_string` | Значение свойства DOM `align`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -17279,7 +17659,7 @@ document\dom\libdom\dom_html_table_caption_element_get_align(input_element input
 
 Источник: [html_tablecaption_element.h:17](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecaption_element.h#L17)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_37ceaa49e088f954"></a>
@@ -17289,8 +17669,8 @@ document\dom\libdom\dom_html_table_caption_element_get_align(input_element input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `element` | `@dom_html_table_caption_element` | — |
-| `align` | `@dom_string` | — |
+| `element` | `@dom_html_table_caption_element` | Объект DOM, представляющий HTML-элемент caption. † |
+| `align` | `@dom_string` | Значение, присваиваемое свойству DOM `align`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -17310,7 +17690,7 @@ document\dom\libdom\dom_html_table_caption_element_set_align(input_element input
 
 Источник: [html_tablecaption_element.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecaption_element.h#L20)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_a7d350bfe7d4102a"></a>
@@ -17320,8 +17700,8 @@ document\dom\libdom\dom_html_table_caption_element_set_align(input_element input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_cell` | `@dom_html_table_cell_element` | — |
-| `abbr` | `@@dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | Объект DOM, представляющий HTML-элемент td/th. † |
+| `abbr` | `@@dom_string` | Значение свойства DOM `abbr`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -17341,7 +17721,7 @@ document\dom\libdom\dom_html_table_cell_element_get_abbr(input_table_cell input_
 
 Источник: [html_tablecell_element.h:23](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L23)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_f4cdfb9873347d45"></a>
@@ -17351,8 +17731,8 @@ document\dom\libdom\dom_html_table_cell_element_get_abbr(input_table_cell input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_cell` | `@dom_html_table_cell_element` | — |
-| `align` | `@@dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | Объект DOM, представляющий HTML-элемент td/th. † |
+| `align` | `@@dom_string` | Значение свойства DOM `align`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -17372,7 +17752,7 @@ document\dom\libdom\dom_html_table_cell_element_get_align(input_table_cell input
 
 Источник: [html_tablecell_element.h:29](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L29)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_bfe2b16d7c54f89e"></a>
@@ -17382,8 +17762,8 @@ document\dom\libdom\dom_html_table_cell_element_get_align(input_table_cell input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_cell` | `@dom_html_table_cell_element` | — |
-| `axis` | `@@dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | Объект DOM, представляющий HTML-элемент td/th. † |
+| `axis` | `@@dom_string` | Значение свойства DOM `axis`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -17403,7 +17783,7 @@ document\dom\libdom\dom_html_table_cell_element_get_axis(input_table_cell input_
 
 Источник: [html_tablecell_element.h:35](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L35)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_17590f593e60a8ce"></a>
@@ -17413,8 +17793,8 @@ document\dom\libdom\dom_html_table_cell_element_get_axis(input_table_cell input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_cell` | `@dom_html_table_cell_element` | — |
-| `bg_color` | `@@dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | Объект DOM, представляющий HTML-элемент td/th. † |
+| `bg_color` | `@@dom_string` | Значение свойства DOM `bg_color`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -17434,7 +17814,7 @@ document\dom\libdom\dom_html_table_cell_element_get_bg_color(input_table_cell in
 
 Источник: [html_tablecell_element.h:41](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L41)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_36bb363bc8925b74"></a>
@@ -17467,6 +17847,8 @@ document\dom\libdom\dom_html_table_cell_element_get_cell_index(input_table_cell 
 
 Источник: [html_tablecell_element.c:200](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_tablecell_element.c#L200) · [html_tablecell_element.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L20)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_7f868f00aa2d40fb"></a>
 ## `dom_html_table_cell_element_get_ch`
@@ -17475,8 +17857,8 @@ document\dom\libdom\dom_html_table_cell_element_get_cell_index(input_table_cell 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_cell` | `@dom_html_table_cell_element` | — |
-| `ch` | `@@dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | Объект DOM, представляющий HTML-элемент td/th. † |
+| `ch` | `@@dom_string` | Значение свойства DOM `ch`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -17496,7 +17878,7 @@ document\dom\libdom\dom_html_table_cell_element_get_ch(input_table_cell input_ch
 
 Источник: [html_tablecell_element.h:47](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L47)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_bfce7067d6a52461"></a>
@@ -17506,8 +17888,8 @@ document\dom\libdom\dom_html_table_cell_element_get_ch(input_table_cell input_ch
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_cell` | `@dom_html_table_cell_element` | — |
-| `ch_off` | `@@dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | Объект DOM, представляющий HTML-элемент td/th. † |
+| `ch_off` | `@@dom_string` | Значение свойства DOM `ch_off`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -17527,7 +17909,7 @@ document\dom\libdom\dom_html_table_cell_element_get_ch_off(input_table_cell inpu
 
 Источник: [html_tablecell_element.h:53](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L53)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_123dd34c02f75b50"></a>
@@ -17538,7 +17920,7 @@ document\dom\libdom\dom_html_table_cell_element_get_ch_off(input_table_cell inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `table_cell` | `@dom_html_table_cell_element` | object dom_html_table_cell_element |
-| `col_span` | `@dom_ulong` | — |
+| `col_span` | `@dom_ulong` | Значение свойства DOM `col_span`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -17560,6 +17942,8 @@ document\dom\libdom\dom_html_table_cell_element_get_col_span(input_table_cell in
 
 Источник: [html_tablecell_element.c:259](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_tablecell_element.c#L259) · [html_tablecell_element.h:89](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L89)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_cde79d56d0761f98"></a>
 ## `dom_html_table_cell_element_get_headers`
@@ -17568,8 +17952,8 @@ document\dom\libdom\dom_html_table_cell_element_get_col_span(input_table_cell in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_cell` | `@dom_html_table_cell_element` | — |
-| `headers` | `@@dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | Объект DOM, представляющий HTML-элемент td/th. † |
+| `headers` | `@@dom_string` | Значение свойства DOM `headers`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -17589,7 +17973,7 @@ document\dom\libdom\dom_html_table_cell_element_get_headers(input_table_cell inp
 
 Источник: [html_tablecell_element.h:59](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L59)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_54a6e7774694bb5b"></a>
@@ -17599,8 +17983,8 @@ document\dom\libdom\dom_html_table_cell_element_get_headers(input_table_cell inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_cell` | `@dom_html_table_cell_element` | — |
-| `height` | `@@dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | Объект DOM, представляющий HTML-элемент td/th. † |
+| `height` | `@@dom_string` | Значение свойства DOM `height`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -17620,7 +18004,7 @@ document\dom\libdom\dom_html_table_cell_element_get_height(input_table_cell inpu
 
 Источник: [html_tablecell_element.h:65](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L65)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_8f0d2eda9a8362ba"></a>
@@ -17653,6 +18037,8 @@ document\dom\libdom\dom_html_table_cell_element_get_no_wrap(input_ele input_no_w
 
 Источник: [html_tablecell_element.c:315](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_tablecell_element.c#L315) · [html_tablecell_element.h:101](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L101)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_2b2ddcda1f3bd3ea"></a>
 ## `dom_html_table_cell_element_get_row_span`
@@ -17662,7 +18048,7 @@ document\dom\libdom\dom_html_table_cell_element_get_no_wrap(input_ele input_no_w
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `table_cell` | `@dom_html_table_cell_element` | object dom_html_table_cell_element |
-| `row_span` | `@dom_ulong` | — |
+| `row_span` | `@dom_ulong` | Значение свойства DOM `row_span`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -17684,6 +18070,8 @@ document\dom\libdom\dom_html_table_cell_element_get_row_span(input_table_cell in
 
 Источник: [html_tablecell_element.c:287](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_tablecell_element.c#L287) · [html_tablecell_element.h:95](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L95)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_81c0fa5bb5b7616e"></a>
 ## `dom_html_table_cell_element_get_scope`
@@ -17692,8 +18080,8 @@ document\dom\libdom\dom_html_table_cell_element_get_row_span(input_table_cell in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_cell` | `@dom_html_table_cell_element` | — |
-| `scope` | `@@dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | Объект DOM, представляющий HTML-элемент td/th. † |
+| `scope` | `@@dom_string` | Значение свойства DOM `scope`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -17713,7 +18101,7 @@ document\dom\libdom\dom_html_table_cell_element_get_scope(input_table_cell input
 
 Источник: [html_tablecell_element.h:71](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L71)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_951da6b1e9efd2ef"></a>
@@ -17723,8 +18111,8 @@ document\dom\libdom\dom_html_table_cell_element_get_scope(input_table_cell input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_cell` | `@dom_html_table_cell_element` | — |
-| `v_align` | `@@dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | Объект DOM, представляющий HTML-элемент td/th. † |
+| `v_align` | `@@dom_string` | Значение свойства DOM `v_align`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -17744,7 +18132,7 @@ document\dom\libdom\dom_html_table_cell_element_get_v_align(input_table_cell inp
 
 Источник: [html_tablecell_element.h:77](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L77)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_86a09224c66186af"></a>
@@ -17754,8 +18142,8 @@ document\dom\libdom\dom_html_table_cell_element_get_v_align(input_table_cell inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_cell` | `@dom_html_table_cell_element` | — |
-| `width` | `@@dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | Объект DOM, представляющий HTML-элемент td/th. † |
+| `width` | `@@dom_string` | Значение свойства DOM `width`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -17775,7 +18163,7 @@ document\dom\libdom\dom_html_table_cell_element_get_width(input_table_cell input
 
 Источник: [html_tablecell_element.h:83](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L83)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_16251a62351470e8"></a>
@@ -17785,8 +18173,8 @@ document\dom\libdom\dom_html_table_cell_element_get_width(input_table_cell input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_cell` | `@dom_html_table_cell_element` | — |
-| `abbr` | `@dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | Объект DOM, представляющий HTML-элемент td/th. † |
+| `abbr` | `@dom_string` | Значение, присваиваемое свойству DOM `abbr`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -17806,7 +18194,7 @@ document\dom\libdom\dom_html_table_cell_element_set_abbr(input_table_cell input_
 
 Источник: [html_tablecell_element.h:26](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L26)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_761932a50f00ae73"></a>
@@ -17816,8 +18204,8 @@ document\dom\libdom\dom_html_table_cell_element_set_abbr(input_table_cell input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_cell` | `@dom_html_table_cell_element` | — |
-| `align` | `@dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | Объект DOM, представляющий HTML-элемент td/th. † |
+| `align` | `@dom_string` | Значение, присваиваемое свойству DOM `align`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -17837,7 +18225,7 @@ document\dom\libdom\dom_html_table_cell_element_set_align(input_table_cell input
 
 Источник: [html_tablecell_element.h:32](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L32)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_4b363352cd55f243"></a>
@@ -17847,8 +18235,8 @@ document\dom\libdom\dom_html_table_cell_element_set_align(input_table_cell input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_cell` | `@dom_html_table_cell_element` | — |
-| `axis` | `@dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | Объект DOM, представляющий HTML-элемент td/th. † |
+| `axis` | `@dom_string` | Значение, присваиваемое свойству DOM `axis`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -17868,7 +18256,7 @@ document\dom\libdom\dom_html_table_cell_element_set_axis(input_table_cell input_
 
 Источник: [html_tablecell_element.h:38](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L38)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_cd55cbd896cf7ec8"></a>
@@ -17878,8 +18266,8 @@ document\dom\libdom\dom_html_table_cell_element_set_axis(input_table_cell input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_cell` | `@dom_html_table_cell_element` | — |
-| `bg_color` | `@dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | Объект DOM, представляющий HTML-элемент td/th. † |
+| `bg_color` | `@dom_string` | Значение, присваиваемое свойству DOM `bg_color`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -17899,7 +18287,7 @@ document\dom\libdom\dom_html_table_cell_element_set_bg_color(input_table_cell in
 
 Источник: [html_tablecell_element.h:44](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L44)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_c10295c2f1675b29"></a>
@@ -17909,8 +18297,8 @@ document\dom\libdom\dom_html_table_cell_element_set_bg_color(input_table_cell in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_cell` | `@dom_html_table_cell_element` | — |
-| `ch` | `@dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | Объект DOM, представляющий HTML-элемент td/th. † |
+| `ch` | `@dom_string` | Значение, присваиваемое свойству DOM `ch`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -17930,7 +18318,7 @@ document\dom\libdom\dom_html_table_cell_element_set_ch(input_table_cell input_ch
 
 Источник: [html_tablecell_element.h:50](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L50)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_13906546941367b8"></a>
@@ -17940,8 +18328,8 @@ document\dom\libdom\dom_html_table_cell_element_set_ch(input_table_cell input_ch
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_cell` | `@dom_html_table_cell_element` | — |
-| `ch_off` | `@dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | Объект DOM, представляющий HTML-элемент td/th. † |
+| `ch_off` | `@dom_string` | Значение, присваиваемое свойству DOM `ch_off`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -17961,7 +18349,7 @@ document\dom\libdom\dom_html_table_cell_element_set_ch_off(input_table_cell inpu
 
 Источник: [html_tablecell_element.h:56](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L56)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_159b4f81ac0ba10a"></a>
@@ -17972,7 +18360,7 @@ document\dom\libdom\dom_html_table_cell_element_set_ch_off(input_table_cell inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `table_cell` | `@dom_html_table_cell_element` | object dom_html_table_cell_element |
-| `col_span` | `dom_ulong` | — |
+| `col_span` | `dom_ulong` | Значение, присваиваемое свойству DOM `col_span`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -17994,6 +18382,8 @@ document\dom\libdom\dom_html_table_cell_element_set_col_span(input_table_cell in
 
 Источник: [html_tablecell_element.c:273](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_tablecell_element.c#L273) · [html_tablecell_element.h:92](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L92)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_370080f7cec285e7"></a>
 ## `dom_html_table_cell_element_set_headers`
@@ -18002,8 +18392,8 @@ document\dom\libdom\dom_html_table_cell_element_set_col_span(input_table_cell in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_cell` | `@dom_html_table_cell_element` | — |
-| `headers` | `@dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | Объект DOM, представляющий HTML-элемент td/th. † |
+| `headers` | `@dom_string` | Значение, присваиваемое свойству DOM `headers`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -18023,7 +18413,7 @@ document\dom\libdom\dom_html_table_cell_element_set_headers(input_table_cell inp
 
 Источник: [html_tablecell_element.h:62](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L62)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e85be3f2f20ce6e9"></a>
@@ -18033,8 +18423,8 @@ document\dom\libdom\dom_html_table_cell_element_set_headers(input_table_cell inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_cell` | `@dom_html_table_cell_element` | — |
-| `height` | `@dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | Объект DOM, представляющий HTML-элемент td/th. † |
+| `height` | `@dom_string` | Значение, присваиваемое свойству DOM `height`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -18054,7 +18444,7 @@ document\dom\libdom\dom_html_table_cell_element_set_height(input_table_cell inpu
 
 Источник: [html_tablecell_element.h:68](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L68)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_cf6e827514eb137c"></a>
@@ -18087,6 +18477,8 @@ document\dom\libdom\dom_html_table_cell_element_set_no_wrap(input_ele input_no_w
 
 Источник: [html_tablecell_element.c:329](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_tablecell_element.c#L329) · [html_tablecell_element.h:104](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L104)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_be8b498e7419e589"></a>
 ## `dom_html_table_cell_element_set_row_span`
@@ -18096,7 +18488,7 @@ document\dom\libdom\dom_html_table_cell_element_set_no_wrap(input_ele input_no_w
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `table_cell` | `@dom_html_table_cell_element` | object dom_html_table_cell_element |
-| `row_span` | `dom_ulong` | — |
+| `row_span` | `dom_ulong` | Значение, присваиваемое свойству DOM `row_span`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -18118,6 +18510,8 @@ document\dom\libdom\dom_html_table_cell_element_set_row_span(input_table_cell in
 
 Источник: [html_tablecell_element.c:301](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_tablecell_element.c#L301) · [html_tablecell_element.h:98](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L98)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_df498e9ac430510c"></a>
 ## `dom_html_table_cell_element_set_scope`
@@ -18126,8 +18520,8 @@ document\dom\libdom\dom_html_table_cell_element_set_row_span(input_table_cell in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_cell` | `@dom_html_table_cell_element` | — |
-| `scope` | `@dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | Объект DOM, представляющий HTML-элемент td/th. † |
+| `scope` | `@dom_string` | Значение, присваиваемое свойству DOM `scope`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -18147,7 +18541,7 @@ document\dom\libdom\dom_html_table_cell_element_set_scope(input_table_cell input
 
 Источник: [html_tablecell_element.h:74](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L74)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_8297dd3719a733f4"></a>
@@ -18157,8 +18551,8 @@ document\dom\libdom\dom_html_table_cell_element_set_scope(input_table_cell input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_cell` | `@dom_html_table_cell_element` | — |
-| `v_align` | `@dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | Объект DOM, представляющий HTML-элемент td/th. † |
+| `v_align` | `@dom_string` | Значение, присваиваемое свойству DOM `v_align`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -18178,7 +18572,7 @@ document\dom\libdom\dom_html_table_cell_element_set_v_align(input_table_cell inp
 
 Источник: [html_tablecell_element.h:80](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L80)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_0c29e0f4cf591fcf"></a>
@@ -18188,8 +18582,8 @@ document\dom\libdom\dom_html_table_cell_element_set_v_align(input_table_cell inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_cell` | `@dom_html_table_cell_element` | — |
-| `width` | `@dom_string` | — |
+| `table_cell` | `@dom_html_table_cell_element` | Объект DOM, представляющий HTML-элемент td/th. † |
+| `width` | `@dom_string` | Значение, присваиваемое свойству DOM `width`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -18209,7 +18603,7 @@ document\dom\libdom\dom_html_table_cell_element_set_width(input_table_cell input
 
 Источник: [html_tablecell_element.h:86](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecell_element.h#L86)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_cf086ae0d6395a37"></a>
@@ -18219,8 +18613,8 @@ document\dom\libdom\dom_html_table_cell_element_set_width(input_table_cell input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_col` | `@dom_html_table_col_element` | — |
-| `align` | `@@dom_string` | — |
+| `table_col` | `@dom_html_table_col_element` | Объект DOM, представляющий HTML-элемент col. † |
+| `align` | `@@dom_string` | Значение свойства DOM `align`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -18240,7 +18634,7 @@ document\dom\libdom\dom_html_table_col_element_get_align(input_table_col input_a
 
 Источник: [html_tablecol_element.h:18](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecol_element.h#L18)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_c188e2f953473ffa"></a>
@@ -18250,8 +18644,8 @@ document\dom\libdom\dom_html_table_col_element_get_align(input_table_col input_a
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_col` | `@dom_html_table_col_element` | — |
-| `ch` | `@@dom_string` | — |
+| `table_col` | `@dom_html_table_col_element` | Объект DOM, представляющий HTML-элемент col. † |
+| `ch` | `@@dom_string` | Значение свойства DOM `ch`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -18271,7 +18665,7 @@ document\dom\libdom\dom_html_table_col_element_get_ch(input_table_col input_ch)
 
 Источник: [html_tablecol_element.h:24](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecol_element.h#L24)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_d1a97c9144dca986"></a>
@@ -18281,8 +18675,8 @@ document\dom\libdom\dom_html_table_col_element_get_ch(input_table_col input_ch)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_col` | `@dom_html_table_col_element` | — |
-| `ch_off` | `@@dom_string` | — |
+| `table_col` | `@dom_html_table_col_element` | Объект DOM, представляющий HTML-элемент col. † |
+| `ch_off` | `@@dom_string` | Значение свойства DOM `ch_off`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -18302,7 +18696,7 @@ document\dom\libdom\dom_html_table_col_element_get_ch_off(input_table_col input_
 
 Источник: [html_tablecol_element.h:30](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecol_element.h#L30)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_4be38122f1e9ea17"></a>
@@ -18313,7 +18707,7 @@ document\dom\libdom\dom_html_table_col_element_get_ch_off(input_table_col input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `table_col` | `@dom_html_table_col_element` | object dom_html_table_col_element |
-| `span` | `@int32_t` | — |
+| `span` | `@int32_t` | Значение свойства DOM `span`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -18335,6 +18729,8 @@ document\dom\libdom\dom_html_table_col_element_get_span(input_table_col input_sp
 
 Источник: [html_tablecol_element.c:87](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_tablecol_element.c#L87) · [html_tablecol_element.h:48](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecol_element.h#L48)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_34a9e439966816da"></a>
 ## `dom_html_table_col_element_get_v_align`
@@ -18343,8 +18739,8 @@ document\dom\libdom\dom_html_table_col_element_get_span(input_table_col input_sp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_col` | `@dom_html_table_col_element` | — |
-| `v_align` | `@@dom_string` | — |
+| `table_col` | `@dom_html_table_col_element` | Объект DOM, представляющий HTML-элемент col. † |
+| `v_align` | `@@dom_string` | Значение свойства DOM `v_align`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -18364,7 +18760,7 @@ document\dom\libdom\dom_html_table_col_element_get_v_align(input_table_col input
 
 Источник: [html_tablecol_element.h:36](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecol_element.h#L36)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_08845ddee151fd97"></a>
@@ -18374,8 +18770,8 @@ document\dom\libdom\dom_html_table_col_element_get_v_align(input_table_col input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_col` | `@dom_html_table_col_element` | — |
-| `width` | `@@dom_string` | — |
+| `table_col` | `@dom_html_table_col_element` | Объект DOM, представляющий HTML-элемент col. † |
+| `width` | `@@dom_string` | Значение свойства DOM `width`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -18395,7 +18791,7 @@ document\dom\libdom\dom_html_table_col_element_get_width(input_table_col input_w
 
 Источник: [html_tablecol_element.h:42](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecol_element.h#L42)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_24f7aa8afa3d9984"></a>
@@ -18405,8 +18801,8 @@ document\dom\libdom\dom_html_table_col_element_get_width(input_table_col input_w
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_col` | `@dom_html_table_col_element` | — |
-| `align` | `@dom_string` | — |
+| `table_col` | `@dom_html_table_col_element` | Объект DOM, представляющий HTML-элемент col. † |
+| `align` | `@dom_string` | Значение, присваиваемое свойству DOM `align`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -18426,7 +18822,7 @@ document\dom\libdom\dom_html_table_col_element_set_align(input_table_col input_a
 
 Источник: [html_tablecol_element.h:21](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecol_element.h#L21)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_7138dffad50a6383"></a>
@@ -18436,8 +18832,8 @@ document\dom\libdom\dom_html_table_col_element_set_align(input_table_col input_a
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_col` | `@dom_html_table_col_element` | — |
-| `ch` | `@dom_string` | — |
+| `table_col` | `@dom_html_table_col_element` | Объект DOM, представляющий HTML-элемент col. † |
+| `ch` | `@dom_string` | Значение, присваиваемое свойству DOM `ch`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -18457,7 +18853,7 @@ document\dom\libdom\dom_html_table_col_element_set_ch(input_table_col input_ch)
 
 Источник: [html_tablecol_element.h:27](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecol_element.h#L27)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_2b1e2d6f4ee2d606"></a>
@@ -18467,8 +18863,8 @@ document\dom\libdom\dom_html_table_col_element_set_ch(input_table_col input_ch)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_col` | `@dom_html_table_col_element` | — |
-| `ch_off` | `@dom_string` | — |
+| `table_col` | `@dom_html_table_col_element` | Объект DOM, представляющий HTML-элемент col. † |
+| `ch_off` | `@dom_string` | Значение, присваиваемое свойству DOM `ch_off`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -18488,7 +18884,7 @@ document\dom\libdom\dom_html_table_col_element_set_ch_off(input_table_col input_
 
 Источник: [html_tablecol_element.h:33](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecol_element.h#L33)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_35be6466d55cf723"></a>
@@ -18499,7 +18895,7 @@ document\dom\libdom\dom_html_table_col_element_set_ch_off(input_table_col input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `table_col` | `@dom_html_table_col_element` | object dom_html_table_col_element |
-| `span` | `uint32_t` | — |
+| `span` | `uint32_t` | Значение, присваиваемое свойству DOM `span`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -18521,6 +18917,8 @@ document\dom\libdom\dom_html_table_col_element_set_span(input_table_col input_sp
 
 Источник: [html_tablecol_element.c:99](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_tablecol_element.c#L99) · [html_tablecol_element.h:51](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecol_element.h#L51)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_7ae555027d82ab74"></a>
 ## `dom_html_table_col_element_set_v_align`
@@ -18529,8 +18927,8 @@ document\dom\libdom\dom_html_table_col_element_set_span(input_table_col input_sp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_col` | `@dom_html_table_col_element` | — |
-| `v_align` | `@dom_string` | — |
+| `table_col` | `@dom_html_table_col_element` | Объект DOM, представляющий HTML-элемент col. † |
+| `v_align` | `@dom_string` | Значение, присваиваемое свойству DOM `v_align`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -18550,7 +18948,7 @@ document\dom\libdom\dom_html_table_col_element_set_v_align(input_table_col input
 
 Источник: [html_tablecol_element.h:39](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecol_element.h#L39)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_ee5c98835baa2ed1"></a>
@@ -18560,8 +18958,8 @@ document\dom\libdom\dom_html_table_col_element_set_v_align(input_table_col input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_col` | `@dom_html_table_col_element` | — |
-| `width` | `@dom_string` | — |
+| `table_col` | `@dom_html_table_col_element` | Объект DOM, представляющий HTML-элемент col. † |
+| `width` | `@dom_string` | Значение, присваиваемое свойству DOM `width`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -18581,7 +18979,7 @@ document\dom\libdom\dom_html_table_col_element_set_width(input_table_col input_w
 
 Источник: [html_tablecol_element.h:45](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablecol_element.h#L45)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_187f090cba1fc744"></a>
@@ -18614,6 +19012,8 @@ document\dom\libdom\dom_html_table_element_create_caption(input_element input_ca
 
 Источник: [html_table_element.c:445](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_table_element.c#L445) · [html_table_element.h:100](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L100)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_cb193551fd4a003f"></a>
 ## `dom_html_table_element_create_t_foot`
@@ -18644,6 +19044,8 @@ document\dom\libdom\dom_html_table_element_create_t_foot(input_element input_t_f
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [html_table_element.c:518](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_table_element.c#L518) · [html_table_element.h:114](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L114)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_0f8b6e8b5e9792ac"></a>
@@ -18676,6 +19078,8 @@ document\dom\libdom\dom_html_table_element_create_t_head(input_element input_t_h
 
 Источник: [html_table_element.c:594](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_table_element.c#L594) · [html_table_element.h:107](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L107)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_bc91010144783839"></a>
 ## `dom_html_table_element_delete_caption`
@@ -18705,6 +19109,8 @@ document\dom\libdom\dom_html_table_element_delete_caption(input_element)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [html_table_element.c:491](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_table_element.c#L491) · [html_table_element.h:104](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L104)
+
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_087ff465031dc21e"></a>
@@ -18737,6 +19143,8 @@ document\dom\libdom\dom_html_table_element_delete_row(input_element input_index)
 
 Источник: [html_table_element.c:903](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_table_element.c#L903) · [html_table_element.h:125](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L125)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_980c7403605c795e"></a>
 ## `dom_html_table_element_delete_t_foot`
@@ -18766,6 +19174,8 @@ document\dom\libdom\dom_html_table_element_delete_t_foot(input_element)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [html_table_element.c:567](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_table_element.c#L567) · [html_table_element.h:118](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L118)
+
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_4e0dc51d82d56e0c"></a>
@@ -18797,6 +19207,8 @@ document\dom\libdom\dom_html_table_element_delete_t_head(input_element)
 
 Источник: [html_table_element.c:644](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_table_element.c#L644) · [html_table_element.h:111](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L111)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_b473a89a2c0656dc"></a>
 ## `dom_html_table_element_get_align`
@@ -18805,8 +19217,8 @@ document\dom\libdom\dom_html_table_element_delete_t_head(input_element)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@dom_html_table_element` | — |
-| `align` | `@@dom_string` | — |
+| `table` | `@dom_html_table_element` | Объект DOM, представляющий HTML-элемент table. † |
+| `align` | `@@dom_string` | Значение свойства DOM `align`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -18826,7 +19238,7 @@ document\dom\libdom\dom_html_table_element_get_align(input_table input_align)
 
 Источник: [html_table_element.h:46](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L46)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_fa1a17cafd19030d"></a>
@@ -18836,8 +19248,8 @@ document\dom\libdom\dom_html_table_element_get_align(input_table input_align)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@dom_html_table_element` | — |
-| `bg_color` | `@@dom_string` | — |
+| `table` | `@dom_html_table_element` | Объект DOM, представляющий HTML-элемент table. † |
+| `bg_color` | `@@dom_string` | Значение свойства DOM `bg_color`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -18857,7 +19269,7 @@ document\dom\libdom\dom_html_table_element_get_bg_color(input_table input_bg_col
 
 Источник: [html_table_element.h:52](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L52)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_90388615679fec09"></a>
@@ -18867,8 +19279,8 @@ document\dom\libdom\dom_html_table_element_get_bg_color(input_table input_bg_col
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@dom_html_table_element` | — |
-| `border` | `@@dom_string` | — |
+| `table` | `@dom_html_table_element` | Объект DOM, представляющий HTML-элемент table. † |
+| `border` | `@@dom_string` | Значение свойства DOM `border`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -18888,7 +19300,7 @@ document\dom\libdom\dom_html_table_element_get_border(input_table input_border)
 
 Источник: [html_table_element.h:58](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L58)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_8d1da6617797d345"></a>
@@ -18899,7 +19311,7 @@ document\dom\libdom\dom_html_table_element_get_border(input_table input_border)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `element` | `@dom_html_table_element` | object dom_html_table_element |
-| `caption` | `@@dom_html_table_caption_element` | — |
+| `caption` | `@@dom_html_table_caption_element` | Значение свойства DOM `caption`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -18921,6 +19333,8 @@ document\dom\libdom\dom_html_table_element_get_caption(input_element input_capti
 
 Источник: [html_table_element.c:200](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_table_element.c#L200) · [html_table_element.h:22](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L22)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_9fd8d3487d0075ad"></a>
 ## `dom_html_table_element_get_cell_padding`
@@ -18929,8 +19343,8 @@ document\dom\libdom\dom_html_table_element_get_caption(input_element input_capti
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@dom_html_table_element` | — |
-| `cell_padding` | `@@dom_string` | — |
+| `table` | `@dom_html_table_element` | Объект DOM, представляющий HTML-элемент table. † |
+| `cell_padding` | `@@dom_string` | Значение свойства DOM `cell_padding`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -18950,7 +19364,7 @@ document\dom\libdom\dom_html_table_element_get_cell_padding(input_table input_ce
 
 Источник: [html_table_element.h:64](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L64)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e271bbf4f3079bac"></a>
@@ -18960,8 +19374,8 @@ document\dom\libdom\dom_html_table_element_get_cell_padding(input_table input_ce
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@dom_html_table_element` | — |
-| `cell_spacing` | `@@dom_string` | — |
+| `table` | `@dom_html_table_element` | Объект DOM, представляющий HTML-элемент table. † |
+| `cell_spacing` | `@@dom_string` | Значение свойства DOM `cell_spacing`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -18981,7 +19395,7 @@ document\dom\libdom\dom_html_table_element_get_cell_spacing(input_table input_ce
 
 Источник: [html_table_element.h:70](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L70)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_0bd4003bc448b5b9"></a>
@@ -18991,8 +19405,8 @@ document\dom\libdom\dom_html_table_element_get_cell_spacing(input_table input_ce
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@dom_html_table_element` | — |
-| `frame` | `@@dom_string` | — |
+| `table` | `@dom_html_table_element` | Объект DOM, представляющий HTML-элемент table. † |
+| `frame` | `@@dom_string` | Значение свойства DOM `frame`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -19012,7 +19426,7 @@ document\dom\libdom\dom_html_table_element_get_frame(input_table input_frame)
 
 Источник: [html_table_element.h:76](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L76)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_35a323ac58e0482d"></a>
@@ -19045,6 +19459,8 @@ document\dom\libdom\dom_html_table_element_get_rows(input_element input_rows)
 
 Источник: [html_table_element.c:394](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_table_element.c#L394) · [html_table_element.h:40](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L40)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_db010afe0722d046"></a>
 ## `dom_html_table_element_get_rules`
@@ -19053,8 +19469,8 @@ document\dom\libdom\dom_html_table_element_get_rows(input_element input_rows)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@dom_html_table_element` | — |
-| `rules` | `@@dom_string` | — |
+| `table` | `@dom_html_table_element` | Объект DOM, представляющий HTML-элемент table. † |
+| `rules` | `@@dom_string` | Значение свойства DOM `rules`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -19074,7 +19490,7 @@ document\dom\libdom\dom_html_table_element_get_rules(input_table input_rules)
 
 Источник: [html_table_element.h:82](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L82)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_8a2c8a5712c40c54"></a>
@@ -19084,8 +19500,8 @@ document\dom\libdom\dom_html_table_element_get_rules(input_table input_rules)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@dom_html_table_element` | — |
-| `summary` | `@@dom_string` | — |
+| `table` | `@dom_html_table_element` | Объект DOM, представляющий HTML-элемент table. † |
+| `summary` | `@@dom_string` | Значение свойства DOM `summary`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -19105,7 +19521,7 @@ document\dom\libdom\dom_html_table_element_get_summary(input_table input_summary
 
 Источник: [html_table_element.h:88](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L88)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_7a372078298c5183"></a>
@@ -19138,6 +19554,8 @@ document\dom\libdom\dom_html_table_element_get_t_bodies(input_element input_t_bo
 
 Источник: [html_table_element.c:428](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_table_element.c#L428) · [html_table_element.h:43](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L43)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_3c9bc747b814e911"></a>
 ## `dom_html_table_element_get_t_foot`
@@ -19147,7 +19565,7 @@ document\dom\libdom\dom_html_table_element_get_t_bodies(input_element input_t_bo
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `element` | `@dom_html_table_element` | object dom_html_table_element |
-| `t_foot` | `@@dom_html_table_section_element` | — |
+| `t_foot` | `@@dom_html_table_section_element` | Значение свойства DOM `t_foot`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -19169,6 +19587,8 @@ document\dom\libdom\dom_html_table_element_get_t_foot(input_element input_t_foot
 
 Источник: [html_table_element.c:317](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_table_element.c#L317) · [html_table_element.h:34](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L34)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_ffcb674566d17226"></a>
 ## `dom_html_table_element_get_t_head`
@@ -19178,7 +19598,7 @@ document\dom\libdom\dom_html_table_element_get_t_foot(input_element input_t_foot
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `element` | `@dom_html_table_element` | object dom_html_table_element |
-| `t_head` | `@@dom_html_table_section_element` | — |
+| `t_head` | `@@dom_html_table_section_element` | Значение свойства DOM `t_head`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -19200,6 +19620,8 @@ document\dom\libdom\dom_html_table_element_get_t_head(input_element input_t_head
 
 Источник: [html_table_element.c:259](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_table_element.c#L259) · [html_table_element.h:28](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L28)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_1f627f46348f578d"></a>
 ## `dom_html_table_element_get_width`
@@ -19208,8 +19630,8 @@ document\dom\libdom\dom_html_table_element_get_t_head(input_element input_t_head
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@dom_html_table_element` | — |
-| `width` | `@@dom_string` | — |
+| `table` | `@dom_html_table_element` | Объект DOM, представляющий HTML-элемент table. † |
+| `width` | `@@dom_string` | Значение свойства DOM `width`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -19229,7 +19651,7 @@ document\dom\libdom\dom_html_table_element_get_width(input_table input_width)
 
 Источник: [html_table_element.h:94](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L94)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_ff26a79e893e6a8b"></a>
@@ -19263,6 +19685,8 @@ document\dom\libdom\dom_html_table_element_insert_row(input_element input_index 
 
 Источник: [html_table_element.c:730](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_table_element.c#L730) · [html_table_element.h:121](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L121)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_9a401d3645173c02"></a>
 ## `dom_html_table_element_set_align`
@@ -19271,8 +19695,8 @@ document\dom\libdom\dom_html_table_element_insert_row(input_element input_index 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@dom_html_table_element` | — |
-| `align` | `@dom_string` | — |
+| `table` | `@dom_html_table_element` | Объект DOM, представляющий HTML-элемент table. † |
+| `align` | `@dom_string` | Значение, присваиваемое свойству DOM `align`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -19292,7 +19716,7 @@ document\dom\libdom\dom_html_table_element_set_align(input_table input_align)
 
 Источник: [html_table_element.h:49](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L49)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_f174fe0a00aa70e8"></a>
@@ -19302,8 +19726,8 @@ document\dom\libdom\dom_html_table_element_set_align(input_table input_align)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@dom_html_table_element` | — |
-| `bg_color` | `@dom_string` | — |
+| `table` | `@dom_html_table_element` | Объект DOM, представляющий HTML-элемент table. † |
+| `bg_color` | `@dom_string` | Значение, присваиваемое свойству DOM `bg_color`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -19323,7 +19747,7 @@ document\dom\libdom\dom_html_table_element_set_bg_color(input_table input_bg_col
 
 Источник: [html_table_element.h:55](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L55)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_aa170241b3748787"></a>
@@ -19333,8 +19757,8 @@ document\dom\libdom\dom_html_table_element_set_bg_color(input_table input_bg_col
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@dom_html_table_element` | — |
-| `border` | `@dom_string` | — |
+| `table` | `@dom_html_table_element` | Объект DOM, представляющий HTML-элемент table. † |
+| `border` | `@dom_string` | Значение, присваиваемое свойству DOM `border`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -19354,7 +19778,7 @@ document\dom\libdom\dom_html_table_element_set_border(input_table input_border)
 
 Источник: [html_table_element.h:61](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L61)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_3e7f265a2a9f1dc4"></a>
@@ -19365,7 +19789,7 @@ document\dom\libdom\dom_html_table_element_set_border(input_table input_border)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `element` | `@dom_html_table_element` | object dom_html_table_element object dom_html_table_element |
-| `caption` | `@dom_html_table_caption_element` | — |
+| `caption` | `@dom_html_table_caption_element` | Значение, присваиваемое свойству DOM `caption`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -19387,6 +19811,8 @@ document\dom\libdom\dom_html_table_element_set_caption(input_element input_capti
 
 Источник: [html_table_element.c:227](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_table_element.c#L227) · [html_table_element.h:25](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L25)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_e081becaa0e2ce3b"></a>
 ## `dom_html_table_element_set_cell_padding`
@@ -19395,8 +19821,8 @@ document\dom\libdom\dom_html_table_element_set_caption(input_element input_capti
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@dom_html_table_element` | — |
-| `cell_padding` | `@dom_string` | — |
+| `table` | `@dom_html_table_element` | Объект DOM, представляющий HTML-элемент table. † |
+| `cell_padding` | `@dom_string` | Значение, присваиваемое свойству DOM `cell_padding`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -19416,7 +19842,7 @@ document\dom\libdom\dom_html_table_element_set_cell_padding(input_table input_ce
 
 Источник: [html_table_element.h:67](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L67)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e7c9642e4723831b"></a>
@@ -19426,8 +19852,8 @@ document\dom\libdom\dom_html_table_element_set_cell_padding(input_table input_ce
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@dom_html_table_element` | — |
-| `cell_spacing` | `@dom_string` | — |
+| `table` | `@dom_html_table_element` | Объект DOM, представляющий HTML-элемент table. † |
+| `cell_spacing` | `@dom_string` | Значение, присваиваемое свойству DOM `cell_spacing`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -19447,7 +19873,7 @@ document\dom\libdom\dom_html_table_element_set_cell_spacing(input_table input_ce
 
 Источник: [html_table_element.h:73](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L73)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_34592fcfe5e17ddf"></a>
@@ -19457,8 +19883,8 @@ document\dom\libdom\dom_html_table_element_set_cell_spacing(input_table input_ce
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@dom_html_table_element` | — |
-| `frame` | `@dom_string` | — |
+| `table` | `@dom_html_table_element` | Объект DOM, представляющий HTML-элемент table. † |
+| `frame` | `@dom_string` | Значение, присваиваемое свойству DOM `frame`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -19478,7 +19904,7 @@ document\dom\libdom\dom_html_table_element_set_frame(input_table input_frame)
 
 Источник: [html_table_element.h:79](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L79)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_cb8e3b130c8d8b36"></a>
@@ -19488,8 +19914,8 @@ document\dom\libdom\dom_html_table_element_set_frame(input_table input_frame)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@dom_html_table_element` | — |
-| `rules` | `@dom_string` | — |
+| `table` | `@dom_html_table_element` | Объект DOM, представляющий HTML-элемент table. † |
+| `rules` | `@dom_string` | Значение, присваиваемое свойству DOM `rules`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -19509,7 +19935,7 @@ document\dom\libdom\dom_html_table_element_set_rules(input_table input_rules)
 
 Источник: [html_table_element.h:85](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L85)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_8eda634145b9bc91"></a>
@@ -19519,8 +19945,8 @@ document\dom\libdom\dom_html_table_element_set_rules(input_table input_rules)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@dom_html_table_element` | — |
-| `summary` | `@dom_string` | — |
+| `table` | `@dom_html_table_element` | Объект DOM, представляющий HTML-элемент table. † |
+| `summary` | `@dom_string` | Значение, присваиваемое свойству DOM `summary`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -19540,7 +19966,7 @@ document\dom\libdom\dom_html_table_element_set_summary(input_table input_summary
 
 Источник: [html_table_element.h:91](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L91)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_5d850e5c0c7eb62e"></a>
@@ -19551,7 +19977,7 @@ document\dom\libdom\dom_html_table_element_set_summary(input_table input_summary
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `element` | `@dom_html_table_element` | object dom_html_table_element |
-| `t_foot` | `@dom_html_table_section_element` | — |
+| `t_foot` | `@dom_html_table_section_element` | Значение, присваиваемое свойству DOM `t_foot`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -19573,6 +19999,8 @@ document\dom\libdom\dom_html_table_element_set_t_foot(input_element input_t_foot
 
 Источник: [html_table_element.c:344](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_table_element.c#L344) · [html_table_element.h:37](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L37)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_0e37df86724cf993"></a>
 ## `dom_html_table_element_set_t_head`
@@ -19582,7 +20010,7 @@ document\dom\libdom\dom_html_table_element_set_t_foot(input_element input_t_foot
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `element` | `@dom_html_table_element` | object dom_html_table_element object dom_html_table_element |
-| `t_head` | `@dom_html_table_section_element` | — |
+| `t_head` | `@dom_html_table_section_element` | Значение, присваиваемое свойству DOM `t_head`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -19604,6 +20032,8 @@ document\dom\libdom\dom_html_table_element_set_t_head(input_element input_t_head
 
 Источник: [html_table_element.c:285](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_table_element.c#L285) · [html_table_element.h:31](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L31)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_b730a65f92bf55cb"></a>
 ## `dom_html_table_element_set_width`
@@ -19612,8 +20042,8 @@ document\dom\libdom\dom_html_table_element_set_t_head(input_element input_t_head
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@dom_html_table_element` | — |
-| `width` | `@dom_string` | — |
+| `table` | `@dom_html_table_element` | Объект DOM, представляющий HTML-элемент table. † |
+| `width` | `@dom_string` | Значение, присваиваемое свойству DOM `width`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -19633,7 +20063,7 @@ document\dom\libdom\dom_html_table_element_set_width(input_table input_width)
 
 Источник: [html_table_element.h:97](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_table_element.h#L97)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_efa90f303973d442"></a>
@@ -19666,6 +20096,8 @@ document\dom\libdom\dom_html_table_row_element_delete_cell(input_element input_i
 
 Источник: [html_tablerow_element.c:426](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_tablerow_element.c#L426) · [html_tablerow_element.h:60](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablerow_element.h#L60)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_2703fab552c3eea1"></a>
 ## `dom_html_table_row_element_get_align`
@@ -19674,8 +20106,8 @@ document\dom\libdom\dom_html_table_row_element_delete_cell(input_element input_i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@dom_html_table_row_element` | — |
-| `align` | `@@dom_string` | — |
+| `table` | `@dom_html_table_row_element` | Объект DOM, представляющий HTML-элемент tr. † |
+| `align` | `@@dom_string` | Значение свойства DOM `align`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -19695,7 +20127,7 @@ document\dom\libdom\dom_html_table_row_element_get_align(input_table input_align
 
 Источник: [html_tablerow_element.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablerow_element.h#L20)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_7c424fe25c67c51b"></a>
@@ -19705,8 +20137,8 @@ document\dom\libdom\dom_html_table_row_element_get_align(input_table input_align
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@dom_html_table_row_element` | — |
-| `bg_color` | `@@dom_string` | — |
+| `table` | `@dom_html_table_row_element` | Объект DOM, представляющий HTML-элемент tr. † |
+| `bg_color` | `@@dom_string` | Значение свойства DOM `bg_color`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -19726,7 +20158,7 @@ document\dom\libdom\dom_html_table_row_element_get_bg_color(input_table input_bg
 
 Источник: [html_tablerow_element.h:26](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablerow_element.h#L26)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_163e0611e5cfed46"></a>
@@ -19737,7 +20169,7 @@ document\dom\libdom\dom_html_table_row_element_get_bg_color(input_table input_bg
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `element` | `@dom_html_table_row_element` | object dom_html_table_element |
-| `cells` | `@@dom_html_collection` | — |
+| `cells` | `@@dom_html_collection` | Значение свойства DOM `cells`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -19759,6 +20191,8 @@ document\dom\libdom\dom_html_table_row_element_get_cells(input_element input_cel
 
 Источник: [html_tablerow_element.c:343](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_tablerow_element.c#L343) · [html_tablerow_element.h:56](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablerow_element.h#L56)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_973a6ba63d42786e"></a>
 ## `dom_html_table_row_element_get_ch`
@@ -19767,8 +20201,8 @@ document\dom\libdom\dom_html_table_row_element_get_cells(input_element input_cel
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@dom_html_table_row_element` | — |
-| `ch` | `@@dom_string` | — |
+| `table` | `@dom_html_table_row_element` | Объект DOM, представляющий HTML-элемент tr. † |
+| `ch` | `@@dom_string` | Значение свойства DOM `ch`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -19788,7 +20222,7 @@ document\dom\libdom\dom_html_table_row_element_get_ch(input_table input_ch)
 
 Источник: [html_tablerow_element.h:32](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablerow_element.h#L32)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_6d69ec8086a80cf5"></a>
@@ -19798,8 +20232,8 @@ document\dom\libdom\dom_html_table_row_element_get_ch(input_table input_ch)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@dom_html_table_row_element` | — |
-| `ch_off` | `@@dom_string` | — |
+| `table` | `@dom_html_table_row_element` | Объект DOM, представляющий HTML-элемент tr. † |
+| `ch_off` | `@@dom_string` | Значение свойства DOM `ch_off`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -19819,7 +20253,7 @@ document\dom\libdom\dom_html_table_row_element_get_ch_off(input_table input_ch_o
 
 Источник: [html_tablerow_element.h:38](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablerow_element.h#L38)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_50a83641e22ef8f6"></a>
@@ -19829,8 +20263,8 @@ document\dom\libdom\dom_html_table_row_element_get_ch_off(input_table input_ch_o
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@dom_html_table_row_element` | — |
-| `index` | `@int32_t` | — |
+| `table` | `@dom_html_table_row_element` | Объект DOM, представляющий HTML-элемент tr. † |
+| `index` | `@int32_t` | Значение свойства DOM `row_index`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -19852,6 +20286,8 @@ document\dom\libdom\dom_html_table_row_element_get_row_index(input_table input_i
 
 Источник: [html_tablerow_element.c:196](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_tablerow_element.c#L196) · [html_tablerow_element.h:50](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablerow_element.h#L50)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_30c67cd5cb2e7ed8"></a>
 ## `dom_html_table_row_element_get_section_row_index`
@@ -19860,8 +20296,8 @@ document\dom\libdom\dom_html_table_row_element_get_row_index(input_table input_i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_row` | `@dom_html_table_row_element` | — |
-| `section_row_index` | `@int32_t` | — |
+| `table_row` | `@dom_html_table_row_element` | Объект DOM, представляющий HTML-элемент tr. † |
+| `section_row_index` | `@int32_t` | Значение свойства DOM `section_row_index`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -19883,6 +20319,8 @@ document\dom\libdom\dom_html_table_row_element_get_section_row_index(input_table
 
 Источник: [html_tablerow_element.c:293](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_tablerow_element.c#L293) · [html_tablerow_element.h:53](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablerow_element.h#L53)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_5c15b3d51787e78c"></a>
 ## `dom_html_table_row_element_get_v_align`
@@ -19891,8 +20329,8 @@ document\dom\libdom\dom_html_table_row_element_get_section_row_index(input_table
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@dom_html_table_row_element` | — |
-| `v_align` | `@@dom_string` | — |
+| `table` | `@dom_html_table_row_element` | Объект DOM, представляющий HTML-элемент tr. † |
+| `v_align` | `@@dom_string` | Значение свойства DOM `v_align`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -19912,7 +20350,7 @@ document\dom\libdom\dom_html_table_row_element_get_v_align(input_table input_v_a
 
 Источник: [html_tablerow_element.h:44](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablerow_element.h#L44)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_cddb5d3527342110"></a>
@@ -19946,6 +20384,8 @@ document\dom\libdom\dom_html_table_row_element_insert_cell(input_element input_i
 
 Источник: [html_tablerow_element.c:359](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_tablerow_element.c#L359) · [html_tablerow_element.h:64](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablerow_element.h#L64)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_39e3b69f1ab564c9"></a>
 ## `dom_html_table_row_element_set_align`
@@ -19954,8 +20394,8 @@ document\dom\libdom\dom_html_table_row_element_insert_cell(input_element input_i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@dom_html_table_row_element` | — |
-| `align` | `@dom_string` | — |
+| `table` | `@dom_html_table_row_element` | Объект DOM, представляющий HTML-элемент tr. † |
+| `align` | `@dom_string` | Значение, присваиваемое свойству DOM `align`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -19975,7 +20415,7 @@ document\dom\libdom\dom_html_table_row_element_set_align(input_table input_align
 
 Источник: [html_tablerow_element.h:23](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablerow_element.h#L23)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_23a87d7bcefc3f20"></a>
@@ -19985,8 +20425,8 @@ document\dom\libdom\dom_html_table_row_element_set_align(input_table input_align
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@dom_html_table_row_element` | — |
-| `bg_color` | `@dom_string` | — |
+| `table` | `@dom_html_table_row_element` | Объект DOM, представляющий HTML-элемент tr. † |
+| `bg_color` | `@dom_string` | Значение, присваиваемое свойству DOM `bg_color`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -20006,7 +20446,7 @@ document\dom\libdom\dom_html_table_row_element_set_bg_color(input_table input_bg
 
 Источник: [html_tablerow_element.h:29](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablerow_element.h#L29)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_6089a2411282165e"></a>
@@ -20016,8 +20456,8 @@ document\dom\libdom\dom_html_table_row_element_set_bg_color(input_table input_bg
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@dom_html_table_row_element` | — |
-| `ch` | `@dom_string` | — |
+| `table` | `@dom_html_table_row_element` | Объект DOM, представляющий HTML-элемент tr. † |
+| `ch` | `@dom_string` | Значение, присваиваемое свойству DOM `ch`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -20037,7 +20477,7 @@ document\dom\libdom\dom_html_table_row_element_set_ch(input_table input_ch)
 
 Источник: [html_tablerow_element.h:35](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablerow_element.h#L35)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_cde6fcf4f5237469"></a>
@@ -20047,8 +20487,8 @@ document\dom\libdom\dom_html_table_row_element_set_ch(input_table input_ch)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@dom_html_table_row_element` | — |
-| `ch_off` | `@dom_string` | — |
+| `table` | `@dom_html_table_row_element` | Объект DOM, представляющий HTML-элемент tr. † |
+| `ch_off` | `@dom_string` | Значение, присваиваемое свойству DOM `ch_off`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -20068,7 +20508,7 @@ document\dom\libdom\dom_html_table_row_element_set_ch_off(input_table input_ch_o
 
 Источник: [html_tablerow_element.h:41](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablerow_element.h#L41)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_a3a978eaa11178fc"></a>
@@ -20078,8 +20518,8 @@ document\dom\libdom\dom_html_table_row_element_set_ch_off(input_table input_ch_o
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@dom_html_table_row_element` | — |
-| `v_align` | `@dom_string` | — |
+| `table` | `@dom_html_table_row_element` | Объект DOM, представляющий HTML-элемент tr. † |
+| `v_align` | `@dom_string` | Значение, присваиваемое свойству DOM `v_align`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -20099,7 +20539,7 @@ document\dom\libdom\dom_html_table_row_element_set_v_align(input_table input_v_a
 
 Источник: [html_tablerow_element.h:47](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablerow_element.h#L47)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_4e3d4fee4b93ab51"></a>
@@ -20132,6 +20572,8 @@ document\dom\libdom\dom_html_table_section_element_delete_row(input_element inpu
 
 Источник: [html_tablesection_element.c:290](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_tablesection_element.c#L290) · [html_tablesection_element.h:54](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablesection_element.h#L54)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_20d7c17124f43f22"></a>
 ## `dom_html_table_section_element_get_align`
@@ -20140,8 +20582,8 @@ document\dom\libdom\dom_html_table_section_element_delete_row(input_element inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_section` | `@dom_html_table_section_element` | — |
-| `align` | `@@dom_string` | — |
+| `table_section` | `@dom_html_table_section_element` | Объект DOM, представляющий HTML-элемент thead/tbody/tfoot. † |
+| `align` | `@@dom_string` | Значение свойства DOM `align`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -20161,7 +20603,7 @@ document\dom\libdom\dom_html_table_section_element_get_align(input_table_section
 
 Источник: [html_tablesection_element.h:23](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablesection_element.h#L23)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_986b151785d76786"></a>
@@ -20171,8 +20613,8 @@ document\dom\libdom\dom_html_table_section_element_get_align(input_table_section
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_section` | `@dom_html_table_section_element` | — |
-| `ch` | `@@dom_string` | — |
+| `table_section` | `@dom_html_table_section_element` | Объект DOM, представляющий HTML-элемент thead/tbody/tfoot. † |
+| `ch` | `@@dom_string` | Значение свойства DOM `ch`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -20192,7 +20634,7 @@ document\dom\libdom\dom_html_table_section_element_get_ch(input_table_section in
 
 Источник: [html_tablesection_element.h:29](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablesection_element.h#L29)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_43d5d72ddba8fd81"></a>
@@ -20202,8 +20644,8 @@ document\dom\libdom\dom_html_table_section_element_get_ch(input_table_section in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_section` | `@dom_html_table_section_element` | — |
-| `ch_off` | `@@dom_string` | — |
+| `table_section` | `@dom_html_table_section_element` | Объект DOM, представляющий HTML-элемент thead/tbody/tfoot. † |
+| `ch_off` | `@@dom_string` | Значение свойства DOM `ch_off`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -20223,7 +20665,7 @@ document\dom\libdom\dom_html_table_section_element_get_ch_off(input_table_sectio
 
 Источник: [html_tablesection_element.h:35](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablesection_element.h#L35)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_93dd0a21d9ba0bc3"></a>
@@ -20256,6 +20698,8 @@ document\dom\libdom\dom_html_table_section_element_get_rows(input_table_section 
 
 Источник: [html_tablesection_element.c:207](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_tablesection_element.c#L207) · [html_tablesection_element.h:47](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablesection_element.h#L47)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_8062387995cf464d"></a>
 ## `dom_html_table_section_element_get_v_align`
@@ -20264,8 +20708,8 @@ document\dom\libdom\dom_html_table_section_element_get_rows(input_table_section 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_section` | `@dom_html_table_section_element` | — |
-| `v_align` | `@@dom_string` | — |
+| `table_section` | `@dom_html_table_section_element` | Объект DOM, представляющий HTML-элемент thead/tbody/tfoot. † |
+| `v_align` | `@@dom_string` | Значение свойства DOM `v_align`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -20285,7 +20729,7 @@ document\dom\libdom\dom_html_table_section_element_get_v_align(input_table_secti
 
 Источник: [html_tablesection_element.h:41](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablesection_element.h#L41)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e43615b82e8308ca"></a>
@@ -20319,6 +20763,8 @@ document\dom\libdom\dom_html_table_section_element_insert_row(input_element inpu
 
 Источник: [html_tablesection_element.c:223](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_tablesection_element.c#L223) · [html_tablesection_element.h:50](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablesection_element.h#L50)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_bfed6a2cdfc1bd76"></a>
 ## `dom_html_table_section_element_set_align`
@@ -20327,8 +20773,8 @@ document\dom\libdom\dom_html_table_section_element_insert_row(input_element inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_section` | `@dom_html_table_section_element` | — |
-| `align` | `@dom_string` | — |
+| `table_section` | `@dom_html_table_section_element` | Объект DOM, представляющий HTML-элемент thead/tbody/tfoot. † |
+| `align` | `@dom_string` | Значение, присваиваемое свойству DOM `align`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -20348,7 +20794,7 @@ document\dom\libdom\dom_html_table_section_element_set_align(input_table_section
 
 Источник: [html_tablesection_element.h:26](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablesection_element.h#L26)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_73da1feecc841468"></a>
@@ -20358,8 +20804,8 @@ document\dom\libdom\dom_html_table_section_element_set_align(input_table_section
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_section` | `@dom_html_table_section_element` | — |
-| `ch` | `@dom_string` | — |
+| `table_section` | `@dom_html_table_section_element` | Объект DOM, представляющий HTML-элемент thead/tbody/tfoot. † |
+| `ch` | `@dom_string` | Значение, присваиваемое свойству DOM `ch`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -20379,7 +20825,7 @@ document\dom\libdom\dom_html_table_section_element_set_ch(input_table_section in
 
 Источник: [html_tablesection_element.h:32](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablesection_element.h#L32)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_97d0256dbb2d8e24"></a>
@@ -20389,8 +20835,8 @@ document\dom\libdom\dom_html_table_section_element_set_ch(input_table_section in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_section` | `@dom_html_table_section_element` | — |
-| `ch_off` | `@dom_string` | — |
+| `table_section` | `@dom_html_table_section_element` | Объект DOM, представляющий HTML-элемент thead/tbody/tfoot. † |
+| `ch_off` | `@dom_string` | Значение, присваиваемое свойству DOM `ch_off`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -20410,7 +20856,7 @@ document\dom\libdom\dom_html_table_section_element_set_ch_off(input_table_sectio
 
 Источник: [html_tablesection_element.h:38](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablesection_element.h#L38)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_a8f6ec26b6fe286b"></a>
@@ -20420,8 +20866,8 @@ document\dom\libdom\dom_html_table_section_element_set_ch_off(input_table_sectio
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table_section` | `@dom_html_table_section_element` | — |
-| `v_align` | `@dom_string` | — |
+| `table_section` | `@dom_html_table_section_element` | Объект DOM, представляющий HTML-элемент thead/tbody/tfoot. † |
+| `v_align` | `@dom_string` | Значение, присваиваемое свойству DOM `v_align`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -20441,7 +20887,7 @@ document\dom\libdom\dom_html_table_section_element_set_v_align(input_table_secti
 
 Источник: [html_tablesection_element.h:44](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_tablesection_element.h#L44)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_5834803e39f58b3d"></a>
@@ -20473,6 +20919,8 @@ document\dom\libdom\dom_html_text_area_element_blur(input_ele)
 
 Источник: [html_text_area_element.c:464](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_text_area_element.c#L464) · [html_text_area_element.h:78](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_text_area_element.h#L78)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_58fa931c5f79750b"></a>
 ## `dom_html_text_area_element_focus`
@@ -20503,6 +20951,8 @@ document\dom\libdom\dom_html_text_area_element_focus(input_ele)
 
 Источник: [html_text_area_element.c:484](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_text_area_element.c#L484) · [html_text_area_element.h:79](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_text_area_element.h#L79)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_3a4c98494b4f54d1"></a>
 ## `dom_html_text_area_element_get_access_key`
@@ -20511,8 +20961,8 @@ document\dom\libdom\dom_html_text_area_element_focus(input_ele)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text_area` | `@dom_html_text_area_element` | — |
-| `access_key` | `@@dom_string` | — |
+| `text_area` | `@dom_html_text_area_element` | Объект DOM, представляющий HTML-элемент textarea. † |
+| `access_key` | `@@dom_string` | Значение свойства DOM `access_key`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -20532,7 +20982,7 @@ document\dom\libdom\dom_html_text_area_element_get_access_key(input_text_area in
 
 Источник: [html_text_area_element.h:27](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_text_area_element.h#L27)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_c5b12ee2bdf69728"></a>
@@ -20542,8 +20992,8 @@ document\dom\libdom\dom_html_text_area_element_get_access_key(input_text_area in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text_area` | `@dom_html_text_area_element` | — |
-| `cols` | `@int32_t` | — |
+| `text_area` | `@dom_html_text_area_element` | Объект DOM, представляющий HTML-элемент textarea. † |
+| `cols` | `@int32_t` | Значение свойства DOM `cols`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -20563,7 +21013,7 @@ document\dom\libdom\dom_html_text_area_element_get_cols(input_text_area input_co
 
 Источник: [html_text_area_element.h:39](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_text_area_element.h#L39)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e6ccc14cba74d18b"></a>
@@ -20574,7 +21024,7 @@ document\dom\libdom\dom_html_text_area_element_get_cols(input_text_area input_co
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `text_area` | `@dom_html_text_area_element` | object dom_html_text_area_element |
-| `default_value` | `@@dom_string` | — |
+| `default_value` | `@@dom_string` | Значение свойства DOM `default_value`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -20595,6 +21045,8 @@ document\dom\libdom\dom_html_text_area_element_get_default_value(input_text_area
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [html_text_area_element.c:164](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_text_area_element.c#L164) · [html_text_area_element.h:18](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_text_area_element.h#L18)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_849548b24122d699"></a>
@@ -20627,6 +21079,8 @@ document\dom\libdom\dom_html_text_area_element_get_disabled(input_text_area inpu
 
 Источник: [html_text_area_element.c:108](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_text_area_element.c#L108) · [html_text_area_element.h:33](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_text_area_element.h#L33)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_e0f4f75a52870ea2"></a>
 ## `dom_html_text_area_element_get_form`
@@ -20635,8 +21089,8 @@ document\dom\libdom\dom_html_text_area_element_get_disabled(input_text_area inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text_area` | `@dom_html_text_area_element` | — |
-| `form` | `@@dom_html_form_element` | — |
+| `text_area` | `@dom_html_text_area_element` | Объект DOM, представляющий HTML-элемент textarea. † |
+| `form` | `@@dom_html_form_element` | Значение свойства DOM `form`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -20656,7 +21110,7 @@ document\dom\libdom\dom_html_text_area_element_get_form(input_text_area input_fo
 
 Источник: [html_text_area_element.h:24](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_text_area_element.h#L24)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_2aadcf3288c98bc1"></a>
@@ -20666,8 +21120,8 @@ document\dom\libdom\dom_html_text_area_element_get_form(input_text_area input_fo
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text_area` | `@dom_html_text_area_element` | — |
-| `name` | `@@dom_string` | — |
+| `text_area` | `@dom_html_text_area_element` | Объект DOM, представляющий HTML-элемент textarea. † |
+| `name` | `@@dom_string` | Значение свойства DOM `name`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -20687,7 +21141,7 @@ document\dom\libdom\dom_html_text_area_element_get_name(input_text_area input_na
 
 Источник: [html_text_area_element.h:51](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_text_area_element.h#L51)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_1dffd820ec8353b1"></a>
@@ -20698,7 +21152,7 @@ document\dom\libdom\dom_html_text_area_element_get_name(input_text_area input_na
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `text_area` | `@dom_html_text_area_element` | object dom_html_text_area_element |
-| `read_only` | `@native_bool` | — |
+| `read_only` | `@native_bool` | Значение свойства DOM `read_only`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -20720,6 +21174,8 @@ document\dom\libdom\dom_html_text_area_element_get_read_only(input_text_area inp
 
 Источник: [html_text_area_element.c:136](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_text_area_element.c#L136) · [html_text_area_element.h:57](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_text_area_element.h#L57)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_f87ca8e1ec325103"></a>
 ## `dom_html_text_area_element_get_rows`
@@ -20728,8 +21184,8 @@ document\dom\libdom\dom_html_text_area_element_get_read_only(input_text_area inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text_area` | `@dom_html_text_area_element` | — |
-| `rows` | `@int32_t` | — |
+| `text_area` | `@dom_html_text_area_element` | Объект DOM, представляющий HTML-элемент textarea. † |
+| `rows` | `@int32_t` | Значение свойства DOM `rows`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -20749,7 +21205,7 @@ document\dom\libdom\dom_html_text_area_element_get_rows(input_text_area input_ro
 
 Источник: [html_text_area_element.h:45](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_text_area_element.h#L45)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_9a15595e2059bbaa"></a>
@@ -20759,8 +21215,8 @@ document\dom\libdom\dom_html_text_area_element_get_rows(input_text_area input_ro
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text_area` | `@dom_html_text_area_element` | — |
-| `tab_index` | `@int32_t` | — |
+| `text_area` | `@dom_html_text_area_element` | Объект DOM, представляющий HTML-элемент textarea. † |
+| `tab_index` | `@int32_t` | Значение свойства DOM `tab_index`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -20780,7 +21236,7 @@ document\dom\libdom\dom_html_text_area_element_get_tab_index(input_text_area inp
 
 Источник: [html_text_area_element.h:63](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_text_area_element.h#L63)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_ff68915e4fa87800"></a>
@@ -20790,8 +21246,8 @@ document\dom\libdom\dom_html_text_area_element_get_tab_index(input_text_area inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text_area` | `@dom_html_text_area_element` | — |
-| `type` | `@@dom_string` | — |
+| `text_area` | `@dom_html_text_area_element` | Объект DOM, представляющий HTML-элемент textarea. † |
+| `type` | `@@dom_string` | Значение свойства DOM `type`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -20811,7 +21267,7 @@ document\dom\libdom\dom_html_text_area_element_get_type(input_text_area input_ty
 
 Источник: [html_text_area_element.h:69](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_text_area_element.h#L69)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_08a066ac532aea5a"></a>
@@ -20822,7 +21278,7 @@ document\dom\libdom\dom_html_text_area_element_get_type(input_text_area input_ty
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `text_area` | `@dom_html_text_area_element` | object dom_html_text_area_element |
-| `value` | `@@dom_string` | — |
+| `value` | `@@dom_string` | Значение свойства DOM `value`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -20843,6 +21299,8 @@ document\dom\libdom\dom_html_text_area_element_get_value(input_text_area input_v
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [html_text_area_element.c:214](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_text_area_element.c#L214) · [html_text_area_element.h:72](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_text_area_element.h#L72)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_d1ba941f6b32a98c"></a>
@@ -20874,6 +21332,8 @@ document\dom\libdom\dom_html_text_area_element_select(input_ele)
 
 Источник: [html_text_area_element.c:504](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_text_area_element.c#L504) · [html_text_area_element.h:80](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_text_area_element.h#L80)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_3ced66a9ef5ea515"></a>
 ## `dom_html_text_area_element_set_access_key`
@@ -20882,8 +21342,8 @@ document\dom\libdom\dom_html_text_area_element_select(input_ele)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text_area` | `@dom_html_text_area_element` | — |
-| `access_key` | `@dom_string` | — |
+| `text_area` | `@dom_html_text_area_element` | Объект DOM, представляющий HTML-элемент textarea. † |
+| `access_key` | `@dom_string` | Значение, присваиваемое свойству DOM `access_key`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -20903,7 +21363,7 @@ document\dom\libdom\dom_html_text_area_element_set_access_key(input_text_area in
 
 Источник: [html_text_area_element.h:30](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_text_area_element.h#L30)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_2671760ae9a61793"></a>
@@ -20913,8 +21373,8 @@ document\dom\libdom\dom_html_text_area_element_set_access_key(input_text_area in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text_area` | `@dom_html_text_area_element` | — |
-| `cols` | `uint32_t` | — |
+| `text_area` | `@dom_html_text_area_element` | Объект DOM, представляющий HTML-элемент textarea. † |
+| `cols` | `uint32_t` | Значение, присваиваемое свойству DOM `cols`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -20934,7 +21394,7 @@ document\dom\libdom\dom_html_text_area_element_set_cols(input_text_area input_co
 
 Источник: [html_text_area_element.h:42](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_text_area_element.h#L42)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_ebf24f00a2147ff0"></a>
@@ -20945,7 +21405,7 @@ document\dom\libdom\dom_html_text_area_element_set_cols(input_text_area input_co
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `text_area` | `@dom_html_text_area_element` | object dom_html_text_area_element |
-| `default_value` | `@dom_string` | — |
+| `default_value` | `@dom_string` | Значение, присваиваемое свойству DOM `default_value`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -20966,6 +21426,8 @@ document\dom\libdom\dom_html_text_area_element_set_default_value(input_text_area
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [html_text_area_element.c:192](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_text_area_element.c#L192) · [html_text_area_element.h:21](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_text_area_element.h#L21)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_db061440ab21df20"></a>
@@ -20998,6 +21460,8 @@ document\dom\libdom\dom_html_text_area_element_set_disabled(input_text_area inpu
 
 Источник: [html_text_area_element.c:122](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_text_area_element.c#L122) · [html_text_area_element.h:36](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_text_area_element.h#L36)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_f5fd45fda6412908"></a>
 ## `dom_html_text_area_element_set_name`
@@ -21006,8 +21470,8 @@ document\dom\libdom\dom_html_text_area_element_set_disabled(input_text_area inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text_area` | `@dom_html_text_area_element` | — |
-| `name` | `@dom_string` | — |
+| `text_area` | `@dom_html_text_area_element` | Объект DOM, представляющий HTML-элемент textarea. † |
+| `name` | `@dom_string` | Значение, присваиваемое свойству DOM `name`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -21027,7 +21491,7 @@ document\dom\libdom\dom_html_text_area_element_set_name(input_text_area input_na
 
 Источник: [html_text_area_element.h:54](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_text_area_element.h#L54)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_9063d959d5bb97d8"></a>
@@ -21038,7 +21502,7 @@ document\dom\libdom\dom_html_text_area_element_set_name(input_text_area input_na
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `text_area` | `@dom_html_text_area_element` | object dom_html_text_area_element |
-| `read_only` | `native_bool` | — |
+| `read_only` | `native_bool` | Значение, присваиваемое свойству DOM `read_only`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -21060,6 +21524,8 @@ document\dom\libdom\dom_html_text_area_element_set_read_only(input_text_area inp
 
 Источник: [html_text_area_element.c:150](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_text_area_element.c#L150) · [html_text_area_element.h:60](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_text_area_element.h#L60)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_49fdcdefee9fc2d4"></a>
 ## `dom_html_text_area_element_set_rows`
@@ -21068,8 +21534,8 @@ document\dom\libdom\dom_html_text_area_element_set_read_only(input_text_area inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text_area` | `@dom_html_text_area_element` | — |
-| `rows` | `uint32_t` | — |
+| `text_area` | `@dom_html_text_area_element` | Объект DOM, представляющий HTML-элемент textarea. † |
+| `rows` | `uint32_t` | Значение, присваиваемое свойству DOM `rows`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -21089,7 +21555,7 @@ document\dom\libdom\dom_html_text_area_element_set_rows(input_text_area input_ro
 
 Источник: [html_text_area_element.h:48](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_text_area_element.h#L48)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_2b867f43a4314063"></a>
@@ -21099,8 +21565,8 @@ document\dom\libdom\dom_html_text_area_element_set_rows(input_text_area input_ro
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text_area` | `@dom_html_text_area_element` | — |
-| `tab_index` | `uint32_t` | — |
+| `text_area` | `@dom_html_text_area_element` | Объект DOM, представляющий HTML-элемент textarea. † |
+| `tab_index` | `uint32_t` | Значение, присваиваемое свойству DOM `tab_index`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -21120,7 +21586,7 @@ document\dom\libdom\dom_html_text_area_element_set_tab_index(input_text_area inp
 
 Источник: [html_text_area_element.h:66](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_text_area_element.h#L66)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_1193afdccb8e0d41"></a>
@@ -21131,7 +21597,7 @@ document\dom\libdom\dom_html_text_area_element_set_tab_index(input_text_area inp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `text_area` | `@dom_html_text_area_element` | object dom_html_text_area_element |
-| `value` | `@dom_string` | — |
+| `value` | `@dom_string` | Значение, присваиваемое свойству DOM `value`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -21152,6 +21618,8 @@ document\dom\libdom\dom_html_text_area_element_set_value(input_text_area input_v
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [html_text_area_element.c:247](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_text_area_element.c#L247) · [html_text_area_element.h:75](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_text_area_element.h#L75)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_69e11e43ba218a39"></a>
@@ -21184,6 +21652,8 @@ document\dom\libdom\dom_html_title_element_get_text(input_ele input_text)
 
 Источник: [html_title_element.c:150](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_title_element.c#L150) · [html_title_element.h:16](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_title_element.h#L16)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_7bc11c7bdbc4f44a"></a>
 ## `dom_html_title_element_set_text`
@@ -21215,6 +21685,8 @@ document\dom\libdom\dom_html_title_element_set_text(input_ele input_text)
 
 Источник: [html_title_element.c:163](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_title_element.c#L163) · [html_title_element.h:19](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_title_element.h#L19)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_5a21269799c0bc0f"></a>
 ## `dom_html_u_list_element_get_compact`
@@ -21224,7 +21696,7 @@ document\dom\libdom\dom_html_title_element_set_text(input_ele input_text)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ele` | `@dom_html_u_list_element` | object dom_html_u_list_element |
-| `compact` | `@native_bool` | — |
+| `compact` | `@native_bool` | Значение свойства DOM `compact`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -21246,6 +21718,8 @@ document\dom\libdom\dom_html_u_list_element_get_compact(input_ele input_compact)
 
 Источник: [html_ulist_element.c:87](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_ulist_element.c#L87) · [html_ulist_element.h:17](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_ulist_element.h#L17)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_0b4dad24fbf5bdd1"></a>
 ## `dom_html_u_list_element_get_type`
@@ -21255,7 +21729,7 @@ document\dom\libdom\dom_html_u_list_element_get_compact(input_ele input_compact)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ele` | `@dom_html_u_list_element` | — |
-| `type` | `@@dom_string` | — |
+| `type` | `@@dom_string` | Значение свойства DOM `type`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -21275,7 +21749,7 @@ document\dom\libdom\dom_html_u_list_element_get_type(input_ele input_type)
 
 Источник: [html_ulist_element.h:23](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_ulist_element.h#L23)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_421dbc6c33a34347"></a>
@@ -21286,7 +21760,7 @@ document\dom\libdom\dom_html_u_list_element_get_type(input_ele input_type)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ele` | `@dom_html_u_list_element` | object dom_html_u_list_element |
-| `compact` | `native_bool` | — |
+| `compact` | `native_bool` | Значение, присваиваемое свойству DOM `compact`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -21308,6 +21782,8 @@ document\dom\libdom\dom_html_u_list_element_set_compact(input_ele input_compact)
 
 Источник: [html_ulist_element.c:99](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_ulist_element.c#L99) · [html_ulist_element.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_ulist_element.h#L20)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_99a536cc6e6a2cc9"></a>
 ## `dom_html_u_list_element_set_type`
@@ -21317,7 +21793,7 @@ document\dom\libdom\dom_html_u_list_element_set_compact(input_ele input_compact)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ele` | `@dom_html_u_list_element` | — |
-| `type` | `@dom_string` | — |
+| `type` | `@dom_string` | Значение, присваиваемое свойству DOM `type`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -21337,7 +21813,7 @@ document\dom\libdom\dom_html_u_list_element_set_type(input_ele input_type)
 
 Источник: [html_ulist_element.h:26](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_ulist_element.h#L26)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_3c8fe2ca89d9eb33"></a>
@@ -21374,6 +21850,8 @@ document\dom\libdom\dom_hubbub_fragment_parser_create(input_params input_documen
 
 Источник: [parser.c:868](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.c#L868) · [parser.h:73](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L73) · [parser.h:74](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L74)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_ab9d6a0f807683ea"></a>
 ## `dom_hubbub_parser_completed`
@@ -21405,6 +21883,8 @@ document\dom\libdom\dom_hubbub_parser_completed(input_parser)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [parser.c:1031](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.c#L1031) · [parser.h:90](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L90) · [parser.h:91](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L91)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_22dd82d4acca2ccb"></a>
@@ -21438,6 +21918,8 @@ document\dom\libdom\dom_hubbub_parser_create(input_params input_parser input_doc
 
 Источник: [parser.c:741](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.c#L741) · [parser.h:68](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L68) · [parser.h:69](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L69)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_0df3eae5fc69d9d3"></a>
 ## `dom_hubbub_parser_destroy`
@@ -21465,6 +21947,8 @@ document\dom\libdom\dom_hubbub_parser_destroy(input_parser)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [parser.c:992](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.c#L992) · [parser.h:79](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L79) · [parser.h:80](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L80)
+
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_bf9fbe7b242b8392"></a>
@@ -21499,6 +21983,8 @@ document\dom\libdom\dom_hubbub_parser_get_encoding(input_parser input_source)
 
 Источник: [parser.c:1055](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.c#L1055) · [parser.h:93](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L93) · [parser.h:94](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L94)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_c371a6fadd00e001"></a>
 ## `dom_hubbub_parser_insert_chunk`
@@ -21530,6 +22016,8 @@ document\dom\libdom\dom_hubbub_parser_insert_chunk(input_parser input_data input
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [parser.h:86](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L86) · [parser.h:87](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L87)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_b50c667beada9fea"></a>
@@ -21565,6 +22053,8 @@ document\dom\libdom\dom_hubbub_parser_parse_chunk(input_parser input_data input_
 
 Источник: [parser.c:1010](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.c#L1010) · [parser.h:82](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L82) · [parser.h:83](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L83)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_20f78fe091e31cbc"></a>
 ## `dom_hubbub_parser_pause`
@@ -21595,6 +22085,8 @@ document\dom\libdom\dom_hubbub_parser_pause(input_parser input_pause)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [parser.h:97](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L97) · [parser.h:105](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L105)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_f40c68b8b1831ab1"></a>
@@ -21635,6 +22127,8 @@ document\dom\libdom\dom_implementation_create_document(input_impl_type input_nam
 
 Источник: [implementation.c:123](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/implementation.c#L123) · [implementation.h:41](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/implementation.h#L41)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_4488c29556c01d7a"></a>
 ## `dom_implementation_create_document_type`
@@ -21670,6 +22164,8 @@ document\dom\libdom\dom_implementation_create_document_type(input_qname input_pu
 
 Источник: [implementation.c:41](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/implementation.c#L41) · [implementation.h:36](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/implementation.h#L36)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_a9a5c73b94d1466f"></a>
 ## `dom_implementation_get_feature`
@@ -21704,6 +22200,8 @@ document\dom\libdom\dom_implementation_get_feature(input_feature input_version i
 
 Источник: [implementation.c:274](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/implementation.c#L274) · [implementation.h:49](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/implementation.h#L49)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_57c64d260f55ed06"></a>
 ## `dom_implementation_has_feature`
@@ -21736,6 +22234,8 @@ document\dom\libdom\dom_implementation_has_feature(input_feature input_version i
 
 Источник: [implementation.c:21](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/implementation.c#L21) · [implementation.h:32](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/implementation.h#L32)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_a47c62e8957481e9"></a>
 ## `dom_namednodemap_get_length`
@@ -21744,8 +22244,8 @@ document\dom\libdom\dom_implementation_has_feature(input_feature input_version i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `map` | `@struct_dom_namednodemap` | — |
-| `length` | `@dom_ulong` | — |
+| `map` | `@struct_dom_namednodemap` | Коллекция узлов DOM с доступом по имени. † |
+| `length` | `@dom_ulong` | Значение свойства DOM `length`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -21765,7 +22265,7 @@ document\dom\libdom\dom_namednodemap_get_length(input_map input_length)
 
 Источник: [namednodemap.h:22](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/namednodemap.h#L22)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_67b8bb3e99d85297"></a>
@@ -21775,7 +22275,7 @@ document\dom\libdom\dom_namednodemap_get_length(input_map input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `map` | `@struct_dom_namednodemap` | — |
+| `map` | `@struct_dom_namednodemap` | Коллекция узлов DOM с доступом по имени. † |
 
 ```c
 void dom_namednodemap_ref ( struct dom_namednodemap * map )
@@ -21793,7 +22293,7 @@ document\dom\libdom\dom_namednodemap_ref(input_map)
 
 Источник: [namednodemap.h:19](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/namednodemap.h#L19)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_f7ff4f9866357609"></a>
@@ -21803,7 +22303,7 @@ document\dom\libdom\dom_namednodemap_ref(input_map)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `map` | `@struct_dom_namednodemap` | — |
+| `map` | `@struct_dom_namednodemap` | Коллекция узлов DOM с доступом по имени. † |
 
 ```c
 void dom_namednodemap_unref ( struct dom_namednodemap * map )
@@ -21821,7 +22321,7 @@ document\dom\libdom\dom_namednodemap_unref(input_map)
 
 Источник: [namednodemap.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/namednodemap.h#L20)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e1105d10562346f1"></a>
@@ -21853,6 +22353,8 @@ document\dom\libdom\dom_namespace_finalise()
 
 Источник: [namespace.c:80](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/utils/namespace.c#L80) · [dom.h:121](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/dom.h#L121) · [dom.h:122](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/dom.h#L122)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_571e8ede95aa0197"></a>
 ## `dom_node_append_child`
@@ -21882,6 +22384,8 @@ document\dom\libdom\dom_node_append_child(input_node input_new_child input_resul
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [node.h:368](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L368) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_node_append_child](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L368)
 
 
 <a id="method-capi_b36efe0bf5e2dcb2"></a>
@@ -21913,6 +22417,8 @@ document\dom\libdom\dom_node_clone_node(input_node input_deep input_result)
 
 Источник: [node.h:389](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L389) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_node_clone_node](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L389)
+
 
 <a id="method-capi_56d8e780256e6cb9"></a>
 ## `dom_node_compare_document_position`
@@ -21943,6 +22449,8 @@ document\dom\libdom\dom_node_compare_document_position(input_node input_other in
 
 Источник: [node.h:466](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L466) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_node_compare_document_position](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L466)
+
 
 <a id="method-capi_1d040cdf9138fd55"></a>
 ## `dom_node_get_attributes`
@@ -21952,7 +22460,7 @@ document\dom\libdom\dom_node_compare_document_position(input_node input_other in
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
-| `result` | `@@struct_dom_namednodemap` | — |
+| `result` | `@@struct_dom_namednodemap` | Значение свойства DOM `attributes`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -21972,6 +22480,8 @@ document\dom\libdom\dom_node_get_attributes(input_node input_result)
 
 Источник: [node.h:310](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L310) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_node_get_attributes](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L310)
+
 
 <a id="method-capi_57e039b328d099c5"></a>
 ## `dom_node_get_base`
@@ -21981,7 +22491,7 @@ document\dom\libdom\dom_node_get_attributes(input_node input_result)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
-| `result` | `@@dom_string` | — |
+| `result` | `@@dom_string` | Значение свойства DOM `base`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -22001,6 +22511,8 @@ document\dom\libdom\dom_node_get_base(input_node input_result)
 
 Источник: [node.h:458](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L458) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_node_get_base](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L458)
+
 
 <a id="method-capi_080387c3722b13e5"></a>
 ## `dom_node_get_child_nodes`
@@ -22010,7 +22522,7 @@ document\dom\libdom\dom_node_get_base(input_node input_result)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
-| `result` | `@@struct_dom_nodelist` | — |
+| `result` | `@@struct_dom_nodelist` | Значение свойства DOM `child_nodes`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -22030,6 +22542,8 @@ document\dom\libdom\dom_node_get_child_nodes(input_node input_result)
 
 Источник: [node.h:260](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L260) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_node_get_child_nodes](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L260)
+
 
 <a id="method-capi_fa8f78be67036c4d"></a>
 ## `dom_node_get_feature`
@@ -22039,9 +22553,9 @@ document\dom\libdom\dom_node_get_child_nodes(input_node input_result)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
-| `feature` | `@dom_string` | — |
-| `version` | `@dom_string` | — |
-| `result` | `@@` | — |
+| `feature` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
+| `version` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
+| `result` | `@@` | Место для результата операции. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -22059,7 +22573,9 @@ document\dom\libdom\dom_node_get_feature(input_node input_feature input_version 
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [node.h:548](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L548) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
+Источник: [node.h:548](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L548) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_node_get_feature](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L548)
 
 
 <a id="method-capi_0cb5052cd6af8d82"></a>
@@ -22090,6 +22606,8 @@ document\dom\libdom\dom_node_get_first_child(input_node input_result)
 
 Источник: [node.h:269](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L269) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_node_get_first_child](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L269)
+
 
 <a id="method-capi_ab493a2295c1daad"></a>
 ## `dom_node_get_last_child`
@@ -22119,6 +22637,8 @@ document\dom\libdom\dom_node_get_last_child(input_node input_result)
 
 Источник: [node.h:279](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L279) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_node_get_last_child](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L279)
+
 
 <a id="method-capi_1b6d881c26fa5589"></a>
 ## `dom_node_get_local_name`
@@ -22128,7 +22648,7 @@ document\dom\libdom\dom_node_get_last_child(input_node input_result)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
-| `result` | `@@dom_string` | — |
+| `result` | `@@dom_string` | Значение свойства DOM `local_name`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -22148,6 +22668,8 @@ document\dom\libdom\dom_node_get_local_name(input_node input_result)
 
 Источник: [node.h:441](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L441) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_node_get_local_name](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L441)
+
 
 <a id="method-capi_e71047728b35284c"></a>
 ## `dom_node_get_namespace`
@@ -22157,7 +22679,7 @@ document\dom\libdom\dom_node_get_local_name(input_node input_result)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
-| `result` | `@@dom_string` | — |
+| `result` | `@@dom_string` | Значение свойства DOM `namespace`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -22176,6 +22698,8 @@ document\dom\libdom\dom_node_get_namespace(input_node input_result)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [node.h:417](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L417) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_node_get_namespace](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L417)
 
 
 <a id="method-capi_093a9868c9a72bb2"></a>
@@ -22206,6 +22730,8 @@ document\dom\libdom\dom_node_get_next_sibling(input_node input_result)
 
 Источник: [node.h:300](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L300) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_node_get_next_sibling](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L300)
+
 
 <a id="method-capi_210eafb45f91a1c5"></a>
 ## `dom_node_get_node_name`
@@ -22215,7 +22741,7 @@ document\dom\libdom\dom_node_get_next_sibling(input_node input_result)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
-| `result` | `@@dom_string` | — |
+| `result` | `@@dom_string` | Значение свойства DOM `node_name`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -22237,6 +22763,8 @@ document\dom\libdom\dom_node_get_node_name(input_node input_result)
 
 Источник: [node.h:213](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L213) · [node.h:215](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L215) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_node_get_node_name](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L215)
+
 
 <a id="method-capi_73715297532b9ccf"></a>
 ## `dom_node_get_node_type`
@@ -22246,7 +22774,7 @@ document\dom\libdom\dom_node_get_node_name(input_node input_result)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
-| `result` | `@dom_node_type` | — |
+| `result` | `@dom_node_type` | Значение свойства DOM `node_type`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -22266,6 +22794,8 @@ document\dom\libdom\dom_node_get_node_type(input_node input_result)
 
 Источник: [node.h:241](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L241) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_node_get_node_type](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L241)
+
 
 <a id="method-capi_fa3cabe12f7f5788"></a>
 ## `dom_node_get_node_value`
@@ -22275,7 +22805,7 @@ document\dom\libdom\dom_node_get_node_type(input_node input_result)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
-| `result` | `@@dom_string` | — |
+| `result` | `@@dom_string` | Значение свойства DOM `node_value`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -22294,6 +22824,8 @@ document\dom\libdom\dom_node_get_node_value(input_node input_result)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [node.h:223](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L223) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_node_get_node_value](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L223)
 
 
 <a id="method-capi_b110d6b32efc671e"></a>
@@ -22324,6 +22856,8 @@ document\dom\libdom\dom_node_get_owner_document(input_node input_result)
 
 Источник: [node.h:319](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L319) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_node_get_owner_document](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L319)
+
 
 <a id="method-capi_5a25f8615153a5fe"></a>
 ## `dom_node_get_parent_node`
@@ -22353,6 +22887,8 @@ document\dom\libdom\dom_node_get_parent_node(input_node input_result)
 
 Источник: [node.h:250](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L250) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_node_get_parent_node](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L250)
+
 
 <a id="method-capi_1ee5cc551640cbcc"></a>
 ## `dom_node_get_prefix`
@@ -22362,7 +22898,7 @@ document\dom\libdom\dom_node_get_parent_node(input_node input_result)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
-| `result` | `@@dom_string` | — |
+| `result` | `@@dom_string` | Значение свойства DOM `prefix`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -22381,6 +22917,8 @@ document\dom\libdom\dom_node_get_prefix(input_node input_result)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [node.h:425](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L425) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_node_get_prefix](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L425)
 
 
 <a id="method-capi_f8d9980dde4276ee"></a>
@@ -22411,6 +22949,8 @@ document\dom\libdom\dom_node_get_previous_sibling(input_node input_result)
 
 Источник: [node.h:289](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L289) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_node_get_previous_sibling](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L289)
+
 
 <a id="method-capi_b8c3e80beea1d95b"></a>
 ## `dom_node_get_text_content`
@@ -22420,7 +22960,7 @@ document\dom\libdom\dom_node_get_previous_sibling(input_node input_result)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
-| `result` | `@@dom_string` | — |
+| `result` | `@@dom_string` | Значение свойства DOM `text_content`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -22440,6 +22980,8 @@ document\dom\libdom\dom_node_get_text_content(input_node input_result)
 
 Источник: [node.h:479](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L479) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_node_get_text_content](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L479)
+
 
 <a id="method-capi_0693377e376b43fe"></a>
 ## `dom_node_get_user_data`
@@ -22449,8 +22991,8 @@ document\dom\libdom\dom_node_get_text_content(input_node input_result)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `node` | `@const_struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
-| `key` | `@const_dom_string` | — |
-| `result` | `@@` | — |
+| `key` | `@const_dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
+| `result` | `@@` | Место для результата операции. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -22468,7 +23010,9 @@ document\dom\libdom\dom_node_get_user_data(input_node input_key input_result)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [node.h:570](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L570) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
+Источник: [node.h:570](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L570) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_node_get_user_data](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L570)
 
 
 <a id="method-capi_c606949e6cd29336"></a>
@@ -22499,6 +23043,8 @@ document\dom\libdom\dom_node_has_attributes(input_node input_result)
 
 Источник: [node.h:449](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L449) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_node_has_attributes](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L449)
+
 
 <a id="method-capi_08e217eec0ca2921"></a>
 ## `dom_node_has_child_nodes`
@@ -22527,6 +23073,8 @@ document\dom\libdom\dom_node_has_child_nodes(input_node input_result)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [node.h:380](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L380) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_node_has_child_nodes](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L380)
 
 
 <a id="method-capi_38b714e2c2f613c0"></a>
@@ -22559,6 +23107,8 @@ document\dom\libdom\dom_node_insert_before(input_node input_new_child input_ref_
 
 Источник: [node.h:328](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L328) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_node_insert_before](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L328)
+
 
 <a id="method-capi_6256046e78004e45"></a>
 ## `dom_node_is_default_namespace`
@@ -22568,7 +23118,7 @@ document\dom\libdom\dom_node_insert_before(input_node input_new_child input_ref_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
-| `namespace` | `@dom_string` | — |
+| `namespace` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 | `result` | `@native_bool` | — |
 
 **Тип результата LMX:** `dom_exception`.
@@ -22587,7 +23137,9 @@ document\dom\libdom\dom_node_is_default_namespace(input_node input_namespace inp
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [node.h:517](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L517) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
+Источник: [node.h:517](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L517) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_node_is_default_namespace](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L517)
 
 
 <a id="method-capi_9d2b6275dd0e2497"></a>
@@ -22619,6 +23171,8 @@ document\dom\libdom\dom_node_is_equal(input_node input_other input_result)
 
 Источник: [node.h:537](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L537) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_node_is_equal](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L537)
+
 
 <a id="method-capi_b39dfce6d99f001d"></a>
 ## `dom_node_is_same`
@@ -22649,6 +23203,8 @@ document\dom\libdom\dom_node_is_same(input_node input_other input_result)
 
 Источник: [node.h:497](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L497) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_node_is_same](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L497)
+
 
 <a id="method-capi_2c168c97ae03f719"></a>
 ## `dom_node_is_supported`
@@ -22658,8 +23214,8 @@ document\dom\libdom\dom_node_is_same(input_node input_other input_result)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
-| `feature` | `@dom_string` | — |
-| `version` | `@dom_string` | — |
+| `feature` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
+| `version` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 | `result` | `@native_bool` | — |
 
 **Тип результата LMX:** `dom_exception`.
@@ -22678,7 +23234,9 @@ document\dom\libdom\dom_node_is_supported(input_node input_feature input_version
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [node.h:406](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L406) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
+Источник: [node.h:406](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L406) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_node_is_supported](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L406)
 
 
 <a id="method-capi_a94184cedc083eb4"></a>
@@ -22689,8 +23247,8 @@ document\dom\libdom\dom_node_is_supported(input_node input_feature input_version
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
-| `prefix` | `@dom_string` | — |
-| `result` | `@@dom_string` | — |
+| `prefix` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
+| `result` | `@@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -22708,7 +23266,9 @@ document\dom\libdom\dom_node_lookup_namespace(input_node input_prefix input_resu
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [node.h:528](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L528) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
+Источник: [node.h:528](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L528) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_node_lookup_namespace](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L528)
 
 
 <a id="method-capi_1b974f96c24c5b2f"></a>
@@ -22719,8 +23279,8 @@ document\dom\libdom\dom_node_lookup_namespace(input_node input_prefix input_resu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
-| `namespace` | `@dom_string` | — |
-| `result` | `@@dom_string` | — |
+| `namespace` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
+| `result` | `@@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -22738,7 +23298,9 @@ document\dom\libdom\dom_node_lookup_prefix(input_node input_namespace input_resu
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [node.h:508](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L508) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
+Источник: [node.h:508](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L508) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_node_lookup_prefix](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L508)
 
 
 <a id="method-capi_2fbd6617412bfa2e"></a>
@@ -22767,6 +23329,8 @@ document\dom\libdom\dom_node_normalize(input_node)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [node.h:399](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L399) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_node_normalize](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L399)
 
 
 <a id="method-capi_823b3836420dc3d7"></a>
@@ -22798,6 +23362,8 @@ document\dom\libdom\dom_node_ref(input_node)
 
 Источник: [node.h:176](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L176) · [node.h:178](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L178) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_node_ref](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L178)
+
 
 <a id="method-capi_19e327571e16c6d6"></a>
 ## `dom_node_remove_child`
@@ -22827,6 +23393,8 @@ document\dom\libdom\dom_node_remove_child(input_node input_old_child input_resul
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [node.h:356](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L356) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_node_remove_child](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L356)
 
 
 <a id="method-capi_e02c5e957c94f6c1"></a>
@@ -22859,6 +23427,8 @@ document\dom\libdom\dom_node_replace_child(input_node input_new_child input_old_
 
 Источник: [node.h:342](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L342) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_node_replace_child](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L342)
+
 
 <a id="method-capi_88cb3652d4196b50"></a>
 ## `dom_node_set_node_value`
@@ -22868,7 +23438,7 @@ document\dom\libdom\dom_node_replace_child(input_node input_new_child input_old_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
-| `value` | `@dom_string` | — |
+| `value` | `@dom_string` | Значение, присваиваемое свойству DOM `node_value`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -22888,6 +23458,8 @@ document\dom\libdom\dom_node_set_node_value(input_node input_value)
 
 Источник: [node.h:232](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L232) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_node_set_node_value](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L232)
+
 
 <a id="method-capi_fdd8d890e9ca551b"></a>
 ## `dom_node_set_prefix`
@@ -22897,7 +23469,7 @@ document\dom\libdom\dom_node_set_node_value(input_node input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
-| `prefix` | `@dom_string` | — |
+| `prefix` | `@dom_string` | Значение, присваиваемое свойству DOM `prefix`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -22917,6 +23489,8 @@ document\dom\libdom\dom_node_set_prefix(input_node input_prefix)
 
 Источник: [node.h:433](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L433) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_node_set_prefix](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L433)
+
 
 <a id="method-capi_55e6c234f11bfffb"></a>
 ## `dom_node_set_text_content`
@@ -22926,7 +23500,7 @@ document\dom\libdom\dom_node_set_prefix(input_node input_prefix)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
-| `content` | `@dom_string` | — |
+| `content` | `@dom_string` | Значение, присваиваемое свойству DOM `text_content`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -22946,6 +23520,8 @@ document\dom\libdom\dom_node_set_text_content(input_node input_content)
 
 Источник: [node.h:488](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L488) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_node_set_text_content](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L488)
+
 
 <a id="method-capi_97fea49bd15a7131"></a>
 ## `dom_node_set_user_data`
@@ -22955,7 +23531,7 @@ document\dom\libdom\dom_node_set_text_content(input_node input_content)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `node` | `@struct_dom_node` | Узел дерева DOM с именем и значением, документом-владельцем и связями с родителем, детьми и соседними узлами. |
-| `key` | `@dom_string` | — |
+| `key` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 | `data` | `@` | — |
 | `handler` | `dom_user_data_handler` | — |
 | `result` | `@@` | — |
@@ -22976,7 +23552,9 @@ document\dom\libdom\dom_node_set_user_data(input_node input_key input_data input
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [node.h:558](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L558) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
+Источник: [node.h:558](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L558) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_node_set_user_data](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L558)
 
 
 <a id="method-capi_ade14346b2c68f1a"></a>
@@ -23006,6 +23584,8 @@ document\dom\libdom\dom_node_try_destroy(input_node)
 
 Источник: [node.h:188](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L188) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_node_try_destroy](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L188)
+
 
 <a id="method-capi_38cef618b3afd847"></a>
 ## `dom_node_unref`
@@ -23032,6 +23612,8 @@ document\dom\libdom\dom_node_unref(input_node)
 
 Источник: [node.h:195](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L195) · [node.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/node.h#L50)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom: dom_node_unref](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/node.h#L195)
+
 
 <a id="method-capi_b5511ea8dacd187f"></a>
 ## `dom_nodelist_get_length`
@@ -23040,8 +23622,8 @@ document\dom\libdom\dom_node_unref(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `list` | `@struct_dom_nodelist` | — |
-| `length` | `@uint32_t` | — |
+| `list` | `@struct_dom_nodelist` | Упорядоченная коллекция узлов DOM. † |
+| `length` | `@uint32_t` | Значение свойства DOM `length`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -23061,7 +23643,7 @@ document\dom\libdom\dom_nodelist_get_length(input_list input_length)
 
 Источник: [nodelist.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/nodelist.h#L20)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_4acd69265d3223a8"></a>
@@ -23071,7 +23653,7 @@ document\dom\libdom\dom_nodelist_get_length(input_list input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `list` | `@struct_dom_nodelist` | — |
+| `list` | `@struct_dom_nodelist` | Упорядоченная коллекция узлов DOM. † |
 
 ```c
 void dom_nodelist_ref ( struct dom_nodelist * list )
@@ -23089,7 +23671,7 @@ document\dom\libdom\dom_nodelist_ref(input_list)
 
 Источник: [nodelist.h:17](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/nodelist.h#L17)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_aa536c721f5306ff"></a>
@@ -23099,7 +23681,7 @@ document\dom\libdom\dom_nodelist_ref(input_list)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `list` | `@struct_dom_nodelist` | — |
+| `list` | `@struct_dom_nodelist` | Упорядоченная коллекция узлов DOM. † |
 
 ```c
 void dom_nodelist_unref ( struct dom_nodelist * list )
@@ -23117,7 +23699,7 @@ document\dom\libdom\dom_nodelist_unref(input_list)
 
 Источник: [nodelist.h:18](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/nodelist.h#L18)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_d1441c5225c1e03f"></a>
@@ -23127,7 +23709,7 @@ document\dom\libdom\dom_nodelist_unref(input_list)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `@dom_string` | — |
+| `str` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 | `index` | `uint32_t` | Позиция персонажа |
 | `ch` | `@uint32_t` | Символ UCS4 |
 
@@ -23151,7 +23733,9 @@ document\dom\libdom\dom_string_at(input_str input_index input_ch)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [string.c:486](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L486) · [string.h:81](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L81) · [string.h:84](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L84)
+Источник: [string.c:486](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L486) · [string.h:81](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L81) · [string.h:84](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L84) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_faf6f2a2f9a6c60e"></a>
@@ -23183,6 +23767,8 @@ document\dom\libdom\dom_string_byte_length(input_str)
 
 Источник: [string.c:906](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L906) · [string.h:78](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L78) · [string.h:79](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L79)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_f84968ec22e590a1"></a>
 ## `dom_string_caseless_isequal`
@@ -23213,6 +23799,8 @@ document\dom\libdom\dom_string_caseless_isequal(input_s1 input_s2)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [string.c:247](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L247) · [string.h:55](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L55) · [string.h:56](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L56)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_d6c081f872517652"></a>
@@ -23249,6 +23837,8 @@ document\dom\libdom\dom_string_caseless_lwc_isequal(input_s1 input_s2)
 
 Источник: [string.c:335](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L335) · [string.h:60](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L60) · [string.h:61](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L61)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_af30744b5e0f119f"></a>
 ## `dom_string_concat`
@@ -23282,6 +23872,8 @@ document\dom\libdom\dom_string_concat(input_s1 input_s2 input_result)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [string.c:533](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L533) · [string.h:87](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L87) · [string.h:88](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L88)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_cc2e0c17fd035f7c"></a>
@@ -23319,6 +23911,8 @@ document\dom\libdom\dom_string_create(input_ptr input_len input_str)
 
 Источник: [string.c:75](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L75) · [string.h:43](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L43) · [string.h:44](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L44)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_cdab38d0e4071443"></a>
 ## `dom_string_create_interned`
@@ -23355,6 +23949,8 @@ document\dom\libdom\dom_string_create_interned(input_ptr input_len input_str)
 
 Источник: [string.c:123](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L123) · [string.h:46](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L46)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_e3d8eec69efbb889"></a>
 ## `dom_string_data`
@@ -23385,6 +23981,8 @@ document\dom\libdom\dom_string_data(input_str)
 
 Источник: [string.c:887](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L887) · [string.h:71](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L71) · [string.h:76](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L76)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_bc4cc39fb54a9833"></a>
 ## `dom_string_destroy`
@@ -23393,7 +23991,7 @@ document\dom\libdom\dom_string_data(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `@dom_string` | — |
+| `str` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 
 ```c
 void dom_string_destroy ( dom_string * str )
@@ -23411,7 +24009,9 @@ document\dom\libdom\dom_string_destroy(input_str)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [string.h:32](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L32) · [string.h:33](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L33)
+Источник: [string.h:32](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L32) · [string.h:33](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L33) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_d7c906152f506317"></a>
@@ -23443,6 +24043,8 @@ document\dom\libdom\dom_string_hash(input_str)
 
 Источник: [string.c:844](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L844) · [string.h:113](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L113) · [string.h:114](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L114)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_07ca2307c14f2321"></a>
 ## `dom_string_index`
@@ -23473,6 +24075,8 @@ document\dom\libdom\dom_string_index(input_str input_chr)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [string.c:384](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L384) · [string.h:63](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L63) · [string.h:64](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L64)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_113604229fad01e0"></a>
@@ -23509,6 +24113,8 @@ document\dom\libdom\dom_string_insert(input_target input_source input_offset inp
 
 Источник: [string.c:647](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L647) · [string.h:95](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L95) · [string.h:96](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L96)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_95246c1e7b569256"></a>
 ## `dom_string_intern`
@@ -23542,6 +24148,8 @@ document\dom\libdom\dom_string_intern(input_str input_lwcstr)
 
 Источник: [string.c:166](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L166) · [string.h:49](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L49) · [string.h:50](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L50)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_456e4765f59dd6fd"></a>
 ## `dom_string_isequal`
@@ -23573,6 +24181,8 @@ document\dom\libdom\dom_string_isequal(input_s1 input_s2)
 
 Источник: [string.c:200](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L200) · [string.h:53](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L53) · [string.h:54](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L54)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_5d0f532024de640c"></a>
 ## `dom_string_length`
@@ -23602,6 +24212,8 @@ document\dom\libdom\dom_string_length(input_str)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [string.c:463](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L463) · [string.h:68](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L68) · [string.h:69](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L69)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_f696c731d25c8f1e"></a>
@@ -23638,6 +24250,8 @@ document\dom\libdom\dom_string_lwc_isequal(input_s1 input_s2)
 
 Источник: [string.c:300](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L300) · [string.h:58](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L58) · [string.h:59](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L59)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_00e39f5757f8ffa0"></a>
 ## `dom_string_ref`
@@ -23646,7 +24260,7 @@ document\dom\libdom\dom_string_lwc_isequal(input_s1 input_s2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `@dom_string` | — |
+| `str` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 
 **Тип результата LMX:** `@dom_string`.
 
@@ -23666,7 +24280,9 @@ document\dom\libdom\dom_string_ref(input_str)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [string.h:24](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L24) · [string.h:25](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L25)
+Источник: [string.h:24](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L24) · [string.h:25](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L25) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_e879e4f0e423a822"></a>
@@ -23704,6 +24320,8 @@ document\dom\libdom\dom_string_replace(input_target input_source input_i1 input_
 
 Источник: [string.c:741](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L741) · [string.h:100](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L100) · [string.h:101](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L101)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_2777e29a91c328b2"></a>
 ## `dom_string_rindex`
@@ -23734,6 +24352,8 @@ document\dom\libdom\dom_string_rindex(input_str input_chr)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [string.c:421](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L421) · [string.h:65](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L65) · [string.h:66](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L66)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_02a86612b8add1fc"></a>
@@ -23770,6 +24390,8 @@ document\dom\libdom\dom_string_substr(input_str input_i1 input_i2 input_result)
 
 Источник: [string.c:588](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L588) · [string.h:91](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L91) · [string.h:92](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L92)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_0f06760317d0337b"></a>
 ## `dom_string_tolower`
@@ -23778,7 +24400,7 @@ document\dom\libdom\dom_string_substr(input_str input_i1 input_i2 input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `source` | `@dom_string` | — |
+| `source` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 | `ascii_only` | `native_bool` | Преобразовывать ли только [a-z] в [A-Z] |
 | `lower` | `@@dom_string` | pointer результата для string в нижнем регистре.  Звонящий владеет реф. |
 
@@ -23804,7 +24426,9 @@ document\dom\libdom\dom_string_tolower(input_source input_ascii_only input_lower
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [string.c:966](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L966) · [string.h:109](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L109) · [string.h:110](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L110)
+Источник: [string.c:966](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L966) · [string.h:109](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L109) · [string.h:110](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L110) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_48bd23621b97dfda"></a>
@@ -23814,7 +24438,7 @@ document\dom\libdom\dom_string_tolower(input_source input_ascii_only input_lower
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `source` | `@dom_string` | — |
+| `source` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 | `ascii_only` | `native_bool` | Преобразовывать ли только [a-z] в [A-Z] |
 | `upper` | `@@dom_string` | pointer результата для string в верхнем регистре.  Звонящий владеет реф. |
 
@@ -23840,7 +24464,9 @@ document\dom\libdom\dom_string_toupper(input_source input_ascii_only input_upper
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [string.c:920](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L920) · [string.h:105](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L105) · [string.h:106](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L106)
+Источник: [string.c:920](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L920) · [string.h:105](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L105) · [string.h:106](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L106) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_fa4f38dd0dab1857"></a>
@@ -23850,7 +24476,7 @@ document\dom\libdom\dom_string_toupper(input_source input_ascii_only input_upper
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `@dom_string` | — |
+| `str` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 
 ```c
 static inline void dom_string_unref ( dom_string * str )
@@ -23868,7 +24494,9 @@ document\dom\libdom\dom_string_unref(input_str)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [string.h:35](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L35) · [string.h:36](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L36)
+Источник: [string.h:35](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L35) · [string.h:36](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L36) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_3f378121215aeb05"></a>
@@ -23879,7 +24507,7 @@ document\dom\libdom\dom_string_unref(input_str)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `text` | `@struct_dom_text` | — |
-| `result` | `@native_bool` | — |
+| `result` | `@native_bool` | Значение свойства DOM `is_element_content_whitespace`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -23899,7 +24527,7 @@ document\dom\libdom\dom_text_get_is_element_content_whitespace(input_text input_
 
 Источник: [text.h:42](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/text.h#L42)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_7c86af1b45672283"></a>
@@ -23910,7 +24538,7 @@ document\dom\libdom\dom_text_get_is_element_content_whitespace(input_text input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `text` | `@struct_dom_text` | — |
-| `result` | `@@dom_string` | — |
+| `result` | `@@dom_string` | Значение свойства DOM `whole_text`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -23930,7 +24558,7 @@ document\dom\libdom\dom_text_get_whole_text(input_text input_result)
 
 Источник: [text.h:53](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/text.h#L53)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_a8d42cd875f5abd9"></a>
@@ -23941,7 +24569,7 @@ document\dom\libdom\dom_text_get_whole_text(input_text input_result)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `text` | `@struct_dom_text` | — |
-| `content` | `@dom_string` | — |
+| `content` | `@dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 | `result` | `@@struct_dom_text` | — |
 
 **Тип результата LMX:** `dom_exception`.
@@ -23960,9 +24588,9 @@ document\dom\libdom\dom_text_replace_whole_text(input_text input_content input_r
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [text.h:61](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/text.h#L61)
+Источник: [text.h:61](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/text.h#L61) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_d04e245d860c7aed"></a>
@@ -23996,6 +24624,8 @@ document\dom\libdom\dom_text_split_text(input_text input_offset input_result)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_f3345fb6d84dfe3b"></a>
 ## `dom_tokenlist_add`
@@ -24004,8 +24634,8 @@ document\dom\libdom\dom_text_split_text(input_text input_offset input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `list` | `@struct_dom_tokenlist` | — |
-| `value` | `@struct_dom_string` | — |
+| `list` | `@struct_dom_tokenlist` | Список токенов атрибута DOM. † |
+| `value` | `@struct_dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -24023,9 +24653,9 @@ document\dom\libdom\dom_tokenlist_add(input_list input_value)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tokenlist.h:39](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/tokenlist.h#L39)
+Источник: [tokenlist.h:39](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/tokenlist.h#L39) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_3e428d7161f9f2d4"></a>
@@ -24035,8 +24665,8 @@ document\dom\libdom\dom_tokenlist_add(input_list input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `list` | `@struct_dom_tokenlist` | — |
-| `value` | `@struct_dom_string` | — |
+| `list` | `@struct_dom_tokenlist` | Список токенов атрибута DOM. † |
+| `value` | `@struct_dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 | `contains` | `@native_bool` | — |
 
 **Тип результата LMX:** `dom_exception`.
@@ -24055,9 +24685,9 @@ document\dom\libdom\dom_tokenlist_contains(input_list input_value input_contains
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tokenlist.h:37](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/tokenlist.h#L37)
+Источник: [tokenlist.h:37](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/tokenlist.h#L37) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_9686a29f5088d874"></a>
@@ -24068,8 +24698,8 @@ document\dom\libdom\dom_tokenlist_contains(input_list input_value input_contains
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ele` | `@struct_dom_element` | Узел элемента DOM с атрибутами, идентификаторами пространства имён и списком классов. |
-| `attr` | `@struct_dom_string` | — |
-| `list` | `@@dom_tokenlist` | — |
+| `attr` | `@struct_dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
+| `list` | `@@dom_tokenlist` | Список токенов атрибута DOM. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -24087,7 +24717,9 @@ document\dom\libdom\dom_tokenlist_create(input_ele input_attr input_list)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tokenlist.h:21](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/tokenlist.h#L21) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
+Источник: [tokenlist.h:21](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/tokenlist.h#L21) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_83bfb8584b05765b"></a>
@@ -24097,8 +24729,8 @@ document\dom\libdom\dom_tokenlist_create(input_ele input_attr input_list)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `list` | `@struct_dom_tokenlist` | — |
-| `length` | `@uint32_t` | — |
+| `list` | `@struct_dom_tokenlist` | Список токенов атрибута DOM. † |
+| `length` | `@uint32_t` | Значение свойства DOM `length`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -24118,7 +24750,7 @@ document\dom\libdom\dom_tokenlist_get_length(input_list input_length)
 
 Источник: [tokenlist.h:23](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/tokenlist.h#L23)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_b730f70316d7ff2d"></a>
@@ -24128,8 +24760,8 @@ document\dom\libdom\dom_tokenlist_get_length(input_list input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `list` | `@struct_dom_tokenlist` | — |
-| `value` | `@@struct_dom_string` | — |
+| `list` | `@struct_dom_tokenlist` | Список токенов атрибута DOM. † |
+| `value` | `@@struct_dom_string` | Значение свойства DOM `value`, получаемое операцией. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -24149,7 +24781,7 @@ document\dom\libdom\dom_tokenlist_get_value(input_list input_value)
 
 Источник: [tokenlist.h:31](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/tokenlist.h#L31)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_530eef5206da1e52"></a>
@@ -24159,7 +24791,7 @@ document\dom\libdom\dom_tokenlist_get_value(input_list input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `list` | `@struct_dom_tokenlist` | — |
+| `list` | `@struct_dom_tokenlist` | Список токенов атрибута DOM. † |
 
 ```c
 void dom_tokenlist_ref ( struct dom_tokenlist * list )
@@ -24177,7 +24809,7 @@ document\dom\libdom\dom_tokenlist_ref(input_list)
 
 Источник: [tokenlist.h:18](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/tokenlist.h#L18)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_ac9ab0a116bb9364"></a>
@@ -24187,8 +24819,8 @@ document\dom\libdom\dom_tokenlist_ref(input_list)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `list` | `@struct_dom_tokenlist` | — |
-| `value` | `@struct_dom_string` | — |
+| `list` | `@struct_dom_tokenlist` | Список токенов атрибута DOM. † |
+| `value` | `@struct_dom_string` | Символьная строка DOM со счётчиком ссылок; хранится как собственные данные строки либо как интернированная строка. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -24206,9 +24838,9 @@ document\dom\libdom\dom_tokenlist_remove(input_list input_value)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [tokenlist.h:41](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/tokenlist.h#L41)
+Источник: [tokenlist.h:41](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/tokenlist.h#L41) · [string.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/string.c#L32)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_d5388a42dd20bc23"></a>
@@ -24218,8 +24850,8 @@ document\dom\libdom\dom_tokenlist_remove(input_list input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `list` | `@struct_dom_tokenlist` | — |
-| `value` | `@struct_dom_string` | — |
+| `list` | `@struct_dom_tokenlist` | Список токенов атрибута DOM. † |
+| `value` | `@struct_dom_string` | Значение, присваиваемое свойству DOM `value`. † |
 
 **Тип результата LMX:** `dom_exception`.
 
@@ -24239,7 +24871,7 @@ document\dom\libdom\dom_tokenlist_set_value(input_list input_value)
 
 Источник: [tokenlist.h:34](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/tokenlist.h#L34)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_14d39661644dd59e"></a>
@@ -24249,7 +24881,7 @@ document\dom\libdom\dom_tokenlist_set_value(input_list input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `list` | `@struct_dom_tokenlist` | — |
+| `list` | `@struct_dom_tokenlist` | Список токенов атрибута DOM. † |
 
 ```c
 void dom_tokenlist_unref ( struct dom_tokenlist * list )
@@ -24267,7 +24899,7 @@ document\dom\libdom\dom_tokenlist_unref(input_list)
 
 Источник: [tokenlist.h:19](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/tokenlist.h#L19)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_76fc9df448c63c6b"></a>
@@ -24300,6 +24932,8 @@ document\dom\libdom\dom_xml_parser_completed(input_parser)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [expat_xmlparser.c:598](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/xml/expat_xmlparser.c#L598) · [xmlparser.h:31](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/xml/xmlparser.h#L31) · [xmlparser.h:32](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/xml/xmlparser.h#L32)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_0540ac296697a9b0"></a>
@@ -24337,6 +24971,8 @@ document\dom\libdom\dom_xml_parser_create(input_enc input_int_enc input_msg inpu
 
 Источник: [expat_xmlparser.c:466](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/xml/expat_xmlparser.c#L466) · [xmlparser.h:20](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/xml/xmlparser.h#L20) · [xmlparser.h:21](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/xml/xmlparser.h#L21)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
+
 
 <a id="method-capi_0b769c88be061e49"></a>
 ## `dom_xml_parser_destroy`
@@ -24364,6 +25000,8 @@ document\dom\libdom\dom_xml_parser_destroy(input_parser)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [expat_xmlparser.c:560](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/xml/expat_xmlparser.c#L560) · [xmlparser.h:24](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/xml/xmlparser.h#L24) · [xmlparser.h:25](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/xml/xmlparser.h#L25)
+
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_44c49a2d77b62056"></a>
@@ -24396,6 +25034,8 @@ document\dom\libdom\dom_xml_parser_parse_chunk(input_parser input_data input_len
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [expat_xmlparser.c:575](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/xml/expat_xmlparser.c#L575) · [xmlparser.h:27](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/xml/xmlparser.h#L27) · [xmlparser.h:28](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/xml/xmlparser.h#L28)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)
 
 
 <a id="method-capi_8a40613bca4daeaf"></a>
@@ -24431,3 +25071,5 @@ document\dom\libdom\libdom_treewalk(input_mask input_cb input_root input_pw)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [walk.c:49](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/utils/walk.c#L49) · [walk.h:50](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/walk.h#L50) · [walk.h:59](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/walk.h#L59)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Document Object Model](https://ru.wikipedia.org/wiki/Document_Object_Model) · [Репозиторий: libdom](https://github.com/netsurf-browser/libdom)

@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_f066040a58337ee6"></a>
 ## `areNeighborCells`
 
@@ -13,8 +15,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `origin` | `H3Index` | — |
-| `destination` | `H3Index` | — |
+| `origin` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
+| `destination` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 | `out` | `@int` | — |
 
 **LMX result type:** `H3Error`.
@@ -35,7 +37,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:699](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L699)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: areNeighborCells](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L699)
 
 
 <a id="method-capi_3e51d32ced145ca7"></a>
@@ -45,7 +47,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `H3Index` | — |
+| `h` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 | `out` | `@double` | — |
 
 **LMX result type:** `H3Error`.
@@ -66,7 +68,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:405](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L405)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: cellAreaKm2](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L405)
 
 
 <a id="method-capi_333076c0a581afb8"></a>
@@ -76,7 +78,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `H3Index` | — |
+| `h` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 | `out` | `@double` | — |
 
 **LMX result type:** `H3Error`.
@@ -97,7 +99,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:408](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L408)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: cellAreaM2](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L408)
 
 
 <a id="method-capi_2103ceac69c8bbee"></a>
@@ -107,7 +109,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `H3Index` | — |
+| `h` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 | `out` | `@double` | — |
 
 **LMX result type:** `H3Error`.
@@ -128,7 +130,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:401](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L401)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: cellAreaRads2](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L401)
 
 
 <a id="method-capi_8a2a8688257b6f2e"></a>
@@ -138,7 +140,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h3` | `H3Index` | — |
+| `h3` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 | `gp` | `@CellBoundary` | — |
 
 **LMX result type:** `H3Error`.
@@ -179,7 +181,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:251](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L251) · [index.c:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/h3/examples/index.c#L40)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: cellToBoundary](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L251)
 
 
 <a id="method-capi_24d3ff62be974c3b"></a>
@@ -189,9 +191,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `H3Index` | — |
+| `h` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 | `childRes` | `int` | — |
-| `child` | `@H3Index` | — |
+| `child` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 
 **LMX result type:** `H3Error`.
 
@@ -211,7 +213,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:616](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L616)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: cellToCenterChild](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L616)
 
 
 <a id="method-capi_af917a3d95a1071f"></a>
@@ -221,7 +223,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `child` | `H3Index` | — |
+| `child` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 | `parentRes` | `int` | — |
 | `out` | `@int64_t` | — |
 
@@ -243,7 +245,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:626](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L626)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: cellToChildPos](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L626)
 
 
 <a id="method-capi_ce305b84260d8c92"></a>
@@ -253,9 +255,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `H3Index` | — |
+| `h` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 | `childRes` | `int` | — |
-| `children` | `@H3Index` | — |
+| `children` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 
 **LMX result type:** `H3Error`.
 
@@ -275,7 +277,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:606](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L606)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: cellToChildren](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L606)
 
 
 <a id="method-capi_35d29cbc456ab3eb"></a>
@@ -285,7 +287,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `H3Index` | — |
+| `h` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 | `childRes` | `int` | — |
 | `out` | `@int64_t` | — |
 
@@ -307,7 +309,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:602](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L602)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: cellToChildrenSize](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L602)
 
 
 <a id="method-capi_a55975fb79c71cfe"></a>
@@ -317,8 +319,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h3` | `H3Index` | — |
-| `g` | `@LatLng` | — |
+| `h3` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
+| `g` | `@LatLng` | Geographic latitude/longitude coordinate. † |
 
 **LMX result type:** `H3Error`.
 
@@ -357,7 +359,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:243](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L243) · [index.c:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/h3/examples/index.c#L54)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: cellToLatLng](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L243)
 
 
 <a id="method-capi_44dcf5cef7bc75fa"></a>
@@ -367,8 +369,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `origin` | `H3Index` | — |
-| `h3` | `H3Index` | — |
+| `origin` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
+| `h3` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 | `mode` | `uint32_t` | — |
 | `out` | `@CoordIJ` | — |
 
@@ -390,7 +392,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:853](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L853)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: cellToLocalIj](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L853)
 
 
 <a id="method-capi_bd4a8e78ad46336b"></a>
@@ -400,9 +402,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `H3Index` | — |
+| `h` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 | `parentRes` | `int` | — |
-| `parent` | `@H3Index` | — |
+| `parent` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 
 **LMX result type:** `H3Error`.
 
@@ -422,7 +424,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:592](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L592)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: cellToParent](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L592)
 
 
 <a id="method-capi_3afc2e979db3e655"></a>
@@ -432,9 +434,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `origin` | `H3Index` | — |
+| `origin` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 | `vertexNum` | `int` | — |
-| `out` | `@H3Index` | — |
+| `out` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 
 **LMX result type:** `H3Error`.
 
@@ -454,7 +456,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:788](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L788)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: cellToVertex](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L788)
 
 
 <a id="method-capi_64e6a615579121e0"></a>
@@ -464,8 +466,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `origin` | `H3Index` | — |
-| `vertexes` | `@H3Index` | — |
+| `origin` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
+| `vertexes` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 
 **LMX result type:** `H3Error`.
 
@@ -485,7 +487,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:797](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L797)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: cellToVertexes](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L797)
 
 
 <a id="method-capi_bba38623cb312db4"></a>
@@ -495,9 +497,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `origin` | `H3Index` | — |
-| `destination` | `H3Index` | — |
-| `out` | `@H3Index` | — |
+| `origin` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
+| `destination` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
+| `out` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 
 **LMX result type:** `H3Error`.
 
@@ -537,7 +539,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:709](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L709) · [edge.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/h3/examples/edge.c#L30)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: cellsToDirectedEdge](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L709)
 
 
 <a id="method-capi_753a9c285912854e"></a>
@@ -547,7 +549,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h3Set` | `@const_H3Index` | — |
+| `h3Set` | `@const_H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 | `numHexes` | `const_int` | — |
 | `out` | `@LinkedGeoPolygon` | — |
 
@@ -569,7 +571,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:343](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L343)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: cellsToLinkedMultiPolygon](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L343)
 
 
 <a id="method-capi_dfe68878f3b85f2b"></a>
@@ -580,9 +582,9 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `childPos` | `int64_t` | — |
-| `parent` | `H3Index` | — |
+| `parent` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 | `childRes` | `int` | — |
-| `child` | `@H3Index` | — |
+| `child` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 
 **LMX result type:** `H3Error`.
 
@@ -602,7 +604,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:636](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L636)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: childPosToCell](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L636)
 
 
 <a id="method-capi_f6eeb618b6eec915"></a>
@@ -612,8 +614,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h3Set` | `@const_H3Index` | — |
-| `compactedSet` | `@H3Index` | — |
+| `h3Set` | `@const_H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
+| `compactedSet` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 | `numHexes` | `const_int64_t` | — |
 
 **LMX result type:** `H3Error`.
@@ -654,7 +656,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:645](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L645) · [compactCells.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/h3/examples/compactCells.c#L38)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: compactCells](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L645)
 
 
 <a id="method-capi_266e7c3c6efa36af"></a>
@@ -667,7 +669,7 @@ The retained source has no individual prose comment for this declaration. The si
 | `res` | `int` | — |
 | `baseCellNumber` | `int` | — |
 | `digits` | `const_int_ptr` | — |
-| `out` | `@H3Index` | — |
+| `out` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 
 **LMX result type:** `H3Error`.
 
@@ -687,7 +689,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:545](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L545)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: constructCell](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L545)
 
 
 <a id="method-capi_3932e2695b69a859"></a>
@@ -739,6 +741,8 @@ Source: [h3api.h.in:356](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: degsToRads](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L356)
+
 
 <a id="method-capi_0a6b17b8e1d27366"></a>
 ## `describeH3Error`
@@ -769,6 +773,8 @@ Source: [h3api.h.in:121](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: describeH3Error](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L121)
+
 
 <a id="method-capi_9ee9eb243831f7d9"></a>
 ## `destroyLinkedMultiPolygon`
@@ -797,6 +803,8 @@ Source: [h3api.h.in:348](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: destroyLinkedMultiPolygon](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L348)
+
 
 <a id="method-capi_39b7c8592f8646ad"></a>
 ## `directedEdgeToBoundary`
@@ -805,7 +813,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `edge` | `H3Index` | — |
+| `edge` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 | `gb` | `@CellBoundary` | — |
 
 **LMX result type:** `H3Error`.
@@ -846,7 +854,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:770](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L770) · [edge.c:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/h3/examples/edge.c#L34)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: directedEdgeToBoundary](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L770)
 
 
 <a id="method-capi_221d20f1c61f282c"></a>
@@ -856,8 +864,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `edge` | `H3Index` | — |
-| `originDestination` | `@H3Index` | — |
+| `edge` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
+| `originDestination` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 
 **LMX result type:** `H3Error`.
 
@@ -877,7 +885,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:750](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L750)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: directedEdgeToCells](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L750)
 
 
 <a id="method-capi_125de1f9af5be43f"></a>
@@ -887,7 +895,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `edge` | `H3Index` | — |
+| `edge` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 | `length` | `@double` | — |
 
 **LMX result type:** `H3Error`.
@@ -908,7 +916,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:430](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L430)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: edgeLengthKm](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L430)
 
 
 <a id="method-capi_54ac056232976556"></a>
@@ -918,7 +926,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `edge` | `H3Index` | — |
+| `edge` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 | `length` | `@double` | — |
 
 **LMX result type:** `H3Error`.
@@ -939,7 +947,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:433](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L433)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: edgeLengthM](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L433)
 
 
 <a id="method-capi_7a345aaa22f0f387"></a>
@@ -949,7 +957,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `edge` | `H3Index` | — |
+| `edge` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 | `length` | `@double` | — |
 
 **LMX result type:** `H3Error`.
@@ -970,7 +978,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:427](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L427)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: edgeLengthRads](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L427)
 
 
 <a id="method-capi_72b0185b62bb82c8"></a>
@@ -980,9 +988,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `edge` | `H3Index` | — |
-| `v1` | `@H3Index` | — |
-| `v2` | `@H3Index` | — |
+| `edge` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
+| `v1` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
+| `v2` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 
 **LMX result type:** `H3Error`.
 
@@ -1002,7 +1010,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:806](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L806)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: edgeToVertexes](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L806)
 
 
 <a id="method-capi_31873a8f9b583c71"></a>
@@ -1012,7 +1020,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `H3Index` | — |
+| `h` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 
 **LMX result type:** `int`.
 
@@ -1032,7 +1040,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:524](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L524)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: getBaseCellNumber](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L524)
 
 
 <a id="method-capi_50729cf5a7c770b4"></a>
@@ -1042,8 +1050,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `edge` | `H3Index` | — |
-| `out` | `@H3Index` | — |
+| `edge` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
+| `out` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 
 **LMX result type:** `H3Error`.
 
@@ -1063,7 +1071,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:739](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L739)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: getDirectedEdgeDestination](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L739)
 
 
 <a id="method-capi_b0cec00ece02e716"></a>
@@ -1073,8 +1081,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `edge` | `H3Index` | — |
-| `out` | `@H3Index` | — |
+| `edge` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
+| `out` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 
 **LMX result type:** `H3Error`.
 
@@ -1094,7 +1102,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:729](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L729)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: getDirectedEdgeOrigin](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L729)
 
 
 <a id="method-capi_8ab747714572200e"></a>
@@ -1105,7 +1113,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `res` | `int` | — |
-| `out` | `@double` | — |
+| `out` | `@double` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `H3Error`.
 
@@ -1125,7 +1133,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:390](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L390)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: getHexagonAreaAvgKm2](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L390)
 
 
 <a id="method-capi_89ee8c7c1488fff2"></a>
@@ -1136,7 +1144,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `res` | `int` | — |
-| `out` | `@double` | — |
+| `out` | `@double` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `H3Error`.
 
@@ -1156,7 +1164,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:393](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L393)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: getHexagonAreaAvgM2](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L393)
 
 
 <a id="method-capi_0ef3b135ec9247be"></a>
@@ -1167,7 +1175,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `res` | `int` | — |
-| `out` | `@double` | — |
+| `out` | `@double` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `H3Error`.
 
@@ -1187,7 +1195,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:416](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L416)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: getHexagonEdgeLengthAvgKm](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L416)
 
 
 <a id="method-capi_aea13d36c02cf902"></a>
@@ -1198,7 +1206,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `res` | `int` | — |
-| `out` | `@double` | — |
+| `out` | `@double` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `H3Error`.
 
@@ -1218,7 +1226,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:419](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L419)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: getHexagonEdgeLengthAvgM](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L419)
 
 
 <a id="method-capi_60cd446ca5aea357"></a>
@@ -1228,8 +1236,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h3` | `H3Index` | — |
-| `out` | `@int` | — |
+| `h3` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
+| `out` | `@int` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `H3Error`.
 
@@ -1249,7 +1257,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:691](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L691)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: getIcosahedronFaces](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L691)
 
 
 <a id="method-capi_51284a83e2fcf941"></a>
@@ -1259,9 +1267,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `H3Index` | — |
+| `h` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 | `res` | `int` | — |
-| `out` | `@int` | — |
+| `out` | `@int` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `H3Error`.
 
@@ -1281,7 +1289,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:535](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L535)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: getIndexDigit](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L535)
 
 
 <a id="method-capi_956c9057ed34f8f3"></a>
@@ -1292,7 +1300,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `res` | `int` | — |
-| `out` | `@int64_t` | — |
+| `out` | `@int64_t` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `H3Error`.
 
@@ -1312,7 +1320,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:482](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L482)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: getNumCells](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L482)
 
 
 <a id="method-capi_4c8b23956a5abace"></a>
@@ -1323,7 +1331,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `res` | `int` | — |
-| `out` | `@H3Index` | — |
+| `out` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 
 **LMX result type:** `H3Error`.
 
@@ -1343,7 +1351,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:504](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L504)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: getPentagons](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L504)
 
 
 <a id="method-capi_4f07fc1f9ab79720"></a>
@@ -1353,7 +1361,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `@H3Index` | — |
+| `out` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 
 **LMX result type:** `H3Error`.
 
@@ -1373,7 +1381,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:493](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L493)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: getRes0Cells](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L493)
 
 
 <a id="method-capi_8e6b9f63e55b313d"></a>
@@ -1383,7 +1391,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `H3Index` | — |
+| `h` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 
 **LMX result type:** `int`.
 
@@ -1403,7 +1411,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:513](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L513)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: getResolution](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L513)
 
 
 <a id="method-capi_76877a60f679d8ff"></a>
@@ -1413,8 +1421,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@const_LatLng` | — |
-| `b` | `@const_LatLng` | — |
+| `a` | `@const_LatLng` | Geographic latitude/longitude coordinate. † |
+| `b` | `@const_LatLng` | Geographic latitude/longitude coordinate. † |
 
 **LMX result type:** `double`.
 
@@ -1434,7 +1442,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:377](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L377)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: greatCircleDistanceKm](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L377)
 
 
 <a id="method-capi_23d24954330c976f"></a>
@@ -1444,8 +1452,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@const_LatLng` | — |
-| `b` | `@const_LatLng` | — |
+| `a` | `@const_LatLng` | Geographic latitude/longitude coordinate. † |
+| `b` | `@const_LatLng` | Geographic latitude/longitude coordinate. † |
 
 **LMX result type:** `double`.
 
@@ -1465,7 +1473,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:381](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L381)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: greatCircleDistanceM](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L381)
 
 
 <a id="method-capi_bee0d31ea285f2ba"></a>
@@ -1475,8 +1483,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@const_LatLng` | — |
-| `b` | `@const_LatLng` | — |
+| `a` | `@const_LatLng` | Geographic latitude/longitude coordinate. † |
+| `b` | `@const_LatLng` | Geographic latitude/longitude coordinate. † |
 
 **LMX result type:** `double`.
 
@@ -1496,7 +1504,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:372](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L372)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: greatCircleDistanceRads](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L372)
 
 
 <a id="method-capi_fc3c954075692378"></a>
@@ -1506,9 +1514,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `origin` | `H3Index` | — |
+| `origin` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 | `k` | `int` | — |
-| `out` | `@H3Index` | — |
+| `out` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 
 **LMX result type:** `H3Error`.
 
@@ -1548,7 +1556,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:281](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L281) · [neighbors.c:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/h3/examples/neighbors.c#L33)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: gridDisk](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L281)
 
 
 <a id="method-capi_df231f6cd707e666"></a>
@@ -1558,9 +1566,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `origin` | `H3Index` | — |
+| `origin` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 | `k` | `int` | — |
-| `out` | `@H3Index` | — |
+| `out` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 | `distances` | `@int` | — |
 
 **LMX result type:** `H3Error`.
@@ -1581,7 +1589,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:290](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L290)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: gridDiskDistances](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L290)
 
 
 <a id="method-capi_b1ac80c3058d483a"></a>
@@ -1591,9 +1599,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `origin` | `H3Index` | — |
+| `origin` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 | `k` | `int` | — |
-| `out` | `@H3Index` | — |
+| `out` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 | `distances` | `@int` | — |
 
 **LMX result type:** `H3Error`.
@@ -1614,7 +1622,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:273](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L273)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: gridDiskDistancesSafe](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L273)
 
 
 <a id="method-capi_2f19d7530c33aa03"></a>
@@ -1624,9 +1632,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `origin` | `H3Index` | — |
+| `origin` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 | `k` | `int` | — |
-| `out` | `@H3Index` | — |
+| `out` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 | `distances` | `@int` | — |
 
 **LMX result type:** `H3Error`.
@@ -1647,7 +1655,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:267](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L267)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: gridDiskDistancesUnsafe](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L267)
 
 
 <a id="method-capi_f739fc4c8ebe7ee0"></a>
@@ -1657,9 +1665,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `origin` | `H3Index` | — |
+| `origin` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 | `k` | `int` | — |
-| `out` | `@H3Index` | — |
+| `out` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 
 **LMX result type:** `H3Error`.
 
@@ -1679,7 +1687,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:262](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L262)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: gridDiskUnsafe](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L262)
 
 
 <a id="method-capi_575e3033f7fd3a21"></a>
@@ -1689,10 +1697,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h3Set` | `@H3Index` | — |
+| `h3Set` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 | `length` | `int` | — |
 | `k` | `int` | — |
-| `out` | `@H3Index` | — |
+| `out` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 
 **LMX result type:** `H3Error`.
 
@@ -1712,7 +1720,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:277](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L277)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: gridDisksUnsafe](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L277)
 
 
 <a id="method-capi_5baf05c450c4bb59"></a>
@@ -1722,8 +1730,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `origin` | `H3Index` | — |
-| `h3` | `H3Index` | — |
+| `origin` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
+| `h3` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 | `distance` | `@int64_t` | — |
 
 **LMX result type:** `H3Error`.
@@ -1764,7 +1772,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:831](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L831) · [distance.c:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/h3/examples/distance.c#L65)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: gridDistance](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L831)
 
 
 <a id="method-capi_dd0aafced9f18e7d"></a>
@@ -1774,9 +1782,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `start` | `H3Index` | — |
-| `end` | `H3Index` | — |
-| `out` | `@H3Index` | — |
+| `start` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
+| `end` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
+| `out` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 
 **LMX result type:** `H3Error`.
 
@@ -1796,7 +1804,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:844](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L844)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: gridPathCells](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L844)
 
 
 <a id="method-capi_2c4d276507f722f1"></a>
@@ -1806,8 +1814,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `start` | `H3Index` | — |
-| `end` | `H3Index` | — |
+| `start` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
+| `end` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 | `size` | `@int64_t` | — |
 
 **LMX result type:** `H3Error`.
@@ -1828,7 +1836,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:840](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L840)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: gridPathCellsSize](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L840)
 
 
 <a id="method-capi_432ac1b89b76b0b2"></a>
@@ -1838,9 +1846,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `origin` | `H3Index` | — |
+| `origin` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 | `k` | `int` | — |
-| `out` | `@H3Index` | — |
+| `out` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 
 **LMX result type:** `H3Error`.
 
@@ -1860,7 +1868,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:305](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L305)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: gridRing](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L305)
 
 
 <a id="method-capi_68e10bdd4d951359"></a>
@@ -1870,9 +1878,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `origin` | `H3Index` | — |
+| `origin` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 | `k` | `int` | — |
-| `out` | `@H3Index` | — |
+| `out` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 
 **LMX result type:** `H3Error`.
 
@@ -1892,7 +1900,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:302](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L302)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: gridRingUnsafe](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L302)
 
 
 <a id="method-capi_40e67fe347553716"></a>
@@ -1902,8 +1910,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `H3Index` | — |
-| `str` | `@char` | — |
+| `h` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
+| `str` | `@char` | Character data processed by this text operation. † |
 | `sz` | `size_t` | — |
 
 **LMX result type:** `H3Error`.
@@ -1924,7 +1932,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:562](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L562)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: h3ToString](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L562)
 
 
 <a id="method-capi_b10655bafa20744c"></a>
@@ -1934,7 +1942,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `H3Index` | — |
+| `h` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 
 **LMX result type:** `int`.
 
@@ -1954,7 +1962,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:680](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L680)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: isPentagon](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L680)
 
 
 <a id="method-capi_610d238030215e20"></a>
@@ -1964,7 +1972,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `H3Index` | — |
+| `h` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 
 **LMX result type:** `int`.
 
@@ -1984,7 +1992,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:672](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L672)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: isResClassIII](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L672)
 
 
 <a id="method-capi_0aeaebae5977e899"></a>
@@ -1994,7 +2002,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `H3Index` | — |
+| `h` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 
 **LMX result type:** `int`.
 
@@ -2014,7 +2022,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:572](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L572)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: isValidCell](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L572)
 
 
 <a id="method-capi_ca90ebd573a554e3"></a>
@@ -2024,7 +2032,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `edge` | `H3Index` | — |
+| `edge` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 
 **LMX result type:** `int`.
 
@@ -2044,7 +2052,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:719](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L719)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: isValidDirectedEdge](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L719)
 
 
 <a id="method-capi_db4208d0f2ad0004"></a>
@@ -2054,7 +2062,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `H3Index` | — |
+| `h` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 
 **LMX result type:** `int`.
 
@@ -2074,7 +2082,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:583](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L583)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: isValidIndex](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L583)
 
 
 <a id="method-capi_503af3039c6f7c7a"></a>
@@ -2084,7 +2092,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vertex` | `H3Index` | — |
+| `vertex` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 
 **LMX result type:** `int`.
 
@@ -2104,7 +2112,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:823](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L823)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: isValidVertex](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L823)
 
 
 <a id="method-capi_d81ed50642d3e02d"></a>
@@ -2114,9 +2122,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `g` | `@const_LatLng` | — |
+| `g` | `@const_LatLng` | Geographic latitude/longitude coordinate. † |
 | `res` | `int` | — |
-| `out` | `@H3Index` | — |
+| `out` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 
 **LMX result type:** `H3Error`.
 
@@ -2156,7 +2164,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:234](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L234) · [index.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/h3/examples/index.c#L32)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: latLngToCell](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L234)
 
 
 <a id="method-capi_cf491c4731dbb942"></a>
@@ -2166,10 +2174,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `origin` | `H3Index` | — |
+| `origin` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 | `ij` | `@const_CoordIJ` | — |
 | `mode` | `uint32_t` | — |
-| `out` | `@H3Index` | — |
+| `out` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 
 **LMX result type:** `H3Error`.
 
@@ -2189,7 +2197,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:862](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L862)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: localIjToCell](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L862)
 
 
 <a id="method-capi_7856ce16ab390a59"></a>
@@ -2199,7 +2207,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h3` | `H3Index` | — |
+| `h3` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 | `out` | `@int` | — |
 
 **LMX result type:** `H3Error`.
@@ -2220,7 +2228,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:688](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L688)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: maxFaceCount](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L688)
 
 
 <a id="method-capi_cd976581dc68084a"></a>
@@ -2273,6 +2281,8 @@ Source: [h3api.h.in:259](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: maxGridDiskSize](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L259)
+
 
 <a id="method-capi_2e3d0bbfc419643b"></a>
 ## `maxGridRingSize`
@@ -2303,6 +2313,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [h3api.h.in:299](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L299)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: maxGridRingSize](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L299)
 
 
 <a id="method-capi_184917989a2e6a8e"></a>
@@ -2337,6 +2349,8 @@ Source: [h3api.h.in:313](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: maxPolygonToCellsSize](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L313)
+
 
 <a id="method-capi_c219833ef68684a4"></a>
 ## `maxPolygonToCellsSizeExperimental`
@@ -2370,6 +2384,8 @@ Source: [h3api.h.in:329](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: maxPolygonToCellsSizeExperimental](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L329)
+
 
 <a id="method-capi_e0a76693bbd8bf53"></a>
 ## `originToDirectedEdges`
@@ -2378,8 +2394,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `origin` | `H3Index` | — |
-| `edges` | `@H3Index` | — |
+| `origin` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
+| `edges` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 
 **LMX result type:** `H3Error`.
 
@@ -2399,7 +2415,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:761](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L761)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: originToDirectedEdges](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L761)
 
 
 <a id="method-capi_b5117897b2caca08"></a>
@@ -2429,6 +2445,8 @@ Source: [h3api.h.in:501](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: pentagonCount](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L501)
+
 
 <a id="method-capi_e050cc2764f77753"></a>
 ## `polygonToCells`
@@ -2440,7 +2458,7 @@ The retained source has no individual prose comment for this declaration. The si
 | `geoPolygon` | `@const_GeoPolygon` | — |
 | `res` | `int` | — |
 | `flags` | `uint32_t` | — |
-| `out` | `@H3Index` | — |
+| `out` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 
 **LMX result type:** `H3Error`.
 
@@ -2460,7 +2478,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:318](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L318)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: polygonToCells](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L318)
 
 
 <a id="method-capi_1db77bd830cba99e"></a>
@@ -2474,7 +2492,7 @@ The retained source has no individual prose comment for this declaration. The si
 | `res` | `int` | — |
 | `flags` | `uint32_t` | — |
 | `size` | `int64_t` | — |
-| `out` | `@H3Index` | — |
+| `out` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 
 **LMX result type:** `H3Error`.
 
@@ -2494,7 +2512,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:333](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L333)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: polygonToCellsExperimental](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L333)
 
 
 <a id="method-capi_18a4a69943cea89d"></a>
@@ -2546,6 +2564,8 @@ Source: [h3api.h.in:364](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: radsToDegs](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L364)
+
 
 <a id="method-capi_cb5557d3d9934e9a"></a>
 ## `res0CellCount`
@@ -2574,6 +2594,8 @@ Source: [h3api.h.in:490](https://github.com/uber/h3/blob/33ec62807261311a26eb59f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: res0CellCount](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L490)
+
 
 <a id="method-capi_fc3faceedced63bf"></a>
 ## `reverseDirectedEdge`
@@ -2582,8 +2604,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `edge` | `H3Index` | — |
-| `out` | `@H3Index` | — |
+| `edge` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
+| `out` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 
 **LMX result type:** `H3Error`.
 
@@ -2603,7 +2625,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:780](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L780)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: reverseDirectedEdge](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L780)
 
 
 <a id="method-capi_1e0c6888c45e6c9a"></a>
@@ -2613,8 +2635,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const_char_ptr` | — |
-| `out` | `@H3Index` | — |
+| `str` | `const_char_ptr` | Character data processed by this text operation. † |
+| `out` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 
 **LMX result type:** `H3Error`.
 
@@ -2654,7 +2676,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:554](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L554) · [distance.c:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/h3/examples/distance.c#L54)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: stringToH3](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L554)
 
 
 <a id="method-capi_2dc53834cea3e3c3"></a>
@@ -2664,9 +2686,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compactedSet` | `@const_H3Index` | — |
+| `compactedSet` | `@const_H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 | `numCompacted` | `const_int64_t` | — |
-| `outSet` | `@H3Index` | — |
+| `outSet` | `@H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 | `numOut` | `const_int64_t` | — |
 | `res` | `const_int` | — |
 
@@ -2708,7 +2730,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:661](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L661) · [compactCells.c:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/h3/examples/compactCells.c#L58)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: uncompactCells](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L661)
 
 
 <a id="method-capi_24aa6b1d4314f7e9"></a>
@@ -2718,7 +2740,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compactedSet` | `@const_H3Index` | — |
+| `compactedSet` | `@const_H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
 | `numCompacted` | `const_int64_t` | — |
 | `res` | `const_int` | — |
 | `out` | `@int64_t` | — |
@@ -2761,7 +2783,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:656](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L656) · [compactCells.c:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/h3/examples/compactCells.c#L54)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: uncompactCellsSize](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L656)
 
 
 <a id="method-capi_5f918e1cda055832"></a>
@@ -2771,8 +2793,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vertex` | `H3Index` | — |
-| `point` | `@LatLng` | — |
+| `vertex` | `H3Index` | H3 index identifying a cell, edge or vertex as required by the selected operation. † |
+| `point` | `@LatLng` | Geographic latitude/longitude coordinate. † |
 
 **LMX result type:** `H3Error`.
 
@@ -2792,4 +2814,4 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [h3api.h.in:815](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L815)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [Repository: h3: vertexToLatLng](https://github.com/uber/h3/blob/33ec62807261311a26eb59f8a1c95163c988efff/src/h3lib/include/h3api.h.in#L815)

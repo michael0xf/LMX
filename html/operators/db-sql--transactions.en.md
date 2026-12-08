@@ -41,6 +41,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_aaca8b2eac1f832c).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Database transaction](https://en.wikipedia.org/wiki/Database_transaction) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQtransactionStatus](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\dbd_transaction_end`](../../docs/core_catalog/bindings/db.lm2#L21870)
 
   apr_dbd_transaction_end: end a transaction (commit on success, rollback on error). May be a no-op.
@@ -58,6 +60,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
   Source: [apr_dbd.h:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L226) · [apr_dbd.h:235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L235)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_7db1e1860bf07ebe).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
 - [`db\sql\dbd_transaction_mode_get`](../../docs/core_catalog/bindings/db.lm2#L21568)
 
@@ -77,6 +81,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_0de1514c4ba9fff3).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\sql\dbd_transaction_mode_set`](../../docs/core_catalog/bindings/db.lm2#L21584)
 
   apr_dbd_transaction_mode_set: set the mode of transaction
@@ -94,6 +100,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
   Source: [apr_dbd.h:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L252) · [apr_dbd.h:259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L259)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_3f9f461b6f2e2de6).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
 - [`db\sql\dbd_transaction_start`](../../docs/core_catalog/bindings/db.lm2#L21781)
 
@@ -113,6 +121,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_737c2c23dc136946).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\sql\commit_hook`](../../docs/core_catalog/bindings/db.lm2#L27493)
 
   * CAPI3REF: Commit And Rollback Notification Callbacks * METHOD: sqlite3 * * ^The sqlite3_commit_hook() interface registers a callback * function to be invoked whenever a transaction is [COMMIT | committed]. * ^Any callback set by a previous call to sqlite3_commit_hook() * for the same database connection is overridden. * ^The sqlite3_rollback_hook() interface registers a callback * function to be invoked whenever a transaction is [ROLLBACK | rolled back]. * ^Any callback set by a previous call to sqlite3_rollback_hook() * for the same database connection is overridden. * ^The pArg argument is passed through to the callback. * ^If the callback on a commit hook function returns non-zero, * then the commit is converted into a rollback. * * ^The sqlite3_commit_hook(D,C,P) and sqlite3_rollback_hook(D,C,P) functions * return the P argument from the previous call of the same function * on the same [database connection] D, or NULL for * the first call for each function on D. * * The commit and rollback hook callbacks are not reentrant. * The callback implementation must not do anything that will modify * the database connection that invoked the callback. Any actions * to modify the database connection must be deferred until after the * completion of the [sqlite3_step()] call that triggered the commit * or rollback hook in the first place. * Note that running any other SQL statements, including SELECT statements, * or merely calling [sqlite3_prepare_v2()] and [sqlite3_step()] will modify * the database connections for the meaning of "modify" in this paragraph. * * ^Registering a NULL function disables the callback. * * ^When the commit hook callback routine returns zero, the [COMMIT] * operation is allowed to continue normally. ^If the commit hook * returns non-zero, then the [COMMIT] is converted into a [ROLLBACK]. * ^The rollback hook is invoked on a rollback that results from a commit * hook returning non-zero, just as it would be with any other rollback. * * ^For the purposes of this API, a transaction is said to have been * rolled back if an explicit "ROLLBACK" statement is executed, or * an error or constraint causes an implicit rollback to occur. * ^The rollback callback is not invoked if a transaction is * automatically rolled back because the database connection is closed. * * See also the [sqlite3_update_hook()] interface.
@@ -128,6 +138,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
   Source: [sqlite3.h:7164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7164) · [sqlite3.h:7211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7211)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_18b9c5930973fb5a).
+
+  **Further reading:** [DevDocs: sqlite3_commit_hook](https://devdocs.io/sqlite/c3ref/commit_hook) · [Wikipedia: Database transaction](https://en.wikipedia.org/wiki/Database_transaction) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_commit_hook](https://www.sqlite.org/c3ref/commit_hook.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\get_autocommit`](../../docs/core_catalog/bindings/db.lm2#L28854)
 
@@ -145,6 +157,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_1c39635259c472c1).
 
+  **Further reading:** [DevDocs: sqlite3_get_autocommit](https://devdocs.io/sqlite/c3ref/get_autocommit) · [Wikipedia: Database transaction](https://en.wikipedia.org/wiki/Database_transaction) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_get_autocommit](https://www.sqlite.org/c3ref/get_autocommit.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\rollback_hook`](../../docs/core_catalog/bindings/db.lm2#L27557)
 
   **Call shape [`sqlite3_rollback_hook`](../../docs/core_catalog/bindings/db.lm2#L27557):**
@@ -158,6 +172,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
   Source: [sqlite3.h:7212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7212) · [sqlite3.c:190774](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190774)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_8541dc0d6cda2251).
+
+  **Further reading:** [DevDocs: sqlite3_rollback_hook](https://devdocs.io/sqlite/c3ref/commit_hook) · [Wikipedia: Database transaction](https://en.wikipedia.org/wiki/Database_transaction) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_rollback_hook](https://www.sqlite.org/c3ref/commit_hook.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 ### Backups
 
@@ -181,6 +197,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_848f9f2442847981).
 
+  **Further reading:** [DevDocs: sqlite3_backup_finish](https://devdocs.io/sqlite/c3ref/backup_finish) · [Wikipedia: Backup](https://en.wikipedia.org/wiki/Backup) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_backup_finish](https://www.sqlite.org/c3ref/backup_finish.html#sqlite3backupfinish) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\backup_init`](../../docs/core_catalog/bindings/db.lm2#L26270)
 
   * CAPI3REF: Online Backup API. * * The backup API copies the content of one database into another. * It is useful either for creating backups of databases or * for copying in-memory databases to or from persistent files. * * See Also: [Using the SQLite Online Backup API] * * ^SQLite holds a write transaction open on the destination database file * for the duration of the backup operation. * ^The source database is read-locked only while it is being read; * it is not locked continuously for the entire backup operation. * ^Thus, the backup may be performed on a live source database without * preventing other database connections from * reading or writing to the source database while the backup is underway. * * ^(To perform a backup operation: * <ol> * <li> sqlite3_backup_init() is called once to initialize the * backup, * <li> sqlite3_backup_step() is called one or more times to transfer * the data between the two databases, and finally * <li> sqlite3_backup_finish() is called to release all resources * associated with the backup operation. * </ol>)^ * There should be exactly one call to sqlite3_backup_finish() for each * successful call to sqlite3_backup_init(). * * [[sqlite3_backup_init()]] sqlite3_backup_init() * * ^The D and N arguments to sqlite3_backup_init(D,N,S,M) are the * [database connection] associated with the destination database * and the database name, respectively. * ^The database name is "main" for the main database, "temp" for the * temporary database, or the name specified after the AS keyword in * an [ATTACH] statement for an attached database. * ^The S and M arguments passed to * sqlite3_backup_init(D,N,S,M) identify the [database connection] * and database name of the source database, respectively. * ^The source and destination [database connections] (parameters S and D) * must be different or else sqlite3_backup_init(D,N,S,M) will fail with * an error. * * ^A call to sqlite3_backup_init() will fail, returning NULL, if * there is already a read or read-write transaction open on the * destination database. * * ^If an error occurs within sqlite3_backup_init(D,N,S,M), then NULL is * returned and an error code and error message are stored in the * destination [database connection] D. * ^The error code and message for the failed call to sqlite3_backup_init() * can be retrieved using the [sqlite3_errcode()], [sqlite3_errmsg()], and/or * [sqlite3_errmsg16()] functions. * ^A successful call to sqlite3_backup_init() returns a pointer to an * [sqlite3_backup] object. * ^The [sqlite3_backup] object may be used with the sqlite3_backup_step() and * sqlite3_backup_finish() functions to perform the specified backup * operation. * * [[sqlite3_backup_step()]] sqlite3_backup_step() * * ^Function sqlite3_backup_step(B,N) will copy up to N pages between * the source and destination databases specified by [sqlite3_backup] object B. * ^If N is negative, all remaining source pages are copied. * ^If sqlite3_backup_step(B,N) successfully copies N pages and there * are still more pages to be copied, then the function returns [SQLITE_OK]. * ^If sqlite3_backup_step(B,N) successfully finishes copying all pages * from source to destination, then it returns [SQLITE_DONE]. * ^If an error occurs while running sqlite3_backup_step(B,N), * then an [error code] is returned. ^As well as [SQLITE_OK] and * [SQLITE_DONE], a call to sqlite3_backup_step() may return [SQLITE_READONLY], * [SQLITE_NOMEM], [SQLITE_BUSY], [SQLITE_LOCKED], or an * [SQLITE_IOERR_ACCESS | SQLITE_IOERR_XXX] extended error code. * * ^(The sqlite3_backup_step() might return [SQLITE_READONLY] if * <ol> * <li> the destination database was opened read-only, or * <li> the destination database is using write-ahead-log journaling * and the destination and source page sizes differ, or * <li> the destination database is an in-memory database and the * destination and source page sizes differ. * </ol>)^ * * ^If sqlite3_backup_step() cannot obtain a required file-system lock, then * the [sqlite3_busy_handler | busy-handler function] * is invoked (if one is specified). ^If the * busy-handler returns non-zero before the lock is available, then * [SQLITE_BUSY] is returned to the caller. ^In this case the call to * sqlite3_backup_step() can be retried later. ^If the source * [database connection] * is being used to write to the source database when sqlite3_backup_step() * is called, then [SQLITE_LOCKED] is returned immediately. ^Again, in this * case the call to sqlite3_backup_step() can be retried later on. ^(If * [SQLITE_IOERR_ACCESS | SQLITE_IOERR_XXX], [SQLITE_NOMEM], or * [SQLITE_READONLY] is returned, then * there is no point in retrying the call to sqlite3_backup_step(). These * errors are considered fatal.)^ The application must accept * that the backup operation has failed and pass the backup operation handle * to the sqlite3_backup_finish() to release associated resources. * * ^The first call to sqlite3_backup_step() obtains an exclusive lock * on the destination file. ^The exclusive lock is not released until either * sqlite3_backup_finish() is called or the backup operation is complete * and sqlite3_backup_step() returns [SQLITE_DONE]. ^Every call to * sqlite3_backup_step() obtains a [shared lock] on the source database that * lasts for the duration of the sqlite3_backup_step() call. * ^Because the source database is not locked between calls to * sqlite3_backup_step(), the source database may be modified mid-way * through the backup process. ^If the source database is modified by an * external process or via a database connection other than the one being * used by the backup operation, then the backup will be automatically * restarted by the next call to sqlite3_backup_step(). ^If the source * database is modified by using the same database connection as is used * by the backup operation, then the backup database is automatically * updated at the same time. * * [[sqlite3_backup_finish()]] sqlite3_backup_finish() * * When sqlite3_backup_step() has returned [SQLITE_DONE], or when the * application wishes to abandon the backup operation, the application * should destroy the [sqlite3_backup] by passing it to sqlite3_backup_finish(). * ^The sqlite3_backup_finish() interfaces releases all * resources associated with the [sqlite3_backup] object. * ^If sqlite3_backup_step() has not yet returned [SQLITE_DONE], then any * active write-transaction on the destination database is rolled back. * The [sqlite3_backup] object is invalid * and may not be used following a call to sqlite3_backup_finish(). * * ^The value returned by sqlite3_backup_finish is [SQLITE_OK] if no * sqlite3_backup_step() errors occurred, regardless of whether or not * sqlite3_backup_step() completed. * ^If an out-of-memory condition or IO error occurred during any prior * sqlite3_backup_step() call on the same [sqlite3_backup] object, then * sqlite3_backup_finish() returns the corresponding [error code]. * * ^A return of [SQLITE_BUSY] or [SQLITE_LOCKED] from sqlite3_backup_step() * is not a permanent error and does not affect the return value of * sqlite3_backup_finish(). * * [[sqlite3_backup_remaining()]] [[sqlite3_backup_pagecount()]] * sqlite3_backup_remaining() and sqlite3_backup_pagecount() * * ^The sqlite3_backup_remaining() routine returns the number of pages still * to be backed up at the conclusion of the most recent sqlite3_backup_step(). * ^The sqlite3_backup_pagecount() routine returns the total number of pages * in the source database at the conclusion of the most recent * sqlite3_backup_step(). * ^(The values returned by these functions are only updated by * sqlite3_backup_step(). If the source database is modified in a way that * changes the size of the source database or the number of pages remaining, * those changes are not reflected in the output of sqlite3_backup_pagecount() * and sqlite3_backup_remaining() until after the next * sqlite3_backup_step().)^ * * Concurrent Usage of Database Handles * * ^The source [database connection] may be used by the application for other * purposes while a backup operation is underway or being initialized. * ^If SQLite is compiled and configured to support threadsafe database * connections, then the source database connection may be used concurrently * from within other threads. * * However, the application must guarantee that the destination * [database connection] is not passed to any other API (by any thread) after * sqlite3_backup_init() is called and before the corresponding call to * sqlite3_backup_finish(). SQLite does not currently check to see * if the application incorrectly accesses the destination [database connection] * and so no error code is reported, but the operations may malfunction * nevertheless. Use of the destination database connection while a * backup is in progress might also cause a mutex deadlock. * * If running in [shared cache mode], the application must * guarantee that the shared cache used by the destination database * is not accessed while the backup is running. In practice this means * that the application must guarantee that the disk file being * backed up to is not accessed by any connection within the process, * not just the specific connection that was passed to sqlite3_backup_init(). * * The [sqlite3_backup] object itself is partially threadsafe. Multiple * threads may safely make multiple concurrent calls to sqlite3_backup_step(). * However, the sqlite3_backup_remaining() and sqlite3_backup_pagecount() * APIs are not strictly speaking threadsafe. If they are invoked at the * same time as another thread is invoking sqlite3_backup_step() it is * possible that they return invalid values. * * Alternatives To Using The Backup API * * Other techniques for safely creating a consistent backup of an SQLite * database include: * * <ul> * <li> The [VACUUM INTO] command. * <li> The [sqlite3_rsync] utility program. * </ul>
@@ -196,6 +214,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
   Source: [sqlite3.h:9640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9640) · [sqlite3.h:9836](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9836)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_47dbd8a055218cee).
+
+  **Further reading:** [DevDocs: sqlite3_backup_init](https://devdocs.io/sqlite/c3ref/backup_finish) · [Wikipedia: Backup](https://en.wikipedia.org/wiki/Backup) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_backup_init](https://www.sqlite.org/c3ref/backup_finish.html#sqlite3backupinit) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\backup_pagecount`](../../docs/core_catalog/bindings/db.lm2#L29025)
 
@@ -213,6 +233,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_634eb57b6bb82d58).
 
+  **Further reading:** [DevDocs: sqlite3_backup_pagecount](https://devdocs.io/sqlite/c3ref/backup_finish) · [Wikipedia: Backup](https://en.wikipedia.org/wiki/Backup) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_backup_pagecount](https://www.sqlite.org/c3ref/backup_finish.html#sqlite3backuppagecount) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\backup_remaining`](../../docs/core_catalog/bindings/db.lm2#L29031)
 
   * Return the number of pages still to be backed up as of the most recent * call to sqlite3_backup_step().
@@ -229,6 +251,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_8e71cdc34bef7cba).
 
+  **Further reading:** [DevDocs: sqlite3_backup_remaining](https://devdocs.io/sqlite/c3ref/backup_finish) · [Wikipedia: Backup](https://en.wikipedia.org/wiki/Backup) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_backup_remaining](https://www.sqlite.org/c3ref/backup_finish.html#sqlite3backupremaining) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\backup_step`](../../docs/core_catalog/bindings/db.lm2#L25291)
 
   * Copy nPage pages from the source b-tree to the destination.
@@ -244,6 +268,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
   Source: [sqlite3.c:84710](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L84710) · [sqlite3.h:9842](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9842)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_2b921eceea567b06).
+
+  **Further reading:** [DevDocs: sqlite3_backup_step](https://devdocs.io/sqlite/c3ref/backup_finish) · [Wikipedia: Backup](https://en.wikipedia.org/wiki/Backup) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_backup_step](https://www.sqlite.org/c3ref/backup_finish.html#sqlite3backupstep) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 ### Snapshots and serialization
 
@@ -268,6 +294,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_cad4b378a2cf8565).
 
+  **Further reading:** [DevDocs: sqlite3_snapshot_cmp](https://devdocs.io/sqlite/c3ref/snapshot_cmp) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_snapshot_cmp](https://www.sqlite.org/c3ref/snapshot_cmp.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\snapshot_free`](../../docs/core_catalog/bindings/db.lm2#L29291)
 
   * CAPI3REF: Destroy a snapshot * DESTRUCTOR: sqlite3_snapshot * * ^The [sqlite3_snapshot_free(P)] interface destroys [sqlite3_snapshot] P. * The application must eventually free every [sqlite3_snapshot] object * using this routine to avoid a memory leak. * * The [sqlite3_snapshot_free()] interface is only available when the * [SQLITE_ENABLE_SNAPSHOT] compile-time option is used.
@@ -283,6 +311,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
   Source: [sqlite3.c:193566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L193566) · [sqlite3.h:11150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11150)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_36de700cd1d32470).
+
+  **Further reading:** [DevDocs: sqlite3_snapshot_free](https://devdocs.io/sqlite/c3ref/snapshot_free) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_snapshot_free](https://www.sqlite.org/c3ref/snapshot_free.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\snapshot_get`](../../docs/core_catalog/bindings/db.lm2#L26250)
 
@@ -300,6 +330,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_d304c51f744ac869).
 
+  **Further reading:** [DevDocs: sqlite3_snapshot_get](https://devdocs.io/sqlite/c3ref/snapshot_get) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_snapshot_get](https://www.sqlite.org/c3ref/snapshot_get.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\snapshot_open`](../../docs/core_catalog/bindings/db.lm2#L26308)
 
   * CAPI3REF: Start a read transaction on an historical snapshot * METHOD: sqlite3_snapshot * * ^The [sqlite3_snapshot_open(D,S,P)] interface either starts a new read * transaction or upgrades an existing one for schema S of * [database connection] D such that the read transaction refers to * historical [snapshot] P, rather than the most recent change to the * database. ^The [sqlite3_snapshot_open()] interface returns SQLITE_OK * on success or an appropriate [error code] if it fails. * * ^In order to succeed, the database connection must not be in * [autocommit mode] when [sqlite3_snapshot_open(D,S,P)] is called. If there * is already a read transaction open on schema S, then the database handle * must have no active statements (SELECT statements that have been passed * to sqlite3_step() but not sqlite3_reset() or sqlite3_finalize()). * SQLITE_ERROR is returned if either of these conditions is violated, or * if schema S does not exist, or if the snapshot object is invalid. * * ^A call to sqlite3_snapshot_open() will fail to open if the specified * snapshot has been overwritten by a [checkpoint]. In this case * SQLITE_ERROR_SNAPSHOT is returned. * * If there is already a read transaction open when this function is * invoked, then the same read transaction remains open (on the same * database snapshot) if SQLITE_ERROR, SQLITE_BUSY or SQLITE_ERROR_SNAPSHOT * is returned. If another error code - for example SQLITE_PROTOCOL or an * SQLITE_IOERR error code - is returned, then the final state of the * read transaction is undefined. If SQLITE_OK is returned, then the * read transaction is now open on database snapshot P. * * ^(A call to [sqlite3_snapshot_open(D,S,P)] will fail if the * database connection D does not know that the database file for * schema S is in [WAL mode]. A database connection might not know * that the database file is in [WAL mode] if there has been no prior * I/O on that database connection, or if the database entered [WAL mode] * after the most recent I/O on the database connection.)^ * (Hint: Run "[PRAGMA application_id]" against a newly opened * database connection in order to make it ready to use snapshots.) * * The [sqlite3_snapshot_open()] interface is only available when the * [SQLITE_ENABLE_SNAPSHOT] compile-time option is used.
@@ -316,6 +348,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_9c09a16711476334).
 
+  **Further reading:** [DevDocs: sqlite3_snapshot_open](https://devdocs.io/sqlite/c3ref/snapshot_open) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_snapshot_open](https://www.sqlite.org/c3ref/snapshot_open.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\snapshot_recover`](../../docs/core_catalog/bindings/db.lm2#L25790)
 
   * CAPI3REF: Recover snapshots from a wal file * METHOD: sqlite3_snapshot * * If a [WAL file] remains on disk after all database connections close * (either through the use of the [SQLITE_FCNTL_PERSIST_WAL] [file control] * or because the last process to have the database opened exited without * calling [sqlite3_close()]) and a new connection is subsequently opened * on that database and [WAL file], the [sqlite3_snapshot_open()] interface * will only be able to open the last transaction added to the WAL file * even though the WAL file contains other valid transactions. * * This function attempts to scan the WAL file associated with database zDb * of database handle db and make all valid snapshots available to * sqlite3_snapshot_open(). It is an error if there is already a read * transaction open on the database, or if the database is not a WAL mode * database. * * SQLITE_OK is returned if successful, or an SQLite error code otherwise. * * This interface is only available if SQLite is compiled with the * [SQLITE_ENABLE_SNAPSHOT] option.
@@ -331,6 +365,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
   Source: [sqlite3.c:193534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L193534) · [sqlite3.h:11193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11193)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_7f77e63380f1b9c3).
+
+  **Further reading:** [DevDocs: sqlite3_snapshot_recover](https://devdocs.io/sqlite/c3ref/snapshot_recover) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_snapshot_recover](https://www.sqlite.org/c3ref/snapshot_recover.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 ### WAL and state persistence
 
@@ -360,6 +396,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_80d10de21a109dd1).
 
+  **Further reading:** [DevDocs: sqlite3_wal_autocheckpoint](https://devdocs.io/sqlite/c3ref/wal_autocheckpoint) · [Wikipedia: Write-ahead logging](https://en.wikipedia.org/wiki/Write-ahead_logging) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_wal_autocheckpoint](https://www.sqlite.org/c3ref/wal_autocheckpoint.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\wal_checkpoint`](../../docs/core_catalog/bindings/db.lm2#L25801)
 
   * CAPI3REF: Checkpoint a database * METHOD: sqlite3 * * ^(The sqlite3_wal_checkpoint(D,X) is equivalent to * [sqlite3_wal_checkpoint_v2](D,X,[SQLITE_CHECKPOINT_PASSIVE],0,0).)^ * * In brief, sqlite3_wal_checkpoint(D,X) causes the content in the * [write-ahead log] for database X on [database connection] D to be * transferred into the database file and for the write-ahead log to * be reset. See the [checkpointing] documentation for addition * information. * * This interface used to be the only way to cause a checkpoint to * occur. But then the newer and more powerful [sqlite3_wal_checkpoint_v2()] * interface was added. This interface is retained for backwards * compatibility and as a convenience for applications that need to manually * start a callback but which do not need the full power (and corresponding * complication) of [sqlite3_wal_checkpoint_v2()].
@@ -375,6 +413,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
   Source: [sqlite3.c:190998](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190998) · [sqlite3.h:10129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10129)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_0a1c8391469b1256).
+
+  **Further reading:** [DevDocs: sqlite3_wal_checkpoint](https://devdocs.io/sqlite/c3ref/wal_checkpoint) · [Wikipedia: Write-ahead logging](https://en.wikipedia.org/wiki/Write-ahead_logging) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_wal_checkpoint](https://www.sqlite.org/c3ref/wal_checkpoint.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\wal_checkpoint_v2`](../../docs/core_catalog/bindings/db.lm2#L26070)
 
@@ -392,6 +432,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_4e031fb5a1b3cb62).
 
+  **Further reading:** [DevDocs: sqlite3_wal_checkpoint_v2](https://devdocs.io/sqlite/c3ref/wal_checkpoint_v2) · [Wikipedia: Write-ahead logging](https://en.wikipedia.org/wiki/Write-ahead_logging) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_wal_checkpoint_v2](https://www.sqlite.org/c3ref/wal_checkpoint_v2.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\wal_hook`](../../docs/core_catalog/bindings/db.lm2#L27650)
 
   * CAPI3REF: Write-Ahead Log Commit Hook * METHOD: sqlite3 * * ^The [sqlite3_wal_hook()] function is used to register a callback that * is invoked each time data is committed to a database in wal mode. * * ^(The callback is invoked by SQLite after the commit has taken place and * the associated write-lock on the database released)^, so the implementation * may read, write or [checkpoint] the database as required. * * ^The first parameter passed to the callback function when it is invoked * is a copy of the third parameter passed to sqlite3_wal_hook() when * registering the callback. ^The second is a copy of the database handle. * ^The third parameter is the name of the database that was written to - * either "main" or the name of an [ATTACH]-ed database. ^The fourth parameter * is the number of pages currently in the write-ahead log file, * including those that were just committed. * * ^The callback function should normally return [SQLITE_OK]. ^If an error * code is returned, that error will propagate back up through the * SQLite code base to cause the statement that provoked the callback * to report an error, though the commit will have still occurred. If the * callback returns [SQLITE_ROW] or [SQLITE_DONE], or if it returns a value * that does not correspond to any valid SQLite error code, the results * are undefined. * * ^A single database handle may have at most a single write-ahead log * callback registered at one time. ^Calling [sqlite3_wal_hook()] * replaces the default behavior or previously registered write-ahead * log callback. * * ^The return value is a copy of the third parameter from the * previous call, if any, or 0. * * ^The [sqlite3_wal_autocheckpoint()] interface and the * [wal_autocheckpoint pragma] both invoke [sqlite3_wal_hook()] and * will overwrite any prior [sqlite3_wal_hook()] settings. * * ^If a write-ahead log callback is set using this function then * [sqlite3_wal_checkpoint_v2()] or [PRAGMA wal_checkpoint] * should be invoked periodically to keep the write-ahead log file * from growing without bound. * * ^Passing a NULL pointer for the callback disables automatic * checkpointing entirely. To re-enable the default behavior, call * sqlite3_wal_autocheckpoint(db,1000) or use [PRAGMA wal_checkpoint].
@@ -407,6 +449,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
   Source: [sqlite3.h:10043](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10043) · [sqlite3.h:10091](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10091)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_5f23495b42d7a29c).
+
+  **Further reading:** [DevDocs: sqlite3_wal_hook](https://devdocs.io/sqlite/c3ref/wal_hook) · [Wikipedia: Write-ahead logging](https://en.wikipedia.org/wiki/Write-ahead_logging) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_wal_hook](https://www.sqlite.org/c3ref/wal_hook.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3changegroup_add`](../../docs/core_catalog/bindings/db.lm2#L25499)
 
@@ -424,6 +468,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a4a5f269247467f5).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3changegroup_add_change`](../../docs/core_catalog/bindings/db.lm2#L25551)
 
   * CAPI3REF: Add A Single Change To A Changegroup * METHOD: sqlite3_changegroup * * This function adds the single change currently indicated by the iterator * passed as the second argument to the changegroup object. The rules for * adding the change are just as described for [sqlite3changegroup_add()]. * * If the change is successfully added to the changegroup, SQLITE_OK is * returned. Otherwise, an SQLite error code is returned. * * The iterator must point to a valid entry when this function is called. * If it does not, SQLITE_ERROR is returned and no change is added to the * changegroup. Additionally, the iterator must not have been opened with * the SQLITE_CHANGESETAPPLY_INVERT flag. In this case SQLITE_ERROR is also * returned.
@@ -439,6 +485,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
   Source: [sqlite3.c:241880](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L241880) · [sqlite3.h:12636](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12636)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_1b0af884a9d4dbc5).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3changegroup_add_strm`](../../docs/core_catalog/bindings/db.lm2#L25585)
 
@@ -456,6 +504,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_6db4532509aadad7).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3changegroup_change_begin`](../../docs/core_catalog/bindings/db.lm2#L25368)
 
   * CAPI3REF: Begin adding a change to a changegroup * * This API is used, in concert with other sqlite3changegroup_change_xxx() * APIs, to add changes to a changegroup object one at a time. To add a * single change, the caller must: * * 1. Invoke sqlite3changegroup_change_begin() to indicate the type of * change (INSERT, UPDATE or DELETE), the affected table and whether * or not the change should be marked as indirect. * * 2. Invoke sqlite3changegroup_change_int64() or one of the other four * value functions - _null(), _double(), _text() or _blob() - one or * more times to specify old.* and new.* values for the change being * constructed. * * 3. Invoke sqlite3changegroup_change_finish() to either finish adding * the change to the group, or to discard the change altogether. * * The first argument to this function must be a pointer to the existing * changegroup object that the change will be added to. The second argument * must be SQLITE_INSERT, SQLITE_UPDATE or SQLITE_DELETE. The third is the * name of the table that the change affects, and the fourth is a boolean * flag specifying whether the change should be marked as "indirect" (if * bIndirect is non-zero) or not indirect (if bIndirect is zero). * * Following a successful call to this function, this function may not be * called again on the same changegroup object until after * sqlite3changegroup_change_finish() has been called. Doing so is an * SQLITE_MISUSE error. * * The changegroup object passed as the first argument must be already * configured with schema data for the specified table. It may be configured * either by calling sqlite3changegroup_schema() with a database that contains * the table, or sqlite3changegroup_add() with a changeset that contains the * table. If the changegroup object has not been configured with a schema for * the specified table when this function is called, SQLITE_ERROR is returned. * * If successful, SQLITE_OK is returned. Otherwise, if an error occurs, an * SQLite error code is returned. In this case, if argument pzErr is non-NULL, * then (*pzErr) may be set to point to a buffer containing a utf-8 formated, * nul-terminated, English language error message. It is the responsibility * of the caller to eventually free this buffer using sqlite3_free().
@@ -471,6 +521,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
   Source: [sqlite3.c:242389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242389) · [sqlite3.h:13492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13492)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ef390ffb8ee283be).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3changegroup_change_double`](../../docs/core_catalog/bindings/db.lm2#L25446)
 
@@ -488,6 +540,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_6901362ece7ab082).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3changegroup_change_finish`](../../docs/core_catalog/bindings/db.lm2#L25517)
 
   * CAPI3REF: Finish adding one-at-at-time changes to a changegroup * * This function may only be called following a successful call to * sqlite3changegroup_change_begin(). Otherwise, it is an SQLITE_MISUSE error. * * If parameter bDiscard is non-zero, then the current change is simply * discarded. In this case this function is always successful and SQLITE_OK * returned. * * If parameter bDiscard is zero, then an attempt is made to add the current * change to the changegroup. Assuming the changegroup is configured to * produce a changeset (not a patchset), this requires that: * * * If the change is an INSERT or DELETE, then a value must be specified * for all columns of the new.* or old.* record, respectively. * * * If the change is an UPDATE record, then values must be provided for * the PRIMARY KEY columns of the old.* record, but must not be provided * for PRIMARY KEY columns of the new.* record. * * * If the change is an UPDATE record, then for each non-PRIMARY KEY * column in the old.* record for which a value has been provided, a * value must also be provided for the same column in the new.* record. * Similarly, for each non-PK column in the old.* record for which * a value is not provided, a value must not be provided for the same * column in the new.* record. * * * All values specified for PRIMARY KEY columns must be non-NULL. * * Otherwise, it is an error. * * If the changegroup already contains a change for the same row (identified * by PRIMARY KEY columns), then the current change is combined with the * existing change in the same way as for sqlite3changegroup_add(). * * For a patchset, all of the above rules apply except that it doesn't matter * whether or not values are provided for the non-PK old.* record columns * for an UPDATE or DELETE change. This means that code used to produce * a changeset using the sqlite3changegroup_change_xxx() APIs may also * be used to produce patchsets. * * If the call is successful, SQLITE_OK is returned. Otherwise, if an error * occurs, an SQLite error code is returned. If an error is returned and * parameter pzErr is not NULL, then (*pzErr) may be set to point to a buffer * containing a nul-terminated, utf-8 encoded, English language error message. * It is the responsibility of the caller to eventually free any such error * message buffer using sqlite3_free().
@@ -503,6 +557,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
   Source: [sqlite3.c:242595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242595) · [sqlite3.h:13626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13626)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3eb5bfbaa0183d53).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3changegroup_change_int64`](../../docs/core_catalog/bindings/db.lm2#L25466)
 
@@ -520,6 +576,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_5e60b5306dcf627a).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3changegroup_change_null`](../../docs/core_catalog/bindings/db.lm2#L25385)
 
   * CAPI3REF: Add a NULL to a changegroup * * This function is similar to sqlite3changegroup_change_int64(). Except that * it configures the change currently under construction with a NULL value * instead of a 64-bit integer.
@@ -535,6 +593,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
   Source: [sqlite3.c:242502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242502) · [sqlite3.h:13582](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13582)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_25d9f9da26106d93).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3changegroup_change_text`](../../docs/core_catalog/bindings/db.lm2#L25406)
 
@@ -552,6 +612,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_eb98eeb0137f011e).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3changegroup_config`](../../docs/core_catalog/bindings/db.lm2#L25482)
 
   * CAPI3REF: Configure a changegroup object * * Configure the changegroup object passed as the first argument. * At present the only valid value for the second parameter is * [SQLITE_CHANGEGROUP_CONFIG_PATCHSET].
@@ -567,6 +629,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
   Source: [sqlite3.c:241812](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L241812) · [sqlite3.h:13455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13455)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_4bb73412a4a2d046).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3changegroup_delete`](../../docs/core_catalog/bindings/db.lm2#L29063)
 
@@ -584,6 +648,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_437514c827c5037a).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3changegroup_new`](../../docs/core_catalog/bindings/db.lm2#L28758)
 
   * CAPI3REF: Create A New Changegroup Object * CONSTRUCTOR: sqlite3_changegroup * * An sqlite3_changegroup object is used to combine two or more changesets * (or patchsets) into a single changeset (or patchset). A single changegroup * object may combine changesets or patchsets, but not both. The output is * always in the same format as the input. * * If successful, this function returns SQLITE_OK and populates (*pp) with * a pointer to a new sqlite3_changegroup object before returning. The caller * should eventually free the returned object using a call to * sqlite3changegroup_delete(). If an error occurs, an SQLite error code * (i.e. SQLITE_NOMEM) is returned and *pp is set to NULL. * * The usual usage pattern for an sqlite3_changegroup object is as follows: * * <ul> * <li> It is created using a call to sqlite3changegroup_new(). * * <li> Zero or more changesets (or patchsets) are added to the object * by calling sqlite3changegroup_add(). * * <li> The result of combining all input changesets together is obtained * by the application via a call to sqlite3changegroup_output(). * * <li> The object is deleted using a call to sqlite3changegroup_delete(). * </ul> * * Any number of calls to add() and output() may be made between the calls to * new() and delete(), and in any order. * * As well as the regular sqlite3changegroup_add() and * sqlite3changegroup_output() functions, also available are the streaming * versions sqlite3changegroup_add_strm() and sqlite3changegroup_output_strm().
@@ -599,6 +665,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
   Source: [sqlite3.c:241796](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L241796) · [sqlite3.h:12483](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12483)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_727374fec09cac73).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3changegroup_output`](../../docs/core_catalog/bindings/db.lm2#L25535)
 
@@ -616,6 +684,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ca3450039d05d6c3).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3changegroup_output_strm`](../../docs/core_catalog/bindings/db.lm2#L25600)
 
   * Streaming versions of changegroup_output().
@@ -631,6 +701,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
   Source: [sqlite3.c:241933](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L241933) · [sqlite3.h:13403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13403)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a92f59441818cabf).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3changegroup_schema`](../../docs/core_catalog/bindings/db.lm2#L25570)
 
@@ -648,6 +720,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_b20764d7b0196c9b).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3rebaser_configure`](../../docs/core_catalog/bindings/db.lm2#L27177)
 
   * CAPI3REF: Configure a changeset rebaser object. * EXPERIMENTAL * * Configure the changeset rebaser object to rebase changesets according * to the conflict resolutions described by buffer pRebase (size nRebase * bytes), which must have been obtained from a previous call to * sqlite3changeset_apply_v2().
@@ -663,6 +737,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
   Source: [sqlite3.c:242300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242300) · [sqlite3.h:13181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13181)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_f2a3208cfcb6b88d).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3rebaser_create`](../../docs/core_catalog/bindings/db.lm2#L28771)
 
@@ -680,6 +756,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_b0291872bd99dc07).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3rebaser_delete`](../../docs/core_catalog/bindings/db.lm2#L29234)
 
   * CAPI3REF: Delete a changeset rebaser object. * EXPERIMENTAL * * Delete the changeset rebaser object and all associated resources. There * should be one call to this function for each successful invocation * of sqlite3rebaser_create().
@@ -695,6 +773,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
   Source: [sqlite3.c:242357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242357) · [sqlite3.h:13215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13215)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a2f6946f1d136e90).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3rebaser_rebase`](../../docs/core_catalog/bindings/db.lm2#L27199)
 
@@ -712,6 +792,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_deb542c4af9d8b92).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3rebaser_rebase_strm`](../../docs/core_catalog/bindings/db.lm2#L27218)
 
   * Rebase a changeset according to current rebaser configuration
@@ -727,6 +809,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
   Source: [sqlite3.c:242336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242336) · [sqlite3.h:13407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13407)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_beeccb619a412569).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3session_attach`](../../docs/core_catalog/bindings/db.lm2#L27287)
 
@@ -744,6 +828,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_4626439567666dd2).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3session_config`](../../docs/core_catalog/bindings/db.lm2#L25108)
 
   * CAPI3REF: Configure global parameters * * The sqlite3session_config() interface is used to make global configuration * changes to the sessions module in order to tune it to the specific needs * of the application. * * The sqlite3session_config() interface is not threadsafe. If it is invoked * while any other thread is inside any other sessions method then the * results are undefined. Furthermore, if it is invoked after any sessions * related objects have been created, the results are also undefined. * * The first argument to the sqlite3session_config() function must be one * of the SQLITE_SESSION_CONFIG_XXX constants defined below. The * interpretation of the (void*) value passed as the second parameter and * the effect of calling this function depends on the value of the first * parameter. * * <dl> * <dt>SQLITE_SESSION_CONFIG_STRMSIZE<dd> * By default, the sessions module streaming interfaces attempt to input * and output data in approximately 1 KiB chunks. This operand may be used * to set and query the value of this configuration setting. The pointer * passed as the second argument must point to a value of type (int). * If this value is greater than 0, it is used as the new streaming data * chunk size for both input and output. Before returning, the (int) value * pointed to by pArg is set to the final value of the streaming interface * chunk size. * </dl> * * This function returns SQLITE_OK if successful, or an SQLite error code * otherwise.
@@ -759,6 +845,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
   Source: [sqlite3.c:242368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242368) · [sqlite3.h:13415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13415)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ec6ed651229c9f77).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3session_create`](../../docs/core_catalog/bindings/db.lm2#L26231)
 
@@ -776,6 +864,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_7962fd7e9d2a92a1).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3session_delete`](../../docs/core_catalog/bindings/db.lm2#L29279)
 
   * CAPI3REF: Delete A Session Object * DESTRUCTOR: sqlite3_session * * Delete a session object previously allocated using * [sqlite3session_create()]. Once a session object has been deleted, the * results of attempting to use pSession with any other session module * function are undefined. * * Session objects must be deleted before the database handle to which they * are attached is closed. Refer to the documentation for * [sqlite3session_create()] for details.
@@ -791,6 +881,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
   Source: [sqlite3.c:237476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L237476) · [sqlite3.h:11654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11654)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_d2ffd7ed60140f23).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3session_diff`](../../docs/core_catalog/bindings/db.lm2#L27307)
 
@@ -808,6 +900,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_8bca689cbb705c6e).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3session_enable`](../../docs/core_catalog/bindings/db.lm2#L27322)
 
   * CAPI3REF: Enable Or Disable A Session Object * METHOD: sqlite3_session * * Enable or disable the recording of changes by a session object. When * enabled, a session object records changes made to the database. When * disabled - it does not. A newly created session object is enabled. * Refer to the documentation for [sqlite3session_changeset()] for further * details regarding how enabling and disabling a session object affects * the eventual changesets. * * Passing zero to this function disables the session. Passing a value * greater than zero enables it. Passing a value less than zero is a * no-op, and may be used to query the current state of the session. * * The return value indicates the final state of the session object: 0 if * the session is disabled, or 1 if it is enabled.
@@ -823,6 +917,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
   Source: [sqlite3.c:238349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L238349) · [sqlite3.h:11715](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11715)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_8144953da61c8de2).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3session_indirect`](../../docs/core_catalog/bindings/db.lm2#L27337)
 
@@ -840,6 +936,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_d54dc8c78a1edcd3).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3session_isempty`](../../docs/core_catalog/bindings/db.lm2#L29247)
 
   * CAPI3REF: Test if a changeset has recorded any changes. * * Return non-zero if no changes to attached tables have been recorded by * the session object passed as the first argument. Otherwise, if one or * more changes have been recorded, return zero. * * Even if this function returns zero, it is possible that calling * [sqlite3session_changeset()] on the session handle may still return a * changeset that contains no changes. This can happen when a row in * an attached table is modified and then later on the original values * are restored. However, if this function returns non-zero, then it is * guaranteed that a call to sqlite3session_changeset() will return a * changeset containing zero changes.
@@ -855,6 +953,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
   Source: [sqlite3.c:238377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L238377) · [sqlite3.h:12076](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12076)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_cbcc6ec156c6ab6c).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3session_memory_used`](../../docs/core_catalog/bindings/db.lm2#L29267)
 
@@ -872,6 +972,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_bc6c53a119a941c5).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3session_object_config`](../../docs/core_catalog/bindings/db.lm2#L27354)
 
   * CAPI3REF: Configure a Session Object * METHOD: sqlite3_session * * This method is used to configure a session object after it has been * created. At present the only valid values for the second parameter are * [SQLITE_SESSION_OBJCONFIG_SIZE] and [SQLITE_SESSION_OBJCONFIG_ROWID]. *
@@ -887,6 +989,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
   Source: [sqlite3.c:238401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L238401) · [sqlite3.h:11669](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11669)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_566fc9d9dd64a5f0).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3session_patchset`](../../docs/core_catalog/bindings/db.lm2#L27389)
 
@@ -904,6 +1008,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ebcad9c7f9975360).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3session_patchset_strm`](../../docs/core_catalog/bindings/db.lm2#L27419)
 
   * Streaming version of sqlite3session_patchset().
@@ -920,6 +1026,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_faa40046c9489353).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3session_table_filter`](../../docs/core_catalog/bindings/db.lm2#L27436)
 
   * CAPI3REF: Set a table filter on a Session Object. * METHOD: sqlite3_session * * The second argument (xFilter) is the "filter callback". For changes to rows * in tables that are not attached to the Session object, the filter is called * to determine whether changes to the table's rows should be tracked or not. * If xFilter returns 0, changes are not tracked. Note that once a table is * attached, xFilter will not be called again.
@@ -935,5 +1043,7 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
   Source: [sqlite3.h:11828](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11828) · [sqlite3.h:11838](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11838)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_93208dd99399029e).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 [All operator groups](../operators.en.md) · [SQL databases](db-sql.en.md)

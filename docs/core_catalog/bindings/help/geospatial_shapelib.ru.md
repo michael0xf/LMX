@@ -6,6 +6,8 @@
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
+† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+
 <a id="method-capi_e62ed04d199d72a8"></a>
 ## `DBFAddField`
 
@@ -13,7 +15,7 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `DBFHandle` | — |
+| `hDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
 | `pszFieldName` | `const_char_ptr` | — |
 | `eType` | `DBFFieldType` | — |
 | `nWidth` | `int` | — |
@@ -57,7 +59,7 @@ geo\shapelib\DBFAddField(input_hDBF input_pszFieldName input_eType input_nWidth 
 
 Источник: [shapefil.h:505](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L505) · [dbfcreate.c:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfcreate.c#L48)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFAddField](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L505)
 
 
 <a id="method-capi_6311a53e49a54560"></a>
@@ -67,7 +69,7 @@ geo\shapelib\DBFAddField(input_hDBF input_pszFieldName input_eType input_nWidth 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `DBFHandle` | — |
+| `hDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
 | `pszFieldName` | `const_char_ptr` | — |
 | `chType` | `char` | — |
 | `nWidth` | `int` | — |
@@ -91,7 +93,7 @@ geo\shapelib\DBFAddNativeFieldType(input_hDBF input_pszFieldName input_chType in
 
 Источник: [shapefil.h:508](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L508)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFAddNativeFieldType](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L508)
 
 
 <a id="method-capi_f2143ce33fd2ba06"></a>
@@ -101,7 +103,7 @@ geo\shapelib\DBFAddNativeFieldType(input_hDBF input_pszFieldName input_chType in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psDBF` | `DBFHandle` | — |
+| `psDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
 | `iField` | `int` | — |
 | `pszFieldName` | `const_char_ptr` | — |
 | `chType` | `char` | — |
@@ -126,7 +128,7 @@ geo\shapelib\DBFAlterFieldDefn(input_psDBF input_iField input_pszFieldName input
 
 Источник: [shapefil.h:516](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L516)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFAlterFieldDefn](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L516)
 
 
 <a id="method-capi_118b2ecd01496d0c"></a>
@@ -136,7 +138,7 @@ geo\shapelib\DBFAlterFieldDefn(input_psDBF input_iField input_pszFieldName input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psDBF` | `const_DBFHandle` | — |
+| `psDBF` | `const_DBFHandle` | Открытая таблица атрибутов DBF. † |
 | `pszFilename` | `const_char_ptr` | — |
 
 **Тип результата LMX:** `DBFHandle`.
@@ -157,7 +159,7 @@ geo\shapelib\DBFCloneEmpty(input_psDBF input_pszFilename)
 
 Источник: [shapefil.h:566](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L566)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFCloneEmpty](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L566)
 
 
 <a id="method-capi_69b74a21db160888"></a>
@@ -167,7 +169,7 @@ geo\shapelib\DBFCloneEmpty(input_psDBF input_pszFilename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `DBFHandle` | — |
+| `hDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
 
 ```c
 void SHPAPI_CALL DBFClose ( DBFHandle hDBF )
@@ -205,7 +207,7 @@ geo\shapelib\DBFClose(input_hDBF)
 
 Источник: [shapefil.h:569](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L569) · [dbfadd.c:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfadd.c#L41)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFClose](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L569)
 
 
 <a id="method-capi_43432f4ea6b843f3"></a>
@@ -257,6 +259,8 @@ geo\shapelib\DBFCreate(input_pszDBFFile)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFCreate](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L496)
+
 
 <a id="method-capi_1f800c34a0e6a274"></a>
 ## `DBFCreateEx`
@@ -287,6 +291,8 @@ geo\shapelib\DBFCreateEx(input_pszDBFFile input_pszCodePage)
 Источник: [shapefil.h:497](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L497)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFCreateEx](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L497)
 
 
 <a id="method-capi_bbbc9d39eeb277e8"></a>
@@ -320,6 +326,8 @@ geo\shapelib\DBFCreateLL(input_pszDBFFile input_pszCodePage input_psHooks)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFCreateLL](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L499)
+
 
 <a id="method-capi_e112e7e5653669c7"></a>
 ## `DBFDeleteField`
@@ -328,7 +336,7 @@ geo\shapelib\DBFCreateLL(input_pszDBFFile input_pszCodePage input_psHooks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `DBFHandle` | — |
+| `hDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
 | `iField` | `int` | — |
 
 **Тип результата LMX:** `int`.
@@ -349,7 +357,7 @@ geo\shapelib\DBFDeleteField(input_hDBF input_iField)
 
 Источник: [shapefil.h:512](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L512)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFDeleteField](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L512)
 
 
 <a id="method-capi_9ad92e988e9cfd97"></a>
@@ -359,7 +367,7 @@ geo\shapelib\DBFDeleteField(input_hDBF input_iField)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psDBF` | `const_DBFHandle` | — |
+| `psDBF` | `const_DBFHandle` | Открытая таблица атрибутов DBF. † |
 
 ```c
 const char SHPAPI_CALL1 ( * ) DBFGetCodePage ( const DBFHandle psDBF )
@@ -371,7 +379,7 @@ const char SHPAPI_CALL1 ( * ) DBFGetCodePage ( const DBFHandle psDBF )
 
 Источник: [shapefil.h:573](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L573)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFGetCodePage](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L573)
 
 
 <a id="method-capi_cf7b23ed3f7790a9"></a>
@@ -381,7 +389,7 @@ const char SHPAPI_CALL1 ( * ) DBFGetCodePage ( const DBFHandle psDBF )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psDBF` | `const_DBFHandle` | — |
+| `psDBF` | `const_DBFHandle` | Открытая таблица атрибутов DBF. † |
 
 **Тип результата LMX:** `int`.
 
@@ -421,7 +429,7 @@ geo\shapelib\DBFGetFieldCount(input_psDBF)
 
 Источник: [shapefil.h:503](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L503) · [dbfadd.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfadd.c#L37)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFGetFieldCount](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L503)
 
 
 <a id="method-capi_d524bfcb5be7ea8c"></a>
@@ -431,7 +439,7 @@ geo\shapelib\DBFGetFieldCount(input_psDBF)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psDBF` | `const_DBFHandle` | — |
+| `psDBF` | `const_DBFHandle` | Открытая таблица атрибутов DBF. † |
 | `pszFieldName` | `const_char_ptr` | — |
 
 **Тип результата LMX:** `int`.
@@ -452,7 +460,7 @@ geo\shapelib\DBFGetFieldIndex(input_psDBF input_pszFieldName)
 
 Источник: [shapefil.h:524](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L524)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFGetFieldIndex](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L524)
 
 
 <a id="method-capi_dd4e9e59dd08320b"></a>
@@ -462,7 +470,7 @@ geo\shapelib\DBFGetFieldIndex(input_psDBF input_pszFieldName)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psDBF` | `const_DBFHandle` | — |
+| `psDBF` | `const_DBFHandle` | Открытая таблица атрибутов DBF. † |
 | `iField` | `int` | — |
 | `pszFieldName` | `@char` | — |
 | `pnWidth` | `@int` | — |
@@ -506,7 +514,7 @@ geo\shapelib\DBFGetFieldInfo(input_psDBF input_iField input_pszFieldName input_p
 
 Источник: [shapefil.h:520](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L520) · [dbfadd.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfadd.c#L55)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFGetFieldInfo](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L520)
 
 
 <a id="method-capi_7dd94e292b6d6e8d"></a>
@@ -516,7 +524,7 @@ geo\shapelib\DBFGetFieldInfo(input_psDBF input_iField input_pszFieldName input_p
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `const_DBFHandle` | — |
+| `hDBF` | `const_DBFHandle` | Открытая таблица атрибутов DBF. † |
 | `iField` | `int` | — |
 
 **Тип результата LMX:** `char`.
@@ -557,7 +565,7 @@ geo\shapelib\DBFGetNativeFieldType(input_hDBF input_iField)
 
 Источник: [shapefil.h:571](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L571) · [dbfdump.c:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfdump.c#L87)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFGetNativeFieldType](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L571)
 
 
 <a id="method-capi_f8c7fffdff3fb2f1"></a>
@@ -567,7 +575,7 @@ geo\shapelib\DBFGetNativeFieldType(input_hDBF input_iField)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psDBF` | `const_DBFHandle` | — |
+| `psDBF` | `const_DBFHandle` | Открытая таблица атрибутов DBF. † |
 
 **Тип результата LMX:** `int`.
 
@@ -607,7 +615,7 @@ geo\shapelib\DBFGetRecordCount(input_psDBF)
 
 Источник: [shapefil.h:504](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L504) · [dbfadd.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfadd.c#L45)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFGetRecordCount](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L504)
 
 
 <a id="method-capi_1cd9ebcaca83029b"></a>
@@ -617,7 +625,7 @@ geo\shapelib\DBFGetRecordCount(input_psDBF)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `const_DBFHandle` | — |
+| `hDBF` | `const_DBFHandle` | Открытая таблица атрибутов DBF. † |
 | `iShape` | `int` | — |
 | `iField` | `int` | — |
 
@@ -659,7 +667,7 @@ geo\shapelib\DBFIsAttributeNULL(input_hDBF input_iShape input_iField)
 
 Источник: [shapefil.h:537](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L537) · [dbfdump.c:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfdump.c#L160)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFIsAttributeNULL](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L537)
 
 
 <a id="method-capi_19f0b0ac9cd76dc8"></a>
@@ -669,7 +677,7 @@ geo\shapelib\DBFIsAttributeNULL(input_hDBF input_iShape input_iField)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psDBF` | `const_DBFHandle` | — |
+| `psDBF` | `const_DBFHandle` | Открытая таблица атрибутов DBF. † |
 | `iShape` | `int` | — |
 
 **Тип результата LMX:** `int`.
@@ -710,7 +718,7 @@ geo\shapelib\DBFIsRecordDeleted(input_psDBF input_iShape)
 
 Источник: [shapefil.h:562](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L562) · [dbfdump.c:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfdump.c#L230)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFIsRecordDeleted](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L562)
 
 
 <a id="method-capi_2ed6d5cb1774045e"></a>
@@ -720,7 +728,7 @@ geo\shapelib\DBFIsRecordDeleted(input_psDBF input_iShape)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psDBF` | `DBFHandle` | — |
+| `psDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
 | `iShape` | `int` | — |
 | `bIsDeleted` | `int` | — |
 
@@ -742,7 +750,7 @@ geo\shapelib\DBFMarkRecordDeleted(input_psDBF input_iShape input_bIsDeleted)
 
 Источник: [shapefil.h:563](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L563)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFMarkRecordDeleted](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L563)
 
 
 <a id="method-capi_5bac70c4629dca64"></a>
@@ -795,6 +803,8 @@ geo\shapelib\DBFOpen(input_pszDBFFile input_pszAccess)
 
 Источник: [shapefil.h:488](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L488) · [shapefil.h:491](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L491) · [dbfadd.c:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfadd.c#L29)
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFOpen](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L491)
+
 
 <a id="method-capi_ed7a8a5e03b1f371"></a>
 ## `DBFOpenLL`
@@ -827,6 +837,8 @@ geo\shapelib\DBFOpenLL(input_pszDBFFile input_pszAccess input_psHooks)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFOpenLL](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L493)
+
 
 <a id="method-capi_bfa5338d8e437c00"></a>
 ## `DBFReadDateAttribute`
@@ -835,7 +847,7 @@ geo\shapelib\DBFOpenLL(input_pszDBFFile input_pszAccess input_psHooks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `DBFHandle` | — |
+| `hDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
 | `iShape` | `int` | — |
 | `iField` | `int` | — |
 
@@ -857,7 +869,7 @@ geo\shapelib\DBFReadDateAttribute(input_hDBF input_iShape input_iField)
 
 Источник: [shapefil.h:535](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L535)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFReadDateAttribute](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L535)
 
 
 <a id="method-capi_3510e59544563123"></a>
@@ -867,7 +879,7 @@ geo\shapelib\DBFReadDateAttribute(input_hDBF input_iShape input_iField)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `DBFHandle` | — |
+| `hDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
 | `iShape` | `int` | — |
 | `iField` | `int` | — |
 
@@ -909,7 +921,7 @@ geo\shapelib\DBFReadDoubleAttribute(input_hDBF input_iShape input_iField)
 
 Источник: [shapefil.h:529](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L529) · [dbfdump.c:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfdump.c#L189)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFReadDoubleAttribute](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L529)
 
 
 <a id="method-capi_716cc2a20e8c852a"></a>
@@ -919,7 +931,7 @@ geo\shapelib\DBFReadDoubleAttribute(input_hDBF input_iShape input_iField)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `DBFHandle` | — |
+| `hDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
 | `iShape` | `int` | — |
 | `iField` | `int` | — |
 
@@ -961,7 +973,7 @@ geo\shapelib\DBFReadIntegerAttribute(input_hDBF input_iShape input_iField)
 
 Источник: [shapefil.h:527](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L527) · [dbfdump.c:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfdump.c#L183)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFReadIntegerAttribute](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L527)
 
 
 <a id="method-capi_e6eb346035c2fa30"></a>
@@ -971,7 +983,7 @@ geo\shapelib\DBFReadIntegerAttribute(input_hDBF input_iShape input_iField)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `DBFHandle` | — |
+| `hDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
 | `iShape` | `int` | — |
 | `iField` | `int` | — |
 
@@ -1005,7 +1017,7 @@ const char SHPAPI_CALL1 ( * ) DBFReadLogicalAttribute ( DBFHandle hDBF , int iSh
 
 Источник: [shapefil.h:534](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L534) · [dbfdump.c:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfdump.c#L195)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFReadLogicalAttribute](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L534)
 
 
 <a id="method-capi_bbb4707e8936138d"></a>
@@ -1015,7 +1027,7 @@ const char SHPAPI_CALL1 ( * ) DBFReadLogicalAttribute ( DBFHandle hDBF , int iSh
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `DBFHandle` | — |
+| `hDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
 | `iShape` | `int` | — |
 | `iField` | `int` | — |
 
@@ -1049,7 +1061,7 @@ const char SHPAPI_CALL1 ( * ) DBFReadStringAttribute ( DBFHandle hDBF , int iSha
 
 Источник: [shapefil.h:532](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L532) · [dbfdump.c:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfdump.c#L177)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFReadStringAttribute](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L532)
 
 
 <a id="method-capi_a6f5a02774453f3e"></a>
@@ -1059,7 +1071,7 @@ const char SHPAPI_CALL1 ( * ) DBFReadStringAttribute ( DBFHandle hDBF , int iSha
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psDBF` | `DBFHandle` | — |
+| `psDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
 | `hEntity` | `int` | — |
 
 ```c
@@ -1072,7 +1084,7 @@ const char SHPAPI_CALL1 ( * ) DBFReadTuple ( DBFHandle psDBF , int hEntity )
 
 Источник: [shapefil.h:558](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L558)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFReadTuple](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L558)
 
 
 <a id="method-capi_0abc0284029bac60"></a>
@@ -1082,7 +1094,7 @@ const char SHPAPI_CALL1 ( * ) DBFReadTuple ( DBFHandle psDBF , int hEntity )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psDBF` | `DBFHandle` | — |
+| `psDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
 | `panMap` | `const_int_ptr` | — |
 
 **Тип результата LMX:** `int`.
@@ -1103,7 +1115,7 @@ geo\shapelib\DBFReorderFields(input_psDBF input_panMap)
 
 Источник: [shapefil.h:514](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L514)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFReorderFields](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L514)
 
 
 <a id="method-capi_1f93d707183c4eb5"></a>
@@ -1113,7 +1125,7 @@ geo\shapelib\DBFReorderFields(input_psDBF input_panMap)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psDBF` | `DBFHandle` | — |
+| `psDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
 | `nYYSince1900` | `int` | — |
 | `nMM` | `int` | — |
 | `nDD` | `int` | — |
@@ -1134,7 +1146,7 @@ geo\shapelib\DBFSetLastModifiedDate(input_psDBF input_nYYSince1900 input_nMM inp
 
 Источник: [shapefil.h:575](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L575)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFSetLastModifiedDate](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L575)
 
 
 <a id="method-capi_623f678b414e0653"></a>
@@ -1144,7 +1156,7 @@ geo\shapelib\DBFSetLastModifiedDate(input_psDBF input_nYYSince1900 input_nMM inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psDBF` | `DBFHandle` | — |
+| `psDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
 | `bWriteFlag` | `int` | — |
 
 ```c
@@ -1163,7 +1175,7 @@ geo\shapelib\DBFSetWriteEndOfFileChar(input_psDBF input_bWriteFlag)
 
 Источник: [shapefil.h:578](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L578)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFSetWriteEndOfFileChar](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L578)
 
 
 <a id="method-capi_3c5a2d8e9b7ed53a"></a>
@@ -1173,7 +1185,7 @@ geo\shapelib\DBFSetWriteEndOfFileChar(input_psDBF input_bWriteFlag)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `DBFHandle` | — |
+| `hDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
 
 ```c
 void SHPAPI_CALL DBFUpdateHeader ( DBFHandle hDBF )
@@ -1191,7 +1203,7 @@ geo\shapelib\DBFUpdateHeader(input_hDBF)
 
 Источник: [shapefil.h:570](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L570)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFUpdateHeader](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L570)
 
 
 <a id="method-capi_5972e37d939055b3"></a>
@@ -1201,7 +1213,7 @@ geo\shapelib\DBFUpdateHeader(input_hDBF)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psDBF` | `DBFHandle` | — |
+| `psDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
 | `hEntity` | `int` | — |
 | `iField` | `int` | — |
 | `pValue` | `const_void_ptr` | — |
@@ -1224,7 +1236,7 @@ geo\shapelib\DBFWriteAttributeDirectly(input_psDBF input_hEntity input_iField in
 
 Источник: [shapefil.h:556](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L556)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFWriteAttributeDirectly](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L556)
 
 
 <a id="method-capi_b580c8c6eb4a9194"></a>
@@ -1234,7 +1246,7 @@ geo\shapelib\DBFWriteAttributeDirectly(input_psDBF input_hEntity input_iField in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `DBFHandle` | — |
+| `hDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
 | `iShape` | `int` | — |
 | `iField` | `int` | — |
 | `dateFieldValue` | `@const_SHPDate` | — |
@@ -1277,7 +1289,7 @@ geo\shapelib\DBFWriteDateAttribute(input_hDBF input_iShape input_iField input_da
 
 Источник: [shapefil.h:553](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L553) · [dbfadd.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfadd.c#L62)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFWriteDateAttribute](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L553)
 
 
 <a id="method-capi_e5c0acacfee7701e"></a>
@@ -1287,7 +1299,7 @@ geo\shapelib\DBFWriteDateAttribute(input_hDBF input_iShape input_iField input_da
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `DBFHandle` | — |
+| `hDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
 | `iShape` | `int` | — |
 | `iField` | `int` | — |
 | `dFieldValue` | `double` | — |
@@ -1329,7 +1341,7 @@ geo\shapelib\DBFWriteDoubleAttribute(input_hDBF input_iShape input_iField input_
 
 Источник: [shapefil.h:542](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L542) · [dbfadd.c:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfadd.c#L74)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFWriteDoubleAttribute](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L542)
 
 
 <a id="method-capi_9293fdbbd018212a"></a>
@@ -1339,7 +1351,7 @@ geo\shapelib\DBFWriteDoubleAttribute(input_hDBF input_iShape input_iField input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `DBFHandle` | — |
+| `hDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
 | `iShape` | `int` | — |
 | `iField` | `int` | — |
 | `nFieldValue` | `int` | — |
@@ -1362,7 +1374,7 @@ geo\shapelib\DBFWriteIntegerAttribute(input_hDBF input_iShape input_iField input
 
 Источник: [shapefil.h:540](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L540)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFWriteIntegerAttribute](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L540)
 
 
 <a id="method-capi_a1fb3a21a8baaaf0"></a>
@@ -1372,7 +1384,7 @@ geo\shapelib\DBFWriteIntegerAttribute(input_hDBF input_iShape input_iField input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `DBFHandle` | — |
+| `hDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
 | `iShape` | `int` | — |
 | `iField` | `int` | — |
 | `lFieldValue` | `const_char` | — |
@@ -1415,7 +1427,7 @@ geo\shapelib\DBFWriteLogicalAttribute(input_hDBF input_iShape input_iField input
 
 Источник: [shapefil.h:550](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L550) · [dbfadd.c:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfadd.c#L69)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFWriteLogicalAttribute](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L550)
 
 
 <a id="method-capi_e04316de78b858f3"></a>
@@ -1425,7 +1437,7 @@ geo\shapelib\DBFWriteLogicalAttribute(input_hDBF input_iShape input_iField input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `DBFHandle` | — |
+| `hDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
 | `iShape` | `int` | — |
 | `iField` | `int` | — |
 
@@ -1467,7 +1479,7 @@ geo\shapelib\DBFWriteNULLAttribute(input_hDBF input_iShape input_iField)
 
 Источник: [shapefil.h:547](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L547) · [dbfadd.c:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfadd.c#L54)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFWriteNULLAttribute](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L547)
 
 
 <a id="method-capi_3a6e4069fc0c46fe"></a>
@@ -1477,7 +1489,7 @@ geo\shapelib\DBFWriteNULLAttribute(input_hDBF input_iShape input_iField)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `DBFHandle` | — |
+| `hDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
 | `iShape` | `int` | — |
 | `iField` | `int` | — |
 | `pszFieldValue` | `const_char_ptr` | — |
@@ -1520,7 +1532,7 @@ geo\shapelib\DBFWriteStringAttribute(input_hDBF input_iShape input_iField input_
 
 Источник: [shapefil.h:544](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L544) · [dbfadd.c:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfadd.c#L56)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFWriteStringAttribute](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L544)
 
 
 <a id="method-capi_5b96a251d6b58187"></a>
@@ -1530,7 +1542,7 @@ geo\shapelib\DBFWriteStringAttribute(input_hDBF input_iShape input_iField input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psDBF` | `DBFHandle` | — |
+| `psDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
 | `hEntity` | `int` | — |
 | `pRawTuple` | `const_void_ptr` | — |
 
@@ -1552,7 +1564,7 @@ geo\shapelib\DBFWriteTuple(input_psDBF input_hEntity input_pRawTuple)
 
 Источник: [shapefil.h:559](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L559)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFWriteTuple](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L559)
 
 
 <a id="method-capi_47bba231084448d8"></a>
@@ -1582,6 +1594,8 @@ geo\shapelib\SASetupDefaultHooks(input_psHooks)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SASetupDefaultHooks](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L154)
+
 
 <a id="method-capi_f8a996e87e68f258"></a>
 ## `SASetupUtf8Hooks`
@@ -1610,6 +1624,8 @@ geo\shapelib\SASetupUtf8Hooks(input_psHooks)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SASetupUtf8Hooks](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L156)
+
 
 <a id="method-capi_4c3a95578d51f3cf"></a>
 ## `SBNCloseDiskTree`
@@ -1637,6 +1653,8 @@ geo\shapelib\SBNCloseDiskTree(input_hSBN)
 Источник: [shapefil.h:405](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L405)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SBNCloseDiskTree](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L405)
 
 
 <a id="method-capi_04ea363aa761df7f"></a>
@@ -1669,6 +1687,8 @@ geo\shapelib\SBNOpenDiskTree(input_pszSBNFilename input_psHooks)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SBNOpenDiskTree](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L402)
+
 
 <a id="method-capi_f530265a350a0308"></a>
 ## `SBNSearchDiskTree`
@@ -1693,6 +1713,8 @@ int SHPAPI_CALL1 ( * ) SBNSearchDiskTree ( const SBNSearchHandle hSBN , const do
 Источник: [shapefil.h:408](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L408)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SBNSearchDiskTree](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L408)
 
 
 <a id="method-capi_791a9652eb0b7669"></a>
@@ -1721,6 +1743,8 @@ int SHPAPI_CALL1 ( * ) SBNSearchDiskTreeInteger ( const SBNSearchHandle hSBN , i
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SBNSearchDiskTreeInteger](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L413)
+
 
 <a id="method-capi_fbd910666f5636af"></a>
 ## `SBNSearchFreeIds`
@@ -1748,6 +1772,8 @@ geo\shapelib\SBNSearchFreeIds(input_panShapeId)
 Источник: [shapefil.h:417](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L417)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SBNSearchFreeIds](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L417)
 
 
 <a id="method-capi_37a064636768b6f6"></a>
@@ -1783,6 +1809,8 @@ geo\shapelib\SHPCheckBoundsOverlap(input_arg1 input_arg2 input_arg3 input_arg4 i
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPCheckBoundsOverlap](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L374)
+
 
 <a id="method-capi_68ee366bec06b40a"></a>
 ## `SHPClose`
@@ -1791,7 +1819,7 @@ geo\shapelib\SHPCheckBoundsOverlap(input_arg1 input_arg2 input_arg3 input_arg4 i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hSHP` | `SHPHandle` | — |
+| `hSHP` | `SHPHandle` | Открытый набор геометрических данных Shapefile. † |
 
 ```c
 void SHPAPI_CALL SHPClose ( SHPHandle hSHP )
@@ -1829,7 +1857,7 @@ geo\shapelib\SHPClose(input_hSHP)
 
 Источник: [shapefil.h:316](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L316) · [shprewind.c:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/shprewind.c#L56)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPClose](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L316)
 
 
 <a id="method-capi_8f4de9ef3c1ecd4a"></a>
@@ -1859,6 +1887,8 @@ geo\shapelib\SHPCloseDiskTree(input_hDiskTree)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPCloseDiskTree](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L386)
+
 
 <a id="method-capi_b2ed158928c6df30"></a>
 ## `SHPComputeExtents`
@@ -1867,7 +1897,7 @@ geo\shapelib\SHPCloseDiskTree(input_hDiskTree)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psObject` | `@SHPObject` | — |
+| `psObject` | `@SHPObject` | Геометрический объект Shapefile с вершинами и границами частей. † |
 
 ```c
 void SHPAPI_CALL SHPComputeExtents ( SHPObject * psObject )
@@ -1885,7 +1915,7 @@ geo\shapelib\SHPComputeExtents(input_psObject)
 
 Источник: [shapefil.h:304](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L304)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPComputeExtents](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L304)
 
 
 <a id="method-capi_11a4e0339e3e6710"></a>
@@ -1938,6 +1968,8 @@ geo\shapelib\SHPCreate(input_pszShapeFile input_nShapeType)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPCreate](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L292)
+
 
 <a id="method-capi_7eeca180b22e557a"></a>
 ## `SHPCreateLL`
@@ -1969,6 +2001,8 @@ geo\shapelib\SHPCreateLL(input_pszShapeFile input_nShapeType input_psHooks)
 Источник: [shapefil.h:293](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L293)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPCreateLL](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L293)
 
 
 <a id="method-capi_b3659026b8636f48"></a>
@@ -2021,6 +2055,8 @@ free(panParts);
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPCreateObject](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L306)
+
 
 <a id="method-capi_0566945f89c56218"></a>
 ## `SHPCreateSimpleObject`
@@ -2047,6 +2083,8 @@ SHPObject SHPAPI_CALL1 ( * ) SHPCreateSimpleObject ( int nSHPType , int nVertice
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPCreateSimpleObject](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L311)
+
 
 <a id="method-capi_31ecc794d54302bf"></a>
 ## `SHPCreateTree`
@@ -2055,7 +2093,7 @@ SHPObject SHPAPI_CALL1 ( * ) SHPCreateSimpleObject ( int nSHPType , int nVertice
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hSHP` | `SHPHandle` | — |
+| `hSHP` | `SHPHandle` | Открытый набор геометрических данных Shapefile. † |
 | `nDimension` | `int` | — |
 | `nMaxDepth` | `int` | — |
 | `padfBoundsMin` | `const_double_ptr` | — |
@@ -2071,7 +2109,7 @@ SHPTree SHPAPI_CALL1 ( * ) SHPCreateTree ( SHPHandle hSHP , int nDimension , int
 
 Источник: [shapefil.h:361](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L361)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPCreateTree](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L361)
 
 
 <a id="method-capi_7a08f69b99bbac8d"></a>
@@ -2081,7 +2119,7 @@ SHPTree SHPAPI_CALL1 ( * ) SHPCreateTree ( SHPHandle hSHP , int nDimension , int
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psObject` | `@SHPObject` | — |
+| `psObject` | `@SHPObject` | Геометрический объект Shapefile с вершинами и границами частей. † |
 
 ```c
 void SHPAPI_CALL SHPDestroyObject ( SHPObject * psObject )
@@ -2119,7 +2157,7 @@ geo\shapelib\SHPDestroyObject(input_psObject)
 
 Источник: [shapefil.h:303](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L303) · [shprewind.c:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/shprewind.c#L72)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPDestroyObject](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L303)
 
 
 <a id="method-capi_5b182e810949179a"></a>
@@ -2149,6 +2187,8 @@ geo\shapelib\SHPDestroyTree(input_hTree)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPDestroyTree](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L363)
+
 
 <a id="method-capi_9b7c26a8f172ed1b"></a>
 ## `SHPGetInfo`
@@ -2157,7 +2197,7 @@ geo\shapelib\SHPDestroyTree(input_hTree)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hSHP` | `const_SHPHandle` | — |
+| `hSHP` | `const_SHPHandle` | Открытый набор геометрических данных Shapefile. † |
 | `pnEntities` | `@int` | — |
 | `pnShapeType` | `@int` | — |
 | `padfMinBound` | `@double` | — |
@@ -2199,7 +2239,7 @@ geo\shapelib\SHPGetInfo(input_hSHP input_pnEntities input_pnShapeType input_padf
 
 Источник: [shapefil.h:295](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L295) · [shprewind.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/shprewind.c#L47)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPGetInfo](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L295)
 
 
 <a id="method-capi_b18d30bf83dba872"></a>
@@ -2252,6 +2292,8 @@ geo\shapelib\SHPOpen(input_pszShapeFile input_pszAccess)
 
 Источник: [shapefil.h:272](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L272) · [shapefil.h:273](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L273) · [shprewind.c:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/shprewind.c#L35)
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPOpen](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L273)
+
 
 <a id="method-capi_8a06921562df298b"></a>
 ## `SHPOpenDiskTree`
@@ -2282,6 +2324,8 @@ geo\shapelib\SHPOpenDiskTree(input_pszQIXFilename input_psHooks)
 Источник: [shapefil.h:383](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L383)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPOpenDiskTree](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L383)
 
 
 <a id="method-capi_8937de5c81c6209b"></a>
@@ -2315,6 +2359,8 @@ geo\shapelib\SHPOpenLL(input_pszShapeFile input_pszAccess input_psHooks)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPOpenLL](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L275)
+
 
 <a id="method-capi_8c58646909f7a763"></a>
 ## `SHPOpenLLEx`
@@ -2347,6 +2393,8 @@ geo\shapelib\SHPOpenLLEx(input_pszShapeFile input_pszAccess input_psHooks input_
 Источник: [shapefil.h:278](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L278)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPOpenLLEx](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L278)
 
 
 <a id="method-capi_991d29616347106a"></a>
@@ -2390,6 +2438,8 @@ for (int j = 0, iPart = 1; j < psShape->nVertices; j++)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPPartTypeName](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L320)
+
 
 <a id="method-capi_2fe98898c5771bee"></a>
 ## `SHPReadObject`
@@ -2398,7 +2448,7 @@ for (int j = 0, iPart = 1; j < psShape->nVertices; j++)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hSHP` | `const_SHPHandle` | — |
+| `hSHP` | `const_SHPHandle` | Открытый набор геометрических данных Shapefile. † |
 | `iShape` | `int` | — |
 
 ```c
@@ -2431,7 +2481,7 @@ SHPClose(hSHP);
 
 Источник: [shapefil.h:299](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L299) · [shprewind.c:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/shprewind.c#L68)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPReadObject](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L299)
 
 
 <a id="method-capi_55725f896c611139"></a>
@@ -2465,6 +2515,8 @@ geo\shapelib\SHPRestoreSHX(input_pszShapeFile input_pszAccess input_psHooks)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPRestoreSHX](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L282)
+
 
 <a id="method-capi_25914c3275f012fe"></a>
 ## `SHPRewindObject`
@@ -2473,8 +2525,8 @@ geo\shapelib\SHPRestoreSHX(input_pszShapeFile input_pszAccess input_psHooks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hSHP` | `const_SHPHandle` | — |
-| `psObject` | `@SHPObject` | — |
+| `hSHP` | `const_SHPHandle` | Открытый набор геометрических данных Shapefile. † |
+| `psObject` | `@SHPObject` | Геометрический объект Shapefile с вершинами и границами частей. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2514,7 +2566,7 @@ geo\shapelib\SHPRewindObject(input_hSHP input_psObject)
 
 Источник: [shapefil.h:314](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L314) · [shprewind.c:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/shprewind.c#L69)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPRewindObject](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L314)
 
 
 <a id="method-capi_f0a5bf44ffab8850"></a>
@@ -2524,7 +2576,7 @@ geo\shapelib\SHPRewindObject(input_hSHP input_psObject)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fp` | `@FILE` | — |
+| `fp` | `@FILE` | Файловый поток C, используемый операцией. † |
 | `padfBoundsMin` | `@double` | — |
 | `padfBoundsMax` | `@double` | — |
 | `pnShapeCount` | `@int` | — |
@@ -2539,7 +2591,7 @@ int SHPAPI_CALL1 ( * ) SHPSearchDiskTree ( FILE * fp , double * padfBoundsMin , 
 
 Источник: [shapefil.h:378](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L378)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPSearchDiskTree](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L378)
 
 
 <a id="method-capi_1e152f7c09b5ebbe"></a>
@@ -2566,6 +2618,8 @@ int SHPAPI_CALL1 ( * ) SHPSearchDiskTreeEx ( const SHPTreeDiskHandle hDiskTree ,
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPSearchDiskTreeEx](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L389)
+
 
 <a id="method-capi_a0282fee59cb9890"></a>
 ## `SHPSetFastModeReadObject`
@@ -2574,7 +2628,7 @@ int SHPAPI_CALL1 ( * ) SHPSearchDiskTreeEx ( const SHPTreeDiskHandle hDiskTree ,
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hSHP` | `SHPHandle` | — |
+| `hSHP` | `SHPHandle` | Открытый набор геометрических данных Shapefile. † |
 | `bFastMode` | `int` | — |
 
 ```c
@@ -2595,6 +2649,8 @@ geo\shapelib\SHPSetFastModeReadObject(input_hSHP input_bFastMode)
 
 Источник: [shpopen.c:941](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shpopen.c#L941) · [shapefil.h:289](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L289) · [shapefil.h:290](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L290)
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPSetFastModeReadObject](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L290)
+
 
 <a id="method-capi_5f7510919ab37825"></a>
 ## `SHPTreeAddShapeId`
@@ -2604,7 +2660,7 @@ geo\shapelib\SHPSetFastModeReadObject(input_hSHP input_bFastMode)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `hTree` | `@SHPTree` | — |
-| `psObject` | `@SHPObject` | — |
+| `psObject` | `@SHPObject` | Геометрический объект Shapefile с вершинами и границами частей. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2624,7 +2680,7 @@ geo\shapelib\SHPTreeAddShapeId(input_hTree input_psObject)
 
 Источник: [shapefil.h:367](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L367)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPTreeAddShapeId](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L367)
 
 
 <a id="method-capi_d3c56df7173035f8"></a>
@@ -2650,6 +2706,8 @@ int SHPAPI_CALL1 ( * ) SHPTreeFindLikelyShapes ( const SHPTree * hTree , double 
 Источник: [shapefil.h:372](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L372)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPTreeFindLikelyShapes](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L372)
 
 
 <a id="method-capi_85395151d9e10ae6"></a>
@@ -2678,6 +2736,8 @@ geo\shapelib\SHPTreeTrimExtraNodes(input_hTree)
 Источник: [shapefil.h:369](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L369)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPTreeTrimExtraNodes](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L369)
 
 
 <a id="method-capi_613f2e10d654faa4"></a>
@@ -2721,6 +2781,8 @@ printf("File Bounds: (%.*g,%.*g,%.*g,%.*g)\n"
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPTypeName](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L319)
+
 
 <a id="method-capi_6f7d8482a9651d68"></a>
 ## `SHPWriteHeader`
@@ -2729,7 +2791,7 @@ printf("File Bounds: (%.*g,%.*g,%.*g,%.*g)\n"
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hSHP` | `SHPHandle` | — |
+| `hSHP` | `SHPHandle` | Открытый набор геометрических данных Shapefile. † |
 
 ```c
 void SHPAPI_CALL SHPWriteHeader ( SHPHandle hSHP )
@@ -2747,7 +2809,7 @@ geo\shapelib\SHPWriteHeader(input_hSHP)
 
 Источник: [shapefil.h:317](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L317)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPWriteHeader](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L317)
 
 
 <a id="method-capi_230f57fb958e9660"></a>
@@ -2757,9 +2819,9 @@ geo\shapelib\SHPWriteHeader(input_hSHP)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hSHP` | `SHPHandle` | — |
+| `hSHP` | `SHPHandle` | Открытый набор геометрических данных Shapefile. † |
 | `iShape` | `int` | — |
-| `psObject` | `@const_SHPObject` | — |
+| `psObject` | `@const_SHPObject` | Геометрический объект Shapefile с вершинами и границами частей. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2799,7 +2861,7 @@ geo\shapelib\SHPWriteObject(input_hSHP input_iShape input_psObject)
 
 Источник: [shapefil.h:300](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L300) · [shprewind.c:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/shprewind.c#L71)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPWriteObject](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L300)
 
 
 <a id="method-capi_4f9b22497cf685ed"></a>
@@ -2832,6 +2894,8 @@ geo\shapelib\SHPWriteTree(input_hTree input_pszFilename)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPWriteTree](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L365)
+
 
 <a id="method-capi_82676b43bf6f6f65"></a>
 ## `SHPWriteTreeLL`
@@ -2863,3 +2927,5 @@ geo\shapelib\SHPWriteTreeLL(input_hTree input_pszFilename input_psHooks)
 Источник: [shapefil.h:393](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L393)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPWriteTreeLL](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L393)

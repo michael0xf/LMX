@@ -47,6 +47,8 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_5c55989ab83d6f48).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_accept_socket_with_handle`](../../docs/core_catalog/bindings/net.lm2#L14486)
 
   Like evhttp_accept_socket(), but returns a handle for referencing the socket.
@@ -65,6 +67,8 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_5bb74b73b35094a2).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_add_server_alias`](../../docs/core_catalog/bindings/net.lm2#L14309)
 
   Add a server alias to an http object. The http object can be a virtual host or the main server.
@@ -80,6 +84,8 @@ Bind a server to an address and install handlers; a response contains a status, 
   Source: [http.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L338) · [http.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L347)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2bd6e4f6532a56b5).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evhttp_add_virtual_host`](../../docs/core_catalog/bindings/net.lm2#L14395)
 
@@ -99,6 +105,8 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_bde3e99fb7c38eaa).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_bind_listener`](../../docs/core_catalog/bindings/net.lm2#L14552)
 
   The most low-level evhttp_bind/accept method: takes an evconnlistener, and returns an evhttp_bound_socket. The listener will be freed when the bound socket is freed.
@@ -114,6 +122,8 @@ Bind a server to an address and install handlers; a response contains a status, 
   Source: [http.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L149) · [http.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L155)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_eabf091a57387b23).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evhttp_bind_socket`](../../docs/core_catalog/bindings/net.lm2#L14344)
 
@@ -133,6 +143,8 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ca643d15856b170c).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_bind_socket_with_handle`](../../docs/core_catalog/bindings/net.lm2#L14359)
 
   Like evhttp_bind_socket(), but returns a handle for referencing the socket.
@@ -150,6 +162,8 @@ Bind a server to an address and install handlers; a response contains a status, 
   Source: [http.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L103) · [http.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L115)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_a2a01e26d3708aa8).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evhttp_bound_socket_get_fd`](../../docs/core_catalog/bindings/net.lm2#L16333)
 
@@ -169,6 +183,8 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_d025311c594369c3).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_bound_socket_get_listener`](../../docs/core_catalog/bindings/net.lm2#L16343)
 
   Return the listener used to implement a bound socket.
@@ -184,6 +200,8 @@ Bind a server to an address and install handlers; a response contains a status, 
   Source: [http.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L157) · [http.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L161)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_c2a93e7f95d112a7).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evhttp_del_accept_socket`](../../docs/core_catalog/bindings/net.lm2#L14564)
 
@@ -201,6 +219,8 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_30afa1f6ae05543a).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_del_cb`](../../docs/core_catalog/bindings/net.lm2#L14297)
 
   Removes the callback for a specified URI
@@ -216,6 +236,8 @@ Bind a server to an address and install handlers; a response contains a status, 
   Source: [http.h:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L264) · [http.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L266)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_1f3cd0042ad3460d).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evhttp_foreach_bound_socket`](../../docs/core_catalog/bindings/net.lm2#L14538)
 
@@ -233,6 +255,8 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_c26ff7340a8e52d5).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_free`](../../docs/core_catalog/bindings/net.lm2#L16297)
 
   Free the previously created HTTP server.
@@ -248,6 +272,8 @@ Bind a server to an address and install handlers; a response contains a status, 
   Source: [http.h:207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L207) · [http.h:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L216)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_a1c4b0d22b097ff1).
+
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evhttp_new`](../../docs/core_catalog/bindings/net.lm2#L16254)
 
@@ -268,6 +294,8 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_572f1648d8ca40a0).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_parse_query`](../../docs/core_catalog/bindings/net.lm2#L11322)
 
   Helper function to parse out arguments in a query.
@@ -285,6 +313,8 @@ Bind a server to an address and install handlers; a response contains a status, 
   Source: [http.h:967](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L967) · [http.h:987](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L987)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2f15a2a0fee8a0fd).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evhttp_parse_query_str`](../../docs/core_catalog/bindings/net.lm2#L11330)
 
@@ -304,6 +334,8 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f00fc103fd28b9a5).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_remove_server_alias`](../../docs/core_catalog/bindings/net.lm2#L14316)
 
   Remove a server alias from an http object.
@@ -319,6 +351,8 @@ Bind a server to an address and install handlers; a response contains a status, 
   Source: [http.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L349) · [http.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L357)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f873a67c69bb23c7).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evhttp_remove_virtual_host`](../../docs/core_catalog/bindings/net.lm2#L16310)
 
@@ -338,6 +372,8 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_d307ed394366d75a).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_send_error`](../../docs/core_catalog/bindings/net.lm2#L14646)
 
   Send an HTML error message to the client.
@@ -353,6 +389,8 @@ Bind a server to an address and install handlers; a response contains a status, 
   Source: [http.c:2962](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L2962) · [http.h:392](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L392)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f7ca4e19496bb2a3).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evhttp_send_reply`](../../docs/core_catalog/bindings/net.lm2#L14662)
 
@@ -370,6 +408,8 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ce9357ef813eeca1).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_send_reply_chunk`](../../docs/core_catalog/bindings/net.lm2#L14674)
 
   Send another data chunk as part of an ongoing chunked reply.
@@ -385,6 +425,8 @@ Bind a server to an address and install handlers; a response contains a status, 
   Source: [http.h:441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L441) · [http.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L453)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_6b835b94b91ad8ca).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evhttp_send_reply_chunk_with_cb`](../../docs/core_catalog/bindings/net.lm2#L14690)
 
@@ -402,6 +444,8 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_d9e629ddcc3bd2c2).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_send_reply_end`](../../docs/core_catalog/bindings/net.lm2#L16493)
 
   Complete a chunked reply, freeing the request as appropriate.
@@ -417,6 +461,8 @@ Bind a server to an address and install handlers; a response contains a status, 
   Source: [http.h:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L473) · [http.h:479](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L479)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_cc453a7502d3306f).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evhttp_send_reply_start`](../../docs/core_catalog/bindings/net.lm2#L14632)
 
@@ -434,6 +480,8 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_0b514b3eebfc27a8).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_set_allowed_methods`](../../docs/core_catalog/bindings/net.lm2#L14430)
 
   Sets the what HTTP methods are supported in requests accepted by this server, and passed to user callbacks.
@@ -450,6 +498,8 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_e82a6e52f1b029bd).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_set_bevcb`](../../docs/core_catalog/bindings/net.lm2#L14445)
 
   Set a callback used to create new bufferevents for connections to a given evhttp object.
@@ -465,6 +515,8 @@ Bind a server to an address and install handlers; a response contains a status, 
   Source: [http.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L283) · [http.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L298)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_a859ef4368d5f671).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evhttp_set_cb`](../../docs/core_catalog/bindings/net.lm2#L14378)
 
@@ -484,6 +536,8 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_97eb7b36643214ec).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_set_default_content_type`](../../docs/core_catalog/bindings/net.lm2#L14328)
 
   Set the value to use for the Content-Type header when none was provided. If the content type string is NULL, the Content-Type header will not be automatically added.
@@ -499,6 +553,8 @@ Bind a server to an address and install handlers; a response contains a status, 
   Source: [http.h:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L225) · [http.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L234)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2d1f2062c011cdc9).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evhttp_set_flags`](../../docs/core_catalog/bindings/net.lm2#L14500)
 
@@ -519,6 +575,8 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_5bee38a79ea80d33).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_set_gencb`](../../docs/core_catalog/bindings/net.lm2#L14459)
 
   Set a callback for all requests that are not caught by specific callbacks
@@ -534,6 +592,8 @@ Bind a server to an address and install handlers; a response contains a status, 
   Source: [http.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L268) · [http.h:280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L280)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_e09ff1a1d859d314).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evhttp_set_max_body_size`](../../docs/core_catalog/bindings/net.lm2#L14407)
 
@@ -551,6 +611,8 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_e0a60e7e1a88893c).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L14511)
 
   Set the timeout for an HTTP request.
@@ -567,6 +629,8 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_65418e68c6f93782).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_set_timeout_tv`](../../docs/core_catalog/bindings/net.lm2#L14523)
 
   Set the timeout for an HTTP request.
@@ -582,6 +646,8 @@ Bind a server to an address and install handlers; a response contains a status, 
   Source: [http.h:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L368) · [http.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L375)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_41f9e215b852c997).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evhttp_start`](../../docs/core_catalog/bindings/net.lm2#L11236)
 
@@ -601,6 +667,8 @@ Bind a server to an address and install handlers; a response contains a status, 
   Source: [http.c:3872](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L3872) · [http_compat.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http_compat.h#L52)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_a77bb545a0e13832).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 ### URLs and headers
 
@@ -630,6 +698,8 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_a9bcb9001b826de8).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_clear_headers`](../../docs/core_catalog/bindings/net.lm2#L16513)
 
   Removes all headers from the header list.
@@ -646,6 +716,8 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_c8d397bf731d9387).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_connection_set_max_headers_size`](../../docs/core_catalog/bindings/net.lm2#L14145)
 
   **Call shape [`evhttp_connection_set_max_headers_size`](../../docs/core_catalog/bindings/net.lm2#L14145):**
@@ -659,6 +731,8 @@ URL parsing and encoding are separate from constructing and reading request head
   Source: [http.h:705](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L705)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ba1410d6e7124574).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evhttp_decode_uri`](../../docs/core_catalog/bindings/net.lm2#L10061)
 
@@ -678,6 +752,8 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_aca1b0c41c18e394).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_encode_uri`](../../docs/core_catalog/bindings/net.lm2#L10048)
 
   Helper function to encode a string for inclusion in a URI. All characters are replaced by their hex-escaped (%22) equivalents, except for characters explicitly unreserved by RFC3986 -- that is, ASCII alphanumeric characters, hyphen, dot, underscore, and tilde.
@@ -695,6 +771,8 @@ URL parsing and encoding are separate from constructing and reading request head
   Source: [http.h:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L900) · [http.h:912](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L912)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_7c8a493b0c15e0d6).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evhttp_find_header`](../../docs/core_catalog/bindings/net.lm2#L11744)
 
@@ -715,6 +793,8 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_e69be39f4123204a).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_htmlescape`](../../docs/core_catalog/bindings/net.lm2#L10001)
 
   Escape HTML character entities in a string.
@@ -732,6 +812,8 @@ URL parsing and encoding are separate from constructing and reading request head
   Source: [http.c:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L262) · [http.h:1009](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1009)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_4ab9d71eac35d880).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evhttp_remove_header`](../../docs/core_catalog/bindings/net.lm2#L14825)
 
@@ -751,6 +833,8 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_fb1a937be8260ae5).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_request_get_evhttp_uri`](../../docs/core_catalog/bindings/net.lm2#L15546)
 
   Returns the request URI (parsed)
@@ -766,6 +850,8 @@ URL parsing and encoding are separate from constructing and reading request head
   Source: [http.h:820](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L820) · [http.h:822](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L822)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_c29a56ba008f85b1).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evhttp_request_get_input_headers`](../../docs/core_catalog/bindings/net.lm2#L16460)
 
@@ -783,6 +869,8 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_70426f64163af811).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_request_get_output_headers`](../../docs/core_catalog/bindings/net.lm2#L16466)
 
   Returns the output headers
@@ -798,6 +886,8 @@ URL parsing and encoding are separate from constructing and reading request head
   Source: [http.c:4361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L4361) · [http.h:835](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L835)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ea263fd03fca2bf0).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evhttp_request_get_uri`](../../docs/core_catalog/bindings/net.lm2#L15517)
 
@@ -815,6 +905,8 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_31fd7fe4a4d98f33).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_request_set_header_cb`](../../docs/core_catalog/bindings/net.lm2#L14603)
 
   Register callback for additional parsing of request headers.
@@ -830,6 +922,8 @@ URL parsing and encoding are separate from constructing and reading request head
   Source: [http.h:559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L559) · [http.h:566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L566)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_dde82ef222567dd0).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evhttp_set_max_headers_size`](../../docs/core_catalog/bindings/net.lm2#L14418)
 
@@ -847,6 +941,8 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_0bd1651f57b30cb7).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_uri_free`](../../docs/core_catalog/bindings/net.lm2#L16503)
 
   Free all memory allocated for a parsed uri. Only use this for URIs generated by evhttp_uri_parse.
@@ -862,6 +958,8 @@ URL parsing and encoding are separate from constructing and reading request head
   Source: [http.h:1162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1162) · [http.h:1170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1170)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_d5b4aa672cefdbaa).
+
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evhttp_uri_get_fragment`](../../docs/core_catalog/bindings/net.lm2#L15557)
 
@@ -879,6 +977,8 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2945dc244802ed8d).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_uri_get_host`](../../docs/core_catalog/bindings/net.lm2#L15565)
 
   Return the host part of an evhttp_uri, or NULL if it has no host set. The host may either be a regular hostname (conforming to the RFC 3986 "regname" production), or an IPv4 address, or the empty string, or a bracketed IPv6 address, or a bracketed 'IP-Future' address.
@@ -894,6 +994,8 @@ URL parsing and encoding are separate from constructing and reading request head
   Source: [http.h:1046](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1046) · [http.h:1059](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1059)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_6dbd4c370c500b40).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evhttp_uri_get_path`](../../docs/core_catalog/bindings/net.lm2#L15571)
 
@@ -911,6 +1013,8 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_8c22f772b9cd6324).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_uri_get_port`](../../docs/core_catalog/bindings/net.lm2#L15600)
 
   Return the port part of an evhttp_uri, or -1 if there is no port set.
@@ -926,6 +1030,8 @@ URL parsing and encoding are separate from constructing and reading request head
   Source: [http.h:1060](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1060) · [http.h:1062](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1062)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_584bc9543b27f114).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evhttp_uri_get_query`](../../docs/core_catalog/bindings/net.lm2#L15577)
 
@@ -943,6 +1049,8 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b9de77590c65db88).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_uri_get_scheme`](../../docs/core_catalog/bindings/net.lm2#L15584)
 
   Return the scheme of an evhttp_uri, or NULL if there is no scheme has been set and the evhttp_uri contains a Relative-Ref.
@@ -959,6 +1067,8 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_275ad9585942f592).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_uri_get_userinfo`](../../docs/core_catalog/bindings/net.lm2#L15590)
 
   Return the userinfo part of an evhttp_uri, or NULL if it has no userinfo set.
@@ -974,6 +1084,8 @@ URL parsing and encoding are separate from constructing and reading request head
   Source: [http.h:1040](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1040) · [http.h:1045](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1045)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_6b7d430b789b8bb9).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evhttp_uri_join`](../../docs/core_catalog/bindings/net.lm2#L14799)
 
@@ -993,6 +1105,8 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_11e6c46eaa259ebc).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_uri_new`](../../docs/core_catalog/bindings/net.lm2#L15273)
 
   Return a new empty evhttp_uri with no fields set.
@@ -1009,6 +1123,8 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_c3055195b88196ac).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_uri_parse`](../../docs/core_catalog/bindings/net.lm2#L10022)
 
   Alias for evhttp_uri_parse_with_flags(source_uri, 0)
@@ -1024,6 +1140,8 @@ URL parsing and encoding are separate from constructing and reading request head
   Source: [http.h:1158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1158) · [http.h:1160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1160)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_9194d51498631c40).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evhttp_uri_parse_with_flags`](../../docs/core_catalog/bindings/net.lm2#L11375)
 
@@ -1043,6 +1161,8 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_3e8b8c34c2a5ef50).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_uri_set_flags`](../../docs/core_catalog/bindings/net.lm2#L14811)
 
   Changes the flags set on a given URI. See EVHTTP_URI_* for a list of flags.
@@ -1058,6 +1178,8 @@ URL parsing and encoding are separate from constructing and reading request head
   Source: [http.h:1029](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1029) · [http.h:1034](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1034)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_95e8edce9deafbc9).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evhttp_uri_set_fragment`](../../docs/core_catalog/bindings/net.lm2#L14704)
 
@@ -1075,6 +1197,8 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_c8592880e75d0027).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_uri_set_host`](../../docs/core_catalog/bindings/net.lm2#L14717)
 
   Set the host of an evhttp_uri, or clear the host if host==NULL. Returns 0 on success, -1 if host is not well-formed.
@@ -1090,6 +1214,8 @@ URL parsing and encoding are separate from constructing and reading request head
   Source: [http.h:1083](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1083) · [http.h:1086](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1086)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_32a14deeb59b959d).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evhttp_uri_set_path`](../../docs/core_catalog/bindings/net.lm2#L14730)
 
@@ -1107,6 +1233,8 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_63284acaba0f8d5d).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_uri_set_port`](../../docs/core_catalog/bindings/net.lm2#L14783)
 
   Set the port of an evhttp_uri, or clear the port if port==-1. Returns 0 on success, -1 if port is not well-formed.
@@ -1122,6 +1250,8 @@ URL parsing and encoding are separate from constructing and reading request head
   Source: [http.h:1087](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1087) · [http.h:1090](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1090)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_0db2fd4182333b1e).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evhttp_uri_set_query`](../../docs/core_catalog/bindings/net.lm2#L14743)
 
@@ -1139,6 +1269,8 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_fe2099d9698240ab).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_uri_set_scheme`](../../docs/core_catalog/bindings/net.lm2#L14756)
 
   Set the scheme of an evhttp_uri, or clear the scheme if scheme==NULL. Returns 0 on success, -1 if scheme is not well-formed.
@@ -1155,6 +1287,8 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_913eed7aff7d782a).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_uri_set_userinfo`](../../docs/core_catalog/bindings/net.lm2#L14769)
 
   Set the userinfo of an evhttp_uri, or clear the userinfo if userinfo==NULL. Returns 0 on success, -1 if userinfo is not well-formed.
@@ -1170,6 +1304,8 @@ URL parsing and encoding are separate from constructing and reading request head
   Source: [http.h:1079](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1079) · [http.h:1082](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1082)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_55ef37ee5d4da2b6).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evhttp_uridecode`](../../docs/core_catalog/bindings/net.lm2#L11293)
 
@@ -1189,6 +1325,8 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_d3fad805c50bd30e).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_uriencode`](../../docs/core_catalog/bindings/net.lm2#L11222)
 
   As evhttp_encode_uri, but if 'size' is nonnegative, treat the string as being 'size' bytes long. This allows you to encode strings that may contain 0-valued bytes.
@@ -1206,6 +1344,8 @@ URL parsing and encoding are separate from constructing and reading request head
   Source: [http.c:3271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L3271) · [http.h:914](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L914)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_552fcee1a0970684).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 ### Connection and request objects
 
@@ -1233,6 +1373,8 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_dd8499459c0f7981).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_connection_base_bufferevent_new`](../../docs/core_catalog/bindings/net.lm2#L13879)
 
   Create and return a connection object that can be used to for making HTTP requests. The connection object tries to resolve address and establish the connection when it is given an http request object.
@@ -1251,6 +1393,8 @@ A request retains HTTP message parameters and is associated with a connection; a
   Source: [http.h:507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L507) · [http.h:524](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L524)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_93388c2d02ca7f83).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evhttp_connection_base_new`](../../docs/core_catalog/bindings/net.lm2#L13855)
 
@@ -1271,6 +1415,8 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b1371f0f91385957).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_connection_free`](../../docs/core_catalog/bindings/net.lm2#L16385)
 
   Frees an http connection
@@ -1287,6 +1433,8 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_dfc597a067da642c).
 
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_connection_free_on_completion`](../../docs/core_catalog/bindings/net.lm2#L16391)
 
   Disowns a given connection object
@@ -1302,6 +1450,8 @@ A request retains HTTP message parameters and is associated with a connection; a
   Source: [http.h:716](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L716) · [http.h:722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L722)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_6e39fed00f6fbf29).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evhttp_connection_get_addr`](../../docs/core_catalog/bindings/net.lm2#L16356)
 
@@ -1323,6 +1473,8 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_bea85a12ccce48b0).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_connection_get_base`](../../docs/core_catalog/bindings/net.lm2#L16401)
 
   Returns the underlying event_base for this connection
@@ -1338,6 +1490,8 @@ A request retains HTTP message parameters and is associated with a connection; a
   Source: [http.h:698](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L698) · [http.h:702](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L702)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b82018826c2951d6).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evhttp_connection_get_bufferevent`](../../docs/core_catalog/bindings/net.lm2#L16366)
 
@@ -1355,6 +1509,8 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_7ee680783acce6ab).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_connection_get_peer`](../../docs/core_catalog/bindings/net.lm2#L14253)
 
   Get the remote address and port associated with this connection.
@@ -1370,6 +1526,8 @@ A request retains HTTP message parameters and is associated with a connection; a
   Source: [http.h:763](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L763) · [http.h:765](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L765)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_8aad19b3b26eaf43).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evhttp_connection_get_server`](../../docs/core_catalog/bindings/net.lm2#L16376)
 
@@ -1387,6 +1545,8 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_002082a19f16e198).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_connection_new`](../../docs/core_catalog/bindings/net.lm2#L11249)
 
   A connection object that can be used to for making HTTP requests. The connection object tries to establish the connection when it is given an http request object.
@@ -1402,6 +1562,8 @@ A request retains HTTP message parameters and is associated with a connection; a
   Source: [http.c:2528](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L2528) · [http_compat.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http_compat.h#L65)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_a226a6613f60cb53).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evhttp_connection_set_base`](../../docs/core_catalog/bindings/net.lm2#L14266)
 
@@ -1419,6 +1581,8 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_454bed15c66250e1).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_connection_set_closecb`](../../docs/core_catalog/bindings/net.lm2#L14171)
 
   Set a callback for connection close.
@@ -1435,6 +1599,8 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_efeeccb38c2a0cf7).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_connection_set_family`](../../docs/core_catalog/bindings/net.lm2#L14183)
 
   Set family hint for DNS requests.
@@ -1450,6 +1616,8 @@ A request retains HTTP message parameters and is associated with a connection; a
   Source: [http.h:649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L649) · [http.h:653](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L653)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_895c80bc392058f9).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evhttp_connection_set_flags`](../../docs/core_catalog/bindings/net.lm2#L14196)
 
@@ -1470,6 +1638,8 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b82ff23275d63f4c).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_connection_set_initial_retry_tv`](../../docs/core_catalog/bindings/net.lm2#L14232)
 
   Sets the delay before retrying requests on this connection. This is only used if evhttp_connection_set_retries is used to make the number of retries at least one. Each retry after the first is twice as long as the one before it.
@@ -1485,6 +1655,8 @@ A request retains HTTP message parameters and is associated with a connection; a
   Source: [http.h:745](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L745) · [http.h:750](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L750)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_357fefcb26579f06).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evhttp_connection_set_local_address`](../../docs/core_catalog/bindings/net.lm2#L14124)
 
@@ -1502,6 +1674,8 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_35271eff872f1dc9).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_connection_set_local_port`](../../docs/core_catalog/bindings/net.lm2#L14157)
 
   sets the local port from which http connections are made
@@ -1518,6 +1692,8 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_0399a7df95b2ea8f).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_connection_set_max_body_size`](../../docs/core_catalog/bindings/net.lm2#L14135)
 
   **Call shape [`evhttp_connection_set_max_body_size`](../../docs/core_catalog/bindings/net.lm2#L14135):**
@@ -1531,6 +1707,8 @@ A request retains HTTP message parameters and is associated with a connection; a
   Source: [http.h:709](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L709)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_1d8a18a8801fe72a).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evhttp_connection_set_retries`](../../docs/core_catalog/bindings/net.lm2#L14207)
 
@@ -1548,6 +1726,8 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_0800f58d49cee447).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_connection_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L14218)
 
   Sets the timeout in seconds for events related to this connection
@@ -1564,6 +1744,8 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f92bcee24dbc9359).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_connection_set_timeout_tv`](../../docs/core_catalog/bindings/net.lm2#L14239)
 
   Sets the timeout for events related to this connection. Takes a struct timeval.
@@ -1579,6 +1761,8 @@ A request retains HTTP message parameters and is associated with a connection; a
   Source: [http.h:739](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L739) · [http.h:742](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L742)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_dcb9ed19dc55d4f7).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evhttp_make_request`](../../docs/core_catalog/bindings/net.lm2#L14284)
 
@@ -1598,6 +1782,8 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_6955299b877232a1).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_request_free`](../../docs/core_catalog/bindings/net.lm2#L16481)
 
   Frees the request object and removes associated events.
@@ -1613,6 +1799,8 @@ A request retains HTTP message parameters and is associated with a connection; a
   Source: [http.h:627](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L627) · [http.h:629](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L629)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_01da5910a3d4e38f).
+
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evhttp_request_get_command`](../../docs/core_catalog/bindings/net.lm2#L15527)
 
@@ -1630,6 +1818,8 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_43b8199b89b4be7e).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_request_get_connection`](../../docs/core_catalog/bindings/net.lm2#L16450)
 
   Returns the connection object associated with the request or NULL
@@ -1645,6 +1835,8 @@ A request retains HTTP message parameters and is associated with a connection; a
   Source: [http.h:689](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L689) · [http.h:696](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L696)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_01e221f9c5152015).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evhttp_request_get_host`](../../docs/core_catalog/bindings/net.lm2#L16414)
 
@@ -1662,6 +1854,8 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_cfb17dc50d213332).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_request_get_input_buffer`](../../docs/core_catalog/bindings/net.lm2#L16434)
 
   Returns the input buffer
@@ -1677,6 +1871,8 @@ A request retains HTTP message parameters and is associated with a connection; a
   Source: [http.c:4367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L4367) · [http.h:838](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L838)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_4016acbccf745e1a).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evhttp_request_get_output_buffer`](../../docs/core_catalog/bindings/net.lm2#L16440)
 
@@ -1694,6 +1890,8 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_4e94d138804d657e).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_request_get_response_code`](../../docs/core_catalog/bindings/net.lm2#L15536)
 
   **Call shape [`evhttp_request_get_response_code`](../../docs/core_catalog/bindings/net.lm2#L15536):**
@@ -1708,6 +1906,8 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f5b1db26f13cd9cc).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_request_get_response_code_line`](../../docs/core_catalog/bindings/net.lm2#L15511)
 
   **Call shape [`evhttp_request_get_response_code_line`](../../docs/core_catalog/bindings/net.lm2#L15511):**
@@ -1721,6 +1921,8 @@ A request retains HTTP message parameters and is associated with a connection; a
   Source: [http.h:830](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L830)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_152274f7869665cd).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evhttp_request_is_owned`](../../docs/core_catalog/bindings/net.lm2#L16424)
 
@@ -1738,6 +1940,8 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_eb45204751b91773).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_request_new`](../../docs/core_catalog/bindings/net.lm2#L11403)
 
   Creates a new request object that needs to be filled in with the request parameters. The callback is executed when the request completed or an error occurred.
@@ -1753,6 +1957,8 @@ A request retains HTTP message parameters and is associated with a connection; a
   Source: [http.c:4140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L4140) · [http.h:539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L539)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_eeac49bf6df4d820).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evhttp_request_own`](../../docs/core_catalog/bindings/net.lm2#L16487)
 
@@ -1770,6 +1976,8 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2c53daff04bab4c5).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_request_set_chunked_cb`](../../docs/core_catalog/bindings/net.lm2#L14578)
 
   Enable delivery of chunks to requestor.
@@ -1785,6 +1993,8 @@ A request retains HTTP message parameters and is associated with a connection; a
   Source: [http.h:548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L548) · [http.h:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L556)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_0664615b530cd24e).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evhttp_request_set_error_cb`](../../docs/core_catalog/bindings/net.lm2#L14590)
 
@@ -1802,6 +2012,8 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ec08f0282f0c5a54).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evhttp_request_set_on_complete_cb`](../../docs/core_catalog/bindings/net.lm2#L14618)
 
   Set a callback to be called on request completion of evhttp_send_* function.
@@ -1817,5 +2029,7 @@ A request retains HTTP message parameters and is associated with a connection; a
   Source: [http.h:611](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L611) · [http.h:624](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L624)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_01f61cd6724b1a3a).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 [All operator groups](../operators.en.md) · [Network events](net-event.en.md)

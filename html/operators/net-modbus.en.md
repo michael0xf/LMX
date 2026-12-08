@@ -51,6 +51,8 @@ Specify a starting address and element count; the response returns values from t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_6333411f696f30d9).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modbus](https://en.wikipedia.org/wiki/Modbus) · [Repository: nanomodbus: nmbs_read_coils](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L360)
+
 - [`net\modbus\nmbs_read_device_identification`](../../docs/core_catalog/bindings/net.lm2#L27179)
 
   Send a FC 43 / 14 (0x2B / 0x0E) Read Device Identification to retrieve a single Object Id value (Read Device ID code 4)
@@ -69,6 +71,8 @@ Specify a starting address and element count; the response returns values from t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_16c74b04ce969c29).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modbus](https://en.wikipedia.org/wiki/Modbus) · [Repository: nanomodbus: nmbs_read_device_identification](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L518)
+
 - [`net\modbus\nmbs_read_device_identification_basic`](../../docs/core_catalog/bindings/net.lm2#L26903)
 
   Send a FC 43 / 14 (0x2B / 0x0E) Read Device Identification to read all Basic Object Id values (Read Device ID code 1)
@@ -86,6 +90,8 @@ Specify a starting address and element count; the response returns values from t
   Source: [nanomodbus.h:469](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L469) · [nanomodbus.h:478](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L478)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_ffb2855e26f471c4).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modbus](https://en.wikipedia.org/wiki/Modbus) · [Repository: nanomodbus: nmbs_read_device_identification_basic](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L478)
 
 - [`net\modbus\nmbs_read_device_identification_extended`](../../docs/core_catalog/bindings/net.lm2#L27225)
 
@@ -106,6 +112,8 @@ Specify a starting address and element count; the response returns values from t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_78416b4a0135c0fb).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modbus](https://en.wikipedia.org/wiki/Modbus) · [Repository: nanomodbus: nmbs_read_device_identification_extended](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L506)
+
 - [`net\modbus\nmbs_read_device_identification_regular`](../../docs/core_catalog/bindings/net.lm2#L26882)
 
   Send a FC 43 / 14 (0x2B / 0x0E) Read Device Identification to read all Regular Object Id values (Read Device ID code 2)
@@ -123,6 +131,8 @@ Specify a starting address and element count; the response returns values from t
   Source: [nanomodbus.h:481](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L481) · [nanomodbus.h:491](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L491)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_eaa752d188749f18).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modbus](https://en.wikipedia.org/wiki/Modbus) · [Repository: nanomodbus: nmbs_read_device_identification_regular](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L491)
 
 - [`net\modbus\nmbs_read_discrete_inputs`](../../docs/core_catalog/bindings/net.lm2#L27058)
 
@@ -142,6 +152,8 @@ Specify a starting address and element count; the response returns values from t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_896bc9e7db416b69).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modbus](https://en.wikipedia.org/wiki/Modbus) · [Repository: nanomodbus: nmbs_read_discrete_inputs](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L370)
+
 - [`net\modbus\nmbs_read_file_record`](../../docs/core_catalog/bindings/net.lm2#L27106)
 
   Send a FC 20 (0x14) Read File Record
@@ -159,6 +171,8 @@ Specify a starting address and element count; the response returns values from t
   Source: [nanomodbus.h:430](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L430) · [nanomodbus.h:439](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L439)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_9e0077755d086aae).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modbus](https://en.wikipedia.org/wiki/Modbus) · [Repository: nanomodbus: nmbs_read_file_record](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L439)
 
 - [`net\modbus\nmbs_read_holding_registers`](../../docs/core_catalog/bindings/net.lm2#L27076)
 
@@ -178,6 +192,8 @@ Specify a starting address and element count; the response returns values from t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_3c2112b0822b51ca).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modbus](https://en.wikipedia.org/wiki/Modbus) · [Repository: nanomodbus: nmbs_read_holding_registers](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L380)
+
 - [`net\modbus\nmbs_read_input_registers`](../../docs/core_catalog/bindings/net.lm2#L27086)
 
   Send a FC 04 (0x04) Read Input Registers request
@@ -195,6 +211,8 @@ Specify a starting address and element count; the response returns values from t
   Source: [nanomodbus.h:382](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L382) · [nanomodbus.h:390](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L390)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_8743e02e095efe8b).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modbus](https://en.wikipedia.org/wiki/Modbus) · [Repository: nanomodbus: nmbs_read_input_registers](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L390)
 
 - [`net\modbus\nmbs_read_write_registers`](../../docs/core_catalog/bindings/net.lm2#L27130)
 
@@ -214,6 +232,8 @@ Specify a starting address and element count; the response returns values from t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_14ee930cb1545d43).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modbus](https://en.wikipedia.org/wiki/Modbus) · [Repository: nanomodbus: nmbs_read_write_registers](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L465)
+
 - [`net\modbus\nmbs_receive_raw_pdu_response`](../../docs/core_catalog/bindings/net.lm2#L26935)
 
   Receive a raw response Modbus PDU.
@@ -232,6 +252,8 @@ Specify a starting address and element count; the response returns values from t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_c6ee27c00e06ebbe).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modbus](https://en.wikipedia.org/wiki/Modbus) · [Repository: nanomodbus: nmbs_receive_raw_pdu_response](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L538)
+
 - [`net\modbus\nmbs_set_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L26840)
 
   Set the request/response timeout. If the target instance is a server, sets the timeout of the nmbs_server_poll() function. If the target instance is a client, sets the response timeout after sending a request. In case of timeout, the called method will return NMBS_ERROR_TIMEOUT.
@@ -247,6 +269,8 @@ Specify a starting address and element count; the response returns values from t
   Source: [nanomodbus.h:278](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L278) · [nanomodbus.h:285](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L285)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_649c240b0b841837).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modbus](https://en.wikipedia.org/wiki/Modbus) · [Repository: nanomodbus: nmbs_set_read_timeout](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L285)
 
 <a id="purpose-write"></a>
 ## Writing registers and bits
@@ -276,6 +300,8 @@ Writing supplies a destination address and one value or a range of values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_0b3db436a56508fa).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modbus](https://en.wikipedia.org/wiki/Modbus) · [Repository: nanomodbus: nmbs_send_raw_pdu](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L529)
+
 - [`net\modbus\nmbs_write_file_record`](../../docs/core_catalog/bindings/net.lm2#L27023)
 
   Send a FC 21 (0x15) Write File Record
@@ -293,6 +319,8 @@ Writing supplies a destination address and one value or a range of values.
   Source: [nanomodbus.h:442](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L442) · [nanomodbus.h:451](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L451)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_79551df3b5374d3f).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modbus](https://en.wikipedia.org/wiki/Modbus) · [Repository: nanomodbus: nmbs_write_file_record](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L451)
 
 - [`net\modbus\nmbs_write_multiple_coils`](../../docs/core_catalog/bindings/net.lm2#L26985)
 
@@ -312,6 +340,8 @@ Writing supplies a destination address and one value or a range of values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_5869c1097fc90d25).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modbus](https://en.wikipedia.org/wiki/Modbus) · [Repository: nanomodbus: nmbs_write_multiple_coils](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L418)
+
 - [`net\modbus\nmbs_write_multiple_registers`](../../docs/core_catalog/bindings/net.lm2#L27003)
 
   Send a FC 16 (0x10) Write Multiple Registers
@@ -329,6 +359,8 @@ Writing supplies a destination address and one value or a range of values.
   Source: [nanomodbus.h:420](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L420) · [nanomodbus.h:428](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L428)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_d598ed73619d0437).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modbus](https://en.wikipedia.org/wiki/Modbus) · [Repository: nanomodbus: nmbs_write_multiple_registers](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L428)
 
 - [`net\modbus\nmbs_write_single_coil`](../../docs/core_catalog/bindings/net.lm2#L26951)
 
@@ -348,6 +380,8 @@ Writing supplies a destination address and one value or a range of values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_429f92611ca5076b).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modbus](https://en.wikipedia.org/wiki/Modbus) · [Repository: nanomodbus: nmbs_write_single_coil](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L399)
+
 - [`net\modbus\nmbs_write_single_register`](../../docs/core_catalog/bindings/net.lm2#L26967)
 
   Send a FC 06 (0x06) Write Single Register request
@@ -365,6 +399,8 @@ Writing supplies a destination address and one value or a range of values.
   Source: [nanomodbus.h:401](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L401) · [nanomodbus.h:408](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L408)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_9660b78995c131cb).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modbus](https://en.wikipedia.org/wiki/Modbus) · [Repository: nanomodbus: nmbs_write_single_register](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L408)
 
 <a id="purpose-connection"></a>
 ## Connection, addressing and options
@@ -393,6 +429,8 @@ The context connects transport callbacks, the node address and timeout settings.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_63c99a8e5a69fb81).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modbus](https://en.wikipedia.org/wiki/Modbus) · [Repository: nanomodbus: nmbs_callbacks_create](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L308)
+
 - [`net\modbus\nmbs_client_create`](../../docs/core_catalog/bindings/net.lm2#L26918)
 
   Create a new Modbus client.
@@ -411,6 +449,8 @@ The context connects transport callbacks, the node address and timeout settings.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_fa0c996e9eac46f4).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modbus](https://en.wikipedia.org/wiki/Modbus) · [Repository: nanomodbus: nmbs_client_create](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L344)
+
 - [`net\modbus\nmbs_crc_calc`](../../docs/core_catalog/bindings/net.lm2#L26819)
 
   Calculate the Modbus CRC of some data.
@@ -427,6 +467,8 @@ The context connects transport callbacks, the node address and timeout settings.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_bce7824b23c58671).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modbus](https://en.wikipedia.org/wiki/Modbus) · [Repository: nanomodbus: nmbs_crc_calc](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L546)
+
 - [`net\modbus\nmbs_platform_conf_create`](../../docs/core_catalog/bindings/net.lm2#L27307)
 
   Create a new nmbs_platform_conf struct.
@@ -442,6 +484,8 @@ The context connects transport callbacks, the node address and timeout settings.
   Source: [nanomodbus.h:293](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L293) · [nanomodbus.h:296](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L296)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_148e00fd8ed9464d).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modbus](https://en.wikipedia.org/wiki/Modbus) · [Repository: nanomodbus: nmbs_platform_conf_create](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L296)
 
 - [`net\modbus\nmbs_server_create`](../../docs/core_catalog/bindings/net.lm2#L27199)
 
@@ -461,6 +505,8 @@ The context connects transport callbacks, the node address and timeout settings.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_c00a582f5b2df6c3).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modbus](https://en.wikipedia.org/wiki/Modbus) · [Repository: nanomodbus: nmbs_server_create](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L318)
+
 - [`net\modbus\nmbs_server_poll`](../../docs/core_catalog/bindings/net.lm2#L27321)
 
   Handle incoming requests to the server. This function should be called in a loop in order to serve any incoming request. Its maximum duration, in case of no received request, is the value set with nmbs_set_read_timeout() (unless set to < 0).
@@ -479,6 +525,8 @@ The context connects transport callbacks, the node address and timeout settings.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_346021da5466ae43).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Wikipedia: Modbus](https://en.wikipedia.org/wiki/Modbus) · [Repository: nanomodbus: nmbs_server_poll](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L328)
+
 - [`net\modbus\nmbs_set_byte_timeout`](../../docs/core_catalog/bindings/net.lm2#L26831)
 
   Set the timeout between the reception/transmission of two consecutive bytes.
@@ -494,6 +542,8 @@ The context connects transport callbacks, the node address and timeout settings.
   Source: [nanomodbus.h:287](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L287) · [nanomodbus.h:291](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L291)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_e5d2ecb1ab826809).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modbus](https://en.wikipedia.org/wiki/Modbus) · [Repository: nanomodbus: nmbs_set_byte_timeout](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L291)
 
 - [`net\modbus\nmbs_set_callbacks_arg`](../../docs/core_catalog/bindings/net.lm2#L26852)
 
@@ -511,6 +561,8 @@ The context connects transport callbacks, the node address and timeout settings.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_ef6d0e3a2b01d6ec).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modbus](https://en.wikipedia.org/wiki/Modbus) · [Repository: nanomodbus: nmbs_set_callbacks_arg](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L334)
+
 - [`net\modbus\nmbs_set_destination_rtu_address`](../../docs/core_catalog/bindings/net.lm2#L27142)
 
   Set the recipient server address of the next request on RTU transport.
@@ -527,6 +579,8 @@ The context connects transport callbacks, the node address and timeout settings.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_9843b2b70f975cfa).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modbus](https://en.wikipedia.org/wiki/Modbus) · [Repository: nanomodbus: nmbs_set_destination_rtu_address](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L350)
+
 - [`net\modbus\nmbs_set_platform_arg`](../../docs/core_catalog/bindings/net.lm2#L26859)
 
   Set the pointer to user data argument passed to platform functions.
@@ -542,6 +596,8 @@ The context connects transport callbacks, the node address and timeout settings.
   Source: [nanomodbus.h:298](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L298) · [nanomodbus.h:302](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L302)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_c0fef3744b773109).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modbus](https://en.wikipedia.org/wiki/Modbus) · [Repository: nanomodbus: nmbs_set_platform_arg](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L302)
 
 - [`net\modbus\nmbs_strerror`](../../docs/core_catalog/bindings/net.lm2#L27267)
 
@@ -560,6 +616,8 @@ The context connects transport callbacks, the node address and timeout settings.
   Source: [nanomodbus.h:549](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L549) · [nanomodbus.h:554](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L554)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_3ba89788dff69a56).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modbus](https://en.wikipedia.org/wiki/Modbus) · [Repository: nanomodbus: nmbs_strerror](https://github.com/debevv/nanoMODBUS/blob/91d6782930ee263bc760f27b0cbc5b82773c5f0d/nanomodbus.h#L554)
 
 <a id="example-capi_bce7824b23c58671"></a>
 ### Call template: `net\modbus\nmbs_crc_calc`

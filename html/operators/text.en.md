@@ -98,6 +98,8 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_64fb8c7491bb3890).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GUIDToString](https://wiki.libsdl.org/SDL3/SDL_GUIDToString) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`text\GetPreferredLocales`](../../docs/core_catalog/bindings/text.lm2#L8921)
 
   Report the user's preferred locale.
@@ -119,6 +121,8 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6ce9f47b67ae0fb2).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetPreferredLocales](https://wiki.libsdl.org/SDL3/SDL_GetPreferredLocales) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`text\StringToGUID`](../../docs/core_catalog/bindings/text.lm2#L8361)
 
   Convert a GUID string into a SDL_GUID structure.
@@ -136,6 +140,8 @@ A string buffer has length and capacity; an owning string releases allocated mem
   Source: [SDL_guid.c:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/SDL_guid.c#L68) · [SDL_guid.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_guid.h#L82)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a9f475d96619e219).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_StringToGUID](https://wiki.libsdl.org/SDL3/SDL_StringToGUID) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`text\sdl\strlen`](../../docs/core_catalog/bindings/text.lm2#L8445)
 
@@ -155,6 +161,8 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5e6e3e983070e685).
 
+  **Further reading:** [DevDocs: strlen (related C operation)](https://devdocs.io/c/string/byte/strlen) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_strlen](https://wiki.libsdl.org/SDL3/SDL_strlen) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`text\strlwr`](../../docs/core_catalog/bindings/text.lm2#L8894)
 
   Convert a string to lowercase.
@@ -172,6 +180,8 @@ A string buffer has length and capacity; an owning string releases allocated mem
   Source: [SDL_stdinc.h:3233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3233) · [SDL_stdinc.h:3252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3252)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1ef971e09b8ea2b8).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_strlwr](https://wiki.libsdl.org/SDL3/SDL_strlwr) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`text\sdl\strnlen`](../../docs/core_catalog/bindings/text.lm2#L8753)
 
@@ -192,6 +202,8 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9ba9a6cc0aff561f).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_strnlen](https://wiki.libsdl.org/SDL3/SDL_strnlen) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`text\strnstr`](../../docs/core_catalog/bindings/text.lm2#L8578)
 
   Search a string, up to n bytes, for the first instance of a specific substring.
@@ -210,6 +222,8 @@ A string buffer has length and capacity; an owning string releases allocated mem
   Source: [SDL_stdinc.h:3313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3313) · [SDL_stdinc.h:3334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3334)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_87cd76834fe8600b).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_strnstr](https://wiki.libsdl.org/SDL3/SDL_strnstr) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`text\strpbrk`](../../docs/core_catalog/bindings/text.lm2#L8401)
 
@@ -230,6 +244,8 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8af9146a5dc659b5).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_strpbrk](https://wiki.libsdl.org/SDL3/SDL_strpbrk) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`text\sdl\strrev`](../../docs/core_catalog/bindings/text.lm2#L8901)
 
   Reverse a string's contents.
@@ -247,6 +263,8 @@ A string buffer has length and capacity; an owning string releases allocated mem
   Source: [SDL_stdinc.h:3191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3191) · [SDL_stdinc.h:3210](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3210)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_02806256cc84c5fc).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_strrev](https://wiki.libsdl.org/SDL3/SDL_strrev) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`text\strupr`](../../docs/core_catalog/bindings/text.lm2#L8908)
 
@@ -266,6 +284,8 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bbb5fa5fe0f3a90b).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_strupr](https://wiki.libsdl.org/SDL3/SDL_strupr) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`text\cstr_atoui`](../../docs/core_catalog/bindings/text.lm2#L1231)
 
   Parse the C string `str` into an unsigned 32 bit number, and return it in `*n.` Assume that the number is represented in base 10. Raise an error if conversion fails (e.g. due to overflow).
@@ -281,6 +301,8 @@ A string buffer has length and capacity; an owning string releases allocated mem
   Source: [apr_cstr.h:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L264) · [apr_cstr.h:274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L274)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_11cb29a87809e0b1).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`text\cstr_atoui64`](../../docs/core_catalog/bindings/text.lm2#L910)
 
@@ -298,6 +320,8 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ccf274db4b6e1781).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`text\cstr_count_newlines`](../../docs/core_catalog/bindings/text.lm2#L191)
 
   Return the number of line breaks in `msg`, allowing any kind of newline termination (CR, LF, CRLF, or LFCR), even inconsistent.
@@ -314,6 +338,8 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ce193ffa5ddc0802).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`text\cstr_skip_prefix`](../../docs/core_catalog/bindings/text.lm2#L240)
 
   Skip the common prefix `prefix` from the C string `str`, and return a pointer to the next character after the prefix. Return `NULL` if `str` does not start with `prefix.`
@@ -329,6 +355,8 @@ A string buffer has length and capacity; an owning string releases allocated mem
   Source: [apr_cstr.h:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L276) · [apr_cstr.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L283)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_75435625dd422052).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`text\filepath_name_get`](../../docs/core_catalog/bindings/text.lm2#L202)
 
@@ -348,6 +376,8 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_f37ebe768a936a24).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`text\off_t_toa`](../../docs/core_catalog/bindings/text.lm2#L599)
 
   create a string representation of an apr_off_t, allocated from a pool
@@ -365,6 +395,8 @@ A string buffer has length and capacity; an owning string releases allocated mem
   Source: [apr_strings.h:311](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L311) · [apr_strings.h:317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L317)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2ef87a3e55c4c66f).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`text\strfsize`](../../docs/core_catalog/bindings/text.lm2#L266)
 
@@ -384,6 +416,8 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_179fb7f14ebef23d).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`text\str_has_prefix`](../../docs/core_catalog/bindings/text.lm2#L3265)
 
   **Call shape [`gb_str_has_prefix`](../../docs/core_catalog/bindings/text.lm2#L3265):**
@@ -397,6 +431,8 @@ A string buffer has length and capacity; an owning string releases allocated mem
   Source: [gb.h:1378](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1378)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_57ec3afb230fcc1a).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_str_has_prefix](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1378)
 
 - [`text\str_has_suffix`](../../docs/core_catalog/bindings/text.lm2#L3276)
 
@@ -412,6 +448,8 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_8dba916a44c03beb).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_str_has_suffix](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1379)
+
 - [`text\str_to_f32`](../../docs/core_catalog/bindings/text.lm2#L3472)
 
   **Call shape [`gb_str_to_f32`](../../docs/core_catalog/bindings/text.lm2#L3472):**
@@ -425,6 +463,8 @@ A string buffer has length and capacity; an owning string releases allocated mem
   Source: [gb.h:1390](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1390)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_e0a79d9ca70bd0e9).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_str_to_f32](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1390)
 
 - [`text\str_to_f64`](../../docs/core_catalog/bindings/text.lm2#L3483)
 
@@ -440,6 +480,8 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_18c392bb3b23d5f9).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_str_to_f64](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1391)
+
 - [`text\str_to_i64`](../../docs/core_catalog/bindings/text.lm2#L3497)
 
   **Call shape [`gb_str_to_i64`](../../docs/core_catalog/bindings/text.lm2#L3497):**
@@ -453,6 +495,8 @@ A string buffer has length and capacity; an owning string releases allocated mem
   Source: [gb.h:1389](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1389)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_09c2eeffd17a9b50).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_str_to_i64](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1389)
 
 - [`text\str_to_u64`](../../docs/core_catalog/bindings/text.lm2#L3511)
 
@@ -470,6 +514,8 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_33bbfba2dc5ca20f).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_str_to_u64](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1388)
+
 - [`text\string_capacity`](../../docs/core_catalog/bindings/text.lm2#L3399)
 
   **Call shape [`gb_string_capacity`](../../docs/core_catalog/bindings/text.lm2#L3399):**
@@ -483,6 +529,8 @@ A string buffer has length and capacity; an owning string releases allocated mem
   Source: [gb.h:1530](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1530)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_b8862383050ce3d6).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_string_capacity](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1530)
 
 - [`text\string_clear`](../../docs/core_catalog/bindings/text.lm2#L3353)
 
@@ -498,6 +546,8 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_e81e03c7f682a3b1).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_string_clear](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1532)
+
 - [`text\string_free`](../../docs/core_catalog/bindings/text.lm2#L3358)
 
   **Call shape [`gb_string_free`](../../docs/core_catalog/bindings/text.lm2#L3358):**
@@ -511,6 +561,8 @@ A string buffer has length and capacity; an owning string releases allocated mem
   Source: [gb.h:1527](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1527)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_c8e3e369da87deb5).
+
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_string_free](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1527)
 
 - [`text\string_length`](../../docs/core_catalog/bindings/text.lm2#L3404)
 
@@ -526,6 +578,8 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_cf1b3d794194c742).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_string_length](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1529)
+
 - [`text\string_make`](../../docs/core_catalog/bindings/text.lm2#L3552)
 
   **Call shape [`gb_string_make`](../../docs/core_catalog/bindings/text.lm2#L3552):**
@@ -539,6 +593,8 @@ A string buffer has length and capacity; an owning string releases allocated mem
   Source: [gb.h:1525](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1525)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_49cac947d39ce7ab).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_string_make](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1525)
 
 - [`text\string_make_length`](../../docs/core_catalog/bindings/text.lm2#L3566)
 
@@ -554,6 +610,8 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_d98125c1d20d1e5a).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_string_make_length](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1526)
+
 - [`text\string_make_reserve`](../../docs/core_catalog/bindings/text.lm2#L3590)
 
   **Call shape [`gb_string_make_reserve`](../../docs/core_catalog/bindings/text.lm2#L3590):**
@@ -567,6 +625,8 @@ A string buffer has length and capacity; an owning string releases allocated mem
   Source: [gb.h:1524](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1524)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_a43dbb961e55faa3).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_string_make_reserve](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1524)
 
 - [`text\string_set`](../../docs/core_catalog/bindings/text.lm2#L3614)
 
@@ -582,6 +642,8 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_d7619a4dec9efe60).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_string_set](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1538)
+
 - [`text\strlen`](../../docs/core_catalog/bindings/text.lm2#L3285)
 
   **Call shape [`gb_strlen`](../../docs/core_catalog/bindings/text.lm2#L3285):**
@@ -595,6 +657,8 @@ A string buffer has length and capacity; an owning string releases allocated mem
   Source: [gb.h:1366](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1366)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_a6600473b2590246).
+
+  **Further reading:** [DevDocs: strlen (related C operation)](https://devdocs.io/c/string/byte/strlen) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_strlen](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1366)
 
 - [`text\strnlen`](../../docs/core_catalog/bindings/text.lm2#L3460)
 
@@ -610,6 +674,8 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_ffb6610e92d49c9f).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_strnlen](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1367)
+
 - [`text\strrev`](../../docs/core_catalog/bindings/text.lm2#L3786)
 
   **Call shape [`gb_strrev`](../../docs/core_catalog/bindings/text.lm2#L3786):**
@@ -623,6 +689,8 @@ A string buffer has length and capacity; an owning string releases allocated mem
   Source: [gb.h:1373](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1373)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_ff9f806096e28d68).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_strrev](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1373)
 
 - [`text\lmx_ea_strcoll`](../../docs/core_catalog/bindings/text.lm2#L1374)
 
@@ -638,6 +706,8 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_b424c41a817776bd).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+
 - [`text\lmx_ea_strlen`](../../docs/core_catalog/bindings/text.lm2#L1436)
 
   **Call shape [`lmx_ea_strlen`](../../docs/core_catalog/bindings/text.lm2#L1436):**
@@ -651,6 +721,8 @@ A string buffer has length and capacity; an owning string releases allocated mem
   Source: [lmx_ea_libc.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L41)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_0dafa6ac0fc5efb1).
+
+  **Further reading:** [DevDocs: strlen (related C operation)](https://devdocs.io/c/string/byte/strlen) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 - [`text\lmx_ea_strnlen`](../../docs/core_catalog/bindings/text.lm2#L1611)
 
@@ -666,6 +738,8 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_b65c4b69b25773d0).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+
 - [`text\lmx_ea_strnstr`](../../docs/core_catalog/bindings/text.lm2#L1548)
 
   **Call shape [`lmx_ea_strnstr`](../../docs/core_catalog/bindings/text.lm2#L1548):**
@@ -680,6 +754,8 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_b87fbb57672d5fc6).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+
 - [`text\lmx_ea_strpbrk`](../../docs/core_catalog/bindings/text.lm2#L1385)
 
   **Call shape [`lmx_ea_strpbrk`](../../docs/core_catalog/bindings/text.lm2#L1385):**
@@ -693,6 +769,8 @@ A string buffer has length and capacity; an owning string releases allocated mem
   Source: [lmx_ea_libc.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L53)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_a052a2f5cfd18d9c).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 - [`text\lwc_intern_string`](../../docs/core_catalog/bindings/text.lm2#L3945)
 
@@ -713,6 +791,8 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libwapcaplet.md#method-capi_6ed903f5d6d05d4f).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String interning](https://en.wikipedia.org/wiki/String_interning) · [Repository: libwapcaplet: lwc_intern_string](https://github.com/netsurf-browser/libwapcaplet/blob/74e49210e9c56381c1e60aea309dc80074a54ede/include/libwapcaplet/libwapcaplet.h#L90)
+
 - [`text\lwc_iterate_strings`](../../docs/core_catalog/bindings/text.lm2#L3957)
 
   Iterate the context and return every string in it.
@@ -729,6 +809,8 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libwapcaplet.md#method-capi_e1a5f51567a009c5).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String interning](https://en.wikipedia.org/wiki/String_interning) · [Repository: libwapcaplet: lwc_iterate_strings](https://github.com/netsurf-browser/libwapcaplet/blob/74e49210e9c56381c1e60aea309dc80074a54ede/include/libwapcaplet/libwapcaplet.h#L333)
+
 - [`text\lwc_string_destroy`](../../docs/core_catalog/bindings/text.lm2#L4040)
 
   Destroy an unreffed lwc_string.
@@ -744,6 +826,8 @@ A string buffer has length and capacity; an owning string releases allocated mem
   Source: [libwapcaplet.h:170](https://github.com/netsurf-browser/libwapcaplet/blob/74e49210e9c56381c1e60aea309dc80074a54ede/include/libwapcaplet/libwapcaplet.h#L170) · [libwapcaplet.h:177](https://github.com/netsurf-browser/libwapcaplet/blob/74e49210e9c56381c1e60aea309dc80074a54ede/include/libwapcaplet/libwapcaplet.h#L177)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libwapcaplet.md#method-capi_5c3711198e4ab1eb).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: String interning](https://en.wikipedia.org/wiki/String_interning) · [Repository: libwapcaplet: lwc_string_destroy](https://github.com/netsurf-browser/libwapcaplet/blob/74e49210e9c56381c1e60aea309dc80074a54ede/include/libwapcaplet/libwapcaplet.h#L177)
 
 - [`text\lwc_string_ref`](../../docs/core_catalog/bindings/text.lm2#L4031)
 
@@ -770,6 +854,8 @@ A string buffer has length and capacity; an owning string releases allocated mem
   Source: [libwapcaplet.h:119](https://github.com/netsurf-browser/libwapcaplet/blob/74e49210e9c56381c1e60aea309dc80074a54ede/include/libwapcaplet/libwapcaplet.h#L119) · [libwapcaplet.h:140](https://github.com/netsurf-browser/libwapcaplet/blob/74e49210e9c56381c1e60aea309dc80074a54ede/include/libwapcaplet/libwapcaplet.h#L140)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libwapcaplet.md#method-capi_2f48884dda930af0).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String interning](https://en.wikipedia.org/wiki/String_interning) · [Repository: libwapcaplet: lwc_string_ref](https://github.com/netsurf-browser/libwapcaplet/blob/74e49210e9c56381c1e60aea309dc80074a54ede/include/libwapcaplet/libwapcaplet.h#L140)
 
 <a id="example-capi_6ed903f5d6d05d4f"></a>
 ### Call template: `text\lwc_intern_string`
@@ -843,6 +929,8 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a9bfb391305fb3ac).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_isalnum](https://wiki.libsdl.org/SDL3/SDL_isalnum) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`text\isalpha`](../../docs/core_catalog/bindings/text.lm2#L8464)
 
   Query if a character is alphabetic (a letter).
@@ -860,6 +948,8 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
   Source: [SDL_stdinc.h:2183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2183) · [SDL_stdinc.h:2196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2196)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e645c52567fb6a75).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_isalpha](https://wiki.libsdl.org/SDL3/SDL_isalpha) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`text\isblank`](../../docs/core_catalog/bindings/text.lm2#L8471)
 
@@ -879,6 +969,8 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_aefc4708b2ead90a).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_isblank](https://wiki.libsdl.org/SDL3/SDL_isblank) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`text\iscntrl`](../../docs/core_catalog/bindings/text.lm2#L8478)
 
   Report if a character is a control character.
@@ -896,6 +988,8 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
   Source: [SDL_stdinc.h:2228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2228) · [SDL_stdinc.h:2241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2241)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8d3839f39892d142).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_iscntrl](https://wiki.libsdl.org/SDL3/SDL_iscntrl) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`text\isdigit`](../../docs/core_catalog/bindings/text.lm2#L8485)
 
@@ -915,6 +1009,8 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_49ec1769a1b6a84b).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_isdigit](https://wiki.libsdl.org/SDL3/SDL_isdigit) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`text\isgraph`](../../docs/core_catalog/bindings/text.lm2#L8492)
 
   Report if a character is any "printable" except space.
@@ -932,6 +1028,8 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
   Source: [SDL_stdinc.h:2362](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2362) · [SDL_stdinc.h:2381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2381)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f69944795af7c45c).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_isgraph](https://wiki.libsdl.org/SDL3/SDL_isgraph) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`text\islower`](../../docs/core_catalog/bindings/text.lm2#L8499)
 
@@ -951,6 +1049,8 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dce6d7d93f491222).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_islower](https://wiki.libsdl.org/SDL3/SDL_islower) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`text\isprint`](../../docs/core_catalog/bindings/text.lm2#L8506)
 
   Report if a character is "printable".
@@ -968,6 +1068,8 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
   Source: [SDL_stdinc.h:2343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2343) · [SDL_stdinc.h:2360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2360)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0fb2598ea2d618c2).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_isprint](https://wiki.libsdl.org/SDL3/SDL_isprint) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`text\ispunct`](../../docs/core_catalog/bindings/text.lm2#L8513)
 
@@ -987,6 +1089,8 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_949dbb37f55efcb8).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_ispunct](https://wiki.libsdl.org/SDL3/SDL_ispunct) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`text\isspace`](../../docs/core_catalog/bindings/text.lm2#L8520)
 
   Report if a character is whitespace.
@@ -1004,6 +1108,8 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
   Source: [SDL_stdinc.h:2291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2291) · [SDL_stdinc.h:2311](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2311)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_139e67dc32d16993).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_isspace](https://wiki.libsdl.org/SDL3/SDL_isspace) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`text\isupper`](../../docs/core_catalog/bindings/text.lm2#L8527)
 
@@ -1023,6 +1129,8 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9b75543ca3c56666).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_isupper](https://wiki.libsdl.org/SDL3/SDL_isupper) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`text\isxdigit`](../../docs/core_catalog/bindings/text.lm2#L8534)
 
   Report if a character is a hexadecimal digit.
@@ -1040,6 +1148,8 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
   Source: [SDL_stdinc.h:2258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2258) · [SDL_stdinc.h:2271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2271)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b0462f057799f0c6).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_isxdigit](https://wiki.libsdl.org/SDL3/SDL_isxdigit) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`text\strcasestr`](../../docs/core_catalog/bindings/text.lm2#L8342)
 
@@ -1060,6 +1170,8 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e3d2b4d83ffb1f3c).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_strcasestr](https://wiki.libsdl.org/SDL3/SDL_strcasestr) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`text\tolower`](../../docs/core_catalog/bindings/text.lm2#L8541)
 
   Convert low-ASCII English letters to lowercase.
@@ -1077,6 +1189,8 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
   Source: [SDL_stdinc.h:2401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2401) · [SDL_stdinc.h:2417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2417)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fac8fd49f6cb5dbe).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_tolower](https://wiki.libsdl.org/SDL3/SDL_tolower) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`text\toupper`](../../docs/core_catalog/bindings/text.lm2#L8548)
 
@@ -1096,6 +1210,8 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_46fb09b6926885c5).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_toupper](https://wiki.libsdl.org/SDL3/SDL_toupper) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`text\collapse_spaces`](../../docs/core_catalog/bindings/text.lm2#L962)
 
   Remove all whitespace from a string
@@ -1114,6 +1230,8 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ac42ff0a28855383).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`text\str_to_lower`](../../docs/core_catalog/bindings/text.lm2#L3795)
 
   ASCII only
@@ -1130,6 +1248,8 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_ae75548ca9d4ef6b).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_str_to_lower](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1363)
+
 - [`text\str_to_upper`](../../docs/core_catalog/bindings/text.lm2#L3800)
 
   **Call shape [`gb_str_to_upper`](../../docs/core_catalog/bindings/text.lm2#L3800):**
@@ -1143,6 +1263,8 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
   Source: [gb.h:1364](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1364)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_2aa812a11733b99e).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_str_to_upper](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1364)
 
 - [`text\string_available_space`](../../docs/core_catalog/bindings/text.lm2#L3394)
 
@@ -1158,6 +1280,8 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_78e6105312da72fc).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_string_available_space](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1531)
+
 - [`text\string_make_space_for`](../../docs/core_catalog/bindings/text.lm2#L3674)
 
   **Call shape [`gb_string_make_space_for`](../../docs/core_catalog/bindings/text.lm2#L3674):**
@@ -1171,6 +1295,8 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
   Source: [gb.h:1539](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1539)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_13fffaa52c3e8748).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_string_make_space_for](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1539)
 
 - [`text\lmx_ea_isalnum`](../../docs/core_catalog/bindings/text.lm2#L1446)
 
@@ -1186,6 +1312,8 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_e5bc4b24504078cb).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+
 - [`text\lmx_ea_isalpha`](../../docs/core_catalog/bindings/text.lm2#L1451)
 
   **Call shape [`lmx_ea_isalpha`](../../docs/core_catalog/bindings/text.lm2#L1451):**
@@ -1199,6 +1327,8 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
   Source: [lmx_ea_libc.h:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L19)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_3b4535afa504ce1c).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 - [`text\lmx_ea_isascii`](../../docs/core_catalog/bindings/text.lm2#L1456)
 
@@ -1214,6 +1344,8 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_cd2e82028847f303).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+
 - [`text\lmx_ea_isblank`](../../docs/core_catalog/bindings/text.lm2#L1461)
 
   **Call shape [`lmx_ea_isblank`](../../docs/core_catalog/bindings/text.lm2#L1461):**
@@ -1227,6 +1359,8 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
   Source: [lmx_ea_libc.h:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L21)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_387a25d37a5c0768).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 - [`text\lmx_ea_iscntrl`](../../docs/core_catalog/bindings/text.lm2#L1466)
 
@@ -1242,6 +1376,8 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_68c5efc446c2355c).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+
 - [`text\lmx_ea_isdigit`](../../docs/core_catalog/bindings/text.lm2#L1471)
 
   **Call shape [`lmx_ea_isdigit`](../../docs/core_catalog/bindings/text.lm2#L1471):**
@@ -1255,6 +1391,8 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
   Source: [lmx_ea_libc.h:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L23)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_9a2aed75c5c48fc4).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 - [`text\lmx_ea_isgraph`](../../docs/core_catalog/bindings/text.lm2#L1476)
 
@@ -1270,6 +1408,8 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_88d2a49b6601dc3d).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+
 - [`text\lmx_ea_islower`](../../docs/core_catalog/bindings/text.lm2#L1481)
 
   **Call shape [`lmx_ea_islower`](../../docs/core_catalog/bindings/text.lm2#L1481):**
@@ -1283,6 +1423,8 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
   Source: [lmx_ea_libc.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L25)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_dae5ed49158f2718).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 - [`text\lmx_ea_isprint`](../../docs/core_catalog/bindings/text.lm2#L1486)
 
@@ -1298,6 +1440,8 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_444249b92f83877b).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+
 - [`text\lmx_ea_ispunct`](../../docs/core_catalog/bindings/text.lm2#L1491)
 
   **Call shape [`lmx_ea_ispunct`](../../docs/core_catalog/bindings/text.lm2#L1491):**
@@ -1311,6 +1455,8 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
   Source: [lmx_ea_libc.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L27)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_4837bc69ae28d6db).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 - [`text\lmx_ea_isspace`](../../docs/core_catalog/bindings/text.lm2#L1496)
 
@@ -1326,6 +1472,8 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_70b7e7aaec43040c).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+
 - [`text\lmx_ea_isupper`](../../docs/core_catalog/bindings/text.lm2#L1501)
 
   **Call shape [`lmx_ea_isupper`](../../docs/core_catalog/bindings/text.lm2#L1501):**
@@ -1339,6 +1487,8 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
   Source: [lmx_ea_libc.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L29)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_c06fee2119988cf1).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 - [`text\lmx_ea_isxdigit`](../../docs/core_catalog/bindings/text.lm2#L1506)
 
@@ -1354,6 +1504,8 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_a0ad1e46f99deb5a).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+
 - [`text\lmx_ea_toascii`](../../docs/core_catalog/bindings/text.lm2#L1511)
 
   **Call shape [`lmx_ea_toascii`](../../docs/core_catalog/bindings/text.lm2#L1511):**
@@ -1367,6 +1519,8 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
   Source: [lmx_ea_libc.h:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L31)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_83bf3228014ee731).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 - [`text\lmx_ea_tolower`](../../docs/core_catalog/bindings/text.lm2#L1516)
 
@@ -1382,6 +1536,8 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_5ade8e04ec5676be).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+
 - [`text\lmx_ea_toupper`](../../docs/core_catalog/bindings/text.lm2#L1521)
 
   **Call shape [`lmx_ea_toupper`](../../docs/core_catalog/bindings/text.lm2#L1521):**
@@ -1395,6 +1551,8 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
   Source: [lmx_ea_libc.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L33)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_d2556c868cc855f7).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 - [`text\lwc_string_caseless_hash_value`](../../docs/core_catalog/bindings/text.lm2#L3971)
 
@@ -1415,6 +1573,8 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libwapcaplet.md#method-capi_7995c4ac604c4f7b).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String interning](https://en.wikipedia.org/wiki/String_interning) · [Repository: libwapcaplet: lwc_string_caseless_hash_value](https://github.com/netsurf-browser/libwapcaplet/blob/74e49210e9c56381c1e60aea309dc80074a54ede/include/libwapcaplet/libwapcaplet.h#L308)
+
 - [`text\lwc_string_tolower`](../../docs/core_catalog/bindings/text.lm2#L4001)
 
   Optain a lowercased lwc_string from given lwc_string.
@@ -1433,6 +1593,8 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
   Source: [libwapcaplet.h:109](https://github.com/netsurf-browser/libwapcaplet/blob/74e49210e9c56381c1e60aea309dc80074a54ede/include/libwapcaplet/libwapcaplet.h#L109) · [libwapcaplet.h:117](https://github.com/netsurf-browser/libwapcaplet/blob/74e49210e9c56381c1e60aea309dc80074a54ede/include/libwapcaplet/libwapcaplet.h#L117)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libwapcaplet.md#method-capi_f0ca87d2c53bdd5c).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String interning](https://en.wikipedia.org/wiki/String_interning) · [Repository: libwapcaplet: lwc_string_tolower](https://github.com/netsurf-browser/libwapcaplet/blob/74e49210e9c56381c1e60aea309dc80074a54ede/include/libwapcaplet/libwapcaplet.h#L117)
 
 <a id="purpose-comparison"></a>
 ## Comparison and search
@@ -1465,6 +1627,8 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4c5412a4a933e780).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_strcasecmp](https://wiki.libsdl.org/SDL3/SDL_strcasecmp) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`text\strchr`](../../docs/core_catalog/bindings/text.lm2#L8618)
 
   Search a string for the first instance of a specific byte.
@@ -1483,6 +1647,8 @@ Comparison determines string order; search locates a character or substring. Len
   Source: [SDL_stdinc.h:3254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3254) · [SDL_stdinc.h:3272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3272)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ae8d062bc7667be0).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_strchr](https://wiki.libsdl.org/SDL3/SDL_strchr) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`text\sdl\strcmp`](../../docs/core_catalog/bindings/text.lm2#L8384)
 
@@ -1504,6 +1670,8 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bbd3656442acc778).
 
+  **Further reading:** [DevDocs: strcmp (related C operation)](https://devdocs.io/c/string/byte/strcmp) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_strcmp](https://wiki.libsdl.org/SDL3/SDL_strcmp) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`text\strncasecmp`](../../docs/core_catalog/bindings/text.lm2#L8594)
 
   Compare two UTF-8 strings, case-insensitively, up to a number of bytes.
@@ -1523,6 +1691,8 @@ Comparison determines string order; search locates a character or substring. Len
   Source: [SDL_stdinc.h:3915](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3915) · [SDL_stdinc.h:3952](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3952)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_562063819a1d6e7e).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_strncasecmp](https://wiki.libsdl.org/SDL3/SDL_strncasecmp) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`text\sdl\strncmp`](../../docs/core_catalog/bindings/text.lm2#L8604)
 
@@ -1544,6 +1714,8 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e444bc77700641b0).
 
+  **Further reading:** [DevDocs: strncmp (related C operation)](https://devdocs.io/c/string/byte/strncmp) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_strncmp](https://wiki.libsdl.org/SDL3/SDL_strncmp) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`text\strrchr`](../../docs/core_catalog/bindings/text.lm2#L8626)
 
   Search a string for the last instance of a specific byte.
@@ -1562,6 +1734,8 @@ Comparison determines string order; search locates a character or substring. Len
   Source: [SDL_stdinc.h:3274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3274) · [SDL_stdinc.h:3291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3291)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_37898827164a8027).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_strrchr](https://wiki.libsdl.org/SDL3/SDL_strrchr) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`text\strstr`](../../docs/core_catalog/bindings/text.lm2#L8350)
 
@@ -1582,6 +1756,8 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_abe86cc98825c506).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_strstr](https://wiki.libsdl.org/SDL3/SDL_strstr) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`text\cstr_casecmp`](../../docs/core_catalog/bindings/text.lm2#L227)
 
   Perform a case-insensitive comparison of two strings `atr1` and `atr2`, treating upper and lower case values of the 26 standard C/POSIX alphabetic characters as equivalent. Extended latin characters outside of this set are treated as unique octets, irrespective of the current locale.
@@ -1597,6 +1773,8 @@ Comparison determines string order; search locates a character or substring. Len
   Source: [apr_cstr.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L149) · [apr_cstr.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L161)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_44941b95dfee448e).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`text\cstr_casecmpn`](../../docs/core_catalog/bindings/text.lm2#L300)
 
@@ -1614,6 +1792,8 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_25c75f872f774a49).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`text\cstr_match_glob_list`](../../docs/core_catalog/bindings/text.lm2#L365)
 
   Return `TRUE` iff `str` matches any of the elements of `list`, a list of zero or more glob patterns.
@@ -1629,6 +1809,8 @@ Comparison determines string order; search locates a character or substring. Len
   Source: [apr_cstr.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L99) · [apr_cstr.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L104)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_62136220c38a4d21).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`text\cstr_match_list`](../../docs/core_catalog/bindings/text.lm2#L372)
 
@@ -1646,6 +1828,8 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_a7de0f68b5cca661).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`text\fnmatch`](../../docs/core_catalog/bindings/text.lm2#L318)
 
   Try to match the string to the given pattern, return APR_SUCCESS if match, else return APR_FNM_NOMATCH. Note that there is no such thing as an illegal pattern.
@@ -1661,6 +1845,8 @@ Comparison determines string order; search locates a character or substring. Len
   Source: [apr_fnmatch.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_fnmatch.h#L65) · [apr_fnmatch.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_fnmatch.h#L120)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_c503ed2843a35086).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`text\fnmatch_test`](../../docs/core_catalog/bindings/text.lm2#L213)
 
@@ -1680,6 +1866,8 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_02268407ea42fabc).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`text\match_glob`](../../docs/core_catalog/bindings/text.lm2#L391)
 
   Find all files that match a specified pattern in a directory. The returned array may be empty even if APR_SUCCESS was returned.
@@ -1698,6 +1886,8 @@ Comparison determines string order; search locates a character or substring. Len
   Source: [apr_fnmatch.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_fnmatch.h#L130) · [apr_fnmatch.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_fnmatch.h#L143)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_1b1e1cff6f6941f6).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`text\strnatcasecmp`](../../docs/core_catalog/bindings/text.lm2#L160)
 
@@ -1719,6 +1909,8 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_632ed7047bb42203).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`text\strnatcmp`](../../docs/core_catalog/bindings/text.lm2#L169)
 
   Do a natural order comparison of two strings.
@@ -1739,6 +1931,8 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_f4e856cdebc56894).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`text\strcmp`](../../docs/core_catalog/bindings/text.lm2#L3254)
 
   **Call shape [`gb_strcmp`](../../docs/core_catalog/bindings/text.lm2#L3254):**
@@ -1752,6 +1946,8 @@ Comparison determines string order; search locates a character or substring. Len
   Source: [gb.h:1368](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1368)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_1d5586ee8f9f0df3).
+
+  **Further reading:** [DevDocs: strcmp (related C operation)](https://devdocs.io/c/string/byte/strcmp) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_strcmp](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1368)
 
 - [`text\string_are_equal`](../../docs/core_catalog/bindings/text.lm2#L3380)
 
@@ -1767,6 +1963,8 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_8697b21451608327).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_string_are_equal](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1541)
+
 - [`text\strncmp`](../../docs/core_catalog/bindings/text.lm2#L3448)
 
   **Call shape [`gb_strncmp`](../../docs/core_catalog/bindings/text.lm2#L3448):**
@@ -1780,6 +1978,8 @@ Comparison determines string order; search locates a character or substring. Len
   Source: [gb.h:1369](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1369)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_608a47ff2673f4f5).
+
+  **Further reading:** [DevDocs: strncmp (related C operation)](https://devdocs.io/c/string/byte/strncmp) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_strncmp](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1369)
 
 - [`text\lmx_ea_strchr`](../../docs/core_catalog/bindings/text.lm2#L1560)
 
@@ -1795,6 +1995,8 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_3a6fd19398f31ffe).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+
 - [`text\lmx_ea_strchrnul`](../../docs/core_catalog/bindings/text.lm2#L1566)
 
   **Call shape [`lmx_ea_strchrnul`](../../docs/core_catalog/bindings/text.lm2#L1566):**
@@ -1808,6 +2010,8 @@ Comparison determines string order; search locates a character or substring. Len
   Source: [lmx_ea_libc.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L47)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_0d5d07337858b7a6).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 - [`text\lmx_ea_strcmp`](../../docs/core_catalog/bindings/text.lm2#L1368)
 
@@ -1823,6 +2027,8 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_f16b3223a7de23a8).
 
+  **Further reading:** [DevDocs: strcmp (related C operation)](https://devdocs.io/c/string/byte/strcmp) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+
 - [`text\lmx_ea_strcspn`](../../docs/core_catalog/bindings/text.lm2#L1418)
 
   **Call shape [`lmx_ea_strcspn`](../../docs/core_catalog/bindings/text.lm2#L1418):**
@@ -1836,6 +2042,8 @@ Comparison determines string order; search locates a character or substring. Len
   Source: [lmx_ea_libc.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L52)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_4b4594aaf822e48b).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 - [`text\lmx_ea_strncmp`](../../docs/core_catalog/bindings/text.lm2#L1535)
 
@@ -1851,6 +2059,8 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_893acb003324ce93).
 
+  **Further reading:** [DevDocs: strncmp (related C operation)](https://devdocs.io/c/string/byte/strncmp) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+
 - [`text\lmx_ea_strrchr`](../../docs/core_catalog/bindings/text.lm2#L1572)
 
   **Call shape [`lmx_ea_strrchr`](../../docs/core_catalog/bindings/text.lm2#L1572):**
@@ -1864,6 +2074,8 @@ Comparison determines string order; search locates a character or substring. Len
   Source: [lmx_ea_libc.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L48)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_fe23867f572ba5f5).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 - [`text\lmx_ea_strspn`](../../docs/core_catalog/bindings/text.lm2#L1396)
 
@@ -1879,6 +2091,8 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_4727878fa1459595).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+
 - [`text\lmx_ea_strstr`](../../docs/core_catalog/bindings/text.lm2#L1407)
 
   **Call shape [`lmx_ea_strstr`](../../docs/core_catalog/bindings/text.lm2#L1407):**
@@ -1892,6 +2106,8 @@ Comparison determines string order; search locates a character or substring. Len
   Source: [lmx_ea_libc.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L49)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_aed8f20708db2b49).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 - [`text\lwc_string_caseless_isequal`](../../docs/core_catalog/bindings/text.lm2#L3987)
 
@@ -1912,6 +2128,8 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libwapcaplet.md#method-capi_f546403665630b2b).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String interning](https://en.wikipedia.org/wiki/String_interning) · [Repository: libwapcaplet: lwc_string_caseless_isequal](https://github.com/netsurf-browser/libwapcaplet/blob/74e49210e9c56381c1e60aea309dc80074a54ede/include/libwapcaplet/libwapcaplet.h#L243)
+
 - [`text\re_compile`](../../docs/core_catalog/bindings/text.lm2#L9574)
 
   Compile regex string pattern to a regex_t-array.
@@ -1927,6 +2145,8 @@ Comparison determines string order; search locates a character or substring. Len
   Source: [re.h:49](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.h#L49) · [re.h:50](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.h#L50)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_tiny_regex_c.md#method-capi_857e86208a906625).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Regular expression](https://en.wikipedia.org/wiki/Regular_expression) · [Repository: tiny_regex_c: re_compile](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.h#L50)
 
 - [`text\re_match`](../../docs/core_catalog/bindings/text.lm2#L9589)
 
@@ -1944,6 +2164,8 @@ Comparison determines string order; search locates a character or substring. Len
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_tiny_regex_c.md#method-capi_25f09bf8f4ed9160).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Regular expression](https://en.wikipedia.org/wiki/Regular_expression) · [Repository: tiny_regex_c: re_match](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.h#L58)
+
 - [`text\re_matchp`](../../docs/core_catalog/bindings/text.lm2#L9604)
 
   Find matches of the compiled pattern inside text.
@@ -1959,6 +2181,8 @@ Comparison determines string order; search locates a character or substring. Len
   Source: [re.h:53](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.h#L53) · [re.h:54](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.h#L54)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_tiny_regex_c.md#method-capi_c96d28a23380a292).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Regular expression](https://en.wikipedia.org/wiki/Regular_expression) · [Repository: tiny_regex_c: re_matchp](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.h#L54)
 
 <a id="example-capi_25f09bf8f4ed9160"></a>
 ### Call template: `text\re_match`
@@ -2031,6 +2255,8 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_61e0d5479bf73690).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_strdup](https://wiki.libsdl.org/SDL3/SDL_strdup) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`text\strlcat`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1d8465f49144ab5e)
 
   Concatenate strings.
@@ -2044,6 +2270,8 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1d8465f49144ab5e).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_strlcat](https://wiki.libsdl.org/SDL3/SDL_strlcat) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`text\sdl\strlcpy`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6bfecf8331e20cb2)
 
   Copy a string.
@@ -2056,6 +2284,8 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
   Source: [SDL_stdinc.h:3063](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3063) · [SDL_stdinc.h:3090](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3090)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6bfecf8331e20cb2).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_strlcpy](https://wiki.libsdl.org/SDL3/SDL_strlcpy) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`text\strndup`](../../docs/core_catalog/bindings/text.lm2#L8740)
 
@@ -2075,6 +2305,8 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bb4b97f2346d72da).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_strndup](https://wiki.libsdl.org/SDL3/SDL_strndup) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`text\cpystrn`](../../docs/core_catalog/bindings/text.lm2#L980)
 
   Copy up to dst_size characters from src to dst; does not copy past a NUL terminator in src, but always terminates dst with a NUL regardless.
@@ -2093,6 +2325,8 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_19c1783d5f276695).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`text\cstr_split_append`](../../docs/core_catalog/bindings/text.lm2#L480)
 
   Like apr_cstr_split(), but append to existing `array` instead of creating a new one. Allocate the copied substrings in `pool` (i.e., caller decides whether or not to pass `array`->pool as `pool`).
@@ -2108,6 +2342,8 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
   Source: [apr_cstr.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L86) · [apr_cstr.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L92)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_fb196e7cfc44af2c).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`text\pmemdup`](../../docs/core_catalog/bindings/text.lm2#L813)
 
@@ -2127,6 +2363,8 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_f54519932b76938a).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`text\pstrcat`](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_57214cabfddf0ade)
 
   Concatenate multiple strings, allocating memory out a pool ... The strings to concatenate. The final string must be NULL
@@ -2138,6 +2376,8 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
   Source: [apr_strings.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L141) · [apr_strings.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L147)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_57214cabfddf0ade).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`text\pstrcatv`](../../docs/core_catalog/bindings/text.lm2#L896)
 
@@ -2157,6 +2397,8 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_5d4ac8c23534e143).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`text\pstrdup`](../../docs/core_catalog/bindings/text.lm2#L658)
 
   duplicate a string into memory allocated out of a pool
@@ -2174,6 +2416,8 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
   Source: [apr_strings.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L89) · [apr_strings.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L95)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_10bbc57a0873c1a0).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`text\pstrmemdup`](../../docs/core_catalog/bindings/text.lm2#L676)
 
@@ -2193,6 +2437,8 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_70c18b1ef91f5938).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`text\pstrndup`](../../docs/core_catalog/bindings/text.lm2#L687)
 
   Duplicate at most n characters of a string into memory allocated out of a pool; the new string will be NUL-terminated The amount of memory allocated from the pool is the length of the returned string including the NUL terminator
@@ -2211,6 +2457,8 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_3fc2951dc009fa86).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`text\str_concat`](../../docs/core_catalog/bindings/text.lm2#L3746)
 
   **Call shape [`gb_str_concat`](../../docs/core_catalog/bindings/text.lm2#L3746):**
@@ -2224,6 +2472,8 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
   Source: [gb.h:1384](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1384)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_767bad30d6031f5e).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_str_concat](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1384)
 
 - [`text\strcpy`](../../docs/core_catalog/bindings/text.lm2#L3686)
 
@@ -2239,6 +2489,8 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_a552847d2b016ece).
 
+  **Further reading:** [DevDocs: strcpy (related C operation)](https://devdocs.io/c/string/byte/strcpy) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_strcpy](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1370)
+
 - [`text\string_allocation_size`](../../docs/core_catalog/bindings/text.lm2#L3389)
 
   **Call shape [`gb_string_allocation_size`](../../docs/core_catalog/bindings/text.lm2#L3389):**
@@ -2252,6 +2504,8 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
   Source: [gb.h:1540](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1540)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_7ee94d32bf1689aa).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_string_allocation_size](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1540)
 
 - [`text\string_append`](../../docs/core_catalog/bindings/text.lm2#L3662)
 
@@ -2267,6 +2521,8 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_7e4aad9d53d1a70b).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_string_append](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1533)
+
 - [`text\string_append_fmt`](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_65b4a0d41341f720)
 
   **Call form `gb_string_append_fmt`:** variadic arguments require a finite typed specialization
@@ -2274,6 +2530,8 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
   Source: [gb.h:1537](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1537)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_65b4a0d41341f720).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_string_append_fmt](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1537)
 
 - [`text\string_append_length`](../../docs/core_catalog/bindings/text.lm2#L3650)
 
@@ -2289,6 +2547,8 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_606c6d997b2cd81f).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_string_append_length](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1534)
+
 - [`text\string_appendc`](../../docs/core_catalog/bindings/text.lm2#L3636)
 
   **Call shape [`gb_string_appendc`](../../docs/core_catalog/bindings/text.lm2#L3636):**
@@ -2302,6 +2562,8 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
   Source: [gb.h:1535](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1535)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_1a8916caeac40b05).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_string_appendc](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1535)
 
 - [`text\string_duplicate`](../../docs/core_catalog/bindings/text.lm2#L3578)
 
@@ -2317,6 +2579,8 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_f0ec5dc28dff3e1d).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_string_duplicate](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1528)
+
 - [`text\string_trim`](../../docs/core_catalog/bindings/text.lm2#L3625)
 
   **Call shape [`gb_string_trim`](../../docs/core_catalog/bindings/text.lm2#L3625):**
@@ -2330,6 +2594,8 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
   Source: [gb.h:1542](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1542)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_12c22550d462ce20).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_string_trim](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1542)
 
 - [`text\string_trim_space`](../../docs/core_catalog/bindings/text.lm2#L3345)
 
@@ -2345,6 +2611,8 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_40565e9e92a13e7c).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_string_trim_space](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1543)
+
 - [`text\strlcpy`](../../docs/core_catalog/bindings/text.lm2#L3727)
 
   **Call shape [`gb_strlcpy`](../../docs/core_catalog/bindings/text.lm2#L3727):**
@@ -2358,6 +2626,8 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
   Source: [gb.h:1372](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1372)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_0d1429514e532727).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_strlcpy](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1372)
 
 - [`text\strncpy`](../../docs/core_catalog/bindings/text.lm2#L3714)
 
@@ -2373,6 +2643,8 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_6a7064eff66fc27a).
 
+  **Further reading:** [DevDocs: strncpy (related C operation)](https://devdocs.io/c/string/byte/strncpy) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_strncpy](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1371)
+
 - [`text\lmx_ea_strdup`](../../docs/core_catalog/bindings/text.lm2#L1427)
 
   **Call shape [`lmx_ea_strdup`](../../docs/core_catalog/bindings/text.lm2#L1427):**
@@ -2387,6 +2659,8 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_4c096699a7ad0c90).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+
 - [`text\lmx_ea_strndup`](../../docs/core_catalog/bindings/text.lm2#L1622)
 
   **Call shape [`lmx_ea_strndup`](../../docs/core_catalog/bindings/text.lm2#L1622):**
@@ -2400,6 +2674,8 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
   Source: [lmx_ea_libc.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L57)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_af70e9b7496fadeb).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 - [`text\lwc_intern_substring`](../../docs/core_catalog/bindings/text.lm2#L4019)
 
@@ -2419,6 +2695,8 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
   Source: [libwapcaplet.h:93](https://github.com/netsurf-browser/libwapcaplet/blob/74e49210e9c56381c1e60aea309dc80074a54ede/include/libwapcaplet/libwapcaplet.h#L93) · [libwapcaplet.h:105](https://github.com/netsurf-browser/libwapcaplet/blob/74e49210e9c56381c1e60aea309dc80074a54ede/include/libwapcaplet/libwapcaplet.h#L105)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libwapcaplet.md#method-capi_6572edc5705ca087).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String interning](https://en.wikipedia.org/wiki/String_interning) · [Repository: libwapcaplet: lwc_intern_substring](https://github.com/netsurf-browser/libwapcaplet/blob/74e49210e9c56381c1e60aea309dc80074a54ede/include/libwapcaplet/libwapcaplet.h#L105)
 
 <a id="purpose-tokenization"></a>
 ## Splitting and parsing
@@ -2447,6 +2725,8 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_da04f6f860128155).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`text\cstr_tokenize`](../../docs/core_catalog/bindings/text.lm2#L406)
 
   Get the next token from `*str` interpreting any char from `sep` as a token separator. Separators at the beginning of `str` will be skipped. Returns a pointer to the beginning of the first token in `*str` or NULL if no token is left. Modifies `str` such that the next call will return the next token.
@@ -2462,6 +2742,8 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   Source: [apr_cstr.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L114) · [apr_cstr.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L125)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_a61220feb4e1dbd6).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`text\escape_echo`](../../docs/core_catalog/bindings/text.lm2#L1049)
 
@@ -2482,6 +2764,8 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_c75ccc117ee11c48).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`text\escape_entity`](../../docs/core_catalog/bindings/text.lm2#L1069)
 
   Apply entity encoding to a string. Characters are replaced as follows: '<' becomes '\<', '>' becomes '\>', '&' becomes '\&', the double quote becomes '\"" and the single quote becomes '\''.
@@ -2501,6 +2785,8 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_f75cd60bbac14859).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`text\escape_hex`](../../docs/core_catalog/bindings/text.lm2#L1165)
 
   Convert binary data to a hex encoding.
@@ -2519,6 +2805,8 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_9feb97c3afad6cd3).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`text\escape_ldap`](../../docs/core_catalog/bindings/text.lm2#L1185)
 
   Apply LDAP escaping to binary data. Characters from RFC4514 and RFC4515 are escaped with their hex equivalents.
@@ -2536,6 +2824,8 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   Source: [apr_escape.h:397](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L397) · [apr_escape.h:408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L408)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ce0dbe7f794cfc9d).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`text\escape_path`](../../docs/core_catalog/bindings/text.lm2#L1028)
 
@@ -2556,6 +2846,8 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_1776000e12102593).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`text\escape_path_segment`](../../docs/core_catalog/bindings/text.lm2#L1087)
 
   Escape a path segment, as defined in RFC1808.
@@ -2574,6 +2866,8 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   Source: [apr_escape.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L144) · [apr_escape.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L154)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_72e952d197f1cf64).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`text\escape_shell`](../../docs/core_catalog/bindings/text.lm2#L1097)
 
@@ -2594,6 +2888,8 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_0460221c9d7632a6).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`text\escape_urlencoded`](../../docs/core_catalog/bindings/text.lm2#L1107)
 
   Urlencode a string, as defined in http://www.w3.org/TR/html401/interact/forms.html#h-17.13.4.1.
@@ -2612,6 +2908,8 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   Source: [apr_escape.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L211) · [apr_escape.h:222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L222)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_bab85f5ed6b14f12).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`text\getopt`](../../docs/core_catalog/bindings/text.lm2#L501)
 
@@ -2636,6 +2934,8 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_cb3298ea05feb940).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`text\getopt_init`](../../docs/core_catalog/bindings/text.lm2#L1217)
 
   Initialize the arguments for parsing by apr_getopt(). Arguments 3 and 4 are most commonly argc and argv from main(argc, argv) The (*os)->errfn is initialized to fprintf(stderr... but may be overridden.
@@ -2651,6 +2951,8 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   Source: [apr_getopt.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_getopt.h#L94) · [apr_getopt.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_getopt.h#L103)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2d9d7b53a30c3592).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`text\getopt_long`](../../docs/core_catalog/bindings/text.lm2#L528)
 
@@ -2681,6 +2983,8 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_0c1366c721fc4af2).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`text\password_get`](../../docs/core_catalog/bindings/text.lm2#L352)
 
   Display a prompt and read in the password from stdin. If the password entered must be truncated to fit in the provided buffer, APR_ENAMETOOLONG will be returned. Note that the bufsize paramater is passed by reference for no reason; its value will never be modified by the apr_password_get() function.
@@ -2696,6 +3000,8 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   Source: [apr_lib.h:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_lib.h#L178) · [apr_lib.h:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_lib.h#L189)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_08b2fd8c4cf62db8).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`text\pescape_echo`](../../docs/core_catalog/bindings/text.lm2#L744)
 
@@ -2716,6 +3022,8 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_439c88530ec57253).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`text\pescape_entity`](../../docs/core_catalog/bindings/text.lm2#L762)
 
   Apply entity encoding to a string, returning the result from a pool. Characters are replaced as follows: '<' becomes '\<', '>' becomes '\>', '&' becomes '\&', the double quote becomes '\"" and the single quote becomes '\''.
@@ -2734,6 +3042,8 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   Source: [apr_escape.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L256) · [apr_escape.h:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L267)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ef04623a076492de).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`text\pescape_hex`](../../docs/core_catalog/bindings/text.lm2#L831)
 
@@ -2754,6 +3064,8 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_8026b71bc847ee57).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`text\pescape_ldap`](../../docs/core_catalog/bindings/text.lm2#L850)
 
   Apply LDAP escaping to binary data, and return the results from a pool. Characters from RFC4514 and RFC4515 are escaped with their hex equivalents.
@@ -2772,6 +3084,8 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   Source: [apr_escape.h:411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L411) · [apr_escape.h:423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L423)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_98649d336583e089).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`text\pescape_path`](../../docs/core_catalog/bindings/text.lm2#L726)
 
@@ -2792,6 +3106,8 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_67f6e595732efb9f).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`text\pescape_path_segment`](../../docs/core_catalog/bindings/text.lm2#L614)
 
   Escape a path segment, as defined in RFC1808, returning the result from a pool.
@@ -2810,6 +3126,8 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   Source: [apr_escape.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L157) · [apr_escape.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L165)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_5ec4c2fc29c4905b).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`text\pescape_shell`](../../docs/core_catalog/bindings/text.lm2#L623)
 
@@ -2830,6 +3148,8 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_e3f5be933867d5a9).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`text\pescape_urlencoded`](../../docs/core_catalog/bindings/text.lm2#L633)
 
   Urlencode a string, as defined in http://www.w3.org/TR/html401/interact/forms.html#h-17.13.4.1, returning the result from a pool.
@@ -2848,6 +3168,8 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   Source: [apr_escape.h:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L225) · [apr_escape.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L234)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2f4f6874bb5ca484).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`text\punescape_entity`](../../docs/core_catalog/bindings/text.lm2#L645)
 
@@ -2868,6 +3190,8 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_dfd8f651bff7f9bf).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`text\punescape_hex`](../../docs/core_catalog/bindings/text.lm2#L781)
 
   Convert hex encoding to binary data, and return the results from a pool. If the colon character appears between pairs of hex digits, it will be ignored.
@@ -2886,6 +3210,8 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   Source: [apr_escape.h:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L383) · [apr_escape.h:394](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L394)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4b6935b0cc14a460).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`text\punescape_url`](../../docs/core_catalog/bindings/text.lm2#L709)
 
@@ -2908,6 +3234,8 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_8911c3512dc69be3).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`text\tokenize_to_argv`](../../docs/core_catalog/bindings/text.lm2#L441)
 
   Convert the arguments to a program from one string to an array of strings terminated by a NULL pointer
@@ -2923,6 +3251,8 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   Source: [apr_strings.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L219) · [apr_strings.h:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L226)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_3ee8a3f6ef50feaa).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`text\unescape_entity`](../../docs/core_catalog/bindings/text.lm2#L1127)
 
@@ -2943,6 +3273,8 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_a15ab67580cd2856).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`text\unescape_hex`](../../docs/core_catalog/bindings/text.lm2#L461)
 
   Convert hex encoded string to binary data.
@@ -2961,6 +3293,8 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   Source: [apr_escape.h:370](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L370) · [apr_escape.h:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L380)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_322dab08ab10f540).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`text\unescape_url`](../../docs/core_catalog/bindings/text.lm2#L1005)
 
@@ -2981,6 +3315,8 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   Source: [apr_escape.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L103) · [apr_escape.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L120)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_9a334432cc364e84).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 <a id="purpose-format"></a>
 ## Formatting and numeric conversion
@@ -3013,6 +3349,8 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0777016e825c90a8).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_atof](https://wiki.libsdl.org/SDL3/SDL_atof) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`text\atoi`](../../docs/core_catalog/bindings/text.lm2#L8423)
 
   Parse an `int` from a string.
@@ -3031,6 +3369,8 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7407eab5e5593636).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_atoi](https://wiki.libsdl.org/SDL3/SDL_atoi) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`text\sscanf`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6f03b9f72039052f)
 
   This works exactly like sscanf() but doesn't require access to a C runtime.
@@ -3042,6 +3382,8 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
   Source: [SDL_stdinc.h:4092](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4092) · [SDL_stdinc.h:4107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4107)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6f03b9f72039052f).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_sscanf](https://wiki.libsdl.org/SDL3/SDL_sscanf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`text\strtod`](../../docs/core_catalog/bindings/text.lm2#L8657)
 
@@ -3061,6 +3403,8 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_afbb07ff70dd9296).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_strtod](https://wiki.libsdl.org/SDL3/SDL_strtod) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`text\strtok_r`](../../docs/core_catalog/bindings/text.lm2#L8817)
 
   This works exactly like strtok_r() but doesn't require access to a C runtime.
@@ -3078,6 +3422,8 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
   Source: [SDL_stdinc.h:3364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3364) · [SDL_stdinc.h:3391](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3391)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dbc7a0273498042f).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_strtok_r](https://wiki.libsdl.org/SDL3/SDL_strtok_r) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`text\strtol`](../../docs/core_catalog/bindings/text.lm2#L8675)
 
@@ -3097,6 +3443,8 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8a73dd07805b93c9).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_strtol](https://wiki.libsdl.org/SDL3/SDL_strtol) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`text\strtoll`](../../docs/core_catalog/bindings/text.lm2#L8692)
 
   Parse a `long long` from a string.
@@ -3115,6 +3463,8 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c20edce08038cb6b).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_strtoll](https://wiki.libsdl.org/SDL3/SDL_strtoll) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`text\strtoul`](../../docs/core_catalog/bindings/text.lm2#L8709)
 
   Parse an `unsigned long` from a string.
@@ -3132,6 +3482,8 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
   Source: [SDL_stdinc.h:3704](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3704) · [SDL_stdinc.h:3735](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3735)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_302ef9ea76893ffa).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_strtoul](https://wiki.libsdl.org/SDL3/SDL_strtoul) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`text\strtoull`](../../docs/core_catalog/bindings/text.lm2#L8726)
 
@@ -3152,6 +3504,8 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5bfa45d3c0e5a30c).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_strtoull](https://wiki.libsdl.org/SDL3/SDL_strtoull) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`text\vsscanf`](../../docs/core_catalog/bindings/text.lm2#L8642)
 
   This works exactly like vsscanf() but doesn't require access to a C runtime.
@@ -3169,6 +3523,8 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
   Source: [SDL_string.c:1442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/stdlib/SDL_string.c#L1442) · [SDL_stdinc.h:4109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4109)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d7b793038ed1152f).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_vsscanf](https://wiki.libsdl.org/SDL3/SDL_vsscanf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`text\atoi64`](../../docs/core_catalog/bindings/text.lm2#L180)
 
@@ -3189,6 +3545,8 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_1816d53010ddb39e).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`text\cstr_atoi`](../../docs/core_catalog/bindings/text.lm2#L1199)
 
   Parse the C string `str` into a 32 bit number, and return it in `*n.` Assume that the number is represented in base 10. Raise an error if conversion fails (e.g. due to overflow).
@@ -3204,6 +3562,8 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
   Source: [apr_cstr.h:214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L214) · [apr_cstr.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L223)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_34cd3dcb19149a75).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`text\cstr_atoi64`](../../docs/core_catalog/bindings/text.lm2#L542)
 
@@ -3221,6 +3581,8 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_cfe5c5a79504024b).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`text\cstr_strtoi64`](../../docs/core_catalog/bindings/text.lm2#L563)
 
   Parse the C string `str` into a 64 bit number, and return it in `*n.` Assume that the number is represented in base `base.` Raise an error if conversion fails (e.g. due to overflow), or if the converted number is smaller than `minval` or larger than `maxval.`
@@ -3236,6 +3598,8 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
   Source: [apr_cstr.h:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L179) · [apr_cstr.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L198)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_67a569395887c8c2).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`text\cstr_strtoui64`](../../docs/core_catalog/bindings/text.lm2#L931)
 
@@ -3253,6 +3617,8 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_edd19154dbe31d33).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`text\strtoff`](../../docs/core_catalog/bindings/text.lm2#L585)
 
   Convert a numeric string into an apr_off_t numeric value. *end breaks type safety; where *buf is const, *end needs to be declared as const in APR 2.0
@@ -3268,6 +3634,8 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
   Source: [apr_strings.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L319) · [apr_strings.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L335)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_3dd159736f622e34).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`text\strtoi64`](../../docs/core_catalog/bindings/text.lm2#L426)
 
@@ -3288,6 +3656,8 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_512a8872340ea112).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`text\strtok`](../../docs/core_catalog/bindings/text.lm2#L1145)
 
   Split a string into separate null-terminated tokens. The tokens are delimited in the string by one or more characters from the sep argument.
@@ -3306,6 +3676,8 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_d47d5b4be968b85e).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`text\gb\strtok`](../../docs/core_catalog/bindings/text.lm2#L3700)
 
   **Call shape [`gb_strtok`](../../docs/core_catalog/bindings/text.lm2#L3700):**
@@ -3319,6 +3691,8 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
   Source: [gb.h:1376](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1376)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_03c141618fd14d3b).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_strtok](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1376)
 
 - [`text\lmx_ea_strtok`](../../docs/core_catalog/bindings/text.lm2#L1634)
 
@@ -3334,6 +3708,8 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_c386dfe19cc64895).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+
 - [`text\lmx_ea_strtok_r`](../../docs/core_catalog/bindings/text.lm2#L1648)
 
   **Call shape [`lmx_ea_strtok_r`](../../docs/core_catalog/bindings/text.lm2#L1648):**
@@ -3347,6 +3723,8 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
   Source: [lmx_ea_libc.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L55)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_c9c6d0a2e021197d).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 - [`text\lmx_ea_strtoll`](../../docs/core_catalog/bindings/text.lm2#L1586)
 
@@ -3362,6 +3740,8 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_200a47fe616baea8).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+
 - [`text\lmx_ea_strtoull`](../../docs/core_catalog/bindings/text.lm2#L1599)
 
   **Call shape [`lmx_ea_strtoull`](../../docs/core_catalog/bindings/text.lm2#L1599):**
@@ -3375,6 +3755,8 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
   Source: [lmx_ea_libc.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L73)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_6d1f6cefc50d5e7f).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 ### Shortest and precise decimal forms
 
@@ -3396,6 +3778,8 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_ryu.md#method-capi_11025e2f6345f24a).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Repository: ryu: d2exp](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L40)
+
 - [`text\d2exp_buffered`](../../docs/core_catalog/bindings/text.lm2#L8217)
 
   **Call shape [`d2exp_buffered`](../../docs/core_catalog/bindings/text.lm2#L8217):**
@@ -3409,6 +3793,8 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
   Source: [ryu.h:39](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L39)
 
   [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_ryu.md#method-capi_77ce8f061c5aaffe).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Repository: ryu: d2exp_buffered](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L39)
 
 - [`text\d2exp_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L8198)
 
@@ -3424,6 +3810,8 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_ryu.md#method-capi_cdbcbe22a8a84fae).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Repository: ryu: d2exp_buffered_n](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L38)
+
 - [`text\d2fixed`](../../docs/core_catalog/bindings/text.lm2#L8184)
 
   **Call shape [`d2fixed`](../../docs/core_catalog/bindings/text.lm2#L8184):**
@@ -3437,6 +3825,8 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
   Source: [ryu.h:36](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L36)
 
   [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_ryu.md#method-capi_b5fb26a82ffe72f5).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Repository: ryu: d2fixed](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L36)
 
 - [`text\d2fixed_buffered`](../../docs/core_catalog/bindings/text.lm2#L8224)
 
@@ -3452,6 +3842,8 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_ryu.md#method-capi_72fc51554d93895d).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Repository: ryu: d2fixed_buffered](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L35)
+
 - [`text\d2fixed_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L8205)
 
   **Call shape [`d2fixed_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L8205):**
@@ -3465,6 +3857,8 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
   Source: [ryu.h:34](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L34)
 
   [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_ryu.md#method-capi_186a896bcd88ac05).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Repository: ryu: d2fixed_buffered_n](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L34)
 
 - [`text\d2s`](../../docs/core_catalog/bindings/text.lm2#L8134)
 
@@ -3480,6 +3874,8 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_ryu.md#method-capi_fd0a3185c5797f11).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Repository: ryu: d2s](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L28)
+
 - [`text\d2s_buffered`](../../docs/core_catalog/bindings/text.lm2#L8166)
 
   **Call shape [`d2s_buffered`](../../docs/core_catalog/bindings/text.lm2#L8166):**
@@ -3493,6 +3889,8 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
   Source: [ryu.h:27](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L27)
 
   [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_ryu.md#method-capi_ff5cc0f5708b61df).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Repository: ryu: d2s_buffered](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L27)
 
 - [`text\d2s_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L8156)
 
@@ -3508,6 +3906,8 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_ryu.md#method-capi_03546f11cfae0158).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Repository: ryu: d2s_buffered_n](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L26)
+
 - [`text\f2s`](../../docs/core_catalog/bindings/text.lm2#L8144)
 
   **Call shape [`f2s`](../../docs/core_catalog/bindings/text.lm2#L8144):**
@@ -3521,6 +3921,8 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
   Source: [ryu.h:32](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L32)
 
   [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_ryu.md#method-capi_21c07d03e1e746aa).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Repository: ryu: f2s](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L32)
 
 - [`text\f2s_buffered`](../../docs/core_catalog/bindings/text.lm2#L8246)
 
@@ -3536,6 +3938,8 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_ryu.md#method-capi_8caf7ed9e43a3908).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Repository: ryu: f2s_buffered](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L31)
+
 - [`text\f2s_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L8236)
 
   **Call shape [`f2s_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L8236):**
@@ -3549,6 +3953,8 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
   Source: [ryu.h:30](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L30)
 
   [Full method reference](../../docs/core_catalog/bindings/help/core_helpers_ryu.md#method-capi_f03718d55ca214de).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Repository: ryu: f2s_buffered_n](https://github.com/ulfjack/ryu/blob/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f/ryu/ryu.h#L30)
 
 <a id="example-capi_03546f11cfae0158"></a>
 #### Call template: `text\d2s_buffered_n`
@@ -3607,6 +4013,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_49ce7cb7384a3cb7).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_asprintf](https://wiki.libsdl.org/SDL3/SDL_asprintf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`text\sdl\itoa`](../../docs/core_catalog/bindings/text.lm2#L8769)
 
   Convert an integer into a string.
@@ -3624,6 +4032,8 @@ Test execution status: `NOT_RUN`.
   Source: [SDL_stdinc.h:3454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3454) · [SDL_stdinc.h:3480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3480)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4f0bee43c199ca5f).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_itoa](https://wiki.libsdl.org/SDL3/SDL_itoa) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`text\lltoa`](../../docs/core_catalog/bindings/text.lm2#L8801)
 
@@ -3643,6 +4053,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_94acb0d997a0e048).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_lltoa](https://wiki.libsdl.org/SDL3/SDL_lltoa) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`text\sdl\ltoa`](../../docs/core_catalog/bindings/text.lm2#L8785)
 
   Convert a long integer into a string.
@@ -3661,6 +4073,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_87ab87e440bb8324).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_ltoa](https://wiki.libsdl.org/SDL3/SDL_ltoa) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`text\sdl\snprintf`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dbb01960bda9cd5d)
 
   This works exactly like snprintf() but doesn't require access to a C runtime.
@@ -3674,6 +4088,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dbb01960bda9cd5d).
 
+  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_snprintf](https://wiki.libsdl.org/SDL3/SDL_snprintf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`text\swprintf`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3d68fdac874a7683)
 
   This works exactly like swprintf() but doesn't require access to a C runtime.
@@ -3686,6 +4102,8 @@ Test execution status: `NOT_RUN`.
   Source: [SDL_stdinc.h:4161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4161) · [SDL_stdinc.h:4193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4193)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3d68fdac874a7683).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_swprintf](https://wiki.libsdl.org/SDL3/SDL_swprintf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`text\uitoa`](../../docs/core_catalog/bindings/text.lm2#L8850)
 
@@ -3705,6 +4123,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a733801d82d10395).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_uitoa](https://wiki.libsdl.org/SDL3/SDL_uitoa) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`text\ulltoa`](../../docs/core_catalog/bindings/text.lm2#L8882)
 
   Convert an unsigned long long integer into a string.
@@ -3723,6 +4143,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_932f2d84567e4f19).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_ulltoa](https://wiki.libsdl.org/SDL3/SDL_ulltoa) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`text\ultoa`](../../docs/core_catalog/bindings/text.lm2#L8866)
 
   Convert an unsigned long integer into a string.
@@ -3740,6 +4162,8 @@ Test execution status: `NOT_RUN`.
   Source: [SDL_stdinc.h:3538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3538) · [SDL_stdinc.h:3564](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3564)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7b6256644deb7a31).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_ultoa](https://wiki.libsdl.org/SDL3/SDL_ultoa) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`text\vasprintf`](../../docs/core_catalog/bindings/text.lm2#L8834)
 
@@ -3760,6 +4184,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8d283a1daa3984a0).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_vasprintf](https://wiki.libsdl.org/SDL3/SDL_vasprintf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`text\sdl\vsnprintf`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_184828ed6e1aa903)
 
   This works exactly like vsnprintf() but doesn't require access to a C runtime.
@@ -3773,6 +4199,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_184828ed6e1aa903).
 
+  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_vsnprintf](https://wiki.libsdl.org/SDL3/SDL_vsnprintf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`text\vswprintf`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d5ad8b140ee8bfab)
 
   This works exactly like vswprintf() but doesn't require access to a C runtime.
@@ -3785,6 +4213,8 @@ Test execution status: `NOT_RUN`.
   Source: [SDL_stdinc.h:4215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4215) · [SDL_stdinc.h:4234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4234)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d5ad8b140ee8bfab).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_vswprintf](https://wiki.libsdl.org/SDL3/SDL_vswprintf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`text\itoa`](../../docs/core_catalog/bindings/text.lm2#L864)
 
@@ -3804,6 +4234,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_169b2b30c2c15c0e).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`text\ltoa`](../../docs/core_catalog/bindings/text.lm2#L878)
 
   create a string representation of a long, allocated from a pool
@@ -3822,6 +4254,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ba5a73ada0e04b16).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`text\psprintf`](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_b95e6bb5770b2c3d)
 
   printf-style style printing routine. The data is output to a string allocated from a pool ... The arguments to use while printing the data
@@ -3833,6 +4267,8 @@ Test execution status: `NOT_RUN`.
   Source: [apr_strings.h:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L174) · [apr_strings.h:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L182)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_b95e6bb5770b2c3d).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`text\pvsprintf`](../../docs/core_catalog/bindings/text.lm2#L797)
 
@@ -3852,6 +4288,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_b2950deafd0f3167).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`text\snprintf`](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_991f4101bce15119)
 
   snprintf routine based on apr_vformatter. This means it understands the same extensions. ... The arguments to use to fill out the format string.
@@ -3861,6 +4299,8 @@ Test execution status: `NOT_RUN`.
   Source: [apr_strings.h:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L271) · [apr_strings.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L279)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_991f4101bce15119).
+
+  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`text\vformatter`](../../docs/core_catalog/bindings/text.lm2#L283)
 
@@ -3878,6 +4318,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_c4088f2b6183da14).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`text\vsnprintf`](../../docs/core_catalog/bindings/text.lm2#L948)
 
   vsnprintf routine based on apr_vformatter. This means it understands the same extensions.
@@ -3894,6 +4336,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_85f9c69ce458b4d0).
 
+  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`text\bprintf`](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_a4bd26179e4e6f15)
 
   **Call form `gb_bprintf`:** variadic arguments require a finite typed specialization
@@ -3901,6 +4345,8 @@ Test execution status: `NOT_RUN`.
   Source: [gb.h:2093](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2093)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_a4bd26179e4e6f15).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_bprintf](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2093)
 
 - [`text\bprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3540)
 
@@ -3916,6 +4362,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_184b8d38dc4d0146).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_bprintf_va](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2094)
+
 - [`text\fprintf`](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_7948c4b2f5180726)
 
   **Call form `gb_fprintf`:** variadic arguments require a finite typed specialization
@@ -3923,6 +4371,8 @@ Test execution status: `NOT_RUN`.
   Source: [gb.h:2090](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2090)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_7948c4b2f5180726).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_fprintf](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2090)
 
 - [`text\fprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3776)
 
@@ -3938,6 +4388,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_a8e819d5b3dbe4a5).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_fprintf_va](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2091)
+
 - [`text\printf`](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_fe8b9f640540bb87)
 
   /////////////////////////////////////////////////////////////
@@ -3948,6 +4400,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_fe8b9f640540bb87).
 
+  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_printf](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2086)
+
 - [`text\printf_err`](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_fb6e0e7cad74521d)
 
   **Call form `gb_printf_err`:** variadic arguments require a finite typed specialization
@@ -3955,6 +4409,8 @@ Test execution status: `NOT_RUN`.
   Source: [gb.h:2088](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2088)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_fb6e0e7cad74521d).
+
+  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_printf_err](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2088)
 
 - [`text\printf_err_va`](../../docs/core_catalog/bindings/text.lm2#L3523)
 
@@ -3970,6 +4426,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_e7b0847eb18b859d).
 
+  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_printf_err_va](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2089)
+
 - [`text\printf_va`](../../docs/core_catalog/bindings/text.lm2#L3529)
 
   **Call shape [`gb_printf_va`](../../docs/core_catalog/bindings/text.lm2#L3529):**
@@ -3984,6 +4442,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_fead2e0709cc710a).
 
+  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_printf_va](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2087)
+
 - [`text\gb\snprintf`](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_74ffa131aa7d55ca)
 
   **Call form `gb_snprintf`:** variadic arguments require a finite typed specialization
@@ -3991,6 +4451,8 @@ Test execution status: `NOT_RUN`.
   Source: [gb.h:2095](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2095)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_74ffa131aa7d55ca).
+
+  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_snprintf](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2095)
 
 - [`text\snprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3762)
 
@@ -4006,6 +4468,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_dcc9df44a241286a).
 
+  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_snprintf_va](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2096)
+
 - [`text\stbsp_set_separators`](../../docs/core_catalog/bindings/text.lm2#L9506)
 
   **Call shape [`stbsp_set_separators`](../../docs/core_catalog/bindings/text.lm2#L9506):**
@@ -4020,6 +4484,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_c2548970fa8dcf88).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 - [`text\stbsp_snprintf`](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_756a3c9aeecce38b)
 
   **Call form `stbsp_snprintf`:** variadic arguments require a finite typed specialization
@@ -4028,6 +4494,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_756a3c9aeecce38b).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 - [`text\stbsp_sprintf`](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_92920780d2264111)
 
   **Call form `stbsp_sprintf`:** variadic arguments require a finite typed specialization
@@ -4035,6 +4503,8 @@ Test execution status: `NOT_RUN`.
   Source: [stb_sprintf.h:210](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_sprintf.h#L210)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_92920780d2264111).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 - [`text\stbsp_vsnprintf`](../../docs/core_catalog/bindings/text.lm2#L9554)
 
@@ -4050,6 +4520,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_4f546e3a07ae66df).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 - [`text\stbsp_vsprintf`](../../docs/core_catalog/bindings/text.lm2#L9538)
 
   **Call shape [`stbsp_vsprintf`](../../docs/core_catalog/bindings/text.lm2#L9538):**
@@ -4064,6 +4536,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_559c22560b0d2966).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 - [`text\stbsp_vsprintfcb`](../../docs/core_catalog/bindings/text.lm2#L9524)
 
   **Call shape [`stbsp_vsprintfcb`](../../docs/core_catalog/bindings/text.lm2#L9524):**
@@ -4077,6 +4551,8 @@ Test execution status: `NOT_RUN`.
   Source: [stb_sprintf.h:213](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_sprintf.h#L213)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_c77a61bc6bff860e).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 <a id="purpose-encoding"></a>
 ## Encodings and Unicode
@@ -4102,6 +4578,8 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_0b53356c53fb5f1f).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_string_append_rune](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1536)
+
 - [`text\utf8casecmp`](../../docs/core_catalog/bindings/text.lm2#L12030)
 
   Return less than 0, 0, greater than 0 if src1 < src2, src1 == src2, src1 > src2 respectively, case insensitive.
@@ -4117,6 +4595,8 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
   Source: [utf8.h:133](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L133) · [utf8.h:136](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L136)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_e6711380456bad58).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Repository: utf8: utf8casecmp](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L136)
 
 - [`text\utf8casestr`](../../docs/core_catalog/bindings/text.lm2#L12011)
 
@@ -4134,6 +4614,8 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_232a6c001a15f2c5).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Repository: utf8: utf8casestr](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L241)
+
 - [`text\utf8cat`](../../docs/core_catalog/bindings/text.lm2#L11965)
 
   Append the utf8 string src onto the utf8 string dst.
@@ -4149,6 +4631,8 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
   Source: [utf8.h:138](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L138) · [utf8.h:140](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L140)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_2906612735113e7f).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Repository: utf8: utf8cat](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L140)
 
 - [`text\utf8catcodepoint`](../../docs/core_catalog/bindings/text.lm2#L11952)
 
@@ -4166,6 +4650,8 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_4a78281581f3d204).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Repository: utf8: utf8catcodepoint](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L275)
+
 - [`text\utf8chr`](../../docs/core_catalog/bindings/text.lm2#L11905)
 
   Find the first match of the utf8 codepoint chr in the utf8 string src.
@@ -4181,6 +4667,8 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
   Source: [utf8.h:142](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L142) · [utf8.h:144](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L144)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_886733e3c7c58baf).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Repository: utf8: utf8chr](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L144)
 
 - [`text\utf8cmp`](../../docs/core_catalog/bindings/text.lm2#L12037)
 
@@ -4198,6 +4686,8 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_35d7f1dc07c470be).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Repository: utf8: utf8cmp](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L148)
+
 - [`text\utf8codepoint`](../../docs/core_catalog/bindings/text.lm2#L11782)
 
   Sets out_codepoint to the current utf8 codepoint in str, and returns the address of the next utf8 codepoint after the current one in str.
@@ -4213,6 +4703,8 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
   Source: [utf8.h:257](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L257) · [utf8.h:260](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L260)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_39a4a737ac469144).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Repository: utf8: utf8codepoint](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L260)
 
 - [`text\utf8codepointcalcsize`](../../docs/core_catalog/bindings/text.lm2#L12107)
 
@@ -4230,6 +4722,8 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_ccb68f0c180bb2ef).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Repository: utf8: utf8codepointcalcsize](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L265)
+
 - [`text\utf8codepointsize`](../../docs/core_catalog/bindings/text.lm2#L12186)
 
   Returns the size of the given codepoint in bytes.
@@ -4246,6 +4740,8 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_53f1a42c1a9d876a).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Repository: utf8: utf8codepointsize](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L268)
+
 - [`text\utf8coll`](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_54e0658770c43c1e)
 
   **Call form `utf8coll`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
@@ -4253,6 +4749,8 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
   Source: [utf8.h:429](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L429)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_54e0658770c43c1e).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Repository: utf8: utf8coll](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L429)
 
 - [`text\utf8cpy`](../../docs/core_catalog/bindings/text.lm2#L11972)
 
@@ -4270,6 +4768,8 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_fac68830b9d34f04).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Repository: utf8: utf8cpy](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L153)
+
 - [`text\utf8cspn`](../../docs/core_catalog/bindings/text.lm2#L12063)
 
   Number of utf8 codepoints in the utf8 string src that consists entirely of utf8 codepoints not from the utf8 string reject.
@@ -4285,6 +4785,8 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
   Source: [utf8.h:155](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L155) · [utf8.h:158](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L158)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_635fb3bca4c57100).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Repository: utf8: utf8cspn](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L158)
 
 - [`text\utf8dup`](../../docs/core_catalog/bindings/text.lm2#L12074)
 
@@ -4302,6 +4804,8 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_02dc4a6cd8914159).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Repository: utf8: utf8dup](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L162)
+
 - [`text\utf8dup_ex`](../../docs/core_catalog/bindings/text.lm2#L11921)
 
   Duplicate the utf8 string src by getting its size, calling alloc_func_ptr to copy over data to a new buffer, and returning that. Or 0 if alloc_func_ptr returned null.
@@ -4318,6 +4822,8 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_bf9266591a899e9c).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Repository: utf8: utf8dup_ex](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L304)
+
 - [`text\utf8fry`](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_dc43988428ce0c5f)
 
   **Call form `utf8fry`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
@@ -4325,6 +4831,8 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
   Source: [utf8.h:540](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L540)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_dc43988428ce0c5f).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Repository: utf8: utf8fry](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L540)
 
 - [`text\utf8islower`](../../docs/core_catalog/bindings/text.lm2#L12170)
 
@@ -4342,6 +4850,8 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_6cdf68dd97272057).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Repository: utf8: utf8islower](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L278)
+
 - [`text\utf8isupper`](../../docs/core_catalog/bindings/text.lm2#L12176)
 
   Returns 1 if the given character is uppercase, or 0 if it is not.
@@ -4357,6 +4867,8 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
   Source: [utf8.h:280](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L280) · [utf8.h:281](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L281)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_b5e22c2dc6c171c2).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Repository: utf8: utf8isupper](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L281)
 
 - [`text\utf8len`](../../docs/core_catalog/bindings/text.lm2#L12117)
 
@@ -4374,6 +4886,8 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_4fda53d8fdb7c33c).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Repository: utf8: utf8len](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L166)
+
 - [`text\utf8lwr`](../../docs/core_catalog/bindings/text.lm2#L12243)
 
   Transform the given string into all lowercase codepoints.
@@ -4389,6 +4903,8 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
   Source: [utf8.h:283](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L283) · [utf8.h:284](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L284)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_0e0831e3724ca341).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Repository: utf8: utf8lwr](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L284)
 
 - [`text\utf8lwrcodepoint`](../../docs/core_catalog/bindings/text.lm2#L12196)
 
@@ -4406,6 +4922,8 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_e81d3fcc84c908a8).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Repository: utf8: utf8lwrcodepoint](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L290)
+
 - [`text\utf8makevalid`](../../docs/core_catalog/bindings/text.lm2#L11935)
 
   Given a null-terminated string, makes the string valid by replacing invalid codepoints with a 1-byte replacement. Returns 0 on success.
@@ -4421,6 +4939,8 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
   Source: [utf8.h:252](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L252) · [utf8.h:254](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L254)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_972e0758a5a5fff8).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Repository: utf8: utf8makevalid](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L254)
 
 - [`text\utf8ncasecmp`](../../docs/core_catalog/bindings/text.lm2#L11819)
 
@@ -4438,6 +4958,8 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_d41ec3b26ed672ad).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Repository: utf8: utf8ncasecmp](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L176)
+
 - [`text\utf8ncat`](../../docs/core_catalog/bindings/text.lm2#L11988)
 
   Append the utf8 string src onto the utf8 string dst, writing at most n+1 bytes. Can produce an invalid utf8 string if n falls partway through a utf8 codepoint.
@@ -4453,6 +4975,8 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
   Source: [utf8.h:178](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L178) · [utf8.h:182](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L182)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_9ffd9125ac9cdca7).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Repository: utf8: utf8ncat](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L182)
 
 - [`text\utf8ncmp`](../../docs/core_catalog/bindings/text.lm2#L11828)
 
@@ -4470,6 +4994,8 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_cde14fea8273125d).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Repository: utf8: utf8ncmp](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L189)
+
 - [`text\utf8ncpy`](../../docs/core_catalog/bindings/text.lm2#L11998)
 
   Copy the utf8 string src onto the memory allocated in dst. Copies at most n bytes. If n falls partway through a utf8 codepoint, or if dst doesn't have enough room for a null terminator, the final string will be cut short to preserve utf8 validity.
@@ -4485,6 +5011,8 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
   Source: [utf8.h:191](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L191) · [utf8.h:198](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L198)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_aec90389b03506c1).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Repository: utf8: utf8ncpy](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L198)
 
 - [`text\utf8ndup`](../../docs/core_catalog/bindings/text.lm2#L11842)
 
@@ -4502,6 +5030,8 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_6b3da43c17b9d43c).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Repository: utf8: utf8ndup](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L205)
+
 - [`text\utf8ndup_ex`](../../docs/core_catalog/bindings/text.lm2#L11892)
 
   Similar to utf8dup, except that at most n bytes of src are copied. If src is longer than n, only n bytes are copied and a null byte is added.
@@ -4517,6 +5047,8 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
   Source: [utf8.h:309](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L309) · [utf8.h:313](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L313)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_f049d65b26e393db).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Repository: utf8: utf8ndup_ex](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L313)
 
 - [`text\utf8nlen`](../../docs/core_catalog/bindings/text.lm2#L11866)
 
@@ -4534,6 +5066,8 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_c987edc43b55b993).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Repository: utf8: utf8nlen](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L169)
+
 - [`text\utf8nsize_lazy`](../../docs/core_catalog/bindings/text.lm2#L11874)
 
   Similar to utf8size, except that only at most n bytes of src are looked and the null terminating byte is excluded.
@@ -4549,6 +5083,8 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
   Source: [utf8.h:224](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L224) · [utf8.h:227](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L227)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_b5f9fa92914e7c0e).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Repository: utf8: utf8nsize_lazy](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L227)
 
 - [`text\utf8nvalid`](../../docs/core_catalog/bindings/text.lm2#L11854)
 
@@ -4566,6 +5102,8 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_1b75e8745ea98eec).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Repository: utf8: utf8nvalid](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L250)
+
 - [`text\utf8pbrk`](../../docs/core_catalog/bindings/text.lm2#L12087)
 
   Locates the first occurrence in the utf8 string str of any byte in the utf8 string accept, or 0 if no match was found.
@@ -4581,6 +5119,8 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
   Source: [utf8.h:207](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L207) · [utf8.h:210](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L210)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_6d5a7259e943a550).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Repository: utf8: utf8pbrk](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L210)
 
 - [`text\utf8rchr`](../../docs/core_catalog/bindings/text.lm2#L11803)
 
@@ -4598,6 +5138,8 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_8fd7400b89d99c6b).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Repository: utf8: utf8rchr](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L214)
+
 - [`text\utf8rcodepoint`](../../docs/core_catalog/bindings/text.lm2#L11790)
 
   Sets out_codepoint to the current utf8 codepoint in str, and returns the address of the previous utf8 codepoint before the current one in str.
@@ -4613,6 +5155,8 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
   Source: [utf8.h:295](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L295) · [utf8.h:298](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L298)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_7f0cca0d23648775).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Repository: utf8: utf8rcodepoint](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L298)
 
 - [`text\utf8size`](../../docs/core_catalog/bindings/text.lm2#L12123)
 
@@ -4630,6 +5174,8 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_c88f69cfeff3c4d1).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Repository: utf8: utf8size](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L218)
+
 - [`text\utf8size_lazy`](../../docs/core_catalog/bindings/text.lm2#L12129)
 
   Similar to utf8size, except that the null terminating byte is excluded.
@@ -4645,6 +5191,8 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
   Source: [utf8.h:220](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L220) · [utf8.h:222](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L222)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_1cdde520273e7e30).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Repository: utf8: utf8size_lazy](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L222)
 
 - [`text\utf8spn`](../../docs/core_catalog/bindings/text.lm2#L12050)
 
@@ -4662,6 +5210,8 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_2ac0db37a43cd112).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Repository: utf8: utf8spn](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L232)
+
 - [`text\utf8str`](../../docs/core_catalog/bindings/text.lm2#L12018)
 
   The position of the utf8 string needle in the utf8 string haystack.
@@ -4677,6 +5227,8 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
   Source: [utf8.h:234](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L234) · [utf8.h:236](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L236)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_f4cc4fb5c2d48869).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Repository: utf8: utf8str](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L236)
 
 - [`text\utf8upr`](../../docs/core_catalog/bindings/text.lm2#L12249)
 
@@ -4694,6 +5246,8 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_7e21b60a12aeec03).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Repository: utf8: utf8upr](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L287)
+
 - [`text\utf8uprcodepoint`](../../docs/core_catalog/bindings/text.lm2#L12202)
 
   Make a codepoint upper case if possible.
@@ -4710,6 +5264,8 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_6a51423fc7c61027).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Repository: utf8: utf8uprcodepoint](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L293)
+
 - [`text\utf8valid`](../../docs/core_catalog/bindings/text.lm2#L12097)
 
   Return 0 on success, or the position of the invalid utf8 codepoint on failure.
@@ -4725,6 +5281,8 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
   Source: [utf8.h:243](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L243) · [utf8.h:246](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L246)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_35a450c3f204b811).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Repository: utf8: utf8valid](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L246)
 
 <a id="example-capi_53f1a42c1a9d876a"></a>
 ### Call template: `text\utf8codepointsize`

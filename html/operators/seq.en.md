@@ -201,6 +201,8 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c164360972172d71).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_ClearProperty](https://wiki.libsdl.org/SDL3/SDL_ClearProperty) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`seq\CopyProperties`](../../docs/core_catalog/bindings/seq.lm2#L5168)
 
   Copy a group of properties.
@@ -219,6 +221,8 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   Source: [SDL_properties.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L136) · [SDL_properties.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L155)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_886bf223744e56fb).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_CopyProperties](https://wiki.libsdl.org/SDL3/SDL_CopyProperties) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`seq\CreateProperties`](../../docs/core_catalog/bindings/seq.lm2#L5503)
 
@@ -239,6 +243,8 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_904be658aca3f19d).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_CreateProperties](https://wiki.libsdl.org/SDL3/SDL_CreateProperties) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`seq\DestroyProperties`](../../docs/core_catalog/bindings/seq.lm2#L5149)
 
   Destroy a group of properties.
@@ -254,6 +260,8 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   Source: [SDL_properties.h:548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L548) · [SDL_properties.h:564](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L564)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1d714b83cbbedec7).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_DestroyProperties](https://wiki.libsdl.org/SDL3/SDL_DestroyProperties) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`seq\EnumerateProperties`](../../docs/core_catalog/bindings/seq.lm2#L5204)
 
@@ -274,6 +282,8 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8190e5286692f2db).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_EnumerateProperties](https://wiki.libsdl.org/SDL3/SDL_EnumerateProperties) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`seq\GetBooleanProperty`](../../docs/core_catalog/bindings/seq.lm2#L5348)
 
   Get a boolean property from a group of properties.
@@ -292,6 +302,8 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   Source: [SDL_properties.h:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L475) · [SDL_properties.h:495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L495)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a6ee594c3da79c2b).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetBooleanProperty](https://wiki.libsdl.org/SDL3/SDL_GetBooleanProperty) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`seq\GetFloatProperty`](../../docs/core_catalog/bindings/seq.lm2#L5317)
 
@@ -312,6 +324,8 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_23d0705623d0841a).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetFloatProperty](https://wiki.libsdl.org/SDL3/SDL_GetFloatProperty) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`seq\GetGlobalProperties`](../../docs/core_catalog/bindings/seq.lm2#L5510)
 
   Get the global SDL properties.
@@ -330,6 +344,8 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   Source: [SDL_properties.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L108) · [SDL_properties.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L118)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bef45b345cdc9803).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetGlobalProperties](https://wiki.libsdl.org/SDL3/SDL_GetGlobalProperties) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`seq\GetNumberProperty`](../../docs/core_catalog/bindings/seq.lm2#L5255)
 
@@ -350,6 +366,8 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_49639e86b91acb45).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetNumberProperty](https://wiki.libsdl.org/SDL3/SDL_GetNumberProperty) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`seq\GetPointerProperty`](../../docs/core_catalog/bindings/seq.lm2#L5379)
 
   Get a pointer property from a group of properties.
@@ -368,6 +386,8 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   Source: [SDL_properties.h:374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L374) · [SDL_properties.h:405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L405)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_487a4063721ab5d7).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetPointerProperty](https://wiki.libsdl.org/SDL3/SDL_GetPointerProperty) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`seq\GetPropertyType`](../../docs/core_catalog/bindings/seq.lm2#L5218)
 
@@ -388,6 +408,8 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e00a8ba6c3d0a9cd).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetPropertyType](https://wiki.libsdl.org/SDL3/SDL_GetPropertyType) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`seq\HasProperty`](../../docs/core_catalog/bindings/seq.lm2#L5239)
 
   Return whether a property exists in a group of properties.
@@ -405,6 +427,8 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   Source: [SDL_properties.h:343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L343) · [SDL_properties.h:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L356)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_41335ad8b39f8ea0).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_HasProperty](https://wiki.libsdl.org/SDL3/SDL_HasProperty) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`seq\LockProperties`](../../docs/core_catalog/bindings/seq.lm2#L5140)
 
@@ -425,6 +449,8 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_adcd3ba84df2fdbb).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_LockProperties](https://wiki.libsdl.org/SDL3/SDL_LockProperties) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`seq\UnlockProperties`](../../docs/core_catalog/bindings/seq.lm2#L5155)
 
   Unlock a group of properties.
@@ -440,6 +466,8 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   Source: [SDL_properties.h:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L181) · [SDL_properties.h:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L192)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d75e0e3ad3d4acc5).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_UnlockProperties](https://wiki.libsdl.org/SDL3/SDL_UnlockProperties) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`seq\array_append`](../../docs/core_catalog/bindings/seq.lm2#L351)
 
@@ -459,6 +487,8 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_12f730edb47f9831).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`seq\array_cat`](../../docs/core_catalog/bindings/seq.lm2#L165)
 
   Concatenate two arrays together.
@@ -475,6 +505,8 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_a806ec14dcd21d8c).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`seq\array_clear`](../../docs/core_catalog/bindings/seq.lm2#L631)
 
   Remove all elements from an array. As the underlying storage is allocated from a pool, no memory is freed by this operation, but is available for reuse.
@@ -490,6 +522,8 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   Source: [apr_tables.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h#L160) · [apr_tables.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h#L166)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_d8495f5f495dc06a).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`seq\array_copy`](../../docs/core_catalog/bindings/seq.lm2#L308)
 
@@ -509,6 +543,8 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_6ce4f2cbf944e471).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`seq\array_copy_hdr`](../../docs/core_catalog/bindings/seq.lm2#L317)
 
   Copy the headers of the array, and arrange for the elements to be copied if and only if the code subsequently does a push or arraycat. The alternate apr_array_copy() copies the *entire* array.
@@ -526,6 +562,8 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   Source: [apr_tables.h:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h#L188) · [apr_tables.h:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h#L196)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_f93fd254360b10e0).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`seq\array_make`](../../docs/core_catalog/bindings/seq.lm2#L276)
 
@@ -545,6 +583,8 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ec8178bedba39003).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`seq\array_pop`](../../docs/core_catalog/bindings/seq.lm2#L613)
 
   Remove an element from an array (as a first-in, last-out stack). If there are no elements in the array, NULL is returned.
@@ -562,6 +602,8 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   Source: [apr_tables.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h#L152) · [apr_tables.h:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h#L158)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_08bc17debf0c4d3b).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`seq\array_push`](../../docs/core_catalog/bindings/seq.lm2#L621)
 
@@ -581,6 +623,8 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_a65f7b06606b0c65).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`seq\is_empty_array`](../../docs/core_catalog/bindings/seq.lm2#L731)
 
   Determine if the array is empty (either NULL or having no elements).
@@ -598,6 +642,8 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   Source: [apr_tables.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h#L107) · [apr_tables.h:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h#L112)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_694533da2ba3c66f).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`seq\is_empty_table`](../../docs/core_catalog/bindings/seq.lm2#L743)
 
@@ -617,6 +663,8 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4a9e6d7a999572b9).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`seq\table_add`](../../docs/core_catalog/bindings/seq.lm2#L510)
 
   Add data to a table, regardless of whether there is another element with the same key. When adding data, this function makes a copy of both the key and the value.
@@ -632,6 +680,8 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   Source: [apr_tables.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h#L338) · [apr_tables.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h#L347)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_0b186a7aa0028107).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`seq\table_addn`](../../docs/core_catalog/bindings/seq.lm2#L520)
 
@@ -649,6 +699,8 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_1d86e2408ff87add).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`seq\table_clear`](../../docs/core_catalog/bindings/seq.lm2#L719)
 
   Delete all of the elements from a table.
@@ -664,6 +716,8 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   Source: [apr_tables.h:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h#L255) · [apr_tables.h:259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h#L259)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_dc7a9d5abbebe46a).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`seq\table_clone`](../../docs/core_catalog/bindings/seq.lm2#L421)
 
@@ -683,6 +737,8 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_baf2ce631863eb23).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`seq\table_compress`](../../docs/core_catalog/bindings/seq.lm2#L586)
 
   Eliminate redundant entries in a table by either overwriting or merging duplicates.
@@ -698,6 +754,8 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   Source: [apr_tables.h:488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h#L488) · [apr_tables.h:499](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h#L499)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_c9b8fa503766bb28).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`seq\table_copy`](../../docs/core_catalog/bindings/seq.lm2#L429)
 
@@ -717,6 +775,8 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ff482533b6a62fc5).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`seq\table_do`](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_bd5e5f28cadf9be7)
 
   Iterate over a table running the provided function once for every element in the table. The varargs array must be a list of zero or more (char *) keys followed by a NULL pointer. If zero keys are given, the `comp` function will be invoked for every element in the table. Otherwise, the function is invoked only for those elements matching the keys specified.
@@ -729,6 +789,8 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   Source: [apr_tables.h:388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h#L388) · [apr_tables.h:407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h#L407)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_bd5e5f28cadf9be7).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`seq\table_elts`](../../docs/core_catalog/bindings/seq.lm2#L754)
 
@@ -748,6 +810,8 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_23f6e39c03c5bfdf).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`seq\table_get`](../../docs/core_catalog/bindings/seq.lm2#L600)
 
   Get the value associated with a given key from the table. After this call, the data is still in the table.
@@ -765,6 +829,8 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   Source: [apr_tables.h:261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h#L261) · [apr_tables.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h#L268)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_a57c5c75fb227616).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`seq\table_getm`](../../docs/core_catalog/bindings/seq.lm2#L446)
 
@@ -784,6 +850,8 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_156197f95e4362cc).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`seq\table_make`](../../docs/core_catalog/bindings/seq.lm2#L260)
 
   Make a new table.
@@ -802,6 +870,8 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_87a7fbc53448997b).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`seq\table_merge`](../../docs/core_catalog/bindings/seq.lm2#L530)
 
   Add data to a table by merging the value with data that has already been stored. The merging is done by concatenating the two values, separated by the string ", ". If the key is not found, then this function acts like apr_table_add()
@@ -817,6 +887,8 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   Source: [apr_tables.h:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h#L314) · [apr_tables.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h#L323)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_01847e0abbc1806d).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`seq\table_mergen`](../../docs/core_catalog/bindings/seq.lm2#L540)
 
@@ -834,6 +906,8 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_97036fed819452a9).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`seq\table_overlap`](../../docs/core_catalog/bindings/seq.lm2#L573)
 
   Conceptually, apr_table_overlap does this:
@@ -849,6 +923,8 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   Source: [apr_tables.h:456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h#L456) · [apr_tables.h:485](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h#L485)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_b6d9e668c8bd83cb).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`seq\table_overlay`](../../docs/core_catalog/bindings/seq.lm2#L462)
 
@@ -868,6 +944,8 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_3d45fa020f8cf79a).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`seq\table_set`](../../docs/core_catalog/bindings/seq.lm2#L549)
 
   Add a key/value pair to a table. If another element already exists with the same key, this will overwrite the old data. When adding data, this function makes a copy of both the key and the value.
@@ -883,6 +961,8 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   Source: [apr_tables.h:282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h#L282) · [apr_tables.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h#L291)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_456a6b06fd8aa13f).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`seq\table_setn`](../../docs/core_catalog/bindings/seq.lm2#L558)
 
@@ -900,6 +980,8 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_9ab1abdeab615ef7).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`seq\table_unset`](../../docs/core_catalog/bindings/seq.lm2#L495)
 
   Remove data from the table.
@@ -915,6 +997,8 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   Source: [apr_tables.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h#L307) · [apr_tables.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h#L312)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_6464c2e6aeb95325).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`seq\table_vdo`](../../docs/core_catalog/bindings/seq.lm2#L483)
 
@@ -934,6 +1018,8 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   Source: [apr_tables.h:414](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h#L414) · [apr_tables.h:433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h#L433)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_743bf60dc1c16323).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 <a id="purpose-hash"></a>
 ## Hash tables and sets
@@ -965,6 +1051,8 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d62ff2c14628e7f9).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetBooleanProperty](https://wiki.libsdl.org/SDL3/SDL_SetBooleanProperty) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`seq\SetFloatProperty`](../../docs/core_catalog/bindings/seq.lm2#L5332)
 
   Set a floating point property in a group of properties.
@@ -983,6 +1071,8 @@ A hash table associates keys with values. APR supports iteration and table mergi
   Source: [SDL_properties.h:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L309) · [SDL_properties.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L324)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6f0d57304edf41b3).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetFloatProperty](https://wiki.libsdl.org/SDL3/SDL_SetFloatProperty) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`seq\SetNumberProperty`](../../docs/core_catalog/bindings/seq.lm2#L5270)
 
@@ -1003,6 +1093,8 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_453eeb780529228d).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetNumberProperty](https://wiki.libsdl.org/SDL3/SDL_SetNumberProperty) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`seq\SetPointerProperty`](../../docs/core_catalog/bindings/seq.lm2#L5394)
 
   Set a pointer property in a group of properties.
@@ -1021,6 +1113,8 @@ A hash table associates keys with values. APR supports iteration and table mergi
   Source: [SDL_properties.h:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L249) · [SDL_properties.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L270)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4b705258b5d0e42d).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetPointerProperty](https://wiki.libsdl.org/SDL3/SDL_SetPointerProperty) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`seq\SetPointerPropertyWithCleanup`](../../docs/core_catalog/bindings/seq.lm2#L5416)
 
@@ -1041,6 +1135,8 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e8f06e1bf0c2fd07).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetPointerPropertyWithCleanup](https://wiki.libsdl.org/SDL3/SDL_SetPointerPropertyWithCleanup) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`seq\SetStringProperty`](../../docs/core_catalog/bindings/seq.lm2#L5301)
 
   Set a string property in a group of properties.
@@ -1060,6 +1156,8 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_46eac1d90749d2e4).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetStringProperty](https://wiki.libsdl.org/SDL3/SDL_SetStringProperty) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`seq\bucket_file_set_buf_size`](../../docs/core_catalog/bindings/seq.lm2#L1191)
 
   Set the size of the read buffer allocated by a FILE bucket (default is `APR_BUCKET_BUFF_SIZE`) memory-mapping is disabled only) Relevant/used only when memory-mapping is disabled (@see apr_bucket_file_enable_mmap)
@@ -1078,6 +1176,8 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_58719e0168f97e21).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`seq\hash_clear`](../../docs/core_catalog/bindings/seq.lm2#L697)
 
   Clear any key/value pairs in the hash table.
@@ -1093,6 +1193,8 @@ A hash table associates keys with values. APR supports iteration and table mergi
   Source: [apr_hash.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_hash.h#L198) · [apr_hash.h:202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_hash.h#L202)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ae0e1cb0f7483546).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`seq\hash_copy`](../../docs/core_catalog/bindings/seq.lm2#L365)
 
@@ -1112,6 +1214,8 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_8040cde72831c5c5).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`seq\hash_count`](../../docs/core_catalog/bindings/seq.lm2#L688)
 
   Get the number of key/value pairs in the hash table.
@@ -1129,6 +1233,8 @@ A hash table associates keys with values. APR supports iteration and table mergi
   Source: [apr_hash.h:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_hash.h#L191) · [apr_hash.h:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_hash.h#L196)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_3abbbeae1e474cb4).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`seq\hash_do`](../../docs/core_catalog/bindings/seq.lm2#L182)
 
@@ -1148,6 +1254,8 @@ A hash table associates keys with values. APR supports iteration and table mergi
   Source: [apr_hash.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_hash.h#L257) · [apr_hash.h:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_hash.h#L269)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_72cffc27c1115af5).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`seq\hash_first`](../../docs/core_catalog/bindings/seq.lm2#L293)
 
@@ -1185,6 +1293,8 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4d92d2fd83c6a60e).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`seq\hash_get`](../../docs/core_catalog/bindings/seq.lm2#L215)
 
   Look up the value associated with a key in a hash table.
@@ -1202,6 +1312,8 @@ A hash table associates keys with values. APR supports iteration and table mergi
   Source: [apr_hash.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_hash.h#L111) · [apr_hash.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_hash.h#L118)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ca121922ef57bf4f).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`seq\hash_make`](../../docs/core_catalog/bindings/seq.lm2#L709)
 
@@ -1221,6 +1333,8 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_beac14c3a147531e).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`seq\hash_make_custom`](../../docs/core_catalog/bindings/seq.lm2#L246)
 
   Create a hash table with a custom hash function
@@ -1239,6 +1353,8 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_f5b411137a6b1ad1).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`seq\hash_merge`](../../docs/core_catalog/bindings/seq.lm2#L406)
 
   Merge two hash tables into one new hash table. If the same key is present in both tables, call the supplied merge function to produce a merged value for the key in the new table. Both hash tables must use the same hash function.
@@ -1256,6 +1372,8 @@ A hash table associates keys with values. APR supports iteration and table mergi
   Source: [apr_hash.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_hash.h#L217) · [apr_hash.h:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_hash.h#L231)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_54ec0da7d783f923).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`seq\hash_next`](../../docs/core_catalog/bindings/seq.lm2#L643)
 
@@ -1276,6 +1394,8 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ed19e17ca820ddc0).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`seq\hash_overlay`](../../docs/core_catalog/bindings/seq.lm2#L382)
 
   Merge two hash tables into one new hash table. The values of the overlay hash override the values of the base if both have the same key. Both hash tables must use the same hash function.
@@ -1294,6 +1414,8 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_f9f4864d3b10d2f9).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`seq\hash_set`](../../docs/core_catalog/bindings/seq.lm2#L232)
 
   Associate a value with a key in a hash table. If the value is NULL the hash entry is deleted. The key is stored as is, and so must have a lifetime at least as long as the hash table's pool.
@@ -1310,6 +1432,8 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_7b5b408b917fc627).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`seq\hash_this`](../../docs/core_catalog/bindings/seq.lm2#L199)
 
   Get the current entry's details from the iteration state. The return pointers should point to a variable that will be set to the corresponding data, or they may be NULL if the data isn't interesting.
@@ -1325,6 +1449,8 @@ A hash table associates keys with values. APR supports iteration and table mergi
   Source: [apr_hash.h:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_hash.h#L158) · [apr_hash.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_hash.h#L167)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_169e0646294fbf4d).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`seq\hash_this_key`](../../docs/core_catalog/bindings/seq.lm2#L665)
 
@@ -1344,6 +1470,8 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_45b03df6b0cd8b54).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`seq\hash_this_key_len`](../../docs/core_catalog/bindings/seq.lm2#L654)
 
   Get the current entry's key length from the iteration state.
@@ -1361,6 +1489,8 @@ A hash table associates keys with values. APR supports iteration and table mergi
   Source: [apr_hash.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_hash.h#L177) · [apr_hash.h:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_hash.h#L182)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_7c0ae68a74e0cf63).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`seq\hash_this_val`](../../docs/core_catalog/bindings/seq.lm2#L676)
 
@@ -1380,6 +1510,8 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_e08e2974b22f92b6).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`seq\hashfunc_default`](../../docs/core_catalog/bindings/seq.lm2#L153)
 
   The default hash function.
@@ -1395,6 +1527,8 @@ A hash table associates keys with values. APR supports iteration and table mergi
   Source: [apr_hash.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_hash.h#L67) · [apr_hash.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_hash.h#L70)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_d934674398779f9b).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`seq\bgzf_set_cache_size`](../../docs/core_catalog/bindings/seq.lm2#L3545)
 
@@ -1412,6 +1546,8 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_c133e6ae9c5c5404).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: bgzf_set_cache_size](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L163)
+
 - [`seq\c_basehash_n`](../../docs/core_catalog/bindings/seq.lm2#L6363)
 
   General functions
@@ -1428,6 +1564,8 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_38783cc945abaa7f).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
+
 - [`seq\c_hash_n`](../../docs/core_catalog/bindings/seq.lm2#L6369)
 
   **Call shape [`c_hash_n`](../../docs/core_catalog/bindings/seq.lm2#L6369):**
@@ -1441,6 +1579,8 @@ A hash table associates keys with values. APR supports iteration and table mergi
   Source: [common.h:254](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/common.h#L254)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_51fdf6d81b52c5ca).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
 
 - [`seq\c_hash_str`](../../docs/core_catalog/bindings/seq.lm2#L5890)
 
@@ -1456,6 +1596,8 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_df58763885a12638).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
+
 - [`seq\cbits_set_all`](../../docs/core_catalog/bindings/seq.lm2#L6579)
 
   **Call shape [`cbits_set_all`](../../docs/core_catalog/bindings/seq.lm2#L6579):**
@@ -1469,6 +1611,8 @@ A hash table associates keys with values. APR supports iteration and table mergi
   Source: [cbits.h:200](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/cbits.h#L200)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_fdef4e120a886653).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
 
 - [`seq\cbits_set_pattern`](../../docs/core_catalog/bindings/seq.lm2#L6590)
 
@@ -1484,6 +1628,8 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_15f6c44e5086d162).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
+
 - [`seq\csview_hash`](../../docs/core_catalog/bindings/seq.lm2#L7173)
 
   **Call shape [`csview_hash`](../../docs/core_catalog/bindings/seq.lm2#L7173):**
@@ -1497,6 +1643,8 @@ A hash table associates keys with values. APR supports iteration and table mergi
   Source: [csview.h:58](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L58)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_9ca189933ffa8260).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: csview_hash](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/csview.h#L58)
 
 - [`seq\ke_set_default_func`](../../docs/core_catalog/bindings/seq.lm2#L4473)
 
@@ -1514,6 +1662,8 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_c079b72b7b7175ba).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
+
 - [`seq\ke_set_int`](../../docs/core_catalog/bindings/seq.lm2#L3983)
 
   set a variable to integer value and return the occurrence of the variable
@@ -1529,6 +1679,8 @@ A hash table associates keys with values. APR supports iteration and table mergi
   Source: [kexpr.h:37](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kexpr.h#L37) · [kexpr.h:38](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kexpr.h#L38)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_c7f2bd29dd19f81a).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 - [`seq\ke_set_real`](../../docs/core_catalog/bindings/seq.lm2#L3968)
 
@@ -1546,6 +1698,8 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_2152d7fcafceb936).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
+
 - [`seq\ke_set_real_func1`](../../docs/core_catalog/bindings/seq.lm2#L3998)
 
   set a user-defined function
@@ -1562,6 +1716,8 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_d01f5fe0eed0132d).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
+
 - [`seq\ke_set_real_func2`](../../docs/core_catalog/bindings/seq.lm2#L4012)
 
   **Call shape [`ke_set_real_func2`](../../docs/core_catalog/bindings/seq.lm2#L4012):**
@@ -1575,6 +1731,8 @@ A hash table associates keys with values. APR supports iteration and table mergi
   Source: [kexpr.h:48](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kexpr.h#L48)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_17fe4aa4dcc1f7e2).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 - [`seq\ke_set_str`](../../docs/core_catalog/bindings/seq.lm2#L3953)
 
@@ -1592,6 +1750,8 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_2801ef6b87b2af61).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
+
 - [`seq\kh_hash_bytes`](../../docs/core_catalog/bindings/seq.lm2#L3346)
 
   **Call shape [`kh_hash_bytes`](../../docs/core_catalog/bindings/seq.lm2#L3346):**
@@ -1606,6 +1766,8 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_c84aa7525d610f03).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
+
 - [`seq\kh_hash_str`](../../docs/core_catalog/bindings/seq.lm2#L2891)
 
   **Call shape [`kh_hash_str`](../../docs/core_catalog/bindings/seq.lm2#L2891):**
@@ -1619,6 +1781,8 @@ A hash table associates keys with values. APR supports iteration and table mergi
   Source: [khashl.h:466](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khashl.h#L466)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_fb4d44cf84051e59).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 - [`seq\kh_hash_uint32`](../../docs/core_catalog/bindings/seq.lm2#L2942)
 
@@ -1636,6 +1800,8 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_595e61d227a3a7d0).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
+
 - [`seq\kh_hash_uint64`](../../docs/core_catalog/bindings/seq.lm2#L2921)
 
   **Call shape [`kh_hash_uint64`](../../docs/core_catalog/bindings/seq.lm2#L2921):**
@@ -1649,6 +1815,8 @@ A hash table associates keys with values. APR supports iteration and table mergi
   Source: [khashl.h:457](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khashl.h#L457)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_59fb101745a9a391).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 - [`seq\stbds_hash_bytes`](../../docs/core_catalog/bindings/seq.lm2#L5668)
 
@@ -1666,6 +1834,8 @@ A hash table associates keys with values. APR supports iteration and table mergi
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_6211526ca91c9657).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 - [`seq\stbds_hash_string`](../../docs/core_catalog/bindings/seq.lm2#L5697)
 
   **Call shape [`stbds_hash_string`](../../docs/core_catalog/bindings/seq.lm2#L5697):**
@@ -1679,6 +1849,8 @@ A hash table associates keys with values. APR supports iteration and table mergi
   Source: [stb_ds.h:519](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L519)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_bcca1658f75dc7f9).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 - [`seq\zsview_hash`](../../docs/core_catalog/bindings/seq.lm2#L7219)
 
@@ -1695,6 +1867,8 @@ A hash table associates keys with values. APR supports iteration and table mergi
   Source: [zsview.h:139](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L139) · [zsview.h:141](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L141)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_1eadc6a5e8253623).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: zsview_hash](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/zsview.h#L141)
 
 <a id="example-capi_3abbbeae1e474cb4"></a>
 ### Call template: `seq\hash_count`
@@ -1758,6 +1932,8 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_bb4b1b2cbd3241ef).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`seq\bucket_heap_make`](../../docs/core_catalog/bindings/seq.lm2#L1520)
 
   Make the bucket passed in a bucket refer to heap data
@@ -1775,6 +1951,8 @@ A queue transfers elements between producers and consumers. Blocking and try ope
   Source: [apr_buckets.h:1434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h#L1434) · [apr_buckets.h:1443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h#L1443)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_28aed4ba2b764747).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
 - [`seq\bucket_pool_create`](../../docs/core_catalog/bindings/seq.lm2#L1136)
 
@@ -1794,6 +1972,8 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_5238a5162854a807).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`seq\bucket_pool_make`](../../docs/core_catalog/bindings/seq.lm2#L1538)
 
   Make the bucket passed in a bucket refer to pool data
@@ -1812,6 +1992,8 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_5d399f3896f3f0c7).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`seq\queue_create`](../../docs/core_catalog/bindings/seq.lm2#L1911)
 
   create a FIFO queue
@@ -1828,6 +2010,8 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_878aec08cbfda9c7).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`seq\queue_interrupt_all`](../../docs/core_catalog/bindings/seq.lm2#L2093)
 
   interrupt all the threads blocking on this queue.
@@ -1843,6 +2027,8 @@ A queue transfers elements between producers and consumers. Blocking and try ope
   Source: [apr_queue.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_queue.h#L115) · [apr_queue.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_queue.h#L120)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_ccd478834ba21042).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
 - [`seq\queue_pop`](../../docs/core_catalog/bindings/seq.lm2#L1811)
 
@@ -1864,6 +2050,8 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_cdbe1f6b87177fbf).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`seq\queue_push`](../../docs/core_catalog/bindings/seq.lm2#L1787)
 
   push/add an object to the queue, blocking if the queue is already full
@@ -1884,6 +2072,8 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_1b945eb1c646749e).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`seq\queue_size`](../../docs/core_catalog/bindings/seq.lm2#L2110)
 
   returns the size of the queue.
@@ -1902,6 +2092,8 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_abec617f584ee888).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`seq\queue_term`](../../docs/core_catalog/bindings/seq.lm2#L2099)
 
   terminate the queue, sending an interrupt to all the blocking threads
@@ -1917,6 +2109,8 @@ A queue transfers elements between producers and consumers. Blocking and try ope
   Source: [apr_queue.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_queue.h#L122) · [apr_queue.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_queue.h#L128)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_ac23af31f64b6cf7).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
 - [`seq\queue_trypop`](../../docs/core_catalog/bindings/seq.lm2#L1820)
 
@@ -1939,6 +2133,8 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_6a50a9805998f358).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`seq\queue_trypush`](../../docs/core_catalog/bindings/seq.lm2#L1796)
 
   push/add an object to the queue, returning immediately if the queue is full
@@ -1960,6 +2156,8 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_1db793b2cc6401a6).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`seq\reslist_acquire`](../../docs/core_catalog/bindings/seq.lm2#L1882)
 
   Retrieve a resource from the list, creating a new one if necessary. If we have met our maximum number of resources, we will block until one becomes available.
@@ -1975,6 +2173,8 @@ A queue transfers elements between producers and consumers. Blocking and try ope
   Source: [apr_reslist.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_reslist.h#L110) · [apr_reslist.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_reslist.h#L118)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_7721f189dbafa6bc).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
 - [`seq\reslist_acquired_count`](../../docs/core_catalog/bindings/seq.lm2#L2141)
 
@@ -1992,6 +2192,8 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_4d40a2e59ee3ad70).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`seq\reslist_cleanup_order_set`](../../docs/core_catalog/bindings/seq.lm2#L1847)
 
   Set reslist cleanup order. If APR_RESLIST_CLEANUP_FIRST is used the destructors will be called before child pools of the pool used to create the reslist are destroyed. This allows to explicitly destroy the child pools inside reslist destructors.
@@ -2007,6 +2209,8 @@ A queue transfers elements between producers and consumers. Blocking and try ope
   Source: [apr_reslist.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_reslist.h#L161) · [apr_reslist.h:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_reslist.h#L174)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_0c984ed69b916d02).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
 - [`seq\reslist_create`](../../docs/core_catalog/bindings/seq.lm2#L1943)
 
@@ -2024,6 +2228,8 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_ae5ebb2e4509d7b5).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`seq\reslist_destroy`](../../docs/core_catalog/bindings/seq.lm2#L2124)
 
   Destroy the given resource list and all resources controlled by this list. FIXME: Should this block until all resources become available, or maybe just destroy all the free ones, or maybe destroy them even though they might be in use by something else? Currently it will abort if there are resources that haven't been released, so there is an assumption that all resources have been released to the list before calling this function.
@@ -2039,6 +2245,8 @@ A queue transfers elements between producers and consumers. Blocking and try ope
   Source: [apr_reslist.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_reslist.h#L97) · [apr_reslist.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_reslist.h#L108)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_d49dd64f5abbecab).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
 - [`seq\reslist_invalidate`](../../docs/core_catalog/bindings/seq.lm2#L1861)
 
@@ -2056,6 +2264,8 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_6a292ae0fc583572).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`seq\reslist_maintain`](../../docs/core_catalog/bindings/seq.lm2#L2131)
 
   Perform routine maintenance on the resource list. This call may instantiate new resources or expire old resources.
@@ -2071,6 +2281,8 @@ A queue transfers elements between producers and consumers. Blocking and try ope
   Source: [apr_reslist.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_reslist.h#L154) · [apr_reslist.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_reslist.h#L159)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_07e13cec6174dec1).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
 - [`seq\reslist_release`](../../docs/core_catalog/bindings/seq.lm2#L1868)
 
@@ -2088,6 +2300,8 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_0c913bd736cb83e6).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`seq\reslist_timeout_set`](../../docs/core_catalog/bindings/seq.lm2#L1832)
 
   Set the timeout the acquire will wait for a free resource when the maximum number of resources is exceeded.
@@ -2104,6 +2318,8 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_5fe60ccf3a413a16).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`seq\kmp_alloc`](../../docs/core_catalog/bindings/seq.lm2#L4294)
 
   **Call shape [`kmp_alloc`](../../docs/core_catalog/bindings/seq.lm2#L4294):**
@@ -2117,6 +2333,8 @@ A queue transfers elements between producers and consumers. Blocking and try ope
   Source: [kmempool.h:10](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kmempool.h#L10)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_6443aff1768f9e84).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 - [`seq\kmp_destroy`](../../docs/core_catalog/bindings/seq.lm2#L4312)
 
@@ -2132,6 +2350,8 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_e8c7a248698c2b49).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
+
 - [`seq\kmp_free`](../../docs/core_catalog/bindings/seq.lm2#L4304)
 
   **Call shape [`kmp_free`](../../docs/core_catalog/bindings/seq.lm2#L4304):**
@@ -2145,6 +2365,8 @@ A queue transfers elements between producers and consumers. Blocking and try ope
   Source: [kmempool.h:11](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kmempool.h#L11)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_e12d0dc607dc2dd2).
+
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 - [`seq\kmp_init`](../../docs/core_catalog/bindings/seq.lm2#L4586)
 
@@ -2160,6 +2382,8 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_ac11ad4c97cc8455).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
+
 - [`seq\kt_forpool`](../../docs/core_catalog/bindings/seq.lm2#L3621)
 
   **Call shape [`kt_forpool`](../../docs/core_catalog/bindings/seq.lm2#L3621):**
@@ -2173,6 +2397,8 @@ A queue transfers elements between producers and consumers. Blocking and try ope
   Source: [kthread.h:13](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kthread.h#L13)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_78ce89e770030eef).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 - [`seq\kt_forpool_destroy`](../../docs/core_catalog/bindings/seq.lm2#L4233)
 
@@ -2188,6 +2414,8 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_747c463067d38bd6).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
+
 - [`seq\kt_forpool_init`](../../docs/core_catalog/bindings/seq.lm2#L2821)
 
   **Call shape [`kt_forpool_init`](../../docs/core_catalog/bindings/seq.lm2#L2821):**
@@ -2201,6 +2429,8 @@ A queue transfers elements between producers and consumers. Blocking and try ope
   Source: [kthread.h:11](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kthread.h#L11)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_070b45324d58ab3a).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 - [`seq\ncproplistadd`](../../docs/core_catalog/bindings/seq.lm2#L4984)
 
@@ -2220,6 +2450,8 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_131c08cf61302f81).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
+
 - [`seq\ncproplistaddbytes`](../../docs/core_catalog/bindings/seq.lm2#L4946)
 
   Insert an instance of type NCP_BYTES
@@ -2237,6 +2469,8 @@ A queue transfers elements between producers and consumers. Blocking and try ope
   Source: [ncproplist.c:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ncproplist.c#L161) · [ncproplist.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncproplist.h#L107)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_e69dc69d7ab0bd27).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
 - [`seq\ncproplistaddx`](../../docs/core_catalog/bindings/seq.lm2#L4968)
 
@@ -2256,6 +2490,8 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_4479b77529462f0c).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
+
 - [`seq\ncproplistclone`](../../docs/core_catalog/bindings/seq.lm2#L5016)
 
   clone; keys are copies and values are copied using the NCPtypefcn
@@ -2271,6 +2507,8 @@ A queue transfers elements between producers and consumers. Blocking and try ope
   Source: [ncproplist.c:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ncproplist.c#L245) · [ncproplist.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncproplist.h#L113)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_d95d211b6bf80eba).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
 - [`seq\ncproplistfree`](../../docs/core_catalog/bindings/seq.lm2#L5059)
 
@@ -2289,6 +2527,8 @@ A queue transfers elements between producers and consumers. Blocking and try ope
   Source: [ncproplist.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ncproplist.c#L117) · [ncproplist.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncproplist.h#L101)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_2cbf45b1a479efe5).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
 - [`seq\ncproplistget`](../../docs/core_catalog/bindings/seq.lm2#L5003)
 
@@ -2310,6 +2550,8 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_ee0fd6dc1ce5c0a1).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
+
 - [`seq\ncproplistith`](../../docs/core_catalog/bindings/seq.lm2#L5036)
 
   get the ith key+value
@@ -2328,6 +2570,8 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_20e5392d6fbe37a6).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
+
 - [`seq\ncproplistnew`](../../docs/core_catalog/bindings/seq.lm2#L5047)
 
   Create, free, etc.
@@ -2345,6 +2589,8 @@ A queue transfers elements between producers and consumers. Blocking and try ope
   Source: [ncproplist.c:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ncproplist.c#L69) · [ncproplist.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncproplist.h#L99)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_f41262d052a68150).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
 <a id="purpose-sorting"></a>
 ## Sorting and search
@@ -2374,6 +2620,8 @@ Sorting orders elements through comparison or key digits. Binary search requires
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bac64a8eef051d64).
 
+  **Further reading:** [DevDocs: bsearch (related C operation)](https://devdocs.io/c/algorithm/bsearch) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_bsearch](https://wiki.libsdl.org/SDL3/SDL_bsearch) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`seq\bsearch_r`](../../docs/core_catalog/bindings/seq.lm2#L5458)
 
   Perform a binary search on a previously sorted array, passing a userdata pointer to the compare function.
@@ -2393,6 +2641,8 @@ Sorting orders elements through comparison or key digits. Binary search requires
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7e89d77f2bc56972).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_bsearch_r](https://wiki.libsdl.org/SDL3/SDL_bsearch_r) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`seq\qsort`](../../docs/core_catalog/bindings/seq.lm2#L5474)
 
   Sort an array.
@@ -2408,6 +2658,8 @@ Sorting orders elements through comparison or key digits. Binary search requires
   Source: [SDL_stdinc.h:1887](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1887) · [SDL_stdinc.h:1931](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1931)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6a204ba3f61235ee).
+
+  **Further reading:** [DevDocs: qsort (related C operation)](https://devdocs.io/c/algorithm/qsort) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_qsort](https://wiki.libsdl.org/SDL3/SDL_qsort) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`seq\qsort_r`](../../docs/core_catalog/bindings/seq.lm2#L5492)
 
@@ -2425,6 +2677,8 @@ Sorting orders elements through comparison or key digits. Binary search requires
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a08d2eedce8698a0).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_qsort_r](https://wiki.libsdl.org/SDL3/SDL_qsort_r) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`seq\radix_sort_u16`](../../docs/core_catalog/bindings/seq.lm2#L2430)
 
   **Call shape [`gb_radix_sort_u16`](../../docs/core_catalog/bindings/seq.lm2#L2430):**
@@ -2438,6 +2692,8 @@ Sorting orders elements through comparison or key digits. Binary search requires
   Source: [gb.h:1331](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1331)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_499c875eab45e1ac).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_radix_sort_u16](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1331)
 
 - [`seq\radix_sort_u32`](../../docs/core_catalog/bindings/seq.lm2#L2443)
 
@@ -2453,6 +2709,8 @@ Sorting orders elements through comparison or key digits. Binary search requires
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_607f282d424fad30).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_radix_sort_u32](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1332)
+
 - [`seq\radix_sort_u64`](../../docs/core_catalog/bindings/seq.lm2#L2456)
 
   **Call shape [`gb_radix_sort_u64`](../../docs/core_catalog/bindings/seq.lm2#L2456):**
@@ -2467,6 +2725,8 @@ Sorting orders elements through comparison or key digits. Binary search requires
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_525271138957a106).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_radix_sort_u64](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1333)
+
 - [`seq\radix_sort_u8`](../../docs/core_catalog/bindings/seq.lm2#L2469)
 
   **Call shape [`gb_radix_sort_u8`](../../docs/core_catalog/bindings/seq.lm2#L2469):**
@@ -2480,6 +2740,8 @@ Sorting orders elements through comparison or key digits. Binary search requires
   Source: [gb.h:1330](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1330)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_8c185bfe8960a726).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_radix_sort_u8](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1330)
 
 - [`seq\sort`](../../docs/core_catalog/bindings/seq.lm2#L2417)
 
@@ -2497,6 +2759,8 @@ Sorting orders elements through comparison or key digits. Binary search requires
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_3010a1a4b04d877e).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_sort](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1324)
+
 - [`seq\kson_by_index`](../../docs/core_catalog/bindings/seq.lm2#L3915)
 
   **Call shape [`kson_by_index`](../../docs/core_catalog/bindings/seq.lm2#L3915):**
@@ -2510,6 +2774,8 @@ Sorting orders elements through comparison or key digits. Binary search requires
   Source: [kson.h:58](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kson.h#L58)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_d6d933ac736dd654).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 - [`seq\kson_by_key`](../../docs/core_catalog/bindings/seq.lm2#L3903)
 
@@ -2525,6 +2791,8 @@ Sorting orders elements through comparison or key digits. Binary search requires
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_3d3fc868c10ca42c).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
+
 - [`seq\kson_by_path`](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_6a6994a7b0ac0713)
 
   **Call form `kson_by_path`:** variadic arguments require a finite typed specialization
@@ -2532,6 +2800,8 @@ Sorting orders elements through comparison or key digits. Binary search requires
   Source: [kson.h:37](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kson.h#L37)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_6a6994a7b0ac0713).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 - [`seq\kson_destroy`](../../docs/core_catalog/bindings/seq.lm2#L4528)
 
@@ -2547,6 +2817,8 @@ Sorting orders elements through comparison or key digits. Binary search requires
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_bc0a0cca7795359b).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
+
 - [`seq\kson_format`](../../docs/core_catalog/bindings/seq.lm2#L4391)
 
   **Call shape [`kson_format`](../../docs/core_catalog/bindings/seq.lm2#L4391):**
@@ -2560,6 +2832,8 @@ Sorting orders elements through comparison or key digits. Binary search requires
   Source: [kson.h:38](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kson.h#L38)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_65c59da2d3e09df6).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 - [`seq\kson_parse`](../../docs/core_catalog/bindings/seq.lm2#L2573)
 
@@ -2575,6 +2849,8 @@ Sorting orders elements through comparison or key digits. Binary search requires
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_0425f146f2569bbb).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
+
 - [`seq\lmx_ea_bsearch`](../../docs/core_catalog/bindings/seq.lm2#L2306)
 
   **Call shape [`lmx_ea_bsearch`](../../docs/core_catalog/bindings/seq.lm2#L2306):**
@@ -2588,6 +2864,8 @@ Sorting orders elements through comparison or key digits. Binary search requires
   Source: [lmx_ea_libc.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L59)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_582f7d6d42446691).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 - [`seq\lmx_ea_heapsort`](../../docs/core_catalog/bindings/seq.lm2#L2322)
 
@@ -2603,6 +2881,8 @@ Sorting orders elements through comparison or key digits. Binary search requires
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_5469bac945ea6632).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+
 - [`seq\lmx_ea_heapsort_r`](../../docs/core_catalog/bindings/seq.lm2#L2354)
 
   **Call shape [`lmx_ea_heapsort_r`](../../docs/core_catalog/bindings/seq.lm2#L2354):**
@@ -2616,6 +2896,8 @@ Sorting orders elements through comparison or key digits. Binary search requires
   Source: [lmx_ea_libc.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L63)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_4c1457398634b472).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 - [`seq\lmx_ea_qsort`](../../docs/core_catalog/bindings/seq.lm2#L2336)
 
@@ -2631,6 +2913,8 @@ Sorting orders elements through comparison or key digits. Binary search requires
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_2b8cc9503a024faf).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+
 - [`seq\lmx_ea_qsort_r`](../../docs/core_catalog/bindings/seq.lm2#L2370)
 
   **Call shape [`lmx_ea_qsort_r`](../../docs/core_catalog/bindings/seq.lm2#L2370):**
@@ -2644,6 +2928,8 @@ Sorting orders elements through comparison or key digits. Binary search requires
   Source: [lmx_ea_libc.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L61)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_e095861ff5677b80).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
 <a id="purpose-expressions"></a>
 ## Expression parsing and conversions
@@ -2670,6 +2956,8 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_ea927c0bef9072f1).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
+
 - [`seq\kbi_DNAcount64`](../../docs/core_catalog/bindings/seq.lm2#L4188)
 
   **Call shape [`kbi_DNAcount64`](../../docs/core_catalog/bindings/seq.lm2#L4188):**
@@ -2684,6 +2972,8 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_7df32c931ac1efdd).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
+
 - [`seq\kbi_popcount64`](../../docs/core_catalog/bindings/seq.lm2#L4605)
 
   **Call shape [`kbi_popcount64`](../../docs/core_catalog/bindings/seq.lm2#L4605):**
@@ -2697,6 +2987,8 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
   Source: [kbit.h:6](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kbit.h#L6)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_b4d0dbe3a1b44fd8).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 - [`seq\ke_core_sstq`](../../docs/core_catalog/bindings/seq.lm2#L3438)
 
@@ -2716,6 +3008,8 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_bb652c4c124466ac).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
+
 - [`seq\ke_core_strq`](../../docs/core_catalog/bindings/seq.lm2#L3414)
 
   Transform a real symmetric matrix to a tridiagonal matrix
@@ -2732,6 +3026,8 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_151dd692a6911762).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
+
 - [`seq\ke_destroy`](../../docs/core_catalog/bindings/seq.lm2#L4482)
 
   free memory allocated during parsing
@@ -2747,6 +3043,8 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
   Source: [kexpr.h:34](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kexpr.h#L34) · [kexpr.h:35](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kexpr.h#L35)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_7a7904e9de8bd086).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 - [`seq\ke_eigen_sd`](../../docs/core_catalog/bindings/seq.lm2#L3398)
 
@@ -2766,6 +3064,8 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_dfbe229775c63c57).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
+
 - [`seq\ke_eval`](../../docs/core_catalog/bindings/seq.lm2#L3878)
 
   evaluate expression; return error code; final value is returned via pointers
@@ -2782,6 +3082,8 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_54aa953f83028ec5).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
+
 - [`seq\ke_eval_int`](../../docs/core_catalog/bindings/seq.lm2#L3859)
 
   **Call shape [`ke_eval_int`](../../docs/core_catalog/bindings/seq.lm2#L3859):**
@@ -2796,6 +3098,8 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_204bff263cf8d2cf).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
+
 - [`seq\ke_eval_real`](../../docs/core_catalog/bindings/seq.lm2#L3848)
 
   **Call shape [`ke_eval_real`](../../docs/core_catalog/bindings/seq.lm2#L3848):**
@@ -2809,6 +3113,8 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
   Source: [kexpr.h:59](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kexpr.h#L59)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_c4c2774230082fc6).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 - [`seq\ke_parse`](../../docs/core_catalog/bindings/seq.lm2#L3168)
 
@@ -2826,6 +3132,8 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_fad7a63f20eb6de0).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
+
 - [`seq\ke_print`](../../docs/core_catalog/bindings/seq.lm2#L4382)
 
   print the expression in Reverse Polish notation (RPN)
@@ -2841,6 +3149,8 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
   Source: [kexpr.h:61](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kexpr.h#L61) · [kexpr.h:62](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kexpr.h#L62)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_3315d02ab00bf953).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 - [`seq\ke_unset`](../../docs/core_catalog/bindings/seq.lm2#L4463)
 
@@ -2858,6 +3168,8 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_02e4f818aba28355).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
+
 - [`seq\kurl_buflen`](../../docs/core_catalog/bindings/seq.lm2#L4120)
 
   **Call shape [`kurl_buflen`](../../docs/core_catalog/bindings/seq.lm2#L4120):**
@@ -2871,6 +3183,8 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
   Source: [kurl.h:32](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kurl.h#L32)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_561dd46dd2579bcd).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 - [`seq\kurl_close`](../../docs/core_catalog/bindings/seq.lm2#L4565)
 
@@ -2886,6 +3200,8 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_419fcb1ef4a5e3a0).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
+
 - [`seq\kurl_destroy`](../../docs/core_catalog/bindings/seq.lm2#L4224)
 
   **Call shape [`kurl_destroy`](../../docs/core_catalog/bindings/seq.lm2#L4224):**
@@ -2899,6 +3215,8 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
   Source: [kurl.h:25](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kurl.h#L25)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_4939f5d3b5eb24e3).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 - [`seq\kurl_dopen`](../../docs/core_catalog/bindings/seq.lm2#L2787)
 
@@ -2914,6 +3232,8 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_641b0b47e6c3d65c).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
+
 - [`seq\kurl_eof`](../../docs/core_catalog/bindings/seq.lm2#L4401)
 
   **Call shape [`kurl_eof`](../../docs/core_catalog/bindings/seq.lm2#L4401):**
@@ -2927,6 +3247,8 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
   Source: [kurl.h:35](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kurl.h#L35)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_f8e0bd2d1d84c821).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 - [`seq\kurl_error`](../../docs/core_catalog/bindings/seq.lm2#L4406)
 
@@ -2942,6 +3264,8 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_75a1e06a63d62b87).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
+
 - [`seq\kurl_fileno`](../../docs/core_catalog/bindings/seq.lm2#L4411)
 
   **Call shape [`kurl_fileno`](../../docs/core_catalog/bindings/seq.lm2#L4411):**
@@ -2955,6 +3279,8 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
   Source: [kurl.h:36](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kurl.h#L36)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_bd8691a0e231a6d6).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 - [`seq\kurl_init`](../../docs/core_catalog/bindings/seq.lm2#L4209)
 
@@ -2970,6 +3296,8 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_7a4ddbf7679d72cd).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
+
 - [`seq\kurl_open`](../../docs/core_catalog/bindings/seq.lm2#L3217)
 
   **Call shape [`kurl_open`](../../docs/core_catalog/bindings/seq.lm2#L3217):**
@@ -2983,6 +3311,8 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
   Source: [kurl.h:27](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kurl.h#L27)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_0cca500a4b08c221).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 - [`seq\kurl_read`](../../docs/core_catalog/bindings/seq.lm2#L4148)
 
@@ -2998,6 +3328,8 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_b90ee98781deacbf).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
+
 - [`seq\kurl_seek`](../../docs/core_catalog/bindings/seq.lm2#L4134)
 
   **Call shape [`kurl_seek`](../../docs/core_catalog/bindings/seq.lm2#L4134):**
@@ -3012,6 +3344,8 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_23c9c8d4325d88b7).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
+
 - [`seq\kurl_tell`](../../docs/core_catalog/bindings/seq.lm2#L4420)
 
   **Call shape [`kurl_tell`](../../docs/core_catalog/bindings/seq.lm2#L4420):**
@@ -3025,6 +3359,8 @@ Numeric helpers evaluate expressions, eigenvalues and bit-level statistics. Thei
   Source: [kurl.h:34](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kurl.h#L34)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_fb43f7497500e365).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 <a id="purpose-statistical"></a>
 ## Random and statistical sequences
@@ -3049,6 +3385,8 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_97684286baa2bfe7).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: calloc2](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L97)
+
 - [`seq\crand32_from`](../../docs/core_catalog/bindings/seq.lm2#L7394)
 
   **Call shape [`crand32_from`](../../docs/core_catalog/bindings/seq.lm2#L7394):**
@@ -3062,6 +3400,8 @@ Generators retain state between samples, distributions transform random values, 
   Source: [random.h:185](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L185)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_588cc6a864b59ec6).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: crand32_from](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L185)
 
 - [`seq\crand32_make_uniform`](../../docs/core_catalog/bindings/seq.lm2#L6187)
 
@@ -3077,6 +3417,8 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_ba45c3005f8eb2ca).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: crand32_make_uniform](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L202)
+
 - [`seq\crand32_real`](../../docs/core_catalog/bindings/seq.lm2#L7056)
 
   **Call shape [`crand32_real`](../../docs/core_catalog/bindings/seq.lm2#L7056):**
@@ -3090,6 +3432,8 @@ Generators retain state between samples, distributions transform random values, 
   Source: [random.h:191](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L191)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_69c44d1a57682945).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: crand32_real](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L191)
 
 - [`seq\crand32_real_r`](../../docs/core_catalog/bindings/seq.lm2#L6762)
 
@@ -3105,6 +3449,8 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_a1d020e6e48bc2c1).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: crand32_real_r](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L174)
+
 - [`seq\crand32_seed`](../../docs/core_catalog/bindings/seq.lm2#L7402)
 
   **Call shape [`crand32_seed`](../../docs/core_catalog/bindings/seq.lm2#L7402):**
@@ -3118,6 +3464,8 @@ Generators retain state between samples, distributions transform random values, 
   Source: [random.h:182](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L182)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_a502f5810dcd5c8a).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: crand32_seed](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L182)
 
 - [`seq\crand32_seed_r`](../../docs/core_catalog/bindings/seq.lm2#L6751)
 
@@ -3133,6 +3481,8 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_2db2a89c1ea677e6).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: crand32_seed_r](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L156)
+
 - [`seq\crand32_uint`](../../docs/core_catalog/bindings/seq.lm2#L7069)
 
   **Call shape [`crand32_uint`](../../docs/core_catalog/bindings/seq.lm2#L7069):**
@@ -3146,6 +3496,8 @@ Generators retain state between samples, distributions transform random values, 
   Source: [random.h:188](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L188)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_dada9cb43f6a0463).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: crand32_uint](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L188)
 
 - [`seq\crand32_uint_r`](../../docs/core_catalog/bindings/seq.lm2#L6774)
 
@@ -3163,6 +3515,8 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_077602592beeda33).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: crand32_uint_r](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L165)
+
 - [`seq\crand32_uniform`](../../docs/core_catalog/bindings/seq.lm2#L7278)
 
   **Call shape [`crand32_uniform`](../../docs/core_catalog/bindings/seq.lm2#L7278):**
@@ -3176,6 +3530,8 @@ Generators retain state between samples, distributions transform random values, 
   Source: [random.h:217](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L217)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_434330eb371ca80d).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: crand32_uniform](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L217)
 
 - [`seq\crand32_uniform_r`](../../docs/core_catalog/bindings/seq.lm2#L6788)
 
@@ -3191,6 +3547,8 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_e0ff6eab63085cf2).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: crand32_uniform_r](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L209)
+
 - [`seq\crand64_from`](../../docs/core_catalog/bindings/seq.lm2#L7412)
 
   **Call shape [`crand64_from`](../../docs/core_catalog/bindings/seq.lm2#L7412):**
@@ -3204,6 +3562,8 @@ Generators retain state between samples, distributions transform random values, 
   Source: [random.h:102](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L102)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_baf3789147a850db).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: crand64_from](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L102)
 
 - [`seq\crand64_make_uniform`](../../docs/core_catalog/bindings/seq.lm2#L6199)
 
@@ -3219,6 +3579,8 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_97f2b1aa7b0b2db4).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: crand64_make_uniform](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L119)
+
 - [`seq\crand64_normal`](../../docs/core_catalog/bindings/seq.lm2#L7288)
 
   **Call shape [`crand64_normal`](../../docs/core_catalog/bindings/seq.lm2#L7288):**
@@ -3232,6 +3594,8 @@ Generators retain state between samples, distributions transform random values, 
   Source: [random.h:43](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L43)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_79bc13c6d1ef2fbe).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: crand64_normal](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L43)
 
 - [`seq\crand64_normal_r`](../../docs/core_catalog/bindings/seq.lm2#L6836)
 
@@ -3247,6 +3611,8 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_0dd2972a7f0ae055).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: crand64_normal_r](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L44)
+
 - [`seq\crand64_real`](../../docs/core_catalog/bindings/seq.lm2#L7061)
 
   **Call shape [`crand64_real`](../../docs/core_catalog/bindings/seq.lm2#L7061):**
@@ -3260,6 +3626,8 @@ Generators retain state between samples, distributions transform random values, 
   Source: [random.h:108](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L108)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_7aff763c7397aa02).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: crand64_real](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L108)
 
 - [`seq\crand64_real_r`](../../docs/core_catalog/bindings/seq.lm2#L6810)
 
@@ -3275,6 +3643,8 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_94196b470a5677e0).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: crand64_real_r](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L91)
+
 - [`seq\crand64_seed`](../../docs/core_catalog/bindings/seq.lm2#L7420)
 
   **Call shape [`crand64_seed`](../../docs/core_catalog/bindings/seq.lm2#L7420):**
@@ -3288,6 +3658,8 @@ Generators retain state between samples, distributions transform random values, 
   Source: [random.h:99](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L99)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_6e08cc81b5c9709b).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: crand64_seed](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L99)
 
 - [`seq\crand64_seed_r`](../../docs/core_catalog/bindings/seq.lm2#L6799)
 
@@ -3303,6 +3675,8 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_42d1258d700e3319).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: crand64_seed_r](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L73)
+
 - [`seq\crand64_uint`](../../docs/core_catalog/bindings/seq.lm2#L7077)
 
   **Call shape [`crand64_uint`](../../docs/core_catalog/bindings/seq.lm2#L7077):**
@@ -3316,6 +3690,8 @@ Generators retain state between samples, distributions transform random values, 
   Source: [random.h:105](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L105)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_705e426e5cdd70df).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: crand64_uint](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L105)
 
 - [`seq\crand64_uint_r`](../../docs/core_catalog/bindings/seq.lm2#L6822)
 
@@ -3333,6 +3709,8 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_0453ddda334a88dd).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: crand64_uint_r](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L82)
+
 - [`seq\crand64_uniform`](../../docs/core_catalog/bindings/seq.lm2#L7298)
 
   **Call shape [`crand64_uniform`](../../docs/core_catalog/bindings/seq.lm2#L7298):**
@@ -3347,6 +3725,8 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_011466c0fa53977e).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: crand64_uniform](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L149)
+
 - [`seq\crand64_uniform_r`](../../docs/core_catalog/bindings/seq.lm2#L6850)
 
   **Call shape [`crand64_uniform_r`](../../docs/core_catalog/bindings/seq.lm2#L6850):**
@@ -3360,6 +3740,8 @@ Generators retain state between samples, distributions transform random values, 
   Source: [random.h:139](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L139)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_e00bcec216e13b67).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc: crand64_uniform_r](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/random.h#L139)
 
 - [`seq\hmm_Q`](../../docs/core_catalog/bindings/seq.lm2#L3786)
 
@@ -3377,6 +3759,8 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_38d28ecff2186262).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: hmm_Q](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L89)
+
 - [`seq\hmm_Q0`](../../docs/core_catalog/bindings/seq.lm2#L3836)
 
   **Call shape [`hmm_Q0`](../../docs/core_catalog/bindings/seq.lm2#L3836):**
@@ -3390,6 +3774,8 @@ Generators retain state between samples, distributions transform random values, 
   Source: [khmm.h:90](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L90)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_8ab9b8dd7b27c47c).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: hmm_Q0](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L90)
 
 - [`seq\hmm_Viterbi`](../../docs/core_catalog/bindings/seq.lm2#L3799)
 
@@ -3407,6 +3793,8 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_4d0108a8a1c8b39a).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: hmm_Viterbi](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L74)
+
 - [`seq\hmm_add_expect`](../../docs/core_catalog/bindings/seq.lm2#L3730)
 
   add he0 counts to he1 counts
@@ -3422,6 +3810,8 @@ Generators retain state between samples, distributions transform random values, 
   Source: [khmm.c:344](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.c#L344) · [khmm.h:86](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L86)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_cdb1f0d3d77383c2).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: hmm_add_expect](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L87)
 
 - [`seq\hmm_backward`](../../docs/core_catalog/bindings/seq.lm2#L3810)
 
@@ -3439,6 +3829,8 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_0606e983e49f42ba).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: hmm_backward](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L77)
+
 - [`seq\hmm_delete_data`](../../docs/core_catalog/bindings/seq.lm2#L4429)
 
   **Call shape [`hmm_delete_data`](../../docs/core_catalog/bindings/seq.lm2#L4429):**
@@ -3452,6 +3844,8 @@ Generators retain state between samples, distributions transform random values, 
   Source: [khmm.h:69](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L69)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_a34e58252f35fa8b).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: hmm_delete_data](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L69)
 
 - [`seq\hmm_delete_exp`](../../docs/core_catalog/bindings/seq.lm2#L4438)
 
@@ -3467,6 +3861,8 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_b4ecf8377bdac2a5).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: hmm_delete_exp](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L72)
+
 - [`seq\hmm_delete_par`](../../docs/core_catalog/bindings/seq.lm2#L4447)
 
   **Call shape [`hmm_delete_par`](../../docs/core_catalog/bindings/seq.lm2#L4447):**
@@ -3480,6 +3876,8 @@ Generators retain state between samples, distributions transform random values, 
   Source: [khmm.h:66](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L66)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_7fcbac7ebdf22e16).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: hmm_delete_par](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L66)
 
 - [`seq\hmm_expect`](../../docs/core_catalog/bindings/seq.lm2#L3756)
 
@@ -3497,6 +3895,8 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_52e3a753c87ca7f4).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: hmm_expect](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L85)
+
 - [`seq\hmm_forward`](../../docs/core_catalog/bindings/seq.lm2#L3817)
 
   forward algorithm
@@ -3512,6 +3912,8 @@ Generators retain state between samples, distributions transform random values, 
   Source: [khmm.c:143](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.c#L143) · [khmm.h:76](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L76)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_8389c1ec5280e5e2).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: hmm_forward](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L76)
 
 - [`seq\hmm_lk`](../../docs/core_catalog/bindings/seq.lm2#L4361)
 
@@ -3529,6 +3931,8 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_f29b7270c41e4a0e).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: hmm_lk](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L79)
+
 - [`seq\hmm_new_data`](../../docs/core_catalog/bindings/seq.lm2#L3334)
 
   initialize and destroy hmm_data_t
@@ -3544,6 +3948,8 @@ Generators retain state between samples, distributions transform random values, 
   Source: [khmm.c:35](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.c#L35) · [khmm.h:67](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L67)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_56c17ecfddd8f7d6).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: hmm_new_data](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L68)
 
 - [`seq\hmm_new_exp`](../../docs/core_catalog/bindings/seq.lm2#L4372)
 
@@ -3561,6 +3967,8 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_eef47ff45daf158f).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: hmm_new_exp](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L71)
+
 - [`seq\hmm_new_par`](../../docs/core_catalog/bindings/seq.lm2#L2799)
 
   initialize and destroy hmm_par_t
@@ -3576,6 +3984,8 @@ Generators retain state between samples, distributions transform random values, 
   Source: [khmm.c:8](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.c#L8) · [khmm.h:64](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L64)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_146269dc5da7c7de).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: hmm_new_par](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L65)
 
 - [`seq\hmm_post_decode`](../../docs/core_catalog/bindings/seq.lm2#L3824)
 
@@ -3593,6 +4003,8 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_896d6db68f4a1387).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: hmm_post_decode](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L83)
+
 - [`seq\hmm_post_state`](../../docs/core_catalog/bindings/seq.lm2#L3773)
 
   posterior probability at the position on the sequence
@@ -3608,6 +4020,8 @@ Generators retain state between samples, distributions transform random values, 
   Source: [khmm.c:284](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.c#L284) · [khmm.h:80](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L80)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_d49a601b24731755).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: hmm_post_state](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L81)
 
 - [`seq\hmm_pre_backward`](../../docs/core_catalog/bindings/seq.lm2#L4453)
 
@@ -3625,6 +4039,8 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_4fb2bac07983c619).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: hmm_pre_backward](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L75)
+
 - [`seq\hmm_simulate`](../../docs/core_catalog/bindings/seq.lm2#L3743)
 
   simulate sequences
@@ -3641,6 +4057,8 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_d936d36d9ec5b7c2).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: hmm_simulate](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L92)
+
 - [`seq\kr_drand_r`](../../docs/core_catalog/bindings/seq.lm2#L4502)
 
   **Call shape [`kr_drand_r`](../../docs/core_catalog/bindings/seq.lm2#L4502):**
@@ -3654,6 +4072,8 @@ Generators retain state between samples, distributions transform random values, 
   Source: [krng.h:47](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/krng.h#L47)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_e04f1401b500c272).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 - [`seq\kr_rand_r`](../../docs/core_catalog/bindings/seq.lm2#L4511)
 
@@ -3669,6 +4089,8 @@ Generators retain state between samples, distributions transform random values, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_4bd0f812a24298f5).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
+
 - [`seq\kr_srand_r`](../../docs/core_catalog/bindings/seq.lm2#L4053)
 
   **Call shape [`kr_srand_r`](../../docs/core_catalog/bindings/seq.lm2#L4053):**
@@ -3682,6 +4104,8 @@ Generators retain state between samples, distributions transform random values, 
   Source: [krng.h:41](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/krng.h#L41)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_876368020a19db7b).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 - [`seq\stbds_rand_seed`](../../docs/core_catalog/bindings/seq.lm2#L5758)
 
@@ -3698,6 +4122,8 @@ Generators retain state between samples, distributions transform random values, 
   Source: [stb_ds.h:514](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L514) · [stb_ds.h:515](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L515)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_5bd3b03bb8fc2135).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 <a id="base-array-access"></a>
 ## Indexing, slices and broadcasting

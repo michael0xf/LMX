@@ -61,6 +61,8 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_66075bf45dd6b172).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 - [`image\WebPAnimDecoderGetInfo`](../../docs/core_catalog/bindings/image.lm2#L70510)
 
   Get global information about the animation. Parameters: dec - (in) decoder instance to get information from. info - (out) global information fetched from the animation.
@@ -78,6 +80,8 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   Source: [demux.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L307) · [demux.h:313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L313)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_02dde58c9e069586).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 - [`image\WebPAnimDecoderNew`](../../docs/core_catalog/bindings/image.lm2#L70643)
 
@@ -98,6 +102,8 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_95db820e57ddacec).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 - [`image\WebPAnimDecoderNewInternal`](../../docs/core_catalog/bindings/image.lm2#L70658)
 
   Internal, version-checked, entry point.
@@ -114,6 +120,8 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_e22a86c2433a1f0e).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 - [`image\WebPAnimDecoderReset`](../../docs/core_catalog/bindings/image.lm2#L71120)
 
   Resets the WebPAnimDecoder object, so that next call to WebPAnimDecoderGetNext() will restart decoding from 1st frame. This would be helpful when all frames need to be decoded multiple times (e.g. info.loop_count times) without destroying and recreating the 'dec' object. Parameters: dec - (in/out) decoder instance to be reset
@@ -129,6 +137,8 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   Source: [demux.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L341) · [demux.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L347)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_98afffb434fd0f73).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 - [`image\WebPGetFeatures`](../../docs/core_catalog/bindings/image.lm2#L69504)
 
@@ -166,6 +176,8 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_c741ecf142d92c30).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 - [`image\WebPGetFeaturesInternal`](../../docs/core_catalog/bindings/image.lm2#L69521)
 
   Internal, version-checked, entry point
@@ -181,6 +193,8 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   Source: [decode.h:425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L425) · [decode.h:426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L426)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_16104e47d61a86fa).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 - [`image\WebPGetInfo`](../../docs/core_catalog/bindings/image.lm2#L69591)
 
@@ -198,6 +212,8 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_7c1bbc2db18b2bae).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 - [`image\WebPIDecGetRGB`](../../docs/core_catalog/bindings/image.lm2#L70734)
 
   Returns the RGB/A image decoded so far. Returns NULL if output params are not initialized yet. The RGB/A output type corresponds to the colorspace specified during call to WebPINewDecoder() or WebPINewRGB(). *last_y is the index of last decoded row in raster scan order. Some pointers (*last_y, *width etc.) can be NULL if corresponding information is not needed. The values in these pointers are only valid on successful (non-NULL) return.
@@ -213,6 +229,8 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   Source: [decode.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L344) · [decode.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L351)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_c2c085d0415ee669).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 - [`image\WebPIDecGetYUV`](../../docs/core_catalog/bindings/image.lm2#L70811)
 
@@ -230,6 +248,8 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_b2d698f8b40eca13).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 - [`image\WebPIDecGetYUVA`](../../docs/core_catalog/bindings/image.lm2#L70785)
 
   Same as above function to get a YUVA image. Returns pointer to the luma plane or NULL in case of error. If there is no alpha information the alpha pointer '*a' will be returned NULL.
@@ -246,6 +266,8 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_40d124326ab6c82f).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 - [`image\stbi_zlib_decode_malloc_guesssize_headerflag`](../../docs/core_catalog/bindings/image.lm2#L77607)
 
   **Call shape [`stbi_zlib_decode_malloc_guesssize_headerflag`](../../docs/core_catalog/bindings/image.lm2#L77607):**
@@ -259,6 +281,8 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   Source: [stb_image.h:594](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L594)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_c66a0c5218e9642b).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_zlib_decode_malloc_guesssize_headerflag](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L594)
 
 - [`image\stbi_zlib_decode_noheader_buffer`](../../docs/core_catalog/bindings/image.lm2#L78259)
 
@@ -274,6 +298,8 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_8762bef6a229dccd).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_zlib_decode_noheader_buffer](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L599)
+
 - [`image\stbi_zlib_decode_noheader_malloc`](../../docs/core_catalog/bindings/image.lm2#L77628)
 
   **Call shape [`stbi_zlib_decode_noheader_malloc`](../../docs/core_catalog/bindings/image.lm2#L77628):**
@@ -287,6 +313,8 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   Source: [stb_image.h:598](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L598)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_c9689ef6f7256d9e).
+
+  **Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_zlib_decode_noheader_malloc](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L598)
 
 <a id="family-decoding-incremental"></a>
 ### Frame and incremental decoding
@@ -326,6 +354,8 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_13a135dceeaaa027).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 - [`image\WebPAnimDecoderHasMoreFrames`](../../docs/core_catalog/bindings/image.lm2#L71423)
 
   Check if there are more frames left to decode. Parameters: dec - (in) decoder instance to be checked.
@@ -345,6 +375,8 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_dfcac8f66bb386c1).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 - [`image\WebPIAppend`](../../docs/core_catalog/bindings/image.lm2#L70114)
 
   Copies and decodes the next available data. Returns VP8_STATUS_OK when the image is successfully decoded. Returns VP8_STATUS_SUSPENDED when more data is expected. Returns error in other cases.
@@ -360,6 +392,8 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   Source: [decode.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L330) · [decode.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L333)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_bf53114ed94e0da4).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 - [`image\WebPIDecode`](../../docs/core_catalog/bindings/image.lm2#L69555)
 
@@ -377,6 +411,8 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_b7074d203398c28e).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 - [`image\WebPIDecodedArea`](../../docs/core_catalog/bindings/image.lm2#L70755)
 
   Generic call to retrieve information about the displayable area. If non NULL, the left/right/width/height pointers are filled with the visible rectangular area so far. Returns NULL in case the incremental decoder object is in an invalid state. Otherwise returns the pointer to the internal representation. This structure is read-only, tied to WebPIDecoder's lifespan and should not be modified.
@@ -392,6 +428,8 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   Source: [decode.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L372) · [decode.h:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L378)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_3decc44ce71f3c18).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 - [`image\WebPIDelete`](../../docs/core_catalog/bindings/image.lm2#L71294)
 
@@ -409,6 +447,8 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_bce7062b00b5902f).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 - [`image\WebPINewDecoder`](../../docs/core_catalog/bindings/image.lm2#L71261)
 
   Creates a new incremental decoder with the supplied buffer parameter. This output_buffer can be passed NULL, in which case a default output buffer is used (with MODE_RGB). Otherwise, an internal reference to 'output_buffer' is kept, which means that the lifespan of 'output_buffer' must be larger than that of the returned WebPIDecoder object. The supplied 'output_buffer' content MUST NOT be changed between calls to WebPIAppend() or WebPIUpdate() unless 'output_buffer.is_external_memory' is not set to 0. In such a case, it is allowed to modify the pointers, size and stride of output_buffer.u.RGBA or output_buffer.u.YUVA, provided they remain within valid bounds. All other fields of WebPDecBuffer MUST remain constant between calls. Returns NULL if the allocation failed.
@@ -424,6 +464,8 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   Source: [idec_dec.c:658](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/dec/idec_dec.c#L658) · [decode.h:273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L273)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_0c211d5c4434c924).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 - [`image\WebPINewRGB`](../../docs/core_catalog/bindings/image.lm2#L69303)
 
@@ -441,6 +483,8 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_7ff7f15c485b24fd).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 - [`image\WebPINewYUV`](../../docs/core_catalog/bindings/image.lm2#L71046)
 
   Deprecated version of the above, without the alpha plane. Kept for backward compatibility.
@@ -456,6 +500,8 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   Source: [decode.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L319) · [decode.h:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L321)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_0059a7469d5b820e).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 - [`image\WebPINewYUVA`](../../docs/core_catalog/bindings/image.lm2#L71019)
 
@@ -473,6 +519,8 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_2cee5b557c32f941).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 - [`image\WebPIUpdate`](../../docs/core_catalog/bindings/image.lm2#L70124)
 
   A variant of the above function to be used when data buffer contains partial data from the beginning. In this case data buffer is not copied to the internal memory. Note that the value of the 'data' pointer can change between calls to WebPIUpdate, for instance when the data buffer is resized to fit larger data.
@@ -488,6 +536,8 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   Source: [decode.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L336) · [decode.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L341)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_ef922be3d8759220).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 - [`image\WebPInitDecBuffer`](../../docs/core_catalog/bindings/image.lm2#L71238)
 
@@ -505,6 +555,8 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_1b850d7d394cb499).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 - [`image\WebPInitDecBufferInternal`](../../docs/core_catalog/bindings/image.lm2#L70085)
 
   Internal, version-checked, entry point
@@ -520,6 +572,8 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   Source: [buffer_dec.c:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/dec/buffer_dec.c#L230) · [decode.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L219)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_75c532d2ee127464).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 - [`image\WebPInitDecoderConfig`](../../docs/core_catalog/bindings/image.lm2#L71273)
 
@@ -537,6 +591,8 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_f5a5d54ac7373102).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 - [`image\WebPInitDecoderConfigInternal`](../../docs/core_catalog/bindings/image.lm2#L70098)
 
   Internal, version-checked, entry point
@@ -553,6 +609,8 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_a70d581cb47c50cf).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 - [`image\WebPIsAlphaMode`](../../docs/core_catalog/bindings/image.lm2#L68702)
 
   **Call shape [`WebPIsAlphaMode`](../../docs/core_catalog/bindings/image.lm2#L68702):**
@@ -566,6 +624,8 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   Source: [decode.h:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L171)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_f6024dfd2dc0da83).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 - [`image\WebPIsPremultipliedMode`](../../docs/core_catalog/bindings/image.lm2#L68708)
 
@@ -583,6 +643,8 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_488d43f9ec949f60).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 - [`image\WebPIsRGBMode`](../../docs/core_catalog/bindings/image.lm2#L68713)
 
   **Call shape [`WebPIsRGBMode`](../../docs/core_catalog/bindings/image.lm2#L68713):**
@@ -596,6 +658,8 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   Source: [decode.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L177)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_2dee8587081f65cc).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 - [`image\spng_decode_row`](../../docs/core_catalog/bindings/image.lm2#L67769)
 
@@ -631,6 +695,8 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_9b1d4c0ba9c35ee1).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_decode_row](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L470)
+
 - [`image\spng_decode_scanline`](../../docs/core_catalog/bindings/image.lm2#L67777)
 
   Progressive decode
@@ -647,6 +713,8 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_ec227e9e25325ecb).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_decode_scanline](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L469)
+
 - [`image\stbi_load_gif_from_memory`](../../docs/core_catalog/bindings/image.lm2#L78729)
 
   for stbi_load_from_file, file pointer is left pointing immediately after image
@@ -662,6 +730,8 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   Source: [stb_image.h:471](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L471) · [stb_image.h:475](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L475)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_b5b10c442ca2b571).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_load_gif_from_memory](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L475)
 
 <a id="family-decoding-files"></a>
 ### Reading files and streams
@@ -697,6 +767,8 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3a7bce868151416f).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_LoadBMP](https://wiki.libsdl.org/SDL3/SDL_LoadBMP) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\LoadBMP_IO`](../../docs/core_catalog/bindings/image.lm2#L75371)
 
   Load a BMP image from a seekable SDL data stream.
@@ -715,6 +787,8 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   Source: [SDL_surface.h:552](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L552) · [SDL_surface.h:572](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L572)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_39fc47f9b0415e49).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_LoadBMP_IO](https://wiki.libsdl.org/SDL3/SDL_LoadBMP_IO) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`image\LoadPNG`](../../docs/core_catalog/bindings/image.lm2#L75125)
 
@@ -735,6 +809,8 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f1608d6c1b448c77).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_LoadPNG](https://wiki.libsdl.org/SDL3/SDL_LoadPNG) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\LoadPNG_IO`](../../docs/core_catalog/bindings/image.lm2#L75379)
 
   Load a PNG image from a seekable SDL data stream.
@@ -753,6 +829,8 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   Source: [SDL_surface.h:644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L644) · [SDL_surface.h:668](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L668)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_439de9e0bb774c60).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_LoadPNG_IO](https://wiki.libsdl.org/SDL3/SDL_LoadPNG_IO) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`image\LoadSurface`](../../docs/core_catalog/bindings/image.lm2#L75132)
 
@@ -773,6 +851,8 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7a69859430d1651d).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_LoadSurface](https://wiki.libsdl.org/SDL3/SDL_LoadSurface) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\LoadSurface_IO`](../../docs/core_catalog/bindings/image.lm2#L75387)
 
   Load a BMP or PNG image from a seekable SDL data stream.
@@ -792,6 +872,8 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_255061f3065f7ac7).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_LoadSurface_IO](https://wiki.libsdl.org/SDL3/SDL_LoadSurface_IO) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\jd_prepare`](../../docs/core_catalog/bindings/image.lm2#L83284)
 
   TJpgDec API functions
@@ -808,6 +890,8 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_tjpgdec.md#method-capi_2d369764c2d816c7).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: JPEG](https://en.wikipedia.org/wiki/JPEG) · [Author's source: tjpgdec](https://elm-chan.org/fsw/tjpgd/00index.html)
+
 - [`image\lodepng_decode24_file`](../../docs/core_catalog/bindings/image.lm2#L72483)
 
   Same as lodepng_decode_file, but always decodes to 24-bit RGB raw image.
@@ -823,6 +907,8 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   Source: [lodepng.h:181](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L181) · [lodepng.h:185](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L185)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_4ef60fb082640e25).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_decode24_file](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L185)
 
 - [`image\lodepng_decode32_file`](../../docs/core_catalog/bindings/image.lm2#L72492)
 
@@ -860,6 +946,8 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_a957778a973168d6).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_decode32_file](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L178)
+
 - [`image\lodepng_decode_file`](../../docs/core_catalog/bindings/image.lm2#L72514)
 
   Load PNG from disk, from file with given name. Same as the other decode functions, but instead takes a filename as input.
@@ -875,6 +963,8 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   Source: [lodepng.h:164](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L164) · [lodepng.h:170](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L170)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_0727a498dc88b698).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_decode_file](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L170)
 
 - [`image\lodepng_load_file`](../../docs/core_catalog/bindings/image.lm2#L72291)
 
@@ -917,6 +1007,8 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_849b11263f6983ce).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_load_file](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1179)
+
 - [`image\stbi_load_16_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L78595)
 
   **Call shape [`stbi_load_16_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L78595):**
@@ -930,6 +1022,8 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   Source: [stb_image.h:488](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L488)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_52b404e7dfec095c).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_load_16_from_callbacks](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L488)
 
 - [`image\stbi_load_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L78576)
 
@@ -945,6 +1039,8 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_63f4398042afd023).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_load_from_callbacks](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L466)
+
 - [`image\stbi_load_from_file`](../../docs/core_catalog/bindings/image.lm2#L77883)
 
   **Call shape [`stbi_load_from_file`](../../docs/core_catalog/bindings/image.lm2#L77883):**
@@ -958,6 +1054,8 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   Source: [stb_image.h:470](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L470)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_89715e7a5d12f9cc).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_load_from_file](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L470)
 
 - [`image\stbi_load_from_file_16`](../../docs/core_catalog/bindings/image.lm2#L77900)
 
@@ -973,6 +1071,8 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_93e91ba8166864dd).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_load_from_file_16](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L492)
+
 - [`image\stbi_loadf_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L78557)
 
   **Call shape [`stbi_loadf_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L78557):**
@@ -987,6 +1087,8 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_16e530e2fafb691d).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_loadf_from_callbacks](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L501)
+
 - [`image\stbi_loadf_from_file`](../../docs/core_catalog/bindings/image.lm2#L77866)
 
   **Call shape [`stbi_loadf_from_file`](../../docs/core_catalog/bindings/image.lm2#L77866):**
@@ -1000,6 +1102,8 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   Source: [stb_image.h:505](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L505)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_8e39fc20fea207ce).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_loadf_from_file](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L505)
 
 <a id="example-capi_2d369764c2d816c7"></a>
 #### Call template: `image\jd_prepare`
@@ -1082,6 +1186,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1f49c37b8c186e64).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_ReadSurfacePixel](https://wiki.libsdl.org/SDL3/SDL_ReadSurfacePixel) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\ReadSurfacePixelFloat`](../../docs/core_catalog/bindings/image.lm2#L75726)
 
   Retrieves a single pixel from a surface.
@@ -1101,6 +1207,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c90578d59c7e9bab).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_ReadSurfacePixelFloat](https://wiki.libsdl.org/SDL3/SDL_ReadSurfacePixelFloat) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\WebPAnimDecoderGetDemuxer`](../../docs/core_catalog/bindings/image.lm2#L71435)
 
   Grab the internal demuxer object. Getting the demuxer object can be useful if one wants to use operations only available through demuxer; e.g. to get XMP/EXIF/ICC metadata. The returned demuxer object is owned by 'dec' and is valid only until the next call to WebPAnimDecoderDelete().
@@ -1116,6 +1224,8 @@ Test execution status: `NOT_RUN`.
   Source: [demux.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L349) · [demux.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L357)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_18d57f56c95fea96).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 - [`image\WebPAnimDecoderOptionsInit`](../../docs/core_catalog/bindings/image.lm2#L71133)
 
@@ -1133,6 +1243,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_942e9c1c9740dc84).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 - [`image\WebPAnimDecoderOptionsInitInternal`](../../docs/core_catalog/bindings/image.lm2#L69909)
 
   Internal, version-checked, entry point.
@@ -1148,6 +1260,8 @@ Test execution status: `NOT_RUN`.
   Source: [demux.h:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L263) · [demux.h:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L264)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_30b8d87f1888b07c).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 - [`image\WebPDecode`](../../docs/core_catalog/bindings/image.lm2#L69538)
 
@@ -1165,6 +1279,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_591f64bd91e96981).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 - [`image\WebPDecodeARGB`](../../docs/core_catalog/bindings/image.lm2#L69607)
 
   Same as WebPDecodeRGBA, but returning A, R, G, B, A, R, G, B... ordered data.
@@ -1181,6 +1297,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_cc476b7a228e3ee0).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 - [`image\WebPDecodeARGBInto`](../../docs/core_catalog/bindings/image.lm2#L69692)
 
   **Call shape [`WebPDecodeARGBInto`](../../docs/core_catalog/bindings/image.lm2#L69692):**
@@ -1194,6 +1312,8 @@ Test execution status: `NOT_RUN`.
   Source: [decode.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L106)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_7050e504f2cc5009).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 - [`image\WebPDecodeBGR`](../../docs/core_catalog/bindings/image.lm2#L69616)
 
@@ -1211,6 +1331,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_acf44acd46b24af9).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 - [`image\WebPDecodeBGRA`](../../docs/core_catalog/bindings/image.lm2#L69625)
 
   Same as WebPDecodeRGBA, but returning B, G, R, A, B, G, R, A... ordered data.
@@ -1227,6 +1349,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_02837e3b1257497e).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 - [`image\WebPDecodeBGRAInto`](../../docs/core_catalog/bindings/image.lm2#L69701)
 
   **Call shape [`WebPDecodeBGRAInto`](../../docs/core_catalog/bindings/image.lm2#L69701):**
@@ -1241,6 +1365,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_c82e687311322e00).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 - [`image\WebPDecodeBGRInto`](../../docs/core_catalog/bindings/image.lm2#L69710)
 
   **Call shape [`WebPDecodeBGRInto`](../../docs/core_catalog/bindings/image.lm2#L69710):**
@@ -1254,6 +1380,8 @@ Test execution status: `NOT_RUN`.
   Source: [decode.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L118)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_dfc8b2d3fbe836af).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 - [`image\WebPDecodeRGB`](../../docs/core_catalog/bindings/image.lm2#L69635)
 
@@ -1271,6 +1399,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_4b9f63238488dda1).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 - [`image\WebPDecodeRGBA`](../../docs/core_catalog/bindings/image.lm2#L69646)
 
   Decodes WebP images pointed to by 'data' and returns RGBA samples, along with the dimensions in *width and *height. The ordering of samples in memory is R, G, B, A, R, G, B, A... in scan order (endian-independent). The returned pointer should be deleted calling WebPFree(). Returns NULL in case of error.
@@ -1286,6 +1416,8 @@ Test execution status: `NOT_RUN`.
   Source: [decode.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L56) · [decode.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L61)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_bc8d3e78c0477a13).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 - [`image\WebPDecodeRGBAInto`](../../docs/core_catalog/bindings/image.lm2#L69722)
 
@@ -1303,6 +1435,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_c1b65e9bbb83cc6d).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 - [`image\WebPDecodeRGBInto`](../../docs/core_catalog/bindings/image.lm2#L69732)
 
   RGB and BGR variants. Here too the transparency information, if present, will be dropped and ignored.
@@ -1318,6 +1452,8 @@ Test execution status: `NOT_RUN`.
   Source: [decode.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L113) · [decode.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L115)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_45e3764ce25cc545).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 - [`image\WebPDecodeYUV`](../../docs/core_catalog/bindings/image.lm2#L69674)
 
@@ -1335,6 +1471,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_fc1103b16018c4f2).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 - [`image\WebPDecodeYUVInto`](../../docs/core_catalog/bindings/image.lm2#L69766)
 
   WebPDecodeYUVInto() is a variant of WebPDecodeYUV() that operates directly into pre-allocated luma/chroma plane buffers. This function requires the strides to be passed: one for the luma plane and one for each of the chroma ones. The size of each plane buffer is passed as 'luma_size', 'u_size' and 'v_size' respectively. Pointer to the luma plane ('*luma') is returned or NULL if an error occurred during decoding (or because some buffers were found to be too small).
@@ -1350,6 +1488,8 @@ Test execution status: `NOT_RUN`.
   Source: [decode.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L122) · [decode.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L129)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_2a8dbbe51df85a97).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 - [`image\WebPGetDecoderVersion`](../../docs/core_catalog/bindings/image.lm2#L71063)
 
@@ -1387,6 +1527,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_b4fa37c89c11a23d).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 - [`image\WebPValidateDecoderConfig`](../../docs/core_catalog/bindings/image.lm2#L71469)
 
   Returns true if 'config' is non-NULL and all configuration parameters are within their valid ranges.
@@ -1402,6 +1544,8 @@ Test execution status: `NOT_RUN`.
   Source: [decode.h:486](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L486) · [decode.h:488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L488)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_08225e06c96dde3f).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
 - [`image\bmp_decode`](../../docs/core_catalog/bindings/image.lm2#L67220)
 
@@ -1421,6 +1565,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libnsbmp.md#method-capi_61e3e1c3a25bfd45).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: BMP file format](https://en.wikipedia.org/wiki/BMP_file_format) · [Repository: libnsbmp: bmp_decode](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L202)
+
 - [`image\bmp_decode_trans`](../../docs/core_catalog/bindings/image.lm2#L67163)
 
   Decode a BMP using "limited transparency"
@@ -1439,6 +1585,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libnsbmp.md#method-capi_a70ae5a64bd1bfb3).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: BMP file format](https://en.wikipedia.org/wiki/BMP_file_format) · [Repository: libnsbmp: bmp_decode_trans](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L220)
+
 - [`image\cp_inflate`](../../docs/core_catalog/bindings/image.lm2#L2543)
 
   return 1 for success, 0 for failures
@@ -1455,6 +1603,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#method-capi_aaeba1d4aaa853bc).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: cute_png](https://github.com/RandyGaul/cute_headers)
+
 - [`image\cp_load_blank`](../../docs/core_catalog/bindings/image.lm2#L2431)
 
   **Call shape [`cp_load_blank`](../../docs/core_catalog/bindings/image.lm2#L2431):**
@@ -1468,6 +1618,8 @@ Test execution status: `NOT_RUN`.
   Source: [cute_png.h:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L171)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#method-capi_c045a2adb353bc95).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: cute_png](https://github.com/RandyGaul/cute_headers)
 
 - [`image\cp_load_indexed_png`](../../docs/core_catalog/bindings/image.lm2#L2359)
 
@@ -1485,6 +1637,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#method-capi_d6624ab61d095213).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: cute_png](https://github.com/RandyGaul/cute_headers)
+
 - [`image\cp_load_indexed_png_mem`](../../docs/core_catalog/bindings/image.lm2#L2488)
 
   **Call shape [`cp_load_indexed_png_mem`](../../docs/core_catalog/bindings/image.lm2#L2488):**
@@ -1498,6 +1652,8 @@ Test execution status: `NOT_RUN`.
   Source: [cute_png.h:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L182)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#method-capi_91c3e3dc9376e220).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: cute_png](https://github.com/RandyGaul/cute_headers)
 
 - [`image\cp_load_png`](../../docs/core_catalog/bindings/image.lm2#L2347)
 
@@ -1515,6 +1671,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#method-capi_c45af86eae44e39f).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: cute_png](https://github.com/RandyGaul/cute_headers)
+
 - [`image\cp_load_png_mem`](../../docs/core_catalog/bindings/image.lm2#L2477)
 
   **Call shape [`cp_load_png_mem`](../../docs/core_catalog/bindings/image.lm2#L2477):**
@@ -1528,6 +1686,8 @@ Test execution status: `NOT_RUN`.
   Source: [cute_png.h:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L170)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#method-capi_45d4b590b141bf91).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: cute_png](https://github.com/RandyGaul/cute_headers)
 
 - [`image\cp_load_png_wh`](../../docs/core_catalog/bindings/image.lm2#L2504)
 
@@ -1545,6 +1705,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#method-capi_1f6c5ef8d872f001).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: cute_png](https://github.com/RandyGaul/cute_headers)
+
 - [`image\jd_decomp`](../../docs/core_catalog/bindings/image.lm2#L83265)
 
   **Call shape [`jd_decomp`](../../docs/core_catalog/bindings/image.lm2#L83265):**
@@ -1558,6 +1720,8 @@ Test execution status: `NOT_RUN`.
   Source: [tjpgd.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tjpgdec/src/tjpgd.h#L95) · [tjpgd.c:1119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tjpgdec/src/tjpgd.c#L1119)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_tjpgdec.md#method-capi_ad25fd77f65640fe).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: JPEG](https://en.wikipedia.org/wiki/JPEG) · [Author's source: tjpgdec](https://elm-chan.org/fsw/tjpgd/00index.html)
 
 - [`image\lodepng_decode`](../../docs/core_catalog/bindings/image.lm2#L72592)
 
@@ -1595,6 +1759,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_35d8146afdd8698b).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_decode](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L984)
+
 - [`image\lodepng_decode24`](../../docs/core_catalog/bindings/image.lm2#L72533)
 
   Same as lodepng_decode_memory, but always decodes to 24-bit RGB raw image
@@ -1610,6 +1776,8 @@ Test execution status: `NOT_RUN`.
   Source: [lodepng.h:159](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L159) · [lodepng.h:160](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L160)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_a3f6bf3e99e19775).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_decode24](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L160)
 
 - [`image\lodepng_decode32`](../../docs/core_catalog/bindings/image.lm2#L72543)
 
@@ -1647,6 +1815,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_caf3978dd36bb36a).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_decode32](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L156)
+
 - [`image\lodepng_decode_memory`](../../docs/core_catalog/bindings/image.lm2#L72570)
 
   Converts PNG data in memory to raw pixel data. After decoding, its size is w * h * (bytes per pixel) bytes larger than initially. Bytes per pixel depends on colortype and bitdepth. Must be freed after usage with free(*out). Note: for 16-bit per channel colors, uses big endian format like PNG does.
@@ -1665,6 +1835,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_61b08626f94e1fb0).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_decode_memory](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L151)
+
 - [`image\lodepng_decoder_settings_init`](../../docs/core_catalog/bindings/image.lm2#L72731)
 
   **Call shape [`lodepng_decoder_settings_init`](../../docs/core_catalog/bindings/image.lm2#L72731):**
@@ -1678,6 +1850,8 @@ Test execution status: `NOT_RUN`.
   Source: [lodepng.h:848](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L848)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_55d09ab62f1b7a04).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_decoder_settings_init](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L848)
 
 - [`image\lodepng_inflate`](../../docs/core_catalog/bindings/image.lm2#L72357)
 
@@ -1694,6 +1868,8 @@ Test execution status: `NOT_RUN`.
   Source: [lodepng.h:1124](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1124) · [lodepng.h:1125](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1125)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_68eb03b9f9913253).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_inflate](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1125)
 
 - [`image\njDecode`](../../docs/core_catalog/bindings/image.lm2#L73196)
 
@@ -1713,6 +1889,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nanojpeg.md#method-capi_1fe68c07d348c766).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: JPEG](https://en.wikipedia.org/wiki/JPEG) · [Repository: nanojpeg](https://svn.emphy.de/nanojpeg/!svn/bc/21/trunk/nanojpeg/)
+
 - [`image\nsgif_frame_decode`](../../docs/core_catalog/bindings/image.lm2#L67447)
 
   Decodes a GIF frame.
@@ -1731,6 +1909,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.md#method-capi_bf297ee77f7bb39e).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Repository: libnsgif: nsgif_frame_decode](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L358)
+
 - [`image\qoi_decode`](../../docs/core_catalog/bindings/image.lm2#L73883)
 
   Decode a QOI image from memory.
@@ -1747,6 +1927,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_qoi.md#method-capi_3d56ff4bdb00c6eb).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QOI (image format)](https://en.wikipedia.org/wiki/QOI_%28image_format%29) · [Wikipedia: Image compression](https://en.wikipedia.org/wiki/Image_compression) · [Repository: qoi: qoi_decode](https://github.com/phoboslab/qoi/blob/ffb2d2cb74a1de60819b21b939f7209aa53e91c1/qoi.h#L289)
+
 - [`image\spng_decode_chunks`](../../docs/core_catalog/bindings/image.lm2#L68304)
 
   **Call shape [`spng_decode_chunks`](../../docs/core_catalog/bindings/image.lm2#L68304):**
@@ -1760,6 +1942,8 @@ Test execution status: `NOT_RUN`.
   Source: [spng.h:471](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L471)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_8713fcb90bc83a7c).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_decode_chunks](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L471)
 
 - [`image\spng_decode_image`](../../docs/core_catalog/bindings/image.lm2#L67796)
 
@@ -1797,6 +1981,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_ff43f251bf1564b7).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_decode_image](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L466)
+
 - [`image\spng_decoded_image_size`](../../docs/core_catalog/bindings/image.lm2#L67743)
 
   **Upstream usage excerpt:**
@@ -1831,6 +2017,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_990f3d70ee3bd816).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_decoded_image_size](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L463)
+
 - [`image\stbi_load`](../../docs/core_catalog/bindings/image.lm2#L77701)
 
   **Call shape [`stbi_load`](../../docs/core_catalog/bindings/image.lm2#L77701):**
@@ -1845,6 +2033,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_ef4d228ee73a8300).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_load](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L469)
+
 - [`image\stbi_load_16`](../../docs/core_catalog/bindings/image.lm2#L77718)
 
   **Call shape [`stbi_load_16`](../../docs/core_catalog/bindings/image.lm2#L77718):**
@@ -1858,6 +2048,8 @@ Test execution status: `NOT_RUN`.
   Source: [stb_image.h:491](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L491)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_f3d1c88d30a1d8ac).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_load_16](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L491)
 
 - [`image\stbi_load_16_from_memory`](../../docs/core_catalog/bindings/image.lm2#L78704)
 
@@ -1875,6 +2067,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_1a22a48a124f22b0).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_load_16_from_memory](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L487)
+
 - [`image\stbi_load_from_memory`](../../docs/core_catalog/bindings/image.lm2#L78684)
 
   /////////////////////////////////
@@ -1891,6 +2085,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_063ce5573bf961ee).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_load_from_memory](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L465)
+
 - [`image\stbi_loadf`](../../docs/core_catalog/bindings/image.lm2#L77684)
 
   **Call shape [`stbi_loadf`](../../docs/core_catalog/bindings/image.lm2#L77684):**
@@ -1904,6 +2100,8 @@ Test execution status: `NOT_RUN`.
   Source: [stb_image.h:504](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L504)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_e47d197b591ac2dc).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_loadf](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L504)
 
 - [`image\stbi_loadf_from_memory`](../../docs/core_catalog/bindings/image.lm2#L78664)
 
@@ -1921,6 +2119,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_2ecb151984dd9342).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_loadf_from_memory](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L500)
+
 - [`image\stbi_set_flip_vertically_on_load`](../../docs/core_catalog/bindings/image.lm2#L77258)
 
   flip the image vertically, so the first pixel in the output array is the bottom left
@@ -1937,6 +2137,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_f6a8bf57c199493f).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_set_flip_vertically_on_load](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L582)
+
 - [`image\stbi_set_flip_vertically_on_load_thread`](../../docs/core_catalog/bindings/image.lm2#L77263)
 
   **Call shape [`stbi_set_flip_vertically_on_load_thread`](../../docs/core_catalog/bindings/image.lm2#L77263):**
@@ -1950,6 +2152,8 @@ Test execution status: `NOT_RUN`.
   Source: [stb_image.h:589](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L589)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_8aaf4d9f0d959019).
+
+  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_set_flip_vertically_on_load_thread](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L589)
 
 - [`image\stbi_set_unpremultiply_on_load`](../../docs/core_catalog/bindings/image.lm2#L77273)
 
@@ -1967,6 +2171,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_fe812cfdf83974c7).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_set_unpremultiply_on_load](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L575)
+
 - [`image\stbi_set_unpremultiply_on_load_thread`](../../docs/core_catalog/bindings/image.lm2#L77281)
 
   as above, but only applies to images loaded on the thread that calls the function this function is only available if your compiler supports thread-local variables; calling it will fail to link if your compiler doesn't
@@ -1983,6 +2189,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_ef438d1748b09964).
 
+  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_set_unpremultiply_on_load_thread](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L587)
+
 - [`image\stbi_zlib_decode_buffer`](../../docs/core_catalog/bindings/image.lm2#L78251)
 
   **Call shape [`stbi_zlib_decode_buffer`](../../docs/core_catalog/bindings/image.lm2#L78251):**
@@ -1997,6 +2205,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_a9e633ae3dc3039a).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_zlib_decode_buffer](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L596)
+
 - [`image\stbi_zlib_decode_malloc`](../../docs/core_catalog/bindings/image.lm2#L77621)
 
   **Call shape [`stbi_zlib_decode_malloc`](../../docs/core_catalog/bindings/image.lm2#L77621):**
@@ -2010,6 +2220,8 @@ Test execution status: `NOT_RUN`.
   Source: [stb_image.h:595](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L595)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_6769853cc17a587f).
+
+  **Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_zlib_decode_malloc](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L595)
 
 - [`image\stbi_zlib_decode_malloc_guesssize`](../../docs/core_catalog/bindings/image.lm2#L77589)
 
@@ -2026,6 +2238,8 @@ Test execution status: `NOT_RUN`.
   Source: [stb_image.h:591](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L591) · [stb_image.h:593](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L593)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_ea955e0063a4c42e).
+
+  **Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_zlib_decode_malloc_guesssize](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L593)
 
 <a id="example-capi_b4fa37c89c11a23d"></a>
 #### Example: `image\WebPGetDecoderVersion`
@@ -2205,6 +2419,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_d20537252f8d2b7d).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+
 - [`image\bmp_analyse`](../../docs/core_catalog/bindings/image.lm2#L67149)
 
   Analyse a BMP prior to decoding.
@@ -2223,6 +2439,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libnsbmp.md#method-capi_8759baff11e227d5).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: BMP file format](https://en.wikipedia.org/wiki/BMP_file_format) · [Repository: libnsbmp: bmp_analyse](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L175)
+
 - [`image\gd_open_gif`](../../docs/core_catalog/bindings/image.lm2#L2635)
 
   **Call shape [`gd_open_gif`](../../docs/core_catalog/bindings/image.lm2#L2635):**
@@ -2236,6 +2454,8 @@ Test execution status: `NOT_RUN`.
   Source: [gifdec.h:45](https://github.com/lecram/gifdec/blob/1dcbae19363597314f6623010cc80abad4e47f7c/gifdec.h#L45)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_gifdec.md#method-capi_3f53eb9c0fa1f275).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Repository: gifdec: gd_open_gif](https://github.com/lecram/gifdec/blob/1dcbae19363597314f6623010cc80abad4e47f7c/gifdec.h#L45)
 
 - [`image\ico_analyse`](../../docs/core_catalog/bindings/image.lm2#L67193)
 
@@ -2254,6 +2474,8 @@ Test execution status: `NOT_RUN`.
   Source: [libnsbmp.c:1260](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/src/libnsbmp.c#L1260) · [libnsbmp.h:177](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L177)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libnsbmp.md#method-capi_2baf7620b7ee73b3).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: BMP file format](https://en.wikipedia.org/wiki/BMP_file_format) · [Repository: libnsbmp: ico_analyse](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L190)
 
 - [`image\qoi_read`](../../docs/core_catalog/bindings/image.lm2#L73866)
 
@@ -2290,5 +2512,7 @@ Test execution status: `NOT_RUN`.
   Source: [qoi.h:255](https://github.com/phoboslab/qoi/blob/ffb2d2cb74a1de60819b21b939f7209aa53e91c1/qoi.h#L255) · [qoi.h:265](https://github.com/phoboslab/qoi/blob/ffb2d2cb74a1de60819b21b939f7209aa53e91c1/qoi.h#L265)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_qoi.md#method-capi_0f9e4e5c78e5c435).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QOI (image format)](https://en.wikipedia.org/wiki/QOI_%28image_format%29) · [Wikipedia: Image compression](https://en.wikipedia.org/wiki/Image_compression) · [Repository: qoi: qoi_read](https://github.com/phoboslab/qoi/blob/ffb2d2cb74a1de60819b21b939f7209aa53e91c1/qoi.h#L265)
 
 [All operator groups](../operators.en.md) · [Images](image.en.md)

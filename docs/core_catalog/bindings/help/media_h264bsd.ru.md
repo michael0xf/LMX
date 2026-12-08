@@ -6,6 +6,8 @@
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
+† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+
 <a id="method-capi_964cfbb9c1c94a4c"></a>
 ## `abs`
 
@@ -34,6 +36,8 @@ video\h264bsd\abs(input_a)
 Источник: [h264bsd_util.h:178](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_util.h#L178)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: abs (связанная операция C)](https://devdocs.io/c/numeric/math/abs) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
 
 
 <a id="method-capi_cd69c1cba3d2e1c3"></a>
@@ -67,6 +71,8 @@ video\h264bsd\clip(input_x input_y input_z)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_30389ad9f77b4304"></a>
 ## `h264bsdActivateParamSets`
@@ -75,7 +81,7 @@ video\h264bsd\clip(input_x input_y input_z)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@storage_t` | — |
+| `pStorage` | `@storage_t` | Состояние декодера H.264 для обработки текущего изображения и битового потока. † |
 | `ppsId` | `u32` | — |
 | `isIdr` | `u32` | — |
 
@@ -115,6 +121,8 @@ video\h264bsd\h264bsdActivateParamSets(input_pStorage input_ppsId input_isIdr)
 
 Источник: [h264bsd_storage.c:265](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.c#L265) · [h264bsd_storage.h:164](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.h#L164)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_5951aef988d939ad"></a>
 ## `h264bsdAlloc`
@@ -137,6 +145,8 @@ storage_t * h264bsdAlloc ( )
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdAlloc](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L88)
+
 
 <a id="method-capi_c493a317820c48d2"></a>
 ## `h264bsdAllocateDpbImage`
@@ -145,7 +155,7 @@ storage_t * h264bsdAlloc ( )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dpb` | `@dpbStorage_t` | — |
+| `dpb` | `@dpbStorage_t` | Буфер декодированных изображений с опорными и выходными изображениями. † |
 
 **Тип результата LMX:** `@u8`.
 
@@ -174,6 +184,8 @@ video\h264bsd\h264bsdAllocateDpbImage(input_dpb)
 
 Источник: [h264bsd_dpb.c:863](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.c#L863) · [h264bsd_dpb.h:120](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L120)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdAllocateDpbImage](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L120)
+
 
 <a id="method-capi_579f9a88f15a1e05"></a>
 ## `h264bsdCheckAccessUnitBoundary`
@@ -182,9 +194,9 @@ video\h264bsd\h264bsdAllocateDpbImage(input_dpb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `@strmData_t` | — |
+| `strm` | `@strmData_t` | Состояние чтения битового потока H.264 и текущая битовая позиция. † |
 | `nuNext` | `@nalUnit_t` | — |
-| `storage` | `@storage_t` | — |
+| `storage` | `@storage_t` | Состояние декодера H.264 для обработки текущего изображения и битового потока. † |
 | `accessUnitBoundaryFlag` | `@u32` | — |
 
 **Тип результата LMX:** `u32`.
@@ -230,6 +242,8 @@ video\h264bsd\h264bsdCheckAccessUnitBoundary(input_strm input_nuNext input_stora
 
 Источник: [h264bsd_storage.c:591](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.c#L591) · [h264bsd_storage.h:168](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.h#L168)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_0db8ed298694531d"></a>
 ## `h264bsdCheckDeltaPicOrderCnt`
@@ -238,8 +252,8 @@ video\h264bsd\h264bsdCheckAccessUnitBoundary(input_strm input_nuNext input_stora
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `@strmData_t` | — |
-| `pSeqParamSet` | `@seqParamSet_t` | — |
+| `pStrmData` | `@strmData_t` | Состояние чтения битового потока H.264 и текущая битовая позиция. † |
+| `pSeqParamSet` | `@seqParamSet_t` | Набор параметров последовательности H.264. † |
 | `nalUnitType` | `nalUnitType_e` | — |
 | `picOrderPresentFlag` | `u32` | — |
 | `deltaPicOrderCnt` | `@i32` | — |
@@ -280,6 +294,8 @@ video\h264bsd\h264bsdCheckDeltaPicOrderCnt(input_pStrmData input_pSeqParamSet in
 
 Источник: [h264bsd_slice_header.c:1132](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.c#L1132) · [h264bsd_slice_header.h:166](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.h#L166)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_1174148e5fbc6891"></a>
 ## `h264bsdCheckDeltaPicOrderCntBottom`
@@ -288,8 +304,8 @@ video\h264bsd\h264bsdCheckDeltaPicOrderCnt(input_pStrmData input_pSeqParamSet in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `@strmData_t` | — |
-| `pSeqParamSet` | `@seqParamSet_t` | — |
+| `pStrmData` | `@strmData_t` | Состояние чтения битового потока H.264 и текущая битовая позиция. † |
+| `pSeqParamSet` | `@seqParamSet_t` | Набор параметров последовательности H.264. † |
 | `nalUnitType` | `nalUnitType_e` | — |
 | `deltaPicOrderCntBottom` | `@i32` | — |
 
@@ -328,6 +344,8 @@ video\h264bsd\h264bsdCheckDeltaPicOrderCntBottom(input_pStrmData input_pSeqParam
 
 Источник: [h264bsd_slice_header.c:1027](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.c#L1027) · [h264bsd_slice_header.h:160](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.h#L160)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_81591d8beefe24c3"></a>
 ## `h264bsdCheckFrameNum`
@@ -336,7 +354,7 @@ video\h264bsd\h264bsdCheckDeltaPicOrderCntBottom(input_pStrmData input_pSeqParam
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `@strmData_t` | — |
+| `pStrmData` | `@strmData_t` | Состояние чтения битового потока H.264 и текущая битовая позиция. † |
 | `maxFrameNum` | `u32` | — |
 | `frameNum` | `@u32` | — |
 
@@ -373,6 +391,8 @@ video\h264bsd\h264bsdCheckFrameNum(input_pStrmData input_maxFrameNum input_frame
 
 Источник: [h264bsd_slice_header.c:768](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.c#L768) · [h264bsd_slice_header.h:143](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.h#L143)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_854002bebf34e96e"></a>
 ## `h264bsdCheckGapsInFrameNum`
@@ -381,7 +401,7 @@ video\h264bsd\h264bsdCheckFrameNum(input_pStrmData input_maxFrameNum input_frame
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dpb` | `@dpbStorage_t` | — |
+| `dpb` | `@dpbStorage_t` | Буфер декодированных изображений с опорными и выходными изображениями. † |
 | `frameNum` | `u32` | — |
 | `isRefPic` | `u32` | — |
 | `gapsAllowed` | `u32` | — |
@@ -419,6 +439,8 @@ video\h264bsd\h264bsdCheckGapsInFrameNum(input_dpb input_frameNum input_isRefPic
 
 Источник: [h264bsd_dpb.c:1216](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.c#L1216) · [h264bsd_dpb.h:140](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L140)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdCheckGapsInFrameNum](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L140)
+
 
 <a id="method-capi_6db9ea50442da3cf"></a>
 ## `h264bsdCheckIdrPicId`
@@ -427,7 +449,7 @@ video\h264bsd\h264bsdCheckGapsInFrameNum(input_dpb input_frameNum input_isRefPic
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `@strmData_t` | — |
+| `pStrmData` | `@strmData_t` | Состояние чтения битового потока H.264 и текущая битовая позиция. † |
 | `maxFrameNum` | `u32` | — |
 | `nalUnitType` | `nalUnitType_e` | — |
 | `idrPicId` | `@u32` | — |
@@ -466,6 +488,8 @@ video\h264bsd\h264bsdCheckIdrPicId(input_pStrmData input_maxFrameNum input_nalUn
 
 Источник: [h264bsd_slice_header.c:842](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.c#L842) · [h264bsd_slice_header.h:148](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.h#L148)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_e9dd66b725dd4ab7"></a>
 ## `h264bsdCheckPicOrderCntLsb`
@@ -474,8 +498,8 @@ video\h264bsd\h264bsdCheckIdrPicId(input_pStrmData input_maxFrameNum input_nalUn
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `@strmData_t` | — |
-| `pSeqParamSet` | `@seqParamSet_t` | — |
+| `pStrmData` | `@strmData_t` | Состояние чтения битового потока H.264 и текущая битовая позиция. † |
+| `pSeqParamSet` | `@seqParamSet_t` | Набор параметров последовательности H.264. † |
 | `nalUnitType` | `nalUnitType_e` | — |
 | `picOrderCntLsb` | `@u32` | — |
 
@@ -513,6 +537,8 @@ video\h264bsd\h264bsdCheckPicOrderCntLsb(input_pStrmData input_pSeqParamSet inpu
 
 Источник: [h264bsd_slice_header.c:927](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.c#L927) · [h264bsd_slice_header.h:154](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.h#L154)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_cf139f0a061b16fd"></a>
 ## `h264bsdCheckPpsId`
@@ -521,7 +547,7 @@ video\h264bsd\h264bsdCheckPicOrderCntLsb(input_pStrmData input_pSeqParamSet inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `@strmData_t` | — |
+| `pStrmData` | `@strmData_t` | Состояние чтения битового потока H.264 и текущая битовая позиция. † |
 | `ppsId` | `@u32` | — |
 
 **Тип результата LMX:** `u32`.
@@ -557,6 +583,8 @@ video\h264bsd\h264bsdCheckPpsId(input_pStrmData input_ppsId)
 
 Источник: [h264bsd_slice_header.c:709](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.c#L709) · [h264bsd_slice_header.h:141](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.h#L141)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_fefd7a42662d0e33"></a>
 ## `h264bsdCheckPriorPicsFlag`
@@ -566,9 +594,9 @@ video\h264bsd\h264bsdCheckPpsId(input_pStrmData input_ppsId)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `noOutputOfPriorPicsFlag` | `@u32` | — |
-| `pStrmData` | `@const_strmData_t` | — |
-| `pSeqParamSet` | `@const_seqParamSet_t` | — |
-| `pPicParamSet` | `@const_picParamSet_t` | — |
+| `pStrmData` | `@const_strmData_t` | Состояние чтения битового потока H.264 и текущая битовая позиция. † |
+| `pSeqParamSet` | `@const_seqParamSet_t` | Набор параметров последовательности H.264. † |
+| `pPicParamSet` | `@const_picParamSet_t` | Набор параметров изображения H.264. † |
 | `nalUnitType` | `nalUnitType_e` | — |
 
 **Тип результата LMX:** `u32`.
@@ -591,6 +619,8 @@ video\h264bsd\h264bsdCheckPriorPicsFlag(input_noOutputOfPriorPicsFlag input_pStr
 
 Источник: [h264bsd_slice_header.c:1399](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.c#L1399) · [h264bsd_slice_header.h:180](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.h#L180)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_7b562c93a5e8138e"></a>
 ## `h264bsdCheckRedundantPicCnt`
@@ -599,9 +629,9 @@ video\h264bsd\h264bsdCheckPriorPicsFlag(input_noOutputOfPriorPicsFlag input_pStr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `@strmData_t` | — |
-| `pSeqParamSet` | `@seqParamSet_t` | — |
-| `pPicParamSet` | `@picParamSet_t` | — |
+| `pStrmData` | `@strmData_t` | Состояние чтения битового потока H.264 и текущая битовая позиция. † |
+| `pSeqParamSet` | `@seqParamSet_t` | Набор параметров последовательности H.264. † |
+| `pPicParamSet` | `@picParamSet_t` | Набор параметров изображения H.264. † |
 | `nalUnitType` | `nalUnitType_e` | — |
 | `redundantPicCnt` | `@u32` | — |
 
@@ -641,6 +671,8 @@ video\h264bsd\h264bsdCheckRedundantPicCnt(input_pStrmData input_pSeqParamSet inp
 
 Источник: [h264bsd_slice_header.c:1237](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.c#L1237) · [h264bsd_slice_header.h:173](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.h#L173)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_90e7a9011b0c9f94"></a>
 ## `h264bsdCheckValidParamSets`
@@ -649,7 +681,7 @@ video\h264bsd\h264bsdCheckRedundantPicCnt(input_pStrmData input_pSeqParamSet inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@storage_t` | — |
+| `pStorage` | `@storage_t` | Состояние декодера H.264 для обработки текущего изображения и битового потока. † |
 
 **Тип результата LMX:** `u32`.
 
@@ -680,6 +712,8 @@ video\h264bsd\h264bsdCheckValidParamSets(input_pStorage)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [h264bsd_decoder.c:847](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L847) · [h264bsd_decoder.h:82](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L82)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdCheckValidParamSets](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L82)
 
 
 <a id="method-capi_6088d056e53aaeea"></a>
@@ -712,6 +746,8 @@ video\h264bsd\h264bsdClearMbLayer(input_pMbLayer input_size)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_6bc174804c2ab2a4"></a>
 ## `h264bsdCompareSeqParamSets`
@@ -720,8 +756,8 @@ video\h264bsd\h264bsdClearMbLayer(input_pMbLayer input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pSps1` | `@seqParamSet_t` | — |
-| `pSps2` | `@seqParamSet_t` | — |
+| `pSps1` | `@seqParamSet_t` | Набор параметров последовательности H.264. † |
+| `pSps2` | `@seqParamSet_t` | Набор параметров последовательности H.264. † |
 
 **Тип результата LMX:** `u32`.
 
@@ -756,6 +792,8 @@ video\h264bsd\h264bsdCompareSeqParamSets(input_pSps1 input_pSps2)
 
 Источник: [h264bsd_seq_param_set.c:492](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_seq_param_set.c#L492) · [h264bsd_seq_param_set.h:84](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_seq_param_set.h#L84)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_c7d4a661db36e98d"></a>
 ## `h264bsdComputeSliceGroupMap`
@@ -764,7 +802,7 @@ video\h264bsd\h264bsdCompareSeqParamSets(input_pSps1 input_pSps2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@storage_t` | — |
+| `pStorage` | `@storage_t` | Состояние декодера H.264 для обработки текущего изображения и битового потока. † |
 | `sliceGroupChangeCycle` | `u32` | — |
 
 ```c
@@ -798,6 +836,8 @@ video\h264bsd\h264bsdComputeSliceGroupMap(input_pStorage input_sliceGroupChangeC
 
 Источник: [h264bsd_storage.c:556](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.c#L556) · [h264bsd_storage.h:165](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.h#L165)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_01075c0dd3ed3069"></a>
 ## `h264bsdConceal`
@@ -806,8 +846,8 @@ video\h264bsd\h264bsdComputeSliceGroupMap(input_pStorage input_sliceGroupChangeC
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@storage_t` | — |
-| `currImage` | `@image_t` | — |
+| `pStorage` | `@storage_t` | Состояние декодера H.264 для обработки текущего изображения и битового потока. † |
+| `currImage` | `@image_t` | Плоскости и размеры декодированного изображения H.264. † |
 | `sliceType` | `u32` | — |
 
 **Тип результата LMX:** `u32`.
@@ -862,6 +902,8 @@ video\h264bsd\h264bsdConceal(input_pStorage input_currImage input_sliceType)
 
 Источник: [h264bsd_conceal.c:61](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_conceal.c#L61) · [h264bsd_conceal.h:52](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_conceal.h#L52)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_98a5337727438e35"></a>
 ## `h264bsdConvertToBGRA`
@@ -873,7 +915,7 @@ video\h264bsd\h264bsdConceal(input_pStorage input_currImage input_sliceType)
 | `width` | `u32` | — |
 | `height` | `u32` | — |
 | `data` | `@u8` | — |
-| `pOutput` | `@u32` | — |
+| `pOutput` | `@u32` | Место для результата операции. † |
 
 ```c
 void h264bsdConvertToBGRA ( u32 width , u32 height , u8 * data , u32 * pOutput )
@@ -911,6 +953,8 @@ video\h264bsd\h264bsdConvertToBGRA(input_width input_height input_data input_pOu
 
 Источник: [h264bsd_decoder.c:1219](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L1219) · [h264bsd_decoder.h:92](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L92)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdConvertToBGRA](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L92)
+
 
 <a id="method-capi_264231cb63c00539"></a>
 ## `h264bsdConvertToRGBA`
@@ -922,7 +966,7 @@ video\h264bsd\h264bsdConvertToBGRA(input_width input_height input_data input_pOu
 | `width` | `u32` | — |
 | `height` | `u32` | — |
 | `data` | `@u8` | — |
-| `pOutput` | `@u32` | — |
+| `pOutput` | `@u32` | Место для результата операции. † |
 
 ```c
 void h264bsdConvertToRGBA ( u32 width , u32 height , u8 * data , u32 * pOutput )
@@ -960,6 +1004,8 @@ video\h264bsd\h264bsdConvertToRGBA(input_width input_height input_data input_pOu
 
 Источник: [h264bsd_decoder.c:1138](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L1138) · [h264bsd_decoder.h:91](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L91)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdConvertToRGBA](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L91)
+
 
 <a id="method-capi_29584b41e7b9e2a0"></a>
 ## `h264bsdConvertToYCbCrA`
@@ -971,7 +1017,7 @@ video\h264bsd\h264bsdConvertToRGBA(input_width input_height input_data input_pOu
 | `width` | `u32` | — |
 | `height` | `u32` | — |
 | `data` | `@u8` | — |
-| `pOutput` | `@u32` | — |
+| `pOutput` | `@u32` | Место для результата операции. † |
 
 ```c
 void h264bsdConvertToYCbCrA ( u32 width , u32 height , u8 * data , u32 * pOutput )
@@ -1007,6 +1053,8 @@ video\h264bsd\h264bsdConvertToYCbCrA(input_width input_height input_data input_p
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [h264bsd_decoder.c:1300](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L1300) · [h264bsd_decoder.h:93](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L93)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdConvertToYCbCrA](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L93)
 
 
 <a id="method-capi_d95083c99fbd0633"></a>
@@ -1052,6 +1100,8 @@ video\h264bsd\h264bsdCountLeadingZeros(input_value input_length)
 
 Источник: [h264bsd_util.c:61](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_util.c#L61) · [h264bsd_util.h:166](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_util.h#L166)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_439d7a02394763d4"></a>
 ## `h264bsdCroppingParams`
@@ -1060,7 +1110,7 @@ video\h264bsd\h264bsdCountLeadingZeros(input_value input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@storage_t` | — |
+| `pStorage` | `@storage_t` | Состояние декодера H.264 для обработки текущего изображения и битового потока. † |
 | `croppingFlag` | `@u32` | — |
 | `left` | `@u32` | — |
 | `width` | `@u32` | — |
@@ -1098,6 +1148,8 @@ video\h264bsd\h264bsdCroppingParams(input_pStorage input_croppingFlag input_left
 
 Источник: [h264bsd_decoder.c:947](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L947) · [h264bsd_decoder.h:78](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L78)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdCroppingParams](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L78)
+
 
 <a id="method-capi_c1b625c2f0adf553"></a>
 ## `h264bsdDecode`
@@ -1106,7 +1158,7 @@ video\h264bsd\h264bsdCroppingParams(input_pStorage input_croppingFlag input_left
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@storage_t` | — |
+| `pStorage` | `@storage_t` | Состояние декодера H.264 для обработки текущего изображения и битового потока. † |
 | `byteStrm` | `@u8` | — |
 | `len` | `u32` | — |
 | `picId` | `u32` | — |
@@ -1147,6 +1199,8 @@ video\h264bsd\h264bsdDecode(input_pStorage input_byteStrm input_len input_picId 
 
 Источник: [h264bsd_decoder.c:115](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L115) · [h264bsd_decoder.h:65](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L65)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdDecode](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L65)
+
 
 <a id="method-capi_178837f759e78f26"></a>
 ## `h264bsdDecodeExpGolombMapped`
@@ -1155,7 +1209,7 @@ video\h264bsd\h264bsdDecode(input_pStorage input_byteStrm input_len input_picId 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `@strmData_t` | — |
+| `pStrmData` | `@strmData_t` | Состояние чтения битового потока H.264 и текущая битовая позиция. † |
 | `value` | `@u32` | — |
 | `isIntra` | `u32` | — |
 
@@ -1192,6 +1246,8 @@ video\h264bsd\h264bsdDecodeExpGolombMapped(input_pStrmData input_value input_isI
 
 Источник: [h264bsd_vlc.c:278](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_vlc.c#L278) · [h264bsd_vlc.h:57](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_vlc.h#L57)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_a0d615548b14b32e"></a>
 ## `h264bsdDecodeExpGolombSigned`
@@ -1200,7 +1256,7 @@ video\h264bsd\h264bsdDecodeExpGolombMapped(input_pStrmData input_value input_isI
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `@strmData_t` | — |
+| `pStrmData` | `@strmData_t` | Состояние чтения битового потока H.264 и текущая битовая позиция. † |
 | `value` | `@i32` | — |
 
 **Тип результата LMX:** `u32`.
@@ -1240,6 +1296,8 @@ video\h264bsd\h264bsdDecodeExpGolombSigned(input_pStrmData input_value)
 
 Источник: [h264bsd_vlc.c:203](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_vlc.c#L203) · [h264bsd_vlc.h:55](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_vlc.h#L55)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_79617c18407b9545"></a>
 ## `h264bsdDecodeExpGolombTruncated`
@@ -1248,7 +1306,7 @@ video\h264bsd\h264bsdDecodeExpGolombSigned(input_pStrmData input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `@strmData_t` | — |
+| `pStrmData` | `@strmData_t` | Состояние чтения битового потока H.264 и текущая битовая позиция. † |
 | `value` | `@u32` | — |
 | `greaterThanOne` | `u32` | — |
 
@@ -1291,6 +1349,8 @@ video\h264bsd\h264bsdDecodeExpGolombTruncated(input_pStrmData input_value input_
 
 Источник: [h264bsd_vlc.c:333](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_vlc.c#L333) · [h264bsd_vlc.h:60](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_vlc.h#L60)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_a886825cfffaf152"></a>
 ## `h264bsdDecodeExpGolombUnsigned`
@@ -1299,7 +1359,7 @@ video\h264bsd\h264bsdDecodeExpGolombTruncated(input_pStrmData input_value input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `@strmData_t` | — |
+| `pStrmData` | `@strmData_t` | Состояние чтения битового потока H.264 и текущая битовая позиция. † |
 | `value` | `@u32` | — |
 
 **Тип результата LMX:** `u32`.
@@ -1342,6 +1402,8 @@ video\h264bsd\h264bsdDecodeExpGolombUnsigned(input_pStrmData input_value)
 
 Источник: [h264bsd_vlc.c:71](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_vlc.c#L71) · [h264bsd_vlc.h:53](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_vlc.h#L53)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_f127c7289ff61b3f"></a>
 ## `h264bsdDecodeMacroblock`
@@ -1350,10 +1412,10 @@ video\h264bsd\h264bsdDecodeExpGolombUnsigned(input_pStrmData input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMb` | `@mbStorage_t` | — |
+| `pMb` | `@mbStorage_t` | Состояние макроблока H.264. † |
 | `pMbLayer` | `@macroblockLayer_t` | — |
-| `currImage` | `@image_t` | — |
-| `dpb` | `@dpbStorage_t` | — |
+| `currImage` | `@image_t` | Плоскости и размеры декодированного изображения H.264. † |
+| `dpb` | `@dpbStorage_t` | Буфер декодированных изображений с опорными и выходными изображениями. † |
 | `qpY` | `@i32` | — |
 | `mbNum` | `u32` | — |
 | `constrainedIntraPredFlag` | `u32` | — |
@@ -1393,6 +1455,8 @@ video\h264bsd\h264bsdDecodeMacroblock(input_pMb input_pMbLayer input_currImage i
 
 Источник: [h264bsd_macroblock_layer.c:938](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.c#L938) · [h264bsd_macroblock_layer.h:200](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.h#L200)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_1d8d36d391e6dd1d"></a>
 ## `h264bsdDecodeMacroblockLayer`
@@ -1401,9 +1465,9 @@ video\h264bsd\h264bsdDecodeMacroblock(input_pMb input_pMbLayer input_currImage i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `@strmData_t` | — |
+| `pStrmData` | `@strmData_t` | Состояние чтения битового потока H.264 и текущая битовая позиция. † |
 | `pMbLayer` | `@macroblockLayer_t` | — |
-| `pMb` | `@mbStorage_t` | — |
+| `pMb` | `@mbStorage_t` | Состояние макроблока H.264. † |
 | `sliceType` | `u32` | — |
 | `numRefIdxActive` | `u32` | — |
 
@@ -1440,6 +1504,8 @@ video\h264bsd\h264bsdDecodeMacroblockLayer(input_pStrmData input_pMbLayer input_
 
 Источник: [h264bsd_macroblock_layer.c:112](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.c#L112) · [h264bsd_macroblock_layer.h:191](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.h#L191)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_6f60c16618fc31a5"></a>
 ## `h264bsdDecodeNalUnit`
@@ -1448,7 +1514,7 @@ video\h264bsd\h264bsdDecodeMacroblockLayer(input_pStrmData input_pMbLayer input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `@strmData_t` | — |
+| `pStrmData` | `@strmData_t` | Состояние чтения битового потока H.264 и текущая битовая позиция. † |
 | `pNalUnit` | `@nalUnit_t` | — |
 
 **Тип результата LMX:** `u32`.
@@ -1484,6 +1550,8 @@ video\h264bsd\h264bsdDecodeNalUnit(input_pStrmData input_pNalUnit)
 
 Источник: [h264bsd_nal_unit.c:50](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_nal_unit.c#L50) · [h264bsd_nal_unit.h:74](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_nal_unit.h#L74)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_f39c65f309ebcf44"></a>
 ## `h264bsdDecodePicOrderCnt`
@@ -1493,7 +1561,7 @@ video\h264bsd\h264bsdDecodeNalUnit(input_pStrmData input_pNalUnit)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `poc` | `@pocStorage_t` | — |
-| `sps` | `@seqParamSet_t` | — |
+| `sps` | `@seqParamSet_t` | Набор параметров последовательности H.264. † |
 | `sliceHeader` | `@sliceHeader_t` | — |
 | `pNalUnit` | `@nalUnit_t` | — |
 
@@ -1532,6 +1600,8 @@ video\h264bsd\h264bsdDecodePicOrderCnt(input_poc input_sps input_sliceHeader inp
 
 Источник: [h264bsd_pic_order_cnt.c:50](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_pic_order_cnt.c#L50) · [h264bsd_pic_order_cnt.h:65](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_pic_order_cnt.h#L65)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_be94eaeff1db64dd"></a>
 ## `h264bsdDecodePicParamSet`
@@ -1540,8 +1610,8 @@ video\h264bsd\h264bsdDecodePicOrderCnt(input_poc input_sps input_sliceHeader inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `@strmData_t` | — |
-| `pPicParamSet` | `@picParamSet_t` | — |
+| `pStrmData` | `@strmData_t` | Состояние чтения битового потока H.264 и текущая битовая позиция. † |
+| `pPicParamSet` | `@picParamSet_t` | Набор параметров изображения H.264. † |
 
 **Тип результата LMX:** `u32`.
 
@@ -1583,6 +1653,8 @@ video\h264bsd\h264bsdDecodePicParamSet(input_pStrmData input_pPicParamSet)
 
 Источник: [h264bsd_pic_param_set.c:59](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_pic_param_set.c#L59) · [h264bsd_pic_param_set.h:74](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_pic_param_set.h#L74)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_020e9d6074e0b5d6"></a>
 ## `h264bsdDecodeResidualBlockCavlc`
@@ -1591,7 +1663,7 @@ video\h264bsd\h264bsdDecodePicParamSet(input_pStrmData input_pPicParamSet)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `@strmData_t` | — |
+| `pStrmData` | `@strmData_t` | Состояние чтения битового потока H.264 и текущая битовая позиция. † |
 | `coeffLevel` | `@i32` | — |
 | `nc` | `i32` | — |
 | `maxNumCoeff` | `u32` | — |
@@ -1630,6 +1702,8 @@ video\h264bsd\h264bsdDecodeResidualBlockCavlc(input_pStrmData input_coeffLevel i
 
 Источник: [h264bsd_cavlc.c:724](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_cavlc.c#L724) · [h264bsd_cavlc.h:52](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_cavlc.h#L52)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_797ef26fa893361f"></a>
 ## `h264bsdDecodeSeiMessage`
@@ -1638,8 +1712,8 @@ video\h264bsd\h264bsdDecodeResidualBlockCavlc(input_pStrmData input_coeffLevel i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `@strmData_t` | — |
-| `pSeqParamSet` | `@seqParamSet_t` | — |
+| `pStrmData` | `@strmData_t` | Состояние чтения битового потока H.264 и текущая битовая позиция. † |
+| `pSeqParamSet` | `@seqParamSet_t` | Набор параметров последовательности H.264. † |
 | `pSeiMessage` | `@seiMessage_t` | — |
 | `numSliceGroups` | `u32` | — |
 
@@ -1674,6 +1748,8 @@ video\h264bsd\h264bsdDecodeSeiMessage(input_pStrmData input_pSeqParamSet input_p
 
 Источник: [h264bsd_sei.c:166](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_sei.c#L166) · [h264bsd_sei.h:246](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_sei.h#L246)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_e90b532a937a7790"></a>
 ## `h264bsdDecodeSeqParamSet`
@@ -1682,8 +1758,8 @@ video\h264bsd\h264bsdDecodeSeiMessage(input_pStrmData input_pSeqParamSet input_p
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `@strmData_t` | — |
-| `pSeqParamSet` | `@seqParamSet_t` | — |
+| `pStrmData` | `@strmData_t` | Состояние чтения битового потока H.264 и текущая битовая позиция. † |
+| `pSeqParamSet` | `@seqParamSet_t` | Набор параметров последовательности H.264. † |
 
 **Тип результата LMX:** `u32`.
 
@@ -1720,6 +1796,8 @@ video\h264bsd\h264bsdDecodeSeqParamSet(input_pStrmData input_pSeqParamSet)
 
 Источник: [h264bsd_seq_param_set.c:60](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_seq_param_set.c#L60) · [h264bsd_seq_param_set.h:81](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_seq_param_set.h#L81)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_9ba2b212d6e708d9"></a>
 ## `h264bsdDecodeSliceData`
@@ -1728,9 +1806,9 @@ video\h264bsd\h264bsdDecodeSeqParamSet(input_pStrmData input_pSeqParamSet)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `@strmData_t` | — |
-| `pStorage` | `@storage_t` | — |
-| `currImage` | `@image_t` | — |
+| `pStrmData` | `@strmData_t` | Состояние чтения битового потока H.264 и текущая битовая позиция. † |
+| `pStorage` | `@storage_t` | Состояние декодера H.264 для обработки текущего изображения и битового потока. † |
+| `currImage` | `@image_t` | Плоскости и размеры декодированного изображения H.264. † |
 | `pSliceHeader` | `@sliceHeader_t` | — |
 
 **Тип результата LMX:** `u32`.
@@ -1768,6 +1846,8 @@ video\h264bsd\h264bsdDecodeSliceData(input_pStrmData input_pStorage input_currIm
 
 Источник: [h264bsd_slice_data.c:56](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_data.c#L56) · [h264bsd_slice_data.h:54](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_data.h#L54)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_b543ee9a4291dc61"></a>
 ## `h264bsdDecodeSliceGroupMap`
@@ -1777,7 +1857,7 @@ video\h264bsd\h264bsdDecodeSliceData(input_pStrmData input_pStorage input_currIm
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `map` | `@u32` | — |
-| `pps` | `@picParamSet_t` | — |
+| `pps` | `@picParamSet_t` | Набор параметров изображения H.264. † |
 | `sliceGroupChangeCycle` | `u32` | — |
 | `picWidth` | `u32` | — |
 | `picHeight` | `u32` | — |
@@ -1814,6 +1894,8 @@ video\h264bsd\h264bsdDecodeSliceGroupMap(input_map input_pps input_sliceGroupCha
 
 Источник: [h264bsd_slice_group_map.c:480](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_group_map.c#L480) · [h264bsd_slice_group_map.h:53](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_group_map.h#L53)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_c50b0b5fcf92f1b4"></a>
 ## `h264bsdDecodeSliceHeader`
@@ -1822,10 +1904,10 @@ video\h264bsd\h264bsdDecodeSliceGroupMap(input_map input_pps input_sliceGroupCha
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `@strmData_t` | — |
+| `pStrmData` | `@strmData_t` | Состояние чтения битового потока H.264 и текущая битовая позиция. † |
 | `pSliceHeader` | `@sliceHeader_t` | — |
-| `pSeqParamSet` | `@seqParamSet_t` | — |
-| `pPicParamSet` | `@picParamSet_t` | — |
+| `pSeqParamSet` | `@seqParamSet_t` | Набор параметров последовательности H.264. † |
+| `pPicParamSet` | `@picParamSet_t` | Набор параметров изображения H.264. † |
 | `pNalUnit` | `@nalUnit_t` | — |
 
 **Тип результата LMX:** `u32`.
@@ -1861,6 +1943,8 @@ video\h264bsd\h264bsdDecodeSliceHeader(input_pStrmData input_pSliceHeader input_
 
 Источник: [h264bsd_slice_header.c:74](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.c#L74) · [h264bsd_slice_header.h:135](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.h#L135)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_1617ef3ec9108f8f"></a>
 ## `h264bsdDecodeVuiParameters`
@@ -1869,7 +1953,7 @@ video\h264bsd\h264bsdDecodeSliceHeader(input_pStrmData input_pSliceHeader input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `@strmData_t` | — |
+| `pStrmData` | `@strmData_t` | Состояние чтения битового потока H.264 и текущая битовая позиция. † |
 | `pVuiParameters` | `@vuiParameters_t` | — |
 
 **Тип результата LMX:** `u32`.
@@ -1905,6 +1989,8 @@ video\h264bsd\h264bsdDecodeVuiParameters(input_pStrmData input_pVuiParameters)
 
 Источник: [h264bsd_vui.c:63](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_vui.c#L63) · [h264bsd_vui.h:127](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_vui.h#L127)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_56edf3d82b3b6999"></a>
 ## `h264bsdDpbOutputPicture`
@@ -1913,7 +1999,7 @@ video\h264bsd\h264bsdDecodeVuiParameters(input_pStrmData input_pVuiParameters)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dpb` | `@dpbStorage_t` | — |
+| `dpb` | `@dpbStorage_t` | Буфер декодированных изображений с опорными и выходными изображениями. † |
 
 **Тип результата LMX:** `@dpbOutPicture_t`.
 
@@ -1942,6 +2028,8 @@ video\h264bsd\h264bsdDpbOutputPicture(input_dpb)
 
 Источник: [h264bsd_dpb.c:1460](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.c#L1460) · [h264bsd_dpb.h:143](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L143)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdDpbOutputPicture](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L143)
+
 
 <a id="method-capi_425f413b59555bf9"></a>
 ## `h264bsdExtractNalUnit`
@@ -1952,7 +2040,7 @@ video\h264bsd\h264bsdDpbOutputPicture(input_dpb)
 |---|---|---|
 | `pByteStream` | `@u8` | — |
 | `len` | `u32` | — |
-| `pStrmData` | `@strmData_t` | — |
+| `pStrmData` | `@strmData_t` | Состояние чтения битового потока H.264 и текущая битовая позиция. † |
 | `readBytes` | `@u32` | — |
 
 **Тип результата LMX:** `u32`.
@@ -1989,6 +2077,8 @@ video\h264bsd\h264bsdExtractNalUnit(input_pByteStream input_len input_pStrmData 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [h264bsd_byte_stream.c:52](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_byte_stream.c#L52) · [h264bsd_byte_stream.h:51](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_byte_stream.h#L51)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
 
 
 <a id="method-capi_7a04e6c7054e3e58"></a>
@@ -2037,6 +2127,8 @@ video\h264bsd\h264bsdFillBlock(input_ref input_fill input_x0 input_y0 input_widt
 
 Источник: [h264bsd_reconstruct.c:2222](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.c#L2222) · [h264bsd_reconstruct.h:72](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L72)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdFillBlock](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L72)
+
 
 <a id="method-capi_69a14b56f2011420"></a>
 ## `h264bsdFillRow7`
@@ -2080,6 +2172,8 @@ video\h264bsd\h264bsdFillRow7(input_ref input_fill input_left input_center input
 
 Источник: [h264bsd_reconstruct.c:2174](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.c#L2174) · [h264bsd_reconstruct.h:203](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L203)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdFillRow7](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L203)
+
 
 <a id="method-capi_dc57902dcaabb57f"></a>
 ## `h264bsdFilterPicture`
@@ -2088,8 +2182,8 @@ video\h264bsd\h264bsdFillRow7(input_ref input_fill input_left input_center input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@image_t` | — |
-| `mb` | `@mbStorage_t` | — |
+| `image` | `@image_t` | Плоскости и размеры декодированного изображения H.264. † |
+| `mb` | `@mbStorage_t` | Состояние макроблока H.264. † |
 
 ```c
 void h264bsdFilterPicture ( image_t * image , mbStorage_t * mb )
@@ -2107,7 +2201,7 @@ video\h264bsd\h264bsdFilterPicture(input_image input_mb)
 
 Источник: [h264bsd_deblocking.h:52](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_deblocking.h#L52)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
 
 
 <a id="method-capi_8868a3288054e45a"></a>
@@ -2117,7 +2211,7 @@ video\h264bsd\h264bsdFilterPicture(input_image input_mb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `@strmData_t` | — |
+| `pStrmData` | `@strmData_t` | Состояние чтения битового потока H.264 и текущая битовая позиция. † |
 | `numBits` | `u32` | — |
 
 **Тип результата LMX:** `u32`.
@@ -2153,6 +2247,8 @@ video\h264bsd\h264bsdFlushBits(input_pStrmData input_numBits)
 
 Источник: [h264bsd_stream.c:169](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_stream.c#L169) · [h264bsd_stream.h:63](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_stream.h#L63)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_3f1b68bc2b3b62eb"></a>
 ## `h264bsdFlushBuffer`
@@ -2161,7 +2257,7 @@ video\h264bsd\h264bsdFlushBits(input_pStrmData input_numBits)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@storage_t` | — |
+| `pStorage` | `@storage_t` | Состояние декодера H.264 для обработки текущего изображения и битового потока. † |
 
 ```c
 void h264bsdFlushBuffer ( storage_t * pStorage )
@@ -2191,6 +2287,8 @@ video\h264bsd\h264bsdFlushBuffer(input_pStorage)
 
 Источник: [h264bsd_decoder.c:822](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L822) · [h264bsd_decoder.h:84](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L84)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdFlushBuffer](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L84)
+
 
 <a id="method-capi_acc63da2101fb572"></a>
 ## `h264bsdFlushDpb`
@@ -2199,7 +2297,7 @@ video\h264bsd\h264bsdFlushBuffer(input_pStorage)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dpb` | `@dpbStorage_t` | — |
+| `dpb` | `@dpbStorage_t` | Буфер декодированных изображений с опорными и выходными изображениями. † |
 
 ```c
 void h264bsdFlushDpb ( dpbStorage_t * dpb )
@@ -2226,6 +2324,8 @@ video\h264bsd\h264bsdFlushDpb(input_dpb)
 
 Источник: [h264bsd_dpb.c:1489](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.c#L1489) · [h264bsd_dpb.h:145](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L145)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdFlushDpb](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L145)
+
 
 <a id="method-capi_c7c21b60f0282daa"></a>
 ## `h264bsdFree`
@@ -2234,7 +2334,7 @@ video\h264bsd\h264bsdFlushDpb(input_dpb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@storage_t` | — |
+| `pStorage` | `@storage_t` | Состояние декодера H.264 для обработки текущего изображения и битового потока. † |
 
 ```c
 void h264bsdFree ( storage_t * pStorage )
@@ -2267,6 +2367,8 @@ video\h264bsd\h264bsdFree(input_pStorage)
 
 Источник: [h264bsd_decoder.c:1115](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L1115) · [h264bsd_decoder.h:89](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L89)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdFree](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L89)
+
 
 <a id="method-capi_6c972a1f804afe88"></a>
 ## `h264bsdFreeDpb`
@@ -2275,7 +2377,7 @@ video\h264bsd\h264bsdFree(input_pStorage)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dpb` | `@dpbStorage_t` | — |
+| `dpb` | `@dpbStorage_t` | Буфер декодированных изображений с опорными и выходными изображениями. † |
 
 ```c
 void h264bsdFreeDpb ( dpbStorage_t * dpb )
@@ -2302,6 +2404,8 @@ video\h264bsd\h264bsdFreeDpb(input_dpb)
 
 Источник: [h264bsd_dpb.c:1515](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.c#L1515) · [h264bsd_dpb.h:147](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L147)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdFreeDpb](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L147)
+
 
 <a id="method-capi_d9def4e63af4b46b"></a>
 ## `h264bsdGetBits`
@@ -2310,7 +2414,7 @@ video\h264bsd\h264bsdFreeDpb(input_dpb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `@strmData_t` | — |
+| `pStrmData` | `@strmData_t` | Состояние чтения битового потока H.264 и текущая битовая позиция. † |
 | `numBits` | `u32` | — |
 
 **Тип результата LMX:** `u32`.
@@ -2346,6 +2450,8 @@ video\h264bsd\h264bsdGetBits(input_pStrmData input_numBits)
 
 Источник: [h264bsd_stream.c:53](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_stream.c#L53) · [h264bsd_stream.h:59](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_stream.h#L59)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_fdbe85514e459fad"></a>
 ## `h264bsdGetNeighbourMb`
@@ -2354,7 +2460,7 @@ video\h264bsd\h264bsdGetBits(input_pStrmData input_numBits)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMb` | `@mbStorage_t` | — |
+| `pMb` | `@mbStorage_t` | Состояние макроблока H.264. † |
 | `neighbour` | `neighbourMb_e` | — |
 
 **Тип результата LMX:** `@mbStorage_t`.
@@ -2390,6 +2496,8 @@ video\h264bsd\h264bsdGetNeighbourMb(input_pMb input_neighbour)
 
 Источник: [h264bsd_neighbour.c:178](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_neighbour.c#L178) · [h264bsd_neighbour.h:69](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_neighbour.h#L69)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_687c36def289e346"></a>
 ## `h264bsdGetNeighbourPels`
@@ -2398,7 +2506,7 @@ video\h264bsd\h264bsdGetNeighbourMb(input_pMb input_neighbour)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@image_t` | — |
+| `image` | `@image_t` | Плоскости и размеры декодированного изображения H.264. † |
 | `above` | `@u8` | — |
 | `left` | `@u8` | — |
 | `mbNum` | `u32` | — |
@@ -2428,6 +2536,8 @@ video\h264bsd\h264bsdGetNeighbourPels(input_image input_above input_left input_m
 
 Источник: [h264bsd_intra_prediction.c:535](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_intra_prediction.c#L535) · [h264bsd_intra_prediction.h:64](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_intra_prediction.h#L64)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_dfcb44ba833de815"></a>
 ## `h264bsdGetRefPicData`
@@ -2436,7 +2546,7 @@ video\h264bsd\h264bsdGetNeighbourPels(input_image input_above input_left input_m
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dpb` | `@dpbStorage_t` | — |
+| `dpb` | `@dpbStorage_t` | Буфер декодированных изображений с опорными и выходными изображениями. † |
 | `index` | `u32` | — |
 
 **Тип результата LMX:** `@u8`.
@@ -2466,6 +2576,8 @@ video\h264bsd\h264bsdGetRefPicData(input_dpb input_index)
 
 Источник: [h264bsd_dpb.c:833](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.c#L833) · [h264bsd_dpb.h:122](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L122)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdGetRefPicData](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L122)
+
 
 <a id="method-capi_e999410b22010c2b"></a>
 ## `h264bsdInit`
@@ -2474,7 +2586,7 @@ video\h264bsd\h264bsdGetRefPicData(input_dpb input_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@storage_t` | — |
+| `pStorage` | `@storage_t` | Состояние декодера H.264 для обработки текущего изображения и битового потока. † |
 | `noOutputReordering` | `u32` | — |
 
 **Тип результата LMX:** `u32`.
@@ -2510,6 +2622,8 @@ video\h264bsd\h264bsdInit(input_pStorage input_noOutputReordering)
 
 Источник: [h264bsd_decoder.c:71](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L71) · [h264bsd_decoder.h:64](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L64)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdInit](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L64)
+
 
 <a id="method-capi_ad7b814ea506c5d5"></a>
 ## `h264bsdInitDpb`
@@ -2518,9 +2632,9 @@ video\h264bsd\h264bsdInit(input_pStorage input_noOutputReordering)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dpb` | `@dpbStorage_t` | — |
+| `dpb` | `@dpbStorage_t` | Буфер декодированных изображений с опорными и выходными изображениями. † |
 | `picSizeInMbs` | `u32` | — |
-| `dpbSize` | `u32` | — |
+| `dpbSize` | `u32` | Длина или размер данных, на которые ссылается `dpb`. † |
 | `numRefFrames` | `u32` | — |
 | `maxFrameNum` | `u32` | — |
 | `noReordering` | `u32` | — |
@@ -2560,6 +2674,8 @@ video\h264bsd\h264bsdInitDpb(input_dpb input_picSizeInMbs input_dpbSize input_nu
 
 Источник: [h264bsd_dpb.c:951](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.c#L951) · [h264bsd_dpb.h:102](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L102)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdInitDpb](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L102)
+
 
 <a id="method-capi_22238c7504f53c6d"></a>
 ## `h264bsdInitMbNeighbours`
@@ -2568,7 +2684,7 @@ video\h264bsd\h264bsdInitDpb(input_dpb input_picSizeInMbs input_dpbSize input_nu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMbStorage` | `@mbStorage_t` | — |
+| `pMbStorage` | `@mbStorage_t` | Состояние макроблока H.264. † |
 | `picWidth` | `u32` | — |
 | `picSizeInMbs` | `u32` | — |
 
@@ -2604,6 +2720,8 @@ video\h264bsd\h264bsdInitMbNeighbours(input_pMbStorage input_picWidth input_picS
 
 Источник: [h264bsd_neighbour.c:104](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_neighbour.c#L104) · [h264bsd_neighbour.h:66](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_neighbour.h#L66)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_72a3187b4728ae36"></a>
 ## `h264bsdInitRefPicList`
@@ -2612,7 +2730,7 @@ video\h264bsd\h264bsdInitMbNeighbours(input_pMbStorage input_picWidth input_picS
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dpb` | `@dpbStorage_t` | — |
+| `dpb` | `@dpbStorage_t` | Буфер декодированных изображений с опорными и выходными изображениями. † |
 
 ```c
 void h264bsdInitRefPicList ( dpbStorage_t * dpb )
@@ -2646,6 +2764,8 @@ video\h264bsd\h264bsdInitRefPicList(input_dpb)
 
 Источник: [h264bsd_dpb.c:1084](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.c#L1084) · [h264bsd_dpb.h:118](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L118)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdInitRefPicList](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L118)
+
 
 <a id="method-capi_43ea02b036cd194e"></a>
 ## `h264bsdInitStorage`
@@ -2654,7 +2774,7 @@ video\h264bsd\h264bsdInitRefPicList(input_dpb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@storage_t` | — |
+| `pStorage` | `@storage_t` | Состояние декодера H.264 для обработки текущего изображения и битового потока. † |
 
 ```c
 void h264bsdInitStorage ( storage_t * pStorage )
@@ -2686,6 +2806,8 @@ video\h264bsd\h264bsdInitStorage(input_pStorage)
 
 Источник: [h264bsd_storage.c:68](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.c#L68) · [h264bsd_storage.h:158](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.h#L158)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_28e37bd1f0987b97"></a>
 ## `h264bsdInterPrediction`
@@ -2694,11 +2816,11 @@ video\h264bsd\h264bsdInitStorage(input_pStorage)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMb` | `@mbStorage_t` | — |
+| `pMb` | `@mbStorage_t` | Состояние макроблока H.264. † |
 | `pMbLayer` | `@macroblockLayer_t` | — |
-| `dpb` | `@dpbStorage_t` | — |
+| `dpb` | `@dpbStorage_t` | Буфер декодированных изображений с опорными и выходными изображениями. † |
 | `mbNum` | `u32` | — |
-| `image` | `@image_t` | — |
+| `image` | `@image_t` | Плоскости и размеры декодированного изображения H.264. † |
 | `data` | `@u8` | — |
 
 **Тип результата LMX:** `u32`.
@@ -2734,6 +2856,8 @@ video\h264bsd\h264bsdInterPrediction(input_pMb input_pMbLayer input_dpb input_mb
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [h264bsd_inter_prediction.c:171](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_inter_prediction.c#L171) · [h264bsd_inter_prediction.h:53](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_inter_prediction.h#L53)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
 
 
 <a id="method-capi_292820b9aef5ab22"></a>
@@ -2783,6 +2907,8 @@ video\h264bsd\h264bsdInterpolateChromaHor(input_pRef input_predPartChroma input_
 
 Источник: [h264bsd_reconstruct.c:86](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.c#L86) · [h264bsd_reconstruct.h:83](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L83)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdInterpolateChromaHor](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L83)
+
 
 <a id="method-capi_8a07b90eb85010f2"></a>
 ## `h264bsdInterpolateChromaHorVer`
@@ -2826,6 +2952,8 @@ video\h264bsd\h264bsdInterpolateChromaHorVer(input_ref input_predPartChroma inpu
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [h264bsd_reconstruct.c:289](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.c#L289) · [h264bsd_reconstruct.h:105](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L105)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdInterpolateChromaHorVer](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L105)
 
 
 <a id="method-capi_abc96977cdd27008"></a>
@@ -2871,6 +2999,8 @@ video\h264bsd\h264bsdInterpolateChromaVer(input_pRef input_predPartChroma input_
 
 Источник: [h264bsd_reconstruct.c:193](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.c#L193) · [h264bsd_reconstruct.h:94](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L94)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdInterpolateChromaVer](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L94)
+
 
 <a id="method-capi_329ffed4f5c73b8b"></a>
 ## `h264bsdInterpolateHorHalf`
@@ -2913,6 +3043,8 @@ video\h264bsd\h264bsdInterpolateHorHalf(input_ref input_mb input_x0 input_y0 inp
 
 Источник: [h264bsd_reconstruct.c:730](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.c#L730) · [h264bsd_reconstruct.h:138](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L138)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdInterpolateHorHalf](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L138)
+
 
 <a id="method-capi_df782ee064db3416"></a>
 ## `h264bsdInterpolateHorQuarter`
@@ -2949,6 +3081,8 @@ video\h264bsd\h264bsdInterpolateHorQuarter(input_ref input_mb input_x0 input_y0 
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdInterpolateHorQuarter](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L148)
+
 
 <a id="method-capi_c8d1cabd6db659b9"></a>
 ## `h264bsdInterpolateHorVerQuarter`
@@ -2984,6 +3118,8 @@ video\h264bsd\h264bsdInterpolateHorVerQuarter(input_ref input_mb input_x0 input_
 Источник: [h264bsd_reconstruct.h:159](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L159)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdInterpolateHorVerQuarter](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L159)
 
 
 <a id="method-capi_20e234fad4438fd9"></a>
@@ -3028,6 +3164,8 @@ video\h264bsd\h264bsdInterpolateMidHalf(input_ref input_mb input_x0 input_y0 inp
 
 Источник: [h264bsd_reconstruct.c:1197](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.c#L1197) · [h264bsd_reconstruct.h:170](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L170)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdInterpolateMidHalf](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L170)
+
 
 <a id="method-capi_cfa505135aa089d3"></a>
 ## `h264bsdInterpolateMidHorQuarter`
@@ -3064,6 +3202,8 @@ video\h264bsd\h264bsdInterpolateMidHorQuarter(input_ref input_mb input_x0 input_
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdInterpolateMidHorQuarter](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L191)
+
 
 <a id="method-capi_17d2cec8eb918880"></a>
 ## `h264bsdInterpolateMidVerQuarter`
@@ -3099,6 +3239,8 @@ video\h264bsd\h264bsdInterpolateMidVerQuarter(input_ref input_mb input_x0 input_
 Источник: [h264bsd_reconstruct.h:180](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L180)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdInterpolateMidVerQuarter](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L180)
 
 
 <a id="method-capi_b712f13b26b16e2b"></a>
@@ -3142,6 +3284,8 @@ video\h264bsd\h264bsdInterpolateVerHalf(input_ref input_mb input_x0 input_y0 inp
 
 Источник: [h264bsd_reconstruct.c:478](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.c#L478) · [h264bsd_reconstruct.h:117](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L117)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdInterpolateVerHalf](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L117)
+
 
 <a id="method-capi_ef7fc9fd00a72f6b"></a>
 ## `h264bsdInterpolateVerQuarter`
@@ -3178,6 +3322,8 @@ video\h264bsd\h264bsdInterpolateVerQuarter(input_ref input_mb input_x0 input_y0 
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdInterpolateVerQuarter](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L127)
+
 
 <a id="method-capi_446275260a8f3a01"></a>
 ## `h264bsdIntra16x16Prediction`
@@ -3186,7 +3332,7 @@ video\h264bsd\h264bsdInterpolateVerQuarter(input_ref input_mb input_x0 input_y0 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMb` | `@mbStorage_t` | — |
+| `pMb` | `@mbStorage_t` | Состояние макроблока H.264. † |
 | `data` | `@u8` | — |
 | `residual` | `i32_array_array_16` | — |
 | `above` | `@u8` | — |
@@ -3220,6 +3366,8 @@ video\h264bsd\h264bsdIntra16x16Prediction(input_pMb input_data input_residual in
 
 Источник: [h264bsd_intra_prediction.c:616](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_intra_prediction.c#L616) · [h264bsd_intra_prediction.h:58](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_intra_prediction.h#L58)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_3ba0fd1fdcdb8fbf"></a>
 ## `h264bsdIntra4x4Prediction`
@@ -3228,7 +3376,7 @@ video\h264bsd\h264bsdIntra16x16Prediction(input_pMb input_data input_residual in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMb` | `@mbStorage_t` | — |
+| `pMb` | `@mbStorage_t` | Состояние макроблока H.264. † |
 | `data` | `@u8` | — |
 | `mbLayer` | `@macroblockLayer_t` | — |
 | `above` | `@u8` | — |
@@ -3262,6 +3410,8 @@ video\h264bsd\h264bsdIntra4x4Prediction(input_pMb input_data input_mbLayer input
 
 Источник: [h264bsd_intra_prediction.c:689](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_intra_prediction.c#L689) · [h264bsd_intra_prediction.h:55](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_intra_prediction.h#L55)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_4b894d0350c67b9c"></a>
 ## `h264bsdIntraChromaPrediction`
@@ -3270,7 +3420,7 @@ video\h264bsd\h264bsdIntra4x4Prediction(input_pMb input_data input_mbLayer input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMb` | `@mbStorage_t` | — |
+| `pMb` | `@mbStorage_t` | Состояние макроблока H.264. † |
 | `data` | `@u8` | — |
 | `residual` | `i32_array_array_16` | — |
 | `above` | `@u8` | — |
@@ -3305,6 +3455,8 @@ video\h264bsd\h264bsdIntraChromaPrediction(input_pMb input_data input_residual i
 
 Источник: [h264bsd_intra_prediction.c:835](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_intra_prediction.c#L835) · [h264bsd_intra_prediction.h:61](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_intra_prediction.h#L61)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_d905bc8433842a0e"></a>
 ## `h264bsdIntraPrediction`
@@ -3313,9 +3465,9 @@ video\h264bsd\h264bsdIntraChromaPrediction(input_pMb input_data input_residual i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMb` | `@mbStorage_t` | — |
+| `pMb` | `@mbStorage_t` | Состояние макроблока H.264. † |
 | `mbLayer` | `@macroblockLayer_t` | — |
-| `image` | `@image_t` | — |
+| `image` | `@image_t` | Плоскости и размеры декодированного изображения H.264. † |
 | `mbNum` | `u32` | — |
 | `constrainedIntraPred` | `u32` | — |
 | `data` | `@u8` | — |
@@ -3353,6 +3505,8 @@ video\h264bsd\h264bsdIntraPrediction(input_pMb input_mbLayer input_image input_m
 
 Источник: [h264bsd_intra_prediction.c:450](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_intra_prediction.c#L450) · [h264bsd_intra_prediction.h:52](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_intra_prediction.h#L52)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_9d64f73680fc2cfa"></a>
 ## `h264bsdIsByteAligned`
@@ -3361,7 +3515,7 @@ video\h264bsd\h264bsdIntraPrediction(input_pMb input_mbLayer input_image input_m
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@strmData_t` | — |
+| `arg1` | `@strmData_t` | Состояние чтения битового потока H.264 и текущая битовая позиция. † |
 
 **Тип результата LMX:** `u32`.
 
@@ -3394,7 +3548,9 @@ video\h264bsd\h264bsdIsByteAligned(input_arg1)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [h264bsd_stream.c:211](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_stream.c#L211) · [h264bsd_stream.h:65](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_stream.h#L65)
+Источник: [h264bsd_stream.c:211](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_stream.c#L211) · [h264bsd_stream.h:65](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_stream.h#L65) · [h264bsd_stream.c:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_stream.c#L230)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
 
 
 <a id="method-capi_244dbf9ddb9f073f"></a>
@@ -3404,7 +3560,7 @@ video\h264bsd\h264bsdIsByteAligned(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@storage_t` | — |
+| `pStorage` | `@storage_t` | Состояние декодера H.264 для обработки текущего изображения и битового потока. † |
 
 **Тип результата LMX:** `u32`.
 
@@ -3441,6 +3597,8 @@ video\h264bsd\h264bsdIsEndOfPicture(input_pStorage)
 
 Источник: [h264bsd_storage.c:501](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.c#L501) · [h264bsd_storage.h:161](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.h#L161)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_4ca6aeee957e07bd"></a>
 ## `h264bsdIsNeighbourAvailable`
@@ -3449,8 +3607,8 @@ video\h264bsd\h264bsdIsEndOfPicture(input_pStorage)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMb` | `@mbStorage_t` | — |
-| `pNeighbour` | `@mbStorage_t` | — |
+| `pMb` | `@mbStorage_t` | Состояние макроблока H.264. † |
+| `pNeighbour` | `@mbStorage_t` | Состояние макроблока H.264. † |
 
 **Тип результата LMX:** `u32`.
 
@@ -3485,6 +3643,8 @@ video\h264bsd\h264bsdIsNeighbourAvailable(input_pMb input_pNeighbour)
 
 Источник: [h264bsd_neighbour.c:348](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_neighbour.c#L348) · [h264bsd_neighbour.h:71](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_neighbour.h#L71)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_4f267c23a1fa8cd7"></a>
 ## `h264bsdIsStartOfPicture`
@@ -3493,7 +3653,7 @@ video\h264bsd\h264bsdIsNeighbourAvailable(input_pMb input_pNeighbour)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@storage_t` | — |
+| `pStorage` | `@storage_t` | Состояние декодера H.264 для обработки текущего изображения и битового потока. † |
 
 **Тип результата LMX:** `u32`.
 
@@ -3528,6 +3688,8 @@ video\h264bsd\h264bsdIsStartOfPicture(input_pStorage)
 
 Источник: [h264bsd_storage.c:463](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.c#L463) · [h264bsd_storage.h:160](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.h#L160)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_d0a5348bd356ca82"></a>
 ## `h264bsdMarkDecRefPic`
@@ -3536,9 +3698,9 @@ video\h264bsd\h264bsdIsStartOfPicture(input_pStorage)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dpb` | `@dpbStorage_t` | — |
+| `dpb` | `@dpbStorage_t` | Буфер декодированных изображений с опорными и выходными изображениями. † |
 | `mark` | `@decRefPicMarking_t` | — |
-| `image` | `@image_t` | — |
+| `image` | `@image_t` | Плоскости и размеры декодированного изображения H.264. † |
 | `frameNum` | `u32` | — |
 | `picOrderCnt` | `i32` | — |
 | `isIdr` | `u32` | — |
@@ -3578,6 +3740,8 @@ video\h264bsd\h264bsdMarkDecRefPic(input_dpb input_mark input_image input_frameN
 
 Источник: [h264bsd_dpb.c:596](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.c#L596) · [h264bsd_dpb.h:130](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L130)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdMarkDecRefPic](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L130)
+
 
 <a id="method-capi_4def623b1bb73491"></a>
 ## `h264bsdMarkSliceCorrupted`
@@ -3586,7 +3750,7 @@ video\h264bsd\h264bsdMarkDecRefPic(input_dpb input_mark input_image input_frameN
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@storage_t` | — |
+| `pStorage` | `@storage_t` | Состояние декодера H.264 для обработки текущего изображения и битового потока. † |
 | `firstMbInSlice` | `u32` | — |
 
 ```c
@@ -3620,6 +3784,8 @@ video\h264bsd\h264bsdMarkSliceCorrupted(input_pStorage input_firstMbInSlice)
 
 Источник: [h264bsd_slice_data.c:275](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_data.c#L275) · [h264bsd_slice_data.h:57](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_data.h#L57)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_18db15f107ca08ac"></a>
 ## `h264bsdMatrixCoefficients`
@@ -3628,7 +3794,7 @@ video\h264bsd\h264bsdMarkSliceCorrupted(input_pStorage input_firstMbInSlice)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@storage_t` | — |
+| `pStorage` | `@storage_t` | Состояние декодера H.264 для обработки текущего изображения и битового потока. † |
 
 **Тип результата LMX:** `u32`.
 
@@ -3662,6 +3828,8 @@ video\h264bsd\h264bsdMatrixCoefficients(input_pStorage)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [h264bsd_decoder.c:912](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L912) · [h264bsd_decoder.h:77](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L77)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdMatrixCoefficients](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L77)
 
 
 <a id="method-capi_a460881b55ccd7a0"></a>
@@ -3700,6 +3868,8 @@ video\h264bsd\h264bsdMbPartPredMode(input_mbType)
 
 Источник: [h264bsd_macroblock_layer.c:245](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.c#L245) · [h264bsd_macroblock_layer.h:206](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.h#L206)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_2e010c3bc7e85ca7"></a>
 ## `h264bsdMoreRbspData`
@@ -3708,7 +3878,7 @@ video\h264bsd\h264bsdMbPartPredMode(input_mbType)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strmData` | `@strmData_t` | — |
+| `strmData` | `@strmData_t` | Состояние чтения битового потока H.264 и текущая битовая позиция. † |
 
 **Тип результата LMX:** `u32`.
 
@@ -3744,6 +3914,8 @@ video\h264bsd\h264bsdMoreRbspData(input_strmData)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [h264bsd_util.c:150](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_util.c#L150) · [h264bsd_util.h:172](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_util.h#L172)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
 
 
 <a id="method-capi_7077fa7d821a036d"></a>
@@ -3787,6 +3959,8 @@ video\h264bsd\h264bsdNeighbour4x4BlockA(input_blockIndex)
 
 Источник: [h264bsd_neighbour.c:224](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_neighbour.c#L224) · [h264bsd_neighbour.h:73](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_neighbour.h#L73)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_441e5a3b61c0859f"></a>
 ## `h264bsdNeighbour4x4BlockB`
@@ -3828,6 +4002,8 @@ video\h264bsd\h264bsdNeighbour4x4BlockB(input_blockIndex)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [h264bsd_neighbour.c:255](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_neighbour.c#L255) · [h264bsd_neighbour.h:74](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_neighbour.h#L74)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
 
 
 <a id="method-capi_da7708e07403da08"></a>
@@ -3871,6 +4047,8 @@ video\h264bsd\h264bsdNeighbour4x4BlockC(input_blockIndex)
 
 Источник: [h264bsd_neighbour.c:286](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_neighbour.c#L286) · [h264bsd_neighbour.h:75](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_neighbour.h#L75)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_7d5e1c50547e4214"></a>
 ## `h264bsdNeighbour4x4BlockD`
@@ -3912,6 +4090,8 @@ video\h264bsd\h264bsdNeighbour4x4BlockD(input_blockIndex)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [h264bsd_neighbour.c:317](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_neighbour.c#L317) · [h264bsd_neighbour.h:76](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_neighbour.h#L76)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
 
 
 <a id="method-capi_5126d8296006af97"></a>
@@ -3958,6 +4138,8 @@ video\h264bsd\h264bsdNextMbAddress(input_pSliceGroupMap input_picSizeInMbs input
 
 Источник: [h264bsd_util.c:197](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_util.c#L197) · [h264bsd_util.h:174](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_util.h#L174)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_c063a63c80af8cae"></a>
 ## `h264bsdNextOutputPicture`
@@ -3966,7 +4148,7 @@ video\h264bsd\h264bsdNextMbAddress(input_pSliceGroupMap input_picSizeInMbs input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@storage_t` | — |
+| `pStorage` | `@storage_t` | Состояние декодера H.264 для обработки текущего изображения и битового потока. † |
 | `picId` | `@u32` | — |
 | `isIdrPic` | `@u32` | — |
 | `numErrMbs` | `@u32` | — |
@@ -4004,6 +4186,8 @@ video\h264bsd\h264bsdNextOutputPicture(input_pStorage input_picId input_isIdrPic
 
 Источник: [h264bsd_decoder.c:577](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L577) · [h264bsd_decoder.h:69](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L69)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdNextOutputPicture](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L69)
+
 
 <a id="method-capi_bf0a65bd2bc1c67e"></a>
 ## `h264bsdNextOutputPictureBGRA`
@@ -4012,7 +4196,7 @@ video\h264bsd\h264bsdNextOutputPicture(input_pStorage input_picId input_isIdrPic
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@storage_t` | — |
+| `pStorage` | `@storage_t` | Состояние декодера H.264 для обработки текущего изображения и битового потока. † |
 | `picId` | `@u32` | — |
 | `isIdrPic` | `@u32` | — |
 | `numErrMbs` | `@u32` | — |
@@ -4051,6 +4235,8 @@ video\h264bsd\h264bsdNextOutputPictureBGRA(input_pStorage input_picId input_isId
 
 Источник: [h264bsd_decoder.c:668](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L668) · [h264bsd_decoder.h:71](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L71)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdNextOutputPictureBGRA](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L71)
+
 
 <a id="method-capi_f7978bacba2f298c"></a>
 ## `h264bsdNextOutputPictureRGBA`
@@ -4059,7 +4245,7 @@ video\h264bsd\h264bsdNextOutputPictureBGRA(input_pStorage input_picId input_isId
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@storage_t` | — |
+| `pStorage` | `@storage_t` | Состояние декодера H.264 для обработки текущего изображения и битового потока. † |
 | `picId` | `@u32` | — |
 | `isIdrPic` | `@u32` | — |
 | `numErrMbs` | `@u32` | — |
@@ -4098,6 +4284,8 @@ video\h264bsd\h264bsdNextOutputPictureRGBA(input_pStorage input_picId input_isId
 
 Источник: [h264bsd_decoder.c:626](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L626) · [h264bsd_decoder.h:70](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L70)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdNextOutputPictureRGBA](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L70)
+
 
 <a id="method-capi_15de9c4d105ffd52"></a>
 ## `h264bsdNextOutputPictureYCbCrA`
@@ -4106,7 +4294,7 @@ video\h264bsd\h264bsdNextOutputPictureRGBA(input_pStorage input_picId input_isId
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@storage_t` | — |
+| `pStorage` | `@storage_t` | Состояние декодера H.264 для обработки текущего изображения и битового потока. † |
 | `picId` | `@u32` | — |
 | `isIdrPic` | `@u32` | — |
 | `numErrMbs` | `@u32` | — |
@@ -4145,6 +4333,8 @@ video\h264bsd\h264bsdNextOutputPictureYCbCrA(input_pStorage input_picId input_is
 
 Источник: [h264bsd_decoder.c:710](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L710) · [h264bsd_decoder.h:72](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L72)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdNextOutputPictureYCbCrA](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L72)
+
 
 <a id="method-capi_8c122af9a1d95035"></a>
 ## `h264bsdNumMbPart`
@@ -4181,6 +4371,8 @@ video\h264bsd\h264bsdNumMbPart(input_mbType)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [h264bsd_macroblock_layer.c:273](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.c#L273) · [h264bsd_macroblock_layer.h:195](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.h#L195)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
 
 
 <a id="method-capi_4d9d9dcc53e87aab"></a>
@@ -4219,6 +4411,8 @@ video\h264bsd\h264bsdNumSubMbPart(input_subMbType)
 
 Источник: [h264bsd_macroblock_layer.c:309](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.c#L309) · [h264bsd_macroblock_layer.h:196](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.h#L196)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_286216f5492e4d39"></a>
 ## `h264bsdPicHeight`
@@ -4227,7 +4421,7 @@ video\h264bsd\h264bsdNumSubMbPart(input_subMbType)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@storage_t` | — |
+| `pStorage` | `@storage_t` | Состояние декодера H.264 для обработки текущего изображения и битового потока. † |
 
 **Тип результата LMX:** `u32`.
 
@@ -4262,6 +4456,8 @@ video\h264bsd\h264bsdPicHeight(input_pStorage)
 
 Источник: [h264bsd_decoder.c:787](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L787) · [h264bsd_decoder.h:75](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L75)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdPicHeight](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L75)
+
 
 <a id="method-capi_6d5be7998ad2af01"></a>
 ## `h264bsdPicWidth`
@@ -4270,7 +4466,7 @@ video\h264bsd\h264bsdPicHeight(input_pStorage)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@storage_t` | — |
+| `pStorage` | `@storage_t` | Состояние декодера H.264 для обработки текущего изображения и битового потока. † |
 
 **Тип результата LMX:** `u32`.
 
@@ -4304,6 +4500,8 @@ video\h264bsd\h264bsdPicWidth(input_pStorage)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [h264bsd_decoder.c:752](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L752) · [h264bsd_decoder.h:74](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L74)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdPicWidth](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L74)
 
 
 <a id="method-capi_dc0ed52d2cdfae7c"></a>
@@ -4342,6 +4540,8 @@ video\h264bsd\h264bsdPredModeIntra16x16(input_mbType)
 
 Источник: [h264bsd_macroblock_layer.c:910](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.c#L910) · [h264bsd_macroblock_layer.h:204](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.h#L204)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_e25035e4e205a74f"></a>
 ## `h264bsdPredictSamples`
@@ -4352,7 +4552,7 @@ video\h264bsd\h264bsdPredModeIntra16x16(input_mbType)
 |---|---|---|
 | `data` | `@u8` | — |
 | `mv` | `@mv_t` | — |
-| `refPic` | `@image_t` | — |
+| `refPic` | `@image_t` | Плоскости и размеры декодированного изображения H.264. † |
 | `xA` | `u32` | — |
 | `yA` | `u32` | — |
 | `partX` | `u32` | — |
@@ -4389,6 +4589,8 @@ video\h264bsd\h264bsdPredictSamples(input_data input_mv input_refPic input_xA in
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [h264bsd_reconstruct.c:1793](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.c#L1793) · [h264bsd_reconstruct.h:52](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L52)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdPredictSamples](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L52)
 
 
 <a id="method-capi_7601d609de7ec625"></a>
@@ -4436,6 +4638,8 @@ video\h264bsd\h264bsdProcessBlock(input_data input_qp input_skip input_coeffMap)
 
 Источник: [h264bsd_transform.c:73](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_transform.c#L73) · [h264bsd_transform.h:50](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_transform.h#L50)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_3d41c472e7d9f2f5"></a>
 ## `h264bsdProcessChromaDc`
@@ -4477,6 +4681,8 @@ video\h264bsd\h264bsdProcessChromaDc(input_data input_qp)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [h264bsd_transform.c:340](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_transform.c#L340) · [h264bsd_transform.h:52](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_transform.h#L52)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
 
 
 <a id="method-capi_c41a555846e8967f"></a>
@@ -4520,6 +4726,8 @@ video\h264bsd\h264bsdProcessLumaDc(input_data input_qp)
 
 Источник: [h264bsd_transform.c:236](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_transform.c#L236) · [h264bsd_transform.h:51](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_transform.h#L51)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_615725e872c3fa2a"></a>
 ## `h264bsdProfile`
@@ -4528,7 +4736,7 @@ video\h264bsd\h264bsdProcessLumaDc(input_data input_qp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@storage_t` | — |
+| `pStorage` | `@storage_t` | Состояние декодера H.264 для обработки текущего изображения и битового потока. † |
 
 **Тип результата LMX:** `u32`.
 
@@ -4563,6 +4771,8 @@ video\h264bsd\h264bsdProfile(input_pStorage)
 
 Источник: [h264bsd_decoder.c:1070](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L1070) · [h264bsd_decoder.h:86](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L86)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdProfile](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L86)
+
 
 <a id="method-capi_caa7d5da9a81d948"></a>
 ## `h264bsdRbspTrailingBits`
@@ -4571,7 +4781,7 @@ video\h264bsd\h264bsdProfile(input_pStorage)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strmData` | `@strmData_t` | — |
+| `strmData` | `@strmData_t` | Состояние чтения битового потока H.264 и текущая битовая позиция. † |
 
 **Тип результата LMX:** `u32`.
 
@@ -4607,6 +4817,8 @@ video\h264bsd\h264bsdRbspTrailingBits(input_strmData)
 
 Источник: [h264bsd_util.c:102](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_util.c#L102) · [h264bsd_util.h:170](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_util.h#L170)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_72f3c6d65475bb8e"></a>
 ## `h264bsdReorderRefPicList`
@@ -4615,7 +4827,7 @@ video\h264bsd\h264bsdRbspTrailingBits(input_strmData)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dpb` | `@dpbStorage_t` | — |
+| `dpb` | `@dpbStorage_t` | Буфер декодированных изображений с опорными и выходными изображениями. † |
 | `order` | `@refPicListReordering_t` | — |
 | `currFrameNum` | `u32` | — |
 | `numRefIdxActive` | `u32` | — |
@@ -4653,6 +4865,8 @@ video\h264bsd\h264bsdReorderRefPicList(input_dpb input_order input_currFrameNum 
 
 Источник: [h264bsd_dpb.c:199](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.c#L199) · [h264bsd_dpb.h:124](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L124)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdReorderRefPicList](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L124)
+
 
 <a id="method-capi_c1d16e32da79d3d5"></a>
 ## `h264bsdResetDpb`
@@ -4661,9 +4875,9 @@ video\h264bsd\h264bsdReorderRefPicList(input_dpb input_order input_currFrameNum 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dpb` | `@dpbStorage_t` | — |
+| `dpb` | `@dpbStorage_t` | Буфер декодированных изображений с опорными и выходными изображениями. † |
 | `picSizeInMbs` | `u32` | — |
-| `dpbSize` | `u32` | — |
+| `dpbSize` | `u32` | Длина или размер данных, на которые ссылается `dpb`. † |
 | `numRefFrames` | `u32` | — |
 | `maxFrameNum` | `u32` | — |
 | `noReordering` | `u32` | — |
@@ -4696,6 +4910,8 @@ video\h264bsd\h264bsdResetDpb(input_dpb input_picSizeInMbs input_dpbSize input_n
 
 Источник: [h264bsd_dpb.c:1048](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.c#L1048) · [h264bsd_dpb.h:110](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L110)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdResetDpb](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L110)
+
 
 <a id="method-capi_6045a21513f85652"></a>
 ## `h264bsdResetStorage`
@@ -4704,7 +4920,7 @@ video\h264bsd\h264bsdResetDpb(input_dpb input_picSizeInMbs input_dpbSize input_n
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@storage_t` | — |
+| `pStorage` | `@storage_t` | Состояние декодера H.264 для обработки текущего изображения и битового потока. † |
 
 ```c
 void h264bsdResetStorage ( storage_t * pStorage )
@@ -4737,6 +4953,8 @@ video\h264bsd\h264bsdResetStorage(input_pStorage)
 
 Источник: [h264bsd_storage.c:421](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.c#L421) · [h264bsd_storage.h:159](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.h#L159)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_183b82f896aae20d"></a>
 ## `h264bsdSampleAspectRatio`
@@ -4745,7 +4963,7 @@ video\h264bsd\h264bsdResetStorage(input_pStorage)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@storage_t` | — |
+| `pStorage` | `@storage_t` | Состояние декодера H.264 для обработки текущего изображения и битового потока. † |
 | `sarWidth` | `@u32` | — |
 | `sarHeight` | `@u32` | — |
 
@@ -4780,6 +4998,8 @@ video\h264bsd\h264bsdSampleAspectRatio(input_pStorage input_sarWidth input_sarHe
 
 Источник: [h264bsd_decoder.c:1003](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L1003) · [h264bsd_decoder.h:80](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L80)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdSampleAspectRatio](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L80)
+
 
 <a id="method-capi_01bb584f85f220df"></a>
 ## `h264bsdSetCurrImageMbPointers`
@@ -4788,7 +5008,7 @@ video\h264bsd\h264bsdSampleAspectRatio(input_pStorage input_sarWidth input_sarHe
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@image_t` | — |
+| `image` | `@image_t` | Плоскости и размеры декодированного изображения H.264. † |
 | `mbNum` | `u32` | — |
 
 ```c
@@ -4821,6 +5041,8 @@ video\h264bsd\h264bsdSetCurrImageMbPointers(input_image input_mbNum)
 
 Источник: [h264bsd_util.c:248](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_util.c#L248) · [h264bsd_util.h:176](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_util.h#L176)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_8e743eec98933d86"></a>
 ## `h264bsdShowBits32`
@@ -4829,7 +5051,7 @@ video\h264bsd\h264bsdSetCurrImageMbPointers(input_image input_mbNum)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStrmData` | `@strmData_t` | — |
+| `pStrmData` | `@strmData_t` | Состояние чтения битового потока H.264 и текущая битовая позиция. † |
 
 **Тип результата LMX:** `u32`.
 
@@ -4865,6 +5087,8 @@ video\h264bsd\h264bsdShowBits32(input_pStrmData)
 
 Источник: [h264bsd_stream.c:94](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_stream.c#L94) · [h264bsd_stream.h:61](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_stream.h#L61)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_f9ff8ff378b7025d"></a>
 ## `h264bsdShutdown`
@@ -4873,7 +5097,7 @@ video\h264bsd\h264bsdShowBits32(input_pStrmData)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@storage_t` | — |
+| `pStorage` | `@storage_t` | Состояние декодера H.264 для обработки текущего изображения и битового потока. † |
 
 ```c
 void h264bsdShutdown ( storage_t * pStorage )
@@ -4903,6 +5127,8 @@ video\h264bsd\h264bsdShutdown(input_pStorage)
 
 Источник: [h264bsd_decoder.c:517](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L517) · [h264bsd_decoder.h:67](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L67)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdShutdown](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L67)
+
 
 <a id="method-capi_4c539e78770fd624"></a>
 ## `h264bsdStorePicParamSet`
@@ -4911,8 +5137,8 @@ video\h264bsd\h264bsdShutdown(input_pStorage)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@storage_t` | — |
-| `pPicParamSet` | `@picParamSet_t` | — |
+| `pStorage` | `@storage_t` | Состояние декодера H.264 для обработки текущего изображения и битового потока. † |
+| `pPicParamSet` | `@picParamSet_t` | Набор параметров изображения H.264. † |
 
 **Тип результата LMX:** `u32`.
 
@@ -4947,6 +5173,8 @@ video\h264bsd\h264bsdStorePicParamSet(input_pStorage input_pPicParamSet)
 
 Источник: [h264bsd_storage.c:188](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.c#L188) · [h264bsd_storage.h:163](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.h#L163)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_09fdf163378b50fa"></a>
 ## `h264bsdStoreSeqParamSet`
@@ -4955,8 +5183,8 @@ video\h264bsd\h264bsdStorePicParamSet(input_pStorage input_pPicParamSet)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@storage_t` | — |
-| `pSeqParamSet` | `@seqParamSet_t` | — |
+| `pStorage` | `@storage_t` | Состояние декодера H.264 для обработки текущего изображения и битового потока. † |
+| `pSeqParamSet` | `@seqParamSet_t` | Набор параметров последовательности H.264. † |
 
 **Тип результата LMX:** `u32`.
 
@@ -4990,6 +5218,8 @@ video\h264bsd\h264bsdStoreSeqParamSet(input_pStorage input_pSeqParamSet)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [h264bsd_storage.c:104](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.c#L104) · [h264bsd_storage.h:162](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.h#L162)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
 
 
 <a id="method-capi_e48290d94100ed56"></a>
@@ -5028,6 +5258,8 @@ video\h264bsd\h264bsdSubMbPartMode(input_subMbType)
 
 Источник: [h264bsd_macroblock_layer.c:1424](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.c#L1424) · [h264bsd_macroblock_layer.h:198](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.h#L198)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_88a711d626c8030a"></a>
 ## `h264bsdValidParamSets`
@@ -5036,7 +5268,7 @@ video\h264bsd\h264bsdSubMbPartMode(input_subMbType)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@storage_t` | — |
+| `pStorage` | `@storage_t` | Состояние декодера H.264 для обработки текущего изображения и битового потока. † |
 
 **Тип результата LMX:** `u32`.
 
@@ -5072,6 +5304,8 @@ video\h264bsd\h264bsdValidParamSets(input_pStorage)
 
 Источник: [h264bsd_storage.c:843](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.c#L843) · [h264bsd_storage.h:174](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.h#L174)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_2dfffe7cd461e528"></a>
 ## `h264bsdVideoRange`
@@ -5080,7 +5314,7 @@ video\h264bsd\h264bsdValidParamSets(input_pStorage)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStorage` | `@storage_t` | — |
+| `pStorage` | `@storage_t` | Состояние декодера H.264 для обработки текущего изображения и битового потока. † |
 
 **Тип результата LMX:** `u32`.
 
@@ -5113,6 +5347,8 @@ video\h264bsd\h264bsdVideoRange(input_pStorage)
 
 Источник: [h264bsd_decoder.c:877](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L877) · [h264bsd_decoder.h:76](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L76)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd: h264bsdVideoRange](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L76)
+
 
 <a id="method-capi_d31a2e527fceba26"></a>
 ## `h264bsdWriteMacroblock`
@@ -5121,7 +5357,7 @@ video\h264bsd\h264bsdVideoRange(input_pStorage)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@image_t` | — |
+| `image` | `@image_t` | Плоскости и размеры декодированного изображения H.264. † |
 | `data` | `@u8` | — |
 
 ```c
@@ -5155,6 +5391,8 @@ video\h264bsd\h264bsdWriteMacroblock(input_image input_data)
 
 Источник: [h264bsd_image.c:61](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_image.c#L61) · [h264bsd_image.h:61](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_image.h#L61)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)
+
 
 <a id="method-capi_15865c2a605ca3ba"></a>
 ## `h264bsdWriteOutputBlocks`
@@ -5163,7 +5401,7 @@ video\h264bsd\h264bsdWriteMacroblock(input_image input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `image` | `@image_t` | — |
+| `image` | `@image_t` | Плоскости и размеры декодированного изображения H.264. † |
 | `mbNum` | `u32` | — |
 | `data` | `@u8` | — |
 | `residual` | `i32_array_array_16` | — |
@@ -5198,3 +5436,5 @@ video\h264bsd\h264bsdWriteOutputBlocks(input_image input_mbNum input_data input_
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [h264bsd_image.c:147](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_image.c#L147) · [h264bsd_image.h:64](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_image.h#L64)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Репозиторий: h264bsd](https://github.com/oneam/h264bsd)

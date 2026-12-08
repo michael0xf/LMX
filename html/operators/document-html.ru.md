@@ -50,6 +50,8 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8393bec132e885e2).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlCreateMemoryParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L62505)
 
   Создайте context синтаксического анализатора для документа HTML, находящегося в memory. input buffer не должен содержать null terminator.
@@ -67,6 +69,8 @@ HTML разбирают целиком или порциями через кон
   Источник: [HTMLparser.c:4670](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L4670) · [HTMLparser.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L147)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5c226153d6de3468).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\html\htmlCreatePushParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L62820)
 
@@ -86,6 +90,8 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d8af7ab2f6a3d1dd).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlCtxtReset`](../../docs/core_catalog/bindings/document.lm2#L63295)
 
   Сбросить context parser
@@ -101,6 +107,8 @@ HTML разбирают целиком или порциями через кон
   Источник: [HTMLparser.c:5483](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5483) · [HTMLparser.h:299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L299)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b9a749a3cfdd86f8).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\html\htmlCtxtSetOptions`](../../docs/core_catalog/bindings/document.lm2#L62764)
 
@@ -120,6 +128,8 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_54666ed822a6148a).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlCtxtUseOptions`](../../docs/core_catalog/bindings/document.lm2#L62772)
 
   Применяет параметры к context синтаксического анализатора. Следующие параметры никогда не сбрасываются и могут быть только включены:
@@ -138,6 +148,8 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fc747a640127d44a).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L63301)
 
   Освободите всю memory, используемую context анализатора. Однако проанализированный документ в `ctxt->myDoc` не освобождается.
@@ -153,6 +165,8 @@ HTML разбирают целиком или порциями через кон
   Источник: [HTMLparser.c:4576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L4576) · [HTMLparser.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L211)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9ad7ae0db4d717ae).
+
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\html\htmlNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L63180)
 
@@ -172,6 +186,8 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9d8fb9ada012a8a9).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlNewSAXParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L62681)
 
   Выделите и инициализируйте новый context анализатора HTML SAX . Если `userData` — NULL, context анализатора будет передан как пользовательские данные.
@@ -189,6 +205,8 @@ HTML разбирают целиком или порциями через кон
   Источник: [HTMLparser.c:4608](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L4608) · [HTMLparser.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L143)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_59fef8f394eab9e5).
+
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\html\hubbub_parser_create`](../../docs/core_catalog/bindings/document.lm2#L62215)
 
@@ -208,6 +226,8 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.ru.md#method-capi_86a323297ca71ae4).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Репозиторий: libhubbub: hubbub_parser_create](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/parser.h#L67)
+
 - [`document\html\hubbub_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L62289)
 
   Уничтожить parser гомона
@@ -225,6 +245,8 @@ HTML разбирают целиком или порциями через кон
   Источник: [parser.c:96](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/src/parser.c#L96) · [parser.h:69](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/parser.h#L69)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.ru.md#method-capi_8d1840bcbefef2a3).
+
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Репозиторий: libhubbub: hubbub_parser_destroy](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/parser.h#L70)
 
 - [`document\html\hubbub_parser_read_charset`](../../docs/core_catalog/bindings/document.lm2#L62270)
 
@@ -244,6 +266,8 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.ru.md#method-capi_e2784a553a9c62f1).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Репозиторий: libhubbub: hubbub_parser_read_charset](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/parser.h#L102)
+
 - [`document\html\hubbub_parser_setopt`](../../docs/core_catalog/bindings/document.lm2#L62256)
 
   Настройка parser хаба
@@ -261,6 +285,8 @@ HTML разбирают целиком или порциями через кон
   Источник: [parser.c:118](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/src/parser.c#L118) · [parser.h:72](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/parser.h#L72)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.ru.md#method-capi_53e6c2b008cdd53d).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Репозиторий: libhubbub: hubbub_parser_setopt](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/parser.h#L73)
 
 ### Разбор документа и порций
 
@@ -288,6 +314,8 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_11f1ae941b26a5e2).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlCtxtReadDoc`](../../docs/core_catalog/bindings/document.lm2#L63109)
 
   Разберите документ HTML в memory и постройте дерево.
@@ -305,6 +333,8 @@ HTML разбирают целиком или порциями через кон
   Источник: [HTMLparser.c:5837](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5837) · [HTMLparser.h:337](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L337)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ed04e8707b462b55).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\html\htmlCtxtReadFd`](../../docs/core_catalog/bindings/document.lm2#L63089)
 
@@ -324,6 +354,8 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_bb909daa38e0818c).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlCtxtReadFile`](../../docs/core_catalog/bindings/document.lm2#L63047)
 
   Анализируйте файл HTML из файловой системы, сети или пользовательского loader ресурсов.
@@ -341,6 +373,8 @@ HTML разбирают целиком или порциями через кон
   Источник: [HTMLparser.c:5869](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5869) · [HTMLparser.h:343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L343)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1b903145c34b1de2).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\html\htmlCtxtReadIO`](../../docs/core_catalog/bindings/document.lm2#L63133)
 
@@ -360,6 +394,8 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_31f4aada4be6f0d2).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlCtxtReadMemory`](../../docs/core_catalog/bindings/document.lm2#L63069)
 
   Разберите документ HTML в memory и постройте дерево. input buffer не должен содержать null terminator.
@@ -377,6 +413,8 @@ HTML разбирают целиком или порциями через кон
   Источник: [HTMLparser.c:5900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5900) · [HTMLparser.h:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L348)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e8940987c859ecda).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\html\htmlParseChunk`](../../docs/core_catalog/bindings/document.lm2#L62750)
 
@@ -396,6 +434,8 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_672df058f269aa56).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlParseDoc`](../../docs/core_catalog/bindings/document.lm2#L62695)
 
   Разберите документ HTML в memory и постройте дерево.
@@ -413,6 +453,8 @@ HTML разбирают целиком или порциями через кон
   Источник: [HTMLparser.c:5289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5289) · [HTMLparser.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L159)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_81286061657f6dc4).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\html\htmlParseDocument`](../../docs/core_catalog/bindings/document.lm2#L63286)
 
@@ -432,6 +474,8 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ad5b75884791da72).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlParseElement`](../../docs/core_catalog/bindings/document.lm2#L63274)
 
   Это сохранено для совместимости с предыдущими версиями кода.
@@ -447,6 +491,8 @@ HTML разбирают целиком или порциями через кон
   Источник: [HTMLparser.c:4299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L4299) · [HTMLparser.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L138)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1dd78901faf0e1aa).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\html\htmlParseFile`](../../docs/core_catalog/bindings/document.lm2#L62391)
 
@@ -466,6 +512,8 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_63fb2f2c9da20a24).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlReadDoc`](../../docs/core_catalog/bindings/document.lm2#L62713)
 
   Удобная function для анализа документа HTML из string с нулевым завершением.
@@ -483,6 +531,8 @@ HTML разбирают целиком или порциями через кон
   Источник: [HTMLparser.c:5653](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5653) · [HTMLparser.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L307)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_87eccb35e77d2c9f).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\html\htmlReadFd`](../../docs/core_catalog/bindings/document.lm2#L62592)
 
@@ -502,6 +552,8 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c3bd21c478838235).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlReadFile`](../../docs/core_catalog/bindings/document.lm2#L62470)
 
   Удобная function для анализа файла HTML из файловой системы, сети или глобального loader ресурсов, определяемых пользователем.
@@ -519,6 +571,8 @@ HTML разбирают целиком или порциями через кон
   Источник: [HTMLparser.c:5689](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5689) · [HTMLparser.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L312)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_34acf63c3ecc1941).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\html\htmlReadIO`](../../docs/core_catalog/bindings/document.lm2#L63155)
 
@@ -538,6 +592,8 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e7a3144acdb46a0d).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlReadMemory`](../../docs/core_catalog/bindings/document.lm2#L62526)
 
   Удобная function анализа документа HTML из memory. input buffer не должен содержать null terminator.
@@ -555,6 +611,8 @@ HTML разбирают целиком или порциями через кон
   Источник: [HTMLparser.c:5722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5722) · [HTMLparser.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L316)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8de8fd71e53ca73c).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\html\htmlSAXParseDoc`](../../docs/core_catalog/bindings/document.lm2#L62732)
 
@@ -574,6 +632,8 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4bb4b6c3b7f9c1d9).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlSAXParseFile`](../../docs/core_catalog/bindings/document.lm2#L62490)
 
   проанализировать файл HTML и построить дерево. Автоматическая поддержка сжатых документов ZLIB/Compress предоставляется по умолчанию, если они обнаружены во время компиляции. Он использует данный функциональный блок SAX для обработки callback синтаксического анализа. Если sax — NULL, вернитесь к процедурам построения дерева по умолчанию DOM.
@@ -591,6 +651,8 @@ HTML разбирают целиком или порциями через кон
   Источник: [HTMLparser.c:5349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5349) · [HTMLparser.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L166)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a7c7622ba7fcaac8).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\html\hubbub_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L62282)
 
@@ -610,6 +672,8 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.ru.md#method-capi_4cd886a8d69706ad).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Репозиторий: libhubbub: hubbub_parser_completed](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/parser.h#L99)
+
 - [`document\html\hubbub_parser_insert_chunk`](../../docs/core_catalog/bindings/document.lm2#L62231)
 
   Вставьте фрагмент данных во input stream parser шума.
@@ -628,6 +692,8 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.ru.md#method-capi_08a5921e4bfab31c).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Репозиторий: libhubbub: hubbub_parser_insert_chunk](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/parser.h#L96)
+
 - [`document\html\hubbub_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L62240)
 
   Эти данные закодированы во входной кодировке
@@ -645,6 +711,8 @@ HTML разбирают целиком или порциями через кон
   Источник: [parser.c:227](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/src/parser.c#L227) · [parser.h:78](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/parser.h#L78)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.ru.md#method-capi_23415260c32947c8).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Репозиторий: libhubbub: hubbub_parser_parse_chunk](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/parser.h#L79)
 
 <a id="example-capi_4cd886a8d69706ad"></a>
 #### Шаблон вызова: `document\html\hubbub_parser_completed`
@@ -709,6 +777,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d290060082c8b3e9).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlAutoCloseTag`](../../docs/core_catalog/bindings/document.lm2#L62910)
 
   HTML DTD  позволяет тегу неявно закрывать другие теги. Список хранится в array htmlStartClose. Эта function проверяет, будет ли элемент или один из его дочерних элементов автоматически закрывать данный тег.
@@ -727,6 +797,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f853e8ad985646c8).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlElementAllowedHere`](../../docs/core_catalog/bindings/document.lm2#L62651)
 
   **Форма вызова [`htmlElementAllowedHere`](../../docs/core_catalog/bindings/document.lm2#L62651):**
@@ -741,6 +813,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f28a22cf311da822).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlElementStatusHere`](../../docs/core_catalog/bindings/document.lm2#L63192)
 
   **Форма вызова [`htmlElementStatusHere`](../../docs/core_catalog/bindings/document.lm2#L63192):**
@@ -754,6 +828,8 @@ Examples:
   Источник: [HTMLparser.h:388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L388)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b25acf0a3821f4ab).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\html\htmlEncodeEntities`](../../docs/core_catalog/bindings/document.lm2#L62862)
 
@@ -774,6 +850,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0c524fcd50efe970).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlEntityLookup`](../../docs/core_catalog/bindings/document.lm2#L63243)
 
   Найдите данную сущность в EntitiesTable
@@ -791,6 +869,8 @@ Examples:
   Источник: [HTMLparser.c:1883](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L1883) · [HTMLparser.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L115)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_16d58fa24bc5d4dd).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\html\htmlEntityValueLookup`](../../docs/core_catalog/bindings/document.lm2#L63325)
 
@@ -810,6 +890,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2e79d9d41fda12bb).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlHandleOmittedElem`](../../docs/core_catalog/bindings/document.lm2#L62453)
 
   Установите и верните предыдущее значение для обработки пропущенных тегов HTML.
@@ -828,6 +910,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4468d0dba82a2fb5).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlInitAutoClose`](../../docs/core_catalog/bindings/document.lm2#L63170)
 
   Общественных function всего несколько.
@@ -843,6 +927,8 @@ Examples:
   Источник: [HTMLparser.c:1241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L1241) · [HTMLparser.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L104)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_051ff4681a148e3e).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\html\htmlIsAutoClosed`](../../docs/core_catalog/bindings/document.lm2#L62957)
 
@@ -862,6 +948,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_db9c43b7f028951b).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlIsScriptAttribute`](../../docs/core_catalog/bindings/document.lm2#L63232)
 
   Проверьте, имеет ли атрибут type контента «Скрипт».
@@ -880,6 +968,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c0b2f5e39c4f7b3b).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlNodeStatus`](../../docs/core_catalog/bindings/document.lm2#L62969)
 
   **Форма вызова [`htmlNodeStatus`](../../docs/core_catalog/bindings/document.lm2#L62969):**
@@ -893,6 +983,8 @@ Examples:
   Источник: [HTMLparser.h:390](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L390)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5eb083bf48cb1e56).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\html\htmlParseCharRef`](../../docs/core_catalog/bindings/document.lm2#L63264)
 
@@ -908,6 +1000,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_eb45d178916ffdae).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlParseEntityRef`](../../docs/core_catalog/bindings/document.lm2#L62784)
 
   **Форма вызова [`htmlParseEntityRef`](../../docs/core_catalog/bindings/document.lm2#L62784):**
@@ -921,6 +1015,8 @@ Examples:
   Источник: [HTMLparser.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L131)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e1b998525c62ee99).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\html\htmlTagLookup`](../../docs/core_catalog/bindings/document.lm2#L63254)
 
@@ -940,6 +1036,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_34f49b53634b8f84).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlUTF8ToHtml`](../../docs/core_catalog/bindings/document.lm2#L62840)
 
   Возьмите блок символов UTF-8  и попытайтесь преобразовать его в блок символов ASCII плюс HTML.
@@ -958,6 +1056,8 @@ Examples:
   Источник: [HTMLparser.c:1936](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L1936) · [HTMLparser.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L175)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5c11e7de2ea85a2a).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 <a id="purpose-serialization"></a>
 ## Вывод HTML
@@ -983,6 +1083,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c731cf166741cf73).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlDocContentDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L62982)
 
   **Форма вызова [`htmlDocContentDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L62982):**
@@ -996,6 +1098,8 @@ Examples:
   Источник: [HTMLtree.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLtree.h#L100)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_efccc1b94bd67996).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\html\htmlDocDump`](../../docs/core_catalog/bindings/document.lm2#L62606)
 
@@ -1015,6 +1119,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3a5bf4c89e476eb2).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L62925)
 
   То же, что #htmlDocDumpMemoryFormat с `format`, установленным на 1, что обычно нежелательно. Также посмотрите предупреждения там. Использование этой function — DISCOURAGED в пользу #htmlDocContentDumpFormatOutput.
@@ -1031,6 +1137,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_32961f78c865db65).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlDocDumpMemoryFormat`](../../docs/core_catalog/bindings/document.lm2#L62942)
 
   Сериализуйте узел HTML в memory, также возвращая размер результата. Освобождение memory зависит от вызывающего абонента.
@@ -1046,6 +1154,8 @@ Examples:
   Источник: [HTMLtree.c:587](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLtree.c#L587) · [HTMLtree.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLtree.h#L54)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_12cfd49e6d4a9b15).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\html\htmlNodeDump`](../../docs/core_catalog/bindings/document.lm2#L62878)
 
@@ -1065,6 +1175,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3af4115cfda5bbee).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlNodeDumpFile`](../../docs/core_catalog/bindings/document.lm2#L62621)
 
   То же, что #htmlNodeDumpFileFormat с `format`, установленным на 1, что обычно нежелательно. Использование этой function — DISCOURAGED в пользу #htmlNodeDumpFileFormat.
@@ -1081,6 +1193,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_14ee6c5bfc4105f4).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlNodeDumpFileFormat`](../../docs/core_catalog/bindings/document.lm2#L62639)
 
   **Форма вызова [`htmlNodeDumpFileFormat`](../../docs/core_catalog/bindings/document.lm2#L62639):**
@@ -1094,6 +1208,8 @@ Examples:
   Источник: [HTMLtree.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLtree.h#L82)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c3d54f6a39afe1df).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\html\htmlNodeDumpFormatOutput`](../../docs/core_catalog/bindings/document.lm2#L63029)
 
@@ -1109,6 +1225,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_bca5c497b46a5686).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlNodeDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L63012)
 
   **Форма вызова [`htmlNodeDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L63012):**
@@ -1122,6 +1240,8 @@ Examples:
   Источник: [HTMLtree.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLtree.h#L89)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8b4eb78c9f6bff90).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\html\htmlSaveFile`](../../docs/core_catalog/bindings/document.lm2#L62540)
 
@@ -1141,6 +1261,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ed6778065df8e8b0).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlSaveFileEnc`](../../docs/core_catalog/bindings/document.lm2#L62556)
 
   Сериализуйте документ HTML в файл.
@@ -1159,6 +1281,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d0119b3a4c861ae0).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlSaveFileFormat`](../../docs/core_catalog/bindings/document.lm2#L62574)
 
   Сериализуйте документ HTML в файл, используя заданную кодировку.
@@ -1176,6 +1300,8 @@ Examples:
   Источник: [HTMLtree.c:1247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLtree.c#L1247) · [HTMLtree.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLtree.h#L66)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_59a27fc74244c192).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 <a id="purpose-tree"></a>
 ## Дерево, элементы и свойства
@@ -1201,6 +1327,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3037e19b85c044a6).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlGetMetaEncoding`](../../docs/core_catalog/bindings/document.lm2#L63313)
 
   Найдите объявление и кодировку в метатегах.
@@ -1218,6 +1346,8 @@ Examples:
   Источник: [HTMLtree.c:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLtree.c#L253) · [HTMLtree.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLtree.h#L44)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_988e44ca2edb0836).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\html\htmlIsBooleanAttr`](../../docs/core_catalog/bindings/document.lm2#L63225)
 
@@ -1237,6 +1367,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_30d6fec7ef74dd90).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlNewDoc`](../../docs/core_catalog/bindings/document.lm2#L63206)
 
   Создает новый документ HTML.
@@ -1254,6 +1386,8 @@ Examples:
   Источник: [HTMLparser.c:2271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L2271) · [HTMLtree.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLtree.h#L35)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ae9c41d03439067e).
+
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\html\htmlNewDocNoDtD`](../../docs/core_catalog/bindings/document.lm2#L63214)
 
@@ -1273,6 +1407,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_768c5290e505c981).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlSetMetaEncoding`](../../docs/core_catalog/bindings/document.lm2#L62893)
 
   Создает или обновляет метатег с объявлением кодировки.
@@ -1291,6 +1427,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1889663e66243c7c).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\hubbub_error_to_string`](../../docs/core_catalog/bindings/document.lm2#L62168)
 
   Преобразование значения ошибки гомона в string
@@ -1308,5 +1446,7 @@ Examples:
   Источник: [errors.c:12](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/src/utils/errors.c#L12) · [errors.h:34](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/errors.h#L34)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.ru.md#method-capi_17cca74c4d6d4e21).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Репозиторий: libhubbub: hubbub_error_to_string](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/errors.h#L35)
 
 [Все группы операторов](../operators.ru.md)

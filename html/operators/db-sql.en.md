@@ -70,6 +70,8 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_607ebb38b6676160).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQcancelReset](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-FUNCTIONS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQclosePrepared`](../../docs/core_catalog/bindings/db.lm2#L22834)
 
   Close prepared statements and portals
@@ -86,6 +88,8 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_7fb238ddd3fa4ec1).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQclosePrepared](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQdescribePrepared`](../../docs/core_catalog/bindings/db.lm2#L22841)
 
   Describe prepared statements and portals
@@ -101,6 +105,8 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
   Source: [fe-exec.c:2458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2458) · [libpq-fe.h:610](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L610)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_3017c31eab3c2758).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQdescribePrepared](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQexec`](../../docs/core_catalog/bindings/db.lm2#L22801)
 
@@ -138,6 +144,8 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_d8646e2ff435cf8c).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQexec](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQexecPrepared`](../../docs/core_catalog/bindings/db.lm2#L23019)
 
   PQexecPrepared Like PQexec, but execute a previously prepared statement, using extended query protocol so we can pass parameters
@@ -154,6 +162,8 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_bb1789318fb9f97d).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQexecPrepared](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQprepare`](../../docs/core_catalog/bindings/db.lm2#L22949)
 
   PQprepare Creates a prepared statement by issuing a Parse message.
@@ -169,6 +179,8 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
   Source: [fe-exec.c:2311](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2311) · [libpq-fe.h:495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L495)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_bc7928d0325a346f).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQprepare](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQsendClosePrepared`](../../docs/core_catalog/bindings/db.lm2#L22814)
 
@@ -189,6 +201,8 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_18d98ab5b962c8d6).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsendClosePrepared](https://www.postgresql.org/docs/18/libpq-async.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQsendDescribePrepared`](../../docs/core_catalog/bindings/db.lm2#L22822)
 
   PQsendDescribePrepared Submit a Describe Statement command, but don't wait for it to finish
@@ -208,6 +222,8 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_45aaef07403f834e).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsendDescribePrepared](https://www.postgresql.org/docs/18/libpq-async.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQsendPrepare`](../../docs/core_catalog/bindings/db.lm2#L22931)
 
   PQsendPrepare Submit a Parse message, but don't wait for it to finish
@@ -226,6 +242,8 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
   Source: [fe-exec.c:1545](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L1545) · [libpq-fe.h:518](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L518)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_f7b62e287666405b).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsendPrepare](https://www.postgresql.org/docs/18/libpq-async.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQsendQuery`](../../docs/core_catalog/bindings/db.lm2#L22789)
 
@@ -249,6 +267,8 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_21d3c3e6b8fb80da).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsendQuery](https://www.postgresql.org/docs/18/libpq-async.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQsendQueryPrepared`](../../docs/core_catalog/bindings/db.lm2#L22996)
 
   PQsendQueryPrepared Like PQsendQuery, but execute a previously prepared statement, using extended query protocol so we can pass parameters
@@ -264,6 +284,8 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
   Source: [fe-exec.c:1644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L1644) · [libpq-fe.h:521](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L521)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_58f09a7b71f4a2ea).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsendQueryPrepared](https://www.postgresql.org/docs/18/libpq-async.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\dbd_pquery`](../../docs/core_catalog/bindings/db.lm2#L21741)
 
@@ -283,6 +305,8 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_4306b2ba5257e0f7).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\sql\dbd_prepare`](../../docs/core_catalog/bindings/db.lm2#L21717)
 
   apr_dbd_prepare: prepare a statement
@@ -300,6 +324,8 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
   Source: [apr_dbd.h:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L367) · [apr_dbd.h:395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L395)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_ca87bd9112208903).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
 - [`db\sql\dbd_pselect`](../../docs/core_catalog/bindings/db.lm2#L21854)
 
@@ -319,6 +345,8 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_301b14438ea34b9d).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\sql\dbd_query`](../../docs/core_catalog/bindings/db.lm2#L21554)
 
   apr_dbd_query: execute an SQL query that doesn't return a result set
@@ -337,6 +365,8 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_2dfcaea9b96b059f).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\sql\exec`](../../docs/core_catalog/bindings/db.lm2#L26354)
 
   * CAPI3REF: One-Step Query Execution Interface * METHOD: sqlite3 * * The sqlite3_exec() interface is a convenience wrapper around * [sqlite3_prepare_v2()], [sqlite3_step()], and [sqlite3_finalize()], * that allows an application to run multiple statements of SQL * without having to use a lot of C code. * * ^The sqlite3_exec() interface runs zero or more UTF-8 encoded, * semicolon-separated SQL statements passed into its 2nd argument, * in the context of the [database connection] passed in as its 1st * argument. ^If the callback function of the 3rd argument to * sqlite3_exec() is not NULL, then it is invoked for each result row * coming out of the evaluated SQL statements. ^The 4th argument to * sqlite3_exec() is relayed through to the 1st argument of each * callback invocation. ^If the callback pointer to sqlite3_exec() * is NULL, then no callback is ever invoked and result rows are * ignored. * * ^If an error occurs while evaluating the SQL statements passed into * sqlite3_exec(), then execution of the current statement stops and * subsequent statements are skipped. ^If the 5th parameter to sqlite3_exec() * is not NULL then any error message is written into memory obtained * from [sqlite3_malloc()] and passed back through the 5th parameter. * To avoid memory leaks, the application should invoke [sqlite3_free()] * on error message strings returned through the 5th parameter of * sqlite3_exec() after the error message string is no longer needed. * ^If the 5th parameter to sqlite3_exec() is not NULL and no errors * occur, then sqlite3_exec() sets the pointer in its 5th parameter to * NULL before returning. * * ^If an sqlite3_exec() callback returns non-zero, the sqlite3_exec() * routine returns SQLITE_ABORT without invoking the callback again and * without running any subsequent SQL statements. * * ^The 2nd argument to the sqlite3_exec() callback function is the * number of columns in the result. ^The 3rd argument to the sqlite3_exec() * callback is an array of pointers to strings obtained as if from * [sqlite3_column_text()], one for each column. ^If an element of a * result row is NULL then the corresponding string pointer for the * sqlite3_exec() callback is a NULL pointer. ^The 4th argument to the * sqlite3_exec() callback is an array of pointers to strings where each * entry represents the name of a corresponding result column as obtained * from [sqlite3_column_name()]. * * ^If the 2nd parameter to sqlite3_exec() is a NULL pointer, a pointer * to an empty string, or a pointer that contains only whitespace and/or * SQL comments, then no SQL statements are evaluated and the database * is not changed. * * Restrictions: * * <ul> * <li> The application must ensure that the 1st parameter to sqlite3_exec() * is a valid and open [database connection]. * <li> The application must not close the [database connection] specified by * the 1st parameter to sqlite3_exec() while sqlite3_exec() is running. * <li> The application must not modify the SQL statement text passed into * the 2nd parameter of sqlite3_exec() while sqlite3_exec() is running. * <li> The application must not dereference the arrays or string pointers * passed as the 3rd and 4th callback parameters after it returns. * </ul>
@@ -352,6 +382,8 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
   Source: [sqlite3.h:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L366) · [sqlite3.h:430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L430)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_d4598a6a337d4a98).
+
+  **Further reading:** [DevDocs: sqlite3_exec](https://devdocs.io/sqlite/c3ref/exec) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_exec](https://www.sqlite.org/c3ref/exec.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\finalize`](../../docs/core_catalog/bindings/db.lm2#L29457)
 
@@ -369,6 +401,8 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_8067b64f25a36e2b).
 
+  **Further reading:** [DevDocs: sqlite3_finalize](https://devdocs.io/sqlite/c3ref/finalize) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_finalize](https://www.sqlite.org/c3ref/finalize.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\next_stmt`](../../docs/core_catalog/bindings/db.lm2#L27272)
 
   * CAPI3REF: Find the next prepared statement * METHOD: sqlite3 * * ^This interface returns a pointer to the next [prepared statement] after * pStmt associated with the [database connection] pDb. ^If pStmt is NULL * then this interface returns a pointer to the first prepared statement * associated with the database connection pDb. ^If no prepared statement * satisfies the conditions of this routine, it returns NULL. * * The [database connection] pointer D in a call to * [sqlite3_next_stmt(D,S)] must refer to an open database * connection and in particular must not be a NULL pointer.
@@ -384,6 +418,8 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
   Source: [sqlite3.c:95432](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95432) · [sqlite3.h:7148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7148)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_c7cbab6993113a77).
+
+  **Further reading:** [DevDocs: sqlite3_next_stmt](https://devdocs.io/sqlite/c3ref/next_stmt) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_next_stmt](https://www.sqlite.org/c3ref/next_stmt.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\prepare`](../../docs/core_catalog/bindings/db.lm2#L26092)
 
@@ -401,6 +437,8 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_c53574f474aa4a74).
 
+  **Further reading:** [DevDocs: sqlite3_prepare](https://devdocs.io/sqlite/c3ref/prepare) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_prepare](https://www.sqlite.org/c3ref/prepare.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\prepare16`](../../docs/core_catalog/bindings/db.lm2#L26456)
 
   **Call shape [`sqlite3_prepare16`](../../docs/core_catalog/bindings/db.lm2#L26456):**
@@ -414,6 +452,8 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
   Source: [sqlite3.h:4666](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4666) · [sqlite3.c:4988](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4988)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_82c2148ebd0bdb9f).
+
+  **Further reading:** [DevDocs: sqlite3_prepare16](https://devdocs.io/sqlite/c3ref/prepare) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_prepare16](https://www.sqlite.org/c3ref/prepare.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\prepare16_v2`](../../docs/core_catalog/bindings/db.lm2#L26465)
 
@@ -429,6 +469,8 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a0f38d1799dc3709).
 
+  **Further reading:** [DevDocs: sqlite3_prepare16_v2](https://devdocs.io/sqlite/c3ref/prepare) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_prepare16_v2](https://www.sqlite.org/c3ref/prepare.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\prepare16_v3`](../../docs/core_catalog/bindings/db.lm2#L26485)
 
   **Call shape [`sqlite3_prepare16_v3`](../../docs/core_catalog/bindings/db.lm2#L26485):**
@@ -442,6 +484,8 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
   Source: [sqlite3.h:4680](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4680) · [sqlite3.c:5002](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L5002)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_504403d036672ca8).
+
+  **Further reading:** [DevDocs: sqlite3_prepare16_v3](https://devdocs.io/sqlite/c3ref/prepare) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_prepare16_v3](https://www.sqlite.org/c3ref/prepare.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\prepare_v2`](../../docs/core_catalog/bindings/db.lm2#L26101)
 
@@ -457,6 +501,8 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_21c8419b9f214b37).
 
+  **Further reading:** [DevDocs: sqlite3_prepare_v2](https://devdocs.io/sqlite/c3ref/prepare) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_prepare_v2](https://www.sqlite.org/c3ref/prepare.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\prepare_v3`](../../docs/core_catalog/bindings/db.lm2#L26121)
 
   **Call shape [`sqlite3_prepare_v3`](../../docs/core_catalog/bindings/db.lm2#L26121):**
@@ -470,6 +516,8 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
   Source: [sqlite3.h:4658](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4658) · [sqlite3.c:4980](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4980)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_807b9b2c6ae18481).
+
+  **Further reading:** [DevDocs: sqlite3_prepare_v3](https://devdocs.io/sqlite/c3ref/prepare) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_prepare_v3](https://www.sqlite.org/c3ref/prepare.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\reset`](../../docs/core_catalog/bindings/db.lm2#L29467)
 
@@ -487,6 +535,8 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_6a126a5f3df0195c).
 
+  **Further reading:** [DevDocs: sqlite3_reset](https://devdocs.io/sqlite/c3ref/reset) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_reset](https://www.sqlite.org/c3ref/reset.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\rtree_query_callback`](../../docs/core_catalog/bindings/db.lm2#L26393)
 
   * Register a 2nd-generation geometry callback named zScore that can be * used as part of an R-Tree geometry query as follows: * * SELECT ... FROM <rtree> WHERE <rtree col> MATCH $zQueryFunc(... params ...)
@@ -502,6 +552,8 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
   Source: [sqlite3.h:11529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11529) · [sqlite3.h:11535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11535)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_89cd9c108036fa3e).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\step`](../../docs/core_catalog/bindings/db.lm2#L29367)
 
@@ -519,6 +571,8 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a529e58f3c6fcc32).
 
+  **Further reading:** [DevDocs: sqlite3_step](https://devdocs.io/sqlite/c3ref/step) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_step](https://www.sqlite.org/c3ref/step.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\stmt_busy`](../../docs/core_catalog/bindings/db.lm2#L29377)
 
   * CAPI3REF: Determine If A Prepared Statement Has Been Reset * METHOD: sqlite3_stmt * * ^The sqlite3_stmt_busy(S) interface returns true (non-zero) if the * [prepared statement] S has been stepped at least once using * [sqlite3_step(S)] but has neither run to completion (returned * [SQLITE_DONE] from [sqlite3_step(S)]) nor * been reset using [sqlite3_reset(S)]. ^The sqlite3_stmt_busy(S) * interface returns false if S is a NULL pointer. If S is not a * NULL pointer and is not a pointer to a valid [prepared statement] * object, then the behavior is undefined and probably undesirable. * * This interface can be used in combination [sqlite3_next_stmt()] * to locate all prepared statements associated with a database * connection that are in need of being reset. This can be used, * for example, in diagnostic routines to search for prepared * statements that are holding a transaction open.
@@ -534,6 +588,8 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
   Source: [sqlite3.c:95424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95424) · [sqlite3.h:4832](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4832)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_5dff6ca0edcdafbe).
+
+  **Further reading:** [DevDocs: sqlite3_stmt_busy](https://devdocs.io/sqlite/c3ref/stmt_busy) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_stmt_busy](https://www.sqlite.org/c3ref/stmt_busy.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\stmt_explain`](../../docs/core_catalog/bindings/db.lm2#L27990)
 
@@ -551,6 +607,8 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_51056f5c6cb36146).
 
+  **Further reading:** [DevDocs: sqlite3_stmt_explain](https://devdocs.io/sqlite/c3ref/stmt_explain) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_stmt_explain](https://www.sqlite.org/c3ref/stmt_explain.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\stmt_isexplain`](../../docs/core_catalog/bindings/db.lm2#L29477)
 
   * CAPI3REF: Query The EXPLAIN Setting For A Prepared Statement * METHOD: sqlite3_stmt * * ^The sqlite3_stmt_isexplain(S) interface returns 1 if the * prepared statement S is an EXPLAIN statement, or 2 if the * statement S is an EXPLAIN QUERY PLAN. * ^The sqlite3_stmt_isexplain(S) interface returns 0 if S is * an ordinary statement or a NULL pointer.
@@ -566,6 +624,8 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
   Source: [sqlite3.c:95380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95380) · [sqlite3.h:4785](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4785)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_e478cab2baf1cc8c).
+
+  **Further reading:** [DevDocs: sqlite3_stmt_isexplain](https://devdocs.io/sqlite/c3ref/stmt_isexplain) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_stmt_isexplain](https://www.sqlite.org/c3ref/stmt_isexplain.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\stmt_readonly`](../../docs/core_catalog/bindings/db.lm2#L29487)
 
@@ -583,6 +643,8 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_c1ea8e4fa8c2fa9e).
 
+  **Further reading:** [DevDocs: sqlite3_stmt_readonly](https://devdocs.io/sqlite/c3ref/stmt_readonly) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_stmt_readonly](https://www.sqlite.org/c3ref/stmt_readonly.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\stmt_scanstatus`](../../docs/core_catalog/bindings/db.lm2#L28190)
 
   * CAPI3REF: Prepared Statement Scan Status * METHOD: sqlite3_stmt * * These interfaces return information about the predicted and measured * performance for pStmt. Advanced applications can use this * interface to compare the predicted and the measured performance and * issue warnings and/or rerun [ANALYZE] if discrepancies are found. * * Since this interface is expected to be rarely used, it is only * available if SQLite is compiled using the [SQLITE_ENABLE_STMT_SCANSTATUS] * compile-time option. * * The "iScanStatusOp" parameter determines which status information to return. * The "iScanStatusOp" must be one of the [scanstatus options] or the behavior * of this interface is undefined. ^The requested measurement is written into * a variable pointed to by the "pOut" parameter. * * The "flags" parameter must be passed a mask of flags. At present only * one flag is defined - [SQLITE_SCANSTAT_COMPLEX]. If SQLITE_SCANSTAT_COMPLEX * is specified, then status information is available for all elements * of a query plan that are reported by "[EXPLAIN QUERY PLAN]" output. If * SQLITE_SCANSTAT_COMPLEX is not specified, then only query plan elements * that correspond to query loops (the "SCAN..." and "SEARCH..." elements of * the EXPLAIN QUERY PLAN output) are available. Invoking API * sqlite3_stmt_scanstatus() is equivalent to calling * sqlite3_stmt_scanstatus_v2() with a zeroed flags parameter. * * Parameter "idx" identifies the specific query element to retrieve statistics * for. Query elements are numbered starting from zero. A value of -1 may * retrieve statistics for the entire query. ^If idx is out of range * - less than -1 or greater than or equal to the total number of query * elements used to implement the statement - a non-zero value is returned and * the variable that pOut points to is unchanged. * * See also: [sqlite3_stmt_scanstatus_reset()] and the * [nexec and ncycle] columns of the [bytecode virtual table].
@@ -598,6 +660,8 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
   Source: [sqlite3.h:10788](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10788) · [sqlite3.h:10826](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10826)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_c112a505449d3779).
+
+  **Further reading:** [DevDocs: sqlite3_stmt_scanstatus](https://devdocs.io/sqlite/c3ref/stmt_scanstatus) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_stmt_scanstatus](https://www.sqlite.org/c3ref/stmt_scanstatus.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\stmt_scanstatus_reset`](../../docs/core_catalog/bindings/db.lm2#L29403)
 
@@ -615,6 +679,8 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_be9efe1182b5deca).
 
+  **Further reading:** [DevDocs: sqlite3_stmt_scanstatus_reset](https://devdocs.io/sqlite/c3ref/stmt_scanstatus_reset) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_stmt_scanstatus_reset](https://www.sqlite.org/c3ref/stmt_scanstatus_reset.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\stmt_scanstatus_v2`](../../docs/core_catalog/bindings/db.lm2#L28170)
 
   **Call shape [`sqlite3_stmt_scanstatus_v2`](../../docs/core_catalog/bindings/db.lm2#L28170):**
@@ -628,6 +694,8 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
   Source: [sqlite3.h:10832](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10832) · [sqlite3.c:11157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11157)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_13d40be35b8d9e79).
+
+  **Further reading:** [DevDocs: sqlite3_stmt_scanstatus_v2](https://devdocs.io/sqlite/c3ref/stmt_scanstatus) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_stmt_scanstatus_v2](https://www.sqlite.org/c3ref/stmt_scanstatus.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\stmt_status`](../../docs/core_catalog/bindings/db.lm2#L28152)
 
@@ -645,6 +713,8 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_07fee3bab546c83b).
 
+  **Further reading:** [DevDocs: sqlite3_stmt_status](https://devdocs.io/sqlite/c3ref/stmt_status) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_stmt_status](https://www.sqlite.org/c3ref/stmt_status.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\str_reset`](../../docs/core_catalog/bindings/db.lm2#L29553)
 
   **Call shape [`sqlite3_str_reset`](../../docs/core_catalog/bindings/db.lm2#L29553):**
@@ -658,6 +728,8 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
   Source: [sqlite3.h:8971](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8971)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_cde1da168cb4febf).
+
+  **Further reading:** [DevDocs: sqlite3_str_reset](https://devdocs.io/sqlite/c3ref/str_append) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_str_reset](https://www.sqlite.org/c3ref/str_append.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 <a id="purpose-binding"></a>
 ## Parameters and value binding
@@ -689,6 +761,8 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_4b1e62b8ab47b6d0).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQconnectStartParams](https://www.postgresql.org/docs/18/libpq-connect.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQconnectdbParams`](../../docs/core_catalog/bindings/db.lm2#L22418)
 
   PQconnectdbParams
@@ -705,6 +779,8 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_c898e74dc9435a92).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQconnectdbParams](https://www.postgresql.org/docs/18/libpq-connect.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQescapeBytea`](../../docs/core_catalog/bindings/db.lm2#L22487)
 
   **Call shape [`PQescapeBytea`](../../docs/core_catalog/bindings/db.lm2#L22487):**
@@ -718,6 +794,8 @@ Pass parameters separately from SQL text. Escaping functions help construct text
   Source: [libpq-fe.h:657](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L657)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_4801a5bb6dee5f76).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQescapeBytea](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-ESCAPE-STRING) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQescapeByteaConn`](../../docs/core_catalog/bindings/db.lm2#L23105)
 
@@ -733,6 +811,8 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_2dcf6f0593c42d6d).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQescapeByteaConn](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-ESCAPE-STRING) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQescapeIdentifier`](../../docs/core_catalog/bindings/db.lm2#L23082)
 
   **Call shape [`PQescapeIdentifier`](../../docs/core_catalog/bindings/db.lm2#L23082):**
@@ -747,6 +827,8 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_fb072368b8ed0801).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQescapeIdentifier](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-ESCAPE-STRING) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQescapeLiteral`](../../docs/core_catalog/bindings/db.lm2#L23089)
 
   **Call shape [`PQescapeLiteral`](../../docs/core_catalog/bindings/db.lm2#L23089):**
@@ -760,6 +842,8 @@ Pass parameters separately from SQL text. Escaping functions help construct text
   Source: [libpq-fe.h:647](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L647)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_755f7e79098d9688).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQescapeLiteral](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-ESCAPE-STRING) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQescapeString`](../../docs/core_catalog/bindings/db.lm2#L23481)
 
@@ -777,6 +861,8 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_cb809d9831100d05).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQescapeString](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-ESCAPE-STRING) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQescapeStringConn`](../../docs/core_catalog/bindings/db.lm2#L23350)
 
   Quoting strings before inclusion in queries.
@@ -792,6 +878,8 @@ Pass parameters separately from SQL text. Escaping functions help construct text
   Source: [libpq-fe.h:643](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L643) · [libpq-fe.h:644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L644)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_7a104d6b4d9c65ba).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQescapeStringConn](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-ESCAPE-STRING) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQexecParams`](../../docs/core_catalog/bindings/db.lm2#L23068)
 
@@ -829,6 +917,8 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_7cca44c86807a073).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQexecParams](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQnparams`](../../docs/core_catalog/bindings/db.lm2#L24330)
 
   PQnparams: returns the number of input parameters of a prepared statement.
@@ -845,6 +935,8 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_a14ba45879f8d0ca).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQnparams](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQparameterStatus`](../../docs/core_catalog/bindings/db.lm2#L23522)
 
   **Call shape [`PQparameterStatus`](../../docs/core_catalog/bindings/db.lm2#L23522):**
@@ -858,6 +950,8 @@ Pass parameters separately from SQL text. Escaping functions help construct text
   Source: [libpq-fe.h:409](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L409)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_6a20c39eea6ac8ad).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQparameterStatus](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQparamtype`](../../docs/core_catalog/bindings/db.lm2#L23644)
 
@@ -875,6 +969,8 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_8b8b260757aca338).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQparamtype](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQpingParams`](../../docs/core_catalog/bindings/db.lm2#L22396)
 
   PQpingParams
@@ -890,6 +986,8 @@ Pass parameters separately from SQL text. Escaping functions help construct text
   Source: [fe-connect.c:777](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L777) · [libpq-fe.h:563](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L563)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_f7efc3a945203fa4).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQpingParams](https://www.postgresql.org/docs/18/libpq-connect.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQsendQueryParams`](../../docs/core_catalog/bindings/db.lm2#L23044)
 
@@ -907,6 +1005,8 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_f666e02076d960fb).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsendQueryParams](https://www.postgresql.org/docs/18/libpq-async.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQunescapeBytea`](../../docs/core_catalog/bindings/db.lm2#L22473)
 
   PQunescapeBytea - converts the null terminated string representation of a bytea, strtext, into binary, filling a buffer. It returns a pointer to the buffer (or NULL on error), and the size of the buffer in retbuflen. The pointer may subsequently be used as an argument to the function PQfreemem.
@@ -922,6 +1022,8 @@ Pass parameters separately from SQL text. Escaping functions help construct text
   Source: [fe-exec.c:4618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L4618) · [libpq-fe.h:652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L652)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_6336daac7f012c89).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQunescapeBytea](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-ESCAPE-STRING) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\dbd_escape`](../../docs/core_catalog/bindings/db.lm2#L21602)
 
@@ -941,6 +1043,8 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_accc3489094b6d87).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\sql\bind_blob`](../../docs/core_catalog/bindings/db.lm2#L28052)
 
   * CAPI3REF: Binding Values To Prepared Statements * KEYWORDS: {host parameter} {host parameters} {host parameter name} * KEYWORDS: {SQL parameter} {SQL parameters} {parameter binding} * METHOD: sqlite3_stmt * * ^(In the SQL statement text input to [sqlite3_prepare_v2()] and its variants, * literals may be replaced by a [parameter] that matches one of the following * templates: * * <ul> * <li> ? * <li> ?NNN * <li> :VVV * <li> @VVV * <li> $VVV * </ul> * * In the templates above, NNN represents an integer literal, * and VVV represents an alphanumeric identifier.)^ ^The values of these * parameters (also called "host parameter names" or "SQL parameters") * can be set using the sqlite3_bind_*() routines defined here. * * ^The first argument to the sqlite3_bind_*() routines is always * a pointer to the [sqlite3_stmt] object returned from * [sqlite3_prepare_v2()] or its variants. * * ^The second argument is the index of the SQL parameter to be set. * ^The leftmost SQL parameter has an index of 1. ^When the same named * SQL parameter is used more than once, second and subsequent * occurrences have the same index as the first occurrence. * ^The index for named parameters can be looked up using the * [sqlite3_bind_parameter_index()] API if desired. ^The index * for "?NNN" parameters is the value of NNN. * ^The NNN value must be between 1 and the [sqlite3_limit()] * parameter [SQLITE_LIMIT_VARIABLE_NUMBER] (default value: 32766). * * ^The third argument is the value to bind to the parameter. * ^If the third parameter to sqlite3_bind_text() or sqlite3_bind_text16() * or sqlite3_bind_blob() is a NULL pointer then the fourth parameter * is ignored and the end result is the same as sqlite3_bind_null(). * ^If the third parameter to sqlite3_bind_text() is not NULL, then * it should be a pointer to well-formed UTF8 text. * ^If the third parameter to sqlite3_bind_text16() is not NULL, then * it should be a pointer to well-formed UTF16 text. * ^If the third parameter to sqlite3_bind_text64() is not NULL, then * it should be a pointer to a well-formed unicode string that is * either UTF8 if the sixth parameter is SQLITE_UTF8 or SQLITE_UTF8_ZT, * or UTF16 otherwise. * * [[byte-order determination rules]] ^The byte-order of * UTF16 input text is determined by the byte-order mark (BOM, U+FEFF) * found in the first character, which is removed, or in the absence of a BOM * the byte order is the native byte order of the host * machine for sqlite3_bind_text16() or the byte order specified in * the 6th parameter for sqlite3_bind_text64().)^ * ^If UTF16 input text contains invalid unicode * characters, then SQLite might change those invalid characters * into the unicode replacement character: U+FFFD. * * ^(In those routines that have a fourth argument, its value is the * number of bytes in the parameter. To be clear: the value is the * number of <u>bytes</u> in the value, not the number of characters.)^ * ^If the fourth parameter to sqlite3_bind_text() or sqlite3_bind_text16() * is negative, then the length of the string is * the number of bytes up to the first zero terminator. * If the fourth parameter to sqlite3_bind_blob() is negative, then * the behavior is undefined. * If a non-negative fourth parameter is provided to sqlite3_bind_text() * or sqlite3_bind_text16() or sqlite3_bind_text64() then * that parameter must be the byte offset * where the NUL terminator would occur assuming the string were NUL * terminated. If any NUL characters occur at byte offsets less than * the value of the fourth parameter then the resulting string value will * contain embedded NULs. The result of expressions involving strings * with embedded NULs is undefined. * * ^The fifth argument to the BLOB and string binding interfaces controls * or indicates the lifetime of the object referenced by the third parameter. * These three options exist: * ^ (1) A destructor to dispose of the BLOB or string after SQLite has finished * with it may be passed. ^It is called to dispose of the BLOB or string even * if the call to the bind API fails, except the destructor is not called if * the third parameter is a NULL pointer or the fourth parameter is negative. * ^ (2) The special constant, [SQLITE_STATIC], may be passed to indicate that * the application remains responsible for disposing of the object. ^In this * case, the object and the provided pointer to it must remain valid until * either the prepared statement is finalized or the same SQL parameter is * bound to something else, whichever occurs sooner. * ^ (3) The constant, [SQLITE_TRANSIENT], may be passed to indicate that the * object is to be copied prior to the return from sqlite3_bind_*(). ^The * object and pointer to it must remain valid until then. ^SQLite will then * manage the lifetime of its private copy. * * ^The sixth argument (the E argument) * to sqlite3_bind_text64(S,K,Z,N,D,E) must be one of * [SQLITE_UTF8], [SQLITE_UTF8_ZT], [SQLITE_UTF16], [SQLITE_UTF16BE], * or [SQLITE_UTF16LE] to specify the encoding of the text in the * third parameter, Z. The special value [SQLITE_UTF8_ZT] means that the * string argument is both UTF-8 encoded and is zero-terminated. In other * words, SQLITE_UTF8_ZT means that the Z array is allocated to hold at * least N+1 bytes and that the Z[N] byte is zero. If * the E argument to sqlite3_bind_text64(S,K,Z,N,D,E) is not one of the * allowed values shown above, or if the text encoding is different * from the encoding specified by the sixth parameter, then the behavior * is undefined. * * ^The sqlite3_bind_zeroblob() routine binds a BLOB of length N that * is filled with zeroes. ^A zeroblob uses a fixed amount of memory * (just an integer to hold its size) while it is being processed. * Zeroblobs are intended to serve as placeholders for BLOBs whose * content is later written using * [sqlite3_blob_open | incremental BLOB I/O] routines. * ^A negative value for the zeroblob results in a zero-length BLOB. * * ^The sqlite3_bind_pointer(S,I,P,T,D) routine causes the I-th parameter in * [prepared statement] S to have an SQL value of NULL, but to also be * associated with the pointer P of type T. ^D is either a NULL pointer or * a pointer to a destructor function for P. ^SQLite will invoke the * destructor D with a single argument of P when it is finished using * P, even if the call to sqlite3_bind_pointer() fails. Due to a * historical design quirk, results are undefined if D is * SQLITE_TRANSIENT. The T parameter should be a static string, * preferably a string literal. The sqlite3_bind_pointer() routine is * part of the [pointer passing interface] added for SQLite 3.20.0. * * ^If any of the sqlite3_bind_*() routines are called with a NULL pointer * for the [prepared statement] or with a prepared statement for which * [sqlite3_step()] has been called more recently than [sqlite3_reset()], * then the call will return [SQLITE_MISUSE]. If any sqlite3_bind_() * routine is passed a [prepared statement] that has been finalized, the * result is undefined and probably harmful. * * ^Bindings are not cleared by the [sqlite3_reset()] routine. * ^Unbound parameters are interpreted as NULL. * * ^The sqlite3_bind_* routines return [SQLITE_OK] on success or an * [error code] if anything goes wrong. * ^[SQLITE_TOOBIG] might be returned if the size of a string or BLOB * exceeds limits imposed by [sqlite3_limit]([SQLITE_LIMIT_LENGTH]) or * [SQLITE_MAX_LENGTH]. * ^[SQLITE_RANGE] is returned if the parameter * index is out of range. ^[SQLITE_NOMEM] is returned if malloc() fails. * * See also: [sqlite3_bind_parameter_count()], * [sqlite3_bind_parameter_name()], and [sqlite3_bind_parameter_index()].
@@ -957,6 +1061,8 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_4b88e6185656bda2).
 
+  **Further reading:** [DevDocs: sqlite3_bind_blob](https://devdocs.io/sqlite/c3ref/bind_blob) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_bind_blob](https://www.sqlite.org/c3ref/bind_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\bind_blob64`](../../docs/core_catalog/bindings/db.lm2#L28090)
 
   **Call shape [`sqlite3_bind_blob64`](../../docs/core_catalog/bindings/db.lm2#L28090):**
@@ -970,6 +1076,8 @@ Pass parameters separately from SQL text. Escaping functions help construct text
   Source: [sqlite3.h:5059](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5059) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_2a6bd9ac6654fef6).
+
+  **Further reading:** [DevDocs: sqlite3_bind_blob64](https://devdocs.io/sqlite/c3ref/bind_blob) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_bind_blob64](https://www.sqlite.org/c3ref/bind_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\bind_double`](../../docs/core_catalog/bindings/db.lm2#L28105)
 
@@ -985,6 +1093,8 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_5fceffb6a8c90c8d).
 
+  **Further reading:** [DevDocs: sqlite3_bind_double](https://devdocs.io/sqlite/c3ref/bind_blob) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_bind_double](https://www.sqlite.org/c3ref/bind_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\bind_int`](../../docs/core_catalog/bindings/db.lm2#L28120)
 
   **Call shape [`sqlite3_bind_int`](../../docs/core_catalog/bindings/db.lm2#L28120):**
@@ -998,6 +1108,8 @@ Pass parameters separately from SQL text. Escaping functions help construct text
   Source: [sqlite3.h:5062](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5062) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_de6428445d4f8c48).
+
+  **Further reading:** [DevDocs: sqlite3_bind_int](https://devdocs.io/sqlite/c3ref/bind_blob) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_bind_int](https://www.sqlite.org/c3ref/bind_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\bind_int64`](../../docs/core_catalog/bindings/db.lm2#L28288)
 
@@ -1013,6 +1125,8 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3dd3e1520f137066).
 
+  **Further reading:** [DevDocs: sqlite3_bind_int64](https://devdocs.io/sqlite/c3ref/bind_blob) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_bind_int64](https://www.sqlite.org/c3ref/bind_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\bind_null`](../../docs/core_catalog/bindings/db.lm2#L27871)
 
   **Call shape [`sqlite3_bind_null`](../../docs/core_catalog/bindings/db.lm2#L27871):**
@@ -1026,6 +1140,8 @@ Pass parameters separately from SQL text. Escaping functions help construct text
   Source: [sqlite3.h:5064](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5064) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_fa82b371cd451190).
+
+  **Further reading:** [DevDocs: sqlite3_bind_null](https://devdocs.io/sqlite/c3ref/bind_blob) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_bind_null](https://www.sqlite.org/c3ref/bind_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\bind_parameter_count`](../../docs/core_catalog/bindings/db.lm2#L29338)
 
@@ -1043,6 +1159,8 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_579dfd6c2576c7ba).
 
+  **Further reading:** [DevDocs: sqlite3_bind_parameter_count](https://devdocs.io/sqlite/c3ref/bind_parameter_count) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_bind_parameter_count](https://www.sqlite.org/c3ref/bind_parameter_count.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\bind_parameter_index`](../../docs/core_catalog/bindings/db.lm2#L27742)
 
   * CAPI3REF: Index Of A Parameter With A Given Name * METHOD: sqlite3_stmt * * ^Return the index of an SQL parameter given its name. ^The * index value returned is suitable for use as the second * parameter to [sqlite3_bind_blob|sqlite3_bind()]. ^A zero * is returned if no matching parameter is found. ^The parameter * name must be given in UTF-8 even if the original statement * was prepared from UTF-16 text using [sqlite3_prepare16_v2()] or * [sqlite3_prepare16_v3()]. * * See also: [sqlite3_bind_blob|sqlite3_bind()], * [sqlite3_bind_parameter_count()], and * [sqlite3_bind_parameter_name()].
@@ -1058,6 +1176,8 @@ Pass parameters separately from SQL text. Escaping functions help construct text
   Source: [sqlite3.h:5123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5123) · [sqlite3.h:5139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5139)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_23a68b4083209536).
+
+  **Further reading:** [DevDocs: sqlite3_bind_parameter_index](https://devdocs.io/sqlite/c3ref/bind_parameter_index) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_bind_parameter_index](https://www.sqlite.org/c3ref/bind_parameter_index.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\bind_parameter_name`](../../docs/core_catalog/bindings/db.lm2#L27786)
 
@@ -1075,6 +1195,8 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ed30168210232fa0).
 
+  **Further reading:** [DevDocs: sqlite3_bind_parameter_name](https://devdocs.io/sqlite/c3ref/bind_parameter_name) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_bind_parameter_name](https://www.sqlite.org/c3ref/bind_parameter_name.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\bind_pointer`](../../docs/core_catalog/bindings/db.lm2#L28209)
 
   **Call shape [`sqlite3_bind_pointer`](../../docs/core_catalog/bindings/db.lm2#L28209):**
@@ -1088,6 +1210,8 @@ Pass parameters separately from SQL text. Escaping functions help construct text
   Source: [sqlite3.h:5070](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5070) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_5ef09556ab33e07e).
+
+  **Further reading:** [DevDocs: sqlite3_bind_pointer](https://devdocs.io/sqlite/c3ref/bind_blob) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_bind_pointer](https://www.sqlite.org/c3ref/bind_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\bind_text`](../../docs/core_catalog/bindings/db.lm2#L28009)
 
@@ -1103,6 +1227,8 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_adf86a231048feef).
 
+  **Further reading:** [DevDocs: sqlite3_bind_text](https://devdocs.io/sqlite/c3ref/bind_blob) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_bind_text](https://www.sqlite.org/c3ref/bind_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\bind_text16`](../../docs/core_catalog/bindings/db.lm2#L28071)
 
   **Call shape [`sqlite3_bind_text16`](../../docs/core_catalog/bindings/db.lm2#L28071):**
@@ -1116,6 +1242,8 @@ Pass parameters separately from SQL text. Escaping functions help construct text
   Source: [sqlite3.h:5066](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5066) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_269f6b394356755f).
+
+  **Further reading:** [DevDocs: sqlite3_bind_text16](https://devdocs.io/sqlite/c3ref/bind_blob) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_bind_text16](https://www.sqlite.org/c3ref/bind_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\bind_text64`](../../docs/core_catalog/bindings/db.lm2#L28030)
 
@@ -1131,6 +1259,8 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_957927c1345f2728).
 
+  **Further reading:** [DevDocs: sqlite3_bind_text64](https://devdocs.io/sqlite/c3ref/bind_blob) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_bind_text64](https://www.sqlite.org/c3ref/bind_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\bind_value`](../../docs/core_catalog/bindings/db.lm2#L28273)
 
   **Call shape [`sqlite3_bind_value`](../../docs/core_catalog/bindings/db.lm2#L28273):**
@@ -1144,6 +1274,8 @@ Pass parameters separately from SQL text. Escaping functions help construct text
   Source: [sqlite3.h:5069](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5069) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_959cec1556151451).
+
+  **Further reading:** [DevDocs: sqlite3_bind_value](https://devdocs.io/sqlite/c3ref/bind_blob) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_bind_value](https://www.sqlite.org/c3ref/bind_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\bind_zeroblob`](../../docs/core_catalog/bindings/db.lm2#L28134)
 
@@ -1159,6 +1291,8 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_69d4ddcff1e0cbd0).
 
+  **Further reading:** [DevDocs: sqlite3_bind_zeroblob](https://devdocs.io/sqlite/c3ref/bind_blob) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_bind_zeroblob](https://www.sqlite.org/c3ref/bind_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\bind_zeroblob64`](../../docs/core_catalog/bindings/db.lm2#L28303)
 
   **Call shape [`sqlite3_bind_zeroblob64`](../../docs/core_catalog/bindings/db.lm2#L28303):**
@@ -1172,6 +1306,8 @@ Pass parameters separately from SQL text. Escaping functions help construct text
   Source: [sqlite3.h:5072](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5072) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3efae8bf0a97287c).
+
+  **Further reading:** [DevDocs: sqlite3_bind_zeroblob64](https://devdocs.io/sqlite/c3ref/bind_blob) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_bind_zeroblob64](https://www.sqlite.org/c3ref/bind_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\carray_bind`](../../docs/core_catalog/bindings/db.lm2#L28257)
 
@@ -1189,6 +1325,8 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_02e74ddf4bf8b466).
 
+  **Further reading:** [DevDocs: sqlite3_carray_bind](https://devdocs.io/sqlite/c3ref/carray_bind) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_carray_bind](https://www.sqlite.org/c3ref/carray_bind.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\carray_bind_v2`](../../docs/core_catalog/bindings/db.lm2#L28235)
 
   * CAPI3REF: Bind array values to the CARRAY table-valued function * * The sqlite3_carray_bind_v2(S,I,P,N,F,X,D) interface binds an array value to * parameter that is the first argument of the [carray() table-valued function]. * The S parameter is a pointer to the [prepared statement] that uses the * carray() functions. I is the parameter index to be bound. I must be the * index of the parameter that is the first argument to the carray() * table-valued function. P is a pointer to the array to be bound, and N * is the number of elements in the array. The F argument is one of * constants [SQLITE_CARRAY_INT32], [SQLITE_CARRAY_INT64], * [SQLITE_CARRAY_DOUBLE], [SQLITE_CARRAY_TEXT], * or [SQLITE_CARRAY_BLOB] to indicate the datatype of the array P. * * If the X argument is not a NULL pointer or one of the special * values [SQLITE_STATIC] or [SQLITE_TRANSIENT], then SQLite will invoke * the function X with argument D when it is finished using the data in P. * The call to X(D) is a destructor for the array P. The destructor X(D) * is invoked even if the call to sqlite3_carray_bind_v2() fails. If the X * parameter is the special-case value [SQLITE_STATIC], then SQLite assumes * that the data static and the destructor is never invoked. If the X * parameter is the special-case value [SQLITE_TRANSIENT], then * sqlite3_carray_bind_v2() makes its own private copy of the data prior * to returning and never invokes the destructor X. * * The sqlite3_carray_bind() function works the same as sqlite3_carray_bind_v2() * with a D parameter set to P. In other words, * sqlite3_carray_bind(S,I,P,N,F,X) is same as * sqlite3_carray_bind_v2(S,I,P,N,F,X,P).
@@ -1204,6 +1342,8 @@ Pass parameters separately from SQL text. Escaping functions help construct text
   Source: [sqlite3.c:234913](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L234913) · [sqlite3.h:11374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11374)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_2e2b77e247af4594).
+
+  **Further reading:** [DevDocs: sqlite3_carray_bind_v2](https://devdocs.io/sqlite/c3ref/carray_bind) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_carray_bind_v2](https://www.sqlite.org/c3ref/carray_bind.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\clear_bindings`](../../docs/core_catalog/bindings/db.lm2#L29347)
 
@@ -1221,6 +1361,8 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_128f9e8b5fcf0c29).
 
+  **Further reading:** [DevDocs: sqlite3_clear_bindings](https://devdocs.io/sqlite/c3ref/clear_bindings) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_clear_bindings](https://www.sqlite.org/c3ref/clear_bindings.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\transfer_bindings`](../../docs/core_catalog/bindings/db.lm2#L29324)
 
   * Deprecated external interface. Internal/core SQLite code * should call sqlite3TransferBindings. * * It is misuse to call this routine with statements from different * database connections. But as this is a deprecated interface, we * will not bother to check for that condition. * * If the two statements contain a different number of bindings, then * an SQLITE_ERROR is returned. Nothing else can go wrong, so otherwise * SQLITE_OK is returned.
@@ -1236,6 +1378,8 @@ Pass parameters separately from SQL text. Escaping functions help construct text
   Source: [sqlite3.c:95332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95332) · [sqlite3.h:6054](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6054)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_424b9c201b1e612b).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\uri_parameter`](../../docs/core_catalog/bindings/db.lm2#L28459)
 
@@ -1253,6 +1397,8 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_e821ff11397cf67c).
 
+  **Further reading:** [DevDocs: sqlite3_uri_parameter](https://devdocs.io/sqlite/c3ref/uri_boolean) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_uri_parameter](https://www.sqlite.org/c3ref/uri_boolean.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\value_frombind`](../../docs/core_catalog/bindings/db.lm2#L29639)
 
   Return true if a parameter value originated from an sqlite3_bind()
@@ -1268,6 +1414,8 @@ Pass parameters separately from SQL text. Escaping functions help construct text
   Source: [sqlite3.c:93588](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L93588) · [sqlite3.h:6199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6199)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_88f79c8c3ec89077).
+
+  **Further reading:** [DevDocs: sqlite3_value_frombind](https://devdocs.io/sqlite/c3ref/value_blob) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_value_frombind](https://www.sqlite.org/c3ref/value_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 <a id="purpose-large-objects"></a>
 ## Large objects and streaming data
@@ -1296,6 +1444,8 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_dc07b41fde6a582f).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQputCopyData](https://www.postgresql.org/docs/18/libpq-copy.html#LIBPQ-COPY-SEND) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQputCopyEnd`](../../docs/core_catalog/bindings/db.lm2#L22723)
 
   PQputCopyEnd - send EOF indication to the backend during COPY IN
@@ -1311,6 +1461,8 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
   Source: [fe-exec.c:2758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2758) · [libpq-fe.h:548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L548)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_d8bd8e97a94ab97e).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQputCopyEnd](https://www.postgresql.org/docs/18/libpq-copy.html#LIBPQ-COPY-SEND) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQputline`](../../docs/core_catalog/bindings/db.lm2#L22853)
 
@@ -1328,6 +1480,8 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_8c4e46202d2e9589).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQputline](https://www.postgresql.org/docs/18/libpq-copy.html#LIBPQ-COPY-DEPRECATED) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\lo_close`](../../docs/core_catalog/bindings/db.lm2#L23142)
 
   lo_close closes an existing large object
@@ -1343,6 +1497,8 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
   Source: [fe-lobj.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-lobj.c#L88) · [libpq-fe.h:690](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L690)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_b73d4797df732f6b).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\lo_creat`](../../docs/core_catalog/bindings/db.lm2#L23184)
 
@@ -1360,6 +1516,8 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_5d119dfa6bd9dafe).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\lo_create`](../../docs/core_catalog/bindings/db.lm2#L22559)
 
   lo_create create a new large object if lobjId isn't InvalidOid, it specifies the OID to (attempt to) create
@@ -1375,6 +1533,8 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
   Source: [fe-lobj.c:465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-lobj.c#L465) · [libpq-fe.h:696](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L696)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_be672b335b628e40).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\lo_export`](../../docs/core_catalog/bindings/db.lm2#L22586)
 
@@ -1392,6 +1552,8 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_f215e8ad605065c6).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\lo_import`](../../docs/core_catalog/bindings/db.lm2#L22735)
 
   lo_import - imports a file as an (inversion) large object.
@@ -1407,6 +1569,8 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
   Source: [fe-lobj.c:617](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-lobj.c#L617) · [libpq-fe.h:702](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L702)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_1caf7baff5337260).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\lo_import_with_oid`](../../docs/core_catalog/bindings/db.lm2#L22879)
 
@@ -1424,6 +1588,8 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_6890e9f26bc40f9e).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\lo_lseek`](../../docs/core_catalog/bindings/db.lm2#L23250)
 
   lo_lseek change the current read or write location on a large object
@@ -1439,6 +1605,8 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
   Source: [fe-lobj.c:339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-lobj.c#L339) · [libpq-fe.h:693](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L693)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_be303b7b603bdd67).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\lo_lseek64`](../../docs/core_catalog/bindings/db.lm2#L23233)
 
@@ -1456,6 +1624,8 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_cf15bec7a2e71bb0).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\lo_open`](../../docs/core_catalog/bindings/db.lm2#L22601)
 
   Large-object access routines
@@ -1471,6 +1641,8 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
   Source: [fe-lobj.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-lobj.c#L49) · [libpq-fe.h:688](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L688)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_e564f94d327dea04).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\lo_read`](../../docs/core_catalog/bindings/db.lm2#L23267)
 
@@ -1488,6 +1660,8 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_20788dcc76eaf198).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\lo_tell`](../../docs/core_catalog/bindings/db.lm2#L23149)
 
   lo_tell returns the current seek location of the large object
@@ -1503,6 +1677,8 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
   Source: [fe-lobj.c:510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-lobj.c#L510) · [libpq-fe.h:697](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L697)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_41757a893ccf2860).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\lo_tell64`](../../docs/core_catalog/bindings/db.lm2#L23161)
 
@@ -1520,6 +1696,8 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_94e9269a9d49e41e).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\lo_truncate`](../../docs/core_catalog/bindings/db.lm2#L23306)
 
   lo_truncate truncates an existing large object to the given size
@@ -1535,6 +1713,8 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
   Source: [fe-lobj.c:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-lobj.c#L123) · [libpq-fe.h:699](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L699)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_b63d35d389fbf0a3).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\lo_truncate64`](../../docs/core_catalog/bindings/db.lm2#L23216)
 
@@ -1552,6 +1732,8 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_4e08eab15b69b572).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\lo_unlink`](../../docs/core_catalog/bindings/db.lm2#L22571)
 
   lo_unlink delete a file
@@ -1568,6 +1750,8 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_a2ba3fefd354c8f1).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\lo_write`](../../docs/core_catalog/bindings/db.lm2#L23201)
 
   lo_write write len bytes of buf into the large object fd
@@ -1583,6 +1767,8 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
   Source: [fe-lobj.c:288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-lobj.c#L288) · [libpq-fe.h:692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L692)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_5ee0d41b18ff9158).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 <a id="purpose-extensions"></a>
 ## Custom functions and extensions
@@ -1612,6 +1798,8 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_e1cc24bef5c63f33).
 
+  **Further reading:** [DevDocs: sqlite3_aggregate_context](https://devdocs.io/sqlite/c3ref/aggregate_context) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_aggregate_context](https://www.sqlite.org/c3ref/aggregate_context.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\aggregate_count`](../../docs/core_catalog/bindings/db.lm2#L29101)
 
   * CAPI3REF: Deprecated Functions * DEPRECATED * * These functions are [deprecated]. In order to maintain * backwards compatibility with older code, these functions continue * to be supported. However, new applications should avoid * the use of these functions. To encourage programmers to avoid * these functions, we will not explain what they do.
@@ -1627,6 +1815,8 @@ An SQLite extension registers functions, aggregates, collations or virtual table
   Source: [sqlite3.c:94559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L94559) · [sqlite3.h:6041](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6041)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_56b29468625ce303).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\auto_extension`](../../docs/core_catalog/bindings/db.lm2#L29748)
 
@@ -1644,6 +1834,8 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_c30f9febd05f0729).
 
+  **Further reading:** [DevDocs: sqlite3_auto_extension](https://devdocs.io/sqlite/c3ref/auto_extension) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_auto_extension](https://www.sqlite.org/c3ref/auto_extension.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\cancel_auto_extension`](../../docs/core_catalog/bindings/db.lm2#L29882)
 
   * CAPI3REF: Cancel Automatic Extension Loading * * ^The [sqlite3_cancel_auto_extension(X)] interface unregisters the * initialization routine X that was registered using a prior call to * [sqlite3_auto_extension(X)]. ^The [sqlite3_cancel_auto_extension(X)] * routine returns 1 if initialization routine X was successfully * unregistered and it returns 0 if X was not on the list of initialization * routines.
@@ -1659,6 +1851,8 @@ An SQLite extension registers functions, aggregates, collations or virtual table
   Source: [sqlite3.c:144553](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L144553) · [sqlite3.h:7695](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7695)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_7fdfdaa979aac69c).
+
+  **Further reading:** [DevDocs: sqlite3_cancel_auto_extension](https://devdocs.io/sqlite/c3ref/cancel_auto_extension) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_cancel_auto_extension](https://www.sqlite.org/c3ref/cancel_auto_extension.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\collation_needed`](../../docs/core_catalog/bindings/db.lm2#L27254)
 
@@ -1676,6 +1870,8 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_9424d673e14467f2).
 
+  **Further reading:** [DevDocs: sqlite3_collation_needed](https://devdocs.io/sqlite/c3ref/collation_needed) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_collation_needed](https://www.sqlite.org/c3ref/collation_needed.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\collation_needed16`](../../docs/core_catalog/bindings/db.lm2#L27235)
 
   * Register a collation sequence factory callback with the database handle * db. Replace any previously installed collation sequence factory.
@@ -1691,6 +1887,8 @@ An SQLite extension registers functions, aggregates, collations or virtual table
   Source: [sqlite3.c:192248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192248) · [sqlite3.h:6824](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6824)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_d044925e89887ca6).
+
+  **Further reading:** [DevDocs: sqlite3_collation_needed16](https://devdocs.io/sqlite/c3ref/collation_needed) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_collation_needed16](https://www.sqlite.org/c3ref/collation_needed.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\create_collation`](../../docs/core_catalog/bindings/db.lm2#L26048)
 
@@ -1708,6 +1906,8 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_f6c428424784cdee).
 
+  **Further reading:** [DevDocs: sqlite3_create_collation](https://devdocs.io/sqlite/c3ref/create_collation) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_create_collation](https://www.sqlite.org/c3ref/create_collation.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\create_collation16`](../../docs/core_catalog/bindings/db.lm2#L26438)
 
   * Register a new collation sequence with the database handle db.
@@ -1723,6 +1923,8 @@ An SQLite extension registers functions, aggregates, collations or virtual table
   Source: [sqlite3.c:192198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192198) · [sqlite3.h:6784](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6784)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3a8d729435fd0530).
+
+  **Further reading:** [DevDocs: sqlite3_create_collation16](https://devdocs.io/sqlite/c3ref/create_collation) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_create_collation16](https://www.sqlite.org/c3ref/create_collation.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\create_collation_v2`](../../docs/core_catalog/bindings/db.lm2#L26025)
 
@@ -1740,6 +1942,8 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_5682692c21a93532).
 
+  **Further reading:** [DevDocs: sqlite3_create_collation_v2](https://devdocs.io/sqlite/c3ref/create_collation) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_create_collation_v2](https://www.sqlite.org/c3ref/create_collation.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\create_function`](../../docs/core_catalog/bindings/db.lm2#L25953)
 
   * CAPI3REF: Create Or Redefine SQL Functions * KEYWORDS: {function creation routines} * METHOD: sqlite3 * * ^These functions (collectively known as "function creation routines") * are used to add SQL functions or aggregates or to redefine the behavior * of existing SQL functions or aggregates. The only differences between * the three "sqlite3_create_function*" routines are the text encoding * expected for the second parameter (the name of the function being * created) and the presence or absence of a destructor callback for * the application data pointer. Function sqlite3_create_window_function() * is similar, but allows the user to supply the extra callback functions * needed by [aggregate window functions]. * * ^The first parameter is the [database connection] to which the SQL * function is to be added. ^If an application uses more than one database * connection then application-defined SQL functions must be added * to each database connection separately. * * ^The second parameter is the name of the SQL function to be created or * redefined. ^The length of the name is limited to 255 bytes in a UTF-8 * representation, exclusive of the zero-terminator. ^Note that the name * length limit is in UTF-8 bytes, not characters nor UTF-16 bytes. * ^Any attempt to create a function with a longer name * will result in [SQLITE_MISUSE] being returned. * * ^The third parameter (nArg) * is the number of arguments that the SQL function or * aggregate takes. ^If this parameter is -1, then the SQL function or * aggregate may take any number of arguments between 0 and the limit * set by [sqlite3_limit]([SQLITE_LIMIT_FUNCTION_ARG]). If the third * parameter is less than -1 or greater than 127 then the behavior is * undefined. * * ^The fourth parameter, eTextRep, specifies what * [SQLITE_UTF8 | text encoding] this SQL function prefers for * its parameters. The application should set this parameter to * [SQLITE_UTF16LE] if the function implementation invokes * [sqlite3_value_text16le()] on an input, or [SQLITE_UTF16BE] if the * implementation invokes [sqlite3_value_text16be()] on an input, or * [SQLITE_UTF16] if [sqlite3_value_text16()] is used, or [SQLITE_UTF8] * otherwise. ^The same SQL function may be registered multiple times using * different preferred text encodings, with different implementations for * each encoding. * ^When multiple implementations of the same function are available, SQLite * will pick the one that involves the least amount of data conversion. * * ^The fourth parameter may optionally be ORed with [SQLITE_DETERMINISTIC] * to signal that the function will always return the same result given * the same inputs within a single SQL statement. Most SQL functions are * deterministic. The built-in [random()] SQL function is an example of a * function that is not deterministic. The SQLite query planner is able to * perform additional optimizations on deterministic functions, so use * of the [SQLITE_DETERMINISTIC] flag is recommended where possible. * * ^The fourth parameter may also optionally include the [SQLITE_DIRECTONLY] * flag, which if present prevents the function from being invoked from * within VIEWs, TRIGGERs, CHECK constraints, generated column expressions, * index expressions, or the WHERE clause of partial indexes. * * For best security, the [SQLITE_DIRECTONLY] flag is recommended for * all application-defined SQL functions that do not need to be * used inside of triggers, views, CHECK constraints, or other elements of * the database schema. This flag is especially recommended for SQL * functions that have side effects or reveal internal application state. * Without this flag, an attacker might be able to modify the schema of * a database file to include invocations of the function with parameters * chosen by the attacker, which the application will then execute when * the database file is opened and read. * * ^(The fifth parameter is an arbitrary pointer. The implementation of the * function can gain access to this pointer using [sqlite3_user_data()].)^ * * ^The sixth, seventh and eighth parameters passed to the three * "sqlite3_create_function*" functions, xFunc, xStep and xFinal, are * pointers to C-language functions that implement the SQL function or * aggregate. ^A scalar SQL function requires an implementation of the xFunc * callback only; NULL pointers must be passed as the xStep and xFinal * parameters. ^An aggregate SQL function requires an implementation of xStep * and xFinal and NULL pointer must be passed for xFunc. ^To delete an existing * SQL function or aggregate, pass NULL pointers for all three function * callbacks. * * ^The sixth, seventh, eighth and ninth parameters (xStep, xFinal, xValue * and xInverse) passed to sqlite3_create_window_function are pointers to * C-language callbacks that implement the new function. xStep and xFinal * must both be non-NULL. xValue and xInverse may either both be NULL, in * which case a regular aggregate function is created, or must both be * non-NULL, in which case the new function may be used as either an aggregate * or aggregate window function. More details regarding the implementation * of aggregate window functions are * [user-defined window functions|available here]. * * ^(If the final parameter to sqlite3_create_function_v2() or * sqlite3_create_window_function() is not NULL, then it is the destructor for * the application data pointer. The destructor is invoked when the function * is deleted, either by being overloaded or when the database connection * closes.)^ ^The destructor is also invoked if the call to * sqlite3_create_function_v2() fails. ^When the destructor callback is * invoked, it is passed a single argument which is a copy of the application * data pointer which was the fifth parameter to sqlite3_create_function_v2(). * * ^It is permitted to register multiple implementations of the same * functions with the same name but with either differing numbers of * arguments or differing preferred text encodings. ^SQLite will use * the implementation that most closely matches the way in which the * SQL function is used. ^A function implementation with a non-negative * nArg parameter is a better match than a function implementation with * a negative nArg. ^A function where the preferred text encoding * matches the database encoding is a better * match than a function where the encoding is different. * ^A function where the encoding difference is between UTF16le and UTF16be * is a closer match than a function where the encoding difference is * between UTF8 and UTF16. * * ^Built-in functions may be overloaded by new application-defined functions. * * ^An application-defined function is permitted to call other * SQLite interfaces. However, such calls must not * close the database connection nor finalize or reset the prepared * statement in which the function is running.
@@ -1756,6 +1960,8 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_d132d1088f54f0e9).
 
+  **Further reading:** [DevDocs: sqlite3_create_function](https://devdocs.io/sqlite/c3ref/create_function) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_create_function](https://www.sqlite.org/c3ref/create_function.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\create_function16`](../../docs/core_catalog/bindings/db.lm2#L26418)
 
   **Call shape [`sqlite3_create_function16`](../../docs/core_catalog/bindings/db.lm2#L26418):**
@@ -1770,6 +1976,8 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_cb1c3cb3c8181415).
 
+  **Further reading:** [DevDocs: sqlite3_create_function16](https://devdocs.io/sqlite/c3ref/create_function) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_create_function16](https://www.sqlite.org/c3ref/create_function.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\create_function_v2`](../../docs/core_catalog/bindings/db.lm2#L25924)
 
   **Call shape [`sqlite3_create_function_v2`](../../docs/core_catalog/bindings/db.lm2#L25924):**
@@ -1783,6 +1991,8 @@ An SQLite extension registers functions, aggregates, collations or virtual table
   Source: [sqlite3.h:5851](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5851) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a454d992d93140a2).
+
+  **Further reading:** [DevDocs: sqlite3_create_function_v2](https://devdocs.io/sqlite/c3ref/create_function) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_create_function_v2](https://www.sqlite.org/c3ref/create_function.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\create_module`](../../docs/core_catalog/bindings/db.lm2#L26172)
 
@@ -1800,6 +2010,8 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_33f58545b6168db9).
 
+  **Further reading:** [DevDocs: sqlite3_create_module](https://devdocs.io/sqlite/c3ref/create_module) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_create_module](https://www.sqlite.org/c3ref/create_module.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\create_module_v2`](../../docs/core_catalog/bindings/db.lm2#L26190)
 
   **Call shape [`sqlite3_create_module_v2`](../../docs/core_catalog/bindings/db.lm2#L26190):**
@@ -1814,6 +2026,8 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_9eb114e65b7ef038).
 
+  **Further reading:** [DevDocs: sqlite3_create_module_v2](https://devdocs.io/sqlite/c3ref/create_module) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_create_module_v2](https://www.sqlite.org/c3ref/create_module.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\create_window_function`](../../docs/core_catalog/bindings/db.lm2#L25982)
 
   **Call shape [`sqlite3_create_window_function`](../../docs/core_catalog/bindings/db.lm2#L25982):**
@@ -1827,6 +2041,8 @@ An SQLite extension registers functions, aggregates, collations or virtual table
   Source: [sqlite3.h:5862](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5862) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_4b7674e6e82f4ae7).
+
+  **Further reading:** [DevDocs: sqlite3_create_window_function](https://devdocs.io/sqlite/c3ref/create_function) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_create_window_function](https://www.sqlite.org/c3ref/create_function.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\declare_vtab`](../../docs/core_catalog/bindings/db.lm2#L25727)
 
@@ -1844,6 +2060,8 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_9bec26b758685e98).
 
+  **Further reading:** [DevDocs: sqlite3_declare_vtab](https://devdocs.io/sqlite/c3ref/declare_vtab) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_declare_vtab](https://www.sqlite.org/c3ref/declare_vtab.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\drop_modules`](../../docs/core_catalog/bindings/db.lm2#L26137)
 
   * CAPI3REF: Remove Unnecessary Virtual Table Implementations * METHOD: sqlite3 * * ^The sqlite3_drop_modules(D,L) interface removes all virtual * table modules from database connection D except those named on list L. * The L parameter must be either NULL or a pointer to an array of pointers * to strings where the array is terminated by a single NULL pointer. * ^If the L parameter is NULL, then all virtual table modules are removed. * * See also: [sqlite3_create_module()]
@@ -1859,6 +2077,8 @@ An SQLite extension registers functions, aggregates, collations or virtual table
   Source: [sqlite3.c:162740](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L162740) · [sqlite3.h:8030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8030)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_72642a09848bf6db).
+
+  **Further reading:** [DevDocs: sqlite3_drop_modules](https://devdocs.io/sqlite/c3ref/drop_modules) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_drop_modules](https://www.sqlite.org/c3ref/drop_modules.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\enable_load_extension`](../../docs/core_catalog/bindings/db.lm2#L26941)
 
@@ -1876,6 +2096,8 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_765210a3574f3ad4).
 
+  **Further reading:** [DevDocs: sqlite3_enable_load_extension](https://devdocs.io/sqlite/c3ref/enable_load_extension) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_enable_load_extension](https://www.sqlite.org/c3ref/enable_load_extension.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\load_extension`](../../docs/core_catalog/bindings/db.lm2#L25878)
 
   * CAPI3REF: Load An Extension * METHOD: sqlite3 * * ^This interface loads an SQLite extension library from the named file. * * ^The sqlite3_load_extension() interface attempts to load an * [SQLite extension] library contained in the file zFile. If * the file cannot be loaded directly, attempts are made to load * with various operating-system specific filename extensions added. * So for example, if "samplelib" cannot be loaded, then names like * "samplelib.so" or "samplelib.dylib" or "samplelib.dll" might * be tried also. * * ^The entry point is zProc. * ^(zProc may be 0, in which case SQLite will try to come up with an * entry point name on its own. It first tries "sqlite3_extension_init". * If that does not work, it tries names of the form "sqlite3_X_init" * where X consists of the lower-case equivalent of all ASCII alphabetic * characters or all ASCII alphanumeric characters in the filename from * the last "/" to the first following "." and omitting any initial "lib".)^ * ^The sqlite3_load_extension() interface returns * [SQLITE_OK] on success and [SQLITE_ERROR] if something goes wrong. * ^If an error occurs and pzErrMsg is not 0, then the * [sqlite3_load_extension()] interface shall attempt to * fill *pzErrMsg with error message text stored in memory * obtained from [sqlite3_malloc()]. The calling function * should free this memory by calling [sqlite3_free()]. * * ^Extension loading must be enabled using * [sqlite3_enable_load_extension()] or * [sqlite3_db_config](db,[SQLITE_DBCONFIG_ENABLE_LOAD_EXTENSION],1,NULL) * prior to calling this API, * otherwise an error will be returned. * * Security warning: It is recommended that the * [SQLITE_DBCONFIG_ENABLE_LOAD_EXTENSION] method be used to enable only this * interface. The use of the [sqlite3_enable_load_extension()] interface * should be avoided. This will keep the SQL function [load_extension()] * disabled and prevent SQL injections from giving attackers * access to extension loading capabilities. * * See also the [load_extension() SQL function].
@@ -1891,6 +2113,8 @@ An SQLite extension registers functions, aggregates, collations or virtual table
   Source: [sqlite3.h:7579](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7579) · [sqlite3.h:7623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7623)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_1b542938561bb8be).
+
+  **Further reading:** [DevDocs: sqlite3_load_extension](https://devdocs.io/sqlite/c3ref/load_extension) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_load_extension](https://www.sqlite.org/c3ref/load_extension.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\overload_function`](../../docs/core_catalog/bindings/db.lm2#L25897)
 
@@ -1908,6 +2132,8 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_cc94764d6cfe1520).
 
+  **Further reading:** [DevDocs: sqlite3_overload_function](https://devdocs.io/sqlite/c3ref/overload_function) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_overload_function](https://www.sqlite.org/c3ref/overload_function.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\reset_auto_extension`](../../docs/core_catalog/bindings/db.lm2#L28693)
 
   * CAPI3REF: Reset Automatic Extension Loading * * ^This interface disables all automatic extensions previously * registered using [sqlite3_auto_extension()].
@@ -1923,6 +2149,8 @@ An SQLite extension registers functions, aggregates, collations or virtual table
   Source: [sqlite3.c:144587](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L144587) · [sqlite3.h:7707](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7707)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ecd28999897e73ab).
+
+  **Further reading:** [DevDocs: sqlite3_reset_auto_extension](https://devdocs.io/sqlite/c3ref/reset_auto_extension) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_reset_auto_extension](https://www.sqlite.org/c3ref/reset_auto_extension.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\vfs_find`](../../docs/core_catalog/bindings/db.lm2#L24789)
 
@@ -1940,6 +2168,8 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_c39c0f5f2346922f).
 
+  **Further reading:** [DevDocs: sqlite3_vfs_find](https://devdocs.io/sqlite/c3ref/vfs_find) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_vfs_find](https://www.sqlite.org/c3ref/vfs_find.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\vfs_register`](../../docs/core_catalog/bindings/db.lm2#L28443)
 
   * Register a VFS with the system. It is harmless to register the same * VFS multiple times. The new VFS becomes the default if makeDflt is * true.
@@ -1955,6 +2185,8 @@ An SQLite extension registers functions, aggregates, collations or virtual table
   Source: [sqlite3.c:28068](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L28068) · [sqlite3.h:8395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8395)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_cac70e656999c107).
+
+  **Further reading:** [DevDocs: sqlite3_vfs_register](https://devdocs.io/sqlite/c3ref/vfs_find) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_vfs_register](https://www.sqlite.org/c3ref/vfs_find.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\vfs_unregister`](../../docs/core_catalog/bindings/db.lm2#L29714)
 
@@ -1972,6 +2204,8 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_8d4407d8b68419b8).
 
+  **Further reading:** [DevDocs: sqlite3_vfs_unregister](https://devdocs.io/sqlite/c3ref/vfs_find) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_vfs_unregister](https://www.sqlite.org/c3ref/vfs_find.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\vtab_collation`](../../docs/core_catalog/bindings/db.lm2#L26827)
 
   * CAPI3REF: Determine The Collation For a Virtual Table Constraint * METHOD: sqlite3_index_info * * This function may only be called from within a call to the [xBestIndex] * method of a [virtual table]. This function returns a pointer to a string * that is the name of the appropriate collation sequence to use for text * comparisons on the constraint identified by its arguments. * * The first argument must be the pointer to the [sqlite3_index_info] object * that is the first parameter to the xBestIndex() method. The second argument * must be an index into the aConstraint[] array belonging to the * sqlite3_index_info structure passed to xBestIndex. * * Important: * The first parameter must be the same pointer that is passed into the * xBestMethod() method. The first parameter may not be a pointer to a * different [sqlite3_index_info] object, even an exact copy. * * The return value is computed as follows: * * <ol> * <li> If the constraint comes from a WHERE clause expression that contains * a [COLLATE operator], then the name of the collation specified by * that COLLATE operator is returned. * <li> If there is no COLLATE operator, but the column that is the subject * of the constraint specifies an alternative collating sequence via * a [COLLATE clause] on the column definition within the CREATE TABLE * statement that was passed into [sqlite3_declare_vtab()], then the * name of that alternative collating sequence is returned. * <li> Otherwise, "BINARY" is returned. * </ol>
@@ -1988,6 +2222,8 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_435f75d82979ea37).
 
+  **Further reading:** [DevDocs: sqlite3_vtab_collation](https://devdocs.io/sqlite/c3ref/vtab_collation) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_vtab_collation](https://www.sqlite.org/c3ref/vtab_collation.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\vtab_config`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_8004521cee66e694)
 
   * CAPI3REF: Virtual Table Interface Configuration * * This function may be called by either the [xConnect] or [xCreate] method * of a [virtual table] implementation to configure * various facets of the virtual table interface. * * If this interface is invoked outside the context of an xConnect or * xCreate virtual table method then the behavior is undefined. * * In the call sqlite3_vtab_config(D,C,...) the D parameter is the * [database connection] in which the virtual table is being created and * which is passed in as the first argument to the [xConnect] or [xCreate] * method that is invoking sqlite3_vtab_config(). The C parameter is one * of the [virtual table configuration options]. The presence and meaning * of parameters after C depend on which [virtual table configuration option] * is used.
@@ -1997,6 +2233,8 @@ An SQLite extension registers functions, aggregates, collations or virtual table
   Source: [sqlite3.h:10271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10271) · [sqlite3.h:10289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10289)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_8004521cee66e694).
+
+  **Further reading:** [DevDocs: sqlite3_vtab_config](https://devdocs.io/sqlite/c3ref/vtab_config) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_vtab_config](https://www.sqlite.org/c3ref/vtab_config.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\vtab_distinct`](../../docs/core_catalog/bindings/db.lm2#L29174)
 
@@ -2014,6 +2252,8 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_71b5daf6e387da22).
 
+  **Further reading:** [DevDocs: sqlite3_vtab_distinct](https://devdocs.io/sqlite/c3ref/vtab_distinct) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_vtab_distinct](https://www.sqlite.org/c3ref/vtab_distinct.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\vtab_in`](../../docs/core_catalog/bindings/db.lm2#L26845)
 
   * CAPI3REF: Identify and handle IN constraints in xBestIndex * * This interface may only be used from within an * [xBestIndex|xBestIndex() method] of a [virtual table] implementation. * The result of invoking this interface from any other context is * undefined and probably harmful. * * ^(A constraint on a virtual table of the form * "[IN operator|column IN (...)]" is * communicated to the xBestIndex method as a * [SQLITE_INDEX_CONSTRAINT_EQ] constraint.)^ If xBestIndex wants to use * this constraint, it must set the corresponding * aConstraintUsage[].argvIndex to a positive integer. ^(Then, under * the usual mode of handling IN operators, SQLite generates [bytecode] * that invokes the [xFilter|xFilter() method] once for each value * on the right-hand side of the IN operator.)^ Thus the virtual table * only sees a single value from the right-hand side of the IN operator * at a time. * * In some cases, however, it would be advantageous for the virtual * table to see all values on the right-hand of the IN operator all at * once. The sqlite3_vtab_in() interfaces facilitates this in two ways: * * <ol> * <li> * ^A call to sqlite3_vtab_in(P,N,-1) will return true (non-zero) * if and only if the [sqlite3_index_info|P->aConstraint][N] constraint * is an [IN operator] that can be processed all at once. ^In other words, * sqlite3_vtab_in() with -1 in the third argument is a mechanism * by which the virtual table can ask SQLite if all-at-once processing * of the IN operator is even possible. * * <li> * ^A call to sqlite3_vtab_in(P,N,F) with F==1 or F==0 indicates * to SQLite that the virtual table does or does not want to process * the IN operator all-at-once, respectively. ^Thus when the third * parameter (F) is non-negative, this interface is the mechanism by * which the virtual table tells SQLite how it wants to process the * IN operator. * </ol> * * ^The sqlite3_vtab_in(P,N,F) interface can be invoked multiple times * within the same xBestIndex method call. ^For any given P,N pair, * the return value from sqlite3_vtab_in(P,N,F) will always be the same * within the same xBestIndex call. ^If the interface returns true * (non-zero), that means that the constraint is an IN operator * that can be processed all-at-once. ^If the constraint is not an IN * operator or cannot be processed all-at-once, then the interface returns * false. * * ^(All-at-once processing of the IN operator is selected if both of the * following conditions are met: * * <ol> * <li> The P->aConstraintUsage[N].argvIndex value is set to a positive * integer. This is how the virtual table tells SQLite that it wants to * use the N-th constraint. * * <li> The last call to sqlite3_vtab_in(P,N,F) for which F was * non-negative had F>=1. * </ol>)^ * * ^If either or both of the conditions above are false, then SQLite uses * the traditional one-at-a-time processing strategy for the IN constraint. * ^If both conditions are true, then the argvIndex-th parameter to the * xFilter method will be an [sqlite3_value] that appears to be NULL, * but which can be passed to [sqlite3_vtab_in_first()] and * [sqlite3_vtab_in_next()] to find all values on the right-hand side * of the IN constraint.
@@ -2029,6 +2269,8 @@ An SQLite extension registers functions, aggregates, collations or virtual table
   Source: [sqlite3.c:174278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L174278) · [sqlite3.h:10535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10535)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_f398c596bc8a5f45).
+
+  **Further reading:** [DevDocs: sqlite3_vtab_in](https://devdocs.io/sqlite/c3ref/vtab_in) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_vtab_in](https://www.sqlite.org/c3ref/vtab_in.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\vtab_in_first`](../../docs/core_catalog/bindings/db.lm2#L28419)
 
@@ -2046,6 +2288,8 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_2bf073cd39c96c05).
 
+  **Further reading:** [DevDocs: sqlite3_vtab_in_first](https://devdocs.io/sqlite/c3ref/vtab_in_first) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_vtab_in_first](https://www.sqlite.org/c3ref/vtab_in_first.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\vtab_in_next`](../../docs/core_catalog/bindings/db.lm2#L28429)
 
   * Set the iterator value pVal to point to the next value in the set. * Set (*ppOut) to point to this value before returning.
@@ -2061,6 +2305,8 @@ An SQLite extension registers functions, aggregates, collations or virtual table
   Source: [sqlite3.c:94402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L94402) · [sqlite3.h:10654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10654)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3246dd7ed98745e9).
+
+  **Further reading:** [DevDocs: sqlite3_vtab_in_next](https://devdocs.io/sqlite/c3ref/vtab_in_first) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_vtab_in_next](https://www.sqlite.org/c3ref/vtab_in_first.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\vtab_nochange`](../../docs/core_catalog/bindings/db.lm2#L29110)
 
@@ -2078,6 +2324,8 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_90b5ffe7716920f9).
 
+  **Further reading:** [DevDocs: sqlite3_vtab_nochange](https://devdocs.io/sqlite/c3ref/vtab_nochange) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_vtab_nochange](https://www.sqlite.org/c3ref/vtab_nochange.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\vtab_on_conflict`](../../docs/core_catalog/bindings/db.lm2#L28914)
 
   * CAPI3REF: Determine The Virtual Table Conflict Policy * * This function may only be called from within a call to the [xUpdate] method * of a [virtual table] implementation for an INSERT or UPDATE operation. ^The * value returned is one of [SQLITE_ROLLBACK], [SQLITE_IGNORE], [SQLITE_FAIL], * [SQLITE_ABORT], or [SQLITE_REPLACE], according to the [ON CONFLICT] mode * of the SQL statement that triggered the call to the [xUpdate] method of the * [virtual table].
@@ -2093,5 +2341,7 @@ An SQLite extension registers functions, aggregates, collations or virtual table
   Source: [sqlite3.c:163929](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L163929) · [sqlite3.h:10367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10367)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_dcd37d9098dd0fa7).
+
+  **Further reading:** [DevDocs: sqlite3_vtab_on_conflict](https://devdocs.io/sqlite/c3ref/vtab_on_conflict) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_vtab_on_conflict](https://www.sqlite.org/c3ref/vtab_on_conflict.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 [All operator groups](../operators.en.md)

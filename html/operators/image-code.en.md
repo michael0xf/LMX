@@ -51,6 +51,8 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_65187046eaffcf92).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: qrcodegen: qrcodegen_encodeBinary](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L226)
+
 - [`image\code\qrcodegen_encodeSegments`](../../docs/core_catalog/bindings/image.lm2#L1979)
 
   Encodes the given segments to a QR Code, returning true if successful. If the data is too long to fit in any version at the given ECC level, then false is returned.
@@ -87,6 +89,8 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_d3a76b5635b38a20).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: qrcodegen: qrcodegen_encodeSegments](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L263)
+
 - [`image\code\qrcodegen_encodeSegmentsAdvanced`](../../docs/core_catalog/bindings/image.lm2#L1959)
 
   Encodes the given segments to a QR Code, returning true if successful. If the data is too long to fit in any version in the given range at the given ECC level, then false is returned.
@@ -102,6 +106,8 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
   Source: [qrcodegen.c:203](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L203) · [qrcodegen.h:267](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L267)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_7f218d1787f90060).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: qrcodegen: qrcodegen_encodeSegmentsAdvanced](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L302)
 
 - [`image\code\qrcodegen_encodeText`](../../docs/core_catalog/bindings/image.lm2#L1931)
 
@@ -139,6 +145,8 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_8accdad006b01311).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: qrcodegen: qrcodegen_encodeText](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L187)
+
 - [`image\code\qrcodegen_makeAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L1905)
 
   Returns a segment representing the given text string encoded in alphanumeric mode. The characters allowed are: 0 to 9, A to Z (uppercase only), space, dollar, percent, asterisk, plus, hyphen, period, slash, colon.
@@ -174,6 +182,8 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
   Source: [qrcodegen.c:924](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L924) · [qrcodegen.h:349](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L349)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_b8f00c94c4a07583).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: qrcodegen: qrcodegen_makeAlphanumeric](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L354)
 
 - [`image\code\qrcodegen_makeBytes`](../../docs/core_catalog/bindings/image.lm2#L2012)
 
@@ -211,6 +221,8 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_0fd95e0845734005).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: qrcodegen: qrcodegen_makeBytes](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L340)
+
 - [`image\code\qrcodegen_makeEci`](../../docs/core_catalog/bindings/image.lm2#L2042)
 
   Returns a segment representing an Extended Channel Interpretation (ECI) designator with the given assignment value.
@@ -226,6 +238,8 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
   Source: [qrcodegen.c:958](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L958) · [qrcodegen.h:357](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L357)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_56f12dbc5a34ae1f).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: qrcodegen: qrcodegen_makeEci](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L361)
 
 - [`image\code\qrcodegen_makeNumeric`](../../docs/core_catalog/bindings/image.lm2#L1892)
 
@@ -262,6 +276,8 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
   Source: [qrcodegen.c:890](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L890) · [qrcodegen.h:343](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L343)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_d61d105219a1b755).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: qrcodegen: qrcodegen_makeNumeric](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L346)
 
 <a id="purpose-modules"></a>
 ## Code modules and geometry
@@ -314,6 +330,8 @@ A module is one square cell of a QR symbol. After encoding, obtain the grid size
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_32335b1553244aae).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: qrcodegen: qrcodegen_calcSegmentBufferSize](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L332)
+
 - [`image\code\qrcodegen_getModule`](../../docs/core_catalog/bindings/image.lm2#L1996)
 
   Returns the color of the module (pixel) at the given coordinates, which is false for light or true for dark. The top left corner has the coordinates (x=0, y=0). If the given coordinates are out of bounds, then false (light) is returned.
@@ -347,6 +365,8 @@ A module is one square cell of a QR symbol. After encoding, obtain the grid size
   Source: [qrcodegen.c:761](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L761) · [qrcodegen.h:375](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L375)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_a122e965b5e2274b).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: qrcodegen: qrcodegen_getModule](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L380)
 
 - [`image\code\qrcodegen_getSize`](../../docs/core_catalog/bindings/image.lm2#L1849)
 
@@ -384,6 +404,8 @@ A module is one square cell of a QR symbol. After encoding, obtain the grid size
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_be22a293de9daf6d).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: qrcodegen: qrcodegen_getSize](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L372)
+
 - [`image\code\quirc_resize`](../../docs/core_catalog/bindings/image.lm2#L2166)
 
   Resize the QR-code recognizer. The size of an image must be specified before codes can be analyzed.
@@ -399,6 +421,8 @@ A module is one square cell of a QR symbol. After encoding, obtain the grid size
   Source: [quirc.h:39](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L39) · [quirc.h:45](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L45)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_b1a990fe277e9878).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: quirc: quirc_resize](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L45)
 
 <a id="purpose-configuration"></a>
 ## Data and options
@@ -430,6 +454,8 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_afdcdccab64f388a).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: qrcodegen: qrcodegen_isAlphanumeric](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L318)
+
 - [`image\code\qrcodegen_isNumeric`](../../docs/core_catalog/bindings/image.lm2#L1826)
 
   Tests whether the given string can be encoded as a segment in numeric mode. A string is encodable iff each character is in the range 0 to 9.
@@ -445,6 +471,8 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
   Source: [qrcodegen.c:809](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L809) · [qrcodegen.h:306](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L306)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_4768e115539dce6b).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: qrcodegen: qrcodegen_isNumeric](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L310)
 
 - [`image\code\quirc_begin`](../../docs/core_catalog/bindings/image.lm2#L2183)
 
@@ -462,6 +490,8 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_03f6ef7bc55621cb).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: quirc: quirc_begin](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L56)
+
 - [`image\code\quirc_count`](../../docs/core_catalog/bindings/image.lm2#L2234)
 
   Return the number of QR-codes identified in the last processed image.
@@ -477,6 +507,8 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
   Source: [quirc.h:158](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L158) · [quirc.h:161](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L161)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_ec93b02db9ed6c17).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: quirc: quirc_count](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L161)
 
 - [`image\code\quirc_decode`](../../docs/core_catalog/bindings/image.lm2#L2137)
 
@@ -494,6 +526,8 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_e61edb7fe7deb593).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: quirc: quirc_decode](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L168)
+
 - [`image\code\quirc_destroy`](../../docs/core_catalog/bindings/image.lm2#L2244)
 
   Destroy a QR-code recognizer.
@@ -510,6 +544,8 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_4138438764bdc40f).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: quirc: quirc_destroy](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L37)
+
 - [`image\code\quirc_end`](../../docs/core_catalog/bindings/image.lm2#L2249)
 
   **Call shape [`quirc_end`](../../docs/core_catalog/bindings/image.lm2#L2249):**
@@ -523,6 +559,8 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
   Source: [quirc.h:57](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L57)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_8de134e55c0f39b8).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: quirc: quirc_end](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L57)
 
 - [`image\code\quirc_extract`](../../docs/core_catalog/bindings/image.lm2#L2151)
 
@@ -540,6 +578,8 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_924cbcce0b44151b).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: quirc: quirc_extract](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L164)
+
 - [`image\code\quirc_flip`](../../docs/core_catalog/bindings/image.lm2#L2259)
 
   Flip a QR-code according to optional mirror feature of ISO 18004:2015
@@ -555,6 +595,8 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
   Source: [quirc.h:171](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L171) · [quirc.h:172](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L172)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_8965102ceee75c04).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: quirc: quirc_flip](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L172)
 
 - [`image\code\quirc_new`](../../docs/core_catalog/bindings/image.lm2#L2202)
 
@@ -572,6 +614,8 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_10f25b8a0ab13248).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: quirc: quirc_new](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L34)
+
 - [`image\code\quirc_strerror`](../../docs/core_catalog/bindings/image.lm2#L2223)
 
   Return a string error message for an error code.
@@ -588,6 +632,8 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_b0acb2607813b0a1).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: quirc: quirc_strerror](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L78)
+
 - [`image\code\quirc_version`](../../docs/core_catalog/bindings/image.lm2#L2193)
 
   Obtain the library version string.
@@ -603,6 +649,8 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
   Source: [quirc.h:28](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L28) · [quirc.h:29](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L29)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_8f7438bdf0f21bf5).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: quirc: quirc_version](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L29)
 
 <a id="example-capi_4768e115539dce6b"></a>
 ### Call template: `image\code\qrcodegen_isNumeric`

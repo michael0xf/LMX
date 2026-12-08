@@ -58,6 +58,8 @@ A context connects a format to byte input, output storage and error handling. CM
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_af53907239dc3b15).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_error_string](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L206)
+
 - [`document\binary\cbor_parser_init`](../../docs/core_catalog/bindings/document.lm2#L15271)
 
   Initializes the CBOR parser for parsing `size` bytes beginning at \a buffer. Parsing will use flags set in `flags.` The iterator to the first element is returned in `it.`
@@ -73,6 +75,8 @@ A context connects a format to byte input, output storage and error handling. CM
   Source: [cborparser.c:326](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L326) · [cbor.h:355](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L355)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_7bc3525d35c88fd2).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_parser_init](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L355)
 
 - [`document\binary\cmp_init`](../../docs/core_catalog/bindings/document.lm2#L1139)
 
@@ -90,6 +94,8 @@ A context connects a format to byte input, output storage and error handling. CM
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_3fede6602bf80f33).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_init](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L137)
+
 - [`document\binary\cmp_mp_version`](../../docs/core_catalog/bindings/document.lm2#L2157)
 
   Returns the MessagePack version employed by CMP
@@ -105,6 +111,8 @@ A context connects a format to byte input, output storage and error handling. CM
   Source: [cmp.h:144](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L144) · [cmp.h:145](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L145)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_08f8746b69de6589).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_mp_version](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L145)
 
 - [`document\binary\cmp_strerror`](../../docs/core_catalog/bindings/document.lm2#L2174)
 
@@ -122,6 +130,8 @@ A context connects a format to byte input, output storage and error handling. CM
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_09dcba533d2ecf6b).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_strerror](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L148)
+
 - [`document\binary\cmp_version`](../../docs/core_catalog/bindings/document.lm2#L2163)
 
   Returns CMP's version
@@ -137,6 +147,8 @@ A context connects a format to byte input, output storage and error handling. CM
   Source: [cmp.h:141](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L141) · [cmp.h:142](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L142)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_481dd9eb7c705fb6).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_version](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L142)
 
 - [`document\binary\mpack_assert_fail`](../../docs/core_catalog/bindings/document.lm2#L2584)
 
@@ -154,6 +166,8 @@ A context connects a format to byte input, output storage and error handling. CM
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_fc6b05a21c9a44cf).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
+
 - [`document\binary\mpack_break_hit`](../../docs/core_catalog/bindings/document.lm2#L2591)
 
   If we have a custom assert handler, break wraps it by default. This allows users of MPack to only implement mpack_assert_fail() without having to worry about the difference between assert and break.
@@ -170,6 +184,8 @@ A context connects a format to byte input, output storage and error handling. CM
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_259c0718e55d36e3).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
+
 - [`document\binary\mpack_break_hit_format`](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_dd858b6825ec94b2)
 
   **Call form `mpack_break_hit_format`:** variadic arguments require a finite typed specialization
@@ -177,6 +193,8 @@ A context connects a format to byte input, output storage and error handling. CM
   Source: [mpack-platform.h:1701](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-platform.h#L1701)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_dd858b6825ec94b2).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
 
 - [`document\binary\mpack_error_to_string`](../../docs/core_catalog/bindings/document.lm2#L5545)
 
@@ -194,6 +212,8 @@ A context connects a format to byte input, output storage and error handling. CM
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_f23c0e829806d130).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_error_to_string](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L178)
+
 - [`document\binary\mpack_print_file_callback`](../../docs/core_catalog/bindings/document.lm2#L3307)
 
   **Call shape [`mpack_print_file_callback`](../../docs/core_catalog/bindings/document.lm2#L3307):**
@@ -208,6 +228,8 @@ A context connects a format to byte input, output storage and error handling. CM
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_fb9c78e4683bccee).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_print_file_callback](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L736)
+
 - [`document\binary\mpack_print_flush`](../../docs/core_catalog/bindings/document.lm2#L6215)
 
   **Call shape [`mpack_print_flush`](../../docs/core_catalog/bindings/document.lm2#L6215):**
@@ -221,6 +243,8 @@ A context connects a format to byte input, output storage and error handling. CM
   Source: [mpack-common.h:734](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L734)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_fe2a7213dfc5307b).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_print_flush](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L734)
 
 - [`document\binary\mpack_str_check_no_null`](../../docs/core_catalog/bindings/document.lm2#L2798)
 
@@ -238,6 +262,8 @@ A context connects a format to byte input, output storage and error handling. CM
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_e929009c2c9d9af3).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_str_check_no_null](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L1177)
+
 - [`document\binary\mpack_utf8_check`](../../docs/core_catalog/bindings/document.lm2#L2805)
 
   Returns true if the given UTF-8 string is valid.
@@ -253,6 +279,8 @@ A context connects a format to byte input, output storage and error handling. CM
   Source: [mpack-common.h:1164](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L1164) · [mpack-common.h:1167](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L1167)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_bbbb000d8d92d23f).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_utf8_check](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L1167)
 
 - [`document\binary\mpack_utf8_check_no_null`](../../docs/core_catalog/bindings/document.lm2#L2812)
 
@@ -270,6 +298,8 @@ A context connects a format to byte input, output storage and error handling. CM
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_cb79da0415c2c689).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_utf8_check_no_null](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L1172)
+
 - [`document\binary\pb_default_field_callback`](../../docs/core_catalog/bindings/document.lm2#L7902)
 
   **Call shape [`pb_default_field_callback`](../../docs/core_catalog/bindings/document.lm2#L7902):**
@@ -283,6 +313,8 @@ A context connects a format to byte input, output storage and error handling. CM
   Source: [pb.h:438](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb.h#L438)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_3eab66be499737ff).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb](https://github.com/nanopb/nanopb)
 
 - [`document\binary\pb_validate_utf8`](../../docs/core_catalog/bindings/document.lm2#L7606)
 
@@ -299,6 +331,8 @@ A context connects a format to byte input, output storage and error handling. CM
   Source: [pb_common.h:40](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L40) · [pb_common.h:41](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L41)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_a91b7bd7b30e865e).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_validate_utf8](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L41)
 
 - [`document\binary\qcbor_err_to_str`](../../docs/core_catalog/bindings/document.lm2#L8349)
 
@@ -322,6 +356,8 @@ A context connects a format to byte input, output storage and error handling. CM
   Source: [qcbor_common.h:570](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_common.h#L570) · [qcbor_common.h:583](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_common.h#L583)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_613a46034d7a217c).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: qcbor](https://github.com/laurencelundblade/QCBOR)
 
 <a id="example-capi_08f8746b69de6589"></a>
 ### Example: `document\binary\cmp_mp_version`
@@ -375,6 +411,8 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_158568affc2b0550).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: qcbor: UsefulOutBuf_Advance](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1358)
+
 - [`document\binary\mpack_track_peek_element`](../../docs/core_catalog/bindings/document.lm2#L4706)
 
   **Call shape [`mpack_track_peek_element`](../../docs/core_catalog/bindings/document.lm2#L4706):**
@@ -388,6 +426,8 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
   Source: [mpack-common.h:1145](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L1145)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_85e623e5fbcb75d3).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_track_peek_element](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L1145)
 
 - [`document\binary\mpack_tree_context`](../../docs/core_catalog/bindings/document.lm2#L6695)
 
@@ -405,6 +445,8 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_ea234ce4878c7653).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_tree_context](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L549)
+
 - [`document\binary\mpack_tree_destroy`](../../docs/core_catalog/bindings/document.lm2#L6649)
 
   Destroys the tree.
@@ -420,6 +462,8 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
   Source: [mpack-node.h:526](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L526) · [mpack-node.h:529](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L529)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_d82bd3f9b9389285).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_tree_destroy](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L529)
 
 - [`document\binary\mpack_tree_error`](../../docs/core_catalog/bindings/document.lm2#L6655)
 
@@ -437,6 +481,8 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_4ff9db1471756334).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_tree_error](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L508)
+
 - [`document\binary\mpack_tree_flag_error`](../../docs/core_catalog/bindings/document.lm2#L4801)
 
   Places the tree in the given error state, calling the error callback if one is set.
@@ -452,6 +498,8 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
   Source: [mpack-node.h:583](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L583) · [mpack-node.h:593](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L593)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_8e68a095e8fb8e30).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_tree_flag_error](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L593)
 
 - [`document\binary\mpack_tree_init`](../../docs/core_catalog/bindings/document.lm2#L4741)
 
@@ -469,6 +517,8 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_b5f4785bd744c09f).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_tree_init](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L325)
+
 - [`document\binary\mpack_tree_init_data`](../../docs/core_catalog/bindings/document.lm2#L4749)
 
   Initializes a tree parser with the given data.
@@ -484,6 +534,8 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
   Source: [mpack-node.h:306](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L306) · [mpack-node.h:318](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L318)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_b9db04ab02eec767).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_tree_init_data](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L318)
 
 - [`document\binary\mpack_tree_init_error`](../../docs/core_catalog/bindings/document.lm2#L4809)
 
@@ -501,6 +553,8 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_ed9fb60c06aea73e).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_tree_init_error](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L379)
+
 - [`document\binary\mpack_tree_init_file`](../../docs/core_catalog/bindings/document.lm2#L4762)
 
   Deprecated.
@@ -516,6 +570,8 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
   Source: [mpack-node.h:395](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L395) · [mpack-node.h:400](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L400)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_89b5ec8723c3ebc8).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_tree_init_file](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L400)
 
 - [`document\binary\mpack_tree_init_filename`](../../docs/core_catalog/bindings/document.lm2#L4771)
 
@@ -533,6 +589,8 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_e000073b4aad11ac).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_tree_init_filename](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L393)
+
 - [`document\binary\mpack_tree_init_pool`](../../docs/core_catalog/bindings/document.lm2#L4789)
 
   Initializes a tree parser with the given data, using the given node data pool to store the results.
@@ -548,6 +606,8 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
   Source: [mpack-node.h:360](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L360) · [mpack-node.h:371](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L371)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_93e2e3aadc3dcf0d).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_tree_init_pool](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L371)
 
 - [`document\binary\mpack_tree_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L4881)
 
@@ -565,6 +625,8 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_4e18b47ce8fa9e08).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_tree_init_stdfile](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L424)
+
 - [`document\binary\mpack_tree_init_stream`](../../docs/core_catalog/bindings/document.lm2#L4839)
 
   Initializes a tree parser from an unbounded stream, or a stream of unknown length.
@@ -580,6 +642,8 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
   Source: [mpack-node.h:329](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L329) · [mpack-node.h:356](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L356)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_2428ea94225aa229).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_tree_init_stream](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L356)
 
 - [`document\binary\mpack_tree_parse`](../../docs/core_catalog/bindings/document.lm2#L6714)
 
@@ -597,6 +661,8 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_eef4ec5a7dc3f07d).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_tree_parse](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L470)
+
 - [`document\binary\mpack_tree_root`](../../docs/core_catalog/bindings/document.lm2#L6675)
 
   Returns the root node of the tree, if the tree is not in an error state. Returns a nil node otherwise.
@@ -612,6 +678,8 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
   Source: [mpack-node.c:989](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.c#L989) · [mpack-node.h:496](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L496)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_f8e99d1f938a5226).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_tree_root](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L503)
 
 - [`document\binary\mpack_tree_set_context`](../../docs/core_catalog/bindings/document.lm2#L4863)
 
@@ -629,6 +697,8 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_c805ded352b63f2f).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_tree_set_context](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L539)
+
 - [`document\binary\mpack_tree_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L4821)
 
   Sets the error function to call when an error is flagged on the tree.
@@ -644,6 +714,8 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
   Source: [mpack-node.h:553](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L553) · [mpack-node.h:566](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L566)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_7c545f350576b7e9).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_tree_set_error_handler](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L566)
 
 - [`document\binary\mpack_tree_set_limits`](../../docs/core_catalog/bindings/document.lm2#L4908)
 
@@ -661,6 +733,8 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_cffb990a5e1d2993).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_tree_set_limits](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L450)
+
 - [`document\binary\mpack_tree_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L4851)
 
   Sets the teardown function to call when the tree is destroyed.
@@ -676,6 +750,8 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
   Source: [mpack-node.h:570](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L570) · [mpack-node.h:579](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L579)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_c2bc267336e27c1a).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_tree_set_teardown](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L579)
 
 - [`document\binary\mpack_tree_size`](../../docs/core_catalog/bindings/document.lm2#L6705)
 
@@ -693,6 +769,8 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_a5ac14d4475c244a).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_tree_size](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L522)
+
 - [`document\binary\mpack_tree_try_parse`](../../docs/core_catalog/bindings/document.lm2#L6685)
 
   Attempts to parse a MessagePack message from a non-blocking stream into a tree of immutable nodes.
@@ -708,6 +786,8 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
   Source: [mpack-node.h:472](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L472) · [mpack-node.h:494](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L494)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_b06c3d134583060c).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_tree_try_parse](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L494)
 
 - [`document\binary\pb_field_iter_begin`](../../docs/core_catalog/bindings/document.lm2#L7740)
 
@@ -725,6 +805,8 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_eb471c4867fb7323).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_field_iter_begin](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L16)
+
 - [`document\binary\pb_field_iter_begin_const`](../../docs/core_catalog/bindings/document.lm2#L7725)
 
   Same as pb_field_iter_begin(), but for const message pointer. Note that the pointers in pb_field_iter_t will be non-const but shouldn't be written to when using these functions.
@@ -740,6 +822,8 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
   Source: [pb_common.h:21](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L21) · [pb_common.h:24](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L24)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_b893e321c12cd883).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_field_iter_begin_const](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L24)
 
 - [`document\binary\pb_field_iter_begin_extension`](../../docs/core_catalog/bindings/document.lm2#L7753)
 
@@ -757,6 +841,8 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_578b259e10b59f75).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_field_iter_begin_extension](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L19)
+
 - [`document\binary\pb_field_iter_begin_extension_const`](../../docs/core_catalog/bindings/document.lm2#L7709)
 
   **Call shape [`pb_field_iter_begin_extension_const`](../../docs/core_catalog/bindings/document.lm2#L7709):**
@@ -770,6 +856,8 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
   Source: [pb_common.h:25](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L25)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_3eb6e85baedeaa3d).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_field_iter_begin_extension_const](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L25)
 
 - [`document\binary\pb_field_iter_find`](../../docs/core_catalog/bindings/document.lm2#L7766)
 
@@ -787,6 +875,8 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_9b9ee467dc069452).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_field_iter_find](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L33)
+
 - [`document\binary\pb_field_iter_find_extension`](../../docs/core_catalog/bindings/document.lm2#L8196)
 
   Find a field with type PB_LTYPE_EXTENSION, or return false if not found. There can be only one extension range field per message.
@@ -803,6 +893,8 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_0ce51e3e884ffe94).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_field_iter_find_extension](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L37)
+
 - [`document\binary\pb_field_iter_next`](../../docs/core_catalog/bindings/document.lm2#L8202)
 
   Advance the iterator to the next field. Returns false when the iterator wraps back to the first field.
@@ -818,5 +910,7 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
   Source: [pb_common.h:27](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L27) · [pb_common.h:29](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L29)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_b1fbdf1349b110c0).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_field_iter_next](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L29)
 
 [All operator groups](../operators.en.md)

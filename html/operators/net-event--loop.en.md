@@ -44,6 +44,8 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_fbbcb3cf99ab7549).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`net\event\poll_method_defname`](../../docs/core_catalog/bindings/net.lm2#L9856)
 
   Return a printable representation of the default pollset method (APR_POLLSET_DEFAULT).
@@ -59,6 +61,8 @@ Registration defines the observed sources; waiting returns ready events.
   Source: [apr_poll.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L310) · [apr_poll.h:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L314)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_565872ba9edffc6f).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`net\event\pollcb_add`](../../docs/core_catalog/bindings/net.lm2#L9682)
 
@@ -76,6 +80,8 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_5d33fd3aa0ac3aba).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`net\event\pollcb_create`](../../docs/core_catalog/bindings/net.lm2#L9781)
 
   Set up a pollcb object If flags contains APR_POLLSET_WAKEABLE, then a pollcb is created with an additional internal pipe object used for the apr_pollcb_wakeup() call. The actual size of pollcb is in that case `size` + 1. Pollcb is only supported on some platforms; the apr_pollcb_create() call will fail with APR_ENOTIMPL on platforms where it is not supported.
@@ -91,6 +97,8 @@ Registration defines the observed sources; waiting returns ready events.
   Source: [apr_poll.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L319) · [apr_poll.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L333)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_848f4f22b877663a).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`net\event\pollcb_create_ex`](../../docs/core_catalog/bindings/net.lm2#L9803)
 
@@ -108,6 +116,8 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_0185c22b8fd3ccd9).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`net\event\pollcb_method_name`](../../docs/core_catalog/bindings/net.lm2#L9878)
 
   Return a printable representation of the pollcb method.
@@ -123,6 +133,8 @@ Registration defines the observed sources; waiting returns ready events.
   Source: [apr_poll.h:433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L433) · [apr_poll.h:437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L437)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_1cec3b7b8348c78f).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`net\event\pollcb_poll`](../../docs/core_catalog/bindings/net.lm2#L9666)
 
@@ -140,6 +152,8 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_a890da2b8f3e6d30).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`net\event\pollcb_remove`](../../docs/core_catalog/bindings/net.lm2#L9691)
 
   Remove a descriptor from a pollcb If the descriptor is not found, APR_NOTFOUND is returned. apr_pollcb_remove() cannot be used to remove a subset of requested events for a descriptor. The reqevents field in the apr_pollfd_t parameter must contain the same value when removing as when adding.
@@ -155,6 +169,8 @@ Registration defines the observed sources; waiting returns ready events.
   Source: [apr_poll.h:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L380) · [apr_poll.h:389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L389)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_612dda35d37ee29b).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`net\event\pollcb_wakeup`](../../docs/core_catalog/bindings/net.lm2#L9868)
 
@@ -172,6 +188,8 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_8693b60fab130aa4).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`net\event\pollset_add`](../../docs/core_catalog/bindings/net.lm2#L9751)
 
   Add a socket or file descriptor to a pollset If you set client_data in the descriptor, that value will be returned in the client_data field whenever this descriptor is signalled in apr_pollset_poll(). If the pollset has been created with APR_POLLSET_THREADSAFE and thread T1 is blocked in a call to apr_pollset_poll() for this same pollset that is being modified via apr_pollset_add() in thread T2, the currently executing apr_pollset_poll() call in T1 will either: (1) automatically include the newly added descriptor in the set of descriptors it is watching or (2) return immediately with APR_EINTR. Option (1) is recommended, but option (2) is allowed for implementations where option (1) is impossible or impractical. If the pollset has been created with APR_POLLSET_NOCOPY, the apr_pollfd_t structure referenced by descriptor will not be copied and must have a lifetime at least as long as the pollset. Do not add the same socket or file descriptor to the same pollset multiple times, even if the requested events differ for the different calls to apr_pollset_add(). If the events of interest for a descriptor change, you must first remove the descriptor from the pollset with apr_pollset_remove(), then add it again specifying all requested events.
@@ -187,6 +205,8 @@ Registration defines the observed sources; waiting returns ready events.
   Source: [apr_poll.h:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L203) · [apr_poll.h:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L229)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_404ae28788c9ec88).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`net\event\pollset_create`](../../docs/core_catalog/bindings/net.lm2#L9823)
 
@@ -204,6 +224,8 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_c6f73288fc413dbb).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`net\event\pollset_create_ex`](../../docs/core_catalog/bindings/net.lm2#L9846)
 
   Set up a pollset object If flags contains APR_POLLSET_THREADSAFE, then a pollset is created on which it is safe to make concurrent calls to apr_pollset_add(), apr_pollset_remove() and apr_pollset_poll() from separate threads. This feature is only supported on some platforms; the apr_pollset_create_ex() call will fail with APR_ENOTIMPL on platforms where it is not supported. If flags contains APR_POLLSET_WAKEABLE, then a pollset is created with additional internal pipe object used for the apr_pollset_wakeup() call. The actual size of pollset is in that case size + 1. This feature is only supported on some platforms; the apr_pollset_create_ex() call will fail with APR_ENOTIMPL on platforms where it is not supported. If flags contains APR_POLLSET_NOCOPY, then the apr_pollfd_t structures passed to apr_pollset_add() are not copied and must have a lifetime at least as long as the pollset. Some poll methods (including APR_POLLSET_KQUEUE, APR_POLLSET_PORT, and APR_POLLSET_EPOLL) do not have a fixed limit on the size of the pollset. For these methods, the size parameter controls the maximum number of descriptors that will be returned by a single call to apr_pollset_poll().
@@ -219,6 +241,8 @@ Registration defines the observed sources; waiting returns ready events.
   Source: [apr_poll.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L159) · [apr_poll.h:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L191)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_7543601591e1a4f9).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`net\event\pollset_destroy`](../../docs/core_catalog/bindings/net.lm2#L9889)
 
@@ -236,6 +260,8 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2943a4e815559b68).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`net\event\pollset_method_name`](../../docs/core_catalog/bindings/net.lm2#L9906)
 
   Return a printable representation of the pollset method.
@@ -251,6 +277,8 @@ Registration defines the observed sources; waiting returns ready events.
   Source: [apr_poll.h:304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L304) · [apr_poll.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L308)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_93bf8456bc63757f).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`net\event\pollset_poll`](../../docs/core_catalog/bindings/net.lm2#L9735)
 
@@ -268,6 +296,8 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_860d9c2027098f28).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`net\event\pollset_remove`](../../docs/core_catalog/bindings/net.lm2#L9761)
 
   Remove a descriptor from a pollset If the descriptor is not found, APR_NOTFOUND is returned. If the pollset has been created with APR_POLLSET_THREADSAFE and thread T1 is blocked in a call to apr_pollset_poll() for this same pollset that is being modified via apr_pollset_remove() in thread T2, the currently executing apr_pollset_poll() call in T1 will either: (1) automatically exclude the newly added descriptor in the set of descriptors it is watching or (2) return immediately with APR_EINTR. Option (1) is recommended, but option (2) is allowed for implementations where option (1) is impossible or impractical. apr_pollset_remove() cannot be used to remove a subset of requested events for a descriptor. The reqevents field in the apr_pollfd_t parameter must contain the same value when removing as when adding.
@@ -284,6 +314,8 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_66ebe91fdc60e200).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`net\event\pollset_wakeup`](../../docs/core_catalog/bindings/net.lm2#L9896)
 
   Interrupt the blocked apr_pollset_poll() call. If the pollset was not created with APR_POLLSET_WAKEABLE the return value is APR_EINIT.
@@ -299,6 +331,8 @@ Registration defines the observed sources; waiting returns ready events.
   Source: [apr_poll.h:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L276) · [apr_poll.h:282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_poll.h#L282)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_e2cd60cd48fc85d7).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 ### Event registration and dispatch
 
@@ -328,6 +362,8 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_aa37703d68629e10).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\add`](../../docs/core_catalog/bindings/net.lm2#L14090)
 
   Add an event to the set of pending events.
@@ -345,6 +381,8 @@ An event associates a source with a handler and the base that services it.
   Source: [event.h:1211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1211) · [event.h:1233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1233)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2778bef8bf38c4f4).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\assign`](../../docs/core_catalog/bindings/net.lm2#L14112)
 
@@ -364,6 +402,8 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_51b37fa35eef5070).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\config_avoid_method`](../../docs/core_catalog/bindings/net.lm2#L13963)
 
   Enters an event method that should be avoided into the configuration.
@@ -382,6 +422,8 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_eb8d012952d41e6d).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\config_free`](../../docs/core_catalog/bindings/net.lm2#L16287)
 
   Deallocates all memory associated with an event configuration object
@@ -397,6 +439,8 @@ An event associates a source with a handler and the base that services it.
   Source: [event.h:469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L469) · [event.h:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L475)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ac141703798839e9).
+
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\config_new`](../../docs/core_catalog/bindings/net.lm2#L15264)
 
@@ -417,6 +461,8 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_112cf53faa61fce1).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\config_require_features`](../../docs/core_catalog/bindings/net.lm2#L13992)
 
   Enters a required event method feature that the application demands.
@@ -435,6 +481,8 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_5e070aac9bcbdc0f).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\config_set_flag`](../../docs/core_catalog/bindings/net.lm2#L14005)
 
   Sets one or more flags to configure what parts of the eventual event_base will be initialized, and how they'll work.
@@ -450,6 +498,8 @@ An event associates a source with a handler and the base that services it.
   Source: [event.h:611](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L611) · [event.h:618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L618)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_0caeb88ecdeb45ba).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\config_set_max_dispatch_interval`](../../docs/core_catalog/bindings/net.lm2#L14030)
 
@@ -469,6 +519,8 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f9bfeda706c15992).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\config_set_num_cpus_hint`](../../docs/core_catalog/bindings/net.lm2#L13978)
 
   Records a hint for the number of CPUs in the system. This is used for tuning thread pools, etc, for optimal performance. In Libevent 2.0, it is only on Windows, and only when IOCP is in use.
@@ -487,6 +539,8 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_04f0409438304710).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\debug_unassign`](../../docs/core_catalog/bindings/net.lm2#L16122)
 
   When debugging mode is enabled, informs Libevent that an event should no longer be considered as assigned. When debugging mode is not enabled, does nothing.
@@ -502,6 +556,8 @@ An event associates a source with a handler and the base that services it.
   Source: [event.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L324) · [event.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L334)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_119b9432b55ba9d2).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\del`](../../docs/core_catalog/bindings/net.lm2#L16112)
 
@@ -521,6 +577,8 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ed45d876d0d16da8).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\del_block`](../../docs/core_catalog/bindings/net.lm2#L16139)
 
   As event_del(), but always blocks while the event's callback is running in another thread, even if the event was constructed with the EV_FINALIZE flag.
@@ -536,6 +594,8 @@ An event associates a source with a handler and the base that services it.
   Source: [event.h:1268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1268) · [event.h:1274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1274)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_18d4867401e46262).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\del_noblock`](../../docs/core_catalog/bindings/net.lm2#L16146)
 
@@ -553,6 +613,8 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_bdf387f0cc5f561c).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\dispatch`](../../docs/core_catalog/bindings/net.lm2#L15148)
 
   Loop to process events.
@@ -568,6 +630,8 @@ An event associates a source with a handler and the base that services it.
   Source: [event.c:1818](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L1818) · [event_compat.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L77)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_714cab424469dae7).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\enable_debug_logging`](../../docs/core_catalog/bindings/net.lm2#L10393)
 
@@ -585,6 +649,8 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_efc3bbd289e3c4ab).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\enable_debug_mode`](../../docs/core_catalog/bindings/net.lm2#L15303)
 
   Enable some relatively expensive debugging checks in Libevent that would normally be turned off. Generally, these checks cause code that would otherwise crash mysteriously to fail earlier with an assertion failure. Note that this method MUST be called before any events or event_bases have been created.
@@ -601,6 +667,8 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_e9b803f2008e5ae7).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\finalize`](../../docs/core_catalog/bindings/net.lm2#L15095)
 
   **Call shape [`event_finalize`](../../docs/core_catalog/bindings/net.lm2#L15095):**
@@ -611,9 +679,11 @@ An event associates a source with a handler and the base that services it.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [event.h:1179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1179)
+  Source: [event.h:1179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1179) · [event.c:2291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L2291)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_1f6439cc0eccf628).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\free`](../../docs/core_catalog/bindings/net.lm2#L16128)
 
@@ -631,6 +701,8 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_bc8d1f5cbcad48ff).
 
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\free_finalize`](../../docs/core_catalog/bindings/net.lm2#L15102)
 
   **Call shape [`event_free_finalize`](../../docs/core_catalog/bindings/net.lm2#L15102):**
@@ -641,9 +713,11 @@ An event associates a source with a handler and the base that services it.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [event.h:1181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1181)
+  Source: [event.h:1181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1181) · [event.c:2297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L2297)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_746a868276127e3e).
+
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\get_assignment`](../../docs/core_catalog/bindings/net.lm2#L11712)
 
@@ -661,6 +735,8 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b312bc72d410bb17).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\get_base`](../../docs/core_catalog/bindings/net.lm2#L15455)
 
   Get the event_base associated with an event.
@@ -676,6 +752,8 @@ An event associates a source with a handler and the base that services it.
   Source: [event.h:1348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1348) · [event.h:1352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1352)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_876d5ec66524be9a).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\get_callback`](../../docs/core_catalog/bindings/net.lm2#L15408)
 
@@ -693,6 +771,8 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2754c559ffe777be).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\get_callback_arg`](../../docs/core_catalog/bindings/net.lm2#L15445)
 
   Return the callback argument assigned to an event.
@@ -708,6 +788,8 @@ An event associates a source with a handler and the base that services it.
   Source: [event.h:1366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1366) · [event.h:1370](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1370)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_af6efc3fea85cb56).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\get_events`](../../docs/core_catalog/bindings/net.lm2#L15465)
 
@@ -725,6 +807,8 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_04636c34fce4a57e).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\get_fd`](../../docs/core_catalog/bindings/net.lm2#L15418)
 
   Get the socket or signal assigned to an event, or -1 if the event has no socket.
@@ -740,6 +824,8 @@ An event associates a source with a handler and the base that services it.
   Source: [event.h:1341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1341) · [event.h:1346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1346)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_02b8e224202ffb03).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\get_method`](../../docs/core_catalog/bindings/net.lm2#L15112)
 
@@ -757,6 +843,8 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_8de02d7f0609a3eb).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\get_priority`](../../docs/core_catalog/bindings/net.lm2#L15428)
 
   Return the priority of an event.
@@ -773,6 +861,8 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_eedf035434ef784a).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\get_struct_event_size`](../../docs/core_catalog/bindings/net.lm2#L15293)
 
   Return the size of struct event that the Libevent library was compiled with.
@@ -788,6 +878,8 @@ An event associates a source with a handler and the base that services it.
   Source: [event.h:1391](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1391) · [event.h:1405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1405)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ccce22e58de3d749).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\get_supported_methods`](../../docs/core_catalog/bindings/net.lm2#L15130)
 
@@ -809,6 +901,8 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_565dea319d22dc70).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\get_version`](../../docs/core_catalog/bindings/net.lm2#L15119)
 
   Get the Libevent version.
@@ -827,6 +921,8 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_282483f696452efa).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\get_version_number`](../../docs/core_catalog/bindings/net.lm2#L15139)
 
   Return a numeric representation of Libevent's version.
@@ -843,6 +939,8 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b2418429c3610cc0).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\init`](../../docs/core_catalog/bindings/net.lm2#L15254)
 
   Initialize the event API.
@@ -858,6 +956,8 @@ An event associates a source with a handler and the base that services it.
   Source: [event_compat.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L61) · [event_compat.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L75)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_69f3cf2b2df44ac0).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\initialized`](../../docs/core_catalog/bindings/net.lm2#L15435)
 
@@ -878,6 +978,8 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_9ac9ba8148ed8528).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\loop`](../../docs/core_catalog/bindings/net.lm2#L11114)
 
   Handle events.
@@ -893,6 +995,8 @@ An event associates a source with a handler and the base that services it.
   Source: [event.c:1928](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L1928) · [event_compat.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L91)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b78a67b32c0d5076).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\loopbreak`](../../docs/core_catalog/bindings/net.lm2#L15209)
 
@@ -910,6 +1014,8 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_c53d66998a1b17a8).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\loopexit`](../../docs/core_catalog/bindings/net.lm2#L15635)
 
   Exit the event loop after the specified time.
@@ -925,6 +1031,8 @@ An event associates a source with a handler and the base that services it.
   Source: [event_compat.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L106) · [event_compat.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L119)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_3431ed0ada413295).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\new`](../../docs/core_catalog/bindings/net.lm2#L13681)
 
@@ -945,6 +1053,8 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_accc9cbe27e2fbae).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\once`](../../docs/core_catalog/bindings/net.lm2#L11461)
 
   Schedule a one-time event to occur.
@@ -960,6 +1070,8 @@ An event associates a source with a handler and the base that services it.
   Source: [event.c:2054](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L2054) · [event_compat.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L137)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f3a71d0a07fff951).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\pending`](../../docs/core_catalog/bindings/net.lm2#L11730)
 
@@ -980,6 +1092,8 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_3d029b55a8ce4e45).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\priority_init`](../../docs/core_catalog/bindings/net.lm2#L11120)
 
   Set the number of different event priorities.
@@ -995,6 +1109,8 @@ An event associates a source with a handler and the base that services it.
   Source: [event_compat.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L164) · [event_compat.h:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L174)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_fce1877ea7d570ea).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\priority_set`](../../docs/core_catalog/bindings/net.lm2#L14062)
 
@@ -1014,6 +1130,8 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b4a6eecfbab6efc9).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\reinit`](../../docs/core_catalog/bindings/net.lm2#L16233)
 
   Reinitialize the event base after a fork
@@ -1031,6 +1149,8 @@ An event associates a source with a handler and the base that services it.
   Source: [event.c:979](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L979) · [event.h:346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L346)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_98430fd82ca93f36).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\self_cbarg`](../../docs/core_catalog/bindings/net.lm2#L15219)
 
@@ -1051,6 +1171,8 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_0c0a9029fd0d6ad0).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\set`](../../docs/core_catalog/bindings/net.lm2#L14048)
 
   Prepare an event structure to be added.
@@ -1066,6 +1188,8 @@ An event associates a source with a handler and the base that services it.
   Source: [event_compat.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L176) · [event_compat.h:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L184)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f3df4d48eb089c26).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\set_fatal_callback`](../../docs/core_catalog/bindings/net.lm2#L10608)
 
@@ -1083,6 +1207,8 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_13e00eb557254393).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\set_log_callback`](../../docs/core_catalog/bindings/net.lm2#L10640)
 
   Redirect Libevent's log messages.
@@ -1098,6 +1224,8 @@ An event associates a source with a handler and the base that services it.
   Source: [event.h:722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L722) · [event.h:733](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L733)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_5140adb135a0dd90).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\set_mem_functions`](../../docs/core_catalog/bindings/net.lm2#L11389)
 
@@ -1115,6 +1243,8 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_3581fd1e57f8cde2).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\libevent_global_shutdown`](../../docs/core_catalog/bindings/net.lm2#L15335)
 
   Release up all globally-allocated resources allocated by Libevent.
@@ -1130,6 +1260,8 @@ An event associates a source with a handler and the base that services it.
   Source: [event.h:1651](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1651) · [event.h:1666](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1666)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_713545821f884f86).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 ### Event base and loop
 
@@ -1157,6 +1289,8 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_cfa23c3fd857adaf).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\base_dispatch`](../../docs/core_catalog/bindings/net.lm2#L16165)
 
   Event dispatching loop
@@ -1176,6 +1310,8 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_32409816402c5b1f).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\base_dump_events`](../../docs/core_catalog/bindings/net.lm2#L13756)
 
   Writes a human-readable description of all inserted and/or active events to a provided stdio stream.
@@ -1191,6 +1327,8 @@ A base retains registrations and dispatches ready events.
   Source: [event.h:1548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1548) · [event.h:1559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1559)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_c84316023cb6570f).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\base_foreach_event`](../../docs/core_catalog/bindings/net.lm2#L13567)
 
@@ -1211,6 +1349,8 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_16e4f7480de8b912).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\base_free`](../../docs/core_catalog/bindings/net.lm2#L16202)
 
   Deallocate all memory associated with an event_base, and free the base.
@@ -1226,6 +1366,8 @@ A base retains registrations and dispatches ready events.
   Source: [event.h:680](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L680) · [event.h:692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L692)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_4a48b24cff169686).
+
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\base_free_nofinalize`](../../docs/core_catalog/bindings/net.lm2#L16208)
 
@@ -1243,6 +1385,8 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_09bd217470e59479).
 
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\base_get_features`](../../docs/core_catalog/bindings/net.lm2#L15488)
 
   Return a bitmask of the features implemented by an event base. This will be a bitwise OR of one or more of the values of event_method_feature
@@ -1258,6 +1402,8 @@ A base retains registrations and dispatches ready events.
   Source: [event.h:576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L576) · [event.h:584](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L584)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_92c9cde96a6fb1d2).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\base_get_max_events`](../../docs/core_catalog/bindings/net.lm2#L13949)
 
@@ -1277,6 +1423,8 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2b7b0bbd45a3ad46).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\base_get_method`](../../docs/core_catalog/bindings/net.lm2#L15477)
 
   Get the kernel event notification mechanism used by Libevent.
@@ -1294,6 +1442,8 @@ A base retains registrations and dispatches ready events.
   Source: [event.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L375) · [event.h:382](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L382)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_59469cea266f6a57).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\base_get_npriorities`](../../docs/core_catalog/bindings/net.lm2#L16277)
 
@@ -1313,6 +1463,8 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_908f177a39f2cda5).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\base_get_num_events`](../../docs/core_catalog/bindings/net.lm2#L13933)
 
   Gets the number of events in event_base, as specified in the flags.
@@ -1331,6 +1483,8 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f39065169f2b00fa).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\base_get_running_event`](../../docs/core_catalog/bindings/net.lm2#L16243)
 
   If called from within the callback for an event, returns that event.
@@ -1347,6 +1501,8 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_6dda938c70b4c28b).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\base_gettimeofday_cached`](../../docs/core_catalog/bindings/net.lm2#L13919)
 
   Sets 'tv' to the current time (as returned by gettimeofday()), looking at the cached value in 'base' if possible, and calling gettimeofday() or clock_gettime() as appropriate if there is no cached time.
@@ -1362,6 +1518,8 @@ A base retains registrations and dispatches ready events.
   Source: [event.h:1621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1621) · [event.h:1633](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1633)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_1076e3ce8a395c35).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\base_got_break`](../../docs/core_catalog/bindings/net.lm2#L16172)
 
@@ -1382,6 +1540,8 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f4c02001c59e8b83).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\base_got_exit`](../../docs/core_catalog/bindings/net.lm2#L16179)
 
   Checks if the event loop was told to exit by event_base_loopexit().
@@ -1400,6 +1560,8 @@ A base retains registrations and dispatches ready events.
   Source: [event.h:882](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L882) · [event.h:895](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L895)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_31fd4ec49747bbb6).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\base_loop`](../../docs/core_catalog/bindings/net.lm2#L13695)
 
@@ -1420,6 +1582,8 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_078414b9fe964ae4).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\base_loopbreak`](../../docs/core_catalog/bindings/net.lm2#L16186)
 
   Abort the active event_base_loop() immediately.
@@ -1437,6 +1601,8 @@ A base retains registrations and dispatches ready events.
   Source: [event.h:846](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L846) · [event.h:860](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L860)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_484f1091a0b8b1ba).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\base_loopcontinue`](../../docs/core_catalog/bindings/net.lm2#L16193)
 
@@ -1456,6 +1622,8 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_cfa33e90186fe5db).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\base_loopexit`](../../docs/core_catalog/bindings/net.lm2#L13788)
 
   Exit the event loop after the specified time
@@ -1474,6 +1642,8 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_6198be5e3c1b5d10).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\base_new`](../../docs/core_catalog/bindings/net.lm2#L15248)
 
   Create and return a new event_base to use with the rest of Libevent.
@@ -1491,6 +1661,8 @@ A base retains registrations and dispatches ready events.
   Source: [event.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L336) · [event.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L344)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_085861865ad929fa).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\base_new_with_config`](../../docs/core_catalog/bindings/net.lm2#L15501)
 
@@ -1511,6 +1683,8 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ee64172afe9db741).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\base_once`](../../docs/core_catalog/bindings/net.lm2#L13661)
 
   Schedule a one-time event
@@ -1528,6 +1702,8 @@ A base retains registrations and dispatches ready events.
   Source: [event.h:1184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1184) · [event.h:1209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1209)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_cc31fc81ea9fdc12).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\base_priority_init`](../../docs/core_catalog/bindings/net.lm2#L13703)
 
@@ -1547,6 +1723,8 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_3477461d34689354).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\base_set`](../../docs/core_catalog/bindings/net.lm2#L13893)
 
   Associate a different event base with an event.
@@ -1565,6 +1743,8 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_fcecdccc8b9e7b79).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\base_update_cache_time`](../../docs/core_catalog/bindings/net.lm2#L16219)
 
   Update cached_tv in the 'base' to the current time
@@ -1582,6 +1762,8 @@ A base retains registrations and dispatches ready events.
   Source: [event.h:1636](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1636) · [event.h:1649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1649)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_3ab997edb248fb3a).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 ### Errors and capabilities
 
@@ -1609,6 +1791,8 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_a2cba449e9673969).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evtag_encode_int`](../../docs/core_catalog/bindings/net.lm2#L12441)
 
   Encode an integer and store it in an evbuffer.
@@ -1625,6 +1809,8 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b7cd4437c24492f5).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evtag_encode_int64`](../../docs/core_catalog/bindings/net.lm2#L12628)
 
   **Call shape [`evtag_encode_int64`](../../docs/core_catalog/bindings/net.lm2#L12628):**
@@ -1638,6 +1824,8 @@ Error codes and text describe operation outcomes; capability information helps s
   Source: [tag.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L96)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_1b1a87f01fbe8f37).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evtag_init`](../../docs/core_catalog/bindings/net.lm2#L15316)
 
@@ -1655,6 +1843,8 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_a73f5289c9bd4bbe).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evtag_marshal`](../../docs/core_catalog/bindings/net.lm2#L12470)
 
   Marshal a data type, the general format is as follows:
@@ -1670,6 +1860,8 @@ Error codes and text describe operation outcomes; capability information helps s
   Source: [event_tagging.c:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event_tagging.c#L255) · [tag.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L77)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_9ffa2d161d62a649).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evtag_marshal_int`](../../docs/core_catalog/bindings/net.lm2#L12484)
 
@@ -1687,6 +1879,8 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_205b92e1bfef11a5).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evtag_marshal_int64`](../../docs/core_catalog/bindings/net.lm2#L12497)
 
   **Call shape [`evtag_marshal_int64`](../../docs/core_catalog/bindings/net.lm2#L12497):**
@@ -1700,6 +1894,8 @@ Error codes and text describe operation outcomes; capability information helps s
   Source: [tag.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L102)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_583aff84de5e9be8).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evtag_marshal_string`](../../docs/core_catalog/bindings/net.lm2#L12454)
 
@@ -1715,6 +1911,8 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_9c1736aaab7c3899).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evtag_payload_length`](../../docs/core_catalog/bindings/net.lm2#L12855)
 
   **Call shape [`evtag_payload_length`](../../docs/core_catalog/bindings/net.lm2#L12855):**
@@ -1728,6 +1926,8 @@ Error codes and text describe operation outcomes; capability information helps s
   Source: [tag.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L121)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_396d7e2fcea19f09).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evtag_peek`](../../docs/core_catalog/bindings/net.lm2#L12872)
 
@@ -1743,6 +1943,8 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_e67709c695dad17d).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evtag_peek_length`](../../docs/core_catalog/bindings/net.lm2#L12861)
 
   **Call shape [`evtag_peek_length`](../../docs/core_catalog/bindings/net.lm2#L12861):**
@@ -1756,6 +1958,8 @@ Error codes and text describe operation outcomes; capability information helps s
   Source: [tag.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L119)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ac889936f575ba73).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evtag_unmarshal`](../../docs/core_catalog/bindings/net.lm2#L12895)
 
@@ -1773,6 +1977,8 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_7ed65270cfd88c85).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evtag_unmarshal_fixed`](../../docs/core_catalog/bindings/net.lm2#L12514)
 
   Unmarshal a fixed length tag
@@ -1788,6 +1994,8 @@ Error codes and text describe operation outcomes; capability information helps s
   Source: [event_tagging.c:541](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event_tagging.c#L541) · [tag.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L133)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_aaa3fafd20049ab4).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evtag_unmarshal_header`](../../docs/core_catalog/bindings/net.lm2#L12880)
 
@@ -1807,6 +2015,8 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_6362a3562a053ec0).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evtag_unmarshal_int`](../../docs/core_catalog/bindings/net.lm2#L12529)
 
   Marshaling for integers
@@ -1823,6 +2033,8 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_a2d7f8083964ed9e).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evtag_unmarshal_int64`](../../docs/core_catalog/bindings/net.lm2#L12543)
 
   **Call shape [`evtag_unmarshal_int64`](../../docs/core_catalog/bindings/net.lm2#L12543):**
@@ -1837,6 +2049,8 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_a43c772f8437fa95).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evtag_unmarshal_string`](../../docs/core_catalog/bindings/net.lm2#L12557)
 
   **Call shape [`evtag_unmarshal_string`](../../docs/core_catalog/bindings/net.lm2#L12557):**
@@ -1850,6 +2064,8 @@ Error codes and text describe operation outcomes; capability information helps s
   Source: [tag.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L137)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2abf4d6ab3cef78f).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evthread_enable_lock_debugging`](../../docs/core_catalog/bindings/net.lm2#L15323)
 
@@ -1867,6 +2083,8 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_8b61b0d604a29379).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evthread_enable_lock_debuging`](../../docs/core_catalog/bindings/net.lm2#L15329)
 
   Old (misspelled) version: This is deprecated; use evthread_enable_log_debugging instead.
@@ -1882,6 +2100,8 @@ Error codes and text describe operation outcomes; capability information helps s
   Source: [evthread.c:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evthread.c#L310) · [thread.h:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L230)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_47e9edb4d787db76).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evthread_make_base_notifiable`](../../docs/core_catalog/bindings/net.lm2#L16226)
 
@@ -1901,6 +2121,8 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_8fbd39dd6cbf1134).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evthread_set_condition_callbacks`](../../docs/core_catalog/bindings/net.lm2#L15612)
 
   Sets a group of functions that Libevent should use for condition variables. For full information on the required callback API, see the documentation for the individual members of evthread_condition_callbacks.
@@ -1916,6 +2138,8 @@ Error codes and text describe operation outcomes; capability information helps s
   Source: [thread.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L172) · [thread.h:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L181)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_a556fca136a85654).
+
+  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evthread_set_id_callback`](../../docs/core_catalog/bindings/net.lm2#L11021)
 
@@ -1933,6 +2157,8 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_709ef3674d9f9dea).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evthread_set_lock_callbacks`](../../docs/core_catalog/bindings/net.lm2#L15624)
 
   Sets a group of functions that Libevent should use for locking. For full information on the required callback API, see the documentation for the individual members of evthread_lock_callbacks.
@@ -1948,6 +2174,8 @@ Error codes and text describe operation outcomes; capability information helps s
   Source: [thread.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L121) · [thread.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L130)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2d81d102dbff6eb1).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evthread_use_pthreads`](../../docs/core_catalog/bindings/net.lm2#L15189)
 
@@ -1967,6 +2195,8 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_092cf97bd2a20bdf).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evthread_use_windows_threads`](../../docs/core_catalog/bindings/net.lm2#L15197)
 
   Sets up Libevent for use with Windows builtin locking and thread ID functions. Unavailable if Libevent is not built for Windows.
@@ -1985,6 +2215,8 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_4dbe4e7338806cf5).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evutil_ascii_strcasecmp`](../../docs/core_catalog/bindings/net.lm2#L10035)
 
   As strcasecmp, but always compares the characters in locale-independent ASCII. That's useful if you're handling data in ASCII-based protocols.
@@ -2000,6 +2232,8 @@ Error codes and text describe operation outcomes; capability information helps s
   Source: [util.h:658](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L658) · [util.h:662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L662)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_7a38afe9be0d1fcf).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evutil_ascii_strncasecmp`](../../docs/core_catalog/bindings/net.lm2#L11205)
 
@@ -2017,6 +2251,8 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_83d0fce86cd0ec42).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evutil_date_rfc1123`](../../docs/core_catalog/bindings/net.lm2#L11673)
 
   Format a date string using RFC 1123 format (used in HTTP). If `tm` is NULL, current system's time will be used. The number of characters written will be returned. One should check if the return value is smaller than `datelen` to check if the result is truncated or not.
@@ -2033,6 +2269,8 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_91ea42019e662938).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evutil_gai_strerror`](../../docs/core_catalog/bindings/net.lm2#L11136)
 
   **Call shape [`evutil_gai_strerror`](../../docs/core_catalog/bindings/net.lm2#L11136):**
@@ -2047,6 +2285,8 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_6270ba290809579f).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evutil_snprintf`](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ea967dcaf7a05d6e)
 
   Replacement for snprintf to get consistent behavior on platforms for which the return value of snprintf does not conform to C99.
@@ -2056,6 +2296,8 @@ Error codes and text describe operation outcomes; capability information helps s
   Source: [util.h:593](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L593) · [util.h:597](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L597)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ea967dcaf7a05d6e).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evutil_strtoll`](../../docs/core_catalog/bindings/net.lm2#L11308)
 
@@ -2073,6 +2315,8 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b0a116c36fc022a4).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evutil_vsnprintf`](../../docs/core_catalog/bindings/net.lm2#L11691)
 
   Replacement for vsnprintf to get consistent behavior on platforms for which the return value of snprintf does not conform to C99.
@@ -2088,6 +2332,8 @@ Error codes and text describe operation outcomes; capability information helps s
   Source: [util.h:602](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L602) · [util.h:606](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L606)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b363b678e23e8c46).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 ### Timers and time
 
@@ -2114,6 +2360,8 @@ A timer schedules handling after an interval; time queries help determine the ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_bce747e11186a060).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evutil_gettimeofday`](../../docs/core_catalog/bindings/net.lm2#L15060)
 
   **Call shape [`evutil_gettimeofday`](../../docs/core_catalog/bindings/net.lm2#L15060):**
@@ -2127,6 +2375,8 @@ A timer schedules handling after an interval; time queries help determine the ne
   Source: [util.h:590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L590)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_c6c93794ab16fb9c).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 ### Connection and its state
 
@@ -2153,6 +2403,8 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_83122e5f5e694a8f).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evutil_inet_pton`](../../docs/core_catalog/bindings/net.lm2#L11490)
 
   Replacement for inet_pton for platforms which lack it.
@@ -2169,6 +2421,8 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_0f48d0187b6062ec).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evutil_inet_pton_scope`](../../docs/core_catalog/bindings/net.lm2#L11507)
 
   Variation of inet_pton that also parses IPv6 scopes. Public for unit tests. No reason to call this directly.
@@ -2184,6 +2438,8 @@ Creation, address binding and connect or listen prepare a connection for communi
   Source: [util.h:615](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L615) · [util.h:619](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L619)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_8b3421b0ba1e7d23).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evutil_parse_sockaddr_port`](../../docs/core_catalog/bindings/net.lm2#L11349)
 
@@ -2205,6 +2461,8 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_581fac0b0e0521b3).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evutil_sockaddr_cmp`](../../docs/core_catalog/bindings/net.lm2#L11797)
 
   Compare two sockaddrs; return 0 if they are equal, or less than 0 if sa1 preceeds sa2, or greater than 0 if sa1 follows sa2. If include_port is true, consider the port as well as the address. Only implemented for AF_INET and AF_INET6 addresses. The ordering is not guaranteed to remain the same between Libevent versions.
@@ -2220,6 +2478,8 @@ Creation, address binding and connect or listen prepare a connection for communi
   Source: [util.h:649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L649) · [util.h:655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L655)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_24c991a7dcfeb968).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 ### Settings and callbacks
 
@@ -2243,6 +2503,8 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2d53deee1c94b84f).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evutil_secure_rng_get_bytes`](../../docs/core_catalog/bindings/net.lm2#L11656)
 
   Generate n bytes of secure pseudorandom data, and store them in buf.
@@ -2258,6 +2520,8 @@ Settings control subsequent work; a callback connects an event to an application
   Source: [util.h:818](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L818) · [util.h:828](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L828)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_7ea7fc027bff4e9c).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 - [`net\event\evutil_secure_rng_init`](../../docs/core_catalog/bindings/net.lm2#L15203)
 
@@ -2275,6 +2539,8 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_6ce38afd1989eccb).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+
 - [`net\event\evutil_secure_rng_set_urandom_device_file`](../../docs/core_catalog/bindings/net.lm2#L15358)
 
   Set a filename to use in place of /dev/urandom for seeding the secure PRNG. Return 0 on success, -1 on failure.
@@ -2290,5 +2556,7 @@ Settings control subsequent work; a callback connects an event to an application
   Source: [evutil_rand.c:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evutil_rand.c#L27) · [util.h:849](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L849)
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_57a86b6e7f97c3ea).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
 [All operator groups](../operators.en.md) · [Network events](net-event.en.md)

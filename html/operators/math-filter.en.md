@@ -44,6 +44,8 @@ A Kalman filter alternates state prediction with measurement correction. Set dim
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_803c25066ae04fc5).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [Repository: fixkalman: kalman_filter_initialize](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L165)
+
 - [`math\filter\kalman_filter_initialize_uc`](../../docs/core_catalog/bindings/math.lm2#L1722)
 
   Initializes the Kalman Filter
@@ -60,6 +62,8 @@ A Kalman filter alternates state prediction with measurement correction. Set dim
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_406ef932083b3559).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [Repository: fixkalman: kalman_filter_initialize_uc](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L399)
+
 - [`math\filter\kalman_observation_initialize`](../../docs/core_catalog/bindings/math.lm2#L1649)
 
   Sets the measurement vector
@@ -75,6 +79,8 @@ A Kalman filter alternates state prediction with measurement correction. Set dim
   Source: [fixkalman.h:344](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L344) · [fixkalman.h:351](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L351)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_56542ba728e14748).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [Repository: fixkalman: kalman_observation_initialize](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L351)
 
 <a id="purpose-processing"></a>
 ## Signal processing
@@ -103,6 +109,8 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_9b3683e32df50868).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [Repository: fixkalman: kalman_predict_x_uc](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L409)
+
 - [`math\filter\kalman_predict_x`](../../docs/core_catalog/bindings/math.lm2#L1597)
 
   Performs the time update / prediction step of only the state vector
@@ -118,6 +126,8 @@ Prediction advances the state and covariance to the next step. Correction combin
   Source: [fixkalman.h:167](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L167) · [fixkalman.h:175](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L175)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_1f78aa14d54ea612).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [Repository: fixkalman: kalman_predict_x](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L175)
 
 - [`math\filter\kalman_predict_uc`](../../docs/core_catalog/bindings/math.lm2#L1893)
 
@@ -135,6 +145,8 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_c4ea6901ad8e7cbc).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [Repository: fixkalman: kalman_predict_uc](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L468)
+
 - [`math\filter\kalman_predict_tuned_uc`](../../docs/core_catalog/bindings/math.lm2#L1778)
 
   Performs the time update / prediction step.
@@ -150,6 +162,8 @@ Prediction advances the state and covariance to the next step. Correction combin
   Source: [fixkalman.h:515](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L515) · [fixkalman.h:526](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L526)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_8e2230a35053dee4).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [Repository: fixkalman: kalman_predict_tuned_uc](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L526)
 
 - [`math\filter\kalman_predict_tuned`](../../docs/core_catalog/bindings/math.lm2#L1737)
 
@@ -167,6 +181,8 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_3a8b7361528ed6cb).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [Repository: fixkalman: kalman_predict_tuned](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L242)
+
 - [`math\filter\kalman_predict_P_uc`](../../docs/core_catalog/bindings/math.lm2#L1628)
 
   Performs the time update / prediction step of only the state covariance matrix
@@ -182,6 +198,8 @@ Prediction advances the state and covariance to the next step. Correction combin
   Source: [fixkalman.h:422](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L422) · [fixkalman.h:430](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L430)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_6f6c1cb8184367ef).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [Repository: fixkalman: kalman_predict_P_uc](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L430)
 
 - [`math\filter\kalman_predict_P_tuned_uc`](../../docs/core_catalog/bindings/math.lm2#L1709)
 
@@ -199,6 +217,8 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_cdb11c268f1cc102).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [Repository: fixkalman: kalman_predict_P_tuned_uc](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L453)
+
 - [`math\filter\kalman_predict_P_tuned`](../../docs/core_catalog/bindings/math.lm2#L1662)
 
   Performs the time update / prediction step of only the state covariance matrix
@@ -214,6 +234,8 @@ Prediction advances the state and covariance to the next step. Correction combin
   Source: [fixkalman.c:575](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.c#L575) · [fixkalman.h:189](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L189)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_d6ec0fc5b0c5f488).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [Repository: fixkalman: kalman_predict_P_tuned](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L197)
 
 - [`math\filter\kalman_predict_P`](../../docs/core_catalog/bindings/math.lm2#L1591)
 
@@ -231,6 +253,8 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_ec6b25e2fc8d4eb2).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [Repository: fixkalman: kalman_predict_P](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L185)
+
 - [`math\filter\kalman_predict`](../../docs/core_catalog/bindings/math.lm2#L1832)
 
   Performs the time update / prediction step.
@@ -246,6 +270,8 @@ Prediction advances the state and covariance to the next step. Correction combin
   Source: [fixkalman.h:201](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L201) · [fixkalman.h:212](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L212)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_22b5f42230814278).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [Repository: fixkalman: kalman_predict](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L212)
 
 - [`math\filter\kalman_cpredict_x_uc`](../../docs/core_catalog/bindings/math.lm2#L1697)
 
@@ -263,6 +289,8 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_faeecec4531fbf91).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [Repository: fixkalman: kalman_cpredict_x_uc](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L420)
+
 - [`math\filter\kalman_cpredict_uc`](../../docs/core_catalog/bindings/math.lm2#L1764)
 
   Performs the continous-time filter time update / prediction step with integration.
@@ -278,6 +306,8 @@ Prediction advances the state and covariance to the next step. Correction combin
   Source: [fixkalman.h:485](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L485) · [fixkalman.h:496](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L496)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_e595a5d704518d8c).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [Repository: fixkalman: kalman_cpredict_uc](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L496)
 
 - [`math\filter\kalman_cpredict_P_uc`](../../docs/core_catalog/bindings/math.lm2#L1690)
 
@@ -295,6 +325,8 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_01542b26020b10d1).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [Repository: fixkalman: kalman_cpredict_P_uc](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L441)
+
 - [`math\filter\kalman_correct_uc`](../../docs/core_catalog/bindings/math.lm2#L1791)
 
   Performs the measurement update step.
@@ -311,6 +343,8 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_76a11ec9c25b371d).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [Repository: fixkalman: kalman_correct_uc](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L550)
+
 - [`math\filter\kalman_correct`](../../docs/core_catalog/bindings/math.lm2#L1750)
 
   Performs the measurement update step.
@@ -326,6 +360,8 @@ Prediction advances the state and covariance to the next step. Correction combin
   Source: [fixkalman.c:675](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.c#L675) · [fixkalman.h:263](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L263)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_8740c90190cacdde).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [Repository: fixkalman: kalman_correct](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L268)
 
 <a id="purpose-state"></a>
 ## State and options
@@ -352,6 +388,8 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_be261444cb0a1ffa).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [Repository: fixkalman: kalman_get_system_process_noise_uc](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L595)
+
 - [`math\filter\kalman_get_observation_process_noise`](../../docs/core_catalog/bindings/math.lm2#L1803)
 
   Gets a pointer to the process noise matrix R.
@@ -369,6 +407,8 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
   Source: [fixkalman.h:376](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L376) · [fixkalman.h:382](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L382)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_eb3263a178f10571).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [Repository: fixkalman: kalman_get_observation_process_noise](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L382)
 
 - [`math\filter\kalman_get_input_covariance`](../../docs/core_catalog/bindings/math.lm2#L1843)
 
@@ -388,6 +428,8 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_5cac032959d295bc).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [Repository: fixkalman: kalman_get_input_covariance](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L333)
+
 - [`math\filter\kalman_get_input_transition`](../../docs/core_catalog/bindings/math.lm2#L1850)
 
   Gets a pointer to the input transition matrix B.
@@ -405,6 +447,8 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
   Source: [fixkalman.h:316](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L316) · [fixkalman.h:322](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L322)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_0be482e1702e9ed3).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [Repository: fixkalman: kalman_get_input_transition](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L322)
 
 - [`math\filter\kalman_get_input_vector`](../../docs/core_catalog/bindings/math.lm2#L1857)
 
@@ -424,6 +468,8 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_dc9d63e9766d5445).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [Repository: fixkalman: kalman_get_input_vector](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L311)
+
 - [`math\filter\kalman_get_observation_transformation`](../../docs/core_catalog/bindings/math.lm2#L1821)
 
   Gets a pointer to the measurement transformation matrix H.
@@ -441,6 +487,8 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
   Source: [fixkalman.h:365](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L365) · [fixkalman.h:371](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L371)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_5db71cdc219d6f46).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [Repository: fixkalman: kalman_get_observation_transformation](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L371)
 
 - [`math\filter\kalman_get_observation_vector`](../../docs/core_catalog/bindings/math.lm2#L1810)
 
@@ -460,6 +508,8 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_50c7ac983bcc3772).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [Repository: fixkalman: kalman_get_observation_vector](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L360)
+
 - [`math\filter\kalman_get_state_transition`](../../docs/core_catalog/bindings/math.lm2#L1864)
 
   Gets a pointer to the state transition matrix A.
@@ -477,6 +527,8 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
   Source: [fixkalman.h:283](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L283) · [fixkalman.h:289](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L289)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_91cfaad17e702608).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [Repository: fixkalman: kalman_get_state_transition](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L289)
 
 - [`math\filter\kalman_get_state_transition_uc`](../../docs/core_catalog/bindings/math.lm2#L1904)
 
@@ -496,6 +548,8 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_9bd284fa14da9058).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [Repository: fixkalman: kalman_get_state_transition_uc](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L573)
+
 - [`math\filter\kalman_get_state_vector`](../../docs/core_catalog/bindings/math.lm2#L1871)
 
   Gets a pointer to the state vector x.
@@ -513,6 +567,8 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
   Source: [fixkalman.h:272](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L272) · [fixkalman.h:278](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L278)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_a9346de9013bf90a).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [Repository: fixkalman: kalman_get_state_vector](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L278)
 
 - [`math\filter\kalman_get_state_vector_uc`](../../docs/core_catalog/bindings/math.lm2#L1911)
 
@@ -532,6 +588,8 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_5a3c64675543ae11).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [Repository: fixkalman: kalman_get_state_vector_uc](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L562)
+
 - [`math\filter\kalman_get_system_covariance`](../../docs/core_catalog/bindings/math.lm2#L1882)
 
   Gets a pointer to the system covariance matrix P.
@@ -550,6 +608,8 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_d2e869bc22b8ffa1).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [Repository: fixkalman: kalman_get_system_covariance](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L300)
+
 - [`math\filter\kalman_get_system_covariance_uc`](../../docs/core_catalog/bindings/math.lm2#L1922)
 
   Gets a pointer to the system covariance matrix P.
@@ -567,6 +627,8 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
   Source: [fixkalman.h:578](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L578) · [fixkalman.h:584](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L584)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_479e4bfcdc8e514b).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [Repository: fixkalman: kalman_get_system_covariance_uc](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L584)
 
 <a id="example-capi_a9346de9013bf90a"></a>
 ### Call template: `math\filter\kalman_get_state_vector`

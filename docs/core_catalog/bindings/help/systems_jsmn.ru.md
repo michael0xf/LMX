@@ -6,6 +6,8 @@
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
+† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+
 <a id="method-capi_9ce7ca0b18ad1db1"></a>
 ## `jsmn_init`
 
@@ -13,7 +15,7 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `@jsmn_parser` | — |
+| `parser` | `@jsmn_parser` | Состояние поэтапного выделения токенов JSON. † |
 
 ```c
 JSMN_API void jsmn_init ( jsmn_parser * parser )
@@ -33,6 +35,8 @@ document\json\jsmn\jsmn_init(input_parser)
 
 Источник: [jsmn.h:89](https://github.com/zserge/jsmn/blob/fdcef3ebf886fa210d14956d3c068a653e76a24e/jsmn.h#L89) · [jsmn.h:92](https://github.com/zserge/jsmn/blob/fdcef3ebf886fa210d14956d3c068a653e76a24e/jsmn.h#L92)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jsmn: jsmn_init](https://github.com/zserge/jsmn/blob/fdcef3ebf886fa210d14956d3c068a653e76a24e/jsmn.h#L92)
+
 
 <a id="method-capi_b68087f984a35ebb"></a>
 ## `jsmn_parse`
@@ -41,11 +45,11 @@ document\json\jsmn\jsmn_init(input_parser)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `@jsmn_parser` | — |
+| `parser` | `@jsmn_parser` | Состояние поэтапного выделения токенов JSON. † |
 | `js` | `const_char_ptr` | — |
 | `len` | `const_size_t` | — |
-| `tokens` | `@jsmntok_t` | — |
-| `num_tokens` | `const_uint` | — |
+| `tokens` | `@jsmntok_t` | Токен JSON, описывающий значение и его положение во входном тексте. † |
+| `num_tokens` | `const_uint` | Количество элементов `tokens`. † |
 
 **Тип результата LMX:** `int`.
 
@@ -66,3 +70,5 @@ document\json\jsmn\jsmn_parse(input_parser input_js input_len input_tokens input
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [jsmn.h:94](https://github.com/zserge/jsmn/blob/fdcef3ebf886fa210d14956d3c068a653e76a24e/jsmn.h#L94) · [jsmn.h:99](https://github.com/zserge/jsmn/blob/fdcef3ebf886fa210d14956d3c068a653e76a24e/jsmn.h#L99)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Синтаксический анализ](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%BD%D1%82%D0%B0%D0%BA%D1%81%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jsmn: jsmn_parse](https://github.com/zserge/jsmn/blob/fdcef3ebf886fa210d14956d3c068a653e76a24e/jsmn.h#L99)

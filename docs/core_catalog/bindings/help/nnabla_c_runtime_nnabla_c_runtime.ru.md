@@ -6,6 +6,8 @@
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
+† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+
 <a id="method-capi_5053ff09decb8782"></a>
 ## `allocate_abs_local_context`
 
@@ -13,7 +15,7 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -37,6 +39,8 @@ ml\nnabla\nnabla_c_runtime\allocate_abs_local_context(input_f)
 
 Источник: [abs.c:38](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/math/abs.c#L38) · [functions.h:2215](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2215) · [functions.h:2221](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2221)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_abs_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2221)
+
 
 <a id="method-capi_9ec1a82c1083b50d"></a>
 ## `allocate_add2_local_context`
@@ -45,7 +49,7 @@ ml\nnabla\nnabla_c_runtime\allocate_abs_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -69,6 +73,8 @@ ml\nnabla\nnabla_c_runtime\allocate_add2_local_context(input_f)
 
 Источник: [add2.c:27](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/arithmetic/add2.c#L27) · [functions.h:1414](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1414) · [functions.h:1415](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1415)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_add2_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1415)
+
 
 <a id="method-capi_3d0e2bc3ff24ae3e"></a>
 ## `allocate_add_scalar_local_context`
@@ -77,7 +83,7 @@ ml\nnabla\nnabla_c_runtime\allocate_add2_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -101,6 +107,8 @@ ml\nnabla\nnabla_c_runtime\allocate_add_scalar_local_context(input_f)
 
 Источник: [add_scalar.c:28](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/arithmetic/add_scalar.c#L28) · [functions.h:1555](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1555) · [functions.h:1556](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1556)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_add_scalar_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1556)
+
 
 <a id="method-capi_2c27f6f45e1ca536"></a>
 ## `allocate_affine_local_context`
@@ -109,7 +117,7 @@ ml\nnabla\nnabla_c_runtime\allocate_add_scalar_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -133,6 +141,8 @@ ml\nnabla\nnabla_c_runtime\allocate_affine_local_context(input_f)
 
 Источник: [affine.c:26](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/neural_network/affine/affine.c#L26) · [functions.h:106](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L106) · [functions.h:107](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L107)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_affine_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L107)
+
 
 <a id="method-capi_94cb100905f18b80"></a>
 ## `allocate_average_pooling_local_context`
@@ -141,7 +151,7 @@ ml\nnabla\nnabla_c_runtime\allocate_affine_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -163,6 +173,8 @@ ml\nnabla\nnabla_c_runtime\allocate_average_pooling_local_context(input_f)
 
 Источник: [functions.h:416](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L416) · [functions.h:417](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L417)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Pooling layer (англ.)](https://en.wikipedia.org/wiki/Pooling_layer) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_average_pooling_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L417)
+
 
 <a id="method-capi_2e6de29dee3316fc"></a>
 ## `allocate_batch_matmul_local_context`
@@ -171,7 +183,7 @@ ml\nnabla\nnabla_c_runtime\allocate_average_pooling_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -195,6 +207,8 @@ ml\nnabla\nnabla_c_runtime\allocate_batch_matmul_local_context(input_f)
 
 Источник: [batch_matmul.c:47](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/math/batch_matmul.c#L47) · [functions.h:2279](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2279) · [functions.h:2280](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2280)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_batch_matmul_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2280)
+
 
 <a id="method-capi_fa6fb2d6c48d434e"></a>
 ## `allocate_batch_normalization_local_context`
@@ -203,7 +217,7 @@ ml\nnabla\nnabla_c_runtime\allocate_batch_matmul_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -227,6 +241,8 @@ ml\nnabla\nnabla_c_runtime\allocate_batch_normalization_local_context(input_f)
 
 Источник: [batch_normalization.c:36](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/normalization/batch_normalization.c#L36) · [functions.h:924](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L924) · [functions.h:926](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L926)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_batch_normalization_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L926)
+
 
 <a id="method-capi_1ee0eaf67601c714"></a>
 ## `allocate_binary_connect_affine_local_context`
@@ -235,7 +251,7 @@ ml\nnabla\nnabla_c_runtime\allocate_batch_normalization_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -259,6 +275,8 @@ ml\nnabla\nnabla_c_runtime\allocate_binary_connect_affine_local_context(input_f)
 
 Источник: [binary_connect_affine.c:24](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/quantization/binary_connect_affine.c#L24) · [functions.h:3966](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L3966) · [functions.h:3968](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L3968)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_binary_connect_affine_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L3968)
+
 
 <a id="method-capi_e2e3bb43d74776db"></a>
 ## `allocate_binary_connect_convolution_local_context`
@@ -267,7 +285,7 @@ ml\nnabla\nnabla_c_runtime\allocate_binary_connect_affine_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -289,6 +307,8 @@ ml\nnabla\nnabla_c_runtime\allocate_binary_connect_convolution_local_context(inp
 
 Источник: [functions.h:3991](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L3991) · [functions.h:3993](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L3993)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_binary_connect_convolution_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L3993)
+
 
 <a id="method-capi_19fb4dcc0e3a0dda"></a>
 ## `allocate_binary_sigmoid_local_context`
@@ -297,7 +317,7 @@ ml\nnabla\nnabla_c_runtime\allocate_binary_connect_convolution_local_context(inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -325,6 +345,8 @@ ml\nnabla\nnabla_c_runtime\allocate_binary_sigmoid_local_context(input_f)
 
 Источник: [binary_sigmoid.c:35](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/quantization/binary_sigmoid.c#L35) · [functions.h:3922](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L3922) · [functions.h:3934](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L3934)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Сигмоида](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%B3%D0%BC%D0%BE%D0%B8%D0%B4%D0%B0) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_binary_sigmoid_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L3934)
+
 
 <a id="method-capi_c84735183e4303a9"></a>
 ## `allocate_binary_tanh_local_context`
@@ -333,7 +355,7 @@ ml\nnabla\nnabla_c_runtime\allocate_binary_sigmoid_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -357,6 +379,8 @@ ml\nnabla\nnabla_c_runtime\allocate_binary_tanh_local_context(input_f)
 
 Источник: [binary_tanh.c:35](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/quantization/binary_tanh.c#L35) · [functions.h:3941](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L3941) · [functions.h:3947](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L3947)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_binary_tanh_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L3947)
+
 
 <a id="method-capi_9b1aee2d1821ef7f"></a>
 ## `allocate_binary_weight_affine_local_context`
@@ -365,7 +389,7 @@ ml\nnabla\nnabla_c_runtime\allocate_binary_tanh_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -389,6 +413,8 @@ ml\nnabla\nnabla_c_runtime\allocate_binary_weight_affine_local_context(input_f)
 
 Источник: [binary_weight_affine.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/quantization/binary_weight_affine.c#L25) · [functions.h:4013](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L4013) · [functions.h:4015](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L4015)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_binary_weight_affine_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L4015)
+
 
 <a id="method-capi_da2acd6ad9615584"></a>
 ## `allocate_binary_weight_convolution_local_context`
@@ -397,7 +423,7 @@ ml\nnabla\nnabla_c_runtime\allocate_binary_weight_affine_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -419,6 +445,8 @@ ml\nnabla\nnabla_c_runtime\allocate_binary_weight_convolution_local_context(inpu
 
 Источник: [functions.h:4038](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L4038) · [functions.h:4040](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L4040)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_binary_weight_convolution_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L4040)
+
 
 <a id="method-capi_27736f5621e9abb5"></a>
 ## `allocate_celu_local_context`
@@ -427,7 +455,7 @@ ml\nnabla\nnabla_c_runtime\allocate_binary_weight_convolution_local_context(inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -451,6 +479,8 @@ ml\nnabla\nnabla_c_runtime\allocate_celu_local_context(input_f)
 
 Источник: [celu.c:38](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/activation/celu.c#L38) · [functions.h:708](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L708) · [functions.h:709](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L709)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_celu_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L709)
+
 
 <a id="method-capi_93d71af56bc1c8e4"></a>
 ## `allocate_concatenate_local_context`
@@ -459,7 +489,7 @@ ml\nnabla\nnabla_c_runtime\allocate_celu_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -483,6 +513,8 @@ ml\nnabla\nnabla_c_runtime\allocate_concatenate_local_context(input_f)
 
 Источник: [concatenate.c:38](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/array/concatenate.c#L38) · [functions.h:2512](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2512) · [functions.h:2513](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2513)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_concatenate_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2513)
+
 
 <a id="method-capi_c801c84e1c7dd0a9"></a>
 ## `allocate_convolution_local_context`
@@ -491,7 +523,7 @@ ml\nnabla\nnabla_c_runtime\allocate_concatenate_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -513,6 +545,8 @@ ml\nnabla\nnabla_c_runtime\allocate_convolution_local_context(input_f)
 
 Источник: [functions.h:204](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L204) · [functions.h:205](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L205)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_convolution_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L205)
+
 
 <a id="method-capi_776cd883c107ccb1"></a>
 ## `allocate_crelu_local_context`
@@ -521,7 +555,7 @@ ml\nnabla\nnabla_c_runtime\allocate_convolution_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -545,6 +579,8 @@ ml\nnabla\nnabla_c_runtime\allocate_crelu_local_context(input_f)
 
 Источник: [crelu.c:38](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/activation/crelu.c#L38) · [functions.h:688](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L688) · [functions.h:689](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L689)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Rectified linear unit (англ.)](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Функция активации](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%B0%D1%86%D0%B8%D0%B8) · [Репозиторий: nnabla_c_runtime: allocate_crelu_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L689)
+
 
 <a id="method-capi_d3a6651e9f76a17c"></a>
 ## `allocate_deconvolution_local_context`
@@ -553,7 +589,7 @@ ml\nnabla\nnabla_c_runtime\allocate_crelu_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -577,6 +613,8 @@ ml\nnabla\nnabla_c_runtime\allocate_deconvolution_local_context(input_f)
 
 Источник: [deconvolution.c:51](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/neural_network/deconvolution.c#L51) · [functions.h:303](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L303) · [functions.h:304](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L304)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_deconvolution_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L304)
+
 
 <a id="method-capi_b6599fcf28bc6a07"></a>
 ## `allocate_depthwise_convolution_local_context`
@@ -585,7 +623,7 @@ ml\nnabla\nnabla_c_runtime\allocate_deconvolution_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -607,6 +645,8 @@ ml\nnabla\nnabla_c_runtime\allocate_depthwise_convolution_local_context(input_f)
 
 Источник: [functions.h:277](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L277) · [functions.h:279](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L279)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_depthwise_convolution_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L279)
+
 
 <a id="method-capi_dd05833c327893a0"></a>
 ## `allocate_div2_local_context`
@@ -615,7 +655,7 @@ ml\nnabla\nnabla_c_runtime\allocate_depthwise_convolution_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -639,6 +679,8 @@ ml\nnabla\nnabla_c_runtime\allocate_div2_local_context(input_f)
 
 Источник: [div2.c:27](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/arithmetic/div2.c#L27) · [functions.h:1516](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1516) · [functions.h:1517](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1517)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_div2_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1517)
+
 
 <a id="method-capi_aa03fb2f4583d043"></a>
 ## `allocate_dropout_local_context`
@@ -647,7 +689,7 @@ ml\nnabla\nnabla_c_runtime\allocate_div2_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -671,6 +713,8 @@ ml\nnabla\nnabla_c_runtime\allocate_dropout_local_context(input_f)
 
 Источник: [dropout.c:33](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/stochasticity/dropout.c#L33) · [functions.h:3347](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L3347) · [functions.h:3348](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L3348)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_dropout_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L3348)
+
 
 <a id="method-capi_6931f941e795126e"></a>
 ## `allocate_elu_local_context`
@@ -679,7 +723,7 @@ ml\nnabla\nnabla_c_runtime\allocate_dropout_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -701,6 +745,8 @@ ml\nnabla\nnabla_c_runtime\allocate_elu_local_context(input_f)
 
 Источник: [functions.h:649](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L649) · [functions.h:650](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L650)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_elu_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L650)
+
 
 <a id="method-capi_435073533d505420"></a>
 ## `allocate_exp_local_context`
@@ -709,7 +755,7 @@ ml\nnabla\nnabla_c_runtime\allocate_elu_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -733,6 +779,8 @@ ml\nnabla\nnabla_c_runtime\allocate_exp_local_context(input_f)
 
 Источник: [exp.c:37](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/math/exp.c#L37) · [functions.h:2228](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2228) · [functions.h:2234](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2234)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_exp_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2234)
+
 
 <a id="method-capi_36991db850eabe56"></a>
 ## `allocate_flip_local_context`
@@ -741,7 +789,7 @@ ml\nnabla\nnabla_c_runtime\allocate_exp_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -765,6 +813,8 @@ ml\nnabla\nnabla_c_runtime\allocate_flip_local_context(input_f)
 
 Источник: [flip.c:37](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/array/flip.c#L37) · [functions.h:2714](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2714) · [functions.h:2715](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2715)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_flip_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2715)
+
 
 <a id="method-capi_392539d46c2ad35a"></a>
 ## `allocate_identity_local_context`
@@ -773,7 +823,7 @@ ml\nnabla\nnabla_c_runtime\allocate_flip_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -797,6 +847,8 @@ ml\nnabla\nnabla_c_runtime\allocate_identity_local_context(input_f)
 
 Источник: [identity.c:34](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/math/identity.c#L34) · [functions.h:2254](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2254) · [functions.h:2260](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2260)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_identity_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2260)
+
 
 <a id="method-capi_9c57e20451a117c5"></a>
 ## `allocate_leaky_relu_local_context`
@@ -805,7 +857,7 @@ ml\nnabla\nnabla_c_runtime\allocate_identity_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -829,6 +881,8 @@ ml\nnabla\nnabla_c_runtime\allocate_leaky_relu_local_context(input_f)
 
 Источник: [leakyrelu.c:27](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/activation/leakyrelu.c#L27) · [functions.h:592](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L592) · [functions.h:593](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L593)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Rectified linear unit (англ.)](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Функция активации](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%B0%D1%86%D0%B8%D0%B8) · [Репозиторий: nnabla_c_runtime: allocate_leaky_relu_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L593)
+
 
 <a id="method-capi_fc0494b0ecfa5eb2"></a>
 ## `allocate_log_local_context`
@@ -837,7 +891,7 @@ ml\nnabla\nnabla_c_runtime\allocate_leaky_relu_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -861,6 +915,8 @@ ml\nnabla\nnabla_c_runtime\allocate_log_local_context(input_f)
 
 Источник: [log.c:36](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/math/log.c#L36) · [functions.h:2241](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2241) · [functions.h:2247](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2247)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_log_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2247)
+
 
 <a id="method-capi_acefa5d7f14cdfc5"></a>
 ## `allocate_matrix_diag_local_context`
@@ -869,7 +925,7 @@ ml\nnabla\nnabla_c_runtime\allocate_log_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -893,6 +949,8 @@ ml\nnabla\nnabla_c_runtime\allocate_matrix_diag_local_context(input_f)
 
 Источник: [matrix_diag.c:35](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/array/matrix_diag.c#L35) · [functions.h:2811](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2811) · [functions.h:2817](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2817)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_matrix_diag_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2817)
+
 
 <a id="method-capi_52265642c0302fbe"></a>
 ## `allocate_matrix_diag_part_local_context`
@@ -901,7 +959,7 @@ ml\nnabla\nnabla_c_runtime\allocate_matrix_diag_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -925,6 +983,8 @@ ml\nnabla\nnabla_c_runtime\allocate_matrix_diag_part_local_context(input_f)
 
 Источник: [matrix_diag_part.c:35](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/array/matrix_diag_part.c#L35) · [functions.h:2824](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2824) · [functions.h:2830](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2830)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_matrix_diag_part_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2830)
+
 
 <a id="method-capi_6219b501b40f60ee"></a>
 ## `allocate_max_pooling_local_context`
@@ -933,7 +993,7 @@ ml\nnabla\nnabla_c_runtime\allocate_matrix_diag_part_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -955,6 +1015,8 @@ ml\nnabla\nnabla_c_runtime\allocate_max_pooling_local_context(input_f)
 
 Источник: [functions.h:392](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L392) · [functions.h:393](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L393)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Pooling layer (англ.)](https://en.wikipedia.org/wiki/Pooling_layer) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_max_pooling_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L393)
+
 
 <a id="method-capi_8b02b6363d60098f"></a>
 ## `allocate_maximum2_local_context`
@@ -963,7 +1025,7 @@ ml\nnabla\nnabla_c_runtime\allocate_max_pooling_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -987,6 +1049,8 @@ ml\nnabla\nnabla_c_runtime\allocate_maximum2_local_context(input_f)
 
 Источник: [maximum2.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/logical/maximum2.c#L25) · [functions.h:1698](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1698) · [functions.h:1704](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1704)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_maximum2_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1704)
+
 
 <a id="method-capi_5518bb03eb4b9013"></a>
 ## `allocate_maximum_scalar_local_context`
@@ -995,7 +1059,7 @@ ml\nnabla\nnabla_c_runtime\allocate_maximum2_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -1019,6 +1083,8 @@ ml\nnabla\nnabla_c_runtime\allocate_maximum_scalar_local_context(input_f)
 
 Источник: [maximum_scalar.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/logical/maximum_scalar.c#L25) · [functions.h:1741](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1741) · [functions.h:1742](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1742)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_maximum_scalar_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1742)
+
 
 <a id="method-capi_83381025bcfbee43"></a>
 ## `allocate_mean_subtraction_local_context`
@@ -1027,7 +1093,7 @@ ml\nnabla\nnabla_c_runtime\allocate_maximum_scalar_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -1051,6 +1117,8 @@ ml\nnabla\nnabla_c_runtime\allocate_mean_subtraction_local_context(input_f)
 
 Источник: [mean_subtraction.c:27](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/normalization/mean_subtraction.c#L27) · [functions.h:1157](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1157) · [functions.h:1158](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1158)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_mean_subtraction_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1158)
+
 
 <a id="method-capi_09ed25762606e064"></a>
 ## `allocate_minimum2_local_context`
@@ -1059,7 +1127,7 @@ ml\nnabla\nnabla_c_runtime\allocate_mean_subtraction_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -1083,6 +1151,8 @@ ml\nnabla\nnabla_c_runtime\allocate_minimum2_local_context(input_f)
 
 Источник: [minimum2.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/logical/minimum2.c#L25) · [functions.h:1685](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1685) · [functions.h:1691](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1691)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_minimum2_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1691)
+
 
 <a id="method-capi_d6f7942b84dfb584"></a>
 ## `allocate_minimum_scalar_local_context`
@@ -1091,7 +1161,7 @@ ml\nnabla\nnabla_c_runtime\allocate_minimum2_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -1115,6 +1185,8 @@ ml\nnabla\nnabla_c_runtime\allocate_minimum_scalar_local_context(input_f)
 
 Источник: [minimum_scalar.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/logical/minimum_scalar.c#L25) · [functions.h:1722](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1722) · [functions.h:1723](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1723)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_minimum_scalar_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1723)
+
 
 <a id="method-capi_a07566dda4c12aa2"></a>
 ## `allocate_mul2_local_context`
@@ -1123,7 +1195,7 @@ ml\nnabla\nnabla_c_runtime\allocate_minimum_scalar_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -1147,6 +1219,8 @@ ml\nnabla\nnabla_c_runtime\allocate_mul2_local_context(input_f)
 
 Источник: [mul2.c:28](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/arithmetic/mul2.c#L28) · [functions.h:1484](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1484) · [functions.h:1485](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1485)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_mul2_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1485)
+
 
 <a id="method-capi_123240844b994c0c"></a>
 ## `allocate_mul_scalar_local_context`
@@ -1155,7 +1229,7 @@ ml\nnabla\nnabla_c_runtime\allocate_mul2_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -1179,6 +1253,8 @@ ml\nnabla\nnabla_c_runtime\allocate_mul_scalar_local_context(input_f)
 
 Источник: [mul_scalar.c:27](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/arithmetic/mul_scalar.c#L27) · [functions.h:1575](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1575) · [functions.h:1576](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1576)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_mul_scalar_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1576)
+
 
 <a id="method-capi_5494789656642022"></a>
 ## `allocate_pad_local_context`
@@ -1187,7 +1263,7 @@ ml\nnabla\nnabla_c_runtime\allocate_mul_scalar_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -1211,6 +1287,8 @@ ml\nnabla\nnabla_c_runtime\allocate_pad_local_context(input_f)
 
 Источник: [pad.c:39](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/array/pad.c#L39) · [functions.h:2600](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2600) · [functions.h:2601](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2601)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_pad_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2601)
+
 
 <a id="method-capi_1023a08d5cc1ee44"></a>
 ## `allocate_pow2_local_context`
@@ -1219,7 +1297,7 @@ ml\nnabla\nnabla_c_runtime\allocate_pad_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -1243,6 +1321,8 @@ ml\nnabla\nnabla_c_runtime\allocate_pow2_local_context(input_f)
 
 Источник: [pow2.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/arithmetic/pow2.c#L25) · [functions.h:1535](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1535) · [functions.h:1536](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1536)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_pow2_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1536)
+
 
 <a id="method-capi_3198bc7f2fe9668a"></a>
 ## `allocate_pow_scalar_local_context`
@@ -1251,7 +1331,7 @@ ml\nnabla\nnabla_c_runtime\allocate_pow2_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -1275,6 +1355,8 @@ ml\nnabla\nnabla_c_runtime\allocate_pow_scalar_local_context(input_f)
 
 Источник: [pow_scalar.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/arithmetic/pow_scalar.c#L25) · [functions.h:1595](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1595) · [functions.h:1596](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1596)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_pow_scalar_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1596)
+
 
 <a id="method-capi_ffb17441094d1876"></a>
 ## `allocate_prelu_local_context`
@@ -1283,7 +1365,7 @@ ml\nnabla\nnabla_c_runtime\allocate_pow_scalar_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -1307,6 +1389,8 @@ ml\nnabla\nnabla_c_runtime\allocate_prelu_local_context(input_f)
 
 Источник: [prelu.c:38](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/activation/prelu.c#L38) · [functions.h:727](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L727) · [functions.h:728](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L728)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Rectified linear unit (англ.)](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Функция активации](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%B0%D1%86%D0%B8%D0%B8) · [Репозиторий: nnabla_c_runtime: allocate_prelu_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L728)
+
 
 <a id="method-capi_d98103235d3fe925"></a>
 ## `allocate_r_div_scalar_local_context`
@@ -1315,7 +1399,7 @@ ml\nnabla\nnabla_c_runtime\allocate_prelu_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -1339,6 +1423,8 @@ ml\nnabla\nnabla_c_runtime\allocate_r_div_scalar_local_context(input_f)
 
 Источник: [r_div_scalar.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/arithmetic/r_div_scalar.c#L25) · [functions.h:1633](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1633) · [functions.h:1634](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1634)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_r_div_scalar_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1634)
+
 
 <a id="method-capi_00f287e4c6a37d88"></a>
 ## `allocate_r_pow_scalar_local_context`
@@ -1347,7 +1433,7 @@ ml\nnabla\nnabla_c_runtime\allocate_r_div_scalar_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -1371,6 +1457,8 @@ ml\nnabla\nnabla_c_runtime\allocate_r_pow_scalar_local_context(input_f)
 
 Источник: [r_pow_scalar.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/arithmetic/r_pow_scalar.c#L25) · [functions.h:1652](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1652) · [functions.h:1653](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1653)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_r_pow_scalar_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1653)
+
 
 <a id="method-capi_f6199dd4e96cd374"></a>
 ## `allocate_r_sub_scalar_local_context`
@@ -1379,7 +1467,7 @@ ml\nnabla\nnabla_c_runtime\allocate_r_pow_scalar_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -1403,6 +1491,8 @@ ml\nnabla\nnabla_c_runtime\allocate_r_sub_scalar_local_context(input_f)
 
 Источник: [r_sub_scalar.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/arithmetic/r_sub_scalar.c#L25) · [functions.h:1614](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1614) · [functions.h:1615](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1615)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_r_sub_scalar_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1615)
+
 
 <a id="method-capi_59c8d73901f148d4"></a>
 ## `allocate_relu_local_context`
@@ -1411,7 +1501,7 @@ ml\nnabla\nnabla_c_runtime\allocate_r_sub_scalar_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -1435,6 +1525,8 @@ ml\nnabla\nnabla_c_runtime\allocate_relu_local_context(input_f)
 
 Источник: [relu.c:40](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/activation/relu.c#L40) · [functions.h:572](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L572) · [functions.h:573](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L573)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Rectified linear unit (англ.)](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Функция активации](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%B0%D1%86%D0%B8%D0%B8) · [Репозиторий: nnabla_c_runtime: allocate_relu_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L573)
+
 
 <a id="method-capi_7a936bd22f3e9ffe"></a>
 ## `allocate_reshape_local_context`
@@ -1443,7 +1535,7 @@ ml\nnabla\nnabla_c_runtime\allocate_relu_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -1467,6 +1559,8 @@ ml\nnabla\nnabla_c_runtime\allocate_reshape_local_context(input_f)
 
 Источник: [reshape.c:37](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/array/reshape.c#L37) · [functions.h:2783](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2783) · [functions.h:2784](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2784)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_reshape_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2784)
+
 
 <a id="method-capi_d0aaf1cdda55847f"></a>
 ## `allocate_round_local_context`
@@ -1475,7 +1569,7 @@ ml\nnabla\nnabla_c_runtime\allocate_reshape_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -1499,6 +1593,8 @@ ml\nnabla\nnabla_c_runtime\allocate_round_local_context(input_f)
 
 Источник: [round.c:36](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/math/round.c#L36) · [functions.h:2287](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2287) · [functions.h:2293](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2293)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_round_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2293)
+
 
 <a id="method-capi_cf88b6116eb48b2e"></a>
 ## `allocate_selu_local_context`
@@ -1507,7 +1603,7 @@ ml\nnabla\nnabla_c_runtime\allocate_round_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -1529,6 +1625,8 @@ ml\nnabla\nnabla_c_runtime\allocate_selu_local_context(input_f)
 
 Источник: [functions.h:669](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L669) · [functions.h:670](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L670)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_selu_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L670)
+
 
 <a id="method-capi_65b0fe3483d46ad5"></a>
 ## `allocate_shift_local_context`
@@ -1537,7 +1635,7 @@ ml\nnabla\nnabla_c_runtime\allocate_selu_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -1561,6 +1659,8 @@ ml\nnabla\nnabla_c_runtime\allocate_shift_local_context(input_f)
 
 Источник: [shift.c:44](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/array/shift.c#L44) · [functions.h:2741](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2741) · [functions.h:2742](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2742)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_shift_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2742)
+
 
 <a id="method-capi_c73ba4d6c315c569"></a>
 ## `allocate_sigmoid_local_context`
@@ -1569,7 +1669,7 @@ ml\nnabla\nnabla_c_runtime\allocate_shift_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -1597,6 +1697,8 @@ ml\nnabla\nnabla_c_runtime\allocate_sigmoid_local_context(input_f)
 
 Источник: [sigmoid.c:37](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/activation/sigmoid.c#L37) · [functions.h:515](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L515) · [functions.h:528](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L528)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Сигмоида](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%B3%D0%BC%D0%BE%D0%B8%D0%B4%D0%B0) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_sigmoid_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L528)
+
 
 <a id="method-capi_b54a518fb8afdbd1"></a>
 ## `allocate_sign_local_context`
@@ -1605,7 +1707,7 @@ ml\nnabla\nnabla_c_runtime\allocate_sigmoid_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -1629,6 +1731,8 @@ ml\nnabla\nnabla_c_runtime\allocate_sign_local_context(input_f)
 
 Источник: [sign.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/logical/sign.c#L25) · [functions.h:1677](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1677) · [functions.h:1678](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1678)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_sign_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1678)
+
 
 <a id="method-capi_6ed5d0d6d85158e6"></a>
 ## `allocate_slice_local_context`
@@ -1637,7 +1741,7 @@ ml\nnabla\nnabla_c_runtime\allocate_sign_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -1661,6 +1765,8 @@ ml\nnabla\nnabla_c_runtime\allocate_slice_local_context(input_f)
 
 Источник: [slice.c:38](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/array/slice.c#L38) · [functions.h:2571](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2571) · [functions.h:2572](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2572)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_slice_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2572)
+
 
 <a id="method-capi_dd58b140fae6efa8"></a>
 ## `allocate_softmax_local_context`
@@ -1669,7 +1775,7 @@ ml\nnabla\nnabla_c_runtime\allocate_slice_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -1691,6 +1797,8 @@ ml\nnabla\nnabla_c_runtime\allocate_softmax_local_context(input_f)
 
 Источник: [functions.h:611](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L611) · [functions.h:612](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L612)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Многопеременная логистическая функция](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%BF%D0%B5%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F_%D0%BB%D0%BE%D0%B3%D0%B8%D1%81%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_softmax_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L612)
+
 
 <a id="method-capi_8d512ac152f0adff"></a>
 ## `allocate_split_local_context`
@@ -1699,7 +1807,7 @@ ml\nnabla\nnabla_c_runtime\allocate_softmax_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -1723,6 +1831,8 @@ ml\nnabla\nnabla_c_runtime\allocate_split_local_context(input_f)
 
 Источник: [split.c:39](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/array/split.c#L39) · [functions.h:2531](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2531) · [functions.h:2532](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2532)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_split_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2532)
+
 
 <a id="method-capi_161513a1a42f5ec1"></a>
 ## `allocate_stack_local_context`
@@ -1731,7 +1841,7 @@ ml\nnabla\nnabla_c_runtime\allocate_split_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -1755,6 +1865,8 @@ ml\nnabla\nnabla_c_runtime\allocate_stack_local_context(input_f)
 
 Источник: [stack.c:38](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/array/stack.c#L38) · [functions.h:2550](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2550) · [functions.h:2551](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2551)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_stack_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2551)
+
 
 <a id="method-capi_99b20dbb724da28a"></a>
 ## `allocate_sub2_local_context`
@@ -1763,7 +1875,7 @@ ml\nnabla\nnabla_c_runtime\allocate_stack_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -1787,6 +1899,8 @@ ml\nnabla\nnabla_c_runtime\allocate_sub2_local_context(input_f)
 
 Источник: [sub2.c:28](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/arithmetic/sub2.c#L28) · [functions.h:1465](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1465) · [functions.h:1466](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1466)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_sub2_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1466)
+
 
 <a id="method-capi_bafb130cca2e6e0b"></a>
 ## `allocate_sum_local_context`
@@ -1795,7 +1909,7 @@ ml\nnabla\nnabla_c_runtime\allocate_sub2_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -1819,6 +1933,8 @@ ml\nnabla\nnabla_c_runtime\allocate_sum_local_context(input_f)
 
 Источник: [sum.c:36](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/reduction/sum.c#L36) · [functions.h:1216](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1216) · [functions.h:1217](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1217)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_sum_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1217)
+
 
 <a id="method-capi_70a43997e00a24a6"></a>
 ## `allocate_sum_pooling_local_context`
@@ -1827,7 +1943,7 @@ ml\nnabla\nnabla_c_runtime\allocate_sum_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -1849,6 +1965,8 @@ ml\nnabla\nnabla_c_runtime\allocate_sum_pooling_local_context(input_f)
 
 Источник: [functions.h:453](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L453) · [functions.h:454](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L454)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Pooling layer (англ.)](https://en.wikipedia.org/wiki/Pooling_layer) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_sum_pooling_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L454)
+
 
 <a id="method-capi_aaae92efb48a9079"></a>
 ## `allocate_swish_local_context`
@@ -1857,7 +1975,7 @@ ml\nnabla\nnabla_c_runtime\allocate_sum_pooling_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -1881,6 +1999,8 @@ ml\nnabla\nnabla_c_runtime\allocate_swish_local_context(input_f)
 
 Источник: [swish.c:37](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/activation/swish.c#L37) · [functions.h:535](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L535) · [functions.h:541](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L541)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_swish_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L541)
+
 
 <a id="method-capi_43c5d4ac7645850c"></a>
 ## `allocate_tanh_local_context`
@@ -1889,7 +2009,7 @@ ml\nnabla\nnabla_c_runtime\allocate_swish_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -1913,6 +2033,8 @@ ml\nnabla\nnabla_c_runtime\allocate_tanh_local_context(input_f)
 
 Источник: [tanh.c:37](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/activation/tanh.c#L37) · [functions.h:548](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L548) · [functions.h:554](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L554)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_tanh_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L554)
+
 
 <a id="method-capi_840f13c0dc093370"></a>
 ## `allocate_transpose_local_context`
@@ -1921,7 +2043,7 @@ ml\nnabla\nnabla_c_runtime\allocate_tanh_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -1945,6 +2067,8 @@ ml\nnabla\nnabla_c_runtime\allocate_transpose_local_context(input_f)
 
 Источник: [transpose.c:40](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/array/transpose.c#L40) · [functions.h:2619](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2619) · [functions.h:2620](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2620)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_transpose_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2620)
+
 
 <a id="method-capi_1fd3b66a0b72e0d0"></a>
 ## `allocate_unpooling_local_context`
@@ -1953,7 +2077,7 @@ ml\nnabla\nnabla_c_runtime\allocate_transpose_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -1975,6 +2099,8 @@ ml\nnabla\nnabla_c_runtime\allocate_unpooling_local_context(input_f)
 
 Источник: [functions.h:473](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L473) · [functions.h:474](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L474)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Pooling layer (англ.)](https://en.wikipedia.org/wiki/Pooling_layer) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: allocate_unpooling_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L474)
+
 
 <a id="method-capi_7086e769364ea4bd"></a>
 ## `exec_abs`
@@ -1983,7 +2109,7 @@ ml\nnabla\nnabla_c_runtime\allocate_unpooling_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -2005,6 +2131,8 @@ ml\nnabla\nnabla_c_runtime\exec_abs(input_f)
 
 Источник: [functions.h:2226](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2226) · [functions.h:2227](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2227)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_abs](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2227)
+
 
 <a id="method-capi_282e273706882684"></a>
 ## `exec_add2`
@@ -2013,7 +2141,7 @@ ml\nnabla\nnabla_c_runtime\exec_abs(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -2035,6 +2163,8 @@ ml\nnabla\nnabla_c_runtime\exec_add2(input_f)
 
 Источник: [functions.h:1420](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1420) · [functions.h:1421](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1421)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_add2](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1421)
+
 
 <a id="method-capi_1def07b87fadd859"></a>
 ## `exec_add_scalar`
@@ -2043,7 +2173,7 @@ ml\nnabla\nnabla_c_runtime\exec_add2(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -2065,6 +2195,8 @@ ml\nnabla\nnabla_c_runtime\exec_add_scalar(input_f)
 
 Источник: [functions.h:1561](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1561) · [functions.h:1562](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1562)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_add_scalar](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1562)
+
 
 <a id="method-capi_0a5ae4b46a0a9063"></a>
 ## `exec_affine`
@@ -2073,7 +2205,7 @@ ml\nnabla\nnabla_c_runtime\exec_add_scalar(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -2095,6 +2227,8 @@ ml\nnabla\nnabla_c_runtime\exec_affine(input_f)
 
 Источник: [functions.h:112](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L112) · [functions.h:113](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L113)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_affine](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L113)
+
 
 <a id="method-capi_1c74c741a4cf3ecb"></a>
 ## `exec_average_pooling`
@@ -2103,7 +2237,7 @@ ml\nnabla\nnabla_c_runtime\exec_affine(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -2125,6 +2259,8 @@ ml\nnabla\nnabla_c_runtime\exec_average_pooling(input_f)
 
 Источник: [functions.h:422](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L422) · [functions.h:423](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L423)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Pooling layer (англ.)](https://en.wikipedia.org/wiki/Pooling_layer) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_average_pooling](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L423)
+
 
 <a id="method-capi_1af3c3f7fbccb42f"></a>
 ## `exec_batch_matmul`
@@ -2133,7 +2269,7 @@ ml\nnabla\nnabla_c_runtime\exec_average_pooling(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -2155,6 +2291,8 @@ ml\nnabla\nnabla_c_runtime\exec_batch_matmul(input_f)
 
 Источник: [functions.h:2285](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2285) · [functions.h:2286](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2286)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_batch_matmul](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2286)
+
 
 <a id="method-capi_1c38ae42c07e6d5a"></a>
 ## `exec_batch_normalization`
@@ -2163,7 +2301,7 @@ ml\nnabla\nnabla_c_runtime\exec_batch_matmul(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -2185,6 +2323,8 @@ ml\nnabla\nnabla_c_runtime\exec_batch_normalization(input_f)
 
 Источник: [functions.h:931](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L931) · [functions.h:932](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L932)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_batch_normalization](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L932)
+
 
 <a id="method-capi_c7ea6674a7229b3b"></a>
 ## `exec_binary_connect_affine`
@@ -2193,7 +2333,7 @@ ml\nnabla\nnabla_c_runtime\exec_batch_normalization(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -2215,6 +2355,8 @@ ml\nnabla\nnabla_c_runtime\exec_binary_connect_affine(input_f)
 
 Источник: [functions.h:3973](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L3973) · [functions.h:3974](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L3974)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_binary_connect_affine](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L3974)
+
 
 <a id="method-capi_db6daca4fa240ad8"></a>
 ## `exec_binary_connect_convolution`
@@ -2223,7 +2365,7 @@ ml\nnabla\nnabla_c_runtime\exec_binary_connect_affine(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -2245,6 +2387,8 @@ ml\nnabla\nnabla_c_runtime\exec_binary_connect_convolution(input_f)
 
 Источник: [functions.h:3999](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L3999) · [functions.h:4000](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L4000)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_binary_connect_convolution](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L4000)
+
 
 <a id="method-capi_c87603918a2192b3"></a>
 ## `exec_binary_sigmoid`
@@ -2253,7 +2397,7 @@ ml\nnabla\nnabla_c_runtime\exec_binary_connect_convolution(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -2275,6 +2419,8 @@ ml\nnabla\nnabla_c_runtime\exec_binary_sigmoid(input_f)
 
 Источник: [functions.h:3939](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L3939) · [functions.h:3940](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L3940)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Сигмоида](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%B3%D0%BC%D0%BE%D0%B8%D0%B4%D0%B0) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_binary_sigmoid](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L3940)
+
 
 <a id="method-capi_80ac6c33a35b36e1"></a>
 ## `exec_binary_tanh`
@@ -2283,7 +2429,7 @@ ml\nnabla\nnabla_c_runtime\exec_binary_sigmoid(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -2305,6 +2451,8 @@ ml\nnabla\nnabla_c_runtime\exec_binary_tanh(input_f)
 
 Источник: [functions.h:3952](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L3952) · [functions.h:3953](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L3953)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_binary_tanh](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L3953)
+
 
 <a id="method-capi_e7e3a6fbbb715b27"></a>
 ## `exec_binary_weight_affine`
@@ -2313,7 +2461,7 @@ ml\nnabla\nnabla_c_runtime\exec_binary_tanh(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -2335,6 +2483,8 @@ ml\nnabla\nnabla_c_runtime\exec_binary_weight_affine(input_f)
 
 Источник: [functions.h:4020](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L4020) · [functions.h:4021](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L4021)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_binary_weight_affine](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L4021)
+
 
 <a id="method-capi_e9f270b5743180a7"></a>
 ## `exec_binary_weight_convolution`
@@ -2343,7 +2493,7 @@ ml\nnabla\nnabla_c_runtime\exec_binary_weight_affine(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -2365,6 +2515,8 @@ ml\nnabla\nnabla_c_runtime\exec_binary_weight_convolution(input_f)
 
 Источник: [functions.h:4046](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L4046) · [functions.h:4047](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L4047)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_binary_weight_convolution](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L4047)
+
 
 <a id="method-capi_b3f07a8d2e83b1a3"></a>
 ## `exec_celu`
@@ -2373,7 +2525,7 @@ ml\nnabla\nnabla_c_runtime\exec_binary_weight_convolution(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -2397,6 +2549,8 @@ ml\nnabla\nnabla_c_runtime\exec_celu(input_f)
 
 Источник: [celu.c:88](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/activation/celu.c#L88) · [functions.h:714](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L714) · [functions.h:715](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L715)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_celu](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L715)
+
 
 <a id="method-capi_7cc570286eb08c33"></a>
 ## `exec_concatenate`
@@ -2405,7 +2559,7 @@ ml\nnabla\nnabla_c_runtime\exec_celu(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -2427,6 +2581,8 @@ ml\nnabla\nnabla_c_runtime\exec_concatenate(input_f)
 
 Источник: [functions.h:2518](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2518) · [functions.h:2519](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2519)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_concatenate](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2519)
+
 
 <a id="method-capi_02ccca4aec0d4641"></a>
 ## `exec_convolution`
@@ -2435,7 +2591,7 @@ ml\nnabla\nnabla_c_runtime\exec_concatenate(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -2457,6 +2613,8 @@ ml\nnabla\nnabla_c_runtime\exec_convolution(input_f)
 
 Источник: [functions.h:210](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L210) · [functions.h:211](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L211)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_convolution](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L211)
+
 
 <a id="method-capi_aeb08e320766394f"></a>
 ## `exec_crelu`
@@ -2465,7 +2623,7 @@ ml\nnabla\nnabla_c_runtime\exec_convolution(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -2489,6 +2647,8 @@ ml\nnabla\nnabla_c_runtime\exec_crelu(input_f)
 
 Источник: [crelu.c:89](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/activation/crelu.c#L89) · [functions.h:694](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L694) · [functions.h:695](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L695)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Rectified linear unit (англ.)](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Функция активации](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%B0%D1%86%D0%B8%D0%B8) · [Репозиторий: nnabla_c_runtime: exec_crelu](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L695)
+
 
 <a id="method-capi_22428a19631acee5"></a>
 ## `exec_deconvolution`
@@ -2497,7 +2657,7 @@ ml\nnabla\nnabla_c_runtime\exec_crelu(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -2519,6 +2679,8 @@ ml\nnabla\nnabla_c_runtime\exec_deconvolution(input_f)
 
 Источник: [functions.h:309](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L309) · [functions.h:310](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L310)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_deconvolution](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L310)
+
 
 <a id="method-capi_f4615defc46f9b8a"></a>
 ## `exec_depthwise_convolution`
@@ -2527,7 +2689,7 @@ ml\nnabla\nnabla_c_runtime\exec_deconvolution(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -2549,6 +2711,8 @@ ml\nnabla\nnabla_c_runtime\exec_depthwise_convolution(input_f)
 
 Источник: [functions.h:284](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L284) · [functions.h:285](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L285)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_depthwise_convolution](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L285)
+
 
 <a id="method-capi_449b35d5af6a5bfa"></a>
 ## `exec_div2`
@@ -2557,7 +2721,7 @@ ml\nnabla\nnabla_c_runtime\exec_depthwise_convolution(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -2579,6 +2743,8 @@ ml\nnabla\nnabla_c_runtime\exec_div2(input_f)
 
 Источник: [functions.h:1522](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1522) · [functions.h:1523](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1523)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_div2](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1523)
+
 
 <a id="method-capi_f861907d1a7d3a43"></a>
 ## `exec_dropout`
@@ -2587,7 +2753,7 @@ ml\nnabla\nnabla_c_runtime\exec_div2(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -2609,6 +2775,8 @@ ml\nnabla\nnabla_c_runtime\exec_dropout(input_f)
 
 Источник: [functions.h:3353](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L3353) · [functions.h:3354](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L3354)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_dropout](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L3354)
+
 
 <a id="method-capi_553420b88ae17257"></a>
 ## `exec_elu`
@@ -2617,7 +2785,7 @@ ml\nnabla\nnabla_c_runtime\exec_dropout(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -2639,6 +2807,8 @@ ml\nnabla\nnabla_c_runtime\exec_elu(input_f)
 
 Источник: [functions.h:655](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L655) · [functions.h:656](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L656)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_elu](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L656)
+
 
 <a id="method-capi_ced020ad915caba8"></a>
 ## `exec_exp`
@@ -2647,7 +2817,7 @@ ml\nnabla\nnabla_c_runtime\exec_elu(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -2669,6 +2839,8 @@ ml\nnabla\nnabla_c_runtime\exec_exp(input_f)
 
 Источник: [functions.h:2239](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2239) · [functions.h:2240](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2240)
 
+**По теме:** [DevDocs: exp (связанная операция C)](https://devdocs.io/c/numeric/math/exp) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_exp](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2240)
+
 
 <a id="method-capi_aef941bbf596908e"></a>
 ## `exec_flip`
@@ -2677,7 +2849,7 @@ ml\nnabla\nnabla_c_runtime\exec_exp(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -2699,6 +2871,8 @@ ml\nnabla\nnabla_c_runtime\exec_flip(input_f)
 
 Источник: [functions.h:2720](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2720) · [functions.h:2721](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2721)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_flip](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2721)
+
 
 <a id="method-capi_3028934063a2c1c5"></a>
 ## `exec_identity`
@@ -2707,7 +2881,7 @@ ml\nnabla\nnabla_c_runtime\exec_flip(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -2729,6 +2903,8 @@ ml\nnabla\nnabla_c_runtime\exec_identity(input_f)
 
 Источник: [functions.h:2265](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2265) · [functions.h:2266](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2266)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_identity](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2266)
+
 
 <a id="method-capi_1f267960f1fa1ea8"></a>
 ## `exec_leaky_relu`
@@ -2737,7 +2913,7 @@ ml\nnabla\nnabla_c_runtime\exec_identity(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -2759,6 +2935,8 @@ ml\nnabla\nnabla_c_runtime\exec_leaky_relu(input_f)
 
 Источник: [functions.h:598](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L598) · [functions.h:599](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L599)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Rectified linear unit (англ.)](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Функция активации](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%B0%D1%86%D0%B8%D0%B8) · [Репозиторий: nnabla_c_runtime: exec_leaky_relu](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L599)
+
 
 <a id="method-capi_23fbc208d4c2274d"></a>
 ## `exec_log`
@@ -2767,7 +2945,7 @@ ml\nnabla\nnabla_c_runtime\exec_leaky_relu(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -2789,6 +2967,8 @@ ml\nnabla\nnabla_c_runtime\exec_log(input_f)
 
 Источник: [functions.h:2252](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2252) · [functions.h:2253](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2253)
 
+**По теме:** [DevDocs: log (связанная операция C)](https://devdocs.io/c/numeric/math/log) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_log](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2253)
+
 
 <a id="method-capi_5e1738fc705217f3"></a>
 ## `exec_matrix_diag`
@@ -2797,7 +2977,7 @@ ml\nnabla\nnabla_c_runtime\exec_log(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -2819,6 +2999,8 @@ ml\nnabla\nnabla_c_runtime\exec_matrix_diag(input_f)
 
 Источник: [functions.h:2822](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2822) · [functions.h:2823](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2823)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_matrix_diag](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2823)
+
 
 <a id="method-capi_426f22462c2d059c"></a>
 ## `exec_matrix_diag_part`
@@ -2827,7 +3009,7 @@ ml\nnabla\nnabla_c_runtime\exec_matrix_diag(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -2849,6 +3031,8 @@ ml\nnabla\nnabla_c_runtime\exec_matrix_diag_part(input_f)
 
 Источник: [functions.h:2835](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2835) · [functions.h:2836](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2836)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_matrix_diag_part](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2836)
+
 
 <a id="method-capi_b530a8ad3d9cbf62"></a>
 ## `exec_max_pooling`
@@ -2857,7 +3041,7 @@ ml\nnabla\nnabla_c_runtime\exec_matrix_diag_part(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -2879,6 +3063,8 @@ ml\nnabla\nnabla_c_runtime\exec_max_pooling(input_f)
 
 Источник: [functions.h:398](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L398) · [functions.h:399](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L399)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Pooling layer (англ.)](https://en.wikipedia.org/wiki/Pooling_layer) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_max_pooling](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L399)
+
 
 <a id="method-capi_83ed4eaf01ca6c88"></a>
 ## `exec_maximum2`
@@ -2887,7 +3073,7 @@ ml\nnabla\nnabla_c_runtime\exec_max_pooling(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -2909,6 +3095,8 @@ ml\nnabla\nnabla_c_runtime\exec_maximum2(input_f)
 
 Источник: [functions.h:1709](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1709) · [functions.h:1710](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1710)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_maximum2](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1710)
+
 
 <a id="method-capi_734d8e4cf305d6a9"></a>
 ## `exec_maximum_scalar`
@@ -2917,7 +3105,7 @@ ml\nnabla\nnabla_c_runtime\exec_maximum2(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -2939,6 +3127,8 @@ ml\nnabla\nnabla_c_runtime\exec_maximum_scalar(input_f)
 
 Источник: [functions.h:1747](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1747) · [functions.h:1748](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1748)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_maximum_scalar](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1748)
+
 
 <a id="method-capi_b63a70e5b2148838"></a>
 ## `exec_mean_subtraction`
@@ -2947,7 +3137,7 @@ ml\nnabla\nnabla_c_runtime\exec_maximum_scalar(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -2971,6 +3161,8 @@ ml\nnabla\nnabla_c_runtime\exec_mean_subtraction(input_f)
 
 Источник: [mean_subtraction.c:58](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/normalization/mean_subtraction.c#L58) · [functions.h:1163](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1163) · [functions.h:1164](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1164)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_mean_subtraction](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1164)
+
 
 <a id="method-capi_9bd220bceeb570ba"></a>
 ## `exec_minimum2`
@@ -2979,7 +3171,7 @@ ml\nnabla\nnabla_c_runtime\exec_mean_subtraction(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -3001,6 +3193,8 @@ ml\nnabla\nnabla_c_runtime\exec_minimum2(input_f)
 
 Источник: [functions.h:1696](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1696) · [functions.h:1697](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1697)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_minimum2](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1697)
+
 
 <a id="method-capi_eb5e6aa8b44ec3c5"></a>
 ## `exec_minimum_scalar`
@@ -3009,7 +3203,7 @@ ml\nnabla\nnabla_c_runtime\exec_minimum2(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -3031,6 +3225,8 @@ ml\nnabla\nnabla_c_runtime\exec_minimum_scalar(input_f)
 
 Источник: [functions.h:1728](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1728) · [functions.h:1729](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1729)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_minimum_scalar](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1729)
+
 
 <a id="method-capi_1d897cd503289f85"></a>
 ## `exec_mul2`
@@ -3039,7 +3235,7 @@ ml\nnabla\nnabla_c_runtime\exec_minimum_scalar(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -3061,6 +3257,8 @@ ml\nnabla\nnabla_c_runtime\exec_mul2(input_f)
 
 Источник: [functions.h:1490](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1490) · [functions.h:1491](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1491)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_mul2](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1491)
+
 
 <a id="method-capi_bdc2e9efd03a3ebf"></a>
 ## `exec_mul_scalar`
@@ -3069,7 +3267,7 @@ ml\nnabla\nnabla_c_runtime\exec_mul2(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -3091,6 +3289,8 @@ ml\nnabla\nnabla_c_runtime\exec_mul_scalar(input_f)
 
 Источник: [functions.h:1581](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1581) · [functions.h:1582](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1582)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_mul_scalar](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1582)
+
 
 <a id="method-capi_4d1bf3072e26bec3"></a>
 ## `exec_pad`
@@ -3099,7 +3299,7 @@ ml\nnabla\nnabla_c_runtime\exec_mul_scalar(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -3121,6 +3321,8 @@ ml\nnabla\nnabla_c_runtime\exec_pad(input_f)
 
 Источник: [functions.h:2606](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2606) · [functions.h:2607](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2607)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_pad](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2607)
+
 
 <a id="method-capi_698f22ad4c64d7a4"></a>
 ## `exec_pow2`
@@ -3129,7 +3331,7 @@ ml\nnabla\nnabla_c_runtime\exec_pad(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -3151,6 +3353,8 @@ ml\nnabla\nnabla_c_runtime\exec_pow2(input_f)
 
 Источник: [functions.h:1541](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1541) · [functions.h:1542](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1542)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_pow2](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1542)
+
 
 <a id="method-capi_9f37e5d84d429d91"></a>
 ## `exec_pow_scalar`
@@ -3159,7 +3363,7 @@ ml\nnabla\nnabla_c_runtime\exec_pow2(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -3181,6 +3385,8 @@ ml\nnabla\nnabla_c_runtime\exec_pow_scalar(input_f)
 
 Источник: [functions.h:1601](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1601) · [functions.h:1602](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1602)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_pow_scalar](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1602)
+
 
 <a id="method-capi_e270ea391425ce7e"></a>
 ## `exec_prelu`
@@ -3189,7 +3395,7 @@ ml\nnabla\nnabla_c_runtime\exec_pow_scalar(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -3211,6 +3417,8 @@ ml\nnabla\nnabla_c_runtime\exec_prelu(input_f)
 
 Источник: [functions.h:733](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L733) · [functions.h:734](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L734)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Rectified linear unit (англ.)](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Функция активации](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%B0%D1%86%D0%B8%D0%B8) · [Репозиторий: nnabla_c_runtime: exec_prelu](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L734)
+
 
 <a id="method-capi_63a0453383b93ed3"></a>
 ## `exec_r_div_scalar`
@@ -3219,7 +3427,7 @@ ml\nnabla\nnabla_c_runtime\exec_prelu(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -3241,6 +3449,8 @@ ml\nnabla\nnabla_c_runtime\exec_r_div_scalar(input_f)
 
 Источник: [functions.h:1639](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1639) · [functions.h:1640](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1640)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_r_div_scalar](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1640)
+
 
 <a id="method-capi_6f7712bdf7003dea"></a>
 ## `exec_r_pow_scalar`
@@ -3249,7 +3459,7 @@ ml\nnabla\nnabla_c_runtime\exec_r_div_scalar(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -3271,6 +3481,8 @@ ml\nnabla\nnabla_c_runtime\exec_r_pow_scalar(input_f)
 
 Источник: [functions.h:1658](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1658) · [functions.h:1659](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1659)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_r_pow_scalar](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1659)
+
 
 <a id="method-capi_f4ec30306c760845"></a>
 ## `exec_r_sub_scalar`
@@ -3279,7 +3491,7 @@ ml\nnabla\nnabla_c_runtime\exec_r_pow_scalar(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -3301,6 +3513,8 @@ ml\nnabla\nnabla_c_runtime\exec_r_sub_scalar(input_f)
 
 Источник: [functions.h:1620](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1620) · [functions.h:1621](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1621)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_r_sub_scalar](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1621)
+
 
 <a id="method-capi_042a9c4f38cc5ef9"></a>
 ## `exec_relu`
@@ -3309,7 +3523,7 @@ ml\nnabla\nnabla_c_runtime\exec_r_sub_scalar(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -3331,6 +3545,8 @@ ml\nnabla\nnabla_c_runtime\exec_relu(input_f)
 
 Источник: [functions.h:578](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L578) · [functions.h:579](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L579)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Rectified linear unit (англ.)](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Функция активации](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%B0%D1%86%D0%B8%D0%B8) · [Репозиторий: nnabla_c_runtime: exec_relu](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L579)
+
 
 <a id="method-capi_8c37f9962ab6d4f4"></a>
 ## `exec_reshape`
@@ -3339,7 +3555,7 @@ ml\nnabla\nnabla_c_runtime\exec_relu(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -3361,6 +3577,8 @@ ml\nnabla\nnabla_c_runtime\exec_reshape(input_f)
 
 Источник: [functions.h:2789](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2789) · [functions.h:2790](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2790)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_reshape](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2790)
+
 
 <a id="method-capi_cddc7b815cbc124f"></a>
 ## `exec_round`
@@ -3369,7 +3587,7 @@ ml\nnabla\nnabla_c_runtime\exec_reshape(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -3391,6 +3609,8 @@ ml\nnabla\nnabla_c_runtime\exec_round(input_f)
 
 Источник: [functions.h:2298](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2298) · [functions.h:2299](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2299)
 
+**По теме:** [DevDocs: round (связанная операция C)](https://devdocs.io/c/numeric/math/round) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_round](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2299)
+
 
 <a id="method-capi_6ed9bef827618b00"></a>
 ## `exec_selu`
@@ -3399,7 +3619,7 @@ ml\nnabla\nnabla_c_runtime\exec_round(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -3421,6 +3641,8 @@ ml\nnabla\nnabla_c_runtime\exec_selu(input_f)
 
 Источник: [functions.h:675](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L675) · [functions.h:676](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L676)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_selu](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L676)
+
 
 <a id="method-capi_04792bd241baacfe"></a>
 ## `exec_shift`
@@ -3429,7 +3651,7 @@ ml\nnabla\nnabla_c_runtime\exec_selu(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -3451,6 +3673,8 @@ ml\nnabla\nnabla_c_runtime\exec_shift(input_f)
 
 Источник: [functions.h:2747](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2747) · [functions.h:2748](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2748)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_shift](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2748)
+
 
 <a id="method-capi_6930e6513f04ad28"></a>
 ## `exec_sigmoid`
@@ -3459,7 +3683,7 @@ ml\nnabla\nnabla_c_runtime\exec_shift(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -3481,6 +3705,8 @@ ml\nnabla\nnabla_c_runtime\exec_sigmoid(input_f)
 
 Источник: [functions.h:533](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L533) · [functions.h:534](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L534)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Сигмоида](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%B3%D0%BC%D0%BE%D0%B8%D0%B4%D0%B0) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_sigmoid](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L534)
+
 
 <a id="method-capi_6c991cfae0edf4e1"></a>
 ## `exec_sign`
@@ -3489,7 +3715,7 @@ ml\nnabla\nnabla_c_runtime\exec_sigmoid(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -3511,6 +3737,8 @@ ml\nnabla\nnabla_c_runtime\exec_sign(input_f)
 
 Источник: [functions.h:1683](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1683) · [functions.h:1684](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1684)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_sign](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1684)
+
 
 <a id="method-capi_8b99bffc782babe6"></a>
 ## `exec_slice`
@@ -3519,7 +3747,7 @@ ml\nnabla\nnabla_c_runtime\exec_sign(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -3541,6 +3769,8 @@ ml\nnabla\nnabla_c_runtime\exec_slice(input_f)
 
 Источник: [functions.h:2577](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2577) · [functions.h:2578](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2578)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_slice](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2578)
+
 
 <a id="method-capi_37a9350ce8f5a4e4"></a>
 ## `exec_softmax`
@@ -3549,7 +3779,7 @@ ml\nnabla\nnabla_c_runtime\exec_slice(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -3571,6 +3801,8 @@ ml\nnabla\nnabla_c_runtime\exec_softmax(input_f)
 
 Источник: [functions.h:617](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L617) · [functions.h:618](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L618)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Многопеременная логистическая функция](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%BF%D0%B5%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F_%D0%BB%D0%BE%D0%B3%D0%B8%D1%81%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_softmax](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L618)
+
 
 <a id="method-capi_24f46ad650854baa"></a>
 ## `exec_split`
@@ -3579,7 +3811,7 @@ ml\nnabla\nnabla_c_runtime\exec_softmax(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -3601,6 +3833,8 @@ ml\nnabla\nnabla_c_runtime\exec_split(input_f)
 
 Источник: [functions.h:2537](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2537) · [functions.h:2538](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2538)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_split](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2538)
+
 
 <a id="method-capi_a684a1779518f0ae"></a>
 ## `exec_stack`
@@ -3609,7 +3843,7 @@ ml\nnabla\nnabla_c_runtime\exec_split(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -3631,6 +3865,8 @@ ml\nnabla\nnabla_c_runtime\exec_stack(input_f)
 
 Источник: [functions.h:2556](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2556) · [functions.h:2557](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2557)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_stack](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2557)
+
 
 <a id="method-capi_9feffe6a98ea6562"></a>
 ## `exec_sub2`
@@ -3639,7 +3875,7 @@ ml\nnabla\nnabla_c_runtime\exec_stack(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -3661,6 +3897,8 @@ ml\nnabla\nnabla_c_runtime\exec_sub2(input_f)
 
 Источник: [functions.h:1471](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1471) · [functions.h:1472](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1472)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_sub2](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1472)
+
 
 <a id="method-capi_a05a946e247687a2"></a>
 ## `exec_sum`
@@ -3669,7 +3907,7 @@ ml\nnabla\nnabla_c_runtime\exec_sub2(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -3691,6 +3929,8 @@ ml\nnabla\nnabla_c_runtime\exec_sum(input_f)
 
 Источник: [functions.h:1222](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1222) · [functions.h:1223](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1223)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_sum](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1223)
+
 
 <a id="method-capi_db7231f3c9d87072"></a>
 ## `exec_sum_pooling`
@@ -3699,7 +3939,7 @@ ml\nnabla\nnabla_c_runtime\exec_sum(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -3721,6 +3961,8 @@ ml\nnabla\nnabla_c_runtime\exec_sum_pooling(input_f)
 
 Источник: [functions.h:459](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L459) · [functions.h:460](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L460)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Pooling layer (англ.)](https://en.wikipedia.org/wiki/Pooling_layer) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_sum_pooling](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L460)
+
 
 <a id="method-capi_1604ca3d7fa0b3d0"></a>
 ## `exec_swish`
@@ -3729,7 +3971,7 @@ ml\nnabla\nnabla_c_runtime\exec_sum_pooling(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -3751,6 +3993,8 @@ ml\nnabla\nnabla_c_runtime\exec_swish(input_f)
 
 Источник: [functions.h:546](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L546) · [functions.h:547](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L547)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_swish](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L547)
+
 
 <a id="method-capi_e39505f7d633c434"></a>
 ## `exec_tanh`
@@ -3759,7 +4003,7 @@ ml\nnabla\nnabla_c_runtime\exec_swish(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -3781,6 +4025,8 @@ ml\nnabla\nnabla_c_runtime\exec_tanh(input_f)
 
 Источник: [functions.h:559](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L559) · [functions.h:560](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L560)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_tanh](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L560)
+
 
 <a id="method-capi_0af84a6406c702bd"></a>
 ## `exec_transpose`
@@ -3789,7 +4035,7 @@ ml\nnabla\nnabla_c_runtime\exec_tanh(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -3811,6 +4057,8 @@ ml\nnabla\nnabla_c_runtime\exec_transpose(input_f)
 
 Источник: [functions.h:2625](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2625) · [functions.h:2626](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2626)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_transpose](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2626)
+
 
 <a id="method-capi_d9343089e08687dd"></a>
 ## `exec_unpooling`
@@ -3819,7 +4067,7 @@ ml\nnabla\nnabla_c_runtime\exec_transpose(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -3841,6 +4089,8 @@ ml\nnabla\nnabla_c_runtime\exec_unpooling(input_f)
 
 Источник: [functions.h:479](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L479) · [functions.h:480](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L480)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Pooling layer (англ.)](https://en.wikipedia.org/wiki/Pooling_layer) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: exec_unpooling](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L480)
+
 
 <a id="method-capi_be7be342afc396bc"></a>
 ## `free_abs_local_context`
@@ -3849,7 +4099,7 @@ ml\nnabla\nnabla_c_runtime\exec_unpooling(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -3871,6 +4121,8 @@ ml\nnabla\nnabla_c_runtime\free_abs_local_context(input_f)
 
 Источник: [functions.h:2223](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2223) · [functions.h:2224](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2224)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_abs_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2224)
+
 
 <a id="method-capi_ba21cadd59e5b13f"></a>
 ## `free_add2_local_context`
@@ -3879,7 +4131,7 @@ ml\nnabla\nnabla_c_runtime\free_abs_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -3901,6 +4153,8 @@ ml\nnabla\nnabla_c_runtime\free_add2_local_context(input_f)
 
 Источник: [functions.h:1417](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1417) · [functions.h:1418](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1418)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_add2_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1418)
+
 
 <a id="method-capi_87fc70b9849dbe57"></a>
 ## `free_add_scalar_local_context`
@@ -3909,7 +4163,7 @@ ml\nnabla\nnabla_c_runtime\free_add2_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -3931,6 +4185,8 @@ ml\nnabla\nnabla_c_runtime\free_add_scalar_local_context(input_f)
 
 Источник: [functions.h:1558](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1558) · [functions.h:1559](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1559)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_add_scalar_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1559)
+
 
 <a id="method-capi_e08d11b10c30164e"></a>
 ## `free_affine_local_context`
@@ -3939,7 +4195,7 @@ ml\nnabla\nnabla_c_runtime\free_add_scalar_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -3961,6 +4217,8 @@ ml\nnabla\nnabla_c_runtime\free_affine_local_context(input_f)
 
 Источник: [functions.h:109](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L109) · [functions.h:110](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L110)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_affine_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L110)
+
 
 <a id="method-capi_2353530d2f62e9c9"></a>
 ## `free_average_pooling_local_context`
@@ -3969,7 +4227,7 @@ ml\nnabla\nnabla_c_runtime\free_affine_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -3991,6 +4249,8 @@ ml\nnabla\nnabla_c_runtime\free_average_pooling_local_context(input_f)
 
 Источник: [functions.h:419](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L419) · [functions.h:420](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L420)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Pooling layer (англ.)](https://en.wikipedia.org/wiki/Pooling_layer) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_average_pooling_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L420)
+
 
 <a id="method-capi_1bfcfd49b8dc2e26"></a>
 ## `free_batch_matmul_local_context`
@@ -3999,7 +4259,7 @@ ml\nnabla\nnabla_c_runtime\free_average_pooling_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -4021,6 +4281,8 @@ ml\nnabla\nnabla_c_runtime\free_batch_matmul_local_context(input_f)
 
 Источник: [functions.h:2282](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2282) · [functions.h:2283](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2283)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_batch_matmul_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2283)
+
 
 <a id="method-capi_d4d217e33bee609b"></a>
 ## `free_batch_normalization_local_context`
@@ -4029,7 +4291,7 @@ ml\nnabla\nnabla_c_runtime\free_batch_matmul_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -4051,6 +4313,8 @@ ml\nnabla\nnabla_c_runtime\free_batch_normalization_local_context(input_f)
 
 Источник: [functions.h:928](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L928) · [functions.h:929](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L929)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_batch_normalization_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L929)
+
 
 <a id="method-capi_ab8a604b82a2efcc"></a>
 ## `free_binary_connect_affine_local_context`
@@ -4059,7 +4323,7 @@ ml\nnabla\nnabla_c_runtime\free_batch_normalization_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -4081,6 +4345,8 @@ ml\nnabla\nnabla_c_runtime\free_binary_connect_affine_local_context(input_f)
 
 Источник: [functions.h:3970](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L3970) · [functions.h:3971](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L3971)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_binary_connect_affine_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L3971)
+
 
 <a id="method-capi_f026de18208aed2d"></a>
 ## `free_binary_connect_convolution_local_context`
@@ -4089,7 +4355,7 @@ ml\nnabla\nnabla_c_runtime\free_binary_connect_affine_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -4111,6 +4377,8 @@ ml\nnabla\nnabla_c_runtime\free_binary_connect_convolution_local_context(input_f
 
 Источник: [functions.h:3995](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L3995) · [functions.h:3997](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L3997)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_binary_connect_convolution_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L3997)
+
 
 <a id="method-capi_1f2865b968cc3bee"></a>
 ## `free_binary_sigmoid_local_context`
@@ -4119,7 +4387,7 @@ ml\nnabla\nnabla_c_runtime\free_binary_connect_convolution_local_context(input_f
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -4141,6 +4409,8 @@ ml\nnabla\nnabla_c_runtime\free_binary_sigmoid_local_context(input_f)
 
 Источник: [functions.h:3936](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L3936) · [functions.h:3937](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L3937)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Сигмоида](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%B3%D0%BC%D0%BE%D0%B8%D0%B4%D0%B0) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_binary_sigmoid_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L3937)
+
 
 <a id="method-capi_5ecad27a81a689f9"></a>
 ## `free_binary_tanh_local_context`
@@ -4149,7 +4419,7 @@ ml\nnabla\nnabla_c_runtime\free_binary_sigmoid_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -4171,6 +4441,8 @@ ml\nnabla\nnabla_c_runtime\free_binary_tanh_local_context(input_f)
 
 Источник: [functions.h:3949](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L3949) · [functions.h:3950](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L3950)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_binary_tanh_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L3950)
+
 
 <a id="method-capi_ed052ea6117ec483"></a>
 ## `free_binary_weight_affine_local_context`
@@ -4179,7 +4451,7 @@ ml\nnabla\nnabla_c_runtime\free_binary_tanh_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -4201,6 +4473,8 @@ ml\nnabla\nnabla_c_runtime\free_binary_weight_affine_local_context(input_f)
 
 Источник: [functions.h:4017](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L4017) · [functions.h:4018](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L4018)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_binary_weight_affine_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L4018)
+
 
 <a id="method-capi_4b3d2f16b774a84b"></a>
 ## `free_binary_weight_convolution_local_context`
@@ -4209,7 +4483,7 @@ ml\nnabla\nnabla_c_runtime\free_binary_weight_affine_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -4231,6 +4505,8 @@ ml\nnabla\nnabla_c_runtime\free_binary_weight_convolution_local_context(input_f)
 
 Источник: [functions.h:4042](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L4042) · [functions.h:4044](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L4044)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_binary_weight_convolution_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L4044)
+
 
 <a id="method-capi_aa7c9fe455e88bd6"></a>
 ## `free_celu_local_context`
@@ -4239,7 +4515,7 @@ ml\nnabla\nnabla_c_runtime\free_binary_weight_convolution_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -4261,6 +4537,8 @@ ml\nnabla\nnabla_c_runtime\free_celu_local_context(input_f)
 
 Источник: [functions.h:711](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L711) · [functions.h:712](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L712)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_celu_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L712)
+
 
 <a id="method-capi_540975d1520f0e66"></a>
 ## `free_concatenate_local_context`
@@ -4269,7 +4547,7 @@ ml\nnabla\nnabla_c_runtime\free_celu_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -4291,6 +4569,8 @@ ml\nnabla\nnabla_c_runtime\free_concatenate_local_context(input_f)
 
 Источник: [functions.h:2515](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2515) · [functions.h:2516](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2516)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_concatenate_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2516)
+
 
 <a id="method-capi_9d2e1539bfc71796"></a>
 ## `free_convolution_local_context`
@@ -4299,7 +4579,7 @@ ml\nnabla\nnabla_c_runtime\free_concatenate_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -4321,6 +4601,8 @@ ml\nnabla\nnabla_c_runtime\free_convolution_local_context(input_f)
 
 Источник: [functions.h:207](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L207) · [functions.h:208](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L208)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_convolution_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L208)
+
 
 <a id="method-capi_0aea2e13a9fc07a1"></a>
 ## `free_crelu_local_context`
@@ -4329,7 +4611,7 @@ ml\nnabla\nnabla_c_runtime\free_convolution_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -4351,6 +4633,8 @@ ml\nnabla\nnabla_c_runtime\free_crelu_local_context(input_f)
 
 Источник: [functions.h:691](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L691) · [functions.h:692](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L692)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Rectified linear unit (англ.)](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Функция активации](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%B0%D1%86%D0%B8%D0%B8) · [Репозиторий: nnabla_c_runtime: free_crelu_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L692)
+
 
 <a id="method-capi_82f07069f2a35148"></a>
 ## `free_deconvolution_local_context`
@@ -4359,7 +4643,7 @@ ml\nnabla\nnabla_c_runtime\free_crelu_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -4381,6 +4665,8 @@ ml\nnabla\nnabla_c_runtime\free_deconvolution_local_context(input_f)
 
 Источник: [functions.h:306](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L306) · [functions.h:307](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L307)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_deconvolution_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L307)
+
 
 <a id="method-capi_d8cd9e12b8403932"></a>
 ## `free_depthwise_convolution_local_context`
@@ -4389,7 +4675,7 @@ ml\nnabla\nnabla_c_runtime\free_deconvolution_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -4411,6 +4697,8 @@ ml\nnabla\nnabla_c_runtime\free_depthwise_convolution_local_context(input_f)
 
 Источник: [functions.h:281](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L281) · [functions.h:282](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L282)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_depthwise_convolution_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L282)
+
 
 <a id="method-capi_5623847fdf52f4e7"></a>
 ## `free_div2_local_context`
@@ -4419,7 +4707,7 @@ ml\nnabla\nnabla_c_runtime\free_depthwise_convolution_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -4441,6 +4729,8 @@ ml\nnabla\nnabla_c_runtime\free_div2_local_context(input_f)
 
 Источник: [functions.h:1519](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1519) · [functions.h:1520](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1520)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_div2_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1520)
+
 
 <a id="method-capi_68eb6829d1eec359"></a>
 ## `free_dropout_local_context`
@@ -4449,7 +4739,7 @@ ml\nnabla\nnabla_c_runtime\free_div2_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -4471,6 +4761,8 @@ ml\nnabla\nnabla_c_runtime\free_dropout_local_context(input_f)
 
 Источник: [functions.h:3350](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L3350) · [functions.h:3351](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L3351)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_dropout_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L3351)
+
 
 <a id="method-capi_870ffe1ed0e4599d"></a>
 ## `free_elu_local_context`
@@ -4479,7 +4771,7 @@ ml\nnabla\nnabla_c_runtime\free_dropout_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -4501,6 +4793,8 @@ ml\nnabla\nnabla_c_runtime\free_elu_local_context(input_f)
 
 Источник: [functions.h:652](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L652) · [functions.h:653](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L653)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_elu_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L653)
+
 
 <a id="method-capi_d7291963c5aba664"></a>
 ## `free_exp_local_context`
@@ -4509,7 +4803,7 @@ ml\nnabla\nnabla_c_runtime\free_elu_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -4531,6 +4825,8 @@ ml\nnabla\nnabla_c_runtime\free_exp_local_context(input_f)
 
 Источник: [functions.h:2236](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2236) · [functions.h:2237](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2237)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_exp_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2237)
+
 
 <a id="method-capi_b4aaf2256969bab9"></a>
 ## `free_flip_local_context`
@@ -4539,7 +4835,7 @@ ml\nnabla\nnabla_c_runtime\free_exp_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -4561,6 +4857,8 @@ ml\nnabla\nnabla_c_runtime\free_flip_local_context(input_f)
 
 Источник: [functions.h:2717](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2717) · [functions.h:2718](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2718)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_flip_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2718)
+
 
 <a id="method-capi_60ed00a04facc59f"></a>
 ## `free_identity_local_context`
@@ -4569,7 +4867,7 @@ ml\nnabla\nnabla_c_runtime\free_flip_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -4591,6 +4889,8 @@ ml\nnabla\nnabla_c_runtime\free_identity_local_context(input_f)
 
 Источник: [functions.h:2262](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2262) · [functions.h:2263](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2263)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_identity_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2263)
+
 
 <a id="method-capi_5fdf4b1547ba3f2c"></a>
 ## `free_leaky_relu_local_context`
@@ -4599,7 +4899,7 @@ ml\nnabla\nnabla_c_runtime\free_identity_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -4621,6 +4921,8 @@ ml\nnabla\nnabla_c_runtime\free_leaky_relu_local_context(input_f)
 
 Источник: [functions.h:595](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L595) · [functions.h:596](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L596)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Rectified linear unit (англ.)](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Функция активации](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%B0%D1%86%D0%B8%D0%B8) · [Репозиторий: nnabla_c_runtime: free_leaky_relu_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L596)
+
 
 <a id="method-capi_1a15935e408397e4"></a>
 ## `free_log_local_context`
@@ -4629,7 +4931,7 @@ ml\nnabla\nnabla_c_runtime\free_leaky_relu_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -4651,6 +4953,8 @@ ml\nnabla\nnabla_c_runtime\free_log_local_context(input_f)
 
 Источник: [functions.h:2249](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2249) · [functions.h:2250](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2250)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_log_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2250)
+
 
 <a id="method-capi_8b337257f9077ac3"></a>
 ## `free_matrix_diag_local_context`
@@ -4659,7 +4963,7 @@ ml\nnabla\nnabla_c_runtime\free_log_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -4681,6 +4985,8 @@ ml\nnabla\nnabla_c_runtime\free_matrix_diag_local_context(input_f)
 
 Источник: [functions.h:2819](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2819) · [functions.h:2820](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2820)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_matrix_diag_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2820)
+
 
 <a id="method-capi_ce4854e8aef1266e"></a>
 ## `free_matrix_diag_part_local_context`
@@ -4689,7 +4995,7 @@ ml\nnabla\nnabla_c_runtime\free_matrix_diag_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -4711,6 +5017,8 @@ ml\nnabla\nnabla_c_runtime\free_matrix_diag_part_local_context(input_f)
 
 Источник: [functions.h:2832](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2832) · [functions.h:2833](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2833)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_matrix_diag_part_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2833)
+
 
 <a id="method-capi_7a0cb2c764214d2d"></a>
 ## `free_max_pooling_local_context`
@@ -4719,7 +5027,7 @@ ml\nnabla\nnabla_c_runtime\free_matrix_diag_part_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -4741,6 +5049,8 @@ ml\nnabla\nnabla_c_runtime\free_max_pooling_local_context(input_f)
 
 Источник: [functions.h:395](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L395) · [functions.h:396](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L396)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Pooling layer (англ.)](https://en.wikipedia.org/wiki/Pooling_layer) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_max_pooling_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L396)
+
 
 <a id="method-capi_cf18be5fa3d7e2b9"></a>
 ## `free_maximum2_local_context`
@@ -4749,7 +5059,7 @@ ml\nnabla\nnabla_c_runtime\free_max_pooling_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -4771,6 +5081,8 @@ ml\nnabla\nnabla_c_runtime\free_maximum2_local_context(input_f)
 
 Источник: [functions.h:1706](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1706) · [functions.h:1707](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1707)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_maximum2_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1707)
+
 
 <a id="method-capi_be41390369c3d5c2"></a>
 ## `free_maximum_scalar_local_context`
@@ -4779,7 +5091,7 @@ ml\nnabla\nnabla_c_runtime\free_maximum2_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -4801,6 +5113,8 @@ ml\nnabla\nnabla_c_runtime\free_maximum_scalar_local_context(input_f)
 
 Источник: [functions.h:1744](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1744) · [functions.h:1745](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1745)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_maximum_scalar_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1745)
+
 
 <a id="method-capi_700199c3db683cfc"></a>
 ## `free_mean_subtraction_local_context`
@@ -4809,7 +5123,7 @@ ml\nnabla\nnabla_c_runtime\free_maximum_scalar_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -4831,6 +5145,8 @@ ml\nnabla\nnabla_c_runtime\free_mean_subtraction_local_context(input_f)
 
 Источник: [functions.h:1160](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1160) · [functions.h:1161](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1161)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_mean_subtraction_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1161)
+
 
 <a id="method-capi_1237832555f3b29c"></a>
 ## `free_minimum2_local_context`
@@ -4839,7 +5155,7 @@ ml\nnabla\nnabla_c_runtime\free_mean_subtraction_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -4861,6 +5177,8 @@ ml\nnabla\nnabla_c_runtime\free_minimum2_local_context(input_f)
 
 Источник: [functions.h:1693](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1693) · [functions.h:1694](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1694)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_minimum2_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1694)
+
 
 <a id="method-capi_839e38b1f7bf17a5"></a>
 ## `free_minimum_scalar_local_context`
@@ -4869,7 +5187,7 @@ ml\nnabla\nnabla_c_runtime\free_minimum2_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -4891,6 +5209,8 @@ ml\nnabla\nnabla_c_runtime\free_minimum_scalar_local_context(input_f)
 
 Источник: [functions.h:1725](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1725) · [functions.h:1726](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1726)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_minimum_scalar_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1726)
+
 
 <a id="method-capi_dd356a151a973a06"></a>
 ## `free_mul2_local_context`
@@ -4899,7 +5219,7 @@ ml\nnabla\nnabla_c_runtime\free_minimum_scalar_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -4921,6 +5241,8 @@ ml\nnabla\nnabla_c_runtime\free_mul2_local_context(input_f)
 
 Источник: [functions.h:1487](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1487) · [functions.h:1488](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1488)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_mul2_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1488)
+
 
 <a id="method-capi_880b35d49d99e501"></a>
 ## `free_mul_scalar_local_context`
@@ -4929,7 +5251,7 @@ ml\nnabla\nnabla_c_runtime\free_mul2_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -4951,6 +5273,8 @@ ml\nnabla\nnabla_c_runtime\free_mul_scalar_local_context(input_f)
 
 Источник: [functions.h:1578](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1578) · [functions.h:1579](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1579)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_mul_scalar_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1579)
+
 
 <a id="method-capi_94f3c3a568f8127f"></a>
 ## `free_pad_local_context`
@@ -4959,7 +5283,7 @@ ml\nnabla\nnabla_c_runtime\free_mul_scalar_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -4981,6 +5305,8 @@ ml\nnabla\nnabla_c_runtime\free_pad_local_context(input_f)
 
 Источник: [functions.h:2603](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2603) · [functions.h:2604](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2604)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_pad_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2604)
+
 
 <a id="method-capi_319ff3bef1fe7167"></a>
 ## `free_pow2_local_context`
@@ -4989,7 +5315,7 @@ ml\nnabla\nnabla_c_runtime\free_pad_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -5011,6 +5337,8 @@ ml\nnabla\nnabla_c_runtime\free_pow2_local_context(input_f)
 
 Источник: [functions.h:1538](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1538) · [functions.h:1539](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1539)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_pow2_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1539)
+
 
 <a id="method-capi_b216e78234a5273e"></a>
 ## `free_pow_scalar_local_context`
@@ -5019,7 +5347,7 @@ ml\nnabla\nnabla_c_runtime\free_pow2_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -5041,6 +5369,8 @@ ml\nnabla\nnabla_c_runtime\free_pow_scalar_local_context(input_f)
 
 Источник: [functions.h:1598](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1598) · [functions.h:1599](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1599)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_pow_scalar_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1599)
+
 
 <a id="method-capi_af0b10a3866a2e3e"></a>
 ## `free_prelu_local_context`
@@ -5049,7 +5379,7 @@ ml\nnabla\nnabla_c_runtime\free_pow_scalar_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -5071,6 +5401,8 @@ ml\nnabla\nnabla_c_runtime\free_prelu_local_context(input_f)
 
 Источник: [functions.h:730](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L730) · [functions.h:731](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L731)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Rectified linear unit (англ.)](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Функция активации](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%B0%D1%86%D0%B8%D0%B8) · [Репозиторий: nnabla_c_runtime: free_prelu_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L731)
+
 
 <a id="method-capi_50a3385bcb5319c5"></a>
 ## `free_r_div_scalar_local_context`
@@ -5079,7 +5411,7 @@ ml\nnabla\nnabla_c_runtime\free_prelu_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -5101,6 +5433,8 @@ ml\nnabla\nnabla_c_runtime\free_r_div_scalar_local_context(input_f)
 
 Источник: [functions.h:1636](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1636) · [functions.h:1637](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1637)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_r_div_scalar_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1637)
+
 
 <a id="method-capi_a859cc9c441bafff"></a>
 ## `free_r_pow_scalar_local_context`
@@ -5109,7 +5443,7 @@ ml\nnabla\nnabla_c_runtime\free_r_div_scalar_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -5131,6 +5465,8 @@ ml\nnabla\nnabla_c_runtime\free_r_pow_scalar_local_context(input_f)
 
 Источник: [functions.h:1655](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1655) · [functions.h:1656](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1656)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_r_pow_scalar_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1656)
+
 
 <a id="method-capi_08fad4a89d68eb14"></a>
 ## `free_r_sub_scalar_local_context`
@@ -5139,7 +5475,7 @@ ml\nnabla\nnabla_c_runtime\free_r_pow_scalar_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -5161,6 +5497,8 @@ ml\nnabla\nnabla_c_runtime\free_r_sub_scalar_local_context(input_f)
 
 Источник: [functions.h:1617](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1617) · [functions.h:1618](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1618)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_r_sub_scalar_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1618)
+
 
 <a id="method-capi_4bfb250ef919b4d7"></a>
 ## `free_relu_local_context`
@@ -5169,7 +5507,7 @@ ml\nnabla\nnabla_c_runtime\free_r_sub_scalar_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -5191,6 +5529,8 @@ ml\nnabla\nnabla_c_runtime\free_relu_local_context(input_f)
 
 Источник: [functions.h:575](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L575) · [functions.h:576](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L576)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Rectified linear unit (англ.)](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Функция активации](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%B0%D1%86%D0%B8%D0%B8) · [Репозиторий: nnabla_c_runtime: free_relu_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L576)
+
 
 <a id="method-capi_a23c07afc8727176"></a>
 ## `free_reshape_local_context`
@@ -5199,7 +5539,7 @@ ml\nnabla\nnabla_c_runtime\free_relu_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -5221,6 +5561,8 @@ ml\nnabla\nnabla_c_runtime\free_reshape_local_context(input_f)
 
 Источник: [functions.h:2786](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2786) · [functions.h:2787](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2787)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_reshape_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2787)
+
 
 <a id="method-capi_bc59c96fa6b796dc"></a>
 ## `free_round_local_context`
@@ -5229,7 +5571,7 @@ ml\nnabla\nnabla_c_runtime\free_reshape_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -5251,6 +5593,8 @@ ml\nnabla\nnabla_c_runtime\free_round_local_context(input_f)
 
 Источник: [functions.h:2295](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2295) · [functions.h:2296](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2296)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_round_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2296)
+
 
 <a id="method-capi_28ed0a7a4c290114"></a>
 ## `free_selu_local_context`
@@ -5259,7 +5603,7 @@ ml\nnabla\nnabla_c_runtime\free_round_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -5281,6 +5625,8 @@ ml\nnabla\nnabla_c_runtime\free_selu_local_context(input_f)
 
 Источник: [functions.h:672](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L672) · [functions.h:673](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L673)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_selu_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L673)
+
 
 <a id="method-capi_2c523d04c5c03512"></a>
 ## `free_shift_local_context`
@@ -5289,7 +5635,7 @@ ml\nnabla\nnabla_c_runtime\free_selu_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -5311,6 +5657,8 @@ ml\nnabla\nnabla_c_runtime\free_shift_local_context(input_f)
 
 Источник: [functions.h:2744](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2744) · [functions.h:2745](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2745)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_shift_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2745)
+
 
 <a id="method-capi_d02eb93e3da8ffd8"></a>
 ## `free_sigmoid_local_context`
@@ -5319,7 +5667,7 @@ ml\nnabla\nnabla_c_runtime\free_shift_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -5341,6 +5689,8 @@ ml\nnabla\nnabla_c_runtime\free_sigmoid_local_context(input_f)
 
 Источник: [functions.h:530](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L530) · [functions.h:531](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L531)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Сигмоида](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%B3%D0%BC%D0%BE%D0%B8%D0%B4%D0%B0) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_sigmoid_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L531)
+
 
 <a id="method-capi_bda6fc2c0b3374dd"></a>
 ## `free_sign_local_context`
@@ -5349,7 +5699,7 @@ ml\nnabla\nnabla_c_runtime\free_sigmoid_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -5371,6 +5721,8 @@ ml\nnabla\nnabla_c_runtime\free_sign_local_context(input_f)
 
 Источник: [functions.h:1680](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1680) · [functions.h:1681](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1681)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_sign_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1681)
+
 
 <a id="method-capi_2d48eaa9a8a26d7b"></a>
 ## `free_slice_local_context`
@@ -5379,7 +5731,7 @@ ml\nnabla\nnabla_c_runtime\free_sign_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -5401,6 +5753,8 @@ ml\nnabla\nnabla_c_runtime\free_slice_local_context(input_f)
 
 Источник: [functions.h:2574](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2574) · [functions.h:2575](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2575)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_slice_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2575)
+
 
 <a id="method-capi_86062892295d5564"></a>
 ## `free_softmax_local_context`
@@ -5409,7 +5763,7 @@ ml\nnabla\nnabla_c_runtime\free_slice_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -5431,6 +5785,8 @@ ml\nnabla\nnabla_c_runtime\free_softmax_local_context(input_f)
 
 Источник: [functions.h:614](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L614) · [functions.h:615](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L615)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Многопеременная логистическая функция](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%BF%D0%B5%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F_%D0%BB%D0%BE%D0%B3%D0%B8%D1%81%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_softmax_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L615)
+
 
 <a id="method-capi_894a4b745a7b23c4"></a>
 ## `free_split_local_context`
@@ -5439,7 +5795,7 @@ ml\nnabla\nnabla_c_runtime\free_softmax_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -5461,6 +5817,8 @@ ml\nnabla\nnabla_c_runtime\free_split_local_context(input_f)
 
 Источник: [functions.h:2534](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2534) · [functions.h:2535](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2535)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_split_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2535)
+
 
 <a id="method-capi_b8f18d0f0f8e3606"></a>
 ## `free_stack_local_context`
@@ -5469,7 +5827,7 @@ ml\nnabla\nnabla_c_runtime\free_split_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -5491,6 +5849,8 @@ ml\nnabla\nnabla_c_runtime\free_stack_local_context(input_f)
 
 Источник: [functions.h:2553](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2553) · [functions.h:2554](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2554)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_stack_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2554)
+
 
 <a id="method-capi_e34038c0f71440c6"></a>
 ## `free_sub2_local_context`
@@ -5499,7 +5859,7 @@ ml\nnabla\nnabla_c_runtime\free_stack_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -5521,6 +5881,8 @@ ml\nnabla\nnabla_c_runtime\free_sub2_local_context(input_f)
 
 Источник: [functions.h:1468](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1468) · [functions.h:1469](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1469)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_sub2_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1469)
+
 
 <a id="method-capi_7ef1d0dfc98b3224"></a>
 ## `free_sum_local_context`
@@ -5529,7 +5891,7 @@ ml\nnabla\nnabla_c_runtime\free_sub2_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -5551,6 +5913,8 @@ ml\nnabla\nnabla_c_runtime\free_sum_local_context(input_f)
 
 Источник: [functions.h:1219](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1219) · [functions.h:1220](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1220)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_sum_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1220)
+
 
 <a id="method-capi_7742a0cef16ba174"></a>
 ## `free_sum_pooling_local_context`
@@ -5559,7 +5923,7 @@ ml\nnabla\nnabla_c_runtime\free_sum_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -5581,6 +5945,8 @@ ml\nnabla\nnabla_c_runtime\free_sum_pooling_local_context(input_f)
 
 Источник: [functions.h:456](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L456) · [functions.h:457](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L457)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Pooling layer (англ.)](https://en.wikipedia.org/wiki/Pooling_layer) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_sum_pooling_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L457)
+
 
 <a id="method-capi_6b507c0e0df03c51"></a>
 ## `free_swish_local_context`
@@ -5589,7 +5955,7 @@ ml\nnabla\nnabla_c_runtime\free_sum_pooling_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -5611,6 +5977,8 @@ ml\nnabla\nnabla_c_runtime\free_swish_local_context(input_f)
 
 Источник: [functions.h:543](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L543) · [functions.h:544](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L544)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_swish_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L544)
+
 
 <a id="method-capi_7da2eec1b6672d88"></a>
 ## `free_tanh_local_context`
@@ -5619,7 +5987,7 @@ ml\nnabla\nnabla_c_runtime\free_swish_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -5641,6 +6009,8 @@ ml\nnabla\nnabla_c_runtime\free_tanh_local_context(input_f)
 
 Источник: [functions.h:556](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L556) · [functions.h:557](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L557)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_tanh_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L557)
+
 
 <a id="method-capi_748c575bd0a6336b"></a>
 ## `free_transpose_local_context`
@@ -5649,7 +6019,7 @@ ml\nnabla\nnabla_c_runtime\free_tanh_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -5671,6 +6041,8 @@ ml\nnabla\nnabla_c_runtime\free_transpose_local_context(input_f)
 
 Источник: [functions.h:2622](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2622) · [functions.h:2623](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2623)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_transpose_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2623)
+
 
 <a id="method-capi_399f79d4e4e2fe49"></a>
 ## `free_unpooling_local_context`
@@ -5679,7 +6051,7 @@ ml\nnabla\nnabla_c_runtime\free_transpose_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@rt_function_t` | — |
+| `f` | `@rt_function_t` | Экземпляр операции нейросети с аргументами и состоянием выполнения. † |
 
 **Тип результата LMX:** `rt_function_error_t`.
 
@@ -5700,6 +6072,8 @@ ml\nnabla\nnabla_c_runtime\free_unpooling_local_context(input_f)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [functions.h:476](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L476) · [functions.h:477](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L477)
+
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Pooling layer (англ.)](https://en.wikipedia.org/wiki/Pooling_layer) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: free_unpooling_local_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L477)
 
 
 <a id="method-capi_8c3c01553218f5c2"></a>
@@ -5733,6 +6107,8 @@ ml\nnabla\nnabla_c_runtime\lmx_nnabla_initialize_nnb(input_context input_data in
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime](https://github.com/sony/nnabla-c-runtime)
+
 
 <a id="method-capi_bf6ef0a2670a7b10"></a>
 ## `lmx_nnabla_validate_nnb`
@@ -5763,6 +6139,8 @@ ml\nnabla\nnabla_c_runtime\lmx_nnabla_validate_nnb(input_data input_size)
 Источник: [lmx_nnabla_nnb.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/nnabla_c_runtime/include/lmx_nnabla_nnb.h#L26)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime](https://github.com/sony/nnabla-c-runtime)
 
 
 <a id="method-capi_0cbb6064365e6d3c"></a>
@@ -5796,6 +6174,8 @@ ml\nnabla\nnabla_c_runtime\rt_add_callback(input_context input_type input_alloca
 
 Источник: [runtime.h:159](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L159) · [runtime.h:164](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L164)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: rt_add_callback](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L164)
+
 
 <a id="method-capi_a053ee6d3dfef8cb"></a>
 ## `rt_allocate_context`
@@ -5826,6 +6206,8 @@ ml\nnabla\nnabla_c_runtime\rt_allocate_context(input_context)
 
 Источник: [runtime.h:151](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L151) · [runtime.h:157](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L157)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: rt_allocate_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L157)
+
 
 <a id="method-capi_32da5c15bfc12106"></a>
 ## `rt_c_runtime_version`
@@ -5853,6 +6235,8 @@ ml\nnabla\nnabla_c_runtime\rt_c_runtime_version()
 У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
 Источник: [runtime.h:316](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L316) · [runtime.h:317](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L317)
+
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: rt_c_runtime_version](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L317)
 
 
 <a id="method-capi_6fd75676788467ad"></a>
@@ -5884,6 +6268,8 @@ ml\nnabla\nnabla_c_runtime\rt_forward(input_context)
 
 Источник: [runtime.h:292](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L292) · [runtime.h:295](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L295)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: rt_forward](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L295)
+
 
 <a id="method-capi_abc7864c9fbe511f"></a>
 ## `rt_free_context`
@@ -5913,6 +6299,8 @@ ml\nnabla\nnabla_c_runtime\rt_free_context(input_context)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [runtime.h:205](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L205) · [runtime.h:208](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L208)
+
+**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: rt_free_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L208)
 
 
 <a id="method-capi_995b1cfa76d1d63b"></a>
@@ -5968,6 +6356,8 @@ ml\nnabla\nnabla_c_runtime\rt_initialize_context(input_context input_network)
 
 Источник: [runtime.h:169](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L169) · [runtime.h:202](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L202)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: rt_initialize_context](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L202)
+
 
 <a id="method-capi_2808dfbd7aa994bd"></a>
 ## `rt_input_buffer`
@@ -5999,6 +6389,8 @@ ml\nnabla\nnabla_c_runtime\rt_input_buffer(input_context input_index)
 
 Источник: [runtime.h:235](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L235) · [runtime.h:240](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L240)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: rt_input_buffer](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L240)
+
 
 <a id="method-capi_04972c92424587f8"></a>
 ## `rt_input_dimension`
@@ -6029,6 +6421,8 @@ ml\nnabla\nnabla_c_runtime\rt_input_dimension(input_context input_index)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [runtime.h:221](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L221) · [runtime.h:225](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L225)
+
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: rt_input_dimension](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L225)
 
 
 <a id="method-capi_f458dc82f69b2b94"></a>
@@ -6062,6 +6456,8 @@ ml\nnabla\nnabla_c_runtime\rt_input_shape(input_context input_index input_shape_
 
 Источник: [runtime.h:227](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L227) · [runtime.h:232](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L232)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: rt_input_shape](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L232)
+
 
 <a id="method-capi_8687f6f531099ef7"></a>
 ## `rt_input_size`
@@ -6092,6 +6488,8 @@ ml\nnabla\nnabla_c_runtime\rt_input_size(input_context input_index)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [runtime.h:215](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L215) · [runtime.h:219](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L219)
+
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: rt_input_size](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L219)
 
 
 <a id="method-capi_b5bcd6010ee364d7"></a>
@@ -6124,6 +6522,8 @@ ml\nnabla\nnabla_c_runtime\rt_input_variable(input_context input_index)
 
 Источник: [runtime.h:274](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L274) · [runtime.h:281](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L281)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: rt_input_variable](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L281)
+
 
 <a id="method-capi_13c3614275336dfe"></a>
 ## `rt_nnabla_version`
@@ -6152,6 +6552,8 @@ ml\nnabla\nnabla_c_runtime\rt_nnabla_version()
 
 Источник: [runtime.h:313](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L313) · [runtime.h:314](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L314)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: rt_nnabla_version](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L314)
+
 
 <a id="method-capi_bc04d706a56fdb1a"></a>
 ## `rt_nnb_revision`
@@ -6179,6 +6581,8 @@ ml\nnabla\nnabla_c_runtime\rt_nnb_revision()
 У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
 Источник: [runtime.h:322](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L322) · [runtime.h:323](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L323)
+
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: rt_nnb_revision](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L323)
 
 
 <a id="method-capi_ba13fbc7a4db6d45"></a>
@@ -6216,6 +6620,8 @@ ml\nnabla\nnabla_c_runtime\rt_nnb_version()
 
 Источник: [runtime.h:319](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L319) · [runtime.h:320](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L320)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: rt_nnb_version](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L320)
+
 
 <a id="method-capi_94f0e8bd75b127bf"></a>
 ## `rt_num_of_input`
@@ -6246,6 +6652,8 @@ ml\nnabla\nnabla_c_runtime\rt_num_of_input(input_context)
 
 Источник: [runtime.h:210](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L210) · [runtime.h:213](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L213)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: rt_num_of_input](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L213)
+
 
 <a id="method-capi_26cec71d738841ee"></a>
 ## `rt_num_of_output`
@@ -6275,6 +6683,8 @@ ml\nnabla\nnabla_c_runtime\rt_num_of_output(input_context)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [runtime.h:242](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L242) · [runtime.h:245](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L245)
+
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: rt_num_of_output](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L245)
 
 
 <a id="method-capi_971e85d3d56dbe3c"></a>
@@ -6307,6 +6717,8 @@ ml\nnabla\nnabla_c_runtime\rt_output_buffer(input_context input_index)
 
 Источник: [runtime.h:267](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L267) · [runtime.h:272](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L272)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: rt_output_buffer](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L272)
+
 
 <a id="method-capi_a987b954dca43e9b"></a>
 ## `rt_output_dimension`
@@ -6337,6 +6749,8 @@ ml\nnabla\nnabla_c_runtime\rt_output_dimension(input_context input_index)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [runtime.h:253](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L253) · [runtime.h:257](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L257)
+
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: rt_output_dimension](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L257)
 
 
 <a id="method-capi_833c153b1de6df78"></a>
@@ -6370,6 +6784,8 @@ ml\nnabla\nnabla_c_runtime\rt_output_shape(input_context input_index input_shape
 
 Источник: [runtime.h:259](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L259) · [runtime.h:264](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L264)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: rt_output_shape](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L264)
+
 
 <a id="method-capi_28f5bf46de8a0dfb"></a>
 ## `rt_output_size`
@@ -6400,6 +6816,8 @@ ml\nnabla\nnabla_c_runtime\rt_output_size(input_context input_index)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [runtime.h:247](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L247) · [runtime.h:251](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L251)
+
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: rt_output_size](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L251)
 
 
 <a id="method-capi_ca20214b674c778e"></a>
@@ -6432,6 +6850,8 @@ ml\nnabla\nnabla_c_runtime\rt_output_variable(input_context input_index)
 
 Источник: [runtime.h:283](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L283) · [runtime.h:290](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L290)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: rt_output_variable](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L290)
+
 
 <a id="method-capi_8553347ed4ad0f7f"></a>
 ## `rt_set_free`
@@ -6459,6 +6879,8 @@ ml\nnabla\nnabla_c_runtime\rt_set_free(input_user_free)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [runtime.h:309](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L309) · [runtime.h:311](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L311)
+
+**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: rt_set_free](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L311)
 
 
 <a id="method-capi_c43222506a7d1d2f"></a>
@@ -6488,6 +6910,8 @@ ml\nnabla\nnabla_c_runtime\rt_set_malloc(input_user_malloc)
 
 Источник: [runtime.h:305](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L305) · [runtime.h:307](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L307)
 
+**По теме:** [DevDocs: malloc (связанная операция C)](https://devdocs.io/c/memory/malloc) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: rt_set_malloc](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L307)
+
 
 <a id="method-capi_d6bb4ddce729a7a3"></a>
 ## `rt_set_variable_free`
@@ -6516,6 +6940,8 @@ ml\nnabla\nnabla_c_runtime\rt_set_variable_free(input_user_free)
 
 Источник: [runtime.h:301](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L301) · [runtime.h:303](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L303)
 
+**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: rt_set_variable_free](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L303)
+
 
 <a id="method-capi_dd8fe2de86e79c30"></a>
 ## `rt_set_variable_malloc`
@@ -6543,3 +6969,5 @@ ml\nnabla\nnabla_c_runtime\rt_set_variable_malloc(input_user_malloc)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [runtime.h:297](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L297) · [runtime.h:299](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L299)
+
+**По теме:** [DevDocs: malloc (связанная операция C)](https://devdocs.io/c/memory/malloc) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnabla_c_runtime: rt_set_variable_malloc](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L299)

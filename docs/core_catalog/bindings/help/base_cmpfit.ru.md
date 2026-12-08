@@ -6,6 +6,8 @@
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
+† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+
 <a id="method-capi_093ab4309a828439"></a>
 ## `mpfit`
 
@@ -15,11 +17,11 @@
 |---|---|---|
 | `funct` | `mp_func` | — |
 | `m` | `int` | — |
-| `npar` | `int` | — |
+| `npar` | `int` | Количество элементов `pars`. † |
 | `xall` | `@double` | — |
 | `pars` | `@mp_par` | — |
 | `config` | `@mp_config` | — |
-| `private_data` | `@` | — |
+| `private_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 | `result` | `@mp_result` | — |
 
 **Тип результата LMX:** `int`.
@@ -152,3 +154,5 @@ math\fit\cmpfit\mpfit(input_funct input_m input_npar input_xall input_pars input
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mpfit.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cmpfit/mpfit.c#L62) · [mpfit.h:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cmpfit/mpfit.h#L171) · [mpfit.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cmpfit/mpfit.h#L172)
+
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Исходники автора: cmpfit](https://pages.physics.wisc.edu/~craigm/idl/cmpfit.html)

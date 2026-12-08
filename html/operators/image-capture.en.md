@@ -51,6 +51,8 @@ For one frame, acquire it with SDL_AcquireCameraFrame, inspect the pixels and re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9bcd0b3f8791c65b).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_AcquireCameraFrame](https://wiki.libsdl.org/SDL3/SDL_AcquireCameraFrame) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\capture\ReleaseCameraFrame`](../../docs/core_catalog/bindings/image.lm2#L1666)
 
   Release a frame of video acquired from a camera.
@@ -66,6 +68,8 @@ For one frame, acquire it with SDL_AcquireCameraFrame, inspect the pixels and re
   Source: [SDL_camera.h:486](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_camera.h#L486) · [SDL_camera.h:512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_camera.h#L512)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_69de6077883963b4).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_ReleaseCameraFrame](https://wiki.libsdl.org/SDL3/SDL_ReleaseCameraFrame) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 <a id="purpose-devices"></a>
 ## Cameras and modes
@@ -97,6 +101,8 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_30b61ed041e7f448).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_CloseCamera](https://wiki.libsdl.org/SDL3/SDL_CloseCamera) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\capture\GetCameraDriver`](../../docs/core_catalog/bindings/image.lm2#L1611)
 
   Use this function to get the name of a built in camera driver.
@@ -115,6 +121,8 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
   Source: [SDL_camera.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_camera.h#L177) · [SDL_camera.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_camera.h#L199)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8bfea0071e53dcef).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetCameraDriver](https://wiki.libsdl.org/SDL3/SDL_GetCameraDriver) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`image\capture\GetCameraFormat`](../../docs/core_catalog/bindings/image.lm2#L1654)
 
@@ -135,6 +143,8 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_34a04da49b26cb75).
 
+  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetCameraFormat](https://wiki.libsdl.org/SDL3/SDL_GetCameraFormat) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\capture\GetCameraID`](../../docs/core_catalog/bindings/image.lm2#L1714)
 
   Get the instance ID of an opened camera.
@@ -154,6 +164,8 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c5342cdf96d03741).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetCameraID](https://wiki.libsdl.org/SDL3/SDL_GetCameraID) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\capture\GetCameraName`](../../docs/core_catalog/bindings/image.lm2#L1529)
 
   Get the human-readable device name for a camera.
@@ -172,6 +184,8 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
   Source: [SDL_camera.h:273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_camera.h#L273) · [SDL_camera.h:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_camera.h#L286)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d69a0dd7bddd2857).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetCameraName](https://wiki.libsdl.org/SDL3/SDL_GetCameraName) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`image\capture\GetCameraPermissionState`](../../docs/core_catalog/bindings/image.lm2#L1726)
 
@@ -193,6 +207,8 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f384d518dfc1d80f).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetCameraPermissionState](https://wiki.libsdl.org/SDL3/SDL_GetCameraPermissionState) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\capture\GetCameraPosition`](../../docs/core_catalog/bindings/image.lm2#L1518)
 
   Get the position of the camera in relation to the system.
@@ -210,6 +226,8 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
   Source: [SDL_camera.h:288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_camera.h#L288) · [SDL_camera.h:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_camera.h#L305)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_31594885ba8bebe8).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetCameraPosition](https://wiki.libsdl.org/SDL3/SDL_GetCameraPosition) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`image\capture\GetCameraProperties`](../../docs/core_catalog/bindings/image.lm2#L1737)
 
@@ -229,6 +247,8 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
   Source: [SDL_camera.h:404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_camera.h#L404) · [SDL_camera.h:415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_camera.h#L415)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c36804611d811084).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetCameraProperties](https://wiki.libsdl.org/SDL3/SDL_GetCameraProperties) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`image\capture\GetCameraSupportedFormats`](../../docs/core_catalog/bindings/image.lm2#L1640)
 
@@ -251,6 +271,8 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8978671d92507780).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetCameraSupportedFormats](https://wiki.libsdl.org/SDL3/SDL_GetCameraSupportedFormats) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\capture\GetCameras`](../../docs/core_catalog/bindings/image.lm2#L1759)
 
   Get a list of currently connected camera devices.
@@ -271,6 +293,8 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ee89de84fe64548e).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetCameras](https://wiki.libsdl.org/SDL3/SDL_GetCameras) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\capture\GetCurrentCameraDriver`](../../docs/core_catalog/bindings/image.lm2#L1691)
 
   Get the name of the current camera driver.
@@ -290,6 +314,8 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4f96e13cd3f95bdc).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetCurrentCameraDriver](https://wiki.libsdl.org/SDL3/SDL_GetCurrentCameraDriver) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`image\capture\GetNumCameraDrivers`](../../docs/core_catalog/bindings/image.lm2#L1701)
 
   Use this function to get the number of built-in camera drivers.
@@ -307,6 +333,8 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
   Source: [SDL_camera.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_camera.h#L154) · [SDL_camera.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_camera.h#L175)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0f15ddd576f7c122).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetNumCameraDrivers](https://wiki.libsdl.org/SDL3/SDL_GetNumCameraDrivers) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`image\capture\OpenCamera`](../../docs/core_catalog/bindings/image.lm2#L1625)
 
@@ -326,5 +354,7 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
   Source: [SDL_camera.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_camera.h#L307) · [SDL_camera.h:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_camera.h#L352)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ba6d0446f4450605).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_OpenCamera](https://wiki.libsdl.org/SDL3/SDL_OpenCamera) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 [All operator groups](../operators.en.md)

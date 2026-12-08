@@ -56,6 +56,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d3bf12b1989356ab).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_AddTimer](https://wiki.libsdl.org/SDL3/SDL_AddTimer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`os\time\AddTimerNS`](../../docs/core_catalog/bindings/os.lm2#L14289)
 
   Вызовите callback в будущем.
@@ -74,6 +76,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6f4d504457f74755).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_AddTimerNS](https://wiki.libsdl.org/SDL3/SDL_AddTimerNS) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`os\time\Delay`](../../docs/core_catalog/bindings/os.lm2#L14151)
 
   Подождите указанное количество миллисекунд, прежде чем вернуться.
@@ -89,6 +93,8 @@
   Источник: [SDL_timer.h:247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L247) · [SDL_timer.h:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L263)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c2b23fe8bba21011).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_Delay](https://wiki.libsdl.org/SDL3/SDL_Delay) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`os\time\DelayNS`](../../docs/core_catalog/bindings/os.lm2#L14171)
 
@@ -106,6 +112,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1c6747d77230be93).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_DelayNS](https://wiki.libsdl.org/SDL3/SDL_DelayNS) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`os\time\DelayPrecise`](../../docs/core_catalog/bindings/os.lm2#L14177)
 
   Подождите указанное количество наносекунд, прежде чем вернуться.
@@ -121,6 +129,8 @@
   Источник: [SDL_timer.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L283) · [SDL_timer.h:299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L299)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_973e356b3d09498b).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_DelayPrecise](https://wiki.libsdl.org/SDL3/SDL_DelayPrecise) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`os\time\GetPerformanceCounter`](../../docs/core_catalog/bindings/os.lm2#L14328)
 
@@ -140,6 +150,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6bb413ce873e9c02).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetPerformanceCounter](https://wiki.libsdl.org/SDL3/SDL_GetPerformanceCounter) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`os\time\GetPerformanceFrequency`](../../docs/core_catalog/bindings/os.lm2#L14335)
 
   Получите счетчик в секунду счетчика высокого разрешения.
@@ -157,6 +169,8 @@
   Источник: [SDL_timer.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L234) · [SDL_timer.h:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L245)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2819ceea3baf7ee2).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetPerformanceFrequency](https://wiki.libsdl.org/SDL3/SDL_GetPerformanceFrequency) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`os\time\GetTicks`](../../docs/core_catalog/bindings/os.lm2#L14343)
 
@@ -176,6 +190,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0b2f3e40e04eb624).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetTicks](https://wiki.libsdl.org/SDL3/SDL_GetTicks) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`os\time\GetTicksNS`](../../docs/core_catalog/bindings/os.lm2#L14350)
 
   Получите количество наносекунд с момента инициализации библиотеки SDL.
@@ -193,6 +209,8 @@
   Источник: [SDL_timer.h:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L203) · [SDL_timer.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L213)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c3fde2fa3172db35).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetTicksNS](https://wiki.libsdl.org/SDL3/SDL_GetTicksNS) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`os\time\RemoveTimer`](../../docs/core_catalog/bindings/os.lm2#L14118)
 
@@ -212,6 +230,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6d29de24a6119a60).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_RemoveTimer](https://wiki.libsdl.org/SDL3/SDL_RemoveTimer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`os\time\time_clock_hires`](../../docs/core_catalog/bindings/os.lm2#L13940)
 
   Улучшите разрешение часов на время существования данного пула. Обычно это желательно только для бенчмаркинга и других очень чувствительных ко времени приложений и не оказывает никакого влияния на большинство платформ.
@@ -227,6 +247,8 @@
   Источник: [apr_time.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L223) · [apr_time.h:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L229)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_ed2162fe7a0e0f9e).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`os\time\time_now`](../../docs/core_catalog/bindings/os.lm2#L13929)
 
@@ -244,6 +266,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_ec5bf39100b0e76b).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`os\time\gb\time_now`](../../docs/core_catalog/bindings/os.lm2#L14033)
 
   **Форма вызова [`gb_time_now`](../../docs/core_catalog/bindings/os.lm2#L14033):**
@@ -257,6 +281,8 @@
   Источник: [gb.h:2119](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2119)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_fe7bf01dad07fbb7).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_time_now](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2119)
 
 <a id="purpose-calendar"></a>
 ## Календарь и преобразования
@@ -292,6 +318,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f331d2e63dcccbe8).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_DateTimeToTime](https://wiki.libsdl.org/SDL3/SDL_DateTimeToTime) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`os\time\GetDateTimeLocalePreferences`](../../docs/core_catalog/bindings/os.lm2#L14303)
 
   Получает текущий предпочтительный format даты и времени для языкового стандарта системы.
@@ -309,6 +337,8 @@
   Источник: [SDL_time.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L94) · [SDL_time.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L113)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_babd77ff8381c511).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetDateTimeLocalePreferences](https://wiki.libsdl.org/SDL3/SDL_GetDateTimeLocalePreferences) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`os\time\TimeToDateTime`](../../docs/core_catalog/bindings/os.lm2#L14243)
 
@@ -328,6 +358,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c549fd1ba9cd3131).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_TimeToDateTime](https://wiki.libsdl.org/SDL3/SDL_TimeToDateTime) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`os\time\ctime`](../../docs/core_catalog/bindings/os.lm2#L13892)
 
   apr_ctime эффективно форматирует даты в format ctime(). Это format фиксированной длины, для которого требуется APR_CTIME_LEN byte памяти, включая завершающий терминатор NUL. В отличие от ANSI/ISO C ctime(), apr_ctime() не включает \\n в конце string.
@@ -343,6 +375,8 @@
   Источник: [apr_time.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L199) · [apr_time.h:209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L209)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_cb65e57320ae16da).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`os\time\date_checkmask`](../../docs/core_catalog/bindings/os.lm2#L13987)
 
@@ -362,6 +396,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_c811f3898dfb9c57).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`os\time\date_parse_http`](../../docs/core_catalog/bindings/os.lm2#L13999)
 
   Анализирует дату HTTP в одной из трех стандартных форм:
@@ -379,6 +415,8 @@
   Источник: [apr_date.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_date.h#L62) · [apr_date.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_date.h#L73)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_6b368021b454eb48).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
 - [`os\time\date_parse_rfc`](../../docs/core_catalog/bindings/os.lm2#L14008)
 
@@ -398,6 +436,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_6bc8f1e28e0ba5d1).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`os\time\rfc822_date`](../../docs/core_catalog/bindings/os.lm2#L13900)
 
   apr_rfc822_date эффективно форматирует даты в format RFC822. Это format фиксированной длины, для которого требуется APR_RFC822_DATA_LEN byte памяти, включая завершающий терминатор NUL.
@@ -413,6 +453,8 @@
   Источник: [apr_time.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L187) · [apr_time.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L195)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_3376efedcb637eec).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`os\time\strftime`](../../docs/core_catalog/bindings/os.lm2#L13919)
 
@@ -430,6 +472,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_6e56d70812d582f8).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`os\time\time_exp_gmt`](../../docs/core_catalog/bindings/os.lm2#L13822)
 
   Преобразуйте время в его удобочитаемые компоненты (GMT).
@@ -446,6 +490,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_adc89d8f25415d8c).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`os\time\time_exp_gmt_get`](../../docs/core_catalog/bindings/os.lm2#L13864)
 
   Преобразуйте значение времени из удобочитаемого format в числовое значение apr_time_t, которое всегда представляет GMT.
@@ -461,6 +507,8 @@
   Источник: [apr_time.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L169) · [apr_time.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L175)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_0f84c73a934ea3e9).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 <a id="purpose-waiting"></a>
 ## Ожидание и интервалы
@@ -494,6 +542,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_58c79cf81c6945f7).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetCurrentTime](https://wiki.libsdl.org/SDL3/SDL_GetCurrentTime) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`os\time\GetDayOfWeek`](../../docs/core_catalog/bindings/os.lm2#L14217)
 
   Получите день недели для календарной даты.
@@ -511,6 +561,8 @@
   Источник: [SDL_time.h:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L228) · [SDL_time.h:241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L241)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_23a8169279f48bde).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetDayOfWeek](https://wiki.libsdl.org/SDL3/SDL_GetDayOfWeek) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`os\time\GetDayOfYear`](../../docs/core_catalog/bindings/os.lm2#L14226)
 
@@ -530,6 +582,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_12f235b24ecd6e20).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetDayOfYear](https://wiki.libsdl.org/SDL3/SDL_GetDayOfYear) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`os\time\GetDaysInMonth`](../../docs/core_catalog/bindings/os.lm2#L14201)
 
   Получить количество дней в месяце для данного года.
@@ -547,6 +601,8 @@
   Источник: [SDL_time.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L199) · [SDL_time.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L211)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6b6b34a096f4c7c7).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetDaysInMonth](https://wiki.libsdl.org/SDL3/SDL_GetDaysInMonth) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`os\time\TimeFromWindows`](../../docs/core_catalog/bindings/os.lm2#L14142)
 
@@ -566,6 +622,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ce8458c3fc93a838).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Окно (интерфейс пользователя)](https://ru.wikipedia.org/wiki/%D0%9E%D0%BA%D0%BD%D0%BE_%28%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%84%D0%B5%D0%B9%D1%81_%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8F%29) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_TimeFromWindows](https://wiki.libsdl.org/SDL3/SDL_TimeFromWindows) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`os\time\TimeToWindows`](../../docs/core_catalog/bindings/os.lm2#L14257)
 
   Преобразует время SDL в интервалы времени Windows FILETIME (100-наносекунды с января 1, 1601)..
@@ -581,6 +639,8 @@
   Источник: [SDL_time.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L164) · [SDL_time.h:180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L180)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a60710deae84b656).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Окно (интерфейс пользователя)](https://ru.wikipedia.org/wiki/%D0%9E%D0%BA%D0%BD%D0%BE_%28%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%84%D0%B5%D0%B9%D1%81_%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8F%29) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_TimeToWindows](https://wiki.libsdl.org/SDL3/SDL_TimeToWindows) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`os\time\sleep`](../../docs/core_catalog/bindings/os.lm2#L13759)
 
@@ -598,6 +658,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_157454e1a40ae3f8).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`os\time\time_ansi_put`](../../docs/core_catalog/bindings/os.lm2#L13877)
 
   Преобразование ansi time_t в apr_time_t.
@@ -613,6 +675,8 @@
   Источник: [apr_time.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L125) · [apr_time.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L130)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_4e36f93219853dcb).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 - [`os\time\time_exp_get`](../../docs/core_catalog/bindings/os.lm2#L13857)
 
@@ -630,6 +694,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_fc31fd26b23c19cf).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`os\time\time_exp_lt`](../../docs/core_catalog/bindings/os.lm2#L13829)
 
   Преобразуйте время в его удобочитаемые компоненты в местном часовом поясе.
@@ -646,6 +712,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_f0d846bd4809ec2f).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
 - [`os\time\time_exp_tz`](../../docs/core_catalog/bindings/os.lm2#L13844)
 
   Преобразуйте время в его удобочитаемые компоненты, используя offset от GMT.
@@ -661,5 +729,7 @@
   Источник: [apr_time.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L133) · [apr_time.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L140)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_84a38d165422abb1).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 [Все группы операторов](../operators.ru.md)

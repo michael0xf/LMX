@@ -45,6 +45,8 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_a0bedad9aeabdc21).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+
 - [`net\cn_client_create`](../../docs/core_catalog/bindings/net.lm2#L4100)
 
   **Call shape [`cn_client_create`](../../docs/core_catalog/bindings/net.lm2#L4100):**
@@ -58,6 +60,8 @@ Creation, address binding and connect or listen prepare a connection for communi
   Source: [cute_net.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L340) · [cute_net.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L342)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_87d759b3f449d254).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
 
 - [`net\cn_client_destroy`](../../docs/core_catalog/bindings/net.lm2#L4192)
 
@@ -73,6 +77,8 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_b56355158bb3c14e).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+
 - [`net\cn_client_disconnect`](../../docs/core_catalog/bindings/net.lm2#L4197)
 
   **Call shape [`cn_client_disconnect`](../../docs/core_catalog/bindings/net.lm2#L4197):**
@@ -86,6 +92,8 @@ Creation, address binding and connect or listen prepare a connection for communi
   Source: [cute_net.h:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L358)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_4ef42a1202e7ae3b).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
 
 - [`net\cn_server_create`](../../docs/core_catalog/bindings/net.lm2#L3724)
 
@@ -101,6 +109,8 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_5afffcee93b17b95).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+
 - [`net\cn_server_destroy`](../../docs/core_catalog/bindings/net.lm2#L4206)
 
   **Call shape [`cn_server_destroy`](../../docs/core_catalog/bindings/net.lm2#L4206):**
@@ -114,6 +124,8 @@ Creation, address binding and connect or listen prepare a connection for communi
   Source: [cute_net.h:458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L458)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_8f6a5eb711991e9f).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
 
 - [`net\cn_server_disconnect_client`](../../docs/core_catalog/bindings/net.lm2#L4055)
 
@@ -129,6 +141,8 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_43dae543cc2f087d).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+
 - [`net\cn_server_is_client_connected`](../../docs/core_catalog/bindings/net.lm2#L4042)
 
   **Call shape [`cn_server_is_client_connected`](../../docs/core_catalog/bindings/net.lm2#L4042):**
@@ -142,6 +156,8 @@ Creation, address binding and connect or listen prepare a connection for communi
   Source: [cute_net.h:538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L538)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_8a777f03aeffb190).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
 
 - [`net\enet_host_connect`](../../docs/core_catalog/bindings/net.lm2#L8849)
 
@@ -161,6 +177,8 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_cc3996afb49ea388).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [Repository: enet: enet_host_connect](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L569)
+
 - [`net\enet_host_create`](../../docs/core_catalog/bindings/net.lm2#L9162)
 
   Creates a host for communicating to peers.
@@ -179,6 +197,8 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_d2bf17e64f0360d4).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [Repository: enet: enet_host_create](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L567)
+
 - [`net\enet_host_destroy`](../../docs/core_catalog/bindings/net.lm2#L9263)
 
   Destroys the host and all resources associated with it.
@@ -194,6 +214,8 @@ Creation, address binding and connect or listen prepare a connection for communi
   Source: [host.c:137](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/host.c#L137) · [enet.h:568](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L568)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_f2a35b058b676fe3).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [Repository: enet: enet_host_destroy](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L568)
 
 - [`net\enet_peer_disconnect`](../../docs/core_catalog/bindings/net.lm2#L8912)
 
@@ -211,6 +233,8 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_c325e5a3b04d492e).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [Repository: enet: enet_peer_disconnect](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L588)
+
 - [`net\enet_peer_disconnect_later`](../../docs/core_catalog/bindings/net.lm2#L8920)
 
   Request a disconnection from a peer, but only after all queued outgoing packets are sent. An ENET_EVENT_DISCONNECT event will be generated by enet_host_service() once the disconnection is complete.
@@ -226,6 +250,8 @@ Creation, address binding and connect or listen prepare a connection for communi
   Source: [peer.c:585](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/peer.c#L585) · [enet.h:590](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L590)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_1950d17151ecb8c9).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [Repository: enet: enet_peer_disconnect_later](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L590)
 
 - [`net\enet_peer_disconnect_now`](../../docs/core_catalog/bindings/net.lm2#L8929)
 
@@ -243,6 +269,8 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_6060085453caaf07).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [Repository: enet: enet_peer_disconnect_now](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L589)
+
 - [`net\enet_peer_on_connect`](../../docs/core_catalog/bindings/net.lm2#L9326)
 
   **Call shape [`enet_peer_on_connect`](../../docs/core_catalog/bindings/net.lm2#L9326):**
@@ -257,6 +285,8 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_41efd8f67f308ac1).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [Repository: enet: enet_peer_on_connect](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L601)
+
 - [`net\enet_peer_on_disconnect`](../../docs/core_catalog/bindings/net.lm2#L9331)
 
   **Call shape [`enet_peer_on_disconnect`](../../docs/core_catalog/bindings/net.lm2#L9331):**
@@ -270,6 +300,8 @@ Creation, address binding and connect or listen prepare a connection for communi
   Source: [enet.h:602](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L602)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_59b59a7f1d84b768).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [Repository: enet: enet_peer_on_disconnect](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L602)
 
 - [`net\enet_peer_reset`](../../docs/core_catalog/bindings/net.lm2#L9346)
 
@@ -287,6 +319,8 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_00573c214da3068a).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [Repository: enet: enet_peer_reset](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L587)
+
 - [`net\enet_peer_reset_queues`](../../docs/core_catalog/bindings/net.lm2#L9351)
 
   **Call shape [`enet_peer_reset_queues`](../../docs/core_catalog/bindings/net.lm2#L9351):**
@@ -300,6 +334,8 @@ Creation, address binding and connect or listen prepare a connection for communi
   Source: [enet.h:593](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L593)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_daaa0ba8bd67a553).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [Repository: enet: enet_peer_reset_queues](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L593)
 
 ### Connection options
 
@@ -327,6 +363,8 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_74d57b9c65513642).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+
 - [`net\cn_client_get_incoming_kbps_estimate`](../../docs/core_catalog/bindings/net.lm2#L4169)
 
   **Call shape [`cn_client_get_incoming_kbps_estimate`](../../docs/core_catalog/bindings/net.lm2#L4169):**
@@ -340,6 +378,8 @@ Options control timeouts, buffer sizes and how a connection is serviced.
   Source: [cute_net.h:418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L418)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_1b1863732546e743).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
 
 - [`net\cn_client_get_outgoing_kbps_estimate`](../../docs/core_catalog/bindings/net.lm2#L4174)
 
@@ -355,6 +395,8 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_68112a86a001af33).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+
 - [`net\cn_client_get_rtt_estimate`](../../docs/core_catalog/bindings/net.lm2#L4184)
 
   **Call shape [`cn_client_get_rtt_estimate`](../../docs/core_catalog/bindings/net.lm2#L4184):**
@@ -368,6 +410,8 @@ Options control timeouts, buffer sizes and how a connection is serviced.
   Source: [cute_net.h:417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L417)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_cf0e91312d94f8e9).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
 
 - [`net\cn_client_state_get`](../../docs/core_catalog/bindings/net.lm2#L4221)
 
@@ -383,6 +427,8 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_7198be6c17b22e60).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+
 - [`net\cn_client_state_string`](../../docs/core_catalog/bindings/net.lm2#L3622)
 
   **Call shape [`cn_client_state_string`](../../docs/core_catalog/bindings/net.lm2#L3622):**
@@ -396,6 +442,8 @@ Options control timeouts, buffer sizes and how a connection is serviced.
   Source: [cute_net.h:414](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L414)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_e9cea56344ef5cc6).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
 
 - [`net\cn_server_config_defaults`](../../docs/core_catalog/bindings/net.lm2#L4159)
 
@@ -411,6 +459,8 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_0550ec2dc5571007).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+
 - [`net\cn_server_enable_network_simulator`](../../docs/core_catalog/bindings/net.lm2#L3988)
 
   **Call shape [`cn_server_enable_network_simulator`](../../docs/core_catalog/bindings/net.lm2#L3988):**
@@ -424,6 +474,8 @@ Options control timeouts, buffer sizes and how a connection is serviced.
   Source: [cute_net.h:557](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L557)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_812d61668d1143ec).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
 
 - [`net\cn_server_get_incoming_kbps_estimate`](../../docs/core_catalog/bindings/net.lm2#L4013)
 
@@ -439,6 +491,8 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_9b1f695c0e60fe5a).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+
 - [`net\cn_server_get_outgoing_kbps_estimate`](../../docs/core_catalog/bindings/net.lm2#L4019)
 
   **Call shape [`cn_server_get_outgoing_kbps_estimate`](../../docs/core_catalog/bindings/net.lm2#L4019):**
@@ -453,6 +507,8 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_33c9fc421c204c25).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+
 - [`net\cn_server_get_rtt_estimate`](../../docs/core_catalog/bindings/net.lm2#L4031)
 
   **Call shape [`cn_server_get_rtt_estimate`](../../docs/core_catalog/bindings/net.lm2#L4031):**
@@ -466,6 +522,8 @@ Options control timeouts, buffer sizes and how a connection is serviced.
   Source: [cute_net.h:559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L559)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_5ff53d56cff5b272).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
 
 - [`net\cn_server_set_public_ip`](../../docs/core_catalog/bindings/net.lm2#L3951)
 
@@ -483,6 +541,8 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_5f50bd2ed16fd54f).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+
 - [`net\cn_server_start`](../../docs/core_catalog/bindings/net.lm2#L3940)
 
   Starts up the server, ready to receive new client connections.
@@ -499,6 +559,8 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_ea836941380d6452).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+
 - [`net\cn_server_stop`](../../docs/core_catalog/bindings/net.lm2#L4211)
 
   **Call shape [`cn_server_stop`](../../docs/core_catalog/bindings/net.lm2#L4211):**
@@ -512,6 +574,8 @@ Options control timeouts, buffer sizes and how a connection is serviced.
   Source: [cute_net.h:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L467)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_7a97c4baaa8f5669).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
 
 - [`net\enet_host_bandwidth_limit`](../../docs/core_catalog/bindings/net.lm2#L8785)
 
@@ -529,6 +593,8 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_66940a52dc133bf4).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [Repository: enet: enet_host_bandwidth_limit](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L577)
+
 - [`net\enet_host_bandwidth_throttle`](../../docs/core_catalog/bindings/net.lm2#L9257)
 
   **Call shape [`enet_host_bandwidth_throttle`](../../docs/core_catalog/bindings/net.lm2#L9257):**
@@ -542,6 +608,8 @@ Options control timeouts, buffer sizes and how a connection is serviced.
   Source: [enet.h:578](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L578)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_cfc8bbf50881d96e).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [Repository: enet: enet_host_bandwidth_throttle](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L578)
 
 - [`net\enet_host_broadcast`](../../docs/core_catalog/bindings/net.lm2#L8799)
 
@@ -559,6 +627,8 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_4dcc7ce8c879559e).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [Repository: enet: enet_host_broadcast](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L573)
+
 - [`net\enet_host_channel_limit`](../../docs/core_catalog/bindings/net.lm2#L8874)
 
   Limits the maximum allowed channels of future incoming connections.
@@ -575,6 +645,8 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_031a97569f2c730e).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [Repository: enet: enet_host_channel_limit](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L576)
+
 - [`net\enet_host_compress`](../../docs/core_catalog/bindings/net.lm2#L8861)
 
   Sets the packet compressor the host should use to compress and decompress packets.
@@ -590,6 +662,8 @@ Options control timeouts, buffer sizes and how a connection is serviced.
   Source: [host.c:290](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/host.c#L290) · [enet.h:574](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L574)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_07cc1209f93ed7b7).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [Repository: enet: enet_host_compress](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L574)
 
 - [`net\enet_host_compress_with_range_coder`](../../docs/core_catalog/bindings/net.lm2#L9280)
 
@@ -609,6 +683,8 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_9c5b94a085865ed4).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [Repository: enet: enet_host_compress_with_range_coder](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L575)
+
 - [`net\enet_host_random`](../../docs/core_catalog/bindings/net.lm2#L9249)
 
   **Call shape [`enet_host_random`](../../docs/core_catalog/bindings/net.lm2#L9249):**
@@ -622,6 +698,8 @@ Options control timeouts, buffer sizes and how a connection is serviced.
   Source: [enet.h:580](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L580)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_f654efcba3a07e3f).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [Repository: enet: enet_host_random](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L580)
 
 - [`net\enet_host_random_seed`](../../docs/core_catalog/bindings/net.lm2#L9193)
 
@@ -637,6 +715,8 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_77aa20150b1ea626).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [Repository: enet: enet_host_random_seed](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L579)
+
 - [`net\enet_peer_has_outgoing_commands`](../../docs/core_catalog/bindings/net.lm2#L9318)
 
   **Call shape [`enet_peer_has_outgoing_commands`](../../docs/core_catalog/bindings/net.lm2#L9318):**
@@ -650,6 +730,8 @@ Options control timeouts, buffer sizes and how a connection is serviced.
   Source: [enet.h:594](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L594)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_5ae0330c30d19e1f).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [Repository: enet: enet_peer_has_outgoing_commands](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L594)
 
 - [`net\enet_peer_ping`](../../docs/core_catalog/bindings/net.lm2#L9339)
 
@@ -667,6 +749,8 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_5c9e4bc633700f75).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [Repository: enet: enet_peer_ping](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L584)
+
 - [`net\enet_peer_ping_interval`](../../docs/core_catalog/bindings/net.lm2#L8936)
 
   Sets the interval at which pings will be sent to a peer.
@@ -683,6 +767,8 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_3c4113e5ab3f07b0).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [Repository: enet: enet_peer_ping_interval](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L585)
+
 - [`net\enet_peer_setup_outgoing_command`](../../docs/core_catalog/bindings/net.lm2#L9009)
 
   **Call shape [`enet_peer_setup_outgoing_command`](../../docs/core_catalog/bindings/net.lm2#L9009):**
@@ -697,6 +783,8 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_58e11d7479c3fa9c).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [Repository: enet: enet_peer_setup_outgoing_command](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L595)
+
 - [`net\enet_peer_throttle`](../../docs/core_catalog/bindings/net.lm2#L8900)
 
   **Call shape [`enet_peer_throttle`](../../docs/core_catalog/bindings/net.lm2#L8900):**
@@ -710,6 +798,8 @@ Options control timeouts, buffer sizes and how a connection is serviced.
   Source: [enet.h:592](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L592)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_4843059d4dc2777a).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [Repository: enet: enet_peer_throttle](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L592)
 
 - [`net\enet_peer_throttle_configure`](../../docs/core_catalog/bindings/net.lm2#L8953)
 
@@ -727,6 +817,8 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_d8eaace214de8a19).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [Repository: enet: enet_peer_throttle_configure](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L591)
+
 - [`net\enet_peer_timeout`](../../docs/core_catalog/bindings/net.lm2#L8962)
 
   Sets the timeout parameters for a peer.
@@ -742,6 +834,8 @@ Options control timeouts, buffer sizes and how a connection is serviced.
   Source: [peer.c:474](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/peer.c#L474) · [enet.h:586](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L586)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_dab361d10782627b).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [Repository: enet: enet_peer_timeout](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L586)
 
 ### Sending and receiving data
 
@@ -768,6 +862,8 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_afdd0f2a9111ebd6).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+
 - [`net\cn_server_send`](../../docs/core_catalog/bindings/net.lm2#L3971)
 
   Sends a packet to the client. If the packet size is too large (over 1k bytes) it will be split up and sent in smaller chunks.
@@ -783,6 +879,8 @@ Operations transfer the next chunk or report received data; interpret the result
   Source: [cute_net.h:512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L512) · [cute_net.h:537](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L537)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_7ada3ae9978b32df).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
 
 - [`net\enet_peer_receive`](../../docs/core_catalog/bindings/net.lm2#L9075)
 
@@ -802,6 +900,8 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_289a493a5e43989a).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [Repository: enet: enet_peer_receive](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L583)
+
 - [`net\enet_peer_send`](../../docs/core_catalog/bindings/net.lm2#L8978)
 
   Queues a packet to be sent.
@@ -820,6 +920,8 @@ Operations transfer the next chunk or report received data; interpret the result
   Source: [peer.c:92](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/peer.c#L92) · [enet.h:582](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L582)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_f0b12ca441a9b669).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [Repository: enet: enet_peer_send](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L582)
 
 ### Queues and event servicing
 
@@ -848,6 +950,8 @@ Queues retain pending work and event servicing advances communication.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_d0044db4a141c00b).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+
 - [`net\cn_server_pop_event`](../../docs/core_catalog/bindings/net.lm2#L4082)
 
   Server events notify of when a client connects/disconnects, or has sent a payload packet. You must free the payload packets with `cn_server_free_packet` when done.
@@ -864,6 +968,8 @@ Queues retain pending work and event servicing advances communication.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_8d16859e2d296079).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+
 - [`net\cn_server_update`](../../docs/core_catalog/bindings/net.lm2#L4001)
 
   **Call shape [`cn_server_update`](../../docs/core_catalog/bindings/net.lm2#L4001):**
@@ -877,6 +983,8 @@ Queues retain pending work and event servicing advances communication.
   Source: [cute_net.h:509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L509)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_f24880ae276fdf53).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
 
 - [`net\enet_host_check_events`](../../docs/core_catalog/bindings/net.lm2#L8813)
 
@@ -898,6 +1006,8 @@ Queues retain pending work and event servicing advances communication.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_9231fb418f86124f).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [Repository: enet: enet_host_check_events](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L570)
+
 - [`net\enet_host_flush`](../../docs/core_catalog/bindings/net.lm2#L9269)
 
   Sends any queued packets on the host specified to its designated peers.
@@ -913,6 +1023,8 @@ Queues retain pending work and event servicing advances communication.
   Source: [protocol.c:1745](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/protocol.c#L1745) · [enet.h:572](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L572)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_176ee1420728e47a).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [Repository: enet: enet_host_flush](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L572)
 
 - [`net\enet_host_service`](../../docs/core_catalog/bindings/net.lm2#L8830)
 
@@ -934,6 +1046,8 @@ Queues retain pending work and event servicing advances communication.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_3153064a9e075cfd).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [Repository: enet: enet_host_service](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L571)
+
 - [`net\enet_peer_dispatch_incoming_reliable_commands`](../../docs/core_catalog/bindings/net.lm2#L8991)
 
   **Call shape [`enet_peer_dispatch_incoming_reliable_commands`](../../docs/core_catalog/bindings/net.lm2#L8991):**
@@ -947,6 +1061,8 @@ Queues retain pending work and event servicing advances communication.
   Source: [enet.h:600](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L600)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_7dc1e2c6dd57cb4c).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [Repository: enet: enet_peer_dispatch_incoming_reliable_commands](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L600)
 
 - [`net\enet_peer_dispatch_incoming_unreliable_commands`](../../docs/core_catalog/bindings/net.lm2#L8998)
 
@@ -962,6 +1078,8 @@ Queues retain pending work and event servicing advances communication.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_121daf251e11445c).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [Repository: enet: enet_peer_dispatch_incoming_unreliable_commands](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L599)
+
 - [`net\enet_peer_queue_acknowledgement`](../../docs/core_catalog/bindings/net.lm2#L9043)
 
   **Call shape [`enet_peer_queue_acknowledgement`](../../docs/core_catalog/bindings/net.lm2#L9043):**
@@ -976,6 +1094,8 @@ Queues retain pending work and event servicing advances communication.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_eb73d3dd42a634a3).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [Repository: enet: enet_peer_queue_acknowledgement](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L598)
+
 - [`net\enet_peer_queue_incoming_command`](../../docs/core_catalog/bindings/net.lm2#L9029)
 
   **Call shape [`enet_peer_queue_incoming_command`](../../docs/core_catalog/bindings/net.lm2#L9029):**
@@ -986,9 +1106,11 @@ Queues retain pending work and event servicing advances communication.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [enet.h:597](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L597)
+  Source: [enet.h:597](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L597) · [peer.c:847](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/enet/peer.c#L847)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_7160313a754e0c09).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [Repository: enet: enet_peer_queue_incoming_command](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L597)
 
 - [`net\enet_peer_queue_outgoing_command`](../../docs/core_catalog/bindings/net.lm2#L9061)
 
@@ -1003,5 +1125,7 @@ Queues retain pending work and event servicing advances communication.
   Source: [enet.h:596](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L596)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_28692119266604f9).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [Repository: enet: enet_peer_queue_outgoing_command](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L596)
 
 [All operator groups](../operators.en.md) · [Network operations](net.en.md)

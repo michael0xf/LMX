@@ -38,6 +38,8 @@ PID-регулятор хранит состояние между измерен
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_pid.ru.md#method-capi_3b81ddd5a532c191).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: ПИД-регулятор](https://ru.wikipedia.org/wiki/%D0%9F%D0%98%D0%94-%D1%80%D0%B5%D0%B3%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80) · [Репозиторий: pid: PIDController_Init](https://github.com/pms67/PID/blob/b871f94ebbeba8879304af916bfd63b07630f270/PID.h#L36)
+
 - [`control\PIDController_Update`](../../docs/core_catalog/bindings/control.lm2#L26)
 
   **Форма вызова [`PIDController_Update`](../../docs/core_catalog/bindings/control.lm2#L26):**
@@ -51,6 +53,8 @@ PID-регулятор хранит состояние между измерен
   Источник: [PID.h:37](https://github.com/pms67/PID/blob/b871f94ebbeba8879304af916bfd63b07630f270/PID.h#L37)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_pid.ru.md#method-capi_939f3e869425716a).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: ПИД-регулятор](https://ru.wikipedia.org/wiki/%D0%9F%D0%98%D0%94-%D1%80%D0%B5%D0%B3%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80) · [Репозиторий: pid: PIDController_Update](https://github.com/pms67/PID/blob/b871f94ebbeba8879304af916bfd63b07630f270/PID.h#L37)
 
 <a id="example-capi_939f3e869425716a"></a>
 ### Шаблон вызова: `control\PIDController_Update`

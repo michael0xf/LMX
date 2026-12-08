@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_e89b0a52ecf8cbb8"></a>
 ## `sljit_alloc_memory`
 
@@ -13,7 +15,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 | `size` | `sljit_s32` | — |
 
 **LMX result type:** `@SLJIT_API_FUNC_ATTRIBUTE_void`.
@@ -35,6 +37,8 @@ code\jit\sljit\sljit_alloc_memory(input_compiler input_size)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [sljitLir.h:690](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L690) · [sljitLir.h:699](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L699)
+
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_alloc_memory](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L699)
 
 
 <a id="method-capi_c0d0ccc561e36951"></a>
@@ -67,6 +71,8 @@ code\jit\sljit\sljit_allocate_stack(input_start_size input_max_size input_alloca
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [sljitLir.h:2714](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2714) · [sljitLir.h:2716](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2716)
+
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_allocate_stack](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2716)
 
 
 <a id="method-capi_242972bdfcc2c16c"></a>
@@ -103,6 +109,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:818](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L818) · [sljitLir.h:828](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L828)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_cmp_info](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L828)
+
 
 <a id="method-capi_fe7cf6c412eca20e"></a>
 ## `sljit_compiler_get_allocator_data`
@@ -111,7 +119,7 @@ Source: [sljitLir.h:818](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 
 **LMX result type:** `@`.
 
@@ -133,6 +141,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:701](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L701) · [sljitLir.h:702](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L702)
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_compiler_get_allocator_data](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L702)
+
 
 <a id="method-capi_b1e07e9c1248f388"></a>
 ## `sljit_compiler_get_user_data`
@@ -141,7 +151,7 @@ Source: [sljitLir.h:701](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 
 **LMX result type:** `@`.
 
@@ -161,7 +171,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:705](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L705)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_compiler_get_user_data](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L705)
 
 
 <a id="method-capi_48c07dc146d75ffa"></a>
@@ -171,8 +181,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
-| `user_data` | `@` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
+| `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 static SLJIT_INLINE void sljit_compiler_set_user_data ( struct sljit_compiler * compiler , void * user_data )
@@ -192,6 +202,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:703](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L703) · [sljitLir.h:704](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L704)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_compiler_set_user_data](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L704)
+
 
 <a id="method-capi_06b5b0ec035a99da"></a>
 ## `sljit_compiler_verbose`
@@ -200,8 +212,8 @@ Source: [sljitLir.h:703](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
-| `verbose` | `@FILE` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
+| `verbose` | `@FILE` | C file stream used by the operation. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_void`.
 
@@ -222,6 +234,8 @@ code\jit\sljit\sljit_compiler_verbose(input_compiler input_verbose)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [sljitLir.h:708](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L708) · [sljitLir.h:709](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L709)
+
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_compiler_verbose](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L709)
 
 
 <a id="method-capi_a4af95035a7ed909"></a>
@@ -254,6 +268,8 @@ code\jit\sljit\sljit_create_compiler(input_allocator_data)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [sljitLir.h:663](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L663) · [sljitLir.h:670](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L670)
+
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_create_compiler](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L670)
 
 
 <a id="method-capi_872a5a2a475c00bb"></a>
@@ -308,6 +324,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:2637](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2637) · [sljitLir.h:2661](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2661)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_deserialize_compiler](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2661)
+
 
 <a id="method-capi_296c709d002e404d"></a>
 ## `sljit_emit_aligned_label`
@@ -316,8 +334,8 @@ Source: [sljitLir.h:2637](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
-| `alignment` | `sljit_s32` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
+| `alignment` | `sljit_s32` | Required alignment of the allocated or accessed memory. † |
 | `buffers` | `@struct_sljit_read_only_buffer` | — |
 
 **LMX result type:** `@SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_label`.
@@ -364,6 +382,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:1681](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1681) · [sljitLir.h:1711](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1711)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_emit_aligned_label](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1711)
+
 
 <a id="method-capi_6aa5a5f908f7baf1"></a>
 ## `sljit_emit_atomic_load`
@@ -372,7 +392,7 @@ Source: [sljitLir.h:1681](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 | `op` | `sljit_s32` | — |
 | `dst_reg` | `sljit_s32` | — |
 | `mem_reg` | `sljit_s32` | — |
@@ -414,6 +434,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:2378](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2378) · [sljitLir.h:2401](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2401)
 
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_emit_atomic_load](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2401)
+
 
 <a id="method-capi_22365a0f0e1ca400"></a>
 ## `sljit_emit_atomic_store`
@@ -422,7 +444,7 @@ Source: [sljitLir.h:2378](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 | `op` | `sljit_s32` | — |
 | `src_reg` | `sljit_s32` | — |
 | `mem_reg` | `sljit_s32` | — |
@@ -462,6 +484,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:2405](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2405) · [sljitLir.h:2422](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2422)
 
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_emit_atomic_store](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2422)
+
 
 <a id="method-capi_6b9ddf9c8f47f674"></a>
 ## `sljit_emit_call`
@@ -470,7 +494,7 @@ Source: [sljitLir.h:2405](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 | `type` | `sljit_s32` | — |
 | `arg_types` | `sljit_s32` | — |
 
@@ -496,6 +520,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:1858](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1858) · [sljitLir.h:1864](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1864)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_emit_call](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1864)
+
 
 <a id="method-capi_bf11b4c3cd5e9b56"></a>
 ## `sljit_emit_cmp`
@@ -504,7 +530,7 @@ Source: [sljitLir.h:1858](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 | `type` | `sljit_s32` | — |
 | `src1` | `sljit_s32` | — |
 | `src1w` | `sljit_sw` | — |
@@ -533,6 +559,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:1866](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1866) · [sljitLir.h:1875](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1875)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_emit_cmp](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1875)
+
 
 <a id="method-capi_f8269fd3ab88345d"></a>
 ## `sljit_emit_const`
@@ -541,7 +569,7 @@ Source: [sljitLir.h:1866](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 | `op` | `sljit_s32` | — |
 | `dst` | `sljit_s32` | — |
 | `dstw` | `sljit_sw` | — |
@@ -575,6 +603,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:2440](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2440) · [sljitLir.h:2450](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2450)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_emit_const](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2450)
+
 
 <a id="method-capi_b9e11618c06dbbf5"></a>
 ## `sljit_emit_enter`
@@ -583,7 +613,7 @@ Source: [sljitLir.h:2440](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 | `options` | `sljit_s32` | — |
 | `arg_types` | `sljit_s32` | — |
 | `scratches` | `sljit_s32` | — |
@@ -610,6 +640,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:934](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L934) · [sljitLir.h:937](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L937)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_emit_enter](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L937)
+
 
 <a id="method-capi_e0c4f88879c156c9"></a>
 ## `sljit_emit_fcmp`
@@ -618,7 +650,7 @@ Source: [sljitLir.h:934](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 | `type` | `sljit_s32` | — |
 | `src1` | `sljit_s32` | — |
 | `src1w` | `sljit_sw` | — |
@@ -648,6 +680,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:1879](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1879) · [sljitLir.h:1889](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1889)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_emit_fcmp](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1889)
+
 
 <a id="method-capi_57c4dfc0095f6ae5"></a>
 ## `sljit_emit_fcopy`
@@ -656,7 +690,7 @@ Source: [sljitLir.h:1879](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 | `op` | `sljit_s32` | — |
 | `freg` | `sljit_s32` | — |
 | `reg` | `sljit_s32` | — |
@@ -685,6 +719,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:1656](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1656) · [sljitLir.h:1662](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1662)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_emit_fcopy](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1662)
+
 
 <a id="method-capi_12710799cc4f94d4"></a>
 ## `sljit_emit_fmem`
@@ -693,7 +729,7 @@ Source: [sljitLir.h:1656](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 | `type` | `sljit_s32` | — |
 | `freg` | `sljit_s32` | — |
 | `mem` | `sljit_s32` | — |
@@ -729,6 +765,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:2104](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2104) · [sljitLir.h:2116](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2116)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_emit_fmem](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2116)
+
 
 <a id="method-capi_58369f4d532d513e"></a>
 ## `sljit_emit_fmem_update`
@@ -737,7 +775,7 @@ Source: [sljitLir.h:2104](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 | `type` | `sljit_s32` | — |
 | `freg` | `sljit_s32` | — |
 | `mem` | `sljit_s32` | — |
@@ -771,6 +809,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:2120](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2120) · [sljitLir.h:2130](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2130)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_emit_fmem_update](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2130)
+
 
 <a id="method-capi_83b455229edfb9da"></a>
 ## `sljit_emit_fop1`
@@ -779,7 +819,7 @@ Source: [sljitLir.h:2120](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 | `op` | `sljit_s32` | — |
 | `dst` | `sljit_s32` | — |
 | `dstw` | `sljit_sw` | — |
@@ -806,6 +846,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:1578](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1578) · [sljitLir.h:1582](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1582)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_emit_fop1](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1582)
+
 
 <a id="method-capi_b340ec0317bbb8ec"></a>
 ## `sljit_emit_fop2`
@@ -814,7 +856,7 @@ Source: [sljitLir.h:1578](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 | `op` | `sljit_s32` | — |
 | `dst` | `sljit_s32` | — |
 | `dstw` | `sljit_sw` | — |
@@ -843,6 +885,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:1598](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1598) · [sljitLir.h:1602](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1602)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_emit_fop2](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1602)
+
 
 <a id="method-capi_b9f62ba062960d38"></a>
 ## `sljit_emit_fop2r`
@@ -851,7 +895,7 @@ Source: [sljitLir.h:1598](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 | `op` | `sljit_s32` | — |
 | `dst_freg` | `sljit_s32` | — |
 | `src1` | `sljit_s32` | — |
@@ -879,6 +923,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:1614](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1614) · [sljitLir.h:1615](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1615)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_emit_fop2r](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1615)
+
 
 <a id="method-capi_731e65a0d6314bfa"></a>
 ## `sljit_emit_fselect`
@@ -887,7 +933,7 @@ Source: [sljitLir.h:1614](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 | `type` | `sljit_s32` | — |
 | `dst_freg` | `sljit_s32` | — |
 | `src1` | `sljit_s32` | — |
@@ -925,6 +971,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:2000](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2000) · [sljitLir.h:2015](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2015)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_emit_fselect](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2015)
+
 
 <a id="method-capi_a9ad0efac3ae5827"></a>
 ## `sljit_emit_fset32`
@@ -933,7 +981,7 @@ Source: [sljitLir.h:2000](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 | `freg` | `sljit_s32` | — |
 | `value` | `sljit_f32` | — |
 
@@ -957,6 +1005,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:1620](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1620) · [sljitLir.h:1622](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1622)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_emit_fset32](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1622)
+
 
 <a id="method-capi_6da5fc994adf04f6"></a>
 ## `sljit_emit_fset64`
@@ -965,7 +1015,7 @@ Source: [sljitLir.h:1620](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 | `freg` | `sljit_s32` | — |
 | `value` | `sljit_f64` | — |
 
@@ -987,7 +1037,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:1624](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1624)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_emit_fset64](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1624)
 
 
 <a id="method-capi_49bae83f20a9a67e"></a>
@@ -997,7 +1047,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 | `type` | `sljit_s32` | — |
 | `arg_types` | `sljit_s32` | — |
 | `src` | `sljit_s32` | — |
@@ -1025,6 +1075,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:1929](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1929) · [sljitLir.h:1937](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1937)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_emit_icall](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1937)
+
 
 <a id="method-capi_749a507ea3af7d07"></a>
 ## `sljit_emit_ijump`
@@ -1033,7 +1085,7 @@ Source: [sljitLir.h:1929](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 | `type` | `sljit_s32` | — |
 | `src` | `sljit_s32` | — |
 | `srcw` | `sljit_sw` | — |
@@ -1060,6 +1112,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:1921](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1921) · [sljitLir.h:1927](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1927)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_emit_ijump](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1927)
+
 
 <a id="method-capi_13cfe4257a58a99d"></a>
 ## `sljit_emit_jump`
@@ -1068,7 +1122,7 @@ Source: [sljitLir.h:1921](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 | `type` | `sljit_s32` | — |
 
 **LMX result type:** `@SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_jump`.
@@ -1093,6 +1147,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:1851](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1851) · [sljitLir.h:1856](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1856)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_emit_jump](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1856)
+
 
 <a id="method-capi_d88ccb833f6ff19b"></a>
 ## `sljit_emit_label`
@@ -1101,7 +1157,7 @@ Source: [sljitLir.h:1851](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 
 **LMX result type:** `@SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_label`.
 
@@ -1123,6 +1179,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:1667](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1667) · [sljitLir.h:1669](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1669)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_emit_label](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1669)
+
 
 <a id="method-capi_ddc85f4a8ee2b31e"></a>
 ## `sljit_emit_mem`
@@ -1131,7 +1189,7 @@ Source: [sljitLir.h:1667](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 | `type` | `sljit_s32` | — |
 | `reg` | `sljit_s32` | — |
 | `mem` | `sljit_s32` | — |
@@ -1184,6 +1242,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:2051](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2051) · [sljitLir.h:2079](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2079)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_emit_mem](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2079)
+
 
 <a id="method-capi_e53b20a91e5cd4b5"></a>
 ## `sljit_emit_mem_update`
@@ -1192,7 +1252,7 @@ Source: [sljitLir.h:2051](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 | `type` | `sljit_s32` | — |
 | `reg` | `sljit_s32` | — |
 | `mem` | `sljit_s32` | — |
@@ -1225,6 +1285,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:2083](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2083) · [sljitLir.h:2100](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2100)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_emit_mem_update](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2100)
+
 
 <a id="method-capi_3d0c4359f8810532"></a>
 ## `sljit_emit_op0`
@@ -1233,7 +1295,7 @@ Source: [sljitLir.h:2083](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 | `op` | `sljit_s32` | — |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
@@ -1256,6 +1318,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:1224](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1224) · [sljitLir.h:1230](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1230)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_emit_op0](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1230)
+
 
 <a id="method-capi_e9f435b919df9c97"></a>
 ## `sljit_emit_op1`
@@ -1264,7 +1328,7 @@ Source: [sljitLir.h:1224](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 | `op` | `sljit_s32` | — |
 | `dst` | `sljit_s32` | — |
 | `dstw` | `sljit_sw` | — |
@@ -1293,6 +1357,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitNativeS390X.c:2118](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitNativeS390X.c#L2118) · [sljitLir.h:1313](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1313) · [sljitLir.h:1319](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1319)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_emit_op1](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1319)
+
 
 <a id="method-capi_cee8276803d6605e"></a>
 ## `sljit_emit_op2`
@@ -1301,7 +1367,7 @@ Source: [sljitNativeS390X.c:2118](https://github.com/zherczeg/sljit/blob/23d64b7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 | `op` | `sljit_s32` | — |
 | `dst` | `sljit_s32` | — |
 | `dstw` | `sljit_sw` | — |
@@ -1330,6 +1396,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:1394](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1394) · [sljitLir.h:1400](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1400)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_emit_op2](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1400)
+
 
 <a id="method-capi_cd75c21c3dc411b2"></a>
 ## `sljit_emit_op2_shift`
@@ -1338,7 +1406,7 @@ Source: [sljitLir.h:1394](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 | `op` | `sljit_s32` | — |
 | `dst` | `sljit_s32` | — |
 | `dstw` | `sljit_sw` | — |
@@ -1372,6 +1440,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:1477](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1477) · [sljitLir.h:1482](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1482)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_emit_op2_shift](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1482)
+
 
 <a id="method-capi_6544ad6fbf9e7e21"></a>
 ## `sljit_emit_op2cmpz`
@@ -1380,7 +1450,7 @@ Source: [sljitLir.h:1477](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 | `op` | `sljit_s32` | — |
 | `dst` | `sljit_s32` | — |
 | `dstw` | `sljit_sw` | — |
@@ -1418,6 +1488,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:1897](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1897) · [sljitLir.h:1911](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1911)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_emit_op2cmpz](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1911)
+
 
 <a id="method-capi_e65778ab4885b559"></a>
 ## `sljit_emit_op2r`
@@ -1426,7 +1498,7 @@ Source: [sljitLir.h:1897](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 | `op` | `sljit_s32` | — |
 | `dst_reg` | `sljit_s32` | — |
 | `src1` | `sljit_s32` | — |
@@ -1454,6 +1526,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:1419](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1419) · [sljitLir.h:1420](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1420)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_emit_op2r](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1420)
+
 
 <a id="method-capi_7c9af844d1b221d1"></a>
 ## `sljit_emit_op2u`
@@ -1462,7 +1536,7 @@ Source: [sljitLir.h:1419](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 | `op` | `sljit_s32` | — |
 | `src1` | `sljit_s32` | — |
 | `src1w` | `sljit_sw` | — |
@@ -1489,6 +1563,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:1405](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1405) · [sljitLir.h:1408](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1408)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_emit_op2u](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1408)
+
 
 <a id="method-capi_b5375daf8329889f"></a>
 ## `sljit_emit_op_addr`
@@ -1497,7 +1573,7 @@ Source: [sljitLir.h:1405](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 | `op` | `sljit_s32` | — |
 | `dst` | `sljit_s32` | — |
 | `dstw` | `sljit_sw` | — |
@@ -1522,6 +1598,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:2463](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2463) · [sljitLir.h:2465](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2465)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_emit_op_addr](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2465)
+
 
 <a id="method-capi_bada82f2c1c0695b"></a>
 ## `sljit_emit_op_custom`
@@ -1530,7 +1608,7 @@ Source: [sljitLir.h:2463](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 | `instruction` | `@` | — |
 | `size` | `sljit_u32` | — |
 
@@ -1560,6 +1638,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:2529](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2529) · [sljitLir.h:2540](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2540)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_emit_op_custom](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2540)
+
 
 <a id="method-capi_505ea03dc1f47d16"></a>
 ## `sljit_emit_op_dst`
@@ -1568,7 +1648,7 @@ Source: [sljitLir.h:2529](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 | `op` | `sljit_s32` | — |
 | `dst` | `sljit_s32` | — |
 | `dstw` | `sljit_sw` | — |
@@ -1593,6 +1673,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:1532](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1532) · [sljitLir.h:1538](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1538)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_emit_op_dst](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1538)
+
 
 <a id="method-capi_74952049f64c7b61"></a>
 ## `sljit_emit_op_flags`
@@ -1601,7 +1683,7 @@ Source: [sljitLir.h:1532](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 | `op` | `sljit_s32` | — |
 | `dst` | `sljit_s32` | — |
 | `dstw` | `sljit_sw` | — |
@@ -1635,6 +1717,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:1939](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1939) · [sljitLir.h:1951](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1951)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_emit_op_flags](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1951)
+
 
 <a id="method-capi_b018c06c5401ee25"></a>
 ## `sljit_emit_op_src`
@@ -1643,7 +1727,7 @@ Source: [sljitLir.h:1939](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 | `op` | `sljit_s32` | — |
 | `src` | `sljit_s32` | — |
 | `srcw` | `sljit_sw` | — |
@@ -1668,6 +1752,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:1518](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1518) · [sljitLir.h:1525](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1525)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_emit_op_src](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1525)
+
 
 <a id="method-capi_27c67c56ff6514d4"></a>
 ## `sljit_emit_return`
@@ -1676,7 +1762,7 @@ Source: [sljitLir.h:1518](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 | `op` | `sljit_s32` | — |
 | `src` | `sljit_s32` | — |
 | `srcw` | `sljit_sw` | — |
@@ -1699,7 +1785,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:967](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L967)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_emit_return](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L967)
 
 
 <a id="method-capi_37a2c9f6df6f1bf7"></a>
@@ -1709,7 +1795,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 | `src` | `sljit_s32` | — |
 | `srcw` | `sljit_sw` | — |
 
@@ -1733,6 +1819,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:970](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L970) · [sljitLir.h:978](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L978)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_emit_return_to](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L978)
+
 
 <a id="method-capi_f57e898c45e43f9c"></a>
 ## `sljit_emit_return_void`
@@ -1741,7 +1829,7 @@ Source: [sljitLir.h:970](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
@@ -1763,6 +1851,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:958](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L958) · [sljitLir.h:965](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L965)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_emit_return_void](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L965)
+
 
 <a id="method-capi_710286f6686cd228"></a>
 ## `sljit_emit_select`
@@ -1771,7 +1861,7 @@ Source: [sljitLir.h:958](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 | `type` | `sljit_s32` | — |
 | `dst_reg` | `sljit_s32` | — |
 | `src1` | `sljit_s32` | — |
@@ -1828,6 +1918,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:1961](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1961) · [sljitLir.h:1995](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1995)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_emit_select](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1995)
+
 
 <a id="method-capi_32703b839d146144"></a>
 ## `sljit_emit_shift_into`
@@ -1836,7 +1928,7 @@ Source: [sljitLir.h:1961](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 | `op` | `sljit_s32` | — |
 | `dst_reg` | `sljit_s32` | — |
 | `src1_reg` | `sljit_s32` | — |
@@ -1864,6 +1956,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:1459](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1459) · [sljitLir.h:1464](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1464)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_emit_shift_into](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1464)
+
 
 <a id="method-capi_24434f760eb220a0"></a>
 ## `sljit_emit_simd_extend`
@@ -1872,7 +1966,7 @@ Source: [sljitLir.h:1459](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 | `type` | `sljit_s32` | — |
 | `vreg` | `sljit_s32` | — |
 | `src` | `sljit_s32` | — |
@@ -1911,6 +2005,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:2295](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2295) · [sljitLir.h:2313](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2313)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_emit_simd_extend](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2313)
+
 
 <a id="method-capi_f4e79027b1601892"></a>
 ## `sljit_emit_simd_lane_mov`
@@ -1919,7 +2015,7 @@ Source: [sljitLir.h:2295](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 | `type` | `sljit_s32` | — |
 | `vreg` | `sljit_s32` | — |
 | `lane_index` | `sljit_s32` | — |
@@ -1968,6 +2064,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:2234](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2234) · [sljitLir.h:2261](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2261)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_emit_simd_lane_mov](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2261)
+
 
 <a id="method-capi_35d416cd69e0bd0f"></a>
 ## `sljit_emit_simd_lane_replicate`
@@ -1976,7 +2074,7 @@ Source: [sljitLir.h:2234](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 | `type` | `sljit_s32` | — |
 | `vreg` | `sljit_s32` | — |
 | `src` | `sljit_s32` | — |
@@ -2014,6 +2112,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:2265](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2265) · [sljitLir.h:2280](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2280)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_emit_simd_lane_replicate](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2280)
+
 
 <a id="method-capi_fe406532e63186fd"></a>
 ## `sljit_emit_simd_mov`
@@ -2022,7 +2122,7 @@ Source: [sljitLir.h:2265](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 | `type` | `sljit_s32` | — |
 | `vreg` | `sljit_s32` | — |
 | `srcdst` | `sljit_s32` | — |
@@ -2064,6 +2164,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:2183](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2183) · [sljitLir.h:2201](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2201)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_emit_simd_mov](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2201)
+
 
 <a id="method-capi_44249766b2c6bf1a"></a>
 ## `sljit_emit_simd_op2`
@@ -2072,7 +2174,7 @@ Source: [sljitLir.h:2183](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 | `type` | `sljit_s32` | — |
 | `dst_vreg` | `sljit_s32` | — |
 | `src1_vreg` | `sljit_s32` | — |
@@ -2112,6 +2214,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:2346](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2346) · [sljitLir.h:2361](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2361)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_emit_simd_op2](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2361)
+
 
 <a id="method-capi_62fad6277fa678c6"></a>
 ## `sljit_emit_simd_replicate`
@@ -2120,7 +2224,7 @@ Source: [sljitLir.h:2346](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 | `type` | `sljit_s32` | — |
 | `vreg` | `sljit_s32` | — |
 | `src` | `sljit_s32` | — |
@@ -2161,6 +2265,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:2205](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2205) · [sljitLir.h:2223](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2223)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_emit_simd_replicate](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2223)
+
 
 <a id="method-capi_df1a6fd74c14c05f"></a>
 ## `sljit_emit_simd_sign`
@@ -2169,7 +2275,7 @@ Source: [sljitLir.h:2205](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 | `type` | `sljit_s32` | — |
 | `vreg` | `sljit_s32` | — |
 | `dst` | `sljit_s32` | — |
@@ -2206,6 +2312,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:2317](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2317) · [sljitLir.h:2331](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2331)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_emit_simd_sign](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2331)
+
 
 <a id="method-capi_9501204662de9933"></a>
 ## `sljit_free_code`
@@ -2237,6 +2345,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:733](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L733) · [sljitLir.h:735](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L735)
 
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_free_code](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L735)
+
 
 <a id="method-capi_7dfaf473734e3b73"></a>
 ## `sljit_free_compiler`
@@ -2245,7 +2355,7 @@ Source: [sljitLir.h:733](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_void`.
 
@@ -2266,6 +2376,8 @@ code\jit\sljit\sljit_free_compiler(input_compiler)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [sljitLir.h:672](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L672) · [sljitLir.h:673](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L673)
+
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_free_compiler](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L673)
 
 
 <a id="method-capi_4f0fb179182bcbb8"></a>
@@ -2298,6 +2410,8 @@ Source: [sljitLir.h:2717](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_free_stack](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2717)
+
 
 <a id="method-capi_56bef411404977c5"></a>
 ## `sljit_free_unused_memory_exec`
@@ -2326,6 +2440,8 @@ This operation takes no arguments. Its native build profile and documented prere
 
 Source: [sljitLir.h:2776](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2776) · [sljitLir.h:2781](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2781)
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_free_unused_memory_exec](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2781)
+
 
 <a id="method-capi_19caaac27d8c7c51"></a>
 ## `sljit_generate_code`
@@ -2334,7 +2450,7 @@ Source: [sljitLir.h:2776](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 | `options` | `sljit_s32` | — |
 | `exec_allocator_data` | `@` | — |
 
@@ -2362,6 +2478,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:724](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L724) · [sljitLir.h:731](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L731)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_generate_code](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L731)
+
 
 <a id="method-capi_b9a63a4225f0c477"></a>
 ## `sljit_get_compiler_error`
@@ -2370,7 +2488,7 @@ Source: [sljitLir.h:724](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 
 **LMX result type:** `sljit_s32`.
 
@@ -2391,6 +2509,8 @@ code\jit\sljit\sljit_get_compiler_error(input_compiler)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [sljitLir.h:675](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L675) · [sljitLir.h:680](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L680)
+
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_get_compiler_error](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L680)
 
 
 <a id="method-capi_15d73ba7aaf58862"></a>
@@ -2422,6 +2542,8 @@ Source: [sljitLir.h:2488](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_get_const_addr](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2488)
+
 
 <a id="method-capi_37f7766a0f632dd7"></a>
 ## `sljit_get_executable_offset`
@@ -2430,7 +2552,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 
 **LMX result type:** `sljit_sw`.
 
@@ -2454,6 +2576,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:737](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L737) · [sljitLir.h:746](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L746)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_get_executable_offset](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L746)
+
 
 <a id="method-capi_46300508dc8ab139"></a>
 ## `sljit_get_first_const`
@@ -2462,7 +2586,7 @@ Source: [sljitLir.h:737](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 
 **LMX result type:** `@struct_sljit_const`.
 
@@ -2482,7 +2606,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:2579](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2579)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_get_first_const](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2579)
 
 
 <a id="method-capi_5a839b5f4ebd55b6"></a>
@@ -2492,7 +2616,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 
 **LMX result type:** `@struct_sljit_jump`.
 
@@ -2512,7 +2636,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:2578](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2578)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_get_first_jump](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2578)
 
 
 <a id="method-capi_d095412b00b097f6"></a>
@@ -2522,7 +2646,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 
 **LMX result type:** `@struct_sljit_label`.
 
@@ -2544,6 +2668,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:2572](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2572) · [sljitLir.h:2577](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2577)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_get_first_label](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2577)
+
 
 <a id="method-capi_406080f344b99a1e"></a>
 ## `sljit_get_generated_code_size`
@@ -2552,7 +2678,7 @@ Source: [sljitLir.h:2572](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 
 **LMX result type:** `sljit_uw`.
 
@@ -2576,6 +2702,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:748](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L748) · [sljitLir.h:752](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L752)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_get_generated_code_size](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L752)
+
 
 <a id="method-capi_aee8914cb283a0d3"></a>
 ## `sljit_get_jump_addr`
@@ -2584,7 +2712,7 @@ Source: [sljitLir.h:748](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `jump` | `@struct_sljit_jump` | — |
+| `jump` | `@struct_sljit_jump` | Generated jump or call whose target can be assigned. † |
 
 **LMX result type:** `sljit_uw`.
 
@@ -2606,6 +2734,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:2483](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2483) · [sljitLir.h:2487](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2487)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_get_jump_addr](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2487)
+
 
 <a id="method-capi_0f1a0192338594a0"></a>
 ## `sljit_get_label_abs_addr`
@@ -2614,7 +2744,7 @@ Source: [sljitLir.h:2483](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `label` | `@struct_sljit_label` | — |
+| `label` | `@struct_sljit_label` | Label marking a position in the generated instruction stream. † |
 
 **LMX result type:** `sljit_uw`.
 
@@ -2634,7 +2764,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:2478](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2478)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_get_label_abs_addr](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2478)
 
 
 <a id="method-capi_1d168eeab7ab7dd9"></a>
@@ -2644,7 +2774,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `label` | `@struct_sljit_label` | — |
+| `label` | `@struct_sljit_label` | Label marking a position in the generated instruction stream. † |
 
 **LMX result type:** `sljit_uw`.
 
@@ -2670,6 +2800,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:2468](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2468) · [sljitLir.h:2476](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2476)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_get_label_addr](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2476)
+
 
 <a id="method-capi_3e1db3cf0361fb88"></a>
 ## `sljit_get_label_index`
@@ -2678,7 +2810,7 @@ Source: [sljitLir.h:2468](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `label` | `@struct_sljit_label` | — |
+| `label` | `@struct_sljit_label` | Label marking a position in the generated instruction stream. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_uw`.
 
@@ -2704,6 +2836,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:2585](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2585) · [sljitLir.h:2594](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2594)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_get_label_index](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2594)
+
 
 <a id="method-capi_a59a49327611f990"></a>
 ## `sljit_get_local_base`
@@ -2712,7 +2846,7 @@ Source: [sljitLir.h:2585](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 | `dst` | `sljit_s32` | — |
 | `dstw` | `sljit_sw` | — |
 | `offset` | `sljit_sw` | — |
@@ -2741,6 +2875,8 @@ code\jit\sljit\sljit_get_local_base(input_compiler input_dst input_dstw input_of
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [sljitLir.h:2427](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2427) · [sljitLir.h:2438](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2438)
+
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_get_local_base](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2438)
 
 
 <a id="method-capi_15e35a565499d4c7"></a>
@@ -2772,6 +2908,8 @@ Source: [sljitLir.h:2583](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_get_next_const](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2583)
+
 
 <a id="method-capi_2f7cc0cfca1c0862"></a>
 ## `sljit_get_next_jump`
@@ -2780,7 +2918,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `jump` | `@struct_sljit_jump` | — |
+| `jump` | `@struct_sljit_jump` | Generated jump or call whose target can be assigned. † |
 
 **LMX result type:** `@struct_sljit_jump`.
 
@@ -2800,7 +2938,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:2582](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2582)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_get_next_jump](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2582)
 
 
 <a id="method-capi_0f5e97140ac38178"></a>
@@ -2810,7 +2948,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `label` | `@struct_sljit_label` | — |
+| `label` | `@struct_sljit_label` | Label marking a position in the generated instruction stream. † |
 
 **LMX result type:** `@struct_sljit_label`.
 
@@ -2830,7 +2968,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:2581](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2581)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_get_next_label](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2581)
 
 
 <a id="method-capi_33ffb3378d7e33f7"></a>
@@ -2859,6 +2997,8 @@ code\jit\sljit\sljit_get_platform_name()
 This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 Source: [sljitLir.h:2668](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2668) · [sljitLir.h:2671](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2671)
+
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_get_platform_name](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2671)
 
 
 <a id="method-capi_c1043f8d4f46cc27"></a>
@@ -2903,6 +3043,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:2512](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2512) · [sljitLir.h:2527](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2527)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_get_register_index](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2527)
+
 
 <a id="method-capi_fa5718aae5b7d38b"></a>
 ## `sljit_has_cpu_feature`
@@ -2933,6 +3075,8 @@ Source: [sljitLir.h:816](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_has_cpu_feature](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L816)
+
 
 <a id="method-capi_20f5537baa7c3a08"></a>
 ## `sljit_jump_get_label`
@@ -2941,7 +3085,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `jump` | `@struct_sljit_jump` | — |
+| `jump` | `@struct_sljit_jump` | Generated jump or call whose target can be assigned. † |
 
 **LMX result type:** `@struct_sljit_label`.
 
@@ -2961,7 +3105,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:2601](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2601)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_jump_get_label](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2601)
 
 
 <a id="method-capi_b4def31a1a0d27b6"></a>
@@ -2971,7 +3115,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `jump` | `@struct_sljit_jump` | — |
+| `jump` | `@struct_sljit_jump` | Generated jump or call whose target can be assigned. † |
 
 **LMX result type:** `sljit_uw`.
 
@@ -2991,7 +3135,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:2603](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2603)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_jump_get_target](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2603)
 
 
 <a id="method-capi_2fd3eb74e4e623bc"></a>
@@ -3001,7 +3145,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `jump` | `@struct_sljit_jump` | — |
+| `jump` | `@struct_sljit_jump` | Generated jump or call whose target can be assigned. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
@@ -3023,6 +3167,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:2596](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2596) · [sljitLir.h:2600](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2600)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_jump_has_label](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2600)
+
 
 <a id="method-capi_32cc30e5e6f91921"></a>
 ## `sljit_jump_has_target`
@@ -3031,7 +3177,7 @@ Source: [sljitLir.h:2596](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `jump` | `@struct_sljit_jump` | — |
+| `jump` | `@struct_sljit_jump` | Generated jump or call whose target can be assigned. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
@@ -3051,7 +3197,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:2602](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2602)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_jump_has_target](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2602)
 
 
 <a id="method-capi_2d956b71920baa4d"></a>
@@ -3061,7 +3207,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `jump` | `@struct_sljit_jump` | — |
+| `jump` | `@struct_sljit_jump` | Generated jump or call whose target can be assigned. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
@@ -3081,7 +3227,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:2604](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2604)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_jump_is_mov_addr](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2604)
 
 
 <a id="method-capi_a79ca1cd787517cf"></a>
@@ -3115,6 +3261,8 @@ Source: [sljitLir.h:2499](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_read_only_buffer_end_writing](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2499)
+
 
 <a id="method-capi_ce2eda03dea317c4"></a>
 ## `sljit_read_only_buffer_start_writing`
@@ -3147,6 +3295,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:2496](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2496) · [sljitLir.h:2498](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2498)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_read_only_buffer_start_writing](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2498)
+
 
 <a id="method-capi_e2201e439a5d8198"></a>
 ## `sljit_serialize_compiler`
@@ -3155,7 +3305,7 @@ Source: [sljitLir.h:2496](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 | `options` | `sljit_s32` | — |
 | `size` | `@sljit_uw` | — |
 
@@ -3194,6 +3344,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:2612](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2612) · [sljitLir.h:2634](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2634)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_serialize_compiler](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2634)
+
 
 <a id="method-capi_7c032810fffdca05"></a>
 ## `sljit_set_compiler_memory_error`
@@ -3202,7 +3354,7 @@ Source: [sljitLir.h:2612](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_void`.
 
@@ -3223,6 +3375,8 @@ code\jit\sljit\sljit_set_compiler_memory_error(input_compiler)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [sljitLir.h:682](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L682) · [sljitLir.h:688](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L688)
+
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_set_compiler_memory_error](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L688)
 
 
 <a id="method-capi_2cd05aab0b797262"></a>
@@ -3257,6 +3411,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:2493](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2493) · [sljitLir.h:2494](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2494)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_set_const](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2494)
+
 
 <a id="method-capi_0e16c90d30ed64b3"></a>
 ## `sljit_set_context`
@@ -3265,7 +3421,7 @@ Source: [sljitLir.h:2493](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 | `options` | `sljit_s32` | — |
 | `arg_types` | `sljit_s32` | — |
 | `scratches` | `sljit_s32` | — |
@@ -3298,6 +3454,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:941](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L941) · [sljitLir.h:954](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L954)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_set_context](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L954)
+
 
 <a id="method-capi_bfc39a8d1d233241"></a>
 ## `sljit_set_current_flags`
@@ -3306,7 +3464,7 @@ Source: [sljitLir.h:941](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `compiler` | `@struct_sljit_compiler` | — |
+| `compiler` | `@struct_sljit_compiler` | JIT code-emission context used to build the instruction stream. † |
 | `current_flags` | `sljit_s32` | — |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_void`.
@@ -3331,6 +3489,8 @@ code\jit\sljit\sljit_set_current_flags(input_compiler input_current_flags)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [sljitLir.h:2558](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2558) · [sljitLir.h:2565](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2565)
+
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_set_current_flags](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2565)
 
 
 <a id="method-capi_97843b57a7cf1127"></a>
@@ -3367,6 +3527,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitNativePPC_common.c:270](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitNativePPC_common.c#L270) · [sljitLir.h:2768](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2768) · [sljitLir.h:2771](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2771)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_set_function_context](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2771)
+
 
 <a id="method-capi_47e5e6375a190554"></a>
 ## `sljit_set_jump_addr`
@@ -3399,6 +3561,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:2490](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2490) · [sljitLir.h:2492](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2492)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_set_jump_addr](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2492)
+
 
 <a id="method-capi_4c91f95f854e2630"></a>
 ## `sljit_set_label`
@@ -3407,8 +3571,8 @@ Source: [sljitLir.h:2490](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `jump` | `@struct_sljit_jump` | — |
-| `label` | `@struct_sljit_label` | — |
+| `jump` | `@struct_sljit_jump` | Generated jump or call whose target can be assigned. † |
+| `label` | `@struct_sljit_label` | Label marking a position in the generated instruction stream. † |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_void`.
 
@@ -3430,6 +3594,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sljitLir.h:1916](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1916) · [sljitLir.h:1917](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1917)
 
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_set_label](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1917)
+
 
 <a id="method-capi_d811d6781fc64e0e"></a>
 ## `sljit_set_target`
@@ -3438,7 +3604,7 @@ Source: [sljitLir.h:1916](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `jump` | `@struct_sljit_jump` | — |
+| `jump` | `@struct_sljit_jump` | Generated jump or call whose target can be assigned. † |
 | `target` | `sljit_uw` | — |
 
 **LMX result type:** `SLJIT_API_FUNC_ATTRIBUTE_void`.
@@ -3460,6 +3626,8 @@ code\jit\sljit\sljit_set_target(input_jump input_target)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [sljitLir.h:1918](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1918) · [sljitLir.h:1919](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1919)
+
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_set_target](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1919)
 
 
 <a id="method-capi_118ab28167165076"></a>
@@ -3508,3 +3676,5 @@ code\jit\sljit\sljit_stack_resize(input_stack input_new_start input_extra_alloca
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [sljitLir.h:2719](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2719) · [sljitLir.h:2743](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2743)
+
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [Repository: sljit: sljit_stack_resize](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2743)

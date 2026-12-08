@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_3fede6602bf80f33"></a>
 ## `cmp_init`
 
@@ -13,7 +15,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `buf` | `@` | — |
 | `read` | `cmp_reader` | — |
 | `skip` | `cmp_skipper` | — |
@@ -45,6 +47,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:126](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L126) · [cmp.h:137](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L137)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_init](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L137)
+
 
 <a id="method-capi_08f8746b69de6589"></a>
 ## `cmp_mp_version`
@@ -73,6 +77,8 @@ This operation takes no arguments. Its native build profile and documented prere
 
 Source: [cmp.h:144](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L144) · [cmp.h:145](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L145)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_mp_version](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L145)
+
 
 <a id="method-capi_a349d6df85ff3434"></a>
 ## `cmp_object_as_array`
@@ -81,7 +87,7 @@ Source: [cmp.h:144](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
 | `size` | `@uint32_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -102,7 +108,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:546](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L546)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_object_as_array](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L546)
 
 
 <a id="method-capi_3f4e9f8a777e8c8f"></a>
@@ -112,7 +118,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
 | `size` | `@uint32_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -133,7 +139,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:545](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L545)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_object_as_bin](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L545)
 
 
 <a id="method-capi_20e4b5ec0be71f3b"></a>
@@ -143,7 +149,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
 | `b` | `@native_bool` | — |
 
 **LMX result type:** `native_bool`.
@@ -164,7 +170,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:543](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L543)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_object_as_bool](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L543)
 
 
 <a id="method-capi_b55fc75e15ec4e10"></a>
@@ -174,7 +180,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
 | `c` | `@int8_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -195,7 +201,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:531](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L531)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_object_as_char](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L531)
 
 
 <a id="method-capi_f663c09d77551222"></a>
@@ -205,7 +211,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
 | `d` | `@double` | — |
 
 **LMX result type:** `native_bool`.
@@ -226,7 +232,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:542](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L542)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_object_as_double](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L542)
 
 
 <a id="method-capi_099616cade140962"></a>
@@ -236,7 +242,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
 | `type` | `@int8_t` | — |
 | `size` | `@uint32_t` | — |
 
@@ -258,7 +264,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:548](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L548)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_object_as_ext](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L548)
 
 
 <a id="method-capi_6b360e7e2776082f"></a>
@@ -268,7 +274,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
 | `f` | `@float` | — |
 
 **LMX result type:** `native_bool`.
@@ -289,7 +295,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:541](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L541)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_object_as_float](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L541)
 
 
 <a id="method-capi_d80f076aa2057ba9"></a>
@@ -299,7 +305,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
 | `i` | `@int32_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -320,7 +326,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:533](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L533)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_object_as_int](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L533)
 
 
 <a id="method-capi_0fc31368ad0faa54"></a>
@@ -330,7 +336,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
 | `d` | `@int64_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -351,7 +357,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:534](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L534)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_object_as_long](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L534)
 
 
 <a id="method-capi_1b573a2e8fa7660f"></a>
@@ -361,7 +367,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
 | `size` | `@uint32_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -382,7 +388,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:547](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L547)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_object_as_map](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L547)
 
 
 <a id="method-capi_d654b1afb8f02b91"></a>
@@ -392,7 +398,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
 | `s` | `@int16_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -413,7 +419,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:532](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L532)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_object_as_short](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L532)
 
 
 <a id="method-capi_442eb744dfa1c7d2"></a>
@@ -423,7 +429,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
 | `d` | `@int64_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -444,7 +450,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:535](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L535)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_object_as_sinteger](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L535)
 
 
 <a id="method-capi_fa39518565586329"></a>
@@ -454,7 +460,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
 | `size` | `@uint32_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -475,7 +481,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:544](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L544)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_object_as_str](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L544)
 
 
 <a id="method-capi_3007fc834a02c3ff"></a>
@@ -485,7 +491,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
 | `c` | `@uint8_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -506,7 +512,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:536](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L536)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_object_as_uchar](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L536)
 
 
 <a id="method-capi_883053314cf11aa8"></a>
@@ -516,7 +522,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
 | `i` | `@uint32_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -537,7 +543,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:538](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L538)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_object_as_uint](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L538)
 
 
 <a id="method-capi_fdcd079d931ab1d3"></a>
@@ -547,7 +553,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
 | `u` | `@uint64_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -568,7 +574,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:540](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L540)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_object_as_uinteger](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L540)
 
 
 <a id="method-capi_6d6babbc95cdf40b"></a>
@@ -578,7 +584,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
 | `u` | `@uint64_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -599,7 +605,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:539](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L539)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_object_as_ulong](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L539)
 
 
 <a id="method-capi_6a6599d19c1ae86e"></a>
@@ -609,7 +615,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
 | `s` | `@uint16_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -630,7 +636,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:537](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L537)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_object_as_ushort](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L537)
 
 
 <a id="method-capi_91b77528e98c2eed"></a>
@@ -640,7 +646,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
 
 **LMX result type:** `native_bool`.
 
@@ -660,7 +666,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:527](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L527)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_object_is_array](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L527)
 
 
 <a id="method-capi_f72b4aa6c9a1cfce"></a>
@@ -670,7 +676,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
 
 **LMX result type:** `native_bool`.
 
@@ -690,7 +696,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:526](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L526)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_object_is_bin](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L526)
 
 
 <a id="method-capi_00fbcc382aa185d3"></a>
@@ -700,7 +706,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
 
 **LMX result type:** `native_bool`.
 
@@ -720,7 +726,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:524](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L524)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_object_is_bool](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L524)
 
 
 <a id="method-capi_ad8d08967e7cc141"></a>
@@ -730,7 +736,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
 
 **LMX result type:** `native_bool`.
 
@@ -750,7 +756,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:511](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L511)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_object_is_char](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L511)
 
 
 <a id="method-capi_56eefb40807336ef"></a>
@@ -760,7 +766,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
 
 **LMX result type:** `native_bool`.
 
@@ -780,7 +786,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:522](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L522)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_object_is_double](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L522)
 
 
 <a id="method-capi_01aefe347850432f"></a>
@@ -790,7 +796,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
 
 **LMX result type:** `native_bool`.
 
@@ -810,7 +816,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:529](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L529)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_object_is_ext](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L529)
 
 
 <a id="method-capi_92faedb4bd201a55"></a>
@@ -820,7 +826,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
 
 **LMX result type:** `native_bool`.
 
@@ -840,7 +846,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:521](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L521)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_object_is_float](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L521)
 
 
 <a id="method-capi_17b1de9630b7c7c5"></a>
@@ -850,7 +856,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
 
 **LMX result type:** `native_bool`.
 
@@ -870,7 +876,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:513](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L513)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_object_is_int](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L513)
 
 
 <a id="method-capi_46221a274e9be8e1"></a>
@@ -913,6 +919,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.c:3066](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.c#L3066) · [cmp.h:514](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L514)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_object_is_long](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L514)
+
 
 <a id="method-capi_21d879cc75dcaa27"></a>
 ## `cmp_object_is_map`
@@ -921,7 +929,7 @@ Source: [cmp.c:3066](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62eb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
 
 **LMX result type:** `native_bool`.
 
@@ -941,7 +949,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:528](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L528)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_object_is_map](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L528)
 
 
 <a id="method-capi_6a53fb22002fd686"></a>
@@ -951,7 +959,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
 
 **LMX result type:** `native_bool`.
 
@@ -971,7 +979,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:523](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L523)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_object_is_nil](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L523)
 
 
 <a id="method-capi_b1f5869b26b1c635"></a>
@@ -981,7 +989,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1001,7 +1009,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:512](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L512)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_object_is_short](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L512)
 
 
 <a id="method-capi_41246de74ca34323"></a>
@@ -1011,7 +1019,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1031,7 +1039,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:515](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L515)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_object_is_sinteger](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L515)
 
 
 <a id="method-capi_1ac5dff37f26a81e"></a>
@@ -1041,7 +1049,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1061,7 +1069,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:525](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L525)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_object_is_str](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L525)
 
 
 <a id="method-capi_7bba487c44e95017"></a>
@@ -1071,7 +1079,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1091,7 +1099,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:516](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L516)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_object_is_uchar](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L516)
 
 
 <a id="method-capi_b0b69161659ae720"></a>
@@ -1101,7 +1109,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1121,7 +1129,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:518](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L518)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_object_is_uint](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L518)
 
 
 <a id="method-capi_a63029ee591e75fe"></a>
@@ -1131,7 +1139,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1151,7 +1159,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:520](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L520)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_object_is_uinteger](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L520)
 
 
 <a id="method-capi_ff0157105cb8d1d3"></a>
@@ -1161,7 +1169,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1181,7 +1189,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:519](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L519)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_object_is_ulong](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L519)
 
 
 <a id="method-capi_d1e4a15e0b84f446"></a>
@@ -1191,7 +1199,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1211,7 +1219,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:517](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L517)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_object_is_ushort](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L517)
 
 
 <a id="method-capi_e546ee344773b4e7"></a>
@@ -1221,8 +1229,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
-| `obj` | `@const_cmp_object_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
+| `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
 | `data` | `@` | — |
 | `buf_size` | `uint32_t` | — |
 
@@ -1244,7 +1252,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:551](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L551)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_object_to_bin](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L551)
 
 
 <a id="method-capi_052002edec359ef7"></a>
@@ -1254,8 +1262,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
-| `obj` | `@const_cmp_object_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
+| `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
 | `data` | `@char` | — |
 | `buf_size` | `uint32_t` | — |
 
@@ -1277,7 +1285,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:550](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L550)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_object_to_str](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L550)
 
 
 <a id="method-capi_22f8817c61e3d3ba"></a>
@@ -1287,7 +1295,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `size` | `@uint32_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -1310,6 +1318,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:311](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L311) · [cmp.h:312](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L312)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_array](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L312)
+
 
 <a id="method-capi_7220f2a38690864d"></a>
 ## `cmp_read_bin`
@@ -1318,7 +1328,7 @@ Source: [cmp.h:311](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `data` | `@` | — |
 | `size` | `@uint32_t` | — |
 
@@ -1342,6 +1352,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:308](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L308) · [cmp.h:309](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L309)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_bin](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L309)
+
 
 <a id="method-capi_84ad69c964891e61"></a>
 ## `cmp_read_bin_size`
@@ -1350,7 +1362,7 @@ Source: [cmp.h:308](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `size` | `@uint32_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -1373,6 +1385,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:305](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L305) · [cmp.h:306](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L306)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_bin_size](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L306)
+
 
 <a id="method-capi_84d40b2abdd0f6e5"></a>
 ## `cmp_read_bool`
@@ -1381,7 +1395,7 @@ Source: [cmp.h:305](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `b` | `@native_bool` | — |
 
 **LMX result type:** `native_bool`.
@@ -1404,6 +1418,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:287](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L287) · [cmp.h:288](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L288)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_bool](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L288)
+
 
 <a id="method-capi_83de7996539440de"></a>
 ## `cmp_read_bool_as_u8`
@@ -1412,7 +1428,7 @@ Source: [cmp.h:287](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `b` | `@uint8_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -1435,6 +1451,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:290](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L290) · [cmp.h:294](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L294)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_bool_as_u8](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L294)
+
 
 <a id="method-capi_10dc3be6cc15a17a"></a>
 ## `cmp_read_char`
@@ -1443,7 +1461,7 @@ Source: [cmp.h:290](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `c` | `@int8_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -1466,6 +1484,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:246](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L246) · [cmp.h:247](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L247)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_char](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L247)
+
 
 <a id="method-capi_cd203e526f8457d0"></a>
 ## `cmp_read_decimal`
@@ -1474,7 +1494,7 @@ Source: [cmp.h:246](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `d` | `@double` | — |
 
 **LMX result type:** `native_bool`.
@@ -1497,6 +1517,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:276](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L276) · [cmp.h:281](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L281)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_decimal](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L281)
+
 
 <a id="method-capi_3d74fceccddab0d3"></a>
 ## `cmp_read_double`
@@ -1505,7 +1527,7 @@ Source: [cmp.h:276](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `d` | `@double` | — |
 
 **LMX result type:** `native_bool`.
@@ -1526,7 +1548,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:484](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L484)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_double](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L484)
 
 
 <a id="method-capi_8a0537806914a32c"></a>
@@ -1536,7 +1558,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `type` | `@int8_t` | — |
 | `size` | `@uint32_t` | — |
 | `data` | `@` | — |
@@ -1561,6 +1583,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:320](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L320) · [cmp.h:321](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L321)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_ext](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L321)
+
 
 <a id="method-capi_2bb7e4a7d205b27a"></a>
 ## `cmp_read_ext16`
@@ -1569,7 +1593,7 @@ Source: [cmp.h:320](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `type` | `@int8_t` | — |
 | `size` | `@uint16_t` | — |
 | `data` | `@` | — |
@@ -1592,7 +1616,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:501](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L501)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_ext16](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L501)
 
 
 <a id="method-capi_b59c60a9923f76a9"></a>
@@ -1602,7 +1626,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `type` | `@int8_t` | — |
 | `size` | `@uint16_t` | — |
 
@@ -1624,7 +1648,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:500](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L500)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_ext16_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L500)
 
 
 <a id="method-capi_129ac3d148b97f9c"></a>
@@ -1634,7 +1658,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `type` | `@int8_t` | — |
 | `size` | `@uint32_t` | — |
 | `data` | `@` | — |
@@ -1657,7 +1681,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:503](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L503)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_ext32](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L503)
 
 
 <a id="method-capi_3cee855ee91387f2"></a>
@@ -1667,7 +1691,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `type` | `@int8_t` | — |
 | `size` | `@uint32_t` | — |
 
@@ -1689,7 +1713,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:502](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L502)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_ext32_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L502)
 
 
 <a id="method-capi_60f435cd58d7a79c"></a>
@@ -1699,7 +1723,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `type` | `@int8_t` | — |
 | `size` | `@uint8_t` | — |
 | `data` | `@` | — |
@@ -1722,7 +1746,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:499](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L499)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_ext8](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L499)
 
 
 <a id="method-capi_54b7c40f758854bd"></a>
@@ -1732,7 +1756,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `type` | `@int8_t` | — |
 | `size` | `@uint8_t` | — |
 
@@ -1754,7 +1778,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:498](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L498)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_ext8_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L498)
 
 
 <a id="method-capi_fef7bf9cb72772a6"></a>
@@ -1764,7 +1788,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `type` | `@int8_t` | — |
 | `size` | `@uint32_t` | — |
 
@@ -1788,6 +1812,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:317](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L317) · [cmp.h:318](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L318)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_ext_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L318)
+
 
 <a id="method-capi_2926223a009f50f0"></a>
 ## `cmp_read_fixext1`
@@ -1796,7 +1822,7 @@ Source: [cmp.h:317](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `type` | `@int8_t` | — |
 | `data` | `@` | — |
 
@@ -1818,7 +1844,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:488](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L488)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_fixext1](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L488)
 
 
 <a id="method-capi_8f2b5e983bb08fc5"></a>
@@ -1828,7 +1854,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `type` | `@int8_t` | — |
 | `data` | `@` | — |
 
@@ -1850,7 +1876,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:496](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L496)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_fixext16](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L496)
 
 
 <a id="method-capi_a90b7bcad1e71f92"></a>
@@ -1860,7 +1886,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `type` | `@int8_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -1881,7 +1907,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:495](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L495)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_fixext16_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L495)
 
 
 <a id="method-capi_d079766e66ff1e7e"></a>
@@ -1891,7 +1917,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `type` | `@int8_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -1912,7 +1938,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:487](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L487)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_fixext1_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L487)
 
 
 <a id="method-capi_7ba8c85e586a504e"></a>
@@ -1922,7 +1948,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `type` | `@int8_t` | — |
 | `data` | `@` | — |
 
@@ -1944,7 +1970,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:490](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L490)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_fixext2](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L490)
 
 
 <a id="method-capi_849012147dd26c29"></a>
@@ -1954,7 +1980,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `type` | `@int8_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -1975,7 +2001,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:489](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L489)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_fixext2_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L489)
 
 
 <a id="method-capi_6b913f724dc83d07"></a>
@@ -1985,7 +2011,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `type` | `@int8_t` | — |
 | `data` | `@` | — |
 
@@ -2007,7 +2033,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:492](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L492)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_fixext4](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L492)
 
 
 <a id="method-capi_2e2daa0b1e32d56f"></a>
@@ -2017,7 +2043,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `type` | `@int8_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -2038,7 +2064,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:491](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L491)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_fixext4_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L491)
 
 
 <a id="method-capi_a53d847888eb325b"></a>
@@ -2048,7 +2074,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `type` | `@int8_t` | — |
 | `data` | `@` | — |
 
@@ -2070,7 +2096,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:494](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L494)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_fixext8](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L494)
 
 
 <a id="method-capi_2e4ec09e597106dd"></a>
@@ -2080,7 +2106,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `type` | `@int8_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -2101,7 +2127,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:493](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L493)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_fixext8_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L493)
 
 
 <a id="method-capi_91e58b5bb6d7beff"></a>
@@ -2111,7 +2137,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `f` | `@float` | — |
 
 **LMX result type:** `native_bool`.
@@ -2132,7 +2158,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:483](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L483)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_float](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L483)
 
 
 <a id="method-capi_3514fd0c28e1008c"></a>
@@ -2142,7 +2168,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `i` | `@int32_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -2165,6 +2191,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:252](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L252) · [cmp.h:253](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L253)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_int](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L253)
+
 
 <a id="method-capi_1b54c8c3fd10a8d6"></a>
 ## `cmp_read_integer`
@@ -2173,7 +2201,7 @@ Source: [cmp.h:252](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `d` | `@int64_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -2196,6 +2224,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:258](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L258) · [cmp.h:259](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L259)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_integer](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L259)
+
 
 <a id="method-capi_66826444ede93677"></a>
 ## `cmp_read_long`
@@ -2204,7 +2234,7 @@ Source: [cmp.h:258](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `d` | `@int64_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -2227,6 +2257,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:255](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L255) · [cmp.h:256](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L256)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_long](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L256)
+
 
 <a id="method-capi_2240241f04c0eaf3"></a>
 ## `cmp_read_map`
@@ -2235,7 +2267,7 @@ Source: [cmp.h:255](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `size` | `@uint32_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -2258,6 +2290,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:314](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L314) · [cmp.h:315](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L315)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_map](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L315)
+
 
 <a id="method-capi_8f813f73ae5de48f"></a>
 ## `cmp_read_nfix`
@@ -2266,7 +2300,7 @@ Source: [cmp.h:314](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `c` | `@int8_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -2287,7 +2321,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:468](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L468)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_nfix](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L468)
 
 
 <a id="method-capi_3a911def11096667"></a>
@@ -2297,7 +2331,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2319,6 +2353,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:284](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L284) · [cmp.h:285](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L285)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_nil](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L285)
+
 
 <a id="method-capi_a9b0ed096c10b257"></a>
 ## `cmp_read_object`
@@ -2327,8 +2363,8 @@ Source: [cmp.h:284](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
-| `obj` | `@cmp_object_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
+| `obj` | `@cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2350,6 +2386,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:323](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L323) · [cmp.h:324](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L324)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_object](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L324)
+
 
 <a id="method-capi_cec189b9f883e14b"></a>
 ## `cmp_read_pfix`
@@ -2358,7 +2396,7 @@ Source: [cmp.h:323](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `c` | `@uint8_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -2379,7 +2417,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:467](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L467)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_pfix](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L467)
 
 
 <a id="method-capi_27a175e70d4ebdf1"></a>
@@ -2389,7 +2427,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `s` | `@int16_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -2410,7 +2448,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:472](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L472)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_s16](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L472)
 
 
 <a id="method-capi_cbc8f9742152c0c4"></a>
@@ -2420,7 +2458,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `i` | `@int32_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -2441,7 +2479,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:473](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L473)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_s32](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L473)
 
 
 <a id="method-capi_0d3ffc3d55f93dea"></a>
@@ -2451,7 +2489,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `l` | `@int64_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -2472,7 +2510,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:474](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L474)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_s64](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L474)
 
 
 <a id="method-capi_0b04e0e93a8b6347"></a>
@@ -2482,7 +2520,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `c` | `@int8_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -2503,7 +2541,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:471](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L471)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_s8](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L471)
 
 
 <a id="method-capi_9f5da3766fb9eceb"></a>
@@ -2513,7 +2551,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `c` | `@int8_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -2534,7 +2572,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:470](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L470)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_sfix](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L470)
 
 
 <a id="method-capi_d523b9e2044b9340"></a>
@@ -2544,7 +2582,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `s` | `@int16_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -2567,6 +2605,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:249](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L249) · [cmp.h:250](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L250)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_short](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L250)
+
 
 <a id="method-capi_504de11b9f9bc047"></a>
 ## `cmp_read_str`
@@ -2575,7 +2615,7 @@ Source: [cmp.h:249](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `data` | `@char` | — |
 | `size` | `@uint32_t` | — |
 
@@ -2599,6 +2639,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:299](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L299) · [cmp.h:303](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L303)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_str](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L303)
+
 
 <a id="method-capi_9bb4d90b6f6703fd"></a>
 ## `cmp_read_str_size`
@@ -2607,7 +2649,7 @@ Source: [cmp.h:299](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `size` | `@uint32_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -2630,6 +2672,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:296](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L296) · [cmp.h:297](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L297)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_str_size](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L297)
+
 
 <a id="method-capi_1b61211407a14d2e"></a>
 ## `cmp_read_u16`
@@ -2638,7 +2682,7 @@ Source: [cmp.h:296](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `s` | `@uint16_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -2659,7 +2703,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:478](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L478)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_u16](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L478)
 
 
 <a id="method-capi_1445d21b573fe3c2"></a>
@@ -2669,7 +2713,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `i` | `@uint32_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -2690,7 +2734,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:479](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L479)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_u32](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L479)
 
 
 <a id="method-capi_f8486ef0446b8ffb"></a>
@@ -2700,7 +2744,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `l` | `@uint64_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -2721,7 +2765,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:480](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L480)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_u64](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L480)
 
 
 <a id="method-capi_40373d7d56baa04c"></a>
@@ -2731,7 +2775,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `c` | `@uint8_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -2752,7 +2796,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:477](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L477)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_u8](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L477)
 
 
 <a id="method-capi_92e1efb8f0fc47e9"></a>
@@ -2762,7 +2806,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `c` | `@uint8_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -2785,6 +2829,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:261](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L261) · [cmp.h:262](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L262)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_uchar](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L262)
+
 
 <a id="method-capi_c857101430b93cef"></a>
 ## `cmp_read_ufix`
@@ -2793,7 +2839,7 @@ Source: [cmp.h:261](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `c` | `@uint8_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -2814,7 +2860,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:476](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L476)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_ufix](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L476)
 
 
 <a id="method-capi_c2464ea62f5b12dc"></a>
@@ -2824,7 +2870,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `i` | `@uint32_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -2847,6 +2893,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:267](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L267) · [cmp.h:268](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L268)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_uint](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L268)
+
 
 <a id="method-capi_2392dc9b597689fa"></a>
 ## `cmp_read_uinteger`
@@ -2855,7 +2903,7 @@ Source: [cmp.h:267](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `u` | `@uint64_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -2878,6 +2926,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:273](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L273) · [cmp.h:274](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L274)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_uinteger](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L274)
+
 
 <a id="method-capi_ce937626b4f2408a"></a>
 ## `cmp_read_ulong`
@@ -2886,7 +2936,7 @@ Source: [cmp.h:273](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `u` | `@uint64_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -2909,6 +2959,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:270](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L270) · [cmp.h:271](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L271)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_ulong](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L271)
+
 
 <a id="method-capi_3565f87b8344c943"></a>
 ## `cmp_read_ushort`
@@ -2917,7 +2969,7 @@ Source: [cmp.h:270](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `s` | `@uint16_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -2940,6 +2992,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:264](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L264) · [cmp.h:265](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L265)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_read_ushort](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L265)
+
 
 <a id="method-capi_5b63fc542c28038f"></a>
 ## `cmp_skip_object`
@@ -2948,8 +3002,8 @@ Source: [cmp.h:264](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
-| `obj` | `@cmp_object_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
+| `obj` | `@cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2971,6 +3025,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:326](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L326) · [cmp.h:336](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L336)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_skip_object](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L336)
+
 
 <a id="method-capi_493d9dc6212d2306"></a>
 ## `cmp_skip_object_flat`
@@ -2979,8 +3035,8 @@ Source: [cmp.h:326](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
-| `obj` | `@cmp_object_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
+| `obj` | `@cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
 
 **LMX result type:** `native_bool`.
 
@@ -3006,6 +3062,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:338](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L338) · [cmp.h:353](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L353)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_skip_object_flat](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L353)
+
 
 <a id="method-capi_9526864fafb9fcc2"></a>
 ## `cmp_skip_object_limit`
@@ -3014,8 +3072,8 @@ Source: [cmp.h:338](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
-| `obj` | `@cmp_object_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
+| `obj` | `@cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
 | `limit` | `uint32_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -3056,6 +3114,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:365](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L365) · [cmp.h:386](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L386)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_skip_object_limit](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L386)
+
 
 <a id="method-capi_0db799b62e5aa7c1"></a>
 ## `cmp_skip_object_no_limit`
@@ -3064,7 +3124,7 @@ Source: [cmp.h:365](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 
 **LMX result type:** `native_bool`.
 
@@ -3090,6 +3150,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:355](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L355) · [cmp.h:363](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L363)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_skip_object_no_limit](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L363)
+
 
 <a id="method-capi_09dcba533d2ecf6b"></a>
 ## `cmp_strerror`
@@ -3098,7 +3160,7 @@ Source: [cmp.h:355](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -3119,6 +3181,8 @@ document\binary\cmp\cmp_strerror(input_ctx)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [cmp.h:147](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L147) · [cmp.h:148](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L148)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_strerror](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L148)
 
 
 <a id="method-capi_481dd9eb7c705fb6"></a>
@@ -3148,6 +3212,8 @@ This operation takes no arguments. Its native build profile and documented prere
 
 Source: [cmp.h:141](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L141) · [cmp.h:142](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L142)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_version](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L142)
+
 
 <a id="method-capi_798f82f9d92ebb39"></a>
 ## `cmp_write_array`
@@ -3156,7 +3222,7 @@ Source: [cmp.h:141](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `size` | `uint32_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -3179,6 +3245,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:220](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L220) · [cmp.h:221](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L221)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_array](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L221)
+
 
 <a id="method-capi_aa08e38259e058c3"></a>
 ## `cmp_write_array16`
@@ -3187,7 +3255,7 @@ Source: [cmp.h:220](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `size` | `uint16_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -3208,7 +3276,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:439](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L439)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_array16](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L439)
 
 
 <a id="method-capi_c7c04a6f37dcd583"></a>
@@ -3218,7 +3286,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `size` | `uint32_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -3239,7 +3307,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:440](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L440)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_array32](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L440)
 
 
 <a id="method-capi_f7319ee4b9eb8076"></a>
@@ -3249,7 +3317,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `data` | `const_void_ptr` | — |
 | `size` | `uint32_t` | — |
 
@@ -3273,6 +3341,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:211](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L211) · [cmp.h:212](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L212)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_bin](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L212)
+
 
 <a id="method-capi_cd257871b9acd186"></a>
 ## `cmp_write_bin16`
@@ -3281,7 +3351,7 @@ Source: [cmp.h:211](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `data` | `const_void_ptr` | — |
 | `size` | `uint16_t` | — |
 
@@ -3303,7 +3373,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:434](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L434)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_bin16](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L434)
 
 
 <a id="method-capi_d69dafc0201525dd"></a>
@@ -3313,7 +3383,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `size` | `uint16_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -3334,7 +3404,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:433](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L433)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_bin16_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L433)
 
 
 <a id="method-capi_cab43d4d75b94f6b"></a>
@@ -3344,7 +3414,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `data` | `const_void_ptr` | — |
 | `size` | `uint32_t` | — |
 
@@ -3366,7 +3436,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:436](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L436)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_bin32](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L436)
 
 
 <a id="method-capi_529e6dbe75ce9b71"></a>
@@ -3376,7 +3446,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `size` | `uint32_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -3397,7 +3467,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:435](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L435)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_bin32_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L435)
 
 
 <a id="method-capi_ddb1239a2dd62fc1"></a>
@@ -3407,7 +3477,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `data` | `const_void_ptr` | — |
 | `size` | `uint8_t` | — |
 
@@ -3429,7 +3499,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:432](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L432)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_bin8](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L432)
 
 
 <a id="method-capi_c450b79a4cd29f78"></a>
@@ -3439,7 +3509,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `size` | `uint8_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -3460,7 +3530,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:431](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L431)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_bin8_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L431)
 
 
 <a id="method-capi_47d19190a37e840b"></a>
@@ -3470,7 +3540,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `size` | `uint32_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -3493,6 +3563,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:214](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L214) · [cmp.h:218](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L218)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_bin_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L218)
+
 
 <a id="method-capi_b784a2e284b05fc3"></a>
 ## `cmp_write_bool`
@@ -3501,7 +3573,7 @@ Source: [cmp.h:214](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `b` | `native_bool` | — |
 
 **LMX result type:** `native_bool`.
@@ -3524,6 +3596,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:173](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L173) · [cmp.h:174](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L174)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_bool](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L174)
+
 
 <a id="method-capi_28824b8a4487b1d1"></a>
 ## `cmp_write_decimal`
@@ -3532,7 +3606,7 @@ Source: [cmp.h:173](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `d` | `double` | — |
 
 **LMX result type:** `native_bool`.
@@ -3555,6 +3629,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:156](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L156) · [cmp.h:161](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L161)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_decimal](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L161)
+
 
 <a id="method-capi_bcd5e61b1a8445df"></a>
 ## `cmp_write_double`
@@ -3563,7 +3639,7 @@ Source: [cmp.h:156](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `d` | `double` | — |
 
 **LMX result type:** `native_bool`.
@@ -3584,7 +3660,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:419](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L419)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_double](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L419)
 
 
 <a id="method-capi_3831e1bf4c984107"></a>
@@ -3594,7 +3670,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `type` | `int8_t` | — |
 | `size` | `uint32_t` | — |
 | `data` | `const_void_ptr` | — |
@@ -3619,6 +3695,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:226](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L226) · [cmp.h:227](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L227)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_ext](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L227)
+
 
 <a id="method-capi_7e9e698e49a5f143"></a>
 ## `cmp_write_ext16`
@@ -3627,7 +3705,7 @@ Source: [cmp.h:226](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `type` | `int8_t` | — |
 | `size` | `uint16_t` | — |
 | `data` | `const_void_ptr` | — |
@@ -3650,7 +3728,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:461](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L461)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_ext16](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L461)
 
 
 <a id="method-capi_c06d5d9cbbb366bf"></a>
@@ -3660,7 +3738,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `type` | `int8_t` | — |
 | `size` | `uint16_t` | — |
 
@@ -3682,7 +3760,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:460](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L460)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_ext16_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L460)
 
 
 <a id="method-capi_616527daebee7c3d"></a>
@@ -3692,7 +3770,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `type` | `int8_t` | — |
 | `size` | `uint32_t` | — |
 | `data` | `const_void_ptr` | — |
@@ -3715,7 +3793,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:464](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L464)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_ext32](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L464)
 
 
 <a id="method-capi_b0ab43f7200f8dfb"></a>
@@ -3725,7 +3803,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `type` | `int8_t` | — |
 | `size` | `uint32_t` | — |
 
@@ -3747,7 +3825,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:463](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L463)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_ext32_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L463)
 
 
 <a id="method-capi_6bae142263d72eed"></a>
@@ -3757,7 +3835,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `type` | `int8_t` | — |
 | `size` | `uint8_t` | — |
 | `data` | `const_void_ptr` | — |
@@ -3780,7 +3858,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:458](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L458)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_ext8](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L458)
 
 
 <a id="method-capi_2e618ed425a6381b"></a>
@@ -3790,7 +3868,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `type` | `int8_t` | — |
 | `size` | `uint8_t` | — |
 
@@ -3812,7 +3890,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:457](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L457)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_ext8_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L457)
 
 
 <a id="method-capi_abf4f14fe8d5eb9b"></a>
@@ -3822,7 +3900,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `type` | `int8_t` | — |
 | `size` | `uint32_t` | — |
 
@@ -3846,6 +3924,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:230](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L230) · [cmp.h:234](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L234)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_ext_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L234)
+
 
 <a id="method-capi_a983a6e7bdc377da"></a>
 ## `cmp_write_false`
@@ -3854,7 +3934,7 @@ Source: [cmp.h:230](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 
 **LMX result type:** `native_bool`.
 
@@ -3876,6 +3956,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:170](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L170) · [cmp.h:171](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L171)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_false](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L171)
+
 
 <a id="method-capi_5591b46df7cfe23f"></a>
 ## `cmp_write_fixarray`
@@ -3884,7 +3966,7 @@ Source: [cmp.h:170](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `size` | `uint8_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -3905,7 +3987,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:438](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L438)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_fixarray](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L438)
 
 
 <a id="method-capi_8a2bfaef832b60d8"></a>
@@ -3915,7 +3997,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `type` | `int8_t` | — |
 | `data` | `const_void_ptr` | — |
 
@@ -3937,7 +4019,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:447](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L447)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_fixext1](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L447)
 
 
 <a id="method-capi_b1b62887f7b19663"></a>
@@ -3947,7 +4029,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `type` | `int8_t` | — |
 | `data` | `const_void_ptr` | — |
 
@@ -3969,7 +4051,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:455](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L455)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_fixext16](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L455)
 
 
 <a id="method-capi_b4e503628c013b0a"></a>
@@ -3979,7 +4061,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `type` | `int8_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -4000,7 +4082,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:454](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L454)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_fixext16_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L454)
 
 
 <a id="method-capi_ba41197947096747"></a>
@@ -4010,7 +4092,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `type` | `int8_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -4031,7 +4113,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:446](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L446)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_fixext1_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L446)
 
 
 <a id="method-capi_2a800ce247d9cbdc"></a>
@@ -4041,7 +4123,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `type` | `int8_t` | — |
 | `data` | `const_void_ptr` | — |
 
@@ -4063,7 +4145,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:449](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L449)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_fixext2](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L449)
 
 
 <a id="method-capi_7af59ec3d236ee05"></a>
@@ -4073,7 +4155,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `type` | `int8_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -4094,7 +4176,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:448](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L448)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_fixext2_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L448)
 
 
 <a id="method-capi_bbaa73d8af176a04"></a>
@@ -4104,7 +4186,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `type` | `int8_t` | — |
 | `data` | `const_void_ptr` | — |
 
@@ -4126,7 +4208,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:451](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L451)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_fixext4](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L451)
 
 
 <a id="method-capi_f799e18d25c89f2f"></a>
@@ -4136,7 +4218,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `type` | `int8_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -4157,7 +4239,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:450](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L450)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_fixext4_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L450)
 
 
 <a id="method-capi_d4609ac2e34c47af"></a>
@@ -4167,7 +4249,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `type` | `int8_t` | — |
 | `data` | `const_void_ptr` | — |
 
@@ -4189,7 +4271,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:453](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L453)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_fixext8](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L453)
 
 
 <a id="method-capi_1a28b87a4ad856e7"></a>
@@ -4199,7 +4281,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `type` | `int8_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -4220,7 +4302,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:452](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L452)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_fixext8_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L452)
 
 
 <a id="method-capi_36a44cbd4e0e9502"></a>
@@ -4230,7 +4312,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `size` | `uint8_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -4251,7 +4333,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:442](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L442)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_fixmap](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L442)
 
 
 <a id="method-capi_4d65966295a18e77"></a>
@@ -4261,7 +4343,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `data` | `const_char_ptr` | — |
 | `size` | `uint8_t` | — |
 
@@ -4283,7 +4365,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:423](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L423)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_fixstr](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L423)
 
 
 <a id="method-capi_cee901a9b04e0b15"></a>
@@ -4293,7 +4375,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `size` | `uint8_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -4314,7 +4396,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:422](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L422)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_fixstr_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L422)
 
 
 <a id="method-capi_03a5dad719bd7c3b"></a>
@@ -4324,7 +4406,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `f` | `float` | — |
 
 **LMX result type:** `native_bool`.
@@ -4345,7 +4427,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:418](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L418)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_float](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L418)
 
 
 <a id="method-capi_c92bc0c0b3b53402"></a>
@@ -4355,7 +4437,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `d` | `int64_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -4378,6 +4460,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:150](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L150) · [cmp.h:151](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L151)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_integer](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L151)
+
 
 <a id="method-capi_587d1535266d2638"></a>
 ## `cmp_write_map`
@@ -4386,7 +4470,7 @@ Source: [cmp.h:150](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `size` | `uint32_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -4409,6 +4493,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:223](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L223) · [cmp.h:224](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L224)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_map](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L224)
+
 
 <a id="method-capi_24493c349a6ed228"></a>
 ## `cmp_write_map16`
@@ -4417,7 +4503,7 @@ Source: [cmp.h:223](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `size` | `uint16_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -4438,7 +4524,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:443](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L443)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_map16](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L443)
 
 
 <a id="method-capi_dd7be8ae41042fa6"></a>
@@ -4448,7 +4534,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `size` | `uint32_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -4469,7 +4555,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:444](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L444)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_map32](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L444)
 
 
 <a id="method-capi_d96adb997b6fc456"></a>
@@ -4479,7 +4565,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `c` | `int8_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -4500,7 +4586,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:403](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L403)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_nfix](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L403)
 
 
 <a id="method-capi_8a6b8dfd0594c33f"></a>
@@ -4510,7 +4596,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 
 **LMX result type:** `native_bool`.
 
@@ -4532,6 +4618,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:164](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L164) · [cmp.h:165](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L165)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_nil](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L165)
+
 
 <a id="method-capi_d9ddecef8467c90d"></a>
 ## `cmp_write_object`
@@ -4540,8 +4628,8 @@ Source: [cmp.h:164](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
-| `obj` | `@const_cmp_object_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
+| `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
 
 **LMX result type:** `native_bool`.
 
@@ -4563,6 +4651,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:236](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L236) · [cmp.h:237](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L237)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_object](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L237)
+
 
 <a id="method-capi_48b11c380099c404"></a>
 ## `cmp_write_object_v4`
@@ -4571,8 +4661,8 @@ Source: [cmp.h:236](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
-| `obj` | `@const_cmp_object_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
+| `obj` | `@const_cmp_object_t` | Decoded MessagePack object carrying its type and scalar value or container length. † |
 
 **LMX result type:** `native_bool`.
 
@@ -4594,6 +4684,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:239](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L239) · [cmp.h:244](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L244)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_object_v4](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L244)
+
 
 <a id="method-capi_eedd40dad7a83583"></a>
 ## `cmp_write_pfix`
@@ -4602,7 +4694,7 @@ Source: [cmp.h:239](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `c` | `uint8_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -4623,7 +4715,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:402](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L402)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_pfix](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L402)
 
 
 <a id="method-capi_1fbec8cea52790c4"></a>
@@ -4633,7 +4725,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `s` | `int16_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -4654,7 +4746,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:407](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L407)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_s16](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L407)
 
 
 <a id="method-capi_25953c1b0b0d750b"></a>
@@ -4664,7 +4756,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `i` | `int32_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -4685,7 +4777,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:408](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L408)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_s32](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L408)
 
 
 <a id="method-capi_3d24718fc35f3030"></a>
@@ -4695,7 +4787,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `l` | `int64_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -4716,7 +4808,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:409](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L409)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_s64](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L409)
 
 
 <a id="method-capi_50867ca57f36e0f1"></a>
@@ -4726,7 +4818,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `c` | `int8_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -4747,7 +4839,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:406](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L406)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_s8](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L406)
 
 
 <a id="method-capi_c8ff0112bfdd724f"></a>
@@ -4757,7 +4849,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `c` | `int8_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -4778,7 +4870,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:405](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L405)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_sfix](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L405)
 
 
 <a id="method-capi_d98cbbd83f8b4c6f"></a>
@@ -4788,7 +4880,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `data` | `const_char_ptr` | — |
 | `size` | `uint32_t` | — |
 
@@ -4812,6 +4904,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:182](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L182) · [cmp.h:186](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L186)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_str](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L186)
+
 
 <a id="method-capi_82f40d3ba4b38e2a"></a>
 ## `cmp_write_str16`
@@ -4820,7 +4914,7 @@ Source: [cmp.h:182](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `data` | `const_char_ptr` | — |
 | `size` | `uint16_t` | — |
 
@@ -4842,7 +4936,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:427](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L427)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_str16](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L427)
 
 
 <a id="method-capi_9345929c8d49aee0"></a>
@@ -4852,7 +4946,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `size` | `uint16_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -4873,7 +4967,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:426](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L426)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_str16_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L426)
 
 
 <a id="method-capi_3313000eb1c39f14"></a>
@@ -4883,7 +4977,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `data` | `const_char_ptr` | — |
 | `size` | `uint32_t` | — |
 
@@ -4905,7 +4999,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:429](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L429)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_str32](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L429)
 
 
 <a id="method-capi_9b05a96305eddb4b"></a>
@@ -4915,7 +5009,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `size` | `uint32_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -4936,7 +5030,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:428](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L428)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_str32_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L428)
 
 
 <a id="method-capi_c63e11c28651fd46"></a>
@@ -4946,7 +5040,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `data` | `const_char_ptr` | — |
 | `size` | `uint8_t` | — |
 
@@ -4968,7 +5062,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:425](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L425)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_str8](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L425)
 
 
 <a id="method-capi_8096cbc1ca38e988"></a>
@@ -4978,7 +5072,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `size` | `uint8_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -4999,7 +5093,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:424](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L424)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_str8_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L424)
 
 
 <a id="method-capi_43010949c1792447"></a>
@@ -5009,7 +5103,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `size` | `uint32_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -5032,6 +5126,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:196](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L196) · [cmp.h:200](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L200)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_str_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L200)
+
 
 <a id="method-capi_1eeba44b5b193d99"></a>
 ## `cmp_write_str_marker_v4`
@@ -5040,7 +5136,7 @@ Source: [cmp.h:196](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `size` | `uint32_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -5063,6 +5159,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:202](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L202) · [cmp.h:209](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L209)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_str_marker_v4](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L209)
+
 
 <a id="method-capi_49aca786596f7d3c"></a>
 ## `cmp_write_str_v4`
@@ -5071,7 +5169,7 @@ Source: [cmp.h:202](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `data` | `const_char_ptr` | — |
 | `size` | `uint32_t` | — |
 
@@ -5095,6 +5193,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:188](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L188) · [cmp.h:194](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L194)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_str_v4](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L194)
+
 
 <a id="method-capi_b8a09e70b3398efd"></a>
 ## `cmp_write_true`
@@ -5103,7 +5203,7 @@ Source: [cmp.h:188](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 
 **LMX result type:** `native_bool`.
 
@@ -5125,6 +5225,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:167](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L167) · [cmp.h:168](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L168)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_true](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L168)
+
 
 <a id="method-capi_58d3858325613e12"></a>
 ## `cmp_write_u16`
@@ -5133,7 +5235,7 @@ Source: [cmp.h:167](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `s` | `uint16_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -5154,7 +5256,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:413](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L413)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_u16](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L413)
 
 
 <a id="method-capi_21fdd4ba2f3b4552"></a>
@@ -5164,7 +5266,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `i` | `uint32_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -5185,7 +5287,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:414](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L414)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_u32](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L414)
 
 
 <a id="method-capi_043abc8fada47c4b"></a>
@@ -5195,7 +5297,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `l` | `uint64_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -5216,7 +5318,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:415](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L415)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_u64](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L415)
 
 
 <a id="method-capi_cb8543a1759378ee"></a>
@@ -5226,7 +5328,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `c` | `uint8_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -5247,7 +5349,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:412](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L412)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_u8](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L412)
 
 
 <a id="method-capi_ddda511c45fb181c"></a>
@@ -5257,7 +5359,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `b` | `uint8_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -5280,6 +5382,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:176](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L176) · [cmp.h:180](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L180)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_u8_as_bool](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L180)
+
 
 <a id="method-capi_2ac5310d4e9e3df0"></a>
 ## `cmp_write_ufix`
@@ -5288,7 +5392,7 @@ Source: [cmp.h:176](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `c` | `uint8_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -5309,7 +5413,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cmp.h:411](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L411)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_ufix](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L411)
 
 
 <a id="method-capi_5ad8b72c153de5cf"></a>
@@ -5319,7 +5423,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | MessagePack I/O context connecting the decoder or encoder to its reader, writer and user data. † |
 | `u` | `uint64_t` | — |
 
 **LMX result type:** `native_bool`.
@@ -5341,3 +5445,5 @@ document\binary\cmp\cmp_write_uinteger(input_ctx input_u)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [cmp.h:153](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L153) · [cmp.h:154](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L154)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: cmp: cmp_write_uinteger](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L154)

@@ -6,6 +6,8 @@
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
+† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+
 <a id="method-capi_ceb94e7caef29233"></a>
 ## `MP_ALLOC`
 
@@ -13,7 +15,7 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Z` | `mp_int` | — |
+| `Z` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 
 **Тип результата LMX:** `mp_size`.
 
@@ -31,9 +33,9 @@ number\bigint\imath\MP_ALLOC(input_Z)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:67](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L67)
+Источник: [imath.h:67](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L67) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: MP_ALLOC](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L67)
 
 
 <a id="method-capi_6c029f92d5d97c0f"></a>
@@ -43,7 +45,7 @@ number\bigint\imath\MP_ALLOC(input_Z)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Q` | `mp_rat` | — |
+| `Q` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
 
 **Тип результата LMX:** `mp_int`.
 
@@ -63,7 +65,9 @@ number\bigint\imath\MP_DENOM_P(input_Q)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imrat.h:46](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L46) · [imrat.h:47](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L47)
+Источник: [imrat.h:46](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L46) · [imrat.h:47](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L47) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: MP_DENOM_P](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L47)
 
 
 <a id="method-capi_cf43fab1583f7689"></a>
@@ -73,7 +77,7 @@ number\bigint\imath\MP_DENOM_P(input_Q)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Z` | `mp_int` | — |
+| `Z` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 
 **Тип результата LMX:** `@mp_digit`.
 
@@ -91,9 +95,9 @@ number\bigint\imath\MP_DIGITS(input_Z)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:66](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L66)
+Источник: [imath.h:66](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L66) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: MP_DIGITS](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L66)
 
 
 <a id="method-capi_2066ad8a01c5a038"></a>
@@ -103,7 +107,7 @@ number\bigint\imath\MP_DIGITS(input_Z)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Q` | `mp_rat` | — |
+| `Q` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
 
 **Тип результата LMX:** `mp_int`.
 
@@ -123,7 +127,9 @@ number\bigint\imath\MP_NUMER_P(input_Q)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imrat.h:43](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L43) · [imrat.h:44](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L44)
+Источник: [imrat.h:43](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L43) · [imrat.h:44](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L44) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: MP_NUMER_P](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L44)
 
 
 <a id="method-capi_0241d12befccdc4d"></a>
@@ -133,7 +139,7 @@ number\bigint\imath\MP_NUMER_P(input_Q)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Z` | `mp_int` | — |
+| `Z` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 
 **Тип результата LMX:** `mp_sign`.
 
@@ -151,9 +157,9 @@ number\bigint\imath\MP_SIGN(input_Z)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:69](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L69)
+Источник: [imath.h:69](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L69) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: MP_SIGN](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L69)
 
 
 <a id="method-capi_8259ec6d432ff155"></a>
@@ -163,7 +169,7 @@ number\bigint\imath\MP_SIGN(input_Z)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Z` | `mp_int` | — |
+| `Z` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 
 **Тип результата LMX:** `mp_size`.
 
@@ -181,9 +187,9 @@ number\bigint\imath\MP_USED(input_Z)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:68](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L68)
+Источник: [imath.h:68](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L68) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: MP_USED](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L68)
 
 
 <a id="method-capi_61613ec43d1f13c1"></a>
@@ -215,6 +221,8 @@ number\bigint\imath\mp_error_string(input_res)
 
 Источник: [imath.h:414](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L414) · [imath.h:417](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L417)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_error_string](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L417)
+
 
 <a id="method-capi_31a805f6f25f2a2e"></a>
 ## `mp_int_abs`
@@ -223,8 +231,8 @@ number\bigint\imath\mp_error_string(input_res)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | — |
-| `c` | `mp_int` | — |
+| `a` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `c` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -244,7 +252,9 @@ number\bigint\imath\mp_int_abs(input_a input_c)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:159](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L159) · [imath.h:160](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L160)
+Источник: [imath.h:159](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L159) · [imath.h:160](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L160) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_abs](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L160)
 
 
 <a id="method-capi_8c73713c543b2e41"></a>
@@ -254,9 +264,9 @@ number\bigint\imath\mp_int_abs(input_a input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | — |
-| `b` | `mp_int` | — |
-| `c` | `mp_int` | — |
+| `a` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `b` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `c` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -276,7 +286,9 @@ number\bigint\imath\mp_int_add(input_a input_b input_c)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:165](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L165) · [imath.h:166](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L166)
+Источник: [imath.h:165](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L165) · [imath.h:166](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L166) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_add](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L166)
 
 
 <a id="method-capi_6c32e66a4cd2e18c"></a>
@@ -286,9 +298,9 @@ number\bigint\imath\mp_int_add(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | — |
+| `a` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 | `value` | `mp_small` | — |
-| `c` | `mp_int` | — |
+| `c` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -308,7 +320,9 @@ number\bigint\imath\mp_int_add_value(input_a input_value input_c)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:168](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L168) · [imath.h:169](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L169)
+Источник: [imath.h:168](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L168) · [imath.h:169](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L169) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_add_value](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L169)
 
 
 <a id="method-capi_5d2ffadd6783e2b3"></a>
@@ -338,6 +352,8 @@ number\bigint\imath\mp_int_alloc()
 
 Источник: [imath.h:117](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L117) · [imath.h:119](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L119)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_alloc](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L119)
+
 
 <a id="method-capi_4d775b35e5bd191f"></a>
 ## `mp_int_binary_len`
@@ -346,7 +362,7 @@ number\bigint\imath\mp_int_alloc()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | — |
+| `z` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 
 **Тип результата LMX:** `mp_size`.
 
@@ -366,7 +382,9 @@ number\bigint\imath\mp_int_binary_len(input_z)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:391](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L391) · [imath.h:392](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L392)
+Источник: [imath.h:391](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L391) · [imath.h:392](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L392) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_binary_len](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L392)
 
 
 <a id="method-capi_f6555e5f00705415"></a>
@@ -376,7 +394,7 @@ number\bigint\imath\mp_int_binary_len(input_z)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | — |
+| `z` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 
 ```c
 void mp_int_clear ( mp_int z )
@@ -394,7 +412,9 @@ number\bigint\imath\mp_int_clear(input_z)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:142](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L142) · [imath.h:143](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L143)
+Источник: [imath.h:142](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L142) · [imath.h:143](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L143) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_clear](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L143)
 
 
 <a id="method-capi_28ef9e3874b200d0"></a>
@@ -404,8 +424,8 @@ number\bigint\imath\mp_int_clear(input_z)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | — |
-| `b` | `mp_int` | — |
+| `a` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `b` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 
 **Тип результата LMX:** `int`.
 
@@ -425,7 +445,9 @@ number\bigint\imath\mp_int_compare(input_a input_b)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:232](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L232) · [imath.h:233](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L233)
+Источник: [imath.h:232](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L232) · [imath.h:233](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L233) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_compare](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L233)
 
 
 <a id="method-capi_58741ae668a8c73a"></a>
@@ -435,8 +457,8 @@ number\bigint\imath\mp_int_compare(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | — |
-| `b` | `mp_int` | — |
+| `a` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `b` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 
 **Тип результата LMX:** `int`.
 
@@ -456,7 +478,9 @@ number\bigint\imath\mp_int_compare_unsigned(input_a input_b)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:235](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L235) · [imath.h:237](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L237)
+Источник: [imath.h:235](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L235) · [imath.h:237](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L237) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_compare_unsigned](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L237)
 
 
 <a id="method-capi_ed591dcb02fc1dd1"></a>
@@ -466,7 +490,7 @@ number\bigint\imath\mp_int_compare_unsigned(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | — |
+| `z` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 | `uv` | `mp_usmall` | — |
 
 **Тип результата LMX:** `int`.
@@ -487,7 +511,9 @@ number\bigint\imath\mp_int_compare_uvalue(input_z input_uv)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:245](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L245) · [imath.h:246](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L246)
+Источник: [imath.h:245](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L245) · [imath.h:246](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L246) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_compare_uvalue](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L246)
 
 
 <a id="method-capi_49f432690079a7f5"></a>
@@ -497,7 +523,7 @@ number\bigint\imath\mp_int_compare_uvalue(input_z input_uv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | — |
+| `z` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 | `v` | `mp_small` | — |
 
 **Тип результата LMX:** `int`.
@@ -518,7 +544,9 @@ number\bigint\imath\mp_int_compare_value(input_z input_v)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:242](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L242) · [imath.h:243](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L243)
+Источник: [imath.h:242](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L242) · [imath.h:243](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L243) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_compare_value](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L243)
 
 
 <a id="method-capi_c005a5e48cc4df6e"></a>
@@ -528,7 +556,7 @@ number\bigint\imath\mp_int_compare_value(input_z input_v)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | — |
+| `z` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 
 **Тип результата LMX:** `int`.
 
@@ -548,7 +576,9 @@ number\bigint\imath\mp_int_compare_zero(input_z)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:239](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L239) · [imath.h:240](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L240)
+Источник: [imath.h:239](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L239) · [imath.h:240](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L240) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_compare_zero](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L240)
 
 
 <a id="method-capi_d243b2a5a275e3e0"></a>
@@ -558,8 +588,8 @@ number\bigint\imath\mp_int_compare_zero(input_z)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | — |
-| `c` | `mp_int` | — |
+| `a` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `c` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -579,7 +609,9 @@ number\bigint\imath\mp_int_copy(input_a input_c)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:149](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L149) · [imath.h:151](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L151)
+Источник: [imath.h:149](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L149) · [imath.h:151](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L151) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_copy](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L151)
 
 
 <a id="method-capi_4035b2b0b90684c3"></a>
@@ -589,7 +621,7 @@ number\bigint\imath\mp_int_copy(input_a input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | — |
+| `z` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 
 **Тип результата LMX:** `mp_size`.
 
@@ -609,7 +641,9 @@ number\bigint\imath\mp_int_count_bits(input_z)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:368](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L368) · [imath.h:369](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L369)
+Источник: [imath.h:368](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L368) · [imath.h:369](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L369) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_count_bits](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L369)
 
 
 <a id="method-capi_c4a5d88c5d657b33"></a>
@@ -639,6 +673,8 @@ number\bigint\imath\mp_int_default_precision(input_ndigits)
 
 Источник: [imath.h:90](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L90) · [imath.h:94](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L94)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_default_precision](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L94)
+
 
 <a id="method-capi_31417285b56fcab7"></a>
 ## `mp_int_div`
@@ -647,10 +683,10 @@ number\bigint\imath\mp_int_default_precision(input_ndigits)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | — |
-| `b` | `mp_int` | — |
-| `q` | `mp_int` | — |
-| `r` | `mp_int` | — |
+| `a` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `b` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `q` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `r` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -672,7 +708,9 @@ number\bigint\imath\mp_int_div(input_a input_b input_q input_r)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:189](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L189) · [imath.h:195](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L195)
+Источник: [imath.h:189](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L189) · [imath.h:195](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L195) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_div](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L195)
 
 
 <a id="method-capi_3f3907bcb31b2ee0"></a>
@@ -682,10 +720,10 @@ number\bigint\imath\mp_int_div(input_a input_b input_q input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | — |
+| `a` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 | `p2` | `mp_small` | — |
-| `q` | `mp_int` | — |
-| `r` | `mp_int` | — |
+| `q` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `r` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -705,7 +743,9 @@ number\bigint\imath\mp_int_div_pow2(input_a input_p2 input_q input_r)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:202](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L202) · [imath.h:206](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L206)
+Источник: [imath.h:202](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L202) · [imath.h:206](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L206) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Возведение в степень](https://ru.wikipedia.org/wiki/%D0%92%D0%BE%D0%B7%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5_%D0%B2_%D1%81%D1%82%D0%B5%D0%BF%D0%B5%D0%BD%D1%8C) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_div_pow2](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L206)
 
 
 <a id="method-capi_226aaceb3fbbdfe0"></a>
@@ -715,9 +755,9 @@ number\bigint\imath\mp_int_div_pow2(input_a input_p2 input_q input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | — |
+| `a` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 | `value` | `mp_small` | — |
-| `q` | `mp_int` | — |
+| `q` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 | `r` | `@mp_small` | — |
 
 **Тип результата LMX:** `mp_result`.
@@ -738,7 +778,9 @@ number\bigint\imath\mp_int_div_value(input_a input_value input_q input_r)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:197](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L197) · [imath.h:200](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L200)
+Источник: [imath.h:197](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L197) · [imath.h:200](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L200) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_div_value](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L200)
 
 
 <a id="method-capi_931e35ff38e82c55"></a>
@@ -748,7 +790,7 @@ number\bigint\imath\mp_int_div_value(input_a input_value input_q input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | — |
+| `a` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 | `v` | `mp_small` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -769,7 +811,9 @@ number\bigint\imath\mp_int_divisible_value(input_a input_v)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:248](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L248) · [imath.h:249](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L249)
+Источник: [imath.h:248](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L248) · [imath.h:249](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L249) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_divisible_value](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L249)
 
 
 <a id="method-capi_0cd46d6c9fb571c6"></a>
@@ -779,11 +823,11 @@ number\bigint\imath\mp_int_divisible_value(input_a input_v)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | — |
-| `b` | `mp_int` | — |
-| `c` | `mp_int` | — |
-| `x` | `mp_int` | — |
-| `y` | `mp_int` | — |
+| `a` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `b` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `c` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `x` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `y` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -807,7 +851,9 @@ number\bigint\imath\mp_int_egcd(input_a input_b input_c input_x input_y)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.c:1171](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.c#L1171) · [imath.h:291](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L291) · [imath.h:296](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L296)
+Источник: [imath.c:1171](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.c#L1171) · [imath.h:291](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L291) · [imath.h:296](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L296) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Наибольший общий делитель](https://ru.wikipedia.org/wiki/%D0%9D%D0%B0%D0%B8%D0%B1%D0%BE%D0%BB%D1%8C%D1%88%D0%B8%D0%B9_%D0%BE%D0%B1%D1%89%D0%B8%D0%B9_%D0%B4%D0%B5%D0%BB%D0%B8%D1%82%D0%B5%D0%BB%D1%8C) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_egcd](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L296)
 
 
 <a id="method-capi_f662a9524940e68c"></a>
@@ -817,9 +863,9 @@ number\bigint\imath\mp_int_egcd(input_a input_b input_c input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | — |
+| `a` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 | `b` | `mp_small` | — |
-| `c` | `mp_int` | — |
+| `c` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -839,7 +885,9 @@ number\bigint\imath\mp_int_expt(input_a input_b input_c)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:213](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L213) · [imath.h:215](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L215)
+Источник: [imath.h:213](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L213) · [imath.h:215](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L215) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_expt](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L215)
 
 
 <a id="method-capi_c1beb035c3b8a404"></a>
@@ -849,9 +897,9 @@ number\bigint\imath\mp_int_expt(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | — |
-| `b` | `mp_int` | — |
-| `c` | `mp_int` | — |
+| `a` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `b` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `c` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -871,7 +919,9 @@ number\bigint\imath\mp_int_expt_full(input_a input_b input_c)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:221](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L221) · [imath.h:223](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L223)
+Источник: [imath.h:221](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L221) · [imath.h:223](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L223) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_expt_full](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L223)
 
 
 <a id="method-capi_3797a1aa9e1d36b9"></a>
@@ -883,7 +933,7 @@ number\bigint\imath\mp_int_expt_full(input_a input_b input_c)
 |---|---|---|
 | `a` | `mp_small` | — |
 | `b` | `mp_small` | — |
-| `c` | `mp_int` | — |
+| `c` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -903,7 +953,9 @@ number\bigint\imath\mp_int_expt_value(input_a input_b input_c)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:217](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L217) · [imath.h:219](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L219)
+Источник: [imath.h:217](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L217) · [imath.h:219](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L219) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_expt_value](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L219)
 
 
 <a id="method-capi_e364ac30c62b8c42"></a>
@@ -913,10 +965,10 @@ number\bigint\imath\mp_int_expt_value(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | — |
-| `b` | `mp_int` | — |
-| `m` | `mp_int` | — |
-| `c` | `mp_int` | — |
+| `a` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `b` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `m` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `c` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -936,7 +988,9 @@ number\bigint\imath\mp_int_exptmod(input_a input_b input_m input_c)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:255](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L255) · [imath.h:257](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L257)
+Источник: [imath.h:255](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L255) · [imath.h:257](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L257) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Сравнение по модулю](https://ru.wikipedia.org/wiki/%D0%A1%D1%80%D0%B0%D0%B2%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5_%D0%BF%D0%BE_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8E) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_exptmod](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L257)
 
 
 <a id="method-capi_b2ba632e27016e7a"></a>
@@ -947,9 +1001,9 @@ number\bigint\imath\mp_int_exptmod(input_a input_b input_m input_c)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `value` | `mp_small` | — |
-| `b` | `mp_int` | — |
-| `m` | `mp_int` | — |
-| `c` | `mp_int` | — |
+| `b` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `m` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `c` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -969,7 +1023,9 @@ number\bigint\imath\mp_int_exptmod_bvalue(input_value input_b input_m input_c)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:263](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L263) · [imath.h:265](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L265)
+Источник: [imath.h:263](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L263) · [imath.h:265](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L265) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Сравнение по модулю](https://ru.wikipedia.org/wiki/%D0%A1%D1%80%D0%B0%D0%B2%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5_%D0%BF%D0%BE_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8E) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_exptmod_bvalue](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L265)
 
 
 <a id="method-capi_1310bc4b8815a33e"></a>
@@ -979,10 +1035,10 @@ number\bigint\imath\mp_int_exptmod_bvalue(input_value input_b input_m input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | — |
+| `a` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 | `value` | `mp_small` | — |
-| `m` | `mp_int` | — |
-| `c` | `mp_int` | — |
+| `m` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `c` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -1002,7 +1058,9 @@ number\bigint\imath\mp_int_exptmod_evalue(input_a input_value input_m input_c)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:259](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L259) · [imath.h:261](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L261)
+Источник: [imath.h:259](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L259) · [imath.h:261](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L261) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Сравнение по модулю](https://ru.wikipedia.org/wiki/%D0%A1%D1%80%D0%B0%D0%B2%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5_%D0%BF%D0%BE_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8E) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_exptmod_evalue](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L261)
 
 
 <a id="method-capi_fea09f096e2b1d49"></a>
@@ -1012,11 +1070,11 @@ number\bigint\imath\mp_int_exptmod_evalue(input_a input_value input_m input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | — |
-| `b` | `mp_int` | — |
-| `m` | `mp_int` | — |
-| `mu` | `mp_int` | — |
-| `c` | `mp_int` | — |
+| `a` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `b` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `m` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `mu` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `c` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -1038,7 +1096,9 @@ number\bigint\imath\mp_int_exptmod_known(input_a input_b input_m input_mu input_
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:267](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L267) · [imath.h:272](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L272)
+Источник: [imath.h:267](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L267) · [imath.h:272](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L272) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Сравнение по модулю](https://ru.wikipedia.org/wiki/%D0%A1%D1%80%D0%B0%D0%B2%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5_%D0%BF%D0%BE_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8E) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_exptmod_known](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L272)
 
 
 <a id="method-capi_1c6d156e5ad62687"></a>
@@ -1048,7 +1108,7 @@ number\bigint\imath\mp_int_exptmod_known(input_a input_b input_m input_mu input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | — |
+| `z` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 
 ```c
 void mp_int_free ( mp_int z )
@@ -1066,7 +1126,9 @@ number\bigint\imath\mp_int_free(input_z)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:145](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L145) · [imath.h:147](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L147)
+Источник: [imath.h:145](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L145) · [imath.h:147](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L147) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_free](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L147)
 
 
 <a id="method-capi_f23ac49ce2bca728"></a>
@@ -1076,9 +1138,9 @@ number\bigint\imath\mp_int_free(input_z)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | — |
-| `b` | `mp_int` | — |
-| `c` | `mp_int` | — |
+| `a` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `b` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `c` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -1102,7 +1164,9 @@ number\bigint\imath\mp_int_gcd(input_a input_b input_c)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.c:1113](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.c#L1113) · [imath.h:285](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L285) · [imath.h:289](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L289)
+Источник: [imath.c:1113](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.c#L1113) · [imath.h:285](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L285) · [imath.h:289](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L289) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Наибольший общий делитель](https://ru.wikipedia.org/wiki/%D0%9D%D0%B0%D0%B8%D0%B1%D0%BE%D0%BB%D1%8C%D1%88%D0%B8%D0%B9_%D0%BE%D0%B1%D1%89%D0%B8%D0%B9_%D0%B4%D0%B5%D0%BB%D0%B8%D1%82%D0%B5%D0%BB%D1%8C) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_gcd](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L289)
 
 
 <a id="method-capi_9cd02ab70e1ad721"></a>
@@ -1112,7 +1176,7 @@ number\bigint\imath\mp_int_gcd(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | — |
+| `z` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -1132,7 +1196,9 @@ number\bigint\imath\mp_int_init(input_z)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:113](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L113) · [imath.h:115](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L115)
+Источник: [imath.h:113](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L113) · [imath.h:115](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L115) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_init](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L115)
 
 
 <a id="method-capi_70ec603aec211b81"></a>
@@ -1142,8 +1208,8 @@ number\bigint\imath\mp_int_init(input_z)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | — |
-| `old` | `mp_int` | — |
+| `z` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `old` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -1163,7 +1229,9 @@ number\bigint\imath\mp_int_init_copy(input_z input_old)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:126](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L126) · [imath.h:128](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L128)
+Источник: [imath.h:126](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L126) · [imath.h:128](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L128) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_init_copy](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L128)
 
 
 <a id="method-capi_59bd4bcdd34f3bda"></a>
@@ -1173,8 +1241,8 @@ number\bigint\imath\mp_int_init_copy(input_z input_old)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | — |
-| `prec` | `mp_size` | — |
+| `z` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `prec` | `mp_size` | Требуемая арифметическая точность операции. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -1194,7 +1262,9 @@ number\bigint\imath\mp_int_init_size(input_z input_prec)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:121](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L121) · [imath.h:124](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L124)
+Источник: [imath.h:121](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L121) · [imath.h:124](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L124) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_init_size](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L124)
 
 
 <a id="method-capi_5508fc498619a890"></a>
@@ -1204,7 +1274,7 @@ number\bigint\imath\mp_int_init_size(input_z input_prec)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | — |
+| `z` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 | `uvalue` | `mp_usmall` | — |
 
 **Тип результата LMX:** `mp_result`.
@@ -1225,7 +1295,9 @@ number\bigint\imath\mp_int_init_uvalue(input_z input_uvalue)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:133](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L133) · [imath.h:134](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L134)
+Источник: [imath.h:133](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L133) · [imath.h:134](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L134) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_init_uvalue](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L134)
 
 
 <a id="method-capi_b56e9ea04452b660"></a>
@@ -1235,7 +1307,7 @@ number\bigint\imath\mp_int_init_uvalue(input_z input_uvalue)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | — |
+| `z` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 | `value` | `mp_small` | — |
 
 **Тип результата LMX:** `mp_result`.
@@ -1256,7 +1328,9 @@ number\bigint\imath\mp_int_init_value(input_z input_value)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:130](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L130) · [imath.h:131](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L131)
+Источник: [imath.h:130](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L130) · [imath.h:131](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L131) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_init_value](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L131)
 
 
 <a id="method-capi_bfef9b59978f030f"></a>
@@ -1266,9 +1340,9 @@ number\bigint\imath\mp_int_init_value(input_z input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | — |
-| `m` | `mp_int` | — |
-| `c` | `mp_int` | — |
+| `a` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `m` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `c` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -1290,7 +1364,9 @@ number\bigint\imath\mp_int_invmod(input_a input_m input_c)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:278](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L278) · [imath.h:283](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L283)
+Источник: [imath.h:278](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L278) · [imath.h:283](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L283) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Обратное по модулю число](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D0%BE%D0%B5_%D0%BF%D0%BE_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8E_%D1%87%D0%B8%D1%81%D0%BB%D0%BE) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_invmod](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L283)
 
 
 <a id="method-capi_c2a6fddac5e7cdd7"></a>
@@ -1300,7 +1376,7 @@ number\bigint\imath\mp_int_invmod(input_a input_m input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | — |
+| `z` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -1320,7 +1396,9 @@ number\bigint\imath\mp_int_is_even(input_z)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:110](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L110) · [imath.h:111](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L111)
+Источник: [imath.h:110](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L110) · [imath.h:111](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L111) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_is_even](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L111)
 
 
 <a id="method-capi_dfac7ebaa3ab30bf"></a>
@@ -1330,7 +1408,7 @@ number\bigint\imath\mp_int_is_even(input_z)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | — |
+| `z` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -1350,7 +1428,9 @@ number\bigint\imath\mp_int_is_odd(input_z)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:107](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L107) · [imath.h:108](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L108)
+Источник: [imath.h:107](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L107) · [imath.h:108](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L108) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_is_odd](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L108)
 
 
 <a id="method-capi_c6478bccac6c5fc4"></a>
@@ -1360,7 +1440,7 @@ number\bigint\imath\mp_int_is_odd(input_z)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | — |
+| `z` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1380,7 +1460,9 @@ number\bigint\imath\mp_int_is_pow2(input_z)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:251](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L251) · [imath.h:253](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L253)
+Источник: [imath.h:251](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L251) · [imath.h:253](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L253) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Возведение в степень](https://ru.wikipedia.org/wiki/%D0%92%D0%BE%D0%B7%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5_%D0%B2_%D1%81%D1%82%D0%B5%D0%BF%D0%B5%D0%BD%D1%8C) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_is_pow2](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L253)
 
 
 <a id="method-capi_24fc9dc031de6058"></a>
@@ -1390,9 +1472,9 @@ number\bigint\imath\mp_int_is_pow2(input_z)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | — |
-| `b` | `mp_int` | — |
-| `c` | `mp_int` | — |
+| `a` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `b` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `c` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -1414,7 +1496,9 @@ number\bigint\imath\mp_int_lcm(input_a input_b input_c)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:298](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L298) · [imath.h:302](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L302)
+Источник: [imath.h:298](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L298) · [imath.h:302](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L302) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Наименьшее общее кратное](https://ru.wikipedia.org/wiki/%D0%9D%D0%B0%D0%B8%D0%BC%D0%B5%D0%BD%D1%8C%D1%88%D0%B5%D0%B5_%D0%BE%D0%B1%D1%89%D0%B5%D0%B5_%D0%BA%D1%80%D0%B0%D1%82%D0%BD%D0%BE%D0%B5) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_lcm](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L302)
 
 
 <a id="method-capi_f872e5d5283e216b"></a>
@@ -1424,9 +1508,9 @@ number\bigint\imath\mp_int_lcm(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | — |
-| `m` | `mp_int` | — |
-| `c` | `mp_int` | — |
+| `a` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `m` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `c` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -1446,7 +1530,9 @@ number\bigint\imath\mp_int_mod(input_a input_m input_c)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:208](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L208) · [imath.h:211](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L211)
+Источник: [imath.h:208](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L208) · [imath.h:211](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L211) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Сравнение по модулю](https://ru.wikipedia.org/wiki/%D0%A1%D1%80%D0%B0%D0%B2%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5_%D0%BF%D0%BE_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8E) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_mod](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L211)
 
 
 <a id="method-capi_17ed5bf29462926b"></a>
@@ -1456,7 +1542,7 @@ number\bigint\imath\mp_int_mod(input_a input_m input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | — |
+| `a` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 | `value` | `mp_small` | — |
 | `r` | `@mp_small` | — |
 
@@ -1478,7 +1564,9 @@ number\bigint\imath\mp_int_mod_value(input_a input_value input_r)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:225](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L225) · [imath.h:228](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L228)
+Источник: [imath.h:225](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L225) · [imath.h:228](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L228) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Сравнение по модулю](https://ru.wikipedia.org/wiki/%D0%A1%D1%80%D0%B0%D0%B2%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5_%D0%BF%D0%BE_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8E) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_mod_value](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L228)
 
 
 <a id="method-capi_d66396d4601772dd"></a>
@@ -1488,9 +1576,9 @@ number\bigint\imath\mp_int_mod_value(input_a input_value input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | — |
-| `b` | `mp_int` | — |
-| `c` | `mp_int` | — |
+| `a` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `b` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `c` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -1510,7 +1598,9 @@ number\bigint\imath\mp_int_mul(input_a input_b input_c)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:177](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L177) · [imath.h:178](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L178)
+Источник: [imath.h:177](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L177) · [imath.h:178](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L178) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_mul](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L178)
 
 
 <a id="method-capi_e60f0ab22992d195"></a>
@@ -1520,9 +1610,9 @@ number\bigint\imath\mp_int_mul(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | — |
+| `a` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 | `p2` | `mp_small` | — |
-| `c` | `mp_int` | — |
+| `c` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -1542,7 +1632,9 @@ number\bigint\imath\mp_int_mul_pow2(input_a input_p2 input_c)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:183](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L183) · [imath.h:184](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L184)
+Источник: [imath.h:183](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L183) · [imath.h:184](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L184) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Возведение в степень](https://ru.wikipedia.org/wiki/%D0%92%D0%BE%D0%B7%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5_%D0%B2_%D1%81%D1%82%D0%B5%D0%BF%D0%B5%D0%BD%D1%8C) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_mul_pow2](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L184)
 
 
 <a id="method-capi_8d09e862e98daecd"></a>
@@ -1552,9 +1644,9 @@ number\bigint\imath\mp_int_mul_pow2(input_a input_p2 input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | — |
+| `a` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 | `value` | `mp_small` | — |
-| `c` | `mp_int` | — |
+| `c` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -1574,7 +1666,9 @@ number\bigint\imath\mp_int_mul_value(input_a input_value input_c)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:180](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L180) · [imath.h:181](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L181)
+Источник: [imath.h:180](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L180) · [imath.h:181](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L181) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_mul_value](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L181)
 
 
 <a id="method-capi_b52ac918d1653fb7"></a>
@@ -1604,6 +1698,8 @@ number\bigint\imath\mp_int_multiply_threshold(input_ndigits)
 
 Источник: [imath.h:96](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L96) · [imath.h:99](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L99)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_multiply_threshold](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L99)
+
 
 <a id="method-capi_ba2bc2199161c812"></a>
 ## `mp_int_neg`
@@ -1612,8 +1708,8 @@ number\bigint\imath\mp_int_multiply_threshold(input_ndigits)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | — |
-| `c` | `mp_int` | — |
+| `a` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `c` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -1633,7 +1729,9 @@ number\bigint\imath\mp_int_neg(input_a input_c)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:162](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L162) · [imath.h:163](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L163)
+Источник: [imath.h:162](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L162) · [imath.h:163](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L163) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_neg](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L163)
 
 
 <a id="method-capi_d847595ac8c9ac00"></a>
@@ -1643,7 +1741,7 @@ number\bigint\imath\mp_int_neg(input_a input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | — |
+| `z` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 | `buf` | `@uchar` | — |
 | `len` | `int` | — |
 
@@ -1665,7 +1763,9 @@ number\bigint\imath\mp_int_read_binary(input_z input_buf input_len)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:386](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L386) · [imath.h:389](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L389)
+Источник: [imath.h:386](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L386) · [imath.h:389](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L389) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_read_binary](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L389)
 
 
 <a id="method-capi_d6d75c8af1de6e1a"></a>
@@ -1675,9 +1775,9 @@ number\bigint\imath\mp_int_read_binary(input_z input_buf input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | — |
-| `radix` | `mp_size` | — |
-| `str` | `const_char_ptr` | — |
+| `z` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `radix` | `mp_size` | Основание системы счисления для преобразования числа. † |
+| `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 | `end` | `@@char` | — |
 
 **Тип результата LMX:** `mp_result`.
@@ -1704,7 +1804,9 @@ number\bigint\imath\mp_int_read_cstring(input_z input_radix input_str input_end)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:350](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L350) · [imath.h:366](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L366)
+Источник: [imath.h:350](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L350) · [imath.h:366](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L366) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_read_cstring](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L366)
 
 
 <a id="method-capi_84623b25606c0555"></a>
@@ -1714,9 +1816,9 @@ number\bigint\imath\mp_int_read_cstring(input_z input_radix input_str input_end)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | — |
-| `radix` | `mp_size` | — |
-| `str` | `const_char_ptr` | — |
+| `z` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `radix` | `mp_size` | Основание системы счисления для преобразования числа. † |
+| `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -1744,7 +1846,9 @@ number\bigint\imath\mp_int_read_string(input_z input_radix input_str)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.c:1466](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.c#L1466) · [imath.h:335](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L335) · [imath.h:348](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L348)
+Источник: [imath.c:1466](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.c#L1466) · [imath.h:335](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L335) · [imath.h:348](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L348) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_read_string](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L348)
 
 
 <a id="method-capi_0ed53a411b8f7a17"></a>
@@ -1754,7 +1858,7 @@ number\bigint\imath\mp_int_read_string(input_z input_radix input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | — |
+| `z` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 | `buf` | `@uchar` | — |
 | `len` | `int` | — |
 
@@ -1776,7 +1880,9 @@ number\bigint\imath\mp_int_read_unsigned(input_z input_buf input_len)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:405](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L405) · [imath.h:408](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L408)
+Источник: [imath.h:405](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L405) · [imath.h:408](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L408) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_read_unsigned](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L408)
 
 
 <a id="method-capi_9bfc475f99818b9b"></a>
@@ -1786,8 +1892,8 @@ number\bigint\imath\mp_int_read_unsigned(input_z input_buf input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `mp_int` | — |
-| `c` | `mp_int` | — |
+| `m` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `c` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -1807,7 +1913,9 @@ number\bigint\imath\mp_int_redux_const(input_m input_c)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:274](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L274) · [imath.h:276](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L276)
+Источник: [imath.h:274](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L274) · [imath.h:276](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L276) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_redux_const](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L276)
 
 
 <a id="method-capi_d4756115fe9df6f5"></a>
@@ -1817,9 +1925,9 @@ number\bigint\imath\mp_int_redux_const(input_m input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | — |
+| `a` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 | `b` | `mp_small` | — |
-| `c` | `mp_int` | — |
+| `c` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -1841,7 +1949,9 @@ number\bigint\imath\mp_int_root(input_a input_b input_c)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.c:1306](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.c#L1306) · [imath.h:304](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L304) · [imath.h:307](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L307)
+Источник: [imath.c:1306](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.c#L1306) · [imath.h:304](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L304) · [imath.h:307](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L307) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_root](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L307)
 
 
 <a id="method-capi_f9108b91d68b06c1"></a>
@@ -1851,7 +1961,7 @@ number\bigint\imath\mp_int_root(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | — |
+| `z` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 | `uvalue` | `mp_usmall` | — |
 
 **Тип результата LMX:** `mp_result`.
@@ -1872,7 +1982,9 @@ number\bigint\imath\mp_int_set_uvalue(input_z input_uvalue)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:139](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L139) · [imath.h:140](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L140)
+Источник: [imath.h:139](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L139) · [imath.h:140](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L140) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_set_uvalue](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L140)
 
 
 <a id="method-capi_2717fa8493ff6241"></a>
@@ -1882,7 +1994,7 @@ number\bigint\imath\mp_int_set_uvalue(input_z input_uvalue)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | — |
+| `z` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 | `value` | `mp_small` | — |
 
 **Тип результата LMX:** `mp_result`.
@@ -1903,7 +2015,9 @@ number\bigint\imath\mp_int_set_value(input_z input_value)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:136](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L136) · [imath.h:137](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L137)
+Источник: [imath.h:136](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L136) · [imath.h:137](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L137) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_set_value](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L137)
 
 
 <a id="method-capi_b82de3fe9268837b"></a>
@@ -1913,8 +2027,8 @@ number\bigint\imath\mp_int_set_value(input_z input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | — |
-| `c` | `mp_int` | — |
+| `a` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `c` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -1934,7 +2048,9 @@ number\bigint\imath\mp_int_sqr(input_a input_c)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:186](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L186) · [imath.h:187](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L187)
+Источник: [imath.h:186](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L186) · [imath.h:187](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L187) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_sqr](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L187)
 
 
 <a id="method-capi_329d8178587c8d73"></a>
@@ -1944,8 +2060,8 @@ number\bigint\imath\mp_int_sqr(input_a input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | — |
-| `c` | `mp_int` | — |
+| `a` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `c` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -1965,7 +2081,9 @@ number\bigint\imath\mp_int_sqrt(input_a input_c)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:309](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L309) · [imath.h:312](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L312)
+Источник: [imath.h:309](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L309) · [imath.h:312](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L312) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: sqrt (связанная операция C)](https://devdocs.io/c/numeric/math/sqrt) · [Википедия: Корень (математика)](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D0%B5%D0%BD%D1%8C_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_sqrt](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L312)
 
 
 <a id="method-capi_b80bee1c7d2efbfd"></a>
@@ -1975,8 +2093,8 @@ number\bigint\imath\mp_int_sqrt(input_a input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | — |
-| `radix` | `mp_size` | — |
+| `z` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `radix` | `mp_size` | Основание системы счисления для преобразования числа. † |
 
 **Тип результата LMX:** `mp_size`.
 
@@ -1996,7 +2114,9 @@ number\bigint\imath\mp_int_string_len(input_z input_radix)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:330](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L330) · [imath.h:333](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L333)
+Источник: [imath.h:330](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L330) · [imath.h:333](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L333) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_string_len](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L333)
 
 
 <a id="method-capi_e6f519e77770ae96"></a>
@@ -2006,9 +2126,9 @@ number\bigint\imath\mp_int_string_len(input_z input_radix)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | — |
-| `b` | `mp_int` | — |
-| `c` | `mp_int` | — |
+| `a` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `b` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `c` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -2028,7 +2148,9 @@ number\bigint\imath\mp_int_sub(input_a input_b input_c)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:171](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L171) · [imath.h:172](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L172)
+Источник: [imath.h:171](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L171) · [imath.h:172](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L172) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_sub](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L172)
 
 
 <a id="method-capi_d3be7e16a782a2e5"></a>
@@ -2038,9 +2160,9 @@ number\bigint\imath\mp_int_sub(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | — |
+| `a` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 | `value` | `mp_small` | — |
-| `c` | `mp_int` | — |
+| `c` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -2060,7 +2182,9 @@ number\bigint\imath\mp_int_sub_value(input_a input_value input_c)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:174](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L174) · [imath.h:175](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L175)
+Источник: [imath.h:174](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L174) · [imath.h:175](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L175) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_sub_value](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L175)
 
 
 <a id="method-capi_eb88df08dc4c6244"></a>
@@ -2070,8 +2194,8 @@ number\bigint\imath\mp_int_sub_value(input_a input_value input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_int` | — |
-| `c` | `mp_int` | — |
+| `a` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `c` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 
 ```c
 void mp_int_swap ( mp_int a , mp_int c )
@@ -2089,7 +2213,9 @@ number\bigint\imath\mp_int_swap(input_a input_c)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:153](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L153) · [imath.h:154](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L154)
+Источник: [imath.h:153](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L153) · [imath.h:154](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L154) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_swap](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L154)
 
 
 <a id="method-capi_286a280fb38ca646"></a>
@@ -2099,7 +2225,7 @@ number\bigint\imath\mp_int_swap(input_a input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | — |
+| `z` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 | `buf` | `@uchar` | — |
 | `limit` | `int` | — |
 
@@ -2125,7 +2251,9 @@ number\bigint\imath\mp_int_to_binary(input_z input_buf input_limit)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:371](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L371) · [imath.h:384](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L384)
+Источник: [imath.h:371](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L371) · [imath.h:384](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L384) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_to_binary](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L384)
 
 
 <a id="method-capi_473f2adc8e8f2f24"></a>
@@ -2135,7 +2263,7 @@ number\bigint\imath\mp_int_to_binary(input_z input_buf input_limit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | — |
+| `z` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 | `out` | `@mp_small` | — |
 
 **Тип результата LMX:** `mp_result`.
@@ -2156,7 +2284,9 @@ number\bigint\imath\mp_int_to_int(input_z input_out)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:314](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L314) · [imath.h:316](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L316)
+Источник: [imath.h:314](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L314) · [imath.h:316](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L316) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Числовые преобразования в C: по теме](https://devdocs.io/c/language/conversion) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_to_int](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L316)
 
 
 <a id="method-capi_68fcae8ec425509c"></a>
@@ -2166,9 +2296,9 @@ number\bigint\imath\mp_int_to_int(input_z input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | — |
-| `radix` | `mp_size` | — |
-| `str` | `@char` | — |
+| `z` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `radix` | `mp_size` | Основание системы счисления для преобразования числа. † |
+| `str` | `@char` | Символьные данные, обрабатываемые текстовой операцией. † |
 | `limit` | `int` | — |
 
 **Тип результата LMX:** `mp_result`.
@@ -2192,7 +2322,9 @@ number\bigint\imath\mp_int_to_string(input_z input_radix input_str input_limit)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:322](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L322) · [imath.h:328](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L328)
+Источник: [imath.h:322](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L322) · [imath.h:328](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L328) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_to_string](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L328)
 
 
 <a id="method-capi_369b5a6d6e82f4f4"></a>
@@ -2202,7 +2334,7 @@ number\bigint\imath\mp_int_to_string(input_z input_radix input_str input_limit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | — |
+| `z` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 | `out` | `@mp_usmall` | — |
 
 **Тип результата LMX:** `mp_result`.
@@ -2223,7 +2355,9 @@ number\bigint\imath\mp_int_to_uint(input_z input_out)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:318](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L318) · [imath.h:320](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L320)
+Источник: [imath.h:318](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L318) · [imath.h:320](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L320) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_to_uint](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L320)
 
 
 <a id="method-capi_46528c690621ca17"></a>
@@ -2233,7 +2367,7 @@ number\bigint\imath\mp_int_to_uint(input_z input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | — |
+| `z` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 | `buf` | `@uchar` | — |
 | `limit` | `int` | — |
 
@@ -2257,7 +2391,9 @@ number\bigint\imath\mp_int_to_unsigned(input_z input_buf input_limit)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:394](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L394) · [imath.h:403](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L403)
+Источник: [imath.h:394](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L394) · [imath.h:403](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L403) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_to_unsigned](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L403)
 
 
 <a id="method-capi_c824387efddb610e"></a>
@@ -2267,7 +2403,7 @@ number\bigint\imath\mp_int_to_unsigned(input_z input_buf input_limit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | — |
+| `z` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 
 **Тип результата LMX:** `mp_size`.
 
@@ -2287,7 +2423,9 @@ number\bigint\imath\mp_int_unsigned_len(input_z)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:410](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L410) · [imath.h:412](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L412)
+Источник: [imath.h:410](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L410) · [imath.h:412](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L412) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_unsigned_len](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L412)
 
 
 <a id="method-capi_b795f89fa70a50ac"></a>
@@ -2297,7 +2435,7 @@ number\bigint\imath\mp_int_unsigned_len(input_z)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `mp_int` | — |
+| `z` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 
 ```c
 void mp_int_zero ( mp_int z )
@@ -2315,7 +2453,9 @@ number\bigint\imath\mp_int_zero(input_z)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imath.h:156](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L156) · [imath.h:157](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L157)
+Источник: [imath.h:156](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L156) · [imath.h:157](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L157) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_int_zero](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L157)
 
 
 <a id="method-capi_f07f86521bc86108"></a>
@@ -2325,8 +2465,8 @@ number\bigint\imath\mp_int_zero(input_z)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_rat` | — |
-| `c` | `mp_rat` | — |
+| `a` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
+| `c` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -2346,7 +2486,9 @@ number\bigint\imath\mp_rat_abs(input_a input_c)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imrat.h:128](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L128) · [imrat.h:129](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L129)
+Источник: [imrat.h:128](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L128) · [imrat.h:129](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L129) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_rat_abs](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L129)
 
 
 <a id="method-capi_c4eb05351ba24690"></a>
@@ -2356,9 +2498,9 @@ number\bigint\imath\mp_rat_abs(input_a input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_rat` | — |
-| `b` | `mp_rat` | — |
-| `c` | `mp_rat` | — |
+| `a` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
+| `b` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
+| `c` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -2378,7 +2520,9 @@ number\bigint\imath\mp_rat_add(input_a input_b input_c)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imrat.h:138](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L138) · [imrat.h:139](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L139)
+Источник: [imrat.h:138](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L138) · [imrat.h:139](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L139) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_rat_add](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L139)
 
 
 <a id="method-capi_b23fb5c0f7f1da01"></a>
@@ -2388,9 +2532,9 @@ number\bigint\imath\mp_rat_add(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_rat` | — |
-| `b` | `mp_int` | — |
-| `c` | `mp_rat` | — |
+| `a` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
+| `b` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `c` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -2410,7 +2554,9 @@ number\bigint\imath\mp_rat_add_int(input_a input_b input_c)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imrat.h:151](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L151) · [imrat.h:152](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L152)
+Источник: [imrat.h:151](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L151) · [imrat.h:152](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L152) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_rat_add_int](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L152)
 
 
 <a id="method-capi_6f86228b28f84d07"></a>
@@ -2440,6 +2586,8 @@ number\bigint\imath\mp_rat_alloc()
 
 Источник: [imrat.h:61](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L61) · [imrat.h:63](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L63)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_rat_alloc](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L63)
+
 
 <a id="method-capi_30bff19178cfebf1"></a>
 ## `mp_rat_clear`
@@ -2448,7 +2596,7 @@ number\bigint\imath\mp_rat_alloc()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | — |
+| `r` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
 
 ```c
 void mp_rat_clear ( mp_rat r )
@@ -2466,7 +2614,9 @@ number\bigint\imath\mp_rat_clear(input_r)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imrat.h:98](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L98) · [imrat.h:99](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L99)
+Источник: [imrat.h:98](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L98) · [imrat.h:99](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L99) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_rat_clear](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L99)
 
 
 <a id="method-capi_6f1c6f444a15142b"></a>
@@ -2476,8 +2626,8 @@ number\bigint\imath\mp_rat_clear(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_rat` | — |
-| `b` | `mp_rat` | — |
+| `a` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
+| `b` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2497,7 +2647,9 @@ number\bigint\imath\mp_rat_compare(input_a input_b)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imrat.h:177](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L177) · [imrat.h:178](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L178)
+Источник: [imrat.h:177](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L177) · [imrat.h:178](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L178) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_rat_compare](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L178)
 
 
 <a id="method-capi_24fed9fa4d24941e"></a>
@@ -2507,8 +2659,8 @@ number\bigint\imath\mp_rat_compare(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_rat` | — |
-| `b` | `mp_rat` | — |
+| `a` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
+| `b` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2528,7 +2680,9 @@ number\bigint\imath\mp_rat_compare_unsigned(input_a input_b)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imrat.h:180](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L180) · [imrat.h:182](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L182)
+Источник: [imrat.h:180](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L180) · [imrat.h:182](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L182) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_rat_compare_unsigned](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L182)
 
 
 <a id="method-capi_a1086fd046ebdd7c"></a>
@@ -2538,7 +2692,7 @@ number\bigint\imath\mp_rat_compare_unsigned(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | — |
+| `r` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
 | `n` | `mp_small` | — |
 | `d` | `mp_small` | — |
 
@@ -2560,7 +2714,9 @@ number\bigint\imath\mp_rat_compare_value(input_r input_n input_d)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imrat.h:187](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L187) · [imrat.h:189](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L189)
+Источник: [imrat.h:187](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L187) · [imrat.h:189](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L189) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_rat_compare_value](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L189)
 
 
 <a id="method-capi_2cd1b46b20b44186"></a>
@@ -2570,7 +2726,7 @@ number\bigint\imath\mp_rat_compare_value(input_r input_n input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | — |
+| `r` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2590,7 +2746,9 @@ number\bigint\imath\mp_rat_compare_zero(input_r)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imrat.h:184](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L184) · [imrat.h:185](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L185)
+Источник: [imrat.h:184](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L184) · [imrat.h:185](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L185) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_rat_compare_zero](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L185)
 
 
 <a id="method-capi_7a4fc3b0b31d2e1c"></a>
@@ -2600,8 +2758,8 @@ number\bigint\imath\mp_rat_compare_zero(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_rat` | — |
-| `c` | `mp_rat` | — |
+| `a` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
+| `c` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -2621,7 +2779,9 @@ number\bigint\imath\mp_rat_copy(input_a input_c)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imrat.h:120](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L120) · [imrat.h:123](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L123)
+Источник: [imrat.h:120](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L120) · [imrat.h:123](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L123) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_rat_copy](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L123)
 
 
 <a id="method-capi_936f8596980e70a6"></a>
@@ -2631,9 +2791,9 @@ number\bigint\imath\mp_rat_copy(input_a input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | — |
-| `radix` | `mp_size` | — |
-| `prec` | `mp_size` | — |
+| `r` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
+| `radix` | `mp_size` | Основание системы счисления для преобразования числа. † |
+| `prec` | `mp_size` | Требуемая арифметическая точность операции. † |
 
 **Тип результата LMX:** `mp_size`.
 
@@ -2653,7 +2813,9 @@ number\bigint\imath\mp_rat_decimal_len(input_r input_radix input_prec)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imrat.h:240](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L240) · [imrat.h:243](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L243)
+Источник: [imrat.h:240](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L240) · [imrat.h:243](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L243) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_rat_decimal_len](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L243)
 
 
 <a id="method-capi_895d13f9d2c85fec"></a>
@@ -2663,9 +2825,9 @@ number\bigint\imath\mp_rat_decimal_len(input_r input_radix input_prec)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | — |
-| `ipart` | `mp_int` | — |
-| `fpart` | `mp_rat` | — |
+| `r` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
+| `ipart` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `fpart` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -2689,7 +2851,9 @@ number\bigint\imath\mp_rat_decompose(input_r input_ipart input_fpart)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imrat.h:168](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L168) · [imrat.h:175](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L175)
+Источник: [imrat.h:168](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L168) · [imrat.h:175](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L175) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_rat_decompose](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L175)
 
 
 <a id="method-capi_b8554b551bafdefc"></a>
@@ -2699,8 +2863,8 @@ number\bigint\imath\mp_rat_decompose(input_r input_ipart input_fpart)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | — |
-| `z` | `mp_int` | — |
+| `r` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
+| `z` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -2720,7 +2884,9 @@ number\bigint\imath\mp_rat_denom(input_r input_z)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imrat.h:111](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L111) · [imrat.h:112](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L112)
+Источник: [imrat.h:111](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L111) · [imrat.h:112](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L112) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_rat_denom](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L112)
 
 
 <a id="method-capi_da4c46ca09d72adc"></a>
@@ -2730,7 +2896,7 @@ number\bigint\imath\mp_rat_denom(input_r input_z)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | — |
+| `r` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
 
 **Тип результата LMX:** `mp_int`.
 
@@ -2750,7 +2916,9 @@ number\bigint\imath\mp_rat_denom_ref(input_r)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imrat.h:114](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L114) · [imrat.h:115](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L115)
+Источник: [imrat.h:114](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L114) · [imrat.h:115](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L115) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_rat_denom_ref](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L115)
 
 
 <a id="method-capi_2b90c0fcb939a8b5"></a>
@@ -2760,9 +2928,9 @@ number\bigint\imath\mp_rat_denom_ref(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_rat` | — |
-| `b` | `mp_rat` | — |
-| `c` | `mp_rat` | — |
+| `a` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
+| `b` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
+| `c` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -2782,7 +2950,9 @@ number\bigint\imath\mp_rat_div(input_a input_b input_c)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imrat.h:147](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L147) · [imrat.h:149](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L149)
+Источник: [imrat.h:147](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L147) · [imrat.h:149](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L149) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_rat_div](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L149)
 
 
 <a id="method-capi_7756f6525637e8ac"></a>
@@ -2792,9 +2962,9 @@ number\bigint\imath\mp_rat_div(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_rat` | — |
-| `b` | `mp_int` | — |
-| `c` | `mp_rat` | — |
+| `a` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
+| `b` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `c` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -2814,7 +2984,9 @@ number\bigint\imath\mp_rat_div_int(input_a input_b input_c)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imrat.h:160](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L160) · [imrat.h:162](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L162)
+Источник: [imrat.h:160](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L160) · [imrat.h:162](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L162) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_rat_div_int](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L162)
 
 
 <a id="method-capi_6f728d6bf0d2ed23"></a>
@@ -2824,9 +2996,9 @@ number\bigint\imath\mp_rat_div_int(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_rat` | — |
+| `a` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
 | `b` | `mp_small` | — |
-| `c` | `mp_rat` | — |
+| `c` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -2846,7 +3018,9 @@ number\bigint\imath\mp_rat_expt(input_a input_b input_c)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imrat.h:164](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L164) · [imrat.h:166](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L166)
+Источник: [imrat.h:164](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L164) · [imrat.h:166](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L166) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_rat_expt](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L166)
 
 
 <a id="method-capi_3b6f7a46509d55ae"></a>
@@ -2856,7 +3030,7 @@ number\bigint\imath\mp_rat_expt(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | — |
+| `r` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
 
 ```c
 void mp_rat_free ( mp_rat r )
@@ -2874,7 +3048,9 @@ number\bigint\imath\mp_rat_free(input_r)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imrat.h:101](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L101) · [imrat.h:103](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L103)
+Источник: [imrat.h:101](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L101) · [imrat.h:103](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L103) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_rat_free](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L103)
 
 
 <a id="method-capi_207f48dc405c5b5b"></a>
@@ -2884,7 +3060,7 @@ number\bigint\imath\mp_rat_free(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | — |
+| `r` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -2904,7 +3080,9 @@ number\bigint\imath\mp_rat_init(input_r)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imrat.h:57](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L57) · [imrat.h:59](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L59)
+Источник: [imrat.h:57](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L57) · [imrat.h:59](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L59) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_rat_init](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L59)
 
 
 <a id="method-capi_b8a62edcae53a666"></a>
@@ -2914,8 +3092,8 @@ number\bigint\imath\mp_rat_init(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | — |
-| `old` | `mp_rat` | — |
+| `r` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
+| `old` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -2935,7 +3113,9 @@ number\bigint\imath\mp_rat_init_copy(input_r input_old)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imrat.h:78](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L78) · [imrat.h:80](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L80)
+Источник: [imrat.h:78](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L78) · [imrat.h:80](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L80) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_rat_init_copy](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L80)
 
 
 <a id="method-capi_99022c396b0b89b3"></a>
@@ -2945,7 +3125,7 @@ number\bigint\imath\mp_rat_init_copy(input_r input_old)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | — |
+| `r` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
 | `n_prec` | `mp_size` | — |
 | `d_prec` | `mp_size` | — |
 
@@ -2969,7 +3149,9 @@ number\bigint\imath\mp_rat_init_size(input_r input_n_prec input_d_prec)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imrat.h:71](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L71) · [imrat.h:76](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L76)
+Источник: [imrat.h:71](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L71) · [imrat.h:76](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L76) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_rat_init_size](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L76)
 
 
 <a id="method-capi_18774102c75c9d7c"></a>
@@ -2979,7 +3161,7 @@ number\bigint\imath\mp_rat_init_size(input_r input_n_prec input_d_prec)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | — |
+| `r` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -2999,7 +3181,9 @@ number\bigint\imath\mp_rat_is_integer(input_r)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imrat.h:191](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L191) · [imrat.h:192](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L192)
+Источник: [imrat.h:191](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L191) · [imrat.h:192](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L192) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_rat_is_integer](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L192)
 
 
 <a id="method-capi_a803704972e074a1"></a>
@@ -3009,9 +3193,9 @@ number\bigint\imath\mp_rat_is_integer(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_rat` | — |
-| `b` | `mp_rat` | — |
-| `c` | `mp_rat` | — |
+| `a` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
+| `b` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
+| `c` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -3031,7 +3215,9 @@ number\bigint\imath\mp_rat_mul(input_a input_b input_c)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imrat.h:144](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L144) · [imrat.h:145](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L145)
+Источник: [imrat.h:144](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L144) · [imrat.h:145](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L145) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_rat_mul](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L145)
 
 
 <a id="method-capi_9105874e25186fd0"></a>
@@ -3041,9 +3227,9 @@ number\bigint\imath\mp_rat_mul(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_rat` | — |
-| `b` | `mp_int` | — |
-| `c` | `mp_rat` | — |
+| `a` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
+| `b` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `c` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -3063,7 +3249,9 @@ number\bigint\imath\mp_rat_mul_int(input_a input_b input_c)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imrat.h:157](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L157) · [imrat.h:158](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L158)
+Источник: [imrat.h:157](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L157) · [imrat.h:158](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L158) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_rat_mul_int](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L158)
 
 
 <a id="method-capi_00a85e93572b2406"></a>
@@ -3073,8 +3261,8 @@ number\bigint\imath\mp_rat_mul_int(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_rat` | — |
-| `c` | `mp_rat` | — |
+| `a` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
+| `c` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -3094,7 +3282,9 @@ number\bigint\imath\mp_rat_neg(input_a input_c)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imrat.h:131](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L131) · [imrat.h:132](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L132)
+Источник: [imrat.h:131](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L131) · [imrat.h:132](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L132) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_rat_neg](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L132)
 
 
 <a id="method-capi_e08e388871cc6a1d"></a>
@@ -3104,8 +3294,8 @@ number\bigint\imath\mp_rat_neg(input_a input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | — |
-| `z` | `mp_int` | — |
+| `r` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
+| `z` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -3125,7 +3315,9 @@ number\bigint\imath\mp_rat_numer(input_r input_z)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imrat.h:105](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L105) · [imrat.h:106](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L106)
+Источник: [imrat.h:105](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L105) · [imrat.h:106](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L106) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_rat_numer](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L106)
 
 
 <a id="method-capi_34578fcb3935d52c"></a>
@@ -3135,7 +3327,7 @@ number\bigint\imath\mp_rat_numer(input_r input_z)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | — |
+| `r` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
 
 **Тип результата LMX:** `mp_int`.
 
@@ -3155,7 +3347,9 @@ number\bigint\imath\mp_rat_numer_ref(input_r)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imrat.h:108](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L108) · [imrat.h:109](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L109)
+Источник: [imrat.h:108](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L108) · [imrat.h:109](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L109) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_rat_numer_ref](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L109)
 
 
 <a id="method-capi_6324c619a1c48b7e"></a>
@@ -3165,9 +3359,9 @@ number\bigint\imath\mp_rat_numer_ref(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | — |
-| `radix` | `mp_size` | — |
-| `str` | `const_char_ptr` | — |
+| `r` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
+| `radix` | `mp_size` | Основание системы счисления для преобразования числа. † |
+| `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 | `end` | `@@char` | — |
 
 **Тип результата LMX:** `mp_result`.
@@ -3188,7 +3382,9 @@ number\bigint\imath\mp_rat_read_cdecimal(input_r input_radix input_str input_end
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imrat.h:277](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L277) · [imrat.h:282](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L282)
+Источник: [imrat.h:277](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L277) · [imrat.h:282](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L282) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_rat_read_cdecimal](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L282)
 
 
 <a id="method-capi_f1a0b5ecc56967b4"></a>
@@ -3198,9 +3394,9 @@ number\bigint\imath\mp_rat_read_cdecimal(input_r input_radix input_str input_end
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | — |
-| `radix` | `mp_size` | — |
-| `str` | `const_char_ptr` | — |
+| `r` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
+| `radix` | `mp_size` | Основание системы счисления для преобразования числа. † |
+| `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 | `end` | `@@char` | — |
 
 **Тип результата LMX:** `mp_result`.
@@ -3221,7 +3417,9 @@ number\bigint\imath\mp_rat_read_cstring(input_r input_radix input_str input_end)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imrat.h:250](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L250) · [imrat.h:255](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L255)
+Источник: [imrat.h:250](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L250) · [imrat.h:255](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L255) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_rat_read_cstring](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L255)
 
 
 <a id="method-capi_b693b785233c4072"></a>
@@ -3231,9 +3429,9 @@ number\bigint\imath\mp_rat_read_cstring(input_r input_radix input_str input_end)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | — |
-| `radix` | `mp_size` | — |
-| `str` | `const_char_ptr` | — |
+| `r` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
+| `radix` | `mp_size` | Основание системы счисления для преобразования числа. † |
+| `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -3253,7 +3451,9 @@ number\bigint\imath\mp_rat_read_decimal(input_r input_radix input_str)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imrat.h:272](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L272) · [imrat.h:275](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L275)
+Источник: [imrat.h:272](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L272) · [imrat.h:275](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L275) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_rat_read_decimal](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L275)
 
 
 <a id="method-capi_5e217f5e6e1ed70a"></a>
@@ -3263,9 +3463,9 @@ number\bigint\imath\mp_rat_read_decimal(input_r input_radix input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | — |
-| `radix` | `mp_size` | — |
-| `str` | `const_char_ptr` | — |
+| `r` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
+| `radix` | `mp_size` | Основание системы счисления для преобразования числа. † |
+| `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -3285,7 +3485,9 @@ number\bigint\imath\mp_rat_read_string(input_r input_radix input_str)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imrat.h:245](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L245) · [imrat.h:248](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L248)
+Источник: [imrat.h:245](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L245) · [imrat.h:248](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L248) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_rat_read_string](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L248)
 
 
 <a id="method-capi_c21089cb931a2c21"></a>
@@ -3295,9 +3497,9 @@ number\bigint\imath\mp_rat_read_string(input_r input_radix input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | — |
-| `radix` | `mp_size` | — |
-| `str` | `const_char_ptr` | — |
+| `r` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
+| `radix` | `mp_size` | Основание системы счисления для преобразования числа. † |
+| `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 | `end` | `@@char` | — |
 
 **Тип результата LMX:** `mp_result`.
@@ -3326,7 +3528,9 @@ number\bigint\imath\mp_rat_read_ustring(input_r input_radix input_str input_end)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imrat.c:697](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.c#L697) · [imrat.h:258](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L258) · [imrat.h:269](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L269)
+Источник: [imrat.c:697](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.c#L697) · [imrat.h:258](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L258) · [imrat.h:269](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L269) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_rat_read_ustring](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L269)
 
 
 <a id="method-capi_093edffecb5608ac"></a>
@@ -3336,8 +3540,8 @@ number\bigint\imath\mp_rat_read_ustring(input_r input_radix input_str input_end)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_rat` | — |
-| `c` | `mp_rat` | — |
+| `a` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
+| `c` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -3357,7 +3561,9 @@ number\bigint\imath\mp_rat_recip(input_a input_c)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imrat.h:134](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L134) · [imrat.h:136](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L136)
+Источник: [imrat.h:134](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L134) · [imrat.h:136](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L136) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_rat_recip](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L136)
 
 
 <a id="method-capi_6729cd18774009a5"></a>
@@ -3367,7 +3573,7 @@ number\bigint\imath\mp_rat_recip(input_a input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | — |
+| `r` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -3389,7 +3595,9 @@ number\bigint\imath\mp_rat_reduce(input_r)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imrat.h:65](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L65) · [imrat.h:69](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L69)
+Источник: [imrat.h:65](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L65) · [imrat.h:69](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L69) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_rat_reduce](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L69)
 
 
 <a id="method-capi_1c8f971181dceefa"></a>
@@ -3399,9 +3607,9 @@ number\bigint\imath\mp_rat_reduce(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | — |
-| `numer` | `mp_int` | — |
-| `denom` | `mp_int` | — |
+| `r` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
+| `numer` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `denom` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -3425,7 +3633,9 @@ number\bigint\imath\mp_rat_set(input_r input_numer input_denom)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imrat.h:82](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L82) · [imrat.h:88](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L88)
+Источник: [imrat.h:82](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L82) · [imrat.h:88](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L88) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_rat_set](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L88)
 
 
 <a id="method-capi_3b166587f8914a12"></a>
@@ -3435,7 +3645,7 @@ number\bigint\imath\mp_rat_set(input_r input_numer input_denom)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | — |
+| `r` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
 | `numer` | `mp_usmall` | — |
 | `denom` | `mp_usmall` | — |
 
@@ -3457,7 +3667,9 @@ number\bigint\imath\mp_rat_set_uvalue(input_r input_numer input_denom)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imrat.h:94](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L94) · [imrat.h:96](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L96)
+Источник: [imrat.h:94](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L94) · [imrat.h:96](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L96) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_rat_set_uvalue](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L96)
 
 
 <a id="method-capi_bb4bf10c19d0be68"></a>
@@ -3467,7 +3679,7 @@ number\bigint\imath\mp_rat_set_uvalue(input_r input_numer input_denom)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | — |
+| `r` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
 | `numer` | `mp_small` | — |
 | `denom` | `mp_small` | — |
 
@@ -3489,7 +3701,9 @@ number\bigint\imath\mp_rat_set_value(input_r input_numer input_denom)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imrat.h:90](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L90) · [imrat.h:92](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L92)
+Источник: [imrat.h:90](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L90) · [imrat.h:92](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L92) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_rat_set_value](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L92)
 
 
 <a id="method-capi_a4bd8d6caacebd86"></a>
@@ -3499,7 +3713,7 @@ number\bigint\imath\mp_rat_set_value(input_r input_numer input_denom)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | — |
+| `r` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
 
 **Тип результата LMX:** `mp_sign`.
 
@@ -3519,7 +3733,9 @@ number\bigint\imath\mp_rat_sign(input_r)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imrat.h:117](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L117) · [imrat.h:118](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L118)
+Источник: [imrat.h:117](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L117) · [imrat.h:118](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L118) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_rat_sign](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L118)
 
 
 <a id="method-capi_399cc43d1c10239e"></a>
@@ -3529,8 +3745,8 @@ number\bigint\imath\mp_rat_sign(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | — |
-| `radix` | `mp_size` | — |
+| `r` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
+| `radix` | `mp_size` | Основание системы счисления для преобразования числа. † |
 
 **Тип результата LMX:** `mp_size`.
 
@@ -3550,7 +3766,9 @@ number\bigint\imath\mp_rat_string_len(input_r input_radix)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imrat.h:235](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L235) · [imrat.h:238](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L238)
+Источник: [imrat.h:235](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L235) · [imrat.h:238](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L238) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_rat_string_len](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L238)
 
 
 <a id="method-capi_9c2acb0d119e956d"></a>
@@ -3560,9 +3778,9 @@ number\bigint\imath\mp_rat_string_len(input_r input_radix)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_rat` | — |
-| `b` | `mp_rat` | — |
-| `c` | `mp_rat` | — |
+| `a` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
+| `b` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
+| `c` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -3582,7 +3800,9 @@ number\bigint\imath\mp_rat_sub(input_a input_b input_c)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imrat.h:141](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L141) · [imrat.h:142](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L142)
+Источник: [imrat.h:141](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L141) · [imrat.h:142](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L142) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_rat_sub](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L142)
 
 
 <a id="method-capi_46f5bce4b1b8dd63"></a>
@@ -3592,9 +3812,9 @@ number\bigint\imath\mp_rat_sub(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `mp_rat` | — |
-| `b` | `mp_int` | — |
-| `c` | `mp_rat` | — |
+| `a` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
+| `b` | `mp_int` | Знаковое целое число произвольной точности: хранимые разряды, их занятая и выделенная длина и знак. † |
+| `c` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
 
 **Тип результата LMX:** `mp_result`.
 
@@ -3614,7 +3834,9 @@ number\bigint\imath\mp_rat_sub_int(input_a input_b input_c)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imrat.h:154](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L154) · [imrat.h:155](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L155)
+Источник: [imrat.h:154](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L154) · [imrat.h:155](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L155) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_rat_sub_int](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L155)
 
 
 <a id="method-capi_d9b61b5273142beb"></a>
@@ -3624,11 +3846,11 @@ number\bigint\imath\mp_rat_sub_int(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | — |
-| `radix` | `mp_size` | — |
-| `prec` | `mp_size` | — |
+| `r` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
+| `radix` | `mp_size` | Основание системы счисления для преобразования числа. † |
+| `prec` | `mp_size` | Требуемая арифметическая точность операции. † |
 | `round` | `mp_round_mode` | — |
-| `str` | `@char` | — |
+| `str` | `@char` | Символьные данные, обрабатываемые текстовой операцией. † |
 | `limit` | `int` | — |
 
 **Тип результата LMX:** `mp_result`.
@@ -3666,7 +3888,9 @@ number\bigint\imath\mp_rat_to_decimal(input_r input_radix input_prec input_round
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imrat.h:205](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L205) · [imrat.h:232](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L232)
+Источник: [imrat.h:205](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L205) · [imrat.h:232](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L232) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_rat_to_decimal](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L232)
 
 
 <a id="method-capi_70ad8bb14b39f78a"></a>
@@ -3676,7 +3900,7 @@ number\bigint\imath\mp_rat_to_decimal(input_r input_radix input_prec input_round
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | — |
+| `r` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
 | `num` | `@mp_small` | — |
 | `den` | `@mp_small` | — |
 
@@ -3698,7 +3922,9 @@ number\bigint\imath\mp_rat_to_ints(input_r input_num input_den)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imrat.h:194](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L194) · [imrat.h:197](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L197)
+Источник: [imrat.h:194](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L194) · [imrat.h:197](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L197) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_rat_to_ints](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L197)
 
 
 <a id="method-capi_b1d2133d4906fdef"></a>
@@ -3708,9 +3934,9 @@ number\bigint\imath\mp_rat_to_ints(input_r input_num input_den)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | — |
-| `radix` | `mp_size` | — |
-| `str` | `@char` | — |
+| `r` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
+| `radix` | `mp_size` | Основание системы счисления для преобразования числа. † |
+| `str` | `@char` | Символьные данные, обрабатываемые текстовой операцией. † |
 | `limit` | `int` | — |
 
 **Тип результата LMX:** `mp_result`.
@@ -3731,7 +3957,9 @@ number\bigint\imath\mp_rat_to_string(input_r input_radix input_str input_limit)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imrat.h:199](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L199) · [imrat.h:203](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L203)
+Источник: [imrat.h:199](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L199) · [imrat.h:203](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L203) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_rat_to_string](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L203)
 
 
 <a id="method-capi_6b770423b24a6e73"></a>
@@ -3741,7 +3969,7 @@ number\bigint\imath\mp_rat_to_string(input_r input_radix input_str input_limit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `mp_rat` | — |
+| `r` | `mp_rat` | Рациональное число с числителем и знаменателем в виде целых чисел произвольной точности. † |
 
 ```c
 void mp_rat_zero ( mp_rat r )
@@ -3759,4 +3987,6 @@ number\bigint\imath\mp_rat_zero(input_r)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [imrat.h:125](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L125) · [imrat.h:126](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L126)
+Источник: [imrat.h:125](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L125) · [imrat.h:126](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L126) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Репозиторий: imath: mp_rat_zero](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L126)

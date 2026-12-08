@@ -51,6 +51,8 @@ QR можно построить из текста, бинарных данны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_65187046eaffcf92).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: qrcodegen: qrcodegen_encodeBinary](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L226)
+
 - [`image\code\qrcodegen_encodeSegments`](../../docs/core_catalog/bindings/image.lm2#L1979)
 
   Кодирует данные сегменты в код QR, возвращая true в случае успеха. Если данные слишком длинные, чтобы поместиться в любую версию на данном уровне ECC, возвращается false.
@@ -87,6 +89,8 @@ QR можно построить из текста, бинарных данны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_d3a76b5635b38a20).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: qrcodegen: qrcodegen_encodeSegments](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L263)
+
 - [`image\code\qrcodegen_encodeSegmentsAdvanced`](../../docs/core_catalog/bindings/image.lm2#L1959)
 
   Кодирует данные сегменты в код QR, возвращая true в случае успеха. Если данные слишком длинные, чтобы поместиться в любую версию в заданном диапазоне на данном уровне ECC, возвращается false.
@@ -102,6 +106,8 @@ QR можно построить из текста, бинарных данны�
   Источник: [qrcodegen.c:203](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L203) · [qrcodegen.h:267](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L267)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_7f218d1787f90060).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: qrcodegen: qrcodegen_encodeSegmentsAdvanced](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L302)
 
 - [`image\code\qrcodegen_encodeText`](../../docs/core_catalog/bindings/image.lm2#L1931)
 
@@ -139,6 +145,8 @@ QR можно построить из текста, бинарных данны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_8accdad006b01311).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: qrcodegen: qrcodegen_encodeText](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L187)
+
 - [`image\code\qrcodegen_makeAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L1905)
 
   Возвращает сегмент, представляющий данную текстовую string, закодированную в буквенно-цифровом режиме. Допустимые символы: от 0 до 9, от A до Z (только заглавные буквы), пробел, доллар, процент, звездочка, плюс, дефис, точка, косая черта, двоеточие.
@@ -174,6 +182,8 @@ QR можно построить из текста, бинарных данны�
   Источник: [qrcodegen.c:924](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L924) · [qrcodegen.h:349](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L349)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_b8f00c94c4a07583).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: qrcodegen: qrcodegen_makeAlphanumeric](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L354)
 
 - [`image\code\qrcodegen_makeBytes`](../../docs/core_catalog/bindings/image.lm2#L2012)
 
@@ -211,6 +221,8 @@ QR можно построить из текста, бинарных данны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_0fd95e0845734005).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: qrcodegen: qrcodegen_makeBytes](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L340)
+
 - [`image\code\qrcodegen_makeEci`](../../docs/core_catalog/bindings/image.lm2#L2042)
 
   Возвращает сегмент, представляющий указатель расширенной интерпретации канала (ECI) с заданным значением назначения.
@@ -226,6 +238,8 @@ QR можно построить из текста, бинарных данны�
   Источник: [qrcodegen.c:958](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L958) · [qrcodegen.h:357](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L357)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_56f12dbc5a34ae1f).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: qrcodegen: qrcodegen_makeEci](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L361)
 
 - [`image\code\qrcodegen_makeNumeric`](../../docs/core_catalog/bindings/image.lm2#L1892)
 
@@ -262,6 +276,8 @@ QR можно построить из текста, бинарных данны�
   Источник: [qrcodegen.c:890](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L890) · [qrcodegen.h:343](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L343)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_d61d105219a1b755).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: qrcodegen: qrcodegen_makeNumeric](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L346)
 
 <a id="purpose-modules"></a>
 ## Модули и геометрия кода
@@ -314,6 +330,8 @@ QR можно построить из текста, бинарных данны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_32335b1553244aae).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: qrcodegen: qrcodegen_calcSegmentBufferSize](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L332)
+
 - [`image\code\qrcodegen_getModule`](../../docs/core_catalog/bindings/image.lm2#L1996)
 
   Возвращает цвет модуля (пикселя) по заданным координатам, который является ложным для светлого или истинным для темного. В верхнем левом углу указаны координаты (x=0, y=0). Если данные координаты выходят за пределы, возвращается false (свет).
@@ -347,6 +365,8 @@ QR можно построить из текста, бинарных данны�
   Источник: [qrcodegen.c:761](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L761) · [qrcodegen.h:375](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L375)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_a122e965b5e2274b).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: qrcodegen: qrcodegen_getModule](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L380)
 
 - [`image\code\qrcodegen_getSize`](../../docs/core_catalog/bindings/image.lm2#L1849)
 
@@ -384,6 +404,8 @@ QR можно построить из текста, бинарных данны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_be22a293de9daf6d).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: qrcodegen: qrcodegen_getSize](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L372)
+
 - [`image\code\quirc_resize`](../../docs/core_catalog/bindings/image.lm2#L2166)
 
   Измените размер распознавателя кода QR. Размер изображения должен быть указан перед анализом кодов.
@@ -399,6 +421,8 @@ QR можно построить из текста, бинарных данны�
   Источник: [quirc.h:39](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L39) · [quirc.h:45](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L45)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_b1a990fe277e9878).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: quirc: quirc_resize](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L45)
 
 <a id="purpose-configuration"></a>
 ## Данные и параметры
@@ -430,6 +454,8 @@ QR можно построить из текста, бинарных данны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_afdcdccab64f388a).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: qrcodegen: qrcodegen_isAlphanumeric](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L318)
+
 - [`image\code\qrcodegen_isNumeric`](../../docs/core_catalog/bindings/image.lm2#L1826)
 
   Проверяет, может ли данная string быть закодирована как сегмент в числовом режиме. string является кодируемой, если каждый символ находится в диапазоне от 0 до 9.
@@ -445,6 +471,8 @@ QR можно построить из текста, бинарных данны�
   Источник: [qrcodegen.c:809](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L809) · [qrcodegen.h:306](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L306)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_4768e115539dce6b).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: qrcodegen: qrcodegen_isNumeric](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L310)
 
 - [`image\code\quirc_begin`](../../docs/core_catalog/bindings/image.lm2#L2183)
 
@@ -462,6 +490,8 @@ QR можно построить из текста, бинарных данны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_03f6ef7bc55621cb).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: quirc: quirc_begin](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L56)
+
 - [`image\code\quirc_count`](../../docs/core_catalog/bindings/image.lm2#L2234)
 
   Возвращает количество QR-кодов, идентифицированных в последнем обработанном изображении.
@@ -477,6 +507,8 @@ QR можно построить из текста, бинарных данны�
   Источник: [quirc.h:158](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L158) · [quirc.h:161](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L161)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_ec93b02db9ed6c17).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: quirc: quirc_count](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L161)
 
 - [`image\code\quirc_decode`](../../docs/core_catalog/bindings/image.lm2#L2137)
 
@@ -494,6 +526,8 @@ QR можно построить из текста, бинарных данны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_e61edb7fe7deb593).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: quirc: quirc_decode](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L168)
+
 - [`image\code\quirc_destroy`](../../docs/core_catalog/bindings/image.lm2#L2244)
 
   Уничтожьте распознаватель кода QR.
@@ -510,6 +544,8 @@ QR можно построить из текста, бинарных данны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_4138438764bdc40f).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: quirc: quirc_destroy](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L37)
+
 - [`image\code\quirc_end`](../../docs/core_catalog/bindings/image.lm2#L2249)
 
   **Форма вызова [`quirc_end`](../../docs/core_catalog/bindings/image.lm2#L2249):**
@@ -523,6 +559,8 @@ QR можно построить из текста, бинарных данны�
   Источник: [quirc.h:57](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L57)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_8de134e55c0f39b8).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: quirc: quirc_end](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L57)
 
 - [`image\code\quirc_extract`](../../docs/core_catalog/bindings/image.lm2#L2151)
 
@@ -540,6 +578,8 @@ QR можно построить из текста, бинарных данны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_924cbcce0b44151b).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: quirc: quirc_extract](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L164)
+
 - [`image\code\quirc_flip`](../../docs/core_catalog/bindings/image.lm2#L2259)
 
   Переверните код QR в соответствии с дополнительной функцией зеркала ISO 18004:2015.
@@ -555,6 +595,8 @@ QR можно построить из текста, бинарных данны�
   Источник: [quirc.h:171](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L171) · [quirc.h:172](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L172)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_8965102ceee75c04).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: quirc: quirc_flip](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L172)
 
 - [`image\code\quirc_new`](../../docs/core_catalog/bindings/image.lm2#L2202)
 
@@ -572,6 +614,8 @@ QR можно построить из текста, бинарных данны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_10f25b8a0ab13248).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: quirc: quirc_new](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L34)
+
 - [`image\code\quirc_strerror`](../../docs/core_catalog/bindings/image.lm2#L2223)
 
   Возвращает строковое сообщение об ошибке для error code.
@@ -588,6 +632,8 @@ QR можно построить из текста, бинарных данны�
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_b0acb2607813b0a1).
 
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: quirc: quirc_strerror](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L78)
+
 - [`image\code\quirc_version`](../../docs/core_catalog/bindings/image.lm2#L2193)
 
   Получите string версии библиотеки.
@@ -603,6 +649,8 @@ QR можно построить из текста, бинарных данны�
   Источник: [quirc.h:28](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L28) · [quirc.h:29](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L29)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_8f7438bdf0f21bf5).
+
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: quirc: quirc_version](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L29)
 
 <a id="example-capi_4768e115539dce6b"></a>
 ### Шаблон вызова: `image\code\qrcodegen_isNumeric`

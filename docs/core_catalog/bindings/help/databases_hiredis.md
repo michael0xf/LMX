@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_cafc2c3b84540eff"></a>
 ## `c99_snprintf`
 
@@ -13,10 +15,10 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `@char` | — |
+| `str` | `@char` | Character data processed by this text operation. † |
 | `size` | `size_t` | — |
-| `format` | `const_char_ptr` | — |
-| `varargs` | `[]lmx` | — |
+| `format` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
+| `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
@@ -32,7 +34,7 @@ __inline int c99_snprintf ( char * str , size_t size , const char * format , ...
 
 Source: [win32.h:38](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/win32.h#L38)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_45d67b73f59a1b65"></a>
@@ -42,10 +44,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `@char` | — |
+| `str` | `@char` | Character data processed by this text operation. † |
 | `size` | `size_t` | — |
-| `format` | `const_char_ptr` | — |
-| `ap` | `va_list` | — |
+| `format` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
+| `ap` | `va_list` | Native variable-argument list used by this operation. † |
 
 **LMX result type:** `int`.
 
@@ -65,7 +67,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [win32.h:26](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/win32.h#L26)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_6c985de3d60a1217"></a>
@@ -99,6 +101,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dict.c:140](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.c#L140) · [dict.h:117](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.h#L117)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_b88b58751d0c0b8d"></a>
 ## `dictCreate`
@@ -129,6 +133,8 @@ db\redis\hiredis\dictCreate(input_type input_privDataPtr)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [dict.c:73](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.c#L73) · [dict.h:115](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.h#L115)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_84f36d21d82a24e4"></a>
@@ -161,6 +167,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dict.c:193](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.c#L193) · [dict.h:119](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.h#L119)
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_eab6179b517c14eb"></a>
 ## `dictExpand`
@@ -192,6 +200,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dict.c:91](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.c#L91) · [dict.h:116](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.h#L116)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_44143ce98ef4e967"></a>
 ## `dictFind`
@@ -222,6 +232,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [dict.h:121](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.h#L121)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_b61fc4bffd70b419"></a>
@@ -257,6 +269,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dict.c:52](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.c#L52) · [dict.h:113](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.h#L113) · [dict.h:114](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.h#L114)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_8674c7657b82480d"></a>
 ## `dictInitIterator`
@@ -285,6 +299,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [dict.h:122](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.h#L122)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_1222f651ba47fe69"></a>
@@ -316,6 +332,8 @@ Source: [dict.h:123](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_eec8535436eb8863"></a>
 ## `dictRelease`
@@ -343,6 +361,8 @@ db\redis\hiredis\dictRelease(input_ht)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [dict.c:249](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.c#L249) · [dict.h:120](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.h#L120)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_e0afef6809a7fa0e"></a>
@@ -376,6 +396,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [dict.c:165](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.c#L165) · [dict.h:118](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.h#L118)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_c20f64d947d812e6"></a>
 ## `ffc_from_chars_double`
@@ -407,6 +429,8 @@ db\redis\hiredis\ffc_from_chars_double(input_start input_end input_out)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [ffc.h:239](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L239) · [ffc.h:254](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L254)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_9f6bb8556ee14c00"></a>
@@ -441,6 +465,8 @@ Source: [ffc.h:255](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_84adb41ef766db8e"></a>
 ## `ffc_from_chars_float`
@@ -472,6 +498,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [ffc.h:263](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L263)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_f85d584416170f96"></a>
@@ -506,6 +534,8 @@ Source: [ffc.h:264](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_40b401407505a808"></a>
 ## `ffc_parse_double`
@@ -515,8 +545,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `len` | `size_t` | — |
-| `input` | `const_char_ptr` | — |
-| `out` | `@double` | — |
+| `input` | `const_char_ptr` | Input data consumed by the operation. † |
+| `out` | `@double` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `ffc_result`.
 
@@ -536,7 +566,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ffc.h:211](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L211)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_1d9bc786dd3ccf3f"></a>
@@ -547,7 +577,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `len` | `size_t` | — |
-| `input` | `const_char_ptr` | — |
+| `input` | `const_char_ptr` | Input data consumed by the operation. † |
 | `outcome` | `@ffc_outcome` | — |
 
 **LMX result type:** `double`.
@@ -570,6 +600,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ffc.h:206](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L206) · [ffc.h:210](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L210)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_1f91e9b907ca0bc7"></a>
 ## `ffc_parse_float`
@@ -580,7 +612,7 @@ Source: [ffc.h:206](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 |---|---|---|
 | `len` | `size_t` | — |
 | `s` | `const_char_ptr` | — |
-| `out` | `@float` | — |
+| `out` | `@float` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `ffc_result`.
 
@@ -600,7 +632,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ffc.h:262](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L262)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_51d67e7a15bf968f"></a>
@@ -634,6 +666,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ffc.h:257](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L257) · [ffc.h:261](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L261)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_c414a583cbf0fbd3"></a>
 ## `ffc_parse_i32`
@@ -643,9 +677,9 @@ Source: [ffc.h:257](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `len` | `size_t` | — |
-| `input` | `const_char_ptr` | — |
+| `input` | `const_char_ptr` | Input data consumed by the operation. † |
 | `base` | `int` | — |
-| `out` | `@int32_t` | — |
+| `out` | `@int32_t` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `ffc_result`.
 
@@ -665,7 +699,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ffc.h:268](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L268)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_486ca6eb613bbb8b"></a>
@@ -676,7 +710,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `len` | `size_t` | — |
-| `input` | `const_char_ptr` | — |
+| `input` | `const_char_ptr` | Input data consumed by the operation. † |
 | `base` | `int` | — |
 | `outcome` | `@ffc_outcome` | — |
 
@@ -698,7 +732,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ffc.h:277](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L277)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_44a0be4da138442c"></a>
@@ -709,9 +743,9 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `len` | `size_t` | — |
-| `input` | `const_char_ptr` | — |
+| `input` | `const_char_ptr` | Input data consumed by the operation. † |
 | `base` | `int` | — |
-| `out` | `@int64_t` | — |
+| `out` | `@int64_t` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `ffc_result`.
 
@@ -731,7 +765,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ffc.h:266](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L266)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_155d64650e0de4f0"></a>
@@ -742,7 +776,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `len` | `size_t` | — |
-| `input` | `const_char_ptr` | — |
+| `input` | `const_char_ptr` | Input data consumed by the operation. † |
 | `base` | `int` | — |
 | `outcome` | `@ffc_outcome` | — |
 
@@ -765,6 +799,8 @@ db\redis\hiredis\ffc_parse_i64_simple(input_len input_input input_base input_out
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [ffc.h:271](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L271) · [ffc.h:275](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L275)
+
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_2ad69eaf16e0f6e6"></a>
@@ -798,6 +834,8 @@ Source: [ffc.h:304](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_47c6178c8c2bca40"></a>
 ## `ffc_parse_options_default`
@@ -826,6 +864,8 @@ This operation takes no arguments. Its native build profile and documented prere
 
 Source: [ffc.h:1224](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L1224) · [ffc.h:185](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L185)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_d416b928c9cdea1d"></a>
 ## `ffc_parse_u32`
@@ -835,9 +875,9 @@ Source: [ffc.h:1224](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 | Name | LMX type | Meaning |
 |---|---|---|
 | `len` | `size_t` | — |
-| `input` | `const_char_ptr` | — |
+| `input` | `const_char_ptr` | Input data consumed by the operation. † |
 | `base` | `int` | — |
-| `out` | `@uint32_t` | — |
+| `out` | `@uint32_t` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `ffc_result`.
 
@@ -857,7 +897,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ffc.h:269](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L269)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_184dd47bcb413711"></a>
@@ -868,7 +908,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `len` | `size_t` | — |
-| `input` | `const_char_ptr` | — |
+| `input` | `const_char_ptr` | Input data consumed by the operation. † |
 | `base` | `int` | — |
 | `outcome` | `@ffc_outcome` | — |
 
@@ -890,7 +930,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ffc.h:278](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L278)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_014edf9043f2ce65"></a>
@@ -901,9 +941,9 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `len` | `size_t` | — |
-| `input` | `const_char_ptr` | — |
+| `input` | `const_char_ptr` | Input data consumed by the operation. † |
 | `base` | `int` | — |
-| `out` | `@uint64_t` | — |
+| `out` | `@uint64_t` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `ffc_result`.
 
@@ -923,7 +963,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ffc.h:267](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L267)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_88b5858c0731f8fc"></a>
@@ -934,7 +974,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `len` | `size_t` | — |
-| `input` | `const_char_ptr` | — |
+| `input` | `const_char_ptr` | Input data consumed by the operation. † |
 | `base` | `int` | — |
 | `outcome` | `@ffc_outcome` | — |
 
@@ -956,7 +996,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ffc.h:276](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L276)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_488d49dfcff1691e"></a>
@@ -987,6 +1027,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [macosx.h:48](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/macosx.h#L48)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_622ed1acc07f52ac"></a>
@@ -1038,6 +1080,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [hiredis.c:90](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.c#L90) · [hiredis.h:136](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L136) · [hiredis.h:137](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L137) · [example.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/hiredis/examples/example.c#L47)
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: freeReplyObject](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L137)
+
 
 <a id="method-capi_bdfd54abc10f2e40"></a>
 ## `hi_calloc`
@@ -1069,6 +1113,8 @@ Source: [alloc.h:85](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: calloc (related C operation)](https://devdocs.io/c/memory/calloc) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_d7b9f5be111eda8f"></a>
 ## `hi_free`
@@ -1096,6 +1142,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [alloc.h:88](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/alloc.h#L88)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_db3d2228f8aae427"></a>
@@ -1126,6 +1174,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [alloc.h:84](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/alloc.h#L84)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_5ee611f80c09ef31"></a>
@@ -1158,6 +1208,8 @@ Source: [alloc.h:86](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: realloc (related C operation)](https://devdocs.io/c/memory/realloc) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_561f2934b320712c"></a>
 ## `hi_strdup`
@@ -1166,7 +1218,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const_char_ptr` | — |
+| `str` | `const_char_ptr` | Character data processed by this text operation. † |
 
 **LMX result type:** `@char`.
 
@@ -1186,7 +1238,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [alloc.h:87](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/alloc.h#L87)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_5f2e7f93f9abcdca"></a>
@@ -1213,6 +1265,8 @@ db\redis\hiredis\hiredisResetAllocators()
 This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 Source: [alloc.c:53](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/alloc.c#L53) · [alloc.h:51](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/alloc.h#L51)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_1deb0c51eaec7ca4"></a>
@@ -1244,6 +1298,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [alloc.c:44](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/alloc.c#L44) · [alloc.h:50](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/alloc.h#L50)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_7fd1700a46455e14"></a>
 ## `on_handle_close`
@@ -1271,6 +1327,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [libuv.h:91](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libuv.h#L91)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_e0726c60d4af8a88"></a>
@@ -1300,6 +1358,8 @@ Source: [libuv.h:81](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_7662d148aeb4ac9f"></a>
 ## `redisAeAddRead`
@@ -1308,7 +1368,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 static void redisAeAddRead ( void * privdata )
@@ -1326,7 +1386,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ae.h:59](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/ae.h#L59)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_a729ce022c8e7f65"></a>
@@ -1336,7 +1396,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 static void redisAeAddWrite ( void * privdata )
@@ -1354,7 +1414,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ae.h:77](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/ae.h#L77)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_52bd84af92e0f68e"></a>
@@ -1365,7 +1425,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `loop` | `@aeEventLoop` | — |
-| `ac` | `@redisAsyncContext` | — |
+| `ac` | `@redisAsyncContext` | Asynchronous Redis connection context and its event callbacks. † |
 
 **LMX result type:** `int`.
 
@@ -1385,7 +1445,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ae.h:102](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/ae.h#L102)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_061c000d7963d72d"></a>
@@ -1395,7 +1455,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 static void redisAeCleanup ( void * privdata )
@@ -1413,7 +1473,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ae.h:95](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/ae.h#L95)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_ab61925b09a6219d"></a>
@@ -1423,7 +1483,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 static void redisAeDelRead ( void * privdata )
@@ -1441,7 +1501,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ae.h:68](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/ae.h#L68)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_bae0f1fffd9ea52f"></a>
@@ -1451,7 +1511,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 static void redisAeDelWrite ( void * privdata )
@@ -1469,7 +1529,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ae.h:86](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/ae.h#L86)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_7475fa512fa446ec"></a>
@@ -1481,7 +1541,7 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `el` | `@aeEventLoop` | — |
 | `fd` | `int` | — |
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 | `mask` | `int` | — |
 
 ```c
@@ -1500,7 +1560,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ae.h:45](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/ae.h#L45)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_5638c67dfc8c135e"></a>
@@ -1512,7 +1572,7 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `el` | `@aeEventLoop` | — |
 | `fd` | `int` | — |
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 | `mask` | `int` | — |
 
 ```c
@@ -1531,7 +1591,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ae.h:52](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/ae.h#L52)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_17e4234e0279bd7a"></a>
@@ -1541,9 +1601,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@redisContext` | — |
-| `format` | `const_char_ptr` | — |
-| `varargs` | `[]lmx` | — |
+| `c` | `@redisContext` | Redis connection context with protocol I/O and connection state. † |
+| `format` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
+| `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
@@ -1559,7 +1619,7 @@ int redisAppendCommand ( redisContext * c , const char * format , ... )
 
 Source: [hiredis.h:347](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L347)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAppendCommand](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L347)
 
 
 <a id="method-capi_61a4b4b1d14d8b7a"></a>
@@ -1569,10 +1629,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@redisContext` | — |
+| `c` | `@redisContext` | Redis connection context with protocol I/O and connection state. † |
 | `argc` | `int` | — |
 | `argv` | `const_char_ptr_ptr` | — |
-| `argvlen` | `const_size_t_ptr` | — |
+| `argvlen` | `const_size_t_ptr` | Length or extent of the data referenced by `argv`. † |
 
 **LMX result type:** `int`.
 
@@ -1592,7 +1652,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [hiredis.h:348](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L348)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAppendCommandArgv](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L348)
 
 
 <a id="method-capi_22ad5640fbe781bb"></a>
@@ -1602,7 +1662,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@redisContext` | — |
+| `c` | `@redisContext` | Redis connection context with protocol I/O and connection state. † |
 | `cmd` | `const_char_ptr` | — |
 | `len` | `size_t` | — |
 
@@ -1626,6 +1686,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [hiredis.h:340](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L340) · [hiredis.h:342](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L342)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAppendFormattedCommand](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L342)
+
 
 <a id="method-capi_0b1ee0ce1c286c18"></a>
 ## `redisAsyncCommand`
@@ -1634,11 +1696,11 @@ Source: [hiredis.h:340](https://github.com/redis/hiredis/blob/644e39907c7722a992
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `@redisAsyncContext` | — |
+| `ac` | `@redisAsyncContext` | Asynchronous Redis connection context and its event callbacks. † |
 | `fn` | `@redisCallbackFn` | — |
-| `privdata` | `@` | — |
-| `format` | `const_char_ptr` | — |
-| `varargs` | `[]lmx` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
+| `format` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
+| `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
@@ -1674,7 +1736,7 @@ Excerpt from the original upstream usage program; open the source for includes, 
 
 Source: [async.h:144](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L144) · [example-poll.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/hiredis/examples/example-poll.c#L55)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncCommand](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L144)
 
 
 <a id="method-capi_a431c12dac94a1fb"></a>
@@ -1684,12 +1746,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `@redisAsyncContext` | — |
+| `ac` | `@redisAsyncContext` | Asynchronous Redis connection context and its event callbacks. † |
 | `fn` | `@redisCallbackFn` | — |
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 | `argc` | `int` | — |
 | `argv` | `const_char_ptr_ptr` | — |
-| `argvlen` | `const_size_t_ptr` | — |
+| `argvlen` | `const_size_t_ptr` | Length or extent of the data referenced by `argv`. † |
 
 **LMX result type:** `int`.
 
@@ -1709,7 +1771,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [async.h:145](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L145)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncCommandArgv](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L145)
 
 
 <a id="method-capi_0c4e7861afb94ae4"></a>
@@ -1719,8 +1781,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ip` | `const_char_ptr` | — |
-| `port` | `int` | — |
+| `ip` | `const_char_ptr` | Host name or network address of the peer. † |
+| `port` | `int` | Network port number for the endpoint. † |
 
 **LMX result type:** `@redisAsyncContext`.
 
@@ -1760,7 +1822,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [async.h:120](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L120) · [example-poll.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/hiredis/examples/example-poll.c#L45)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncConnect](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L120)
 
 
 <a id="method-capi_83edad76e9bec3a1"></a>
@@ -1770,8 +1832,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ip` | `const_char_ptr` | — |
-| `port` | `int` | — |
+| `ip` | `const_char_ptr` | Host name or network address of the peer. † |
+| `port` | `int` | Network port number for the endpoint. † |
 | `source_addr` | `const_char_ptr` | — |
 
 **LMX result type:** `@redisAsyncContext`.
@@ -1792,7 +1854,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [async.h:121](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L121)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncConnectBind](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L121)
 
 
 <a id="method-capi_09de4a221fa36d19"></a>
@@ -1802,8 +1864,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ip` | `const_char_ptr` | — |
-| `port` | `int` | — |
+| `ip` | `const_char_ptr` | Host name or network address of the peer. † |
+| `port` | `int` | Network port number for the endpoint. † |
 | `source_addr` | `const_char_ptr` | — |
 
 **LMX result type:** `@redisAsyncContext`.
@@ -1824,7 +1886,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [async.h:122](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L122)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncConnectBindWithReuse](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L122)
 
 
 <a id="method-capi_1ecfffa584a16868"></a>
@@ -1834,7 +1896,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const_char_ptr` | — |
+| `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 
 **LMX result type:** `@redisAsyncContext`.
 
@@ -1854,7 +1916,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [async.h:124](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L124)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncConnectUnix](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L124)
 
 
 <a id="method-capi_6ec48896532c5ceb"></a>
@@ -1886,6 +1948,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [async.h:118](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L118) · [async.h:119](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L119)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncConnectWithOptions](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L119)
+
 
 <a id="method-capi_58e2fd3c29629174"></a>
 ## `redisAsyncDisconnect`
@@ -1894,7 +1958,7 @@ Source: [async.h:118](https://github.com/redis/hiredis/blob/644e39907c7722a992a5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `@redisAsyncContext` | — |
+| `ac` | `@redisAsyncContext` | Asynchronous Redis connection context and its event callbacks. † |
 
 ```c
 void redisAsyncDisconnect ( redisAsyncContext * ac )
@@ -1934,6 +1998,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [async.c:454](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.c#L454) · [async.h:131](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L131) · [example-poll.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/hiredis/examples/example-poll.c#L19)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncDisconnect](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L131)
+
 
 <a id="method-capi_ebf5fb4dd47db3ec"></a>
 ## `redisAsyncFormattedCommand`
@@ -1942,9 +2008,9 @@ Source: [async.c:454](https://github.com/redis/hiredis/blob/644e39907c7722a992a5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `@redisAsyncContext` | — |
+| `ac` | `@redisAsyncContext` | Asynchronous Redis connection context and its event callbacks. † |
 | `fn` | `@redisCallbackFn` | — |
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 | `cmd` | `const_char_ptr` | — |
 | `len` | `size_t` | — |
 
@@ -1966,7 +2032,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [async.h:146](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L146)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncFormattedCommand](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L146)
 
 
 <a id="method-capi_90ab66d82a8938c0"></a>
@@ -1976,7 +2042,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `@redisAsyncContext` | — |
+| `ac` | `@redisAsyncContext` | Asynchronous Redis connection context and its event callbacks. † |
 
 ```c
 void redisAsyncFree ( redisAsyncContext * ac )
@@ -1996,6 +2062,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [async.c:411](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.c#L411) · [async.h:132](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L132)
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncFree](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L132)
+
 
 <a id="method-capi_3ec6cf1138b5bda5"></a>
 ## `redisAsyncHandleRead`
@@ -2004,7 +2072,7 @@ Source: [async.c:411](https://github.com/redis/hiredis/blob/644e39907c7722a992a5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `@redisAsyncContext` | — |
+| `ac` | `@redisAsyncContext` | Asynchronous Redis connection context and its event callbacks. † |
 
 ```c
 void redisAsyncHandleRead ( redisAsyncContext * ac )
@@ -2027,6 +2095,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [async.c:721](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.c#L721) · [async.h:134](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L134) · [async.h:135](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L135)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncHandleRead](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L135)
+
 
 <a id="method-capi_4c8f658626d0a607"></a>
 ## `redisAsyncHandleTimeout`
@@ -2035,7 +2105,7 @@ Source: [async.c:721](https://github.com/redis/hiredis/blob/644e39907c7722a992a5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `@redisAsyncContext` | — |
+| `ac` | `@redisAsyncContext` | Asynchronous Redis connection context and its event callbacks. † |
 
 ```c
 void redisAsyncHandleTimeout ( redisAsyncContext * ac )
@@ -2053,7 +2123,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [async.h:137](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L137)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncHandleTimeout](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L137)
 
 
 <a id="method-capi_d0b3b4254736f724"></a>
@@ -2063,7 +2133,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `@redisAsyncContext` | — |
+| `ac` | `@redisAsyncContext` | Asynchronous Redis connection context and its event callbacks. † |
 
 ```c
 void redisAsyncHandleWrite ( redisAsyncContext * ac )
@@ -2081,7 +2151,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [async.h:136](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L136)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncHandleWrite](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L136)
 
 
 <a id="method-capi_e069a9fa84543ce1"></a>
@@ -2091,7 +2161,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `@redisAsyncContext` | — |
+| `ac` | `@redisAsyncContext` | Asynchronous Redis connection context and its event callbacks. † |
 
 ```c
 void redisAsyncRead ( redisAsyncContext * ac )
@@ -2109,7 +2179,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [async.h:138](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L138)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncRead](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L138)
 
 
 <a id="method-capi_ef18b315062a682b"></a>
@@ -2119,7 +2189,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `@redisAsyncContext` | — |
+| `ac` | `@redisAsyncContext` | Asynchronous Redis connection context and its event callbacks. † |
 | `fn` | `@redisConnectCallback` | — |
 
 **LMX result type:** `int`.
@@ -2160,7 +2230,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [async.h:125](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L125) · [example-poll.c:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/hiredis/examples/example-poll.c#L53)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncSetConnectCallback](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L125)
 
 
 <a id="method-capi_dd0ed4396cfc86f6"></a>
@@ -2170,7 +2240,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `@redisAsyncContext` | — |
+| `ac` | `@redisAsyncContext` | Asynchronous Redis connection context and its event callbacks. † |
 | `fn` | `@redisConnectCallbackNC` | — |
 
 **LMX result type:** `int`.
@@ -2191,7 +2261,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [async.h:126](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L126)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncSetConnectCallbackNC](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L126)
 
 
 <a id="method-capi_06aaf1ab1be2401e"></a>
@@ -2201,7 +2271,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `@redisAsyncContext` | — |
+| `ac` | `@redisAsyncContext` | Asynchronous Redis connection context and its event callbacks. † |
 | `fn` | `@redisDisconnectCallback` | — |
 
 **LMX result type:** `int`.
@@ -2242,7 +2312,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [async.h:127](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L127) · [example-poll.c:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/hiredis/examples/example-poll.c#L54)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncSetDisconnectCallback](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L127)
 
 
 <a id="method-capi_a64d0373cb5c13d2"></a>
@@ -2252,7 +2322,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `@redisAsyncContext` | — |
+| `ac` | `@redisAsyncContext` | Asynchronous Redis connection context and its event callbacks. † |
 | `fn` | `@redisAsyncPushFn` | — |
 
 **LMX result type:** `@redisAsyncPushFn`.
@@ -2273,7 +2343,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [async.h:129](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L129)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncSetPushCallback](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L129)
 
 
 <a id="method-capi_2e09b5ef036246fd"></a>
@@ -2283,7 +2353,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `@redisAsyncContext` | — |
+| `ac` | `@redisAsyncContext` | Asynchronous Redis connection context and its event callbacks. † |
 | `tv` | `struct_timeval` | — |
 
 **LMX result type:** `int`.
@@ -2304,7 +2374,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [async.h:130](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L130)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncSetTimeout](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L130)
 
 
 <a id="method-capi_a69c5aa3d3c638dc"></a>
@@ -2314,7 +2384,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `@redisAsyncContext` | — |
+| `ac` | `@redisAsyncContext` | Asynchronous Redis connection context and its event callbacks. † |
 
 ```c
 void redisAsyncWrite ( redisAsyncContext * ac )
@@ -2332,7 +2402,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [async.h:139](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L139)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncWrite](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L139)
 
 
 <a id="method-capi_0105c75108213bcd"></a>
@@ -2342,7 +2412,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@redisContext` | — |
+| `c` | `@redisContext` | Redis connection context with protocol I/O and connection state. † |
 
 **LMX result type:** `int`.
 
@@ -2367,6 +2437,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [hiredis.c:978](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.c#L978) · [hiredis.h:330](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L330)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisBufferRead](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L330)
+
 
 <a id="method-capi_a52bcefafbc2c14e"></a>
 ## `redisBufferWrite`
@@ -2375,7 +2447,7 @@ Source: [hiredis.c:978](https://github.com/redis/hiredis/blob/644e39907c7722a992
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@redisContext` | — |
+| `c` | `@redisContext` | Redis connection context with protocol I/O and connection state. † |
 | `done` | `@int` | — |
 
 **LMX result type:** `int`.
@@ -2405,6 +2477,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [hiredis.c:1002](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.c#L1002) · [hiredis.h:331](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L331)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisBufferWrite](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L331)
+
 
 <a id="method-capi_5f8b85a8c33b2c87"></a>
 ## `redisCheckConnectDone`
@@ -2413,7 +2487,7 @@ Source: [hiredis.c:1002](https://github.com/redis/hiredis/blob/644e39907c7722a99
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@redisContext` | — |
+| `c` | `@redisContext` | Redis connection context with protocol I/O and connection state. † |
 | `completed` | `@int` | — |
 
 **LMX result type:** `int`.
@@ -2434,7 +2508,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [net.h:52](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/net.h#L52)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_559ad4b4f88b4b10"></a>
@@ -2444,7 +2518,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@redisContext` | — |
+| `c` | `@redisContext` | Redis connection context with protocol I/O and connection state. † |
 
 **LMX result type:** `int`.
 
@@ -2464,7 +2538,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [net.h:44](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/net.h#L44)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_180454d543fad9c2"></a>
@@ -2474,9 +2548,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@redisContext` | — |
-| `format` | `const_char_ptr` | — |
-| `varargs` | `[]lmx` | — |
+| `c` | `@redisContext` | Redis connection context with protocol I/O and connection state. † |
+| `format` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
+| `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
@@ -2512,7 +2586,7 @@ Excerpt from the original upstream usage program; open the source for includes, 
 
 Source: [hiredis.h:356](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L356) · [example.c:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/hiredis/examples/example.c#L91)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisCommand](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L356)
 
 
 <a id="method-capi_b917bba49abc7171"></a>
@@ -2522,10 +2596,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@redisContext` | — |
+| `c` | `@redisContext` | Redis connection context with protocol I/O and connection state. † |
 | `argc` | `int` | — |
 | `argv` | `const_char_ptr_ptr` | — |
-| `argvlen` | `const_size_t_ptr` | — |
+| `argvlen` | `const_size_t_ptr` | Length or extent of the data referenced by `argv`. † |
 
 **LMX result type:** `@`.
 
@@ -2565,7 +2639,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [hiredis.h:357](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L357) · [example.c:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/hiredis/examples/example.c#L36)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisCommandArgv](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L357)
 
 
 <a id="method-capi_0f369f836396b201"></a>
@@ -2575,8 +2649,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ip` | `const_char_ptr` | — |
-| `port` | `int` | — |
+| `ip` | `const_char_ptr` | Host name or network address of the peer. † |
+| `port` | `int` | Network port number for the endpoint. † |
 
 **LMX result type:** `@redisContext`.
 
@@ -2598,6 +2672,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [hiredis.c:882](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.c#L882) · [hiredis.h:300](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L300)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisConnect](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L300)
+
 
 <a id="method-capi_8056b9b91dddc767"></a>
 ## `redisConnectBindNonBlock`
@@ -2606,8 +2682,8 @@ Source: [hiredis.c:882](https://github.com/redis/hiredis/blob/644e39907c7722a992
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ip` | `const_char_ptr` | — |
-| `port` | `int` | — |
+| `ip` | `const_char_ptr` | Host name or network address of the peer. † |
+| `port` | `int` | Network port number for the endpoint. † |
 | `source_addr` | `const_char_ptr` | — |
 
 **LMX result type:** `@redisContext`.
@@ -2628,7 +2704,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [hiredis.h:303](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L303)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisConnectBindNonBlock](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L303)
 
 
 <a id="method-capi_99d77ffa2485b14b"></a>
@@ -2638,8 +2714,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ip` | `const_char_ptr` | — |
-| `port` | `int` | — |
+| `ip` | `const_char_ptr` | Host name or network address of the peer. † |
+| `port` | `int` | Network port number for the endpoint. † |
 | `source_addr` | `const_char_ptr` | — |
 
 **LMX result type:** `@redisContext`.
@@ -2660,7 +2736,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [hiredis.h:305](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L305)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisConnectBindNonBlockWithReuse](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L305)
 
 
 <a id="method-capi_94582831454d18d9"></a>
@@ -2692,6 +2768,8 @@ Source: [hiredis.h:310](https://github.com/redis/hiredis/blob/644e39907c7722a992
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisConnectFd](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L310)
+
 
 <a id="method-capi_2df90ea392573b13"></a>
 ## `redisConnectNonBlock`
@@ -2700,8 +2778,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ip` | `const_char_ptr` | — |
-| `port` | `int` | — |
+| `ip` | `const_char_ptr` | Host name or network address of the peer. † |
+| `port` | `int` | Network port number for the endpoint. † |
 
 **LMX result type:** `@redisContext`.
 
@@ -2721,7 +2799,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [hiredis.h:302](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L302)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisConnectNonBlock](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L302)
 
 
 <a id="method-capi_7eb0d7c9a7b51076"></a>
@@ -2731,7 +2809,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const_char_ptr` | — |
+| `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 
 **LMX result type:** `@redisContext`.
 
@@ -2751,7 +2829,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [hiredis.h:307](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L307)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisConnectUnix](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L307)
 
 
 <a id="method-capi_9e08f133778f5b47"></a>
@@ -2761,7 +2839,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const_char_ptr` | — |
+| `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 
 **LMX result type:** `@redisContext`.
 
@@ -2781,7 +2859,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [hiredis.h:309](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L309)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisConnectUnixNonBlock](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L309)
 
 
 <a id="method-capi_3b8a2746a2ea4b2f"></a>
@@ -2791,7 +2869,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const_char_ptr` | — |
+| `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 | `tv` | `const_struct_timeval` | — |
 
 **LMX result type:** `@redisContext`.
@@ -2832,7 +2910,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [hiredis.h:308](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L308) · [example.c:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/hiredis/examples/example.c#L76)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisConnectUnixWithTimeout](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L308)
 
 
 <a id="method-capi_56cc03626d7bd5c0"></a>
@@ -2884,6 +2962,8 @@ Source: [hiredis.h:299](https://github.com/redis/hiredis/blob/644e39907c7722a992
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisConnectWithOptions](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L299)
+
 
 <a id="method-capi_13bae3d6d987b06a"></a>
 ## `redisConnectWithTimeout`
@@ -2892,8 +2972,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ip` | `const_char_ptr` | — |
-| `port` | `int` | — |
+| `ip` | `const_char_ptr` | Host name or network address of the peer. † |
+| `port` | `int` | Network port number for the endpoint. † |
 | `tv` | `const_struct_timeval` | — |
 
 **LMX result type:** `@redisContext`.
@@ -2934,7 +3014,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [hiredis.h:301](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L301) · [example.c:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/hiredis/examples/example.c#L78)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisConnectWithTimeout](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L301)
 
 
 <a id="method-capi_2d3ce92b3f6ff183"></a>
@@ -2944,9 +3024,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@redisContext` | — |
+| `c` | `@redisContext` | Redis connection context with protocol I/O and connection state. † |
 | `addr` | `const_char_ptr` | — |
-| `port` | `int` | — |
+| `port` | `int` | Network port number for the endpoint. † |
 | `timeout` | `@const_struct_timeval` | — |
 | `source_addr` | `const_char_ptr` | — |
 
@@ -2968,7 +3048,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [net.h:47](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/net.h#L47)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_755dc136337c847d"></a>
@@ -2978,9 +3058,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@redisContext` | — |
+| `c` | `@redisContext` | Redis connection context with protocol I/O and connection state. † |
 | `addr` | `const_char_ptr` | — |
-| `port` | `int` | — |
+| `port` | `int` | Network port number for the endpoint. † |
 | `timeout` | `@const_struct_timeval` | — |
 
 **LMX result type:** `int`.
@@ -3001,7 +3081,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [net.h:46](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/net.h#L46)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_c80eaa03ef3b2bda"></a>
@@ -3011,8 +3091,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@redisContext` | — |
-| `path` | `const_char_ptr` | — |
+| `c` | `@redisContext` | Redis connection context with protocol I/O and connection state. † |
+| `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 | `timeout` | `@const_struct_timeval` | — |
 
 **LMX result type:** `int`.
@@ -3033,7 +3113,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [net.h:50](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/net.h#L50)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_b9af3248c2275f09"></a>
@@ -3043,7 +3123,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@redisContext` | — |
+| `c` | `@redisContext` | Redis connection context with protocol I/O and connection state. † |
 | `timeout` | `uint` | — |
 
 **LMX result type:** `int`.
@@ -3064,7 +3144,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [net.h:55](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/net.h#L55)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_08d3713f7c867bd6"></a>
@@ -3074,7 +3154,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@redisContext` | — |
+| `c` | `@redisContext` | Redis connection context with protocol I/O and connection state. † |
 | `tv` | `const_struct_timeval` | — |
 
 **LMX result type:** `int`.
@@ -3095,7 +3175,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [net.h:45](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/net.h#L45)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_128bca8e69906960"></a>
@@ -3152,6 +3232,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ssl.c:247](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ssl.c#L247) · [hiredis_ssl.h:117](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L117) · [hiredis_ssl.h:140](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L140)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_45a93c32c3d73347"></a>
 ## `redisCreateSSLContextWithOptions`
@@ -3188,6 +3270,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [hiredis_ssl.h:144](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L144) · [hiredis_ssl.h:153](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L153)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_955be16b68d646f4"></a>
 ## `redisEnableKeepAlive`
@@ -3196,7 +3280,7 @@ Source: [hiredis_ssl.h:144](https://github.com/redis/hiredis/blob/644e39907c7722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@redisContext` | — |
+| `c` | `@redisContext` | Redis connection context with protocol I/O and connection state. † |
 
 **LMX result type:** `int`.
 
@@ -3218,6 +3302,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [hiredis.c:961](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.c#L961) · [hiredis.h:325](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L325)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisEnableKeepAlive](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L325)
+
 
 <a id="method-capi_7f76854790dd2ded"></a>
 ## `redisEnableKeepAliveWithInterval`
@@ -3226,7 +3312,7 @@ Source: [hiredis.c:961](https://github.com/redis/hiredis/blob/644e39907c7722a992
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@redisContext` | — |
+| `c` | `@redisContext` | Redis connection context with protocol I/O and connection state. † |
 | `interval` | `int` | — |
 
 **LMX result type:** `int`.
@@ -3247,7 +3333,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [hiredis.h:326](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L326)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisEnableKeepAliveWithInterval](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L326)
 
 
 <a id="method-capi_2d3cb82f2fc80432"></a>
@@ -3258,8 +3344,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `target` | `@@char` | — |
-| `format` | `const_char_ptr` | — |
-| `varargs` | `[]lmx` | — |
+| `format` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
+| `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
@@ -3275,7 +3361,7 @@ int redisFormatCommand ( char * * target , const char * format , ... )
 
 Source: [hiredis.h:141](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L141)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisFormatCommand](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L141)
 
 
 <a id="method-capi_b605fa0d5546549d"></a>
@@ -3288,7 +3374,7 @@ The retained source has no individual prose comment for this declaration. The si
 | `target` | `@@char` | — |
 | `argc` | `int` | — |
 | `argv` | `const_char_ptr_ptr` | — |
-| `argvlen` | `const_size_t_ptr` | — |
+| `argvlen` | `const_size_t_ptr` | Length or extent of the data referenced by `argv`. † |
 
 **LMX result type:** `longlong`.
 
@@ -3310,6 +3396,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [hiredis.c:644](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.c#L644) · [hiredis.h:142](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L142)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisFormatCommandArgv](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L142)
+
 
 <a id="method-capi_4a84191e1a0e863d"></a>
 ## `redisFormatSdsCommandArgv`
@@ -3318,10 +3406,10 @@ Source: [hiredis.c:644](https://github.com/redis/hiredis/blob/644e39907c7722a992
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `target` | `@sds` | — |
+| `target` | `@sds` | Redis dynamic string containing character data and a stored length. † |
 | `argc` | `int` | — |
 | `argv` | `const_char_ptr_ptr` | — |
-| `argvlen` | `const_size_t_ptr` | — |
+| `argvlen` | `const_size_t_ptr` | Length or extent of the data referenced by `argv`. † |
 
 **LMX result type:** `longlong`.
 
@@ -3343,6 +3431,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [hiredis.c:587](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.c#L587) · [hiredis.h:143](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L143)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisFormatSdsCommandArgv](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L143)
+
 
 <a id="method-capi_14aab942ef923835"></a>
 ## `redisFree`
@@ -3351,7 +3441,7 @@ Source: [hiredis.c:587](https://github.com/redis/hiredis/blob/644e39907c7722a992
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@redisContext` | — |
+| `c` | `@redisContext` | Redis connection context with protocol I/O and connection state. † |
 
 ```c
 void redisFree ( redisContext * c )
@@ -3389,7 +3479,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [hiredis.h:328](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L328) · [example.c:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/hiredis/examples/example.c#L83)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisFree](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L328)
 
 
 <a id="method-capi_2f2e9b9f58f0ccdd"></a>
@@ -3419,6 +3509,8 @@ Source: [hiredis.h:144](https://github.com/redis/hiredis/blob/644e39907c7722a992
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisFreeCommand](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L144)
+
 
 <a id="method-capi_a5f503659de112ca"></a>
 ## `redisFreeKeepFd`
@@ -3427,7 +3519,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@redisContext` | — |
+| `c` | `@redisContext` | Redis connection context with protocol I/O and connection state. † |
 
 **LMX result type:** `redisFD`.
 
@@ -3447,7 +3539,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [hiredis.h:329](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L329)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisFreeKeepFd](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L329)
 
 
 <a id="method-capi_fbc98851836ec6dd"></a>
@@ -3477,6 +3569,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [hiredis_ssl.h:156](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L156) · [hiredis_ssl.h:159](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L159)
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_4b805eb7ae50ca2a"></a>
 ## `redisFreeSdsCommand`
@@ -3485,7 +3579,7 @@ Source: [hiredis_ssl.h:156](https://github.com/redis/hiredis/blob/644e39907c7722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cmd` | `sds` | — |
+| `cmd` | `sds` | Redis dynamic string containing character data and a stored length. † |
 
 ```c
 void redisFreeSdsCommand ( sds cmd )
@@ -3503,7 +3597,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [hiredis.h:145](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L145)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisFreeSdsCommand](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L145)
 
 
 <a id="method-capi_f7ac7d2f306ce3e6"></a>
@@ -3513,7 +3607,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@redisContext` | — |
+| `c` | `@redisContext` | Redis connection context with protocol I/O and connection state. † |
 | `reply` | `@@` | — |
 
 **LMX result type:** `int`.
@@ -3536,6 +3630,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [hiredis.h:333](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L333) · [hiredis.h:337](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L337)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisGetReply](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L337)
+
 
 <a id="method-capi_fa0c23fefdb1d5e7"></a>
 ## `redisGetReplyFromReader`
@@ -3544,7 +3640,7 @@ Source: [hiredis.h:333](https://github.com/redis/hiredis/blob/644e39907c7722a992
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@redisContext` | — |
+| `c` | `@redisContext` | Redis connection context with protocol I/O and connection state. † |
 | `reply` | `@@` | — |
 
 **LMX result type:** `int`.
@@ -3566,6 +3662,8 @@ db\redis\hiredis\redisGetReplyFromReader(input_c input_reply)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [hiredis.c:1051](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.c#L1051) · [hiredis.h:338](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L338)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisGetReplyFromReader](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L338)
 
 
 <a id="method-capi_5b6ff81e5e32a64c"></a>
@@ -3599,6 +3697,8 @@ This operation takes no arguments. Its native build profile and documented prere
 
 Source: [hiredis_ssl.h:108](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L108) · [hiredis_ssl.h:115](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L115)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_881242c51dc4465a"></a>
 ## `redisInitiateSSL`
@@ -3607,7 +3707,7 @@ Source: [hiredis_ssl.h:108](https://github.com/redis/hiredis/blob/644e39907c7722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@redisContext` | — |
+| `c` | `@redisContext` | Redis connection context with protocol I/O and connection state. † |
 | `ssl` | `@struct_ssl_st` | — |
 
 **LMX result type:** `int`.
@@ -3630,6 +3730,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [hiredis_ssl.h:171](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L171) · [hiredis_ssl.h:175](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L175)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_bbf6dab8cef20c5c"></a>
 ## `redisInitiateSSLWithContext`
@@ -3638,7 +3740,7 @@ Source: [hiredis_ssl.h:171](https://github.com/redis/hiredis/blob/644e39907c7722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@redisContext` | — |
+| `c` | `@redisContext` | Redis connection context with protocol I/O and connection state. † |
 | `redis_ssl_ctx` | `@redisSSLContext` | — |
 
 **LMX result type:** `int`.
@@ -3668,6 +3770,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ssl.c:503](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ssl.c#L503) · [hiredis_ssl.h:161](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L161) · [hiredis_ssl.h:169](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L169)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_6d2b8c8fc8f22c10"></a>
 ## `redisIvykisAddRead`
@@ -3676,7 +3780,7 @@ Source: [ssl.c:503](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 static void redisIvykisAddRead ( void * privdata )
@@ -3694,7 +3798,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ivykis.h:22](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/ivykis.h#L22)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_5344a5e34dddbe7a"></a>
@@ -3704,7 +3808,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 static void redisIvykisAddWrite ( void * privdata )
@@ -3722,7 +3826,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ivykis.h:32](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/ivykis.h#L32)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_803804b828958406"></a>
@@ -3732,7 +3836,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `@redisAsyncContext` | — |
+| `ac` | `@redisAsyncContext` | Asynchronous Redis connection context and its event callbacks. † |
 
 **LMX result type:** `int`.
 
@@ -3752,7 +3856,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ivykis.h:49](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/ivykis.h#L49)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_ad04ea2705820db9"></a>
@@ -3762,7 +3866,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 static void redisIvykisCleanup ( void * privdata )
@@ -3780,7 +3884,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ivykis.h:42](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/ivykis.h#L42)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_f15ba7c54ba3f3dd"></a>
@@ -3790,7 +3894,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 static void redisIvykisDelRead ( void * privdata )
@@ -3808,7 +3912,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ivykis.h:27](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/ivykis.h#L27)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_2a420727fbda1435"></a>
@@ -3818,7 +3922,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 static void redisIvykisDelWrite ( void * privdata )
@@ -3836,7 +3940,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ivykis.h:37](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/ivykis.h#L37)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_dc3a8b21b9b1293c"></a>
@@ -3866,6 +3970,8 @@ Source: [ivykis.h:12](https://github.com/redis/hiredis/blob/644e39907c7722a992a5
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_930d0977ca12c002"></a>
 ## `redisIvykisWriteEvent`
@@ -3894,6 +4000,8 @@ Source: [ivykis.h:17](https://github.com/redis/hiredis/blob/644e39907c7722a992a5
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_1a890f2e8ae171a5"></a>
 ## `redisKeepAlive`
@@ -3902,7 +4010,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@redisContext` | — |
+| `c` | `@redisContext` | Redis connection context with protocol I/O and connection state. † |
 | `interval` | `int` | — |
 
 **LMX result type:** `int`.
@@ -3923,7 +4031,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [net.h:51](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/net.h#L51)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_02a4049c28ffb981"></a>
@@ -3933,7 +4041,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 static void redisLibevAddRead ( void * privdata )
@@ -3951,7 +4059,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libev.h:67](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libev.h#L67)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_0f5f29223203528c"></a>
@@ -3961,7 +4069,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 static void redisLibevAddWrite ( void * privdata )
@@ -3979,7 +4087,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libev.h:89](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libev.h#L89)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_d697c81ed25abb1d"></a>
@@ -4011,6 +4119,8 @@ Source: [libev.h:151](https://github.com/redis/hiredis/blob/644e39907c7722a992a5
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_9d87d56092f09fcd"></a>
 ## `redisLibevCleanup`
@@ -4019,7 +4129,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 static void redisLibevCleanup ( void * privdata )
@@ -4037,7 +4147,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libev.h:119](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libev.h#L119)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_fc3a4bc04700f739"></a>
@@ -4047,7 +4157,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 static void redisLibevDelRead ( void * privdata )
@@ -4065,7 +4175,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libev.h:78](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libev.h#L78)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_fa768db5a9553699"></a>
@@ -4075,7 +4185,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 static void redisLibevDelWrite ( void * privdata )
@@ -4093,7 +4203,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libev.h:100](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libev.h#L100)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_8556d3d5c1bc4691"></a>
@@ -4124,6 +4234,8 @@ Source: [libev.h:47](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_54cea881b9a358c0"></a>
 ## `redisLibevSetTimeout`
@@ -4132,7 +4244,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 | `tv` | `struct_timeval` | — |
 
 ```c
@@ -4151,7 +4263,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libev.h:136](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libev.h#L136)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_d7e12583337ca943"></a>
@@ -4161,7 +4273,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 static void redisLibevStopTimer ( void * privdata )
@@ -4179,7 +4291,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libev.h:111](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libev.h#L111)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_b3e309904b2c4613"></a>
@@ -4210,6 +4322,8 @@ Source: [libev.h:127](https://github.com/redis/hiredis/blob/644e39907c7722a992a5
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_cd6cf4616ddb9db4"></a>
 ## `redisLibevWriteEvent`
@@ -4239,6 +4353,8 @@ Source: [libev.h:57](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_5c09ff19cea7bfc0"></a>
 ## `redisLibeventAddRead`
@@ -4247,7 +4363,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 static void redisLibeventAddRead ( void * privdata )
@@ -4265,7 +4381,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libevent.h:106](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libevent.h#L106)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_af62d21f7f06c418"></a>
@@ -4275,7 +4391,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 static void redisLibeventAddWrite ( void * privdata )
@@ -4293,7 +4409,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libevent.h:114](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libevent.h#L114)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_c6e4e6e5477893e9"></a>
@@ -4303,7 +4419,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `@redisAsyncContext` | — |
+| `ac` | `@redisAsyncContext` | Asynchronous Redis connection context and its event callbacks. † |
 | `base` | `@struct_event_base` | — |
 
 **LMX result type:** `int`.
@@ -4324,7 +4440,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libevent.h:146](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libevent.h#L146)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_c42ca7051f0207bf"></a>
@@ -4334,7 +4450,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 static void redisLibeventCleanup ( void * privdata )
@@ -4352,7 +4468,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libevent.h:122](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libevent.h#L122)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_bfd091d35727bf0c"></a>
@@ -4362,7 +4478,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 static void redisLibeventDelRead ( void * privdata )
@@ -4380,7 +4496,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libevent.h:110](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libevent.h#L110)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_acc6f5d049aaac6a"></a>
@@ -4390,7 +4506,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 static void redisLibeventDelWrite ( void * privdata )
@@ -4408,7 +4524,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libevent.h:118](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libevent.h#L118)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_7ee98ea449cf96e8"></a>
@@ -4437,6 +4553,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [libevent.h:49](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libevent.h#L49)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_6831c51d87ce20ec"></a>
@@ -4468,6 +4586,8 @@ Source: [libevent.h:53](https://github.com/redis/hiredis/blob/644e39907c7722a992
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_11c24d239d2f500f"></a>
 ## `redisLibeventSetTimeout`
@@ -4476,7 +4596,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 | `tv` | `struct_timeval` | — |
 
 ```c
@@ -4495,7 +4615,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libevent.h:138](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libevent.h#L138)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_f5c3504e33072eee"></a>
@@ -4505,7 +4625,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 | `flag` | `short` | — |
 | `isRemove` | `int` | — |
 
@@ -4525,7 +4645,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libevent.h:82](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libevent.h#L82)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_0fa11ede812434e4"></a>
@@ -4535,7 +4655,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 static void redisLibhvAddRead ( void * privdata )
@@ -4553,7 +4673,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libhv.h:25](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libhv.h#L25)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_6964d195f2d3ff73"></a>
@@ -4563,7 +4683,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 static void redisLibhvAddWrite ( void * privdata )
@@ -4581,7 +4701,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libhv.h:35](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libhv.h#L35)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_512c7fb10db7b3e9"></a>
@@ -4591,7 +4711,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `@redisAsyncContext` | — |
+| `ac` | `@redisAsyncContext` | Asynchronous Redis connection context and its event callbacks. † |
 | `loop` | `@hloop_t` | — |
 
 **LMX result type:** `int`.
@@ -4612,7 +4732,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libhv.h:87](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libhv.h#L87)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_182d170259738625"></a>
@@ -4622,7 +4742,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 static void redisLibhvCleanup ( void * privdata )
@@ -4640,7 +4760,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libhv.h:45](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libhv.h#L45)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_7422f34038b6941d"></a>
@@ -4650,7 +4770,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 static void redisLibhvDelRead ( void * privdata )
@@ -4668,7 +4788,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libhv.h:30](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libhv.h#L30)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_a83fa4edba7662e2"></a>
@@ -4678,7 +4798,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 static void redisLibhvDelWrite ( void * privdata )
@@ -4696,7 +4816,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libhv.h:40](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libhv.h#L40)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_a68bcc66ed08af3e"></a>
@@ -4726,6 +4846,8 @@ Source: [libhv.h:13](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_078c112a5b96652b"></a>
 ## `redisLibhvSetTimeout`
@@ -4734,7 +4856,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 | `tv` | `struct_timeval` | — |
 
 ```c
@@ -4753,7 +4875,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libhv.h:62](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libhv.h#L62)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_f74289522acbe4c3"></a>
@@ -4783,6 +4905,8 @@ Source: [libhv.h:57](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_39983d8dd78b434c"></a>
 ## `redisLibsdeventAddRead`
@@ -4791,7 +4915,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `userdata` | `@` | — |
+| `userdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 static void redisLibsdeventAddRead ( void * userdata )
@@ -4809,7 +4933,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libsdevent.h:66](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libsdevent.h#L66)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_757142c2eface892"></a>
@@ -4819,7 +4943,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `userdata` | `@` | — |
+| `userdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 static void redisLibsdeventAddWrite ( void * userdata )
@@ -4837,7 +4961,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libsdevent.h:94](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libsdevent.h#L94)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_0213ccb5fa33199a"></a>
@@ -4847,7 +4971,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `@redisAsyncContext` | — |
+| `ac` | `@redisAsyncContext` | Asynchronous Redis connection context and its event callbacks. † |
 | `event` | `@struct_sd_event` | — |
 
 **LMX result type:** `int`.
@@ -4868,7 +4992,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libsdevent.h:147](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libsdevent.h#L147)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_a7ce0a505eccb1aa"></a>
@@ -4878,7 +5002,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `userdata` | `@` | — |
+| `userdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 static void redisLibsdeventCleanup ( void * userdata )
@@ -4896,7 +5020,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libsdevent.h:122](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libsdevent.h#L122)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_fc13878078c43c12"></a>
@@ -4906,7 +5030,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `userdata` | `@` | — |
+| `userdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 static void redisLibsdeventDelRead ( void * userdata )
@@ -4924,7 +5048,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libsdevent.h:82](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libsdevent.h#L82)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_bf028fa7dbefae66"></a>
@@ -4934,7 +5058,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `userdata` | `@` | — |
+| `userdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 static void redisLibsdeventDelWrite ( void * userdata )
@@ -4952,7 +5076,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libsdevent.h:110](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libsdevent.h#L110)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_3eee01950962774b"></a>
@@ -4982,6 +5106,8 @@ Source: [libsdevent.h:20](https://github.com/redis/hiredis/blob/644e39907c7722a9
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_47223b057b754518"></a>
 ## `redisLibsdeventHandler`
@@ -4993,7 +5119,7 @@ The retained source has no individual prose comment for this declaration. The si
 | `s` | `@sd_event_source` | — |
 | `fd` | `int` | — |
 | `event` | `uint32_t` | — |
-| `userdata` | `@` | — |
+| `userdata` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `int`.
 
@@ -5013,7 +5139,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libsdevent.h:39](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libsdevent.h#L39)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_9ed609415ae2b81f"></a>
@@ -5023,7 +5149,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `userdata` | `@` | — |
+| `userdata` | `@` | Application-defined context associated with this operation or object. † |
 | `tv` | `struct_timeval` | — |
 
 ```c
@@ -5042,7 +5168,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libsdevent.h:136](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libsdevent.h#L136)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_02bca6d5c05d6513"></a>
@@ -5054,7 +5180,7 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `s` | `@sd_event_source` | — |
 | `usec` | `uint64_t` | — |
-| `userdata` | `@` | — |
+| `userdata` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `int`.
 
@@ -5074,7 +5200,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libsdevent.h:31](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libsdevent.h#L31)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_11147d9c163b7a08"></a>
@@ -5084,7 +5210,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 static void redisLibuvAddRead ( void * privdata )
@@ -5102,7 +5228,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libuv.h:30](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libuv.h#L30)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_9ee686d3535eca00"></a>
@@ -5112,7 +5238,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 static void redisLibuvAddWrite ( void * privdata )
@@ -5130,7 +5256,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libuv.h:56](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libuv.h#L56)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_0903a6bfd11a53df"></a>
@@ -5140,7 +5266,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `@redisAsyncContext` | — |
+| `ac` | `@redisAsyncContext` | Asynchronous Redis connection context and its event callbacks. † |
 | `loop` | `@uv_loop_t` | — |
 
 **LMX result type:** `int`.
@@ -5161,7 +5287,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libuv.h:141](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libuv.h#L141)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_876b7bc4111d9397"></a>
@@ -5171,7 +5297,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 static void redisLibuvCleanup ( void * privdata )
@@ -5189,7 +5315,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libuv.h:130](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libuv.h#L130)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_19d5e8b55e0611ec"></a>
@@ -5199,7 +5325,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 static void redisLibuvDelRead ( void * privdata )
@@ -5217,7 +5343,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libuv.h:43](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libuv.h#L43)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_fc56578a3e0ac071"></a>
@@ -5227,7 +5353,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 static void redisLibuvDelWrite ( void * privdata )
@@ -5245,7 +5371,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libuv.h:69](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libuv.h#L69)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_afd9b90c2c11f934"></a>
@@ -5277,6 +5403,8 @@ Source: [libuv.h:17](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_2525806e8b941f68"></a>
 ## `redisLibuvSetTimeout`
@@ -5285,7 +5413,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 | `tv` | `struct_timeval` | — |
 
 ```c
@@ -5304,7 +5432,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [libuv.h:114](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libuv.h#L114)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_51f37cf36ff3fa1f"></a>
@@ -5335,6 +5463,8 @@ Source: [libuv.h:105](https://github.com/redis/hiredis/blob/644e39907c7722a992a5
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_93e33681b3af9750"></a>
 ## `redisMacOSAddRead`
@@ -5343,7 +5473,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 static void redisMacOSAddRead ( void * privdata )
@@ -5361,7 +5491,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [macosx.h:63](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/macosx.h#L63)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_2695bb2b37d2fcd6"></a>
@@ -5371,7 +5501,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 static void redisMacOSAddWrite ( void * privdata )
@@ -5389,7 +5519,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [macosx.h:73](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/macosx.h#L73)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_ba029d60e4b996f1"></a>
@@ -5423,6 +5553,8 @@ Source: [macosx.h:88](https://github.com/redis/hiredis/blob/644e39907c7722a992a5
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_16f3d21c09ed15a4"></a>
 ## `redisMacOSAttach`
@@ -5431,7 +5563,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `redisAsyncCtx` | `@redisAsyncContext` | — |
+| `redisAsyncCtx` | `@redisAsyncContext` | Asynchronous Redis connection context and its event callbacks. † |
 | `runLoop` | `CFRunLoopRef` | — |
 
 **LMX result type:** `int`.
@@ -5452,7 +5584,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [macosx.h:105](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/macosx.h#L105)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_2a6f21834bd8d1de"></a>
@@ -5462,7 +5594,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 static void redisMacOSCleanup ( void * privdata )
@@ -5480,7 +5612,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [macosx.h:83](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/macosx.h#L83)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_c0622d992e302e6d"></a>
@@ -5490,7 +5622,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 static void redisMacOSDelRead ( void * privdata )
@@ -5508,7 +5640,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [macosx.h:68](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/macosx.h#L68)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_cf81fd622f32f667"></a>
@@ -5518,7 +5650,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 static void redisMacOSDelWrite ( void * privdata )
@@ -5536,7 +5668,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [macosx.h:78](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/macosx.h#L78)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_1ad03d3962b1d439"></a>
@@ -5546,7 +5678,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 static inline void redisModuleAddRead ( void * privdata )
@@ -5564,7 +5696,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [redismoduleapi.h:36](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/redismoduleapi.h#L36)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_9eb677e93dfe3e5e"></a>
@@ -5574,7 +5706,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 static inline void redisModuleAddWrite ( void * privdata )
@@ -5592,7 +5724,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [redismoduleapi.h:52](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/redismoduleapi.h#L52)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_e0f05508d838d2e2"></a>
@@ -5602,7 +5734,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `@redisAsyncContext` | — |
+| `ac` | `@redisAsyncContext` | Asynchronous Redis connection context and its event callbacks. † |
 | `module_ctx` | `@RedisModuleCtx` | — |
 
 **LMX result type:** `int`.
@@ -5623,7 +5755,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [redismoduleapi.h:113](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/redismoduleapi.h#L113)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_57cf7dc4da8adab9"></a>
@@ -5633,7 +5765,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 static inline void redisModuleCleanup ( void * privdata )
@@ -5651,7 +5783,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [redismoduleapi.h:76](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/redismoduleapi.h#L76)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_512bbb171abeae85"></a>
@@ -5681,6 +5813,8 @@ This operation takes no arguments. Its native build profile and documented prere
 
 Source: [redismoduleapi.h:102](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/redismoduleapi.h#L102) · [redismoduleapi.h:103](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/redismoduleapi.h#L103)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_058c456774b376fc"></a>
 ## `redisModuleDelRead`
@@ -5689,7 +5823,7 @@ Source: [redismoduleapi.h:102](https://github.com/redis/hiredis/blob/644e39907c7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 static inline void redisModuleDelRead ( void * privdata )
@@ -5707,7 +5841,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [redismoduleapi.h:44](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/redismoduleapi.h#L44)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_e1f7947ecaa73fd3"></a>
@@ -5717,7 +5851,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 static inline void redisModuleDelWrite ( void * privdata )
@@ -5735,7 +5869,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [redismoduleapi.h:60](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/redismoduleapi.h#L60)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_6a2392adc836261a"></a>
@@ -5746,7 +5880,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `fd` | `int` | — |
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 | `mask` | `int` | — |
 
 ```c
@@ -5765,7 +5899,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [redismoduleapi.h:20](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/redismoduleapi.h#L20)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_a9e5f631d07221ae"></a>
@@ -5775,7 +5909,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 | `tv` | `struct_timeval` | — |
 
 ```c
@@ -5794,7 +5928,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [redismoduleapi.h:92](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/redismoduleapi.h#L92)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_b45cf12e162eb917"></a>
@@ -5804,7 +5938,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 static inline void redisModuleStopTimer ( void * privdata )
@@ -5822,7 +5956,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [redismoduleapi.h:68](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/redismoduleapi.h#L68)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_5e9bf1dc624607b2"></a>
@@ -5833,7 +5967,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@RedisModuleCtx` | — |
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 static inline void redisModuleTimeout ( RedisModuleCtx * ctx , void * privdata )
@@ -5851,7 +5985,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [redismoduleapi.h:84](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/redismoduleapi.h#L84)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_1bceb9a0ad00e5ed"></a>
@@ -5862,7 +5996,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `fd` | `int` | — |
-| `privdata` | `@` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
 | `mask` | `int` | — |
 
 ```c
@@ -5881,7 +6015,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [redismoduleapi.h:28](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/redismoduleapi.h#L28)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_c8c1f4162486ba59"></a>
@@ -5891,7 +6025,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@redisContext` | — |
+| `c` | `@redisContext` | Redis connection context with protocol I/O and connection state. † |
 
 ```c
 void redisNetClose ( redisContext * c )
@@ -5909,7 +6043,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [net.h:40](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/net.h#L40)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_596f8725306fd670"></a>
@@ -5919,7 +6053,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@redisContext` | — |
+| `c` | `@redisContext` | Redis connection context with protocol I/O and connection state. † |
 | `buf` | `@char` | — |
 | `bufcap` | `size_t` | — |
 
@@ -5941,7 +6075,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [net.h:41](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/net.h#L41)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_34fec9fb989d494c"></a>
@@ -5951,7 +6085,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@redisContext` | — |
+| `c` | `@redisContext` | Redis connection context with protocol I/O and connection state. † |
 
 **LMX result type:** `native_ssize_t`.
 
@@ -5971,7 +6105,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [net.h:42](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/net.h#L42)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_43dd209abb78b890"></a>
@@ -6001,6 +6135,8 @@ Source: [poll.h:129](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_b8ee4f1a9f53c0f8"></a>
 ## `redisPollAddWrite`
@@ -6029,6 +6165,8 @@ Source: [poll.h:139](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_da040babca26d447"></a>
 ## `redisPollAttach`
@@ -6037,7 +6175,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `@redisAsyncContext` | — |
+| `ac` | `@redisAsyncContext` | Asynchronous Redis connection context and its event callbacks. † |
 
 **LMX result type:** `int`.
 
@@ -6077,7 +6215,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [poll.h:166](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/poll.h#L166) · [example-poll.c:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/hiredis/examples/example-poll.c#L52)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_e473b63e32f63b44"></a>
@@ -6107,6 +6245,8 @@ Source: [poll.h:149](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_9a7aa526e2cc8594"></a>
 ## `redisPollDelRead`
@@ -6134,6 +6274,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [poll.h:134](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/poll.h#L134)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_b4470f35adac0394"></a>
@@ -6163,6 +6305,8 @@ Source: [poll.h:144](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_747b5fe698787578"></a>
 ## `redisPollGetNow`
@@ -6190,6 +6334,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [poll.h:34](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/poll.h#L34)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_2bfe5df84cc577d6"></a>
@@ -6220,6 +6366,8 @@ Source: [poll.h:159](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_84c7c7d74a5b2376"></a>
 ## `redisPollTick`
@@ -6228,7 +6376,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `@redisAsyncContext` | — |
+| `ac` | `@redisAsyncContext` | Asynchronous Redis connection context and its event callbacks. † |
 | `timeout` | `double` | — |
 
 **LMX result type:** `int`.
@@ -6267,6 +6415,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [poll.h:49](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/poll.h#L49) · [poll.h:52](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/poll.h#L52) · [example-poll.c:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/hiredis/examples/example-poll.c#L59)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_8e22746b40b4a3f1"></a>
 ## `redisPollTimevalToDouble`
@@ -6297,6 +6447,8 @@ Source: [poll.h:28](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_24f2ad1183e3ec27"></a>
 ## `redisReaderCreate`
@@ -6324,6 +6476,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [hiredis.h:134](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L134)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisReaderCreate](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L134)
 
 
 <a id="method-capi_b43120338b695dd9"></a>
@@ -6355,6 +6509,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [read.h:120](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/read.h#L120) · [read.h:121](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/read.h#L121)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_c5165d3c00919540"></a>
 ## `redisReaderFeed`
@@ -6363,7 +6519,7 @@ Source: [read.h:120](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@redisReader` | — |
+| `r` | `@redisReader` | Redis protocol reply parser and its input state. † |
 | `buf` | `const_char_ptr` | — |
 | `len` | `size_t` | — |
 
@@ -6385,7 +6541,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [read.h:123](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/read.h#L123)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_4d82c0eef00b0154"></a>
@@ -6395,7 +6551,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@redisReader` | — |
+| `r` | `@redisReader` | Redis protocol reply parser and its input state. † |
 
 ```c
 void redisReaderFree ( redisReader * r )
@@ -6413,7 +6569,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [read.h:122](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/read.h#L122)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_79e1f0601dcfe170"></a>
@@ -6423,7 +6579,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@redisReader` | — |
+| `r` | `@redisReader` | Redis protocol reply parser and its input state. † |
 | `reply` | `@@` | — |
 
 **LMX result type:** `int`.
@@ -6444,7 +6600,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [read.h:124](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/read.h#L124)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_44152a5735857fa5"></a>
@@ -6454,7 +6610,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@redisContext` | — |
+| `c` | `@redisContext` | Redis connection context with protocol I/O and connection state. † |
 
 **LMX result type:** `int`.
 
@@ -6481,6 +6637,8 @@ db\redis\hiredis\redisReconnect(input_c)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [hiredis.h:312](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L312) · [hiredis.h:321](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L321)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisReconnect](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L321)
 
 
 <a id="method-capi_568167b3f322b8d6"></a>
@@ -6514,6 +6672,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [ssl.c:198](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ssl.c#L198) · [hiredis_ssl.h:102](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L102) · [hiredis_ssl.h:106](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L106)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_689f3fd55904c3b9"></a>
 ## `redisSetPushCallback`
@@ -6522,7 +6682,7 @@ Source: [ssl.c:198](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@redisContext` | — |
+| `c` | `@redisContext` | Redis connection context with protocol I/O and connection state. † |
 | `fn` | `@redisPushFn` | — |
 
 **LMX result type:** `@redisPushFn`.
@@ -6545,6 +6705,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [hiredis.c:971](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.c#L971) · [hiredis.h:323](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L323)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisSetPushCallback](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L323)
+
 
 <a id="method-capi_45f0944409996f9b"></a>
 ## `redisSetTcpNoDelay`
@@ -6553,7 +6715,7 @@ Source: [hiredis.c:971](https://github.com/redis/hiredis/blob/644e39907c7722a992
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@redisContext` | — |
+| `c` | `@redisContext` | Redis connection context with protocol I/O and connection state. † |
 
 **LMX result type:** `int`.
 
@@ -6573,7 +6735,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [net.h:54](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/net.h#L54)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_fab36c0cf739fdb4"></a>
@@ -6583,7 +6745,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@redisContext` | — |
+| `c` | `@redisContext` | Redis connection context with protocol I/O and connection state. † |
 | `timeout` | `uint` | — |
 
 **LMX result type:** `int`.
@@ -6606,6 +6768,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [hiredis.c:966](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.c#L966) · [hiredis.h:327](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L327)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisSetTcpUserTimeout](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L327)
+
 
 <a id="method-capi_88032263b64c4a77"></a>
 ## `redisSetTimeout`
@@ -6614,7 +6778,7 @@ Source: [hiredis.c:966](https://github.com/redis/hiredis/blob/644e39907c7722a992
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@redisContext` | — |
+| `c` | `@redisContext` | Redis connection context with protocol I/O and connection state. † |
 | `tv` | `const_struct_timeval` | — |
 
 **LMX result type:** `int`.
@@ -6636,6 +6800,8 @@ db\redis\hiredis\redisSetTimeout(input_c input_tv)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [hiredis.c:950](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.c#L950) · [hiredis.h:324](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L324)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisSetTimeout](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L324)
 
 
 <a id="method-capi_e21ced71d3f77542"></a>
@@ -6665,6 +6831,8 @@ Source: [glib.h:17](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_4add2314b4811bfb"></a>
 ## `redis_source_add_write`
@@ -6692,6 +6860,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [glib.h:35](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/glib.h#L35)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_d79dc39de175364d"></a>
@@ -6723,6 +6893,8 @@ Source: [glib.h:81](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_34b877c2c0ab18a9"></a>
 ## `redis_source_cleanup`
@@ -6750,6 +6922,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [glib.h:53](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/glib.h#L53)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_41b5d1a93d1a3243"></a>
@@ -6779,6 +6953,8 @@ Source: [glib.h:26](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_c447784ef3bbdf40"></a>
 ## `redis_source_del_write`
@@ -6806,6 +6982,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [glib.h:44](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/glib.h#L44)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_d6ba2717bf01f030"></a>
@@ -6839,6 +7017,8 @@ Source: [glib.h:88](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_058192825da3ede6"></a>
 ## `redis_source_finalize`
@@ -6867,6 +7047,8 @@ Source: [glib.h:112](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_ff9f3f142ed2ba79"></a>
 ## `redis_source_new`
@@ -6875,7 +7057,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `@redisAsyncContext` | — |
+| `ac` | `@redisAsyncContext` | Asynchronous Redis connection context and its event callbacks. † |
 
 **LMX result type:** `@GSource`.
 
@@ -6895,7 +7077,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [glib.h:123](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/glib.h#L123)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_93d55d746da9d125"></a>
@@ -6928,6 +7110,8 @@ Source: [glib.h:72](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_dbfbe2817adb86ab"></a>
 ## `redisvAppendCommand`
@@ -6936,9 +7120,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@redisContext` | — |
-| `format` | `const_char_ptr` | — |
-| `ap` | `va_list` | — |
+| `c` | `@redisContext` | Redis connection context with protocol I/O and connection state. † |
+| `format` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
+| `ap` | `va_list` | Native variable-argument list used by this operation. † |
 
 **LMX result type:** `int`.
 
@@ -6960,6 +7144,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [hiredis.h:344](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L344) · [hiredis.h:346](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L346)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisvAppendCommand](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L346)
+
 
 <a id="method-capi_22af62533c2900ae"></a>
 ## `redisvAsyncCommand`
@@ -6968,11 +7154,11 @@ Source: [hiredis.h:344](https://github.com/redis/hiredis/blob/644e39907c7722a992
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `@redisAsyncContext` | — |
+| `ac` | `@redisAsyncContext` | Asynchronous Redis connection context and its event callbacks. † |
 | `fn` | `@redisCallbackFn` | — |
-| `privdata` | `@` | — |
-| `format` | `const_char_ptr` | — |
-| `ap` | `va_list` | — |
+| `privdata` | `@` | Application-defined context associated with this operation or object. † |
+| `format` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
+| `ap` | `va_list` | Native variable-argument list used by this operation. † |
 
 **LMX result type:** `int`.
 
@@ -6994,6 +7180,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [async.h:141](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L141) · [async.h:143](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L143)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisvAsyncCommand](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L143)
+
 
 <a id="method-capi_7574b3cb7b6069d2"></a>
 ## `redisvCommand`
@@ -7002,9 +7190,9 @@ Source: [async.h:141](https://github.com/redis/hiredis/blob/644e39907c7722a992a5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@redisContext` | — |
-| `format` | `const_char_ptr` | — |
-| `ap` | `va_list` | — |
+| `c` | `@redisContext` | Redis connection context with protocol I/O and connection state. † |
+| `format` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
+| `ap` | `va_list` | Native variable-argument list used by this operation. † |
 
 **LMX result type:** `@`.
 
@@ -7026,6 +7214,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [hiredis.h:350](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L350) · [hiredis.h:355](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L355)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisvCommand](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L355)
+
 
 <a id="method-capi_1a0bf8e8a4c09416"></a>
 ## `redisvFormatCommand`
@@ -7035,8 +7225,8 @@ Source: [hiredis.h:350](https://github.com/redis/hiredis/blob/644e39907c7722a992
 | Name | LMX type | Meaning |
 |---|---|---|
 | `target` | `@@char` | — |
-| `format` | `const_char_ptr` | — |
-| `ap` | `va_list` | — |
+| `format` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
+| `ap` | `va_list` | Native variable-argument list used by this operation. † |
 
 **LMX result type:** `int`.
 
@@ -7058,6 +7248,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [hiredis.h:139](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L139) · [hiredis.h:140](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L140)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisvFormatCommand](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L140)
+
 
 <a id="method-capi_5ea7d1363dddcc81"></a>
 ## `sdsAllocPtr`
@@ -7066,7 +7258,7 @@ Source: [hiredis.h:139](https://github.com/redis/hiredis/blob/644e39907c7722a992
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sds` | — |
+| `s` | `sds` | Redis dynamic string containing character data and a stored length. † |
 
 **LMX result type:** `@`.
 
@@ -7088,6 +7280,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sds.c:288](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L288) · [sds.h:270](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L270)
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsAllocPtr](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L270)
+
 
 <a id="method-capi_c372b436a49df255"></a>
 ## `sdsAllocSize`
@@ -7096,7 +7290,7 @@ Source: [sds.c:288](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sds` | — |
+| `s` | `sds` | Redis dynamic string containing character data and a stored length. † |
 
 **LMX result type:** `size_t`.
 
@@ -7118,6 +7312,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sds.c:276](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L276) · [sds.h:269](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L269)
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsAllocSize](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L269)
+
 
 <a id="method-capi_d65909a53c2109f9"></a>
 ## `sdsIncrLen`
@@ -7126,7 +7322,7 @@ Source: [sds.c:276](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sds` | — |
+| `s` | `sds` | Redis dynamic string containing character data and a stored length. † |
 | `incr` | `int` | — |
 
 ```c
@@ -7166,6 +7362,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sds.c:294](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L294) · [sds.h:267](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L267)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsIncrLen](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L267)
+
 
 <a id="method-capi_625857ea8da979dd"></a>
 ## `sdsMakeRoomFor`
@@ -7174,7 +7372,7 @@ Source: [sds.c:294](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sds` | — |
+| `s` | `sds` | Redis dynamic string containing character data and a stored length. † |
 | `addlen` | `size_t` | — |
 
 **LMX result type:** `sds`.
@@ -7204,6 +7402,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sds.c:191](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L191) · [sds.h:265](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L265) · [sds.h:266](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L266)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsMakeRoomFor](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L266)
+
 
 <a id="method-capi_0e8553d2517efa63"></a>
 ## `sdsRemoveFreeSpace`
@@ -7212,7 +7412,7 @@ Source: [sds.c:191](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sds` | — |
+| `s` | `sds` | Redis dynamic string containing character data and a stored length. † |
 
 **LMX result type:** `sds`.
 
@@ -7236,6 +7436,8 @@ db\redis\hiredis\sdsRemoveFreeSpace(input_s)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [sds.c:244](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L244) · [sds.h:268](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L268)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsRemoveFreeSpace](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L268)
 
 
 <a id="method-capi_3140008981a5ca51"></a>
@@ -7268,6 +7470,8 @@ Source: [sds.h:281](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsTest](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L281)
+
 
 <a id="method-capi_cff81671f128a4bf"></a>
 ## `sds_free`
@@ -7295,6 +7499,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [sds.h:278](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L278)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sds_free](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L278)
 
 
 <a id="method-capi_1195bd3f70855df0"></a>
@@ -7332,6 +7538,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sds.c:1109](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L1109) · [sds.h:272](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L272) · [sds.h:276](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L276)
 
+**Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sds_malloc](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L276)
+
 
 <a id="method-capi_d5f2eea9b536de88"></a>
 ## `sds_realloc`
@@ -7363,6 +7571,8 @@ Source: [sds.h:277](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: realloc (related C operation)](https://devdocs.io/c/memory/realloc) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sds_realloc](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L277)
+
 
 <a id="method-capi_a07f1f7b78e3037c"></a>
 ## `sdsalloc`
@@ -7371,7 +7581,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_sds` | — |
+| `s` | `const_sds` | Redis dynamic string containing character data and a stored length. † |
 
 **LMX result type:** `size_t`.
 
@@ -7393,6 +7603,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sds.h:189](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L189) · [sds.h:190](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L190)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsalloc](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L190)
+
 
 <a id="method-capi_6f092252bab7e64b"></a>
 ## `sdsavail`
@@ -7401,7 +7613,7 @@ Source: [sds.h:189](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_sds` | — |
+| `s` | `const_sds` | Redis dynamic string containing character data and a stored length. † |
 
 **LMX result type:** `size_t`.
 
@@ -7421,7 +7633,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sds.h:114](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L114)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsavail](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L114)
 
 
 <a id="method-capi_c663a12f3c6c3465"></a>
@@ -7431,7 +7643,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sds` | — |
+| `s` | `sds` | Redis dynamic string containing character data and a stored length. † |
 | `t` | `const_char_ptr` | — |
 
 **LMX result type:** `sds`.
@@ -7457,6 +7669,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sds.c:392](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L392) · [sds.h:235](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L235)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdscat](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L235)
+
 
 <a id="method-capi_ea1817eabf280a90"></a>
 ## `sdscatfmt`
@@ -7465,9 +7679,9 @@ Source: [sds.c:392](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sds` | — |
-| `fmt` | `const_char_ptr` | — |
-| `varargs` | `[]lmx` | — |
+| `s` | `sds` | Redis dynamic string containing character data and a stored length. † |
+| `fmt` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
+| `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
@@ -7483,7 +7697,7 @@ sds sdscatfmt ( sds s , char const * fmt , ... )
 
 Source: [sds.h:248](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L248)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdscatfmt](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L248)
 
 
 <a id="method-capi_770021b9490020c8"></a>
@@ -7493,7 +7707,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sds` | — |
+| `s` | `sds` | Redis dynamic string containing character data and a stored length. † |
 | `t` | `const_void_ptr` | — |
 | `len` | `size_t` | — |
 
@@ -7520,6 +7734,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sds.c:376](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L376) · [sds.h:234](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L234)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdscatlen](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L234)
+
 
 <a id="method-capi_22804c7b2d8d47ab"></a>
 ## `sdscatprintf`
@@ -7528,9 +7744,9 @@ Source: [sds.c:376](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sds` | — |
-| `fmt` | `const_char_ptr` | — |
-| `varargs` | `[]lmx` | — |
+| `s` | `sds` | Redis dynamic string containing character data and a stored length. † |
+| `fmt` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
+| `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
@@ -7546,7 +7762,7 @@ sds sdscatprintf ( sds s , const char * fmt , ... ) __attribute__ ( ( format ( p
 
 Source: [sds.h:242](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L242)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdscatprintf](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L242)
 
 
 <a id="method-capi_15a8ebc275173bed"></a>
@@ -7556,7 +7772,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sds` | — |
+| `s` | `sds` | Redis dynamic string containing character data and a stored length. † |
 | `p` | `const_char_ptr` | — |
 | `len` | `size_t` | — |
 
@@ -7583,6 +7799,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sds.c:869](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L869) · [sds.h:259](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L259)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdscatrepr](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L259)
+
 
 <a id="method-capi_1219456f18aa2970"></a>
 ## `sdscatsds`
@@ -7591,8 +7809,8 @@ Source: [sds.c:869](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sds` | — |
-| `t` | `const_sds` | — |
+| `s` | `sds` | Redis dynamic string containing character data and a stored length. † |
+| `t` | `const_sds` | Redis dynamic string containing character data and a stored length. † |
 
 **LMX result type:** `sds`.
 
@@ -7617,6 +7835,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sds.c:400](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L400) · [sds.h:236](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L236)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdscatsds](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L236)
+
 
 <a id="method-capi_36effcd5d7e6769b"></a>
 ## `sdscatvprintf`
@@ -7625,9 +7845,9 @@ Source: [sds.c:400](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sds` | — |
-| `fmt` | `const_char_ptr` | — |
-| `ap` | `va_list` | — |
+| `s` | `sds` | Redis dynamic string containing character data and a stored length. † |
+| `fmt` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
+| `ap` | `va_list` | Native variable-argument list used by this operation. † |
 
 **LMX result type:** `sds`.
 
@@ -7649,6 +7869,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sds.c:505](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L505) · [sds.h:240](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L240)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdscatvprintf](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L240)
+
 
 <a id="method-capi_904e39db26b10c4f"></a>
 ## `sdsclear`
@@ -7657,7 +7879,7 @@ Source: [sds.c:505](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sds` | — |
+| `s` | `sds` | Redis dynamic string containing character data and a stored length. † |
 
 ```c
 void sdsclear ( sds s )
@@ -7677,6 +7899,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sds.c:182](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L182) · [sds.h:252](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L252)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsclear](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L252)
+
 
 <a id="method-capi_eb5f7451e448fa2e"></a>
 ## `sdscmp`
@@ -7685,8 +7909,8 @@ Source: [sds.c:182](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s1` | `const_sds` | — |
-| `s2` | `const_sds` | — |
+| `s1` | `const_sds` | Redis dynamic string containing character data and a stored length. † |
+| `s2` | `const_sds` | Redis dynamic string containing character data and a stored length. † |
 
 **LMX result type:** `int`.
 
@@ -7714,6 +7938,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sds.c:773](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L773) · [sds.h:253](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L253)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdscmp](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L253)
+
 
 <a id="method-capi_b4ce178c3dd22948"></a>
 ## `sdscpy`
@@ -7722,7 +7948,7 @@ Source: [sds.c:773](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sds` | — |
+| `s` | `sds` | Redis dynamic string containing character data and a stored length. † |
 | `t` | `const_char_ptr` | — |
 
 **LMX result type:** `sds`.
@@ -7745,6 +7971,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sds.c:421](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L421) · [sds.h:238](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L238)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdscpy](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L238)
+
 
 <a id="method-capi_208fff52ff97d2c0"></a>
 ## `sdscpylen`
@@ -7753,7 +7981,7 @@ Source: [sds.c:421](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sds` | — |
+| `s` | `sds` | Redis dynamic string containing character data and a stored length. † |
 | `t` | `const_char_ptr` | — |
 | `len` | `size_t` | — |
 
@@ -7777,6 +8005,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sds.c:408](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L408) · [sds.h:237](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L237)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdscpylen](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L237)
+
 
 <a id="method-capi_2573fd0ba47db05c"></a>
 ## `sdsdup`
@@ -7785,7 +8015,7 @@ Source: [sds.c:408](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_sds` | — |
+| `s` | `const_sds` | Redis dynamic string containing character data and a stored length. † |
 
 **LMX result type:** `sds`.
 
@@ -7806,6 +8036,8 @@ db\redis\hiredis\sdsdup(input_s)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [sds.c:152](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L152) · [sds.h:231](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L231)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsdup](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L231)
 
 
 <a id="method-capi_71b9a254666d4ec2"></a>
@@ -7835,6 +8067,8 @@ This operation takes no arguments. Its native build profile and documented prere
 
 Source: [sds.c:140](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L140) · [sds.h:230](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L230)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsempty](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L230)
+
 
 <a id="method-capi_571e7a3d75625160"></a>
 ## `sdsfree`
@@ -7843,7 +8077,7 @@ Source: [sds.c:140](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sds` | — |
+| `s` | `sds` | Redis dynamic string containing character data and a stored length. † |
 
 ```c
 void sdsfree ( sds s )
@@ -7863,6 +8097,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sds.c:157](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L157) · [sds.h:232](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L232)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsfree](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L232)
+
 
 <a id="method-capi_6070977ddb5dcee7"></a>
 ## `sdsfreesplitres`
@@ -7871,7 +8107,7 @@ Source: [sds.c:157](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tokens` | `@sds` | — |
+| `tokens` | `@sds` | Redis dynamic string containing character data and a stored length. † |
 | `count` | `int` | — |
 
 ```c
@@ -7891,6 +8127,8 @@ db\redis\hiredis\sdsfreesplitres(input_tokens input_count)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [sds.c:861](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L861) · [sds.h:255](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L255)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsfreesplitres](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L255)
 
 
 <a id="method-capi_7bc95fdc5e030697"></a>
@@ -7924,6 +8162,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sds.c:494](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L494) · [sds.h:258](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L258)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsfromlonglong](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L258)
+
 
 <a id="method-capi_e28f98ce51d45b5a"></a>
 ## `sdsgrowzero`
@@ -7932,7 +8172,7 @@ Source: [sds.c:494](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sds` | — |
+| `s` | `sds` | Redis dynamic string containing character data and a stored length. † |
 | `len` | `size_t` | — |
 
 **LMX result type:** `sds`.
@@ -7958,6 +8198,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sds.c:358](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L358) · [sds.h:233](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L233)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsgrowzero](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L233)
+
 
 <a id="method-capi_ac4646f1a3f022cb"></a>
 ## `sdsinclen`
@@ -7966,7 +8208,7 @@ Source: [sds.c:358](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sds` | — |
+| `s` | `sds` | Redis dynamic string containing character data and a stored length. † |
 | `inc` | `size_t` | — |
 
 ```c
@@ -7985,7 +8227,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sds.h:164](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L164)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsinclen](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L164)
 
 
 <a id="method-capi_62cc635fee6ac47e"></a>
@@ -8019,6 +8261,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sds.c:1084](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L1084) · [sds.h:262](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L262)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsjoin](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L262)
+
 
 <a id="method-capi_1aeb3ac667375cb6"></a>
 ## `sdsjoinsds`
@@ -8027,10 +8271,10 @@ Source: [sds.c:1084](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `argv` | `@sds` | — |
+| `argv` | `@sds` | Redis dynamic string containing character data and a stored length. † |
 | `argc` | `int` | — |
 | `sep` | `const_char_ptr` | — |
-| `seplen` | `size_t` | — |
+| `seplen` | `size_t` | Length or extent of the data referenced by `sep`. † |
 
 **LMX result type:** `sds`.
 
@@ -8052,6 +8296,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sds.c:1097](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L1097) · [sds.h:263](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L263)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsjoinsds](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L263)
+
 
 <a id="method-capi_7c33f7f035161c35"></a>
 ## `sdslen`
@@ -8060,7 +8306,7 @@ Source: [sds.c:1097](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_sds` | — |
+| `s` | `const_sds` | Redis dynamic string containing character data and a stored length. † |
 
 **LMX result type:** `size_t`.
 
@@ -8080,7 +8326,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sds.h:97](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L97)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdslen](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L97)
 
 
 <a id="method-capi_cb6a6d6763f47f98"></a>
@@ -8090,7 +8336,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sds` | — |
+| `s` | `sds` | Redis dynamic string containing character data and a stored length. † |
 | `from` | `const_char_ptr` | — |
 | `to` | `const_char_ptr` | — |
 | `setlen` | `size_t` | — |
@@ -8120,6 +8366,8 @@ db\redis\hiredis\sdsmapchars(input_s input_from input_to input_setlen)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [sds.c:1061](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L1061) · [sds.h:261](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L261)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsmapchars](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L261)
 
 
 <a id="method-capi_de12b44eb4bf15d6"></a>
@@ -8151,6 +8399,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sds.c:146](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L146) · [sds.h:229](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L229)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsnew](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L229)
+
 
 <a id="method-capi_de7fa1cce642e54b"></a>
 ## `sdsnewlen`
@@ -8160,7 +8410,7 @@ Source: [sds.c:146](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `init` | `const_void_ptr` | — |
-| `initlen` | `size_t` | — |
+| `initlen` | `size_t` | Length or extent of the data referenced by `init`. † |
 
 **LMX result type:** `sds`.
 
@@ -8191,6 +8441,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sds.c:71](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L71) · [sds.h:228](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L228)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsnewlen](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L228)
+
 
 <a id="method-capi_89268329fd5df91a"></a>
 ## `sdsrange`
@@ -8199,7 +8451,7 @@ Source: [sds.c:71](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sds` | — |
+| `s` | `sds` | Redis dynamic string containing character data and a stored length. † |
 | `start` | `native_ssize_t` | — |
 | `end` | `native_ssize_t` | — |
 
@@ -8237,6 +8489,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sds.c:709](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L709) · [sds.h:250](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L250)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsrange](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L250)
+
 
 <a id="method-capi_b8a0ebd788edd852"></a>
 ## `sdssetalloc`
@@ -8245,7 +8499,7 @@ Source: [sds.c:709](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sds` | — |
+| `s` | `sds` | Redis dynamic string containing character data and a stored length. † |
 | `newlen` | `size_t` | — |
 
 ```c
@@ -8264,7 +8518,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sds.h:207](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L207)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdssetalloc](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L207)
 
 
 <a id="method-capi_1ef63e9b3ad0032a"></a>
@@ -8274,7 +8528,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sds` | — |
+| `s` | `sds` | Redis dynamic string containing character data and a stored length. † |
 | `newlen` | `size_t` | — |
 
 ```c
@@ -8293,7 +8547,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sds.h:140](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L140)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdssetlen](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L140)
 
 
 <a id="method-capi_9ecdf24d0dd115d4"></a>
@@ -8342,6 +8596,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sds.c:924](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L924) · [sds.h:260](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L260)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdssplitargs](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L260)
+
 
 <a id="method-capi_0b17891cf6ecd908"></a>
 ## `sdssplitlen`
@@ -8353,7 +8609,7 @@ Source: [sds.c:924](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 | `s` | `const_char_ptr` | — |
 | `len` | `int` | — |
 | `sep` | `const_char_ptr` | — |
-| `seplen` | `int` | — |
+| `seplen` | `int` | Length or extent of the data referenced by `sep`. † |
 | `count` | `@int` | — |
 
 **LMX result type:** `@sds`.
@@ -8388,6 +8644,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sds.c:796](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L796) · [sds.h:254](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L254)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdssplitlen](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L254)
+
 
 <a id="method-capi_dcd2fb8040cfc31d"></a>
 ## `sdstolower`
@@ -8396,7 +8654,7 @@ Source: [sds.c:796](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sds` | — |
+| `s` | `sds` | Redis dynamic string containing character data and a stored length. † |
 
 ```c
 void sdstolower ( sds s )
@@ -8416,6 +8674,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sds.c:759](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L759) · [sds.h:256](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L256)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdstolower](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L256)
+
 
 <a id="method-capi_6c891d56da70276e"></a>
 ## `sdstoupper`
@@ -8424,7 +8684,7 @@ Source: [sds.c:759](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sds` | — |
+| `s` | `sds` | Redis dynamic string containing character data and a stored length. † |
 
 ```c
 void sdstoupper ( sds s )
@@ -8444,6 +8704,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sds.c:766](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L766) · [sds.h:257](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L257)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdstoupper](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L257)
+
 
 <a id="method-capi_0b44087a60a6b5ad"></a>
 ## `sdstrim`
@@ -8452,7 +8714,7 @@ Source: [sds.c:766](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sds` | — |
+| `s` | `sds` | Redis dynamic string containing character data and a stored length. † |
 | `cset` | `const_char_ptr` | — |
 
 **LMX result type:** `sds`.
@@ -8486,6 +8748,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sds.c:680](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L680) · [sds.h:249](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L249)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdstrim](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L249)
+
 
 <a id="method-capi_945373c122e9a167"></a>
 ## `sdsupdatelen`
@@ -8494,7 +8758,7 @@ Source: [sds.c:680](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `sds` | — |
+| `s` | `sds` | Redis dynamic string containing character data and a stored length. † |
 
 ```c
 void sdsupdatelen ( sds s )
@@ -8526,6 +8790,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sds.c:163](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L163) · [sds.h:251](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L251)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsupdatelen](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L251)
+
 
 <a id="method-capi_d8ac9ee770ed0bec"></a>
 ## `win32_bind`
@@ -8536,7 +8802,7 @@ Source: [sds.c:163](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 |---|---|---|
 | `sockfd` | `SOCKET` | — |
 | `addr` | `@const_struct_sockaddr` | — |
-| `addrlen` | `socklen_t` | — |
+| `addrlen` | `socklen_t` | Length or extent of the data referenced by `addr`. † |
 
 **LMX result type:** `int`.
 
@@ -8556,7 +8822,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sockcompat.h:65](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L65)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_a7762eb72fa5f09e"></a>
@@ -8588,6 +8854,8 @@ Source: [sockcompat.h:69](https://github.com/redis/hiredis/blob/644e39907c7722a9
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_0e6b308cc80313b5"></a>
 ## `win32_connect`
@@ -8598,7 +8866,7 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `sockfd` | `SOCKET` | — |
 | `addr` | `@const_struct_sockaddr` | — |
-| `addrlen` | `socklen_t` | — |
+| `addrlen` | `socklen_t` | Length or extent of the data referenced by `addr`. † |
 
 **LMX result type:** `int`.
 
@@ -8618,7 +8886,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sockcompat.h:66](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L66)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_5720252c7608f449"></a>
@@ -8647,6 +8915,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [sockcompat.h:62](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L62)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_6a67ff95e916f58c"></a>
@@ -8677,6 +8947,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [sockcompat.h:61](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L61)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_5101ecdadc8fa69f"></a>
@@ -8710,6 +8982,8 @@ db\redis\hiredis\win32_getaddrinfo(input_node input_service input_hints input_re
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [sockcompat.h:59](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L59) · [sockcompat.h:60](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L60)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_3b181a98bef1d52c"></a>
@@ -8745,6 +9019,8 @@ Source: [sockcompat.h:67](https://github.com/redis/hiredis/blob/644e39907c7722a9
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_c7627eb20901d8dc"></a>
 ## `win32_ioctl`
@@ -8777,6 +9053,8 @@ Source: [sockcompat.h:64](https://github.com/redis/hiredis/blob/644e39907c7722a9
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_0ef10083ac492e03"></a>
 ## `win32_poll`
@@ -8786,7 +9064,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `fds` | `@struct_pollfd` | — |
-| `nfds` | `nfds_t` | — |
+| `nfds` | `nfds_t` | Number of entries in `fds`. † |
 | `timeout` | `int` | — |
 
 **LMX result type:** `int`.
@@ -8807,7 +9085,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [sockcompat.h:73](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L73)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_fec60fdb93692e5e"></a>
@@ -8842,6 +9120,8 @@ Source: [sockcompat.h:70](https://github.com/redis/hiredis/blob/644e39907c7722a9
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_6cafc390fc89a60a"></a>
 ## `win32_redisKeepAlive`
@@ -8872,6 +9152,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [sockcompat.h:75](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L75)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_3494eb43032b7283"></a>
@@ -8905,6 +9187,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [sockcompat.h:71](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L71)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 
 <a id="method-capi_397aa8afc2818807"></a>
@@ -8940,6 +9224,8 @@ Source: [sockcompat.h:68](https://github.com/redis/hiredis/blob/644e39907c7722a9
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 
 <a id="method-capi_65f8b3864284898b"></a>
 ## `win32_socket`
@@ -8971,3 +9257,5 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [sockcompat.h:63](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L63)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)

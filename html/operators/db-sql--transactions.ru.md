@@ -41,6 +41,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_aaca8b2eac1f832c).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Транзакция (информатика)](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%B0%D0%BD%D0%B7%D0%B0%D0%BA%D1%86%D0%B8%D1%8F_%28%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQtransactionStatus](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\dbd_transaction_end`](../../docs/core_catalog/bindings/db.lm2#L21870)
 
   apr_dbd_transaction_end: завершить транзакцию (фиксация в случае успеха, откат в случае ошибки). Может быть, нет операции.
@@ -58,6 +60,8 @@
   Источник: [apr_dbd.h:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L226) · [apr_dbd.h:235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L235)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_7db1e1860bf07ebe).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
 - [`db\sql\dbd_transaction_mode_get`](../../docs/core_catalog/bindings/db.lm2#L21568)
 
@@ -77,6 +81,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_0de1514c4ba9fff3).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\sql\dbd_transaction_mode_set`](../../docs/core_catalog/bindings/db.lm2#L21584)
 
   apr_dbd_transaction_mode_set: установить режим транзакции
@@ -94,6 +100,8 @@
   Источник: [apr_dbd.h:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L252) · [apr_dbd.h:259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L259)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_3f9f461b6f2e2de6).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
 - [`db\sql\dbd_transaction_start`](../../docs/core_catalog/bindings/db.lm2#L21781)
 
@@ -113,6 +121,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_737c2c23dc136946).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\sql\commit_hook`](../../docs/core_catalog/bindings/db.lm2#L27493)
 
   * CAPI3REF: callback уведомлений о фиксации и откате * METHOD: sqlite3 * * ^Интерфейс sqlite3_commit_hook() регистрирует callback *, которая будет вызываться всякий раз, когда транзакция [COMMIT | совершено]. * ^Любой callback, установленный предыдущим вызовом sqlite3_commit_hook() * для того же соединения с базой данных, переопределяется. * ^Интерфейс sqlite3_rollback_hook() регистрирует callback, * которая будет вызываться всякий раз, когда транзакция [ROLLBACK | откатился назад]. * ^Любой callback, установленный предыдущим вызовом sqlite3_rollback_hook() * для того же соединения с базой данных, переопределяется. * ^argument pArg передается callback. * ^Если callback function фиксации фиксации возвращает ненулевое значение, * тогда фиксация преобразуется в откат. * * ^function sqlite3_commit_hook(D,C,P) и sqlite3_rollback_hook(D,C,P) * возвращают argument P из предыдущего вызова той же function * в том же [подключении к базе данных] D, или NULL для * первого вызова каждой function в D. * * callback фиксации и отката не являются реентерабельными. * Реализация callback не должна делать ничего, что могло бы изменить * соединение с базой данных, вызвавшее callback. Любые действия * по изменению соединения с базой данных должны быть отложены до тех пор, пока * не завершится вызов [sqlite3_step()], который в первую очередь инициировал фиксацию * или откат. * Обратите внимание, что выполнение любых других операторов SQL, включая операторы SELECT, * или простой вызов [sqlite3_prepare_v2()] и [sqlite3_step()] изменит * соединения с базой данных по смыслу "modify" в этом параграфе. * * ^Регистрация function NULL отключает callback. * * ^Когда процедура callback перехватчика фиксации возвращает ноль, операция [COMMIT] * может продолжаться в обычном режиме. ^Если хук фиксации * возвращает ненулевое значение, то [COMMIT] преобразуется в [ROLLBACK]. * ^Хук отката вызывается при откате, который является результатом * хука фиксации, возвращающего ненулевое значение, как и при любом другом откате. * * ^Для целей настоящего API считается, что транзакция была * откатана, если выполняется явный оператор "ROLLBACK" или * ошибка или ограничение вызывают неявный откат. * ^callback отката не вызывается, если транзакция * автоматически откатывается из-за закрытия соединения с базой данных. * * См. также интерфейс [sqlite3_update_hook()].
@@ -128,6 +138,8 @@
   Источник: [sqlite3.h:7164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7164) · [sqlite3.h:7211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7211)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_18b9c5930973fb5a).
+
+  **По теме:** [DevDocs: sqlite3_commit_hook](https://devdocs.io/sqlite/c3ref/commit_hook) · [Википедия: Транзакция (информатика)](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%B0%D0%BD%D0%B7%D0%B0%D0%BA%D1%86%D0%B8%D1%8F_%28%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_commit_hook](https://www.sqlite.org/c3ref/commit_hook.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\get_autocommit`](../../docs/core_catalog/bindings/db.lm2#L28854)
 
@@ -145,6 +157,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_1c39635259c472c1).
 
+  **По теме:** [DevDocs: sqlite3_get_autocommit](https://devdocs.io/sqlite/c3ref/get_autocommit) · [Википедия: Транзакция (информатика)](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%B0%D0%BD%D0%B7%D0%B0%D0%BA%D1%86%D0%B8%D1%8F_%28%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_get_autocommit](https://www.sqlite.org/c3ref/get_autocommit.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\rollback_hook`](../../docs/core_catalog/bindings/db.lm2#L27557)
 
   **Форма вызова [`sqlite3_rollback_hook`](../../docs/core_catalog/bindings/db.lm2#L27557):**
@@ -158,6 +172,8 @@
   Источник: [sqlite3.h:7212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7212) · [sqlite3.c:190774](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190774)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_8541dc0d6cda2251).
+
+  **По теме:** [DevDocs: sqlite3_rollback_hook](https://devdocs.io/sqlite/c3ref/commit_hook) · [Википедия: Транзакция (информатика)](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%B0%D0%BD%D0%B7%D0%B0%D0%BA%D1%86%D0%B8%D1%8F_%28%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_rollback_hook](https://www.sqlite.org/c3ref/commit_hook.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 ### Резервное копирование
 
@@ -181,6 +197,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_848f9f2442847981).
 
+  **По теме:** [DevDocs: sqlite3_backup_finish](https://devdocs.io/sqlite/c3ref/backup_finish) · [Википедия: Резервное копирование](https://ru.wikipedia.org/wiki/%D0%A0%D0%B5%D0%B7%D0%B5%D1%80%D0%B2%D0%BD%D0%BE%D0%B5_%D0%BA%D0%BE%D0%BF%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_backup_finish](https://www.sqlite.org/c3ref/backup_finish.html#sqlite3backupfinish) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\backup_init`](../../docs/core_catalog/bindings/db.lm2#L26270)
 
   * CAPI3REF: онлайн-резервное копирование API. * * Резервная копия API копирует содержимое одной базы данных в другую. * Это полезно либо для создания резервных копий баз данных, либо для * копирования баз данных в memory в постоянные файлы или из них. * * См. также: [Использование SQLite Online Backup API] * * ^SQLite сохраняет открытой транзакцию записи в целевом файле базы данных * на время операции резервного копирования. * ^Исходная база данных заблокирована для чтения только во время чтения; * он не заблокирован постоянно на протяжении всей операции резервного копирования. * ^Таким образом, резервное копирование может выполняться для активной исходной базы данных, * не препятствуя другим соединениям с базой данных * читать или записывать в исходную базу данных во время резервного копирования. * * ^(Для выполнения операции резервного копирования: * <ol> * <li> sqlite3_backup_init()  вызывается один раз для инициализации * резервной копии, * <li> sqlite3_backup_step()  вызывается один или несколько раз для передачи * данных между двумя базами данных и, наконец, * <li> sqlite3_backup_finish()  вызывается для освобождения всех ресурсов, * связанных с операцией резервного копирования. * </ol>)^ * Каждому успешному вызову sqlite3_backup_init() должен соответствовать ровно один вызов sqlite3_backup_finish(). * * [[sqlite3_backup_init()]] sqlite3_backup_init() * * ^Arguments D и N в sqlite3_backup_init(D,N,S,M) задают соответственно * [database connection] целевой database * и её имя. * ^Имя database — "main" для основной database, "temp" для * временной database или имя, указанное после keyword AS в * statement [ATTACH] для присоединённой database. * ^argument S и M, передаваемые в * sqlite3_backup_init(D,N,S,M), идентифицируют [соединение с базой данных] * и имя базы данных-источника соответственно. * ^Источник и пункт назначения [подключения к базе данных] (parameter S и D) * должны быть разными, иначе sqlite3_backup_init(D,N,S,M) завершится с * ошибкой. * * ^Вызов sqlite3_backup_init() завершится неудачей и вернет NULL, если * уже открыта транзакция чтения или чтения-записи в * целевой базе данных. * * ^Если ошибка возникает внутри sqlite3_backup_init(D,N,S,M), то NULL * возвращается, а error code и сообщение об ошибке сохраняются в * месте назначения [соединение с базой данных] D. * ^error code и сообщение о неудачном вызове sqlite3_backup_init() * можно получить с помощью [sqlite3_errcode()], [sqlite3_errmsg()], and/или * function [sqlite3_errmsg16()]. * ^Успешный вызов sqlite3_backup_init() возвращает pointer на object * [sqlite3_backup]. * ^object [sqlite3_backup] может использоваться с function sqlite3_backup_step() и * sqlite3_backup_finish() для выполнения указанной * операции резервного копирования. * * [[sqlite3_backup_step()]] sqlite3_backup_step() * * ^function sqlite3_backup_step(B,N) скопирует до N страниц между * исходной и целевой базами данных, указанными в [sqlite3_backup] object B. * ^Если N отрицательно, копируются все оставшиеся исходные страницы. * ^Если sqlite3_backup_step(B,N) успешно копирует N страниц и осталось * еще скопировать страницы, то function возвращает [SQLITE_OK]. * ^Если sqlite3_backup_step(B,N) успешно завершает копирование всех страниц * из источника в место назначения, он возвращает [SQLITE_DONE]. * ^Если при выполнении sqlite3_backup_step(B,N) возникает ошибка, * то возвращается [error code]. ^Помимо [SQLITE_OK] и * [SQLITE_DONE], вызов sqlite3_backup_step() может вернуть [SQLITE_READONLY], * [SQLITE_NOMEM], [SQLITE_BUSY], [SQLITE_LOCKED],  или * [SQLITE_IOERR_ACCESS | SQLITE_IOERR_XXX] расширенный error code. * * ^(sqlite3_backup_step() может вернуть [SQLITE_READONLY], если * <ol> * <li>  целевая база данных была открыта read-only, или * <li> целевая база данных использует журнал упреждающей записи * и размеры целевой и исходной страниц различаются, или * <li> целевая база данных является базой данных в memory и * размеры целевой и исходной страниц различаются. * </ol>)^ * * ^Если sqlite3_backup_step() не может получить необходимую lock файловой системы, * то [sqlite3_busy_handler | function busy-handler] * вызывается (если она указана). ^ Если * обработчик занятости возвращает ненулевое значение до того, как lock становится доступной, то * [SQLITE_BUSY] возвращается вызывающей стороне. ^В этом случае вызов * sqlite3_backup_step() можно повторить позже. ^Если источник * [соединение с базой данных] * используется для записи в исходную базу данных при вызове sqlite3_backup_step() *, то [SQLITE_LOCKED] возвращается немедленно. ^ Опять же, в этом * случае вызов sqlite3_backup_step() можно повторить позже. ^(Если возвращается * [SQLITE_IOERR_ACCESS | SQLITE_IOERR_XXX], [SQLITE_NOMEM], or * [SQLITE_READONLY], то * нет смысла повторять вызов sqlite3_backup_step(). Эти * ошибки считаются фатальными.)^ Приложение должно признать *, что операция резервного копирования не удалась, и передать handle операции резервного копирования * в sqlite3_backup_finish() для освобождения связанных ресурсов. * * ^Первый вызов sqlite3_backup_step() получает исключительную lock * файла назначения. ^Исключительная lock не снимается до тех пор, пока * не будет вызвана sqlite3_backup_finish() или не завершится операция резервного копирования * и sqlite3_backup_step() не вернет [SQLITE_DONE]. ^Каждый вызов * sqlite3_backup_step() получает [общую lock] исходной базы данных, которая * действует в течение всего времени вызова sqlite3_backup_step(). * ^Поскольку исходная база данных не блокируется между вызовами * sqlite3_backup_step(), исходная база данных может быть изменена в середине * процесса резервного копирования. ^Если исходная база данных изменена * внешним процессом или через соединение с базой данных, отличное от того, которое * используется операцией резервного копирования, то резервное копирование будет автоматически * перезапущено при следующем вызове sqlite3_backup_step(). ^Если исходная * база данных изменена с использованием того же соединения с базой данных, которое используется * при операции резервного копирования, то резервная база данных * автоматически обновляется в то же время. * * [[sqlite3_backup_finish()]] sqlite3_backup_finish() * * Когда sqlite3_backup_step() вернул [SQLITE_DONE] или когда * приложение хочет отказаться от операции резервного копирования, приложение * должно уничтожить [sqlite3_backup], передав его в sqlite3_backup_finish(). * ^Интерфейсы sqlite3_backup_finish() освобождают все * ресурсы, связанные с object [sqlite3_backup]. * ^Если sqlite3_backup_step() еще не вернул [SQLITE_DONE], то любая * активная транзакция записи в целевой базе данных откатывается. * object [sqlite3_backup] недействителен * и не может использоваться после вызова sqlite3_backup_finish(). * * ^Значение, возвращаемое sqlite3_backup_finish, равно [SQLITE_OK], если * sqlite3_backup_step() не произошло ошибок, независимо от того, * sqlite3_backup_step() завершена или нет. * ^Если во время любого предыдущего * sqlite3_backup_step() вызова того же object [sqlite3_backup] возникла ситуация нехватки memory или ошибка IO, то * sqlite3_backup_finish() возвращает соответствующий [error code]. * * ^Возврат [SQLITE_BUSY] или [SQLITE_LOCKED] из sqlite3_backup_step() * не является постоянной ошибкой и не влияет на return value * sqlite3_backup_finish(). * * [[sqlite3_backup_remaining()]] [[sqlite3_backup_pagecount()]] * sqlite3_backup_remaining()  и sqlite3_backup_pagecount() * * ^Процедура sqlite3_backup_remaining() возвращает количество страниц, * которые еще необходимо сохранить в резервной копии. вывод самого последнего sqlite3_backup_step(). * ^Процедура sqlite3_backup_pagecount() возвращает общее количество страниц * в исходной базе данных по завершении самого последнего * sqlite3_backup_step(). * ^(Значения, возвращаемые этими function, обновляются только с помощью * sqlite3_backup_step(). Если исходная база данных изменена таким образом, что * меняет размер исходной базы данных или количество оставшихся страниц, * эти изменения не отражаются в выводе sqlite3_backup_pagecount() * и sqlite3_backup_remaining() до следующего * sqlite3_backup_step().)^ * * Параллельное использование базы данных handle * * ^Источник [соединение с базой данных] может использоваться приложением для других * целей во время операции резервного копирования. или инициализируется. * ^Если SQLite скомпилирован и настроен для поддержки потоковобезопасных * соединений с базой данных, то соединение с исходной базой данных может использоваться * одновременно из других thread. * * Однако приложение должно гарантировать, что назначение * [соединение с базой данных] не будет передано какому-либо другому API (любым thread) после * sqlite3_backup_init() и до соответствующего вызова * sqlite3_backup_finish(). SQLite в настоящее время не проверяет *, обращается ли приложение к месту назначения [подключение к базе данных] * и поэтому error code не сообщается, но операции, тем не менее, могут работать неправильно *. Использование соединения с целевой базой данных во время * резервного копирования также может привести к взаимоблокировке mutex. * * При работе в [режиме общего cache] приложение должно * гарантировать, что общий cache, используемый целевой базой данных *, не будет доступен во время резервного копирования. На практике это означает, * что приложение должно гарантировать, что к файлу диска, на котором * создается резервная копия, не будет доступа ни для одного соединения внутри процесса, * а не только для конкретного соединения, которое было передано в sqlite3_backup_init(). * * Сам object [sqlite3_backup] частично потокобезопасен. Несколько * thread могут безопасно выполнять несколько одновременных вызовов sqlite3_backup_step(). * Однако API sqlite3_backup_remaining() и sqlite3_backup_pagecount() *, строго говоря, не являются потокобезопасными. Если они вызываются * в то же время, когда другой thread вызывает sqlite3_backup_step(), * возможно, что они возвращают недопустимые значения. * * Альтернативы использованию резервной копии API * * Другие методы безопасного создания согласованной резервной копии базы данных SQLite * включают: * * <ul> * <li> The [VACUUM INTO] command. * <li> Утилита [sqlite3_rsync]. * </ul>
@@ -196,6 +214,8 @@
   Источник: [sqlite3.h:9640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9640) · [sqlite3.h:9836](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9836)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_47dbd8a055218cee).
+
+  **По теме:** [DevDocs: sqlite3_backup_init](https://devdocs.io/sqlite/c3ref/backup_finish) · [Википедия: Резервное копирование](https://ru.wikipedia.org/wiki/%D0%A0%D0%B5%D0%B7%D0%B5%D1%80%D0%B2%D0%BD%D0%BE%D0%B5_%D0%BA%D0%BE%D0%BF%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_backup_init](https://www.sqlite.org/c3ref/backup_finish.html#sqlite3backupinit) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\backup_pagecount`](../../docs/core_catalog/bindings/db.lm2#L29025)
 
@@ -213,6 +233,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_634eb57b6bb82d58).
 
+  **По теме:** [DevDocs: sqlite3_backup_pagecount](https://devdocs.io/sqlite/c3ref/backup_finish) · [Википедия: Резервное копирование](https://ru.wikipedia.org/wiki/%D0%A0%D0%B5%D0%B7%D0%B5%D1%80%D0%B2%D0%BD%D0%BE%D0%B5_%D0%BA%D0%BE%D0%BF%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_backup_pagecount](https://www.sqlite.org/c3ref/backup_finish.html#sqlite3backuppagecount) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\backup_remaining`](../../docs/core_catalog/bindings/db.lm2#L29031)
 
   * Возвращает количество страниц, подлежащих резервному копированию, на момент последнего * вызова sqlite3_backup_step().
@@ -229,6 +251,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_8e71cdc34bef7cba).
 
+  **По теме:** [DevDocs: sqlite3_backup_remaining](https://devdocs.io/sqlite/c3ref/backup_finish) · [Википедия: Резервное копирование](https://ru.wikipedia.org/wiki/%D0%A0%D0%B5%D0%B7%D0%B5%D1%80%D0%B2%D0%BD%D0%BE%D0%B5_%D0%BA%D0%BE%D0%BF%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_backup_remaining](https://www.sqlite.org/c3ref/backup_finish.html#sqlite3backupremaining) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\backup_step`](../../docs/core_catalog/bindings/db.lm2#L25291)
 
   * Скопируйте страницы nPage из исходного b-дерева в место назначения.
@@ -244,6 +268,8 @@
   Источник: [sqlite3.c:84710](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L84710) · [sqlite3.h:9842](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9842)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_2b921eceea567b06).
+
+  **По теме:** [DevDocs: sqlite3_backup_step](https://devdocs.io/sqlite/c3ref/backup_finish) · [Википедия: Резервное копирование](https://ru.wikipedia.org/wiki/%D0%A0%D0%B5%D0%B7%D0%B5%D1%80%D0%B2%D0%BD%D0%BE%D0%B5_%D0%BA%D0%BE%D0%BF%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_backup_step](https://www.sqlite.org/c3ref/backup_finish.html#sqlite3backupstep) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 ### Snapshots и сериализация
 
@@ -268,6 +294,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_cad4b378a2cf8565).
 
+  **По теме:** [DevDocs: sqlite3_snapshot_cmp](https://devdocs.io/sqlite/c3ref/snapshot_cmp) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_snapshot_cmp](https://www.sqlite.org/c3ref/snapshot_cmp.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\snapshot_free`](../../docs/core_catalog/bindings/db.lm2#L29291)
 
   * CAPI3REF: Уничтожить снимок * DESTRUCTOR: sqlite3_snapshot * * ^Интерфейс [sqlite3_snapshot_free(P)] уничтожает [sqlite3_snapshot] P. * Приложение должно в конечном итоге освободить каждый object [sqlite3_snapshot] *, используя эту процедуру, чтобы избежать утечки memory. * * Интерфейс [sqlite3_snapshot_free()] доступен только тогда, когда используется * опция времени компиляции [SQLITE_ENABLE_SNAPSHOT].
@@ -283,6 +311,8 @@
   Источник: [sqlite3.c:193566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L193566) · [sqlite3.h:11150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11150)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_36de700cd1d32470).
+
+  **По теме:** [DevDocs: sqlite3_snapshot_free](https://devdocs.io/sqlite/c3ref/snapshot_free) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_snapshot_free](https://www.sqlite.org/c3ref/snapshot_free.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\snapshot_get`](../../docs/core_catalog/bindings/db.lm2#L26250)
 
@@ -300,6 +330,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_d304c51f744ac869).
 
+  **По теме:** [DevDocs: sqlite3_snapshot_get](https://devdocs.io/sqlite/c3ref/snapshot_get) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_snapshot_get](https://www.sqlite.org/c3ref/snapshot_get.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\snapshot_open`](../../docs/core_catalog/bindings/db.lm2#L26308)
 
   * CAPI3REF: Запуск транзакции чтения для исторического снимка * METHOD: sqlite3_snapshot * * ^Интерфейс [sqlite3_snapshot_open(D,S,P)] либо запускает новую транзакцию чтения *, либо обновляет существующую для схемы S * [соединение с базой данных] D так, что транзакция чтения ссылается на * исторический [снимок] P, а не на самое последнее изменение в * базе данных. ^Интерфейс [sqlite3_snapshot_open()] возвращает SQLITE_OK * в случае успеха или соответствующий [error code] в случае неудачи. * * ^Для успеха соединение с базой данных не должно * находиться в [режиме автофиксации] при вызове [sqlite3_snapshot_open(D,S,P)]. Если * уже открыта транзакция чтения в схеме S, то handle базы данных * не должен иметь активных операторов (инструкции SELECT, которые были переданы * в sqlite3_step(), но не в sqlite3_reset() или sqlite3_finalize()). * SQLITE_ERROR , возвращаются, если любое из этих условий нарушено, или * если схема S не существует, или если object моментального снимка недействителен. * * ^A Вызов sqlite3_snapshot_open() не сможет открыться, если указанный * снимок был перезаписан [контрольной точкой]. В этом случае * SQLITE_ERROR_SNAPSHOT * * Если при вызове этой function уже есть открытая транзакция чтения, то та же транзакция чтения остается открытой (в том же * снимке базы данных), если возвращается SQLITE_ERROR, SQLITE_BUSY  или SQLITE_ERROR_SNAPSHOT *. Если возвращается другой error code. пример SQLITE_PROTOCOL или error code * SQLITE_IOERR - тогда окончательное состояние * транзакции чтения не определено. Если возвращается SQLITE_OK, то * транзакция чтения теперь открыта для снимка базы данных P. * * ^(Вызов [sqlite3_snapshot_open(D,S,P)] завершится неудачей, если * соединение с базой данных D не знает, что файл базы данных для. * схема S находится в [режиме WAL]. Соединение с базой данных может не знать *, что файл базы данных находится в [режиме WAL], если ранее не было * операций ввода-вывода в этом соединении с базой данных или если база данных перешла в [режим WAL] * после последнего ввода-вывода в соединении с базой данных.)^ * (Подсказка: запустите "[PRAGMA application_id]" для нового * открытого соединения с базой данных, чтобы подготовить его к использованию снимков.) * * Интерфейс [sqlite3_snapshot_open()] доступен только при использовании * [SQLITE_ENABLE_SNAPSHOT] параметра времени компиляции.
@@ -316,6 +348,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_9c09a16711476334).
 
+  **По теме:** [DevDocs: sqlite3_snapshot_open](https://devdocs.io/sqlite/c3ref/snapshot_open) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_snapshot_open](https://www.sqlite.org/c3ref/snapshot_open.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\snapshot_recover`](../../docs/core_catalog/bindings/db.lm2#L25790)
 
   * CAPI3REF: восстановление снимков из файла wal * METHOD: sqlite3_snapshot * * Если [файл WAL] остается на диске после закрытия всех соединений с базой данных * (либо с помощью [SQLITE_FCNTL_PERSIST_WAL] [управления файлами] *, либо потому, что последний процесс, открывавший базу данных, завершился без * вызова [sqlite3_close()]) и впоследствии открывается * новое соединение с этой базой данных и [файлом WAL], интерфейс [sqlite3_snapshot_open()] * сможет открыть только последнюю транзакцию, добавленную в файл WAL *, даже если файл WAL содержит другие действительные транзакции. * * Эта function пытается сканировать файл WAL, связанный с базой данных zDb * handle базы данных db, и сделать все действительные снимки доступными для * sqlite3_snapshot_open(). Это ошибка, если в базе данных уже открыта * транзакция чтения или если база данных не является * базой данных режима WAL. * * SQLITE_OK возвращается в случае успеха или error code SQLite в противном случае. * * Этот интерфейс доступен только в том случае, если SQLite скомпилирован с опцией * [SQLITE_ENABLE_SNAPSHOT].
@@ -331,6 +365,8 @@
   Источник: [sqlite3.c:193534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L193534) · [sqlite3.h:11193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11193)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_7f77e63380f1b9c3).
+
+  **По теме:** [DevDocs: sqlite3_snapshot_recover](https://devdocs.io/sqlite/c3ref/snapshot_recover) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_snapshot_recover](https://www.sqlite.org/c3ref/snapshot_recover.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 ### WAL и сохранение состояния
 
@@ -360,6 +396,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_80d10de21a109dd1).
 
+  **По теме:** [DevDocs: sqlite3_wal_autocheckpoint](https://devdocs.io/sqlite/c3ref/wal_autocheckpoint) · [Википедия: Упреждающая журнализация](https://ru.wikipedia.org/wiki/%D0%A3%D0%BF%D1%80%D0%B5%D0%B6%D0%B4%D0%B0%D1%8E%D1%89%D0%B0%D1%8F_%D0%B6%D1%83%D1%80%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_wal_autocheckpoint](https://www.sqlite.org/c3ref/wal_autocheckpoint.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\wal_checkpoint`](../../docs/core_catalog/bindings/db.lm2#L25801)
 
   * CAPI3REF: контрольная точка базы данных * METHOD: sqlite3 * * ^(sqlite3_wal_checkpoint(D,X) эквивалентен * [sqlite3_wal_checkpoint_v2](D,X,[SQLITE_CHECKPOINT_PASSIVE],0,0).)^ * * Вкратце, sqlite3_wal_checkpoint(D,X) вызывает содержимое в * [Журнал упреждающей записи] для базы данных X в [подключении к базе данных] D должен быть * перенесен в файл базы данных и для * сброса журнала упреждающей записи. Дополнительную * информацию см. в документации по [контрольным точкам]. * * Этот интерфейс был единственным способом вызвать * контрольную точку. Но затем был добавлен более новый и более мощный интерфейс [sqlite3_wal_checkpoint_v2()] *. Этот интерфейс сохранен для * обратной совместимости и для удобства * запустить callback, но для которого не требуются все возможности (и соответствующие * усложнения) [sqlite3_wal_checkpoint_v2()].
@@ -375,6 +413,8 @@
   Источник: [sqlite3.c:190998](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190998) · [sqlite3.h:10129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10129)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_0a1c8391469b1256).
+
+  **По теме:** [DevDocs: sqlite3_wal_checkpoint](https://devdocs.io/sqlite/c3ref/wal_checkpoint) · [Википедия: Упреждающая журнализация](https://ru.wikipedia.org/wiki/%D0%A3%D0%BF%D1%80%D0%B5%D0%B6%D0%B4%D0%B0%D1%8E%D1%89%D0%B0%D1%8F_%D0%B6%D1%83%D1%80%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_wal_checkpoint](https://www.sqlite.org/c3ref/wal_checkpoint.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\wal_checkpoint_v2`](../../docs/core_catalog/bindings/db.lm2#L26070)
 
@@ -392,6 +432,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_4e031fb5a1b3cb62).
 
+  **По теме:** [DevDocs: sqlite3_wal_checkpoint_v2](https://devdocs.io/sqlite/c3ref/wal_checkpoint_v2) · [Википедия: Упреждающая журнализация](https://ru.wikipedia.org/wiki/%D0%A3%D0%BF%D1%80%D0%B5%D0%B6%D0%B4%D0%B0%D1%8E%D1%89%D0%B0%D1%8F_%D0%B6%D1%83%D1%80%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_wal_checkpoint_v2](https://www.sqlite.org/c3ref/wal_checkpoint_v2.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\wal_hook`](../../docs/core_catalog/bindings/db.lm2#L27650)
 
   * CAPI3REF: Перехватчик фиксации журнала упреждающей записи * METHOD: sqlite3 * * ^function [sqlite3_wal_hook()] используется для регистрации callback, который * вызывается каждый раз, когда данные фиксируются в базе данных в режиме wal. * * ^(callback вызывается SQLite после того, как произошла фиксация и * снята соответствующая lock записи в базе данных)^, поэтому реализация * может читать, записывать или [контрольную точку] базу данных по мере необходимости. * * ^Первый parameter, передаваемый в callback при ее вызове, * является копией третьего parameter, передаваемого в sqlite3_wal_hook() при * регистрации callback. ^Второй — это копия handle базы данных. * ^Третий parameter — это имя базы данных, в которую была записана запись — * либо "main", либо имя базы данных с именем [ATTACH]. ^Четвертый parameter * — это количество страниц в файле журнала упреждающей записи, * включая те, которые были только что зафиксированы. * * ^callback обычно должна возвращать [SQLITE_OK]. ^Если возвращается error code, * эта ошибка будет распространяться обратно через * базу кода SQLite, заставляя оператор, который спровоцировал callback, * сообщить об ошибке, хотя фиксация все равно произойдет. Если callback * возвращает [SQLITE_ROW] или [SQLITE_DONE] или если он возвращает значение *, которое не соответствует ни одному допустимому error code SQLite, результаты * не определены. * * ^Один handle базы данных может иметь не более одного callback * журнала упреждающей записи, зарегистрированного одновременно. ^Вызов [sqlite3_wal_hook()] * заменяет поведение по умолчанию или ранее зарегистрированный callback с упреждающей записью * в журнал. * * ^return value — это копия третьего parameter из * предыдущего вызова, если таковой имеется, или 0. * * ^Интерфейс [sqlite3_wal_autocheckpoint()] и * [прагма wal_autocheckpoint] вызывают [sqlite3_wal_hook()] и * перезаписывают любые предыдущие настройки [sqlite3_wal_hook()]. * * ^Если с помощью этой function установлен callback журнала упреждающей записи, то * [sqlite3_wal_checkpoint_v2()] или [PRAGMA wal_checkpoint] * ] следует периодически вызывать, чтобы файл журнала упреждающей записи * не рос без ограничений. * * ^Передача pointer NULL для callback полностью отключает автоматическое * создание контрольных точек. Чтобы снова включить поведение по умолчанию, вызовите * sqlite3_wal_autocheckpoint(db,1000) или используйте [PRAGMA wal_checkpoint].
@@ -407,6 +449,8 @@
   Источник: [sqlite3.h:10043](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10043) · [sqlite3.h:10091](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10091)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_5f23495b42d7a29c).
+
+  **По теме:** [DevDocs: sqlite3_wal_hook](https://devdocs.io/sqlite/c3ref/wal_hook) · [Википедия: Упреждающая журнализация](https://ru.wikipedia.org/wiki/%D0%A3%D0%BF%D1%80%D0%B5%D0%B6%D0%B4%D0%B0%D1%8E%D1%89%D0%B0%D1%8F_%D0%B6%D1%83%D1%80%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_wal_hook](https://www.sqlite.org/c3ref/wal_hook.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3changegroup_add`](../../docs/core_catalog/bindings/db.lm2#L25499)
 
@@ -424,6 +468,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_a4a5f269247467f5).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3changegroup_add_change`](../../docs/core_catalog/bindings/db.lm2#L25551)
 
   * CAPI3REF: добавление одного изменения в группу изменений. * METHOD: sqlite3_changegroup * * Эта function добавляет единственное изменение, указанное в настоящий момент iterator, * переданным в качестве второго argument object группы изменений. Правила * добавления изменения такие же, как описано для [sqlite3changegroup_add()]. * * Если изменение успешно добавлено в группу изменений, * возвращается SQLITE_OK. В противном случае возвращается error code SQLite. * * iterator должен указывать на допустимую запись при вызове этой function. * Если это не так, возвращается SQLITE_ERROR, и в * группу изменений не добавляется никаких изменений. Кроме того, iterator не должен быть * открыт с flag SQLITE_CHANGESETAPPLY_INVERT. В этом случае также * возвращается SQLITE_ERROR.
@@ -439,6 +485,8 @@
   Источник: [sqlite3.c:241880](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L241880) · [sqlite3.h:12636](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12636)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_1b0af884a9d4dbc5).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3changegroup_add_strm`](../../docs/core_catalog/bindings/db.lm2#L25585)
 
@@ -456,6 +504,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_6db4532509aadad7).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3changegroup_change_begin`](../../docs/core_catalog/bindings/db.lm2#L25368)
 
   * CAPI3REF: Начало добавления изменения в группу изменений. * * Этот API используется совместно с другими API-интерфейсами sqlite3changegroup_change_xxx() * для добавления изменений в object группы изменений по одному. Чтобы добавить * одно изменение, вызывающая сторона должна: * * 1. Вызовите sqlite3changegroup_change_begin(), чтобы указать type * изменения (INSERT, UPDATE  или DELETE), затрагиваемую таблицу и следует ли * помечать изменение как косвенное. * * 2. Вызовите sqlite3changegroup_change_int64() или одну из других четырех * function значений — _null(), _double(), _text() или _blob() — один или * несколько раз, чтобы указать значения old.* и new.* для * создаваемого изменения. * * 3. Вызовите sqlite3changegroup_change_finish(), чтобы либо завершить добавление * изменения в группу, либо вообще отменить изменение. * * Первый argument этой function должен быть pointer на существующий * object группы изменений, к которому будет добавлено изменение. Второй argument * должен быть SQLITE_INSERT, SQLITE_UPDATE  или SQLITE_DELETE. Третий — это * имя таблицы, на которую влияет изменение, а четвертый — boolean * flag, определяющий, должно ли изменение быть помечено как "indirect" (если * bIndirect ненулевое значение) или не косвенно (если bIndirect равно нулю). * * После успешного вызова этой function эту function нельзя * вызывать снова для того же object группы изменений до тех пор, пока * не будет вызвана sqlite3changegroup_change_finish(). Это ошибка * SQLITE_MISUSE. * * object группы изменений, переданный в качестве первого argument, должен быть уже * настроен с использованием данных схемы для указанной таблицы. Его можно настроить * либо вызовом sqlite3changegroup_schema() с базой данных, * содержащей таблицу, либо sqlite3changegroup_add() с набором изменений, содержащим * таблицу. Если object группы изменений не был настроен со схемой для * указанной таблицы при вызове этой function, возвращается SQLITE_ERROR. * * В случае успеха возвращается SQLITE_OK. В противном случае при возникновении ошибки возвращается error code * SQLite. В этом случае, если argument pzErr не является NULL, * тогда (*pzErr) может быть установлен так, чтобы указывать на buffer, содержащий сообщение об ошибке на английском языке в формате utf-8 * с нулевым завершением. Ответственность * за освобождение этого buffer с помощью sqlite3_free() лежит на вызывающем object.
@@ -471,6 +521,8 @@
   Источник: [sqlite3.c:242389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242389) · [sqlite3.h:13492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13492)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_ef390ffb8ee283be).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3changegroup_change_double`](../../docs/core_catalog/bindings/db.lm2#L25446)
 
@@ -488,6 +540,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_6901362ece7ab082).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3changegroup_change_finish`](../../docs/core_catalog/bindings/db.lm2#L25517)
 
   * CAPI3REF: завершить добавление по одному изменений в группу изменений. * * Эту function можно вызвать только после успешного вызова * sqlite3changegroup_change_begin(). В противном случае это ошибка SQLITE_MISUSE. * * Если parameter bDiscard ненулевой, то текущее изменение просто * отбрасывается. В этом случае эта function всегда завершается успешно и возвращает SQLITE_OK *. * * Если parameter bDiscard равен нулю, то предпринимается попытка добавить * текущее изменение в группу изменений. Предполагая, что группа изменений настроена на * создание набора изменений (а не набора исправлений), для этого необходимо, чтобы: * * * Если изменение представляет собой INSERT или DELETE, то значение должно быть указано * для всех столбцов новой.* или старой.* record соответственно. * * * Если изменение представляет собой record UPDATE, то значения должны быть указаны * для столбцов PRIMARY KEY  старой.* record, но не должны указываться * для столбцов PRIMARY KEY  новой.* record. * * * Если изменение представляет собой record UPDATE, то для каждого столбца, отличного от PRIMARY KEY * , в старой record.*, для которого было указано значение, * значение также должно быть указано для того же столбца в новой record.*. * Аналогично, для каждого столбца, отличного от PK, в старой record.*, для которого * значение не указано, значение не должно быть указано для того же * столбца в новой record.*. * * * Все значения, указанные для столбцов PRIMARY KEY , не должны быть NULL. * * В противном случае это ошибка. * * Если группа изменений уже содержит изменение для той же строки (идентифицированное * столбцами PRIMARY KEY ), то текущее изменение объединяется с * существующим изменением таким же образом, как для sqlite3changegroup_add(). * * Для набора исправлений применяются все вышеперечисленные правила, за исключением того, что не имеет значения * предоставлены ли значения для столбцов record old.*, отличных от PK, * для изменений UPDATE или DELETE. Это означает, что код, используемый для создания * набора изменений с использованием API sqlite3changegroup_change_xxx(), также может * использоваться для создания наборов исправлений. * * Если вызов успешен, возвращается SQLITE_OK. В противном случае, * если возникает ошибка, возвращается error code SQLite. Если возвращается ошибка и * parameter pzErr не равен NULL, то (*pzErr) можно установить так, чтобы он указывал на buffer, * содержащий сообщение об ошибке на английском языке, заканчивающееся нулем, в кодировке utf-8. * Ответственность за освобождение buffer сообщений об ошибках в конечном итоге * с помощью sqlite3_free() лежит на вызывающей стороне.
@@ -503,6 +557,8 @@
   Источник: [sqlite3.c:242595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242595) · [sqlite3.h:13626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13626)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_3eb5bfbaa0183d53).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3changegroup_change_int64`](../../docs/core_catalog/bindings/db.lm2#L25466)
 
@@ -520,6 +576,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_5e60b5306dcf627a).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3changegroup_change_null`](../../docs/core_catalog/bindings/db.lm2#L25385)
 
   * CAPI3REF: добавьте NULL в группу изменений * * Эта function аналогична sqlite3changegroup_change_int64(). За исключением того, что * оно настраивает разрабатываемое в настоящее время изменение со значением NULL * вместо битового integer 64.
@@ -535,6 +593,8 @@
   Источник: [sqlite3.c:242502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242502) · [sqlite3.h:13582](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13582)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_25d9f9da26106d93).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3changegroup_change_text`](../../docs/core_catalog/bindings/db.lm2#L25406)
 
@@ -552,6 +612,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_eb98eeb0137f011e).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3changegroup_config`](../../docs/core_catalog/bindings/db.lm2#L25482)
 
   * CAPI3REF: Настройте object группы изменений * * Настройте object группы изменений, передаваемый в качестве первого argument. * В настоящее время единственным допустимым значением второго parameter является * [SQLITE_CHANGEGROUP_CONFIG_PATCHSET].
@@ -567,6 +629,8 @@
   Источник: [sqlite3.c:241812](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L241812) · [sqlite3.h:13455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13455)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_4bb73412a4a2d046).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3changegroup_delete`](../../docs/core_catalog/bindings/db.lm2#L29063)
 
@@ -584,6 +648,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_437514c827c5037a).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3changegroup_new`](../../docs/core_catalog/bindings/db.lm2#L28758)
 
   * CAPI3REF: Создать новый object группы изменений * CONSTRUCTOR: sqlite3_changegroup * * object sqlite3_changegroup используется для объединения двух или более наборов изменений * (или наборов исправлений) в один набор изменений (или набор исправлений). Один object группы изменений* может объединять наборы изменений или наборы исправлений, но не оба сразу. Выходные данные * всегда имеют тот же format, что и входные. * * В случае успеха эта function возвращает SQLITE_OK и заполняет (*pp) pointer на новый object sqlite3_changegroup перед возвратом. Вызывающий * должен в конечном итоге освободить возвращенный object, вызвав * sqlite3changegroup_delete(). В случае возникновения ошибки возвращается error code SQLite * (т. е. SQLITE_NOMEM), а для *pp устанавливается значение NULL. * * Обычный шаблон использования object sqlite3_changegroup следующий: * * <ul> * <li> Он создается с помощью вызова sqlite3changegroup_new(). * * <li> Ноль или несколько наборов изменений (или наборов патчей) добавляются к object * путем вызова sqlite3changegroup_add(). * * <li> . Результат объединения всех входных наборов изменений получается * приложением посредством вызова sqlite3changegroup_output(). * * <li> The object удаляется с помощью вызова sqlite3changegroup_delete(). * </ul> * * Любое количество вызовов add() и output() может быть сделано между вызовами * new() и delete() и в любом порядке. * * Помимо обычных function sqlite3changegroup_add() и * sqlite3changegroup_output(), также доступны потоковые * версии sqlite3changegroup_add_strm() и sqlite3changegroup_output_strm().
@@ -599,6 +665,8 @@
   Источник: [sqlite3.c:241796](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L241796) · [sqlite3.h:12483](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12483)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_727374fec09cac73).
+
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3changegroup_output`](../../docs/core_catalog/bindings/db.lm2#L25535)
 
@@ -616,6 +684,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_ca3450039d05d6c3).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3changegroup_output_strm`](../../docs/core_catalog/bindings/db.lm2#L25600)
 
   * Потоковые версии changegroup_output().
@@ -631,6 +701,8 @@
   Источник: [sqlite3.c:241933](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L241933) · [sqlite3.h:13403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13403)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_a92f59441818cabf).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3changegroup_schema`](../../docs/core_catalog/bindings/db.lm2#L25570)
 
@@ -648,6 +720,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_b20764d7b0196c9b).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3rebaser_configure`](../../docs/core_catalog/bindings/db.lm2#L27177)
 
   * CAPI3REF: Настройте object перебазирования набора изменений. * EXPERIMENTAL * * Настройте object перебазирования набора изменений для перебазирования наборов изменений * в соответствии с разрешениями конфликтов, описанными buffer pRebase (размер nRebase * byte), который должен быть получен в результате предыдущего вызова * sqlite3changeset_apply_v2().
@@ -663,6 +737,8 @@
   Источник: [sqlite3.c:242300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242300) · [sqlite3.h:13181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13181)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_f2a3208cfcb6b88d).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3rebaser_create`](../../docs/core_catalog/bindings/db.lm2#L28771)
 
@@ -680,6 +756,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_b0291872bd99dc07).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3rebaser_delete`](../../docs/core_catalog/bindings/db.lm2#L29234)
 
   * CAPI3REF: Удалить object ребазера набора изменений. * EXPERIMENTAL * * Удалите object ребазера набора изменений и все связанные ресурсы. Для * каждого успешного вызова * sqlite3rebaser_create() должен быть один вызов этой function.
@@ -695,6 +773,8 @@
   Источник: [sqlite3.c:242357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242357) · [sqlite3.h:13215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13215)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_a2f6946f1d136e90).
+
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3rebaser_rebase`](../../docs/core_catalog/bindings/db.lm2#L27199)
 
@@ -712,6 +792,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_deb542c4af9d8b92).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3rebaser_rebase_strm`](../../docs/core_catalog/bindings/db.lm2#L27218)
 
   * Перебазируйте набор изменений в соответствии с текущей конфигурацией ребазера.
@@ -727,6 +809,8 @@
   Источник: [sqlite3.c:242336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242336) · [sqlite3.h:13407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13407)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_beeccb619a412569).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3session_attach`](../../docs/core_catalog/bindings/db.lm2#L27287)
 
@@ -744,6 +828,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_4626439567666dd2).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3session_config`](../../docs/core_catalog/bindings/db.lm2#L25108)
 
   * CAPI3REF: Настройка глобальных parameter * * Интерфейс sqlite3session_config() используется для внесения глобальных конфигурационных * изменений в модуль сеансов с целью настройки его под конкретные нужды * приложения. * * Интерфейс sqlite3session_config() не является потокобезопасным. Если он вызывается * в то время, как любой другой thread находится внутри любого другого method сеанса, * результаты не определены. Более того, если он вызывается после создания любых object, связанных с сеансами *, результаты также не определены. * * Первый argument function sqlite3session_config() должен быть одной из * констант SQLITE_SESSION_CONFIG_XXX, определенных ниже. * Интерпретация значения (void*), передаваемого в качестве второго parameter, и * эффект вызова этой function зависит от значения * первого parameter. * * <dl> * <dt>SQLITE_SESSION_CONFIG_STRMSIZE<dd> * По умолчанию интерфейсы потоковой передачи модуля сеансов пытаются вводить * и выводить данные порциями примерно 1 KiB. Этот операнд может использоваться * для установки и запроса значения этого parameter конфигурации. pointer *, передаваемый в качестве второго argument, должен указывать на значение type (int). * Если это значение больше, чем 0, оно используется в качестве нового размера фрагмента * потоковых данных как для ввода, так и для вывода. Перед возвратом значение (int), * на которое указывает pArg, устанавливается на конечное значение размера фрагмента интерфейса потоковой передачи *. * </dl> * * Эта function возвращает SQLITE_OK в случае успеха или error code SQLite * в противном случае.
@@ -759,6 +845,8 @@
   Источник: [sqlite3.c:242368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242368) · [sqlite3.h:13415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13415)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_ec6ed651229c9f77).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3session_create`](../../docs/core_catalog/bindings/db.lm2#L26231)
 
@@ -776,6 +864,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_7962fd7e9d2a92a1).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3session_delete`](../../docs/core_catalog/bindings/db.lm2#L29279)
 
   * CAPI3REF: удалить object сеанса * DESTRUCTOR: sqlite3_session * * Удалить object сеанса, ранее выделенный с помощью * [sqlite3session_create()]. После удаления object сеанса * результаты попытки использования pSession с любой другой function модуля сеанса * не определены. * * object сеанса должны быть удалены до закрытия handle базы данных, к которому они * прикреплены. Подробности см. в документации * [sqlite3session_create()].
@@ -791,6 +881,8 @@
   Источник: [sqlite3.c:237476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L237476) · [sqlite3.h:11654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11654)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_d2ffd7ed60140f23).
+
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3session_diff`](../../docs/core_catalog/bindings/db.lm2#L27307)
 
@@ -808,6 +900,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_8bca689cbb705c6e).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3session_enable`](../../docs/core_catalog/bindings/db.lm2#L27322)
 
   * CAPI3REF: включить или отключить object сеанса * METHOD: sqlite3_session * * Включить или отключить record изменений object сеанса. Если * включено, object сеанса записывает изменения, внесенные в базу данных. При * отключении - нет. Вновь созданный object сеанса включен. * Обратитесь к документации по [sqlite3session_changeset()] для получения более подробной * информации о том, как включение и отключение object сеанса влияет * на возможные наборы изменений. * * Передача нуля в эту function отключает сеанс. Передача значения * больше нуля включает это. Передача значения меньше нуля является * недействующей операцией и может использоваться для запроса текущего состояния сеанса. * * return value указывает окончательное состояние object сеанса: 0, если * сеанс отключен, или 1, если он включен.
@@ -823,6 +917,8 @@
   Источник: [sqlite3.c:238349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L238349) · [sqlite3.h:11715](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11715)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_8144953da61c8de2).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3session_indirect`](../../docs/core_catalog/bindings/db.lm2#L27337)
 
@@ -840,6 +936,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_d54dc8c78a1edcd3).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3session_isempty`](../../docs/core_catalog/bindings/db.lm2#L29247)
 
   * CAPI3REF: Проверьте, записаны ли в наборе изменений какие-либо изменения. * * Возвращает ненулевое значение, если никакие изменения в присоединенных таблицах не были записаны * object сеанса, переданным в качестве первого argument. В противном случае, если было записано одно или * несколько изменений, верните ноль. * * Даже если эта function возвращает ноль, возможно, что вызов * [sqlite3session_changeset()] для handle сеанса все равно может вернуть * набор изменений, не содержащий никаких изменений. Это может произойти, когда строка в * присоединенной таблице изменяется, а затем позднее * восстанавливаются исходные значения. Однако, если эта function возвращает ненулевое значение, то * гарантировано, что вызов sqlite3session_changeset() вернет * набор изменений, содержащий нулевые изменения.
@@ -855,6 +953,8 @@
   Источник: [sqlite3.c:238377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L238377) · [sqlite3.h:12076](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12076)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_cbcc6ec156c6ab6c).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3session_memory_used`](../../docs/core_catalog/bindings/db.lm2#L29267)
 
@@ -872,6 +972,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_bc6c53a119a941c5).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3session_object_config`](../../docs/core_catalog/bindings/db.lm2#L27354)
 
   * CAPI3REF: Настройка object сеанса * METHOD: sqlite3_session * * Этот method используется для настройки object сеанса * после его создания. В настоящее время единственными допустимыми значениями второго parameter являются * [SQLITE_SESSION_OBJCONFIG_SIZE] и [SQLITE_SESSION_OBJCONFIG_ROWID]. *
@@ -887,6 +989,8 @@
   Источник: [sqlite3.c:238401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L238401) · [sqlite3.h:11669](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11669)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_566fc9d9dd64a5f0).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3session_patchset`](../../docs/core_catalog/bindings/db.lm2#L27389)
 
@@ -904,6 +1008,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_ebcad9c7f9975360).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3session_patchset_strm`](../../docs/core_catalog/bindings/db.lm2#L27419)
 
   * Потоковая версия sqlite3session_patchset().
@@ -920,6 +1026,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_faa40046c9489353).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3session_table_filter`](../../docs/core_catalog/bindings/db.lm2#L27436)
 
   * CAPI3REF: Установите фильтр таблицы для object сеанса. * METHOD: sqlite3_session * * Второй argument (xFilter) — это "filter callback". Для изменений строк * в таблицах, которые не привязаны к object Session, вызывается фильтр *, чтобы определить, следует ли отслеживать изменения в строках таблицы или нет. * Если xFilter возвращает 0, изменения не отслеживаются. Обратите внимание, что после * присоединения таблицы xFilter больше не будет вызываться.
@@ -935,5 +1043,7 @@
   Источник: [sqlite3.h:11828](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11828) · [sqlite3.h:11838](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11838)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_93208dd99399029e).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 [Все группы операторов](../operators.ru.md) · [Базы данных SQL](db-sql.ru.md)

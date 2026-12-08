@@ -121,6 +121,8 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_e6aa6da07e327a33).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 <a id="purpose-comparison"></a>
 ## Сравнение и классификация чисел
 
@@ -149,6 +151,8 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ed9461aaa7f3b238).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_copysign](https://wiki.libsdl.org/SDL3/SDL_copysign) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\copysignf`](../../docs/core_catalog/bindings/math.lm2#L38158)
 
   Скопируйте знак одного значения с плавающей запятой в другое.
@@ -166,6 +170,8 @@ SqrtExampleClient:
   Источник: [SDL_stdinc.h:4833](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4833) · [SDL_stdinc.h:4857](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4857)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1034248652ff335d).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_copysignf](https://wiki.libsdl.org/SDL3/SDL_copysignf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`math\isinf`](../../docs/core_catalog/bindings/math.lm2#L37945)
 
@@ -185,6 +191,8 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_afb5d42bf1013bce).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_isinf](https://wiki.libsdl.org/SDL3/SDL_isinf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\isinff`](../../docs/core_catalog/bindings/math.lm2#L38127)
 
   Возвращает значение, равное бесконечности.
@@ -202,6 +210,8 @@ SqrtExampleClient:
   Источник: [SDL_stdinc.h:5209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5209) · [SDL_stdinc.h:5221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5221)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ac31f8a0580bfdb9).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_isinff](https://wiki.libsdl.org/SDL3/SDL_isinff) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`math\isnan`](../../docs/core_catalog/bindings/math.lm2#L37952)
 
@@ -221,6 +231,8 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_44585ec9065a82ba).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_isnan](https://wiki.libsdl.org/SDL3/SDL_isnan) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\isnanf`](../../docs/core_catalog/bindings/math.lm2#L38134)
 
   Возвращает значение, является ли значение NaN.
@@ -239,6 +251,8 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_436f4a655c5e9282).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_isnanf](https://wiki.libsdl.org/SDL3/SDL_isnanf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\isfinite`](../../docs/core_catalog/bindings/math.lm2#L487)
 
   **Форма вызова [`lmx_cephes_isfinite`](../../docs/core_catalog/bindings/math.lm2#L487):**
@@ -252,6 +266,8 @@ SqrtExampleClient:
   Источник: [lmx_cephes.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L91)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_df723c3806466f09).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\cephes\isnan`](../../docs/core_catalog/bindings/math.lm2#L492)
 
@@ -267,6 +283,8 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_fb1d2f31c3d08586).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\signbit`](../../docs/core_catalog/bindings/math.lm2#L497)
 
   **Форма вызова [`lmx_cephes_signbit`](../../docs/core_catalog/bindings/math.lm2#L497):**
@@ -280,6 +298,8 @@ SqrtExampleClient:
   Источник: [lmx_cephes.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L129)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_48b8519ef3f82eda).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 <a id="purpose-arithmetic"></a>
 ## Арифметика
@@ -309,6 +329,8 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5fb4d4a0b7cbe300).
 
+  **По теме:** [DevDocs: abs (связанная операция C)](https://devdocs.io/c/numeric/math/abs) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_abs](https://wiki.libsdl.org/SDL3/SDL_abs) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\fabs`](../../docs/core_catalog/bindings/math.lm2#L37878)
 
   Вычислите абсолютное значение `x`.
@@ -326,6 +348,8 @@ SqrtExampleClient:
   Источник: [SDL_stdinc.h:4979](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4979) · [SDL_stdinc.h:4998](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4998)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e6199f465e4bc162).
+
+  **По теме:** [DevDocs: fabs (связанная операция C)](https://devdocs.io/c/numeric/math/fabs) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_fabs](https://wiki.libsdl.org/SDL3/SDL_fabs) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`math\fabsf`](../../docs/core_catalog/bindings/math.lm2#L38060)
 
@@ -345,6 +369,8 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_db8f72160ab1d118).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_fabsf](https://wiki.libsdl.org/SDL3/SDL_fabsf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\fmod`](../../docs/core_catalog/bindings/math.lm2#L37984)
 
   Вернуть остаток с плавающей запятой от `x / y`.
@@ -362,6 +388,8 @@ SqrtExampleClient:
   Источник: [SDL_stdinc.h:5135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5135) · [SDL_stdinc.h:5163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5163)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_611bc1b2246ea11b).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_fmod](https://wiki.libsdl.org/SDL3/SDL_fmod) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`math\fmodf`](../../docs/core_catalog/bindings/math.lm2#L38166)
 
@@ -381,6 +409,8 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_967f83e3c689939f).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_fmodf](https://wiki.libsdl.org/SDL3/SDL_fmodf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\modf`](../../docs/core_catalog/bindings/math.lm2#L38228)
 
   Разделить `x` на целую и дробную части
@@ -398,6 +428,8 @@ SqrtExampleClient:
   Источник: [SDL_stdinc.h:5370](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5370) · [SDL_stdinc.h:5388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5388)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8e8bcaf8eb46d4bb).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_modf](https://wiki.libsdl.org/SDL3/SDL_modf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`math\modff`](../../docs/core_catalog/bindings/math.lm2#L38256)
 
@@ -417,6 +449,8 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_261d3eec35aceebd).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_modff](https://wiki.libsdl.org/SDL3/SDL_modff) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\cephes\fabs`](../../docs/core_catalog/bindings/math.lm2#L338)
 
   **Форма вызова [`lmx_cephes_fabs`](../../docs/core_catalog/bindings/math.lm2#L338):**
@@ -430,6 +464,8 @@ SqrtExampleClient:
   Источник: [lmx_cephes.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L69)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_2603c5b1ed9f2fc2).
+
+  **По теме:** [DevDocs: fabs (связанная операция C)](https://devdocs.io/c/numeric/math/fabs) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\incbet`](../../docs/core_catalog/bindings/math.lm2#L59)
 
@@ -445,6 +481,8 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_be93f7badc87f7dd).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\incbi`](../../docs/core_catalog/bindings/math.lm2#L72)
 
   **Форма вызова [`lmx_cephes_incbi`](../../docs/core_catalog/bindings/math.lm2#L72):**
@@ -458,6 +496,8 @@ SqrtExampleClient:
   Источник: [lmx_cephes.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L90)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_58112c544d8114ce).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\lmx_ea_abs`](../../docs/core_catalog/bindings/math.lm2#L1327)
 
@@ -481,6 +521,8 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_611d815c6d5a9e84).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
+
 - [`math\lmx_ea_div`](../../docs/core_catalog/bindings/math.lm2#L1318)
 
   **Форма вызова [`lmx_ea_div`](../../docs/core_catalog/bindings/math.lm2#L1318):**
@@ -494,6 +536,8 @@ SqrtExampleClient:
   Источник: [lmx_ea_libc.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L68)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_7a9c6b5ec7388ce2).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 - [`math\lmx_ea_fabs`](../../docs/core_catalog/bindings/math.lm2#L1286)
 
@@ -509,6 +553,8 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_81358cc9833f4734).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
+
 - [`math\lmx_ea_fabsf`](../../docs/core_catalog/bindings/math.lm2#L1296)
 
   **Форма вызова [`lmx_ea_fabsf`](../../docs/core_catalog/bindings/math.lm2#L1296):**
@@ -522,6 +568,8 @@ SqrtExampleClient:
   Источник: [lmx_ea_libc.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L80)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_deabe52783243778).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 - [`math\lmx_ea_imaxabs`](../../docs/core_catalog/bindings/math.lm2#L1353)
 
@@ -537,6 +585,8 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_d2948e57fe591eb2).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
+
 - [`math\lmx_ea_imaxdiv`](../../docs/core_catalog/bindings/math.lm2#L1344)
 
   **Форма вызова [`lmx_ea_imaxdiv`](../../docs/core_catalog/bindings/math.lm2#L1344):**
@@ -550,6 +600,8 @@ SqrtExampleClient:
   Источник: [lmx_ea_libc.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L71)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_23d06dff8a7bf394).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 - [`math\lmx_ea_labs`](../../docs/core_catalog/bindings/math.lm2#L1374)
 
@@ -565,6 +617,8 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_b72175bf5ca4bcf3).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
+
 - [`math\lmx_ea_ldiv`](../../docs/core_catalog/bindings/math.lm2#L1365)
 
   **Форма вызова [`lmx_ea_ldiv`](../../docs/core_catalog/bindings/math.lm2#L1365):**
@@ -578,6 +632,8 @@ SqrtExampleClient:
   Источник: [lmx_ea_libc.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L69)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_5988ffbe970a835a).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 - [`math\lmx_ea_llabs`](../../docs/core_catalog/bindings/math.lm2#L1404)
 
@@ -593,6 +649,8 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_50165eb495cd789e).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
+
 - [`math\lmx_ea_lldiv`](../../docs/core_catalog/bindings/math.lm2#L1395)
 
   **Форма вызова [`lmx_ea_lldiv`](../../docs/core_catalog/bindings/math.lm2#L1395):**
@@ -606,6 +664,8 @@ SqrtExampleClient:
   Источник: [lmx_ea_libc.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L70)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_8d958d9728488890).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 <a id="example-capi_611d815c6d5a9e84"></a>
 ### Пример: `math\lmx_ea_abs`
@@ -656,6 +716,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_26e10e247ede6e87).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_HasExactlyOneBitSet32](https://wiki.libsdl.org/SDL3/SDL_HasExactlyOneBitSet32) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\MostSignificantBitIndex32`](../../docs/core_catalog/bindings/math.lm2#L37813)
 
   Получите index старшего (установленного) bit в битовом номере 32.
@@ -674,6 +736,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_df7ad6531c06b3bc).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_MostSignificantBitIndex32](https://wiki.libsdl.org/SDL3/SDL_MostSignificantBitIndex32) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\lmx_ea_fls`](../../docs/core_catalog/bindings/math.lm2#L1332)
 
   **Форма вызова [`lmx_ea_fls`](../../docs/core_catalog/bindings/math.lm2#L1332):**
@@ -687,6 +751,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [lmx_ea_libc.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L77)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_f11f474f4e7dff2e).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 - [`math\lmx_ea_flsl`](../../docs/core_catalog/bindings/math.lm2#L1383)
 
@@ -702,6 +768,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_2d108501493de904).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
+
 - [`math\lmx_ea_flsll`](../../docs/core_catalog/bindings/math.lm2#L1413)
 
   **Форма вызова [`lmx_ea_flsll`](../../docs/core_catalog/bindings/math.lm2#L1413):**
@@ -715,6 +783,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [lmx_ea_libc.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L79)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_e92da7a5a91c5453).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
 <a id="purpose-rounding"></a>
 ## Округление и точность
@@ -744,6 +814,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_917272fa6c63ad0c).
 
+  **По теме:** [DevDocs: ceil (связанная операция C)](https://devdocs.io/c/numeric/math/ceil) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_ceil](https://wiki.libsdl.org/SDL3/SDL_ceil) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\ceilf`](../../docs/core_catalog/bindings/math.lm2#L38039)
 
   Вычислите потолок `x`.
@@ -761,6 +833,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [SDL_stdinc.h:4779](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4779) · [SDL_stdinc.h:4805](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4805)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_faf8650655693c2e).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_ceilf](https://wiki.libsdl.org/SDL3/SDL_ceilf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`math\floor`](../../docs/core_catalog/bindings/math.lm2#L37885)
 
@@ -780,6 +854,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b9f89a07fda81d6d).
 
+  **По теме:** [DevDocs: floor (связанная операция C)](https://devdocs.io/c/numeric/math/floor) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_floor](https://wiki.libsdl.org/SDL3/SDL_floor) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\floorf`](../../docs/core_catalog/bindings/math.lm2#L38067)
 
   Вычислите пол `x`.
@@ -797,6 +873,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [SDL_stdinc.h:5049](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5049) · [SDL_stdinc.h:5075](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5075)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5b112b4894c72a85).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_floorf](https://wiki.libsdl.org/SDL3/SDL_floorf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`math\lround`](../../docs/core_catalog/bindings/math.lm2#L37963)
 
@@ -816,6 +894,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_29c63771af579090).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_lround](https://wiki.libsdl.org/SDL3/SDL_lround) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\lroundf`](../../docs/core_catalog/bindings/math.lm2#L38145)
 
   Округлите `x` до ближайшего integer, которое можно представить в виде длинного числа.
@@ -833,6 +913,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [SDL_stdinc.h:5561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5561) · [SDL_stdinc.h:5588](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5588)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6dbbb5349e84ecf1).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_lroundf](https://wiki.libsdl.org/SDL3/SDL_lroundf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`math\round`](../../docs/core_catalog/bindings/math.lm2#L37906)
 
@@ -852,6 +934,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b0647afa0df71da8).
 
+  **По теме:** [DevDocs: round (связанная операция C)](https://devdocs.io/c/numeric/math/round) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_round](https://wiki.libsdl.org/SDL3/SDL_round) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\roundf`](../../docs/core_catalog/bindings/math.lm2#L38088)
 
   Округлите `x` до ближайшего integer.
@@ -869,6 +953,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [SDL_stdinc.h:5503](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5503) · [SDL_stdinc.h:5530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5530)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d8fcd70bc14a5757).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_roundf](https://wiki.libsdl.org/SDL3/SDL_roundf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`math\scalbn`](../../docs/core_catalog/bindings/math.lm2#L38214)
 
@@ -888,6 +974,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_93f288959ec9b25e).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_scalbn](https://wiki.libsdl.org/SDL3/SDL_scalbn) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\scalbnf`](../../docs/core_catalog/bindings/math.lm2#L38242)
 
   Масштабируйте `x` на целую степень двойки.
@@ -905,6 +993,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [SDL_stdinc.h:5615](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5615) · [SDL_stdinc.h:5638](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5638)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2d49cf4bb74b9998).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_scalbnf](https://wiki.libsdl.org/SDL3/SDL_scalbnf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`math\trunc`](../../docs/core_catalog/bindings/math.lm2#L37934)
 
@@ -924,6 +1014,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_eddaa15f2df2010e).
 
+  **По теме:** [DevDocs: trunc (связанная операция C)](https://devdocs.io/c/numeric/math/trunc) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_trunc](https://wiki.libsdl.org/SDL3/SDL_trunc) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\truncf`](../../docs/core_catalog/bindings/math.lm2#L38116)
 
   Усеките `x` до integer.
@@ -942,6 +1034,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e3da1f4c6885b59d).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_truncf](https://wiki.libsdl.org/SDL3/SDL_truncf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\cephes\ceil`](../../docs/core_catalog/bindings/math.lm2#L278)
 
   **Форма вызова [`lmx_cephes_ceil`](../../docs/core_catalog/bindings/math.lm2#L278):**
@@ -955,6 +1049,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [lmx_cephes.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L38)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_33f193c05b17ea37).
+
+  **По теме:** [DevDocs: ceil (связанная операция C)](https://devdocs.io/c/numeric/math/ceil) · [Википедия: Округление](https://ru.wikipedia.org/wiki/%D0%9E%D0%BA%D1%80%D1%83%D0%B3%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\cephes\floor`](../../docs/core_catalog/bindings/math.lm2#L343)
 
@@ -970,6 +1066,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_4865d2fab3cdfd57).
 
+  **По теме:** [DevDocs: floor (связанная операция C)](https://devdocs.io/c/numeric/math/floor) · [Википедия: Округление](https://ru.wikipedia.org/wiki/%D0%9E%D0%BA%D1%80%D1%83%D0%B3%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\frexp`](../../docs/core_catalog/bindings/math.lm2#L705)
 
   **Форма вызова [`lmx_cephes_frexp`](../../docs/core_catalog/bindings/math.lm2#L705):**
@@ -983,6 +1081,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [lmx_cephes.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L74)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_0fe0ddce9b8a55e6).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Показательная функция](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\ldexp`](../../docs/core_catalog/bindings/math.lm2#L630)
 
@@ -998,6 +1098,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_5a478906bb005183).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Показательная функция](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\cephes\round`](../../docs/core_catalog/bindings/math.lm2#L433)
 
   **Форма вызова [`lmx_cephes_round`](../../docs/core_catalog/bindings/math.lm2#L433):**
@@ -1011,6 +1113,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [lmx_cephes.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L128)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_3290dcc3350c1ec6).
+
+  **По теме:** [DevDocs: round (связанная операция C)](https://devdocs.io/c/numeric/math/round) · [Википедия: Округление](https://ru.wikipedia.org/wiki/%D0%9E%D0%BA%D1%80%D1%83%D0%B3%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 <a id="purpose-trigonometry"></a>
 ## Тригонометрические функции
@@ -1039,6 +1143,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ee6b6391b1d342b7).
 
+  **По теме:** [DevDocs: acos (связанная операция C)](https://devdocs.io/c/numeric/math/acos) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_acos](https://wiki.libsdl.org/SDL3/SDL_acos) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\acosf`](../../docs/core_catalog/bindings/math.lm2#L38018)
 
   Вычислите арккосинус `x`.
@@ -1056,6 +1162,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [SDL_stdinc.h:4525](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4525) · [SDL_stdinc.h:4553](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4553)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_17363e900b48ad1f).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_acosf](https://wiki.libsdl.org/SDL3/SDL_acosf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`math\asin`](../../docs/core_catalog/bindings/math.lm2#L37843)
 
@@ -1075,6 +1183,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ff02207003697789).
 
+  **По теме:** [DevDocs: asin (связанная операция C)](https://devdocs.io/c/numeric/math/asin) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_asin](https://wiki.libsdl.org/SDL3/SDL_asin) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\asinf`](../../docs/core_catalog/bindings/math.lm2#L38025)
 
   Вычислите арксинус `x`.
@@ -1092,6 +1202,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [SDL_stdinc.h:4585](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4585) · [SDL_stdinc.h:4613](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4613)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e628fb9435d7ed95).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_asinf](https://wiki.libsdl.org/SDL3/SDL_asinf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`math\atan`](../../docs/core_catalog/bindings/math.lm2#L37850)
 
@@ -1111,6 +1223,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8373998da5266bba).
 
+  **По теме:** [DevDocs: atan (связанная операция C)](https://devdocs.io/c/numeric/math/atan) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_atan](https://wiki.libsdl.org/SDL3/SDL_atan) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\atan2`](../../docs/core_catalog/bindings/math.lm2#L38006)
 
   Вычислите арктангенс `y / x`, используя знаки x и y для корректировки квадранта результата.
@@ -1128,6 +1242,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [SDL_stdinc.h:4679](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4679) · [SDL_stdinc.h:4713](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4713)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7c1b6e066586510d).
+
+  **По теме:** [DevDocs: atan2 (связанная операция C)](https://devdocs.io/c/numeric/math/atan2) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_atan2](https://wiki.libsdl.org/SDL3/SDL_atan2) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`math\atan2f`](../../docs/core_catalog/bindings/math.lm2#L38188)
 
@@ -1147,6 +1263,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9df00d4294977000).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_atan2f](https://wiki.libsdl.org/SDL3/SDL_atan2f) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\atanf`](../../docs/core_catalog/bindings/math.lm2#L38032)
 
   Вычислить арктангенс `x`.
@@ -1164,6 +1282,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [SDL_stdinc.h:4647](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4647) · [SDL_stdinc.h:4677](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4677)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0d7cca72ee289d82).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_atanf](https://wiki.libsdl.org/SDL3/SDL_atanf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`math\cos`](../../docs/core_catalog/bindings/math.lm2#L37864)
 
@@ -1183,6 +1303,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_05ceb9666eb3abe4).
 
+  **По теме:** [DevDocs: cos (связанная операция C)](https://devdocs.io/c/numeric/math/cos) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_cos](https://wiki.libsdl.org/SDL3/SDL_cos) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\cosf`](../../docs/core_catalog/bindings/math.lm2#L38046)
 
   Вычислите косинус `x`.
@@ -1200,6 +1322,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [SDL_stdinc.h:4887](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4887) · [SDL_stdinc.h:4913](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4913)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8fe87ea73a1263b8).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_cosf](https://wiki.libsdl.org/SDL3/SDL_cosf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`math\sin`](../../docs/core_catalog/bindings/math.lm2#L37913)
 
@@ -1219,6 +1343,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b173df46fb211d1f).
 
+  **По теме:** [DevDocs: sin (связанная операция C)](https://devdocs.io/c/numeric/math/sin) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_sin](https://wiki.libsdl.org/SDL3/SDL_sin) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\sinf`](../../docs/core_catalog/bindings/math.lm2#L38095)
 
   Вычислите синус `x`.
@@ -1236,6 +1362,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [SDL_stdinc.h:5668](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5668) · [SDL_stdinc.h:5694](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5694)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d7b4214873e771f1).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_sinf](https://wiki.libsdl.org/SDL3/SDL_sinf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`math\tan`](../../docs/core_catalog/bindings/math.lm2#L37927)
 
@@ -1255,6 +1383,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_256735740e1c4b47).
 
+  **По теме:** [DevDocs: tan (связанная операция C)](https://devdocs.io/c/numeric/math/tan) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_tan](https://wiki.libsdl.org/SDL3/SDL_tan) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\tanf`](../../docs/core_catalog/bindings/math.lm2#L38109)
 
   Вычислите тангенс `x`.
@@ -1273,6 +1403,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6c20da37238de5b1).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_tanf](https://wiki.libsdl.org/SDL3/SDL_tanf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\cephes\acos`](../../docs/core_catalog/bindings/math.lm2#L248)
 
   **Форма вызова [`lmx_cephes_acos`](../../docs/core_catalog/bindings/math.lm2#L248):**
@@ -1286,6 +1418,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [lmx_cephes.h:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L12)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_d0f76abc823ccaa5).
+
+  **По теме:** [DevDocs: acos (связанная операция C)](https://devdocs.io/c/numeric/math/acos) · [Википедия: Обратные тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D1%8B%D0%B5_%D1%82%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\acosh`](../../docs/core_catalog/bindings/math.lm2#L253)
 
@@ -1301,6 +1435,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_35a9f3429093c77c).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обратные тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D1%8B%D0%B5_%D1%82%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\cephes\asin`](../../docs/core_catalog/bindings/math.lm2#L258)
 
   **Форма вызова [`lmx_cephes_asin`](../../docs/core_catalog/bindings/math.lm2#L258):**
@@ -1314,6 +1450,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [lmx_cephes.h:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L15)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_23f162730a07fe23).
+
+  **По теме:** [DevDocs: asin (связанная операция C)](https://devdocs.io/c/numeric/math/asin) · [Википедия: Обратные тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D1%8B%D0%B5_%D1%82%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\asinh`](../../docs/core_catalog/bindings/math.lm2#L506)
 
@@ -1329,6 +1467,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_4145cc15c4127cb7).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обратные тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D1%8B%D0%B5_%D1%82%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\cephes\atan`](../../docs/core_catalog/bindings/math.lm2#L263)
 
   **Форма вызова [`lmx_cephes_atan`](../../docs/core_catalog/bindings/math.lm2#L263):**
@@ -1342,6 +1482,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [lmx_cephes.h:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L17)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_a40fe436376db8ab).
+
+  **По теме:** [DevDocs: atan (связанная операция C)](https://devdocs.io/c/numeric/math/atan) · [Википедия: Обратные тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D1%8B%D0%B5_%D1%82%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\cephes\atan2`](../../docs/core_catalog/bindings/math.lm2#L552)
 
@@ -1357,6 +1499,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_24adec162d878b0d).
 
+  **По теме:** [DevDocs: atan2 (связанная операция C)](https://devdocs.io/c/numeric/math/atan2) · [Википедия: Обратные тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D1%8B%D0%B5_%D1%82%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\atanh`](../../docs/core_catalog/bindings/math.lm2#L268)
 
   **Форма вызова [`lmx_cephes_atanh`](../../docs/core_catalog/bindings/math.lm2#L268):**
@@ -1370,6 +1514,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [lmx_cephes.h:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L19)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_978f960de1e59f21).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обратные тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D1%8B%D0%B5_%D1%82%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\cephes\cos`](../../docs/core_catalog/bindings/math.lm2#L283)
 
@@ -1385,6 +1531,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_103ea02e017b27e8).
 
+  **По теме:** [DevDocs: cos (связанная операция C)](https://devdocs.io/c/numeric/math/cos) · [Википедия: Тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\cosdg`](../../docs/core_catalog/bindings/math.lm2#L288)
 
   **Форма вызова [`lmx_cephes_cosdg`](../../docs/core_catalog/bindings/math.lm2#L288):**
@@ -1398,6 +1546,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [lmx_cephes.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L49)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_3b1a44b875dcf302).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\cosh`](../../docs/core_catalog/bindings/math.lm2#L293)
 
@@ -1413,6 +1563,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_762e6f1f1531a4a1).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Гиперболические функции](https://ru.wikipedia.org/wiki/%D0%93%D0%B8%D0%BF%D0%B5%D1%80%D0%B1%D0%BE%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\cosm1`](../../docs/core_catalog/bindings/math.lm2#L298)
 
   **Форма вызова [`lmx_cephes_cosm1`](../../docs/core_catalog/bindings/math.lm2#L298):**
@@ -1426,6 +1578,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [lmx_cephes.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L51)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_800edf20ab65f556).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\cot`](../../docs/core_catalog/bindings/math.lm2#L303)
 
@@ -1441,6 +1595,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_20613088699937fa).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\cotdg`](../../docs/core_catalog/bindings/math.lm2#L308)
 
   **Форма вызова [`lmx_cephes_cotdg`](../../docs/core_catalog/bindings/math.lm2#L308):**
@@ -1454,6 +1610,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [lmx_cephes.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L53)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_ac1e6f999e920703).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\hypot`](../../docs/core_catalog/bindings/math.lm2#L517)
 
@@ -1469,6 +1627,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_20a89ab2d387434d).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\radian`](../../docs/core_catalog/bindings/math.lm2#L196)
 
   **Форма вызова [`lmx_cephes_radian`](../../docs/core_catalog/bindings/math.lm2#L196):**
@@ -1482,6 +1642,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [lmx_cephes.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_b34f901217b6203d).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\cephes\sin`](../../docs/core_catalog/bindings/math.lm2#L438)
 
@@ -1497,6 +1659,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_094c01a96c8b3ba0).
 
+  **По теме:** [DevDocs: sin (связанная операция C)](https://devdocs.io/c/numeric/math/sin) · [Википедия: Тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\sindg`](../../docs/core_catalog/bindings/math.lm2#L443)
 
   **Форма вызова [`lmx_cephes_sindg`](../../docs/core_catalog/bindings/math.lm2#L443):**
@@ -1510,6 +1674,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [lmx_cephes.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L131)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_e5fb67267e74e3fb).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\sinh`](../../docs/core_catalog/bindings/math.lm2#L448)
 
@@ -1525,6 +1691,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_e158425d03ad201f).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Гиперболические функции](https://ru.wikipedia.org/wiki/%D0%93%D0%B8%D0%BF%D0%B5%D1%80%D0%B1%D0%BE%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\cephes\tan`](../../docs/core_catalog/bindings/math.lm2#L458)
 
   **Форма вызова [`lmx_cephes_tan`](../../docs/core_catalog/bindings/math.lm2#L458):**
@@ -1538,6 +1706,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [lmx_cephes.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L139)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_3ae68267f3453f3f).
+
+  **По теме:** [DevDocs: tan (связанная операция C)](https://devdocs.io/c/numeric/math/tan) · [Википедия: Тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\tandg`](../../docs/core_catalog/bindings/math.lm2#L463)
 
@@ -1553,6 +1723,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_7997c922227d0171).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\tanh`](../../docs/core_catalog/bindings/math.lm2#L468)
 
   **Форма вызова [`lmx_cephes_tanh`](../../docs/core_catalog/bindings/math.lm2#L468):**
@@ -1566,6 +1738,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [lmx_cephes.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L141)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_3f7b99dcac384602).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Гиперболические функции](https://ru.wikipedia.org/wiki/%D0%93%D0%B8%D0%BF%D0%B5%D1%80%D0%B1%D0%BE%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 <a id="purpose-transcendental"></a>
 ## Степени, корни и специальные функции
@@ -1596,6 +1770,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1a35528d0998d0fe).
 
+  **По теме:** [DevDocs: exp (связанная операция C)](https://devdocs.io/c/numeric/math/exp) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_exp](https://wiki.libsdl.org/SDL3/SDL_exp) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\expf`](../../docs/core_catalog/bindings/math.lm2#L38053)
 
   Вычислите экспоненту `x`.
@@ -1613,6 +1789,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [SDL_stdinc.h:4947](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4947) · [SDL_stdinc.h:4977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4977)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_662b52111ee7bb69).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_expf](https://wiki.libsdl.org/SDL3/SDL_expf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`math\log`](../../docs/core_catalog/bindings/math.lm2#L37892)
 
@@ -1632,6 +1810,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_825ccdf3542c4810).
 
+  **По теме:** [DevDocs: log (связанная операция C)](https://devdocs.io/c/numeric/math/log) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_log](https://wiki.libsdl.org/SDL3/SDL_log) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\log10`](../../docs/core_catalog/bindings/math.lm2#L37899)
 
   Вычислите логарифм по основанию 10 от `x`.
@@ -1649,6 +1829,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [SDL_stdinc.h:5310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5310) · [SDL_stdinc.h:5338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5338)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_eb6c2e16ee969c36).
+
+  **По теме:** [DevDocs: log10 (связанная операция C)](https://devdocs.io/c/numeric/math/log10) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_log10](https://wiki.libsdl.org/SDL3/SDL_log10) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`math\log10f`](../../docs/core_catalog/bindings/math.lm2#L38074)
 
@@ -1668,6 +1850,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_517d3d24100297d0).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_log10f](https://wiki.libsdl.org/SDL3/SDL_log10f) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\logf`](../../docs/core_catalog/bindings/math.lm2#L38081)
 
   Вычислите натуральный логарифм `x`.
@@ -1685,6 +1869,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [SDL_stdinc.h:5281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5281) · [SDL_stdinc.h:5308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5308)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_80a7b2204e2fa6c8).
+
+  **По теме:** [DevDocs: Форматированный вывод C: по теме](https://devdocs.io/c/io/fprintf) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_logf](https://wiki.libsdl.org/SDL3/SDL_logf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`math\pow`](../../docs/core_catalog/bindings/math.lm2#L37992)
 
@@ -1704,6 +1890,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5c9cb8ccd0e102ae).
 
+  **По теме:** [DevDocs: pow (связанная операция C)](https://devdocs.io/c/numeric/math/pow) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_pow](https://wiki.libsdl.org/SDL3/SDL_pow) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\powf`](../../docs/core_catalog/bindings/math.lm2#L38174)
 
   Возведите `x` в степень `y`.
@@ -1721,6 +1909,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [SDL_stdinc.h:5442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5442) · [SDL_stdinc.h:5472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5472)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_cb339d9740740de7).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_powf](https://wiki.libsdl.org/SDL3/SDL_powf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`math\size_add_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L38272)
 
@@ -1740,6 +1930,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8e49291e35864a44).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_size_add_check_overflow](https://wiki.libsdl.org/SDL3/SDL_size_add_check_overflow) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\size_add_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L38281)
 
   Это необходимо обернуть строкой, а не прямым #define, как и вызов __builtin_mul_overflow() выше.
@@ -1755,6 +1947,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [SDL_stdinc.h:6145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L6145) · [SDL_stdinc.h:6147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L6147)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_dcd709730f631ad8).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`math\size_mul_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L38290)
 
@@ -1774,6 +1968,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9b3c71e9704cbe86).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_size_mul_check_overflow](https://wiki.libsdl.org/SDL3/SDL_size_mul_check_overflow) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\size_mul_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L38299)
 
   Это необходимо обернуть строкой, а не прямым #define, поскольку __builtin_mul_overflow() является универсальным по type, но мы хотим быть последовательными в интерпретации a и b как size_t.
@@ -1789,6 +1985,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [SDL_stdinc.h:6106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L6106) · [SDL_stdinc.h:6109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L6109)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0cdbe3944ea49f52).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`math\sqrt`](../../docs/core_catalog/bindings/math.lm2#L37920)
 
@@ -1816,6 +2014,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7cd9ed001749fd0e).
 
+  **По теме:** [DevDocs: sqrt (связанная операция C)](https://devdocs.io/c/numeric/math/sqrt) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_sqrt](https://wiki.libsdl.org/SDL3/SDL_sqrt) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\sqrtf`](../../docs/core_catalog/bindings/math.lm2#L38102)
 
   Вычислить квадратный корень из `x`.
@@ -1834,6 +2034,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_187058960e793da9).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_sqrtf](https://wiki.libsdl.org/SDL3/SDL_sqrtf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`math\airy`](../../docs/core_catalog/bindings/math.lm2#L693)
 
   **Форма вызова [`lmx_cephes_airy`](../../docs/core_catalog/bindings/math.lm2#L693):**
@@ -1847,6 +2049,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [lmx_cephes.h:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L14)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_4471672649e43562).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\beta`](../../docs/core_catalog/bindings/math.lm2#L83)
 
@@ -1862,6 +2066,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_3d4cb6851988156f).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\cbrt`](../../docs/core_catalog/bindings/math.lm2#L273)
 
   **Форма вызова [`lmx_cephes_cbrt`](../../docs/core_catalog/bindings/math.lm2#L273):**
@@ -1875,6 +2081,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [lmx_cephes.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L33)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_86d2aa733a3ead84).
+
+  **По теме:** [DevDocs: cbrt (связанная операция C)](https://devdocs.io/c/numeric/math/cbrt) · [Википедия: Корень (математика)](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D0%B5%D0%BD%D1%8C_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\erf`](../../docs/core_catalog/bindings/math.lm2#L313)
 
@@ -1898,6 +2106,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_24f08cafb8396540).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\erfc`](../../docs/core_catalog/bindings/math.lm2#L30)
 
   **Форма вызова [`lmx_cephes_erfc`](../../docs/core_catalog/bindings/math.lm2#L30):**
@@ -1911,6 +2121,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [lmx_cephes.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L63)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_2244a9b566f386bc).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\cephes\exp`](../../docs/core_catalog/bindings/math.lm2#L318)
 
@@ -1926,6 +2138,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_3a27dd670e4aa6a9).
 
+  **По теме:** [DevDocs: exp (связанная операция C)](https://devdocs.io/c/numeric/math/exp) · [Википедия: Показательная функция](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\exp10`](../../docs/core_catalog/bindings/math.lm2#L323)
 
   **Форма вызова [`lmx_cephes_exp10`](../../docs/core_catalog/bindings/math.lm2#L323):**
@@ -1939,6 +2153,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [lmx_cephes.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L65)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_97202826a3bde671).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\exp2`](../../docs/core_catalog/bindings/math.lm2#L328)
 
@@ -1954,6 +2170,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_c88e9af4ff5e26f6).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Показательная функция](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\expm1`](../../docs/core_catalog/bindings/math.lm2#L333)
 
   **Форма вызова [`lmx_cephes_expm1`](../../docs/core_catalog/bindings/math.lm2#L333):**
@@ -1967,6 +2185,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [lmx_cephes.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L67)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_967acf6696dc27a8).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Показательная функция](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\expx2`](../../docs/core_catalog/bindings/math.lm2#L641)
 
@@ -1982,6 +2202,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_0bbde0c5eb7d50c6).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\gamma`](../../docs/core_catalog/bindings/math.lm2#L348)
 
   **Форма вызова [`lmx_cephes_gamma`](../../docs/core_catalog/bindings/math.lm2#L348):**
@@ -1995,6 +2217,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [lmx_cephes.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L75)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_6bf54a6c5d8fab87).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\hyp2f0`](../../docs/core_catalog/bindings/math.lm2#L607)
 
@@ -2010,6 +2234,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_c15fae9fbbe95bd2).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\hyp2f1`](../../docs/core_catalog/bindings/math.lm2#L104)
 
   **Форма вызова [`lmx_cephes_hyp2f1`](../../docs/core_catalog/bindings/math.lm2#L104):**
@@ -2023,6 +2249,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [lmx_cephes.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L79)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_50287f84c7eb321c).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\hyperg`](../../docs/core_catalog/bindings/math.lm2#L138)
 
@@ -2038,6 +2266,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_2ab82dd99bb7d232).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\i0`](../../docs/core_catalog/bindings/math.lm2#L353)
 
   **Форма вызова [`lmx_cephes_i0`](../../docs/core_catalog/bindings/math.lm2#L353):**
@@ -2051,6 +2281,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [lmx_cephes.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L82)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_7b69cf027ab912fc).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\i0e`](../../docs/core_catalog/bindings/math.lm2#L358)
 
@@ -2066,6 +2298,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_59ef14d2fa826279).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\i1`](../../docs/core_catalog/bindings/math.lm2#L363)
 
   **Форма вызова [`lmx_cephes_i1`](../../docs/core_catalog/bindings/math.lm2#L363):**
@@ -2079,6 +2313,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [lmx_cephes.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L84)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_b394033154b56874).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\i1e`](../../docs/core_catalog/bindings/math.lm2#L368)
 
@@ -2094,6 +2330,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_f40f329e00ddff66).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\igam`](../../docs/core_catalog/bindings/math.lm2#L149)
 
   **Форма вызова [`lmx_cephes_igam`](../../docs/core_catalog/bindings/math.lm2#L149):**
@@ -2107,6 +2345,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [lmx_cephes.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L86)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_ed9f71827176b4eb).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\igamc`](../../docs/core_catalog/bindings/math.lm2#L155)
 
@@ -2122,6 +2362,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_ff5664c65ac90418).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\igami`](../../docs/core_catalog/bindings/math.lm2#L46)
 
   **Форма вызова [`lmx_cephes_igami`](../../docs/core_catalog/bindings/math.lm2#L46):**
@@ -2135,6 +2377,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [lmx_cephes.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L88)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_30214e8682b4a6d1).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\iv`](../../docs/core_catalog/bindings/math.lm2#L227)
 
@@ -2150,6 +2394,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_4c2d3f6dc47dd96f).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\j0`](../../docs/core_catalog/bindings/math.lm2#L373)
 
   **Форма вызова [`lmx_cephes_j0`](../../docs/core_catalog/bindings/math.lm2#L373):**
@@ -2163,6 +2409,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [lmx_cephes.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L94)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_616cc384f435c862).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\j1`](../../docs/core_catalog/bindings/math.lm2#L378)
 
@@ -2178,6 +2426,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_fde57f70be327a65).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\jn`](../../docs/core_catalog/bindings/math.lm2#L800)
 
   **Форма вызова [`lmx_cephes_jn`](../../docs/core_catalog/bindings/math.lm2#L800):**
@@ -2191,6 +2441,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [lmx_cephes.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L96)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_017328047092df67).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\jv`](../../docs/core_catalog/bindings/math.lm2#L207)
 
@@ -2206,6 +2458,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_fbe34eb57b8fec77).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\k0`](../../docs/core_catalog/bindings/math.lm2#L383)
 
   **Форма вызова [`lmx_cephes_k0`](../../docs/core_catalog/bindings/math.lm2#L383):**
@@ -2219,6 +2473,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [lmx_cephes.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L98)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_8a8f219dc59e0f23).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\k0e`](../../docs/core_catalog/bindings/math.lm2#L388)
 
@@ -2234,6 +2490,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_7783b2f99901ada6).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\k1`](../../docs/core_catalog/bindings/math.lm2#L393)
 
   **Форма вызова [`lmx_cephes_k1`](../../docs/core_catalog/bindings/math.lm2#L393):**
@@ -2247,6 +2505,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [lmx_cephes.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L100)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_082329147ff27dab).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\k1e`](../../docs/core_catalog/bindings/math.lm2#L398)
 
@@ -2262,6 +2522,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_fe3606bfbf803200).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\kn`](../../docs/core_catalog/bindings/math.lm2#L778)
 
   **Форма вызова [`lmx_cephes_kn`](../../docs/core_catalog/bindings/math.lm2#L778):**
@@ -2275,6 +2537,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [lmx_cephes.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L102)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_1f8627eb51453e62).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\lbeta`](../../docs/core_catalog/bindings/math.lm2#L89)
 
@@ -2290,6 +2554,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_c9fb036b4deff8fa).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\lgam`](../../docs/core_catalog/bindings/math.lm2#L403)
 
   **Форма вызова [`lmx_cephes_lgam`](../../docs/core_catalog/bindings/math.lm2#L403):**
@@ -2303,6 +2569,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [lmx_cephes.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L107)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_80a79e8e9c782b07).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\cephes\log`](../../docs/core_catalog/bindings/math.lm2#L408)
 
@@ -2318,6 +2586,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_b3a357fa97b30a34).
 
+  **По теме:** [DevDocs: log (связанная операция C)](https://devdocs.io/c/numeric/math/log) · [Википедия: Показательная функция](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\cephes\log10`](../../docs/core_catalog/bindings/math.lm2#L413)
 
   **Форма вызова [`lmx_cephes_log10`](../../docs/core_catalog/bindings/math.lm2#L413):**
@@ -2331,6 +2601,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [lmx_cephes.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L109)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_edf5bff2e4c2e8d0).
+
+  **По теме:** [DevDocs: log10 (связанная операция C)](https://devdocs.io/c/numeric/math/log10) · [Википедия: Показательная функция](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\log1p`](../../docs/core_catalog/bindings/math.lm2#L418)
 
@@ -2346,6 +2618,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_ac06760dd65e0edb).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\log2`](../../docs/core_catalog/bindings/math.lm2#L423)
 
   **Форма вызова [`lmx_cephes_log2`](../../docs/core_catalog/bindings/math.lm2#L423):**
@@ -2359,6 +2633,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [lmx_cephes.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L111)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_8e816e1b7f7cfe00).
+
+  **По теме:** [DevDocs: log2 (связанная операция C)](https://devdocs.io/c/numeric/math/log2) · [Википедия: Показательная функция](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\onef2`](../../docs/core_catalog/bindings/math.lm2#L580)
 
@@ -2374,6 +2650,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_3887f01ee3306290).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\cephes\pow`](../../docs/core_catalog/bindings/math.lm2#L523)
 
   **Форма вызова [`lmx_cephes_pow`](../../docs/core_catalog/bindings/math.lm2#L523):**
@@ -2387,6 +2665,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [lmx_cephes.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L124)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_e6847b79377ea5d9).
+
+  **По теме:** [DevDocs: pow (связанная операция C)](https://devdocs.io/c/numeric/math/pow) · [Википедия: Возведение в степень](https://ru.wikipedia.org/wiki/%D0%92%D0%BE%D0%B7%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5_%D0%B2_%D1%81%D1%82%D0%B5%D0%BF%D0%B5%D0%BD%D1%8C) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\powi`](../../docs/core_catalog/bindings/math.lm2#L619)
 
@@ -2402,6 +2682,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_3e15da4c096424a9).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Возведение в степень](https://ru.wikipedia.org/wiki/%D0%92%D0%BE%D0%B7%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5_%D0%B2_%D1%81%D1%82%D0%B5%D0%BF%D0%B5%D0%BD%D1%8C) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\psi`](../../docs/core_catalog/bindings/math.lm2#L428)
 
   **Форма вызова [`lmx_cephes_psi`](../../docs/core_catalog/bindings/math.lm2#L428):**
@@ -2415,6 +2697,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [lmx_cephes.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L126)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_9c1524978f2145f9).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\cephes\sqrt`](../../docs/core_catalog/bindings/math.lm2#L453)
 
@@ -2430,6 +2714,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_ea061486af6a4996).
 
+  **По теме:** [DevDocs: sqrt (связанная операция C)](https://devdocs.io/c/numeric/math/sqrt) · [Википедия: Корень (математика)](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D0%B5%D0%BD%D1%8C_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\threef0`](../../docs/core_catalog/bindings/math.lm2#L589)
 
   **Форма вызова [`lmx_cephes_threef0`](../../docs/core_catalog/bindings/math.lm2#L589):**
@@ -2443,6 +2729,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [lmx_cephes.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L142)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_b682b2a0c3c3a97c).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\y0`](../../docs/core_catalog/bindings/math.lm2#L473)
 
@@ -2458,6 +2746,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_85e7ada6e657044e).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\y1`](../../docs/core_catalog/bindings/math.lm2#L478)
 
   **Форма вызова [`lmx_cephes_y1`](../../docs/core_catalog/bindings/math.lm2#L478):**
@@ -2471,6 +2761,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [lmx_cephes.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L144)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_978dd0d6fe5fa5f7).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\yn`](../../docs/core_catalog/bindings/math.lm2#L806)
 
@@ -2486,6 +2778,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_a8eb03180ce9191b).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\yv`](../../docs/core_catalog/bindings/math.lm2#L239)
 
   **Форма вызова [`lmx_cephes_yv`](../../docs/core_catalog/bindings/math.lm2#L239):**
@@ -2499,6 +2793,8 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
   Источник: [lmx_cephes.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L146)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_8c7bbe4f67ddc74f).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 <a id="example-capi_7cd9ed001749fd0e"></a>
 ### Пример: `math\sqrt`
@@ -2580,6 +2876,8 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_c97bb84f7b8a882e).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\cacos`](../../docs/core_catalog/bindings/math.lm2#L1000)
 
   **Форма вызова [`lmx_cephes_cacos`](../../docs/core_catalog/bindings/math.lm2#L1000):**
@@ -2593,6 +2891,8 @@ C99Help_base_cephes\Examples\usage\run()
   Источник: [lmx_cephes.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L26)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_4b1dc55e36f737b4).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обратные тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D1%8B%D0%B5_%D1%82%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\cacosh`](../../docs/core_catalog/bindings/math.lm2#L1006)
 
@@ -2608,6 +2908,8 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_039f19eaace562ba).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обратные тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D1%8B%D0%B5_%D1%82%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\cadd`](../../docs/core_catalog/bindings/math.lm2#L948)
 
   **Форма вызова [`lmx_cephes_cadd`](../../docs/core_catalog/bindings/math.lm2#L948):**
@@ -2621,6 +2923,8 @@ C99Help_base_cephes\Examples\usage\run()
   Источник: [lmx_cephes.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L28)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_1891ff982e551417).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\casin`](../../docs/core_catalog/bindings/math.lm2#L1012)
 
@@ -2636,6 +2940,8 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_a4023a9b571e4acf).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обратные тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D1%8B%D0%B5_%D1%82%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\casinh`](../../docs/core_catalog/bindings/math.lm2#L1018)
 
   **Форма вызова [`lmx_cephes_casinh`](../../docs/core_catalog/bindings/math.lm2#L1018):**
@@ -2649,6 +2955,8 @@ C99Help_base_cephes\Examples\usage\run()
   Источник: [lmx_cephes.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L30)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_8db993ade65f90c8).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обратные тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D1%8B%D0%B5_%D1%82%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\catan`](../../docs/core_catalog/bindings/math.lm2#L1024)
 
@@ -2664,6 +2972,8 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_780145de0f7f77a2).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обратные тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D1%8B%D0%B5_%D1%82%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\catanh`](../../docs/core_catalog/bindings/math.lm2#L1030)
 
   **Форма вызова [`lmx_cephes_catanh`](../../docs/core_catalog/bindings/math.lm2#L1030):**
@@ -2677,6 +2987,8 @@ C99Help_base_cephes\Examples\usage\run()
   Источник: [lmx_cephes.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L32)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_9d6ff6c332ef7299).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обратные тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D1%8B%D0%B5_%D1%82%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\ccos`](../../docs/core_catalog/bindings/math.lm2#L1036)
 
@@ -2692,6 +3004,8 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_9f23fa66d705619d).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\ccosh`](../../docs/core_catalog/bindings/math.lm2#L1042)
 
   **Форма вызова [`lmx_cephes_ccosh`](../../docs/core_catalog/bindings/math.lm2#L1042):**
@@ -2705,6 +3019,8 @@ C99Help_base_cephes\Examples\usage\run()
   Источник: [lmx_cephes.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L35)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_f4edcf6aa4e1abbb).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Гиперболические функции](https://ru.wikipedia.org/wiki/%D0%93%D0%B8%D0%BF%D0%B5%D1%80%D0%B1%D0%BE%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\ccot`](../../docs/core_catalog/bindings/math.lm2#L1048)
 
@@ -2720,6 +3036,8 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_21d837b2e725e75e).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\cdiv`](../../docs/core_catalog/bindings/math.lm2#L955)
 
   **Форма вызова [`lmx_cephes_cdiv`](../../docs/core_catalog/bindings/math.lm2#L955):**
@@ -2733,6 +3051,8 @@ C99Help_base_cephes\Examples\usage\run()
   Источник: [lmx_cephes.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L37)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_849cbfc54ee1a1ad).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\cexp`](../../docs/core_catalog/bindings/math.lm2#L1054)
 
@@ -2748,6 +3068,8 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_64ce623adcbb719c).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Показательная функция](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\clog`](../../docs/core_catalog/bindings/math.lm2#L1060)
 
   **Форма вызова [`lmx_cephes_clog`](../../docs/core_catalog/bindings/math.lm2#L1060):**
@@ -2761,6 +3083,8 @@ C99Help_base_cephes\Examples\usage\run()
   Источник: [lmx_cephes.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L44)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_1bd2a7b9cb6cd14d).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Показательная функция](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\cmov`](../../docs/core_catalog/bindings/math.lm2#L917)
 
@@ -2776,6 +3100,8 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_b0d7f99d1ecf9620).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\cmul`](../../docs/core_catalog/bindings/math.lm2#L962)
 
   **Форма вызова [`lmx_cephes_cmul`](../../docs/core_catalog/bindings/math.lm2#L962):**
@@ -2789,6 +3115,8 @@ C99Help_base_cephes\Examples\usage\run()
   Источник: [lmx_cephes.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L46)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_4a7215282768c204).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\cneg`](../../docs/core_catalog/bindings/math.lm2#L936)
 
@@ -2804,6 +3132,8 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_38193f032414c977).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\cpow`](../../docs/core_catalog/bindings/math.lm2#L981)
 
   **Форма вызова [`lmx_cephes_cpow`](../../docs/core_catalog/bindings/math.lm2#L981):**
@@ -2817,6 +3147,8 @@ C99Help_base_cephes\Examples\usage\run()
   Источник: [lmx_cephes.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L54)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_2cdb10261f5d1854).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Возведение в степень](https://ru.wikipedia.org/wiki/%D0%92%D0%BE%D0%B7%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5_%D0%B2_%D1%81%D1%82%D0%B5%D0%BF%D0%B5%D0%BD%D1%8C) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\csin`](../../docs/core_catalog/bindings/math.lm2#L1066)
 
@@ -2832,6 +3164,8 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_27e9f2e9c2935760).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\csinh`](../../docs/core_catalog/bindings/math.lm2#L1072)
 
   **Форма вызова [`lmx_cephes_csinh`](../../docs/core_catalog/bindings/math.lm2#L1072):**
@@ -2845,6 +3179,8 @@ C99Help_base_cephes\Examples\usage\run()
   Источник: [lmx_cephes.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L56)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_87b33880182eb270).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Гиперболические функции](https://ru.wikipedia.org/wiki/%D0%93%D0%B8%D0%BF%D0%B5%D1%80%D0%B1%D0%BE%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\csqrt`](../../docs/core_catalog/bindings/math.lm2#L1078)
 
@@ -2860,6 +3196,8 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_fa5883bd46bf232c).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Корень (математика)](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D0%B5%D0%BD%D1%8C_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\csub`](../../docs/core_catalog/bindings/math.lm2#L969)
 
   **Форма вызова [`lmx_cephes_csub`](../../docs/core_catalog/bindings/math.lm2#L969):**
@@ -2873,6 +3211,8 @@ C99Help_base_cephes\Examples\usage\run()
   Источник: [lmx_cephes.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L58)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_476aee6ffab92ca6).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\ctan`](../../docs/core_catalog/bindings/math.lm2#L1084)
 
@@ -2888,6 +3228,8 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_a0e696bf7526bb41).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\ctanh`](../../docs/core_catalog/bindings/math.lm2#L1090)
 
   **Форма вызова [`lmx_cephes_ctanh`](../../docs/core_catalog/bindings/math.lm2#L1090):**
@@ -2901,6 +3243,8 @@ C99Help_base_cephes\Examples\usage\run()
   Источник: [lmx_cephes.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L60)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_d851703cf6a9eb23).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Гиперболические функции](https://ru.wikipedia.org/wiki/%D0%93%D0%B8%D0%BF%D0%B5%D1%80%D0%B1%D0%BE%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 <a id="purpose-polynomials"></a>
 ## Вычисление полиномов
@@ -2927,6 +3271,8 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_66074631b0733a60).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\p1evl`](../../docs/core_catalog/bindings/math.lm2#L668)
 
   **Форма вызова [`lmx_cephes_p1evl`](../../docs/core_catalog/bindings/math.lm2#L668):**
@@ -2941,6 +3287,8 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_a055bd6490b30c33).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\polevl`](../../docs/core_catalog/bindings/math.lm2#L675)
 
   **Форма вызова [`lmx_cephes_polevl`](../../docs/core_catalog/bindings/math.lm2#L675):**
@@ -2954,6 +3302,8 @@ C99Help_base_cephes\Examples\usage\run()
   Источник: [lmx_cephes.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L123)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_36c7d9582c3b9667).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 <a id="purpose-random"></a>
 ## Случайные числа и распределения
@@ -2978,6 +3328,8 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_944098d887a1b712).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\bdtrc`](../../docs/core_catalog/bindings/math.lm2#L860)
 
   **Форма вызова [`lmx_cephes_bdtrc`](../../docs/core_catalog/bindings/math.lm2#L860):**
@@ -2991,6 +3343,8 @@ C99Help_base_cephes\Examples\usage\run()
   Источник: [lmx_cephes.h:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L21)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_cade60fb8ada0294).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\bdtri`](../../docs/core_catalog/bindings/math.lm2#L894)
 
@@ -3006,6 +3360,8 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_b89a6ce7ab3a785c).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\btdtr`](../../docs/core_catalog/bindings/math.lm2#L117)
 
   **Форма вызова [`lmx_cephes_btdtr`](../../docs/core_catalog/bindings/math.lm2#L117):**
@@ -3019,6 +3375,8 @@ C99Help_base_cephes\Examples\usage\run()
   Источник: [lmx_cephes.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L24)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_97ca91320d4524d0).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\chdtr`](../../docs/core_catalog/bindings/math.lm2#L166)
 
@@ -3034,6 +3392,8 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_4b624741c193ecc4).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\chdtrc`](../../docs/core_catalog/bindings/math.lm2#L172)
 
   **Форма вызова [`lmx_cephes_chdtrc`](../../docs/core_catalog/bindings/math.lm2#L172):**
@@ -3047,6 +3407,8 @@ C99Help_base_cephes\Examples\usage\run()
   Источник: [lmx_cephes.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L42)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_7bd4717bd33137aa).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\chdtri`](../../docs/core_catalog/bindings/math.lm2#L183)
 
@@ -3062,6 +3424,8 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_604d86165337f9ca).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\drand`](../../docs/core_catalog/bindings/math.lm2#L927)
 
   **Форма вызова [`lmx_cephes_drand`](../../docs/core_catalog/bindings/math.lm2#L927):**
@@ -3075,6 +3439,8 @@ C99Help_base_cephes\Examples\usage\run()
   Источник: [lmx_cephes.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L61)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_abc34594e0e81356).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\fdtr`](../../docs/core_catalog/bindings/math.lm2#L820)
 
@@ -3090,6 +3456,8 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_c453e31f54c0feda).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\fdtrc`](../../docs/core_catalog/bindings/math.lm2#L827)
 
   **Форма вызова [`lmx_cephes_fdtrc`](../../docs/core_catalog/bindings/math.lm2#L827):**
@@ -3103,6 +3471,8 @@ C99Help_base_cephes\Examples\usage\run()
   Источник: [lmx_cephes.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L71)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_996fbef5919c8956).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\fdtri`](../../docs/core_catalog/bindings/math.lm2#L840)
 
@@ -3118,6 +3488,8 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_dcae7805832092b5).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\gdtr`](../../docs/core_catalog/bindings/math.lm2#L124)
 
   **Форма вызова [`lmx_cephes_gdtr`](../../docs/core_catalog/bindings/math.lm2#L124):**
@@ -3131,6 +3503,8 @@ C99Help_base_cephes\Examples\usage\run()
   Источник: [lmx_cephes.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L76)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_41ebe945bc9f9968).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\gdtrc`](../../docs/core_catalog/bindings/math.lm2#L131)
 
@@ -3146,6 +3520,8 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_566a23eb87d7595d).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\kolmogi`](../../docs/core_catalog/bindings/math.lm2#L216)
 
   **Форма вызова [`lmx_cephes_kolmogi`](../../docs/core_catalog/bindings/math.lm2#L216):**
@@ -3159,6 +3535,8 @@ C99Help_base_cephes\Examples\usage\run()
   Источник: [lmx_cephes.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L103)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_8d0c572c6f8a0a5f).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\kolmogorov`](../../docs/core_catalog/bindings/math.lm2#L532)
 
@@ -3174,6 +3552,8 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_352d21b2df962a7b).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\nbdtr`](../../docs/core_catalog/bindings/math.lm2#L867)
 
   **Форма вызова [`lmx_cephes_nbdtr`](../../docs/core_catalog/bindings/math.lm2#L867):**
@@ -3187,6 +3567,8 @@ C99Help_base_cephes\Examples\usage\run()
   Источник: [lmx_cephes.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L113)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_ea507ad91d925964).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\nbdtrc`](../../docs/core_catalog/bindings/math.lm2#L874)
 
@@ -3202,6 +3584,8 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_7807d590b7e6205e).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\nbdtri`](../../docs/core_catalog/bindings/math.lm2#L881)
 
   **Форма вызова [`lmx_cephes_nbdtri`](../../docs/core_catalog/bindings/math.lm2#L881):**
@@ -3215,6 +3599,8 @@ C99Help_base_cephes\Examples\usage\run()
   Источник: [lmx_cephes.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L115)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_b073c73baa3ee385).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\ndtr`](../../docs/core_catalog/bindings/math.lm2#L35)
 
@@ -3230,6 +3616,8 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_b6c2d7ef91645c69).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\ndtri`](../../docs/core_catalog/bindings/math.lm2#L541)
 
   **Форма вызова [`lmx_cephes_ndtri`](../../docs/core_catalog/bindings/math.lm2#L541):**
@@ -3243,6 +3631,8 @@ C99Help_base_cephes\Examples\usage\run()
   Источник: [lmx_cephes.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L117)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_f95e398fdfa64a9a).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\pdtr`](../../docs/core_catalog/bindings/math.lm2#L717)
 
@@ -3258,6 +3648,8 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_16fdb4ea79d2f459).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\pdtrc`](../../docs/core_catalog/bindings/math.lm2#L723)
 
   **Форма вызова [`lmx_cephes_pdtrc`](../../docs/core_catalog/bindings/math.lm2#L723):**
@@ -3271,6 +3663,8 @@ C99Help_base_cephes\Examples\usage\run()
   Источник: [lmx_cephes.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L121)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_091c70c14424b659).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\pdtri`](../../docs/core_catalog/bindings/math.lm2#L756)
 
@@ -3286,6 +3680,8 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_a5ad1332305dd793).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\smirnov`](../../docs/core_catalog/bindings/math.lm2#L767)
 
   **Форма вызова [`lmx_cephes_smirnov`](../../docs/core_catalog/bindings/math.lm2#L767):**
@@ -3299,6 +3695,8 @@ C99Help_base_cephes\Examples\usage\run()
   Источник: [lmx_cephes.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L133)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_a81ee6f87fe5c0a3).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 - [`math\smirnovi`](../../docs/core_catalog/bindings/math.lm2#L789)
 
@@ -3314,6 +3712,8 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_63f7fc0bed4fb38b).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\stdtr`](../../docs/core_catalog/bindings/math.lm2#L745)
 
   **Форма вызова [`lmx_cephes_stdtr`](../../docs/core_catalog/bindings/math.lm2#L745):**
@@ -3328,6 +3728,8 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_bf6f05ddc57f5e64).
 
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+
 - [`math\stdtri`](../../docs/core_catalog/bindings/math.lm2#L734)
 
   **Форма вызова [`lmx_cephes_stdtri`](../../docs/core_catalog/bindings/math.lm2#L734):**
@@ -3341,6 +3743,8 @@ C99Help_base_cephes\Examples\usage\run()
   Источник: [lmx_cephes.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L137)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_e26c6f443f5d18d0).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 <a id="purpose-noise"></a>
 ## Процедурный шум
@@ -3366,6 +3770,8 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_f1c35c9c4e3f33b4).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Шум Перлина](https://ru.wikipedia.org/wiki/%D0%A8%D1%83%D0%BC_%D0%9F%D0%B5%D1%80%D0%BB%D0%B8%D0%BD%D0%B0) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
+
 - [`math\stb_perlin_noise3`](../../docs/core_catalog/bindings/math.lm2#L40162)
 
   **Форма вызова [`stb_perlin_noise3`](../../docs/core_catalog/bindings/math.lm2#L40162):**
@@ -3379,6 +3785,8 @@ C99Help_base_cephes\Examples\usage\run()
   Источник: [stb_perlin.h:111](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_perlin.h#L111)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_43db81fc6c524cbf).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Шум Перлина](https://ru.wikipedia.org/wiki/%D0%A8%D1%83%D0%BC_%D0%9F%D0%B5%D1%80%D0%BB%D0%B8%D0%BD%D0%B0) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
 - [`math\stb_perlin_noise3_derivatives`](../../docs/core_catalog/bindings/math.lm2#L40212)
 
@@ -3394,6 +3802,8 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_31e77bc04acc5963).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Шум Перлина](https://ru.wikipedia.org/wiki/%D0%A8%D1%83%D0%BC_%D0%9F%D0%B5%D1%80%D0%BB%D0%B8%D0%BD%D0%B0) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
+
 - [`math\stb_perlin_noise3_seed`](../../docs/core_catalog/bindings/math.lm2#L40184)
 
   **Форма вызова [`stb_perlin_noise3_seed`](../../docs/core_catalog/bindings/math.lm2#L40184):**
@@ -3407,6 +3817,8 @@ C99Help_base_cephes\Examples\usage\run()
   Источник: [stb_perlin.h:117](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_perlin.h#L117)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_1ce1760ce1111811).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Шум Перлина](https://ru.wikipedia.org/wiki/%D0%A8%D1%83%D0%BC_%D0%9F%D0%B5%D1%80%D0%BB%D0%B8%D0%BD%D0%B0) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
 - [`math\stb_perlin_noise3_wrap_nonpow2`](../../docs/core_catalog/bindings/math.lm2#L40234)
 
@@ -3422,6 +3834,8 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_83d6ee6775c718ed).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Шум Перлина](https://ru.wikipedia.org/wiki/%D0%A8%D1%83%D0%BC_%D0%9F%D0%B5%D1%80%D0%BB%D0%B8%D0%BD%D0%B0) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
+
 - [`math\stb_perlin_ridge_noise3`](../../docs/core_catalog/bindings/math.lm2#L40112)
 
   **Форма вызова [`stb_perlin_ridge_noise3`](../../docs/core_catalog/bindings/math.lm2#L40112):**
@@ -3436,6 +3850,8 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_6193233e15f55521).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Шум Перлина](https://ru.wikipedia.org/wiki/%D0%A8%D1%83%D0%BC_%D0%9F%D0%B5%D1%80%D0%BB%D0%B8%D0%BD%D0%B0) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
+
 - [`math\stb_perlin_turbulence_noise3`](../../docs/core_catalog/bindings/math.lm2#L40142)
 
   **Форма вызова [`stb_perlin_turbulence_noise3`](../../docs/core_catalog/bindings/math.lm2#L40142):**
@@ -3449,6 +3865,8 @@ C99Help_base_cephes\Examples\usage\run()
   Источник: [stb_perlin.h:122](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_perlin.h#L122)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_8740dbae905613df).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Шум Перлина](https://ru.wikipedia.org/wiki/%D0%A8%D1%83%D0%BC_%D0%9F%D0%B5%D1%80%D0%BB%D0%B8%D0%BD%D0%B0) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
 <a id="purpose-context"></a>
 ## Контексты, память и диагностика
@@ -3468,6 +3886,8 @@ C99Help_base_cephes\Examples\usage\run()
   Источник: [lmx_cephes.h:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L112)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_2a187df77e099022).
+
+  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
 
 <a id="base-operators"></a>
 ## Базовые математические операторы

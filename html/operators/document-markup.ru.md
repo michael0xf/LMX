@@ -48,6 +48,8 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_c0746902cd2ae0dd).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 - [`document\markup\XML_Parse`](../../docs/core_catalog/bindings/document.lm2#L67589)
 
   **Форма вызова [`XML_Parse`](../../docs/core_catalog/bindings/document.lm2#L67589):**
@@ -61,6 +63,8 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   Источник: [expat.h:786](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L786)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_05824a9ffe42e3ee).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 - [`document\markup\XML_Parse64`](../../docs/core_catalog/bindings/document.lm2#L67605)
 
@@ -76,6 +80,8 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_5e8706ef1c7c4a01).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 - [`document\markup\XML_ParseBuffer`](../../docs/core_catalog/bindings/document.lm2#L67767)
 
   **Форма вызова [`XML_ParseBuffer`](../../docs/core_catalog/bindings/document.lm2#L67767):**
@@ -89,6 +95,8 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   Источник: [expat.h:800](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L800)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_0b4f821583baddb2).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 - [`document\markup\XML_ParseBuffer64`](../../docs/core_catalog/bindings/document.lm2#L67908)
 
@@ -124,6 +132,8 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_49d7a904d935c5d9).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 - [`document\markup\XML_ParserCreate`](../../docs/core_catalog/bindings/document.lm2#L67987)
 
   **Фрагмент исходного примера:**
@@ -158,6 +168,8 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_4ee9f74c4d42665e).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 - [`document\markup\XML_ParserCreateNS`](../../docs/core_catalog/bindings/document.lm2#L67938)
 
   **Форма вызова [`XML_ParserCreateNS`](../../docs/core_catalog/bindings/document.lm2#L67938):**
@@ -172,6 +184,8 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_86661bd30cfac284).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 - [`document\markup\XML_ParserCreate_MM`](../../docs/core_catalog/bindings/document.lm2#L67952)
 
   **Форма вызова [`XML_ParserCreate_MM`](../../docs/core_catalog/bindings/document.lm2#L67952):**
@@ -185,6 +199,8 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   Источник: [expat.h:299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L299)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_62bc54b9f78c93c4).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 - [`document\markup\XML_ParserFree`](../../docs/core_catalog/bindings/document.lm2#L67032)
 
@@ -220,6 +236,8 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_f0c0f3421de2450d).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 - [`document\markup\XML_ParserReset`](../../docs/core_catalog/bindings/document.lm2#L67843)
 
   **Форма вызова [`XML_ParserReset`](../../docs/core_catalog/bindings/document.lm2#L67843):**
@@ -233,6 +251,8 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   Источник: [expat.h:313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L313)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_4d8855cb3ef63ed4).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 - [`document\markup\XML_ResumeParser`](../../docs/core_catalog/bindings/document.lm2#L66968)
 
@@ -248,6 +268,8 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_fb0a37ff6a66a134).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 - [`document\markup\XML_SetReparseDeferralEnabled`](../../docs/core_catalog/bindings/document.lm2#L67260)
 
   **Форма вызова [`XML_SetReparseDeferralEnabled`](../../docs/core_catalog/bindings/document.lm2#L67260):**
@@ -262,6 +284,8 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_8bf773e1af9d9c4d).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 - [`document\markup\XML_SetUnparsedEntityDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67562)
 
   **Форма вызова [`XML_SetUnparsedEntityDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67562):**
@@ -275,6 +299,8 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   Источник: [expat.h:637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L637)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_5ea75af69220e706).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 - [`document\markup\XML_StopParser`](../../docs/core_catalog/bindings/document.lm2#L67271)
 
@@ -310,6 +336,8 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_0295af201fc02376).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 - [`document\markup\XML_UseParserAsHandlerArg`](../../docs/core_catalog/bindings/document.lm2#L67037)
 
   **Форма вызова [`XML_UseParserAsHandlerArg`](../../docs/core_catalog/bindings/document.lm2#L67037):**
@@ -323,6 +351,8 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   Источник: [expat.h:725](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L725)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_e8720628062353ae).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 - [`document\markup\ezxml_parse_fd`](../../docs/core_catalog/bindings/document.lm2#L68219)
 
@@ -340,6 +370,8 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_e05c0ef009c8dde9).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Исходники автора: ezxml](https://sourceforge.net/projects/ezxml/files/)
+
 - [`document\markup\ezxml_parse_file`](../../docs/core_catalog/bindings/document.lm2#L68147)
 
   оболочка для ezxml_parse_fd(), которая принимает имя файла
@@ -355,6 +387,8 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   Источник: [ezxml.c:655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L655) · [ezxml.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L67)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_465a455d60beba97).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Исходники автора: ezxml](https://sourceforge.net/projects/ezxml/files/)
 
 - [`document\markup\ezxml_parse_fp`](../../docs/core_catalog/bindings/document.lm2#L68369)
 
@@ -372,6 +406,8 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_1db9d26b8a0fa878).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Исходники автора: ezxml](https://sourceforge.net/projects/ezxml/files/)
+
 - [`document\markup\ezxml_parse_str`](../../docs/core_catalog/bindings/document.lm2#L68357)
 
   Учитывая string данных XML и ее длину, анализирует ее и создает structure ezxml. Для повышения эффективности изменяет данные, добавляя нулевые терминаторы и декодируя последовательности амперсандов. Если вы этого не хотите, скопируйте данные и передайте копию. Возвращает NULL в случае ошибки.
@@ -388,6 +424,8 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_fda3a8e750816438).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Исходники автора: ezxml](https://sourceforge.net/projects/ezxml/files/)
+
 - [`document\markup\gumbo_parse`](../../docs/core_catalog/bindings/document.lm2#L68510)
 
   Анализирует buffer текста UTF8 в дерево разбора GumboNode. buffer должен существовать по крайней мере столько же, сколько дерево синтаксического анализа, поскольку некоторые field (например, original_text) указывают непосредственно на исходный buffer.
@@ -403,6 +441,8 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   Источник: [gumbo.h:648](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L648) · [gumbo.h:655](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L655)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#method-capi_c9ebbb232ddc24bc).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Репозиторий: gumbo: gumbo_parse](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L655)
 
 - [`document\markup\gumbo_parse_with_options`](../../docs/core_catalog/bindings/document.lm2#L68562)
 
@@ -439,6 +479,8 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#method-capi_53d532c4109be566).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Репозиторий: gumbo: gumbo_parse_with_options](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L661)
+
 - [`document\markup\md_parse`](../../docs/core_catalog/bindings/document.lm2#L68738)
 
   Проанализируйте документ Markdown, хранящийся в string 'text' размера 'size'. Синтаксический анализатор предоставляет callback, которые необходимо вызывать во время анализа, чтобы вызывающая сторона могла отобразить документ на экране или преобразовать Markdown в другой format.
@@ -455,6 +497,8 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_md4c.ru.md#method-capi_30bf1b1fd3228f1f).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Markdown](https://ru.wikipedia.org/wiki/Markdown) · [Репозиторий: md4c: md_parse](https://github.com/mity/md4c/blob/7fc1815a5eeba2af7d6120a76202bf59f3b6e6e4/src/md4c.h#L488)
+
 - [`document\markup\yxml_parse`](../../docs/core_catalog/bindings/document.lm2#L68770)
 
   **Форма вызова [`yxml_parse`](../../docs/core_catalog/bindings/document.lm2#L68770):**
@@ -468,6 +512,8 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   Источник: [yxml.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.h#L134)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_yxml.ru.md#method-capi_97192bcdb93d77e2).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Репозиторий: yxml](https://g.blicky.net/yxml.git/)
 
 <a id="example-capi_30bf1b1fd3228f1f"></a>
 ### Шаблон вызова: `document\markup\md_parse`
@@ -540,6 +586,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_11b025eec4a97283).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 - [`document\markup\XML_SetAttlistDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67248)
 
   **Форма вызова [`XML_SetAttlistDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67248):**
@@ -553,6 +601,8 @@ Examples:
   Источник: [expat.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L234)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_e8787e17092ed803).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 - [`document\markup\ezxml_add_child`](../../docs/core_catalog/bindings/document.lm2#L68300)
 
@@ -570,6 +620,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_5e5993d402406093).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Исходники автора: ezxml](https://sourceforge.net/projects/ezxml/files/)
+
 - [`document\markup\ezxml_child`](../../docs/core_catalog/bindings/document.lm2#L68244)
 
   возвращает первый дочерний тег (на один уровень глубже) с заданным именем или NULL, если не найден
@@ -585,6 +637,8 @@ Examples:
   Источник: [ezxml.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L75) · [ezxml.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L77)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_992928b90745f64e).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Исходники автора: ezxml](https://sourceforge.net/projects/ezxml/files/)
 
 <a id="purpose-rendering"></a>
 ## Обработчики, текст и позиции
@@ -613,6 +667,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_5e236de9a4cbdf48).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 - [`document\markup\XML_SetAllocTrackerActivationThreshold`](../../docs/core_catalog/bindings/document.lm2#L67920)
 
   **Форма вызова [`XML_SetAllocTrackerActivationThreshold`](../../docs/core_catalog/bindings/document.lm2#L67920):**
@@ -626,6 +682,8 @@ Examples:
   Источник: [expat.h:1145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1145)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_a767b61602670e98).
+
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 - [`document\markup\XML_SetAllocTrackerMaximumAmplification`](../../docs/core_catalog/bindings/document.lm2#L67725)
 
@@ -641,6 +699,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_2592bf059f378030).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 - [`document\markup\XML_SetBase`](../../docs/core_catalog/bindings/document.lm2#L67832)
 
   **Форма вызова [`XML_SetBase`](../../docs/core_catalog/bindings/document.lm2#L67832):**
@@ -654,6 +714,8 @@ Examples:
   Источник: [expat.h:758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L758)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_aaffce21d516dc3e).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 - [`document\markup\XML_SetBillionLaughsAttackProtectionActivationThreshold`](../../docs/core_catalog/bindings/document.lm2#L67926)
 
@@ -669,6 +731,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_48901735b112caa2).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 - [`document\markup\XML_SetBillionLaughsAttackProtectionMaximumAmplification`](../../docs/core_catalog/bindings/document.lm2#L67731)
 
   **Форма вызова [`XML_SetBillionLaughsAttackProtectionMaximumAmplification`](../../docs/core_catalog/bindings/document.lm2#L67731):**
@@ -682,6 +746,8 @@ Examples:
   Источник: [expat.h:1129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1129)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_40989275a185221d).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 - [`document\markup\XML_SetCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L67466)
 
@@ -697,6 +763,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_728d60d2550eb950).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 - [`document\markup\XML_SetCharacterDataHandler`](../../docs/core_catalog/bindings/document.lm2#L67293)
 
   **Форма вызова [`XML_SetCharacterDataHandler`](../../docs/core_catalog/bindings/document.lm2#L67293):**
@@ -710,6 +778,8 @@ Examples:
   Источник: [expat.h:589](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L589)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_c6799fae3f8c5fa1).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 - [`document\markup\XML_SetCommentHandler`](../../docs/core_catalog/bindings/document.lm2#L67304)
 
@@ -725,6 +795,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_be0afb9d2301c46f).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 - [`document\markup\XML_SetDefaultHandler`](../../docs/core_catalog/bindings/document.lm2#L67315)
 
   **Форма вызова [`XML_SetDefaultHandler`](../../docs/core_catalog/bindings/document.lm2#L67315):**
@@ -738,6 +810,8 @@ Examples:
   Источник: [expat.h:616](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L616)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_dd25818782d71bf5).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 - [`document\markup\XML_SetDefaultHandlerExpand`](../../docs/core_catalog/bindings/document.lm2#L67321)
 
@@ -753,6 +827,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_1336f1937a8971c3).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 - [`document\markup\XML_SetDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67490)
 
   **Форма вызова [`XML_SetDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67490):**
@@ -766,6 +842,8 @@ Examples:
   Источник: [expat.h:626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L626)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_7ebb3ba4a5a246bc).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 - [`document\markup\XML_SetElementDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67332)
 
@@ -801,6 +879,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_3bfa2aea74fd02d2).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 - [`document\markup\XML_SetElementHandler`](../../docs/core_catalog/bindings/document.lm2#L67514)
 
   **Фрагмент исходного примера:**
@@ -835,6 +915,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_2e2aa41854eb3787).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 - [`document\markup\XML_SetEncoding`](../../docs/core_catalog/bindings/document.lm2#L67854)
 
   **Форма вызова [`XML_SetEncoding`](../../docs/core_catalog/bindings/document.lm2#L67854):**
@@ -848,6 +930,8 @@ Examples:
   Источник: [expat.h:718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L718)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_f6690b77df546973).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 - [`document\markup\XML_SetEndCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L67343)
 
@@ -863,6 +947,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_dee98d1c89ec874d).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 - [`document\markup\XML_SetEndDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67354)
 
   **Форма вызова [`XML_SetEndDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67354):**
@@ -876,6 +962,8 @@ Examples:
   Источник: [expat.h:634](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L634)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_a6c38536e31815c5).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 - [`document\markup\XML_SetEndElementHandler`](../../docs/core_catalog/bindings/document.lm2#L67365)
 
@@ -891,6 +979,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_0d0ec409060bdff5).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 - [`document\markup\XML_SetEndNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67376)
 
   **Форма вызова [`XML_SetEndNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67376):**
@@ -904,6 +994,8 @@ Examples:
   Источник: [expat.h:653](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L653)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_484ddf04e0aaf05d).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 - [`document\markup\XML_SetEntityDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67387)
 
@@ -919,6 +1011,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_965075ee6f9785fd).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 - [`document\markup\XML_SetExternalEntityRefHandler`](../../docs/core_catalog/bindings/document.lm2#L67398)
 
   **Форма вызова [`XML_SetExternalEntityRefHandler`](../../docs/core_catalog/bindings/document.lm2#L67398):**
@@ -932,6 +1026,8 @@ Examples:
   Источник: [expat.h:661](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L661)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_b25eff3919e44acf).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 - [`document\markup\XML_SetExternalEntityRefHandlerArg`](../../docs/core_catalog/bindings/document.lm2#L67778)
 
@@ -947,6 +1043,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_1c22ae0285a72254).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 - [`document\markup\XML_SetHashSalt`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_e3adcb4782dc1a7e)
 
   устарел с Expat 2.8.0.
@@ -956,6 +1054,8 @@ Examples:
   Источник: [xmlparse.c:2309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/xmlparse.c#L2309) · [expat.h:934](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L934)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_e3adcb4782dc1a7e).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 - [`document\markup\XML_SetHashSalt16Bytes`](../../docs/core_catalog/bindings/document.lm2#L67617)
 
@@ -971,6 +1071,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_b6cc821d0286eb16).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 - [`document\markup\XML_SetNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67538)
 
   **Форма вызова [`XML_SetNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67538):**
@@ -984,6 +1086,8 @@ Examples:
   Источник: [expat.h:644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L644)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_b250b4e07ab4975a).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 - [`document\markup\XML_SetNotStandaloneHandler`](../../docs/core_catalog/bindings/document.lm2#L67409)
 
@@ -999,6 +1103,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_efdc3dc869b1a84d).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 - [`document\markup\XML_SetNotationDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67420)
 
   **Форма вызова [`XML_SetNotationDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67420):**
@@ -1012,6 +1118,8 @@ Examples:
   Источник: [expat.h:641](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L641)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_ce7de13d8d9cda3a).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 - [`document\markup\XML_SetParamEntityParsing`](../../docs/core_catalog/bindings/document.lm2#L67629)
 
@@ -1027,6 +1135,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_62c9b326f1331e78).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 - [`document\markup\XML_SetProcessingInstructionHandler`](../../docs/core_catalog/bindings/document.lm2#L67431)
 
   **Форма вызова [`XML_SetProcessingInstructionHandler`](../../docs/core_catalog/bindings/document.lm2#L67431):**
@@ -1040,6 +1150,8 @@ Examples:
   Источник: [expat.h:593](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L593)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_eabd178e02e3e11f).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 - [`document\markup\XML_SetPropertyBool`](../../docs/core_catalog/bindings/document.lm2#L67643)
 
@@ -1055,6 +1167,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_f7993c84d3164ab8).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 - [`document\markup\XML_SetPropertyDouble`](../../docs/core_catalog/bindings/document.lm2#L67657)
 
   **Форма вызова [`XML_SetPropertyDouble`](../../docs/core_catalog/bindings/document.lm2#L67657):**
@@ -1068,6 +1182,8 @@ Examples:
   Источник: [expat.h:1119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1119)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_47372c1b3b48b66b).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 - [`document\markup\XML_SetPropertyUInt64`](../../docs/core_catalog/bindings/document.lm2#L67713)
 
@@ -1083,6 +1199,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_b64ff9a5959b8413).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 - [`document\markup\XML_SetReturnNSTriplet`](../../docs/core_catalog/bindings/document.lm2#L67742)
 
   **Форма вызова [`XML_SetReturnNSTriplet`](../../docs/core_catalog/bindings/document.lm2#L67742):**
@@ -1096,6 +1214,8 @@ Examples:
   Источник: [expat.h:702](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L702)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_1eeb86dc0a90d0ba).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 - [`document\markup\XML_SetSkippedEntityHandler`](../../docs/core_catalog/bindings/document.lm2#L67442)
 
@@ -1111,6 +1231,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_ffeabc04a4a77d5b).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 - [`document\markup\XML_SetStartCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L67453)
 
   **Форма вызова [`XML_SetStartCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L67453):**
@@ -1124,6 +1246,8 @@ Examples:
   Источник: [expat.h:604](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L604)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_08500afb4606471b).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 - [`document\markup\XML_SetStartDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67477)
 
@@ -1139,6 +1263,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_854408799efbcc16).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 - [`document\markup\XML_SetStartElementHandler`](../../docs/core_catalog/bindings/document.lm2#L67501)
 
   **Форма вызова [`XML_SetStartElementHandler`](../../docs/core_catalog/bindings/document.lm2#L67501):**
@@ -1152,6 +1278,8 @@ Examples:
   Источник: [expat.h:583](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L583)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_28d1d33903a48ba3).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 - [`document\markup\XML_SetStartNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67525)
 
@@ -1167,6 +1295,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_a8d752857e97365f).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 - [`document\markup\XML_SetUnknownEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L67551)
 
   **Форма вызова [`XML_SetUnknownEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L67551):**
@@ -1180,6 +1310,8 @@ Examples:
   Источник: [expat.h:676](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L676)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_ffa691af2a3a42cc).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 - [`document\markup\XML_SetUserData`](../../docs/core_catalog/bindings/document.lm2#L67798)
 
@@ -1215,6 +1347,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_80fe0daacd35fea2).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 - [`document\markup\XML_SetXmlDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67573)
 
   **Форма вызова [`XML_SetXmlDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L67573):**
@@ -1229,6 +1363,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_ef0ebe7d44df20aa).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 - [`document\markup\XML_UseForeignDTD`](../../docs/core_catalog/bindings/document.lm2#L67282)
 
   **Форма вызова [`XML_UseForeignDTD`](../../docs/core_catalog/bindings/document.lm2#L67282):**
@@ -1242,6 +1378,8 @@ Examples:
   Источник: [expat.h:747](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L747)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_b343026eaf45adf0).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 ### Позиции, ошибки и состояние разбора
 
@@ -1284,6 +1422,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_47aa5b7890ac2eb4).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 - [`document\markup\XML_ExpatVersion`](../../docs/core_catalog/bindings/document.lm2#L67977)
 
   **Форма вызова [`XML_ExpatVersion`](../../docs/core_catalog/bindings/document.lm2#L67977):**
@@ -1297,6 +1437,8 @@ Examples:
   Источник: [expat.h:1039](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1039)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_580f9c57f65d092f).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 - [`document\markup\XML_ExpatVersionInfo`](../../docs/core_catalog/bindings/document.lm2#L67961)
 
@@ -1312,6 +1454,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_0206c199f66d1c0f).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 - [`document\markup\XML_GetCurrentByteCount`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_3c8b73831a16ce0a)
 
   устарел с Expat 2.9.0.
@@ -1321,6 +1465,8 @@ Examples:
   Источник: [xmlparse.c:2969](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/xmlparse.c#L2969) · [expat.h:987](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L987)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_3c8b73831a16ce0a).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 - [`document\markup\XML_GetCurrentByteCount64`](../../docs/core_catalog/bindings/document.lm2#L67009)
 
@@ -1336,6 +1482,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_fa19884b4c447a37).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 - [`document\markup\XML_GetCurrentByteIndex`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_2e5126f02e2cb4ea)
 
   устарел с Expat 2.9.0.
@@ -1345,6 +1493,8 @@ Examples:
   Источник: [xmlparse.c:2948](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/xmlparse.c#L2948) · [expat.h:979](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L979)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_2e5126f02e2cb4ea).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 - [`document\markup\XML_GetCurrentByteIndex64`](../../docs/core_catalog/bindings/document.lm2#L66991)
 
@@ -1360,6 +1510,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_dd08d162f8255bfd).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 - [`document\markup\XML_GetCurrentColumnNumber`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_8f61b7318e3fdeca)
 
   устарел с Expat 2.9.0.
@@ -1369,6 +1521,8 @@ Examples:
   Источник: [xmlparse.c:3066](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/xmlparse.c#L3066) · [expat.h:976](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L976)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_8f61b7318e3fdeca).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 - [`document\markup\XML_GetCurrentColumnNumber64`](../../docs/core_catalog/bindings/document.lm2#L67014)
 
@@ -1384,6 +1538,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_c03f745c58a8484e).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 - [`document\markup\XML_GetCurrentLineNumber`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_1ad544854b5b006b)
 
   устарел с Expat 2.9.0.
@@ -1393,6 +1549,8 @@ Examples:
   Источник: [xmlparse.c:3043](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/xmlparse.c#L3043) · [expat.h:973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L973)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_1ad544854b5b006b).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 - [`document\markup\XML_GetCurrentLineNumber64`](../../docs/core_catalog/bindings/document.lm2#L67019)
 
@@ -1428,6 +1586,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_34b7ef32abb4b031).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 - [`document\markup\XML_GetErrorCode`](../../docs/core_catalog/bindings/document.lm2#L66959)
 
   **Фрагмент исходного примера:**
@@ -1462,6 +1622,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_73a8f7b613882994).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 - [`document\markup\XML_GetParsingStatus`](../../docs/core_catalog/bindings/document.lm2#L67820)
 
   **Форма вызова [`XML_GetParsingStatus`](../../docs/core_catalog/bindings/document.lm2#L67820):**
@@ -1475,6 +1637,8 @@ Examples:
   Источник: [expat.h:868](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L868)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_e4b7490eea144f01).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 <a id="example-capi_34b7ef32abb4b031"></a>
 #### Шаблон вызова: `document\markup\XML_GetCurrentLineNumber64`
@@ -1551,6 +1715,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_87474315b2bf15c3).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 - [`document\markup\XML_GetBase`](../../docs/core_catalog/bindings/document.lm2#L67000)
 
   **Форма вызова [`XML_GetBase`](../../docs/core_catalog/bindings/document.lm2#L67000):**
@@ -1564,6 +1730,8 @@ Examples:
   Источник: [expat.h:761](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L761)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_373d980f444c88ae).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 - [`document\markup\XML_GetBuffer`](../../docs/core_catalog/bindings/document.lm2#L67753)
 
@@ -1599,6 +1767,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_bb3ecd4e78be4eec).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 - [`document\markup\XML_GetBuffer64`](../../docs/core_catalog/bindings/document.lm2#L67894)
 
   **Форма вызова [`XML_GetBuffer64`](../../docs/core_catalog/bindings/document.lm2#L67894):**
@@ -1612,6 +1782,8 @@ Examples:
   Источник: [expat.h:797](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L797)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_98c2d91e795620fc).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 - [`document\markup\XML_GetIdAttributeIndex`](../../docs/core_catalog/bindings/document.lm2#L66977)
 
@@ -1627,6 +1799,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_85a480f05b1d394b).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 - [`document\markup\XML_GetInputContext`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_bac70aff323f748c)
 
   устарел с Expat 2.9.0.
@@ -1636,6 +1810,8 @@ Examples:
   Источник: [xmlparse.c:2998](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/xmlparse.c#L2998) · [expat.h:1003](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1003)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_bac70aff323f748c).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 - [`document\markup\XML_GetInputContext64`](../../docs/core_catalog/bindings/document.lm2#L67882)
 
@@ -1651,6 +1827,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_dd8288bf54fed455).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 - [`document\markup\XML_GetPropertyBool`](../../docs/core_catalog/bindings/document.lm2#L67671)
 
   **Форма вызова [`XML_GetPropertyBool`](../../docs/core_catalog/bindings/document.lm2#L67671):**
@@ -1664,6 +1842,8 @@ Examples:
   Источник: [expat.h:1107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1107)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_714bed509313ae45).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 - [`document\markup\XML_GetPropertyDouble`](../../docs/core_catalog/bindings/document.lm2#L67685)
 
@@ -1679,6 +1859,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_10a19c4c3251c35f).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 - [`document\markup\XML_GetPropertyUInt64`](../../docs/core_catalog/bindings/document.lm2#L67699)
 
   **Форма вызова [`XML_GetPropertyUInt64`](../../docs/core_catalog/bindings/document.lm2#L67699):**
@@ -1692,6 +1874,8 @@ Examples:
   Источник: [expat.h:1113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1113)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_165a7bd9809470a1).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 - [`document\markup\XML_GetSpecifiedAttributeCount`](../../docs/core_catalog/bindings/document.lm2#L66982)
 
@@ -1707,6 +1891,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_7ecae66ef4559ba7).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 - [`document\markup\XML_MemFree`](../../docs/core_catalog/bindings/document.lm2#L67788)
 
   **Форма вызова [`XML_MemFree`](../../docs/core_catalog/bindings/document.lm2#L67788):**
@@ -1721,6 +1907,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_7704fc04908fea29).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 - [`document\markup\XML_MemMalloc`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_d7a9b4b51bc49ae8)
 
   **Форма вызова `XML_MemMalloc`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
@@ -1729,6 +1917,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_d7a9b4b51bc49ae8).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 - [`document\markup\XML_MemRealloc`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_7bd378b9cde779d8)
 
   **Форма вызова `XML_MemRealloc`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
@@ -1736,6 +1926,8 @@ Examples:
   Источник: [expat.h:1024](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1024)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_7bd378b9cde779d8).
+
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 ### Текст, имена и операции над деревом
 
@@ -1761,6 +1953,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_d40db43917262b03).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Исходники автора: ezxml](https://sourceforge.net/projects/ezxml/files/)
+
 - [`document\markup\ezxml_cut`](../../docs/core_catalog/bindings/document.lm2#L68178)
 
   удаляет тег вместе с его подтегами, не освобождая его memory
@@ -1776,6 +1970,8 @@ Examples:
   Источник: [ezxml.c:965](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L965) · [ezxml.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L150)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_23e3cb58bf89e52b).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Исходники автора: ezxml](https://sourceforge.net/projects/ezxml/files/)
 
 - [`document\markup\ezxml_error`](../../docs/core_catalog/bindings/document.lm2#L68188)
 
@@ -1793,6 +1989,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_faee904cba24c597).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Исходники автора: ezxml](https://sourceforge.net/projects/ezxml/files/)
+
 - [`document\markup\ezxml_free`](../../docs/core_catalog/bindings/document.lm2#L68207)
 
   освобождает memory, выделенную для structure ezxml
@@ -1809,6 +2007,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_29727c81456c35c2).
 
+  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Исходники автора: ezxml](https://sourceforge.net/projects/ezxml/files/)
+
 - [`document\markup\ezxml_get`](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_e15635c914c8e95e)
 
   Обходит структуру ezxml для получения определенного вложенного тега. Принимает список имен и index тегов переменной длины. Список argument должен завершаться либо index -1, либо именем пустого строкового тега. Пример: title = ezxml_get(library, "shelf", 0, "book", 2, "title", -1); . Возвращает название третьей книги на первой полке библиотеки. Возвращает NULL, если не найдено.
@@ -1818,6 +2018,8 @@ Examples:
   Источник: [ezxml.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L96) · [ezxml.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L102)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_e15635c914c8e95e).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Исходники автора: ezxml](https://sourceforge.net/projects/ezxml/files/)
 
 - [`document\markup\ezxml_idx`](../../docs/core_catalog/bindings/document.lm2#L68329)
 
@@ -1835,6 +2037,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_e808c9fb7010b0a3).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Исходники автора: ezxml](https://sourceforge.net/projects/ezxml/files/)
+
 - [`document\markup\ezxml_insert`](../../docs/core_catalog/bindings/document.lm2#L68315)
 
   вставляет существующий тег в structure ezxml
@@ -1850,6 +2054,8 @@ Examples:
   Источник: [ezxml.c:848](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L848) · [ezxml.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L153)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_6f2046823b043242).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Исходники автора: ezxml](https://sourceforge.net/projects/ezxml/files/)
 
 - [`document\markup\ezxml_new`](../../docs/core_catalog/bindings/document.lm2#L68157)
 
@@ -1867,6 +2073,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_9bc2d779acaa09fb).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Исходники автора: ezxml](https://sourceforge.net/projects/ezxml/files/)
+
 - [`document\markup\ezxml_pi`](../../docs/core_catalog/bindings/document.lm2#L68256)
 
   возвращает завершенный array инструкций обработки NULL для заданной цели
@@ -1882,6 +2090,8 @@ Examples:
   Источник: [ezxml.c:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L122) · [ezxml.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L108)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_98090be0e798bf9f).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Исходники автора: ezxml](https://sourceforge.net/projects/ezxml/files/)
 
 - [`document\markup\ezxml_set_attr`](../../docs/core_catalog/bindings/document.lm2#L68284)
 
@@ -1899,6 +2109,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_de5b4a1fa60dd301).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Исходники автора: ezxml](https://sourceforge.net/projects/ezxml/files/)
+
 - [`document\markup\ezxml_set_flag`](../../docs/core_catalog/bindings/document.lm2#L68342)
 
   устанавливает flag для данного тега и возвращает тег
@@ -1914,6 +2126,8 @@ Examples:
   Источник: [ezxml.c:958](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L958) · [ezxml.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L147)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_bbe2b58e6c125af7).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Исходники автора: ezxml](https://sourceforge.net/projects/ezxml/files/)
 
 - [`document\markup\ezxml_set_txt`](../../docs/core_catalog/bindings/document.lm2#L68268)
 
@@ -1931,6 +2145,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_d1e703225cac16c7).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Исходники автора: ezxml](https://sourceforge.net/projects/ezxml/files/)
+
 - [`document\markup\ezxml_toxml`](../../docs/core_catalog/bindings/document.lm2#L68198)
 
   Преобразует structure ezxml обратно в xml. Возвращает string данных XML, которую необходимо освободить.
@@ -1946,6 +2162,8 @@ Examples:
   Источник: [ezxml.c:743](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L743) · [ezxml.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L104)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_3f78ca0b18a71760).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Исходники автора: ezxml](https://sourceforge.net/projects/ezxml/files/)
 
 - [`document\markup\md_html`](../../docs/core_catalog/bindings/document.lm2#L68719)
 
@@ -1983,6 +2201,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_md4c.ru.md#method-capi_cc00007eea7cd145).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Markdown](https://ru.wikipedia.org/wiki/Markdown) · [Репозиторий: md4c: md_html](https://github.com/mity/md4c/blob/7fc1815a5eeba2af7d6120a76202bf59f3b6e6e4/src/md4c-html.h#L59)
+
 - [`document\markup\yxml_eof`](../../docs/core_catalog/bindings/document.lm2#L68797)
 
   Может вызываться после того, как в yxml_parse() был передан последний символ. Возвращает YXML_OK, если документ XML действителен, и YXML_EEOF в противном случае. Использование этой function на самом деле не обязательно, но ее можно использовать для обнаружения документов, которые заканчиваются неправильно. В частности, возвращается ошибка, когда документ XML не содержит (полный) корневой элемент или когда документ заканчивается в комментарии или инструкции обработки.
@@ -1999,6 +2219,8 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_yxml.ru.md#method-capi_23a6863cfadd7c26).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Репозиторий: yxml](https://g.blicky.net/yxml.git/)
+
 - [`document\markup\yxml_init`](../../docs/core_catalog/bindings/document.lm2#L68783)
 
   **Форма вызова [`yxml_init`](../../docs/core_catalog/bindings/document.lm2#L68783):**
@@ -2009,9 +2231,11 @@ Examples:
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [yxml.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.h#L131)
+  Источник: [yxml.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.h#L131) · [yxml.c:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.c#L324)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_yxml.ru.md#method-capi_9ebfdf3b6695c6fa).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Репозиторий: yxml](https://g.blicky.net/yxml.git/)
 
 - [`document\markup\yxml_symlen`](../../docs/core_catalog/bindings/document.lm2#L68758)
 
@@ -2028,6 +2252,8 @@ Examples:
   Источник: [yxml.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.h#L150) · [yxml.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.h#L156)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_yxml.ru.md#method-capi_0a12629201f8dfec).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Репозиторий: yxml](https://g.blicky.net/yxml.git/)
 
 <a id="example-capi_d40db43917262b03"></a>
 #### Шаблон вызова: `document\markup\ezxml_attr`
@@ -2134,6 +2360,8 @@ Gumbo различает исходное написание тега и нор�
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#method-capi_be734616003b04fd).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Репозиторий: gumbo: gumbo_destroy_output](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L665)
+
 - [`document\markup\gumbo_get_attribute`](../../docs/core_catalog/bindings/document.lm2#L68588)
 
   Учитывая вектор GumboAttributes, найдите тот, который имеет указанное имя, и верните его или NULL, если такого атрибута не существует. При этом используется совпадение без учета регистра, поскольку HTML не учитывает регистр.
@@ -2149,6 +2377,8 @@ Gumbo различает исходное написание тега и нор�
   Источник: [gumbo.h:280](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L280) · [gumbo.h:285](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L285)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#method-capi_ae6679635bb5e163).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Репозиторий: gumbo: gumbo_get_attribute](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L285)
 
 - [`document\markup\gumbo_normalize_svg_tagname`](../../docs/core_catalog/bindings/document.lm2#L68634)
 
@@ -2166,6 +2396,8 @@ Gumbo различает исходное написание тега и нор�
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#method-capi_dd70a688154d68a9).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Репозиторий: gumbo: gumbo_normalize_svg_tagname](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L198)
+
 - [`document\markup\gumbo_normalized_tagname`](../../docs/core_catalog/bindings/document.lm2#L68458)
 
   Возвращает нормализованное имя тега (обычно в нижнем регистре, за исключением внешнего контента) для перечисления GumboTag. return value — это статические данные, принадлежащие библиотеке.
@@ -2181,6 +2413,8 @@ Gumbo различает исходное написание тега и нор�
   Источник: [gumbo.h:167](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L167) · [gumbo.h:172](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L172)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#method-capi_0e1e4b31c44256f7).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Репозиторий: gumbo: gumbo_normalized_tagname](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L172)
 
 - [`document\markup\gumbo_string_equals`](../../docs/core_catalog/bindings/document.lm2#L68614)
 
@@ -2198,6 +2432,8 @@ Gumbo различает исходное написание тега и нор�
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#method-capi_cafcbfab56552dae).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Репозиторий: gumbo: gumbo_string_equals](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L103)
+
 - [`document\markup\gumbo_string_equals_ignore_case`](../../docs/core_catalog/bindings/document.lm2#L68621)
 
   Сравнивает два GumboStringPieces, игнорируя регистр, и возвращает true, если они равны, или false в противном случае.
@@ -2213,6 +2449,8 @@ Gumbo различает исходное написание тега и нор�
   Источник: [gumbo.h:106](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L106) · [gumbo.h:110](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L110)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#method-capi_b28737df7f011191).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Репозиторий: gumbo: gumbo_string_equals_ignore_case](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L110)
 
 - [`document\markup\gumbo_tag_enum`](../../docs/core_catalog/bindings/document.lm2#L68521)
 
@@ -2230,6 +2468,8 @@ Gumbo различает исходное написание тега и нор�
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#method-capi_1e16ec3fea535930).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Репозиторий: gumbo: gumbo_tag_enum](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L204)
+
 - [`document\markup\gumbo_tag_from_original_text`](../../docs/core_catalog/bindings/document.lm2#L68601)
 
   Извлекает имя тега из field original_text элемента или token, удаляя символы </> и атрибуты и соответствующим образом корректируя переданный GumboStringPiece. Имя тега указано в исходном регистре и использует общий buffer с исходным текстом, чтобы упростить управление memory. Поведение не определено, если передается фрагмент string, который не представляет тег HTML (<tagname> или </tagname>). Если фрагмент string полностью пуст (pointer данных NULL), то эта function успешно завершится как недействующая.
@@ -2246,6 +2486,8 @@ Gumbo различает исходное написание тега и нор�
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#method-capi_7888b70b8f37675f).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Репозиторий: gumbo: gumbo_tag_from_original_text](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L184)
+
 - [`document\markup\gumbo_tagn_enum`](../../docs/core_catalog/bindings/document.lm2#L68533)
 
   **Форма вызова [`gumbo_tagn_enum`](../../docs/core_catalog/bindings/document.lm2#L68533):**
@@ -2259,6 +2501,8 @@ Gumbo различает исходное написание тега и нор�
   Источник: [gumbo.h:205](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L205)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#method-capi_b63b50c074d02711).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Репозиторий: gumbo: gumbo_tagn_enum](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L205)
 
 - [`document\markup\gumbo_vector_index_of`](../../docs/core_catalog/bindings/document.lm2#L68547)
 
@@ -2275,6 +2519,8 @@ Gumbo различает исходное написание тега и нор�
   Источник: [gumbo.h:138](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L138) · [gumbo.h:142](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L142)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#method-capi_2671948aec07e0bd).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Репозиторий: gumbo: gumbo_vector_index_of](https://github.com/google/gumbo-parser/blob/3973c58d759574f2899528d2b3379e17d66dbcad/src/gumbo.h#L142)
 
 <a id="example-capi_cafcbfab56552dae"></a>
 ### Шаблон вызова: `document\markup\gumbo_string_equals`

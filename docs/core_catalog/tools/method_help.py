@@ -641,6 +641,8 @@ def render_markdown(record, language="en", compact=False, translations=None):
             for arg in record["arguments"]:
                 description = arg.get("description_ru") if ru else None
                 description = description or translate(arg["description"]) or "—"
+                if inferred_meaning(arg):
+                    description += " †"
                 typ = "`" + _md(arg["type"]) + "`" if arg.get("type") else "—"
                 lines.append("| `" + _md(arg["name"]) + "` | " + typ + " | " + _md(description) + " |")
         elif record.get("argument_contract") == "unspecified":
@@ -682,14 +684,53 @@ def render_markdown(record, language="en", compact=False, translations=None):
                                   for line in example["code"].split("\n"))
             lines += ["**" + title + ":**", "", "```" + example["language"], displayed, "```", "", translate(example["note"]), ""]
     if record.get("sources"):
-        sources = record["sources"][:2] if compact else record["sources"]
+        # One location can support several evidence roles. Keep every role in
+        # the retained record while showing its clickable location only once.
+        unique_sources = {}
+        for source in record["sources"]:
+            unique_sources.setdefault(source["url"], source)
+        sources = list(unique_sources.values())
+        if compact:
+            sources = sources[:2]
         lines += [("Источник: " if ru else "Source: ") + " · ".join("[" + (translate(s["label"]) if s.get("label") else Path(s["path"]).name + ":" + str(s["line"])) + "](" + s["url"] + ")" for s in sources), ""]
     if compact:
         lines += [("[Полная справка](" if ru else "[Full method reference](") + "../../docs/core_catalog/" + localized_help_file(record["help_file"], language) + "#" + record["help_anchor"] + ").", ""]
     elif record["documentation"] == "declaration_only" and not any(
             argument.get("meaning_sources") for argument in record["arguments"]):
         lines += ["В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён." if ru else "The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.", ""]
+    if record.get("external_references"):
+        lines += [render_external_references(record["external_references"], language), ""]
     return "\n".join(lines)
+
+
+def inferred_meaning(argument):
+    """Distinguish reviewed interpretations from retained source prose."""
+    return bool(argument.get("description")) and argument.get("meaning_kind", "").startswith("inferred_")
+
+
+def render_external_references(references, language="en"):
+    """Keep conceptual reading separate from C-contract evidence."""
+    ru = language.lower().startswith("ru")
+    labels = ({"devdocs": "DevDocs", "wikipedia": "Википедия", "official": "Документация",
+               "upstream": "Репозиторий", "repository": "Репозиторий"} if ru else
+              {"devdocs": "DevDocs", "wikipedia": "Wikipedia", "official": "Documentation",
+               "upstream": "Repository", "repository": "Repository"})
+    links = []
+    for reference in references:
+        title = (reference.get("title_ru") if ru else None) or reference["title"]
+        url = (reference.get("url_ru") if ru else None) or reference["url"]
+        if (ru and reference["provider"] == "wikipedia" and url.startswith("https://en.wikipedia.org/")
+                and "(англ.)" not in title):
+            title += " (англ.)"
+        prefix = labels.get(reference["provider"])
+        if reference["provider"] == "upstream" and reference.get("kind") in ("distribution", "author_source"):
+            prefix = "Исходники автора" if ru else "Author's source"
+        if prefix:
+            title = prefix + ": " + title
+        title = title.replace("\\", "\\\\").replace("[", "\\[").replace("]", "\\]")
+        url = url.replace("(", "%28").replace(")", "%29")
+        links.append("[" + title + "](" + url + ")")
+    return ("**По теме:** " if ru else "**Further reading:** ") + " · ".join(links)
 
 
 def render_help_pages(records, components, languages=("en", "ru"), translations=None):
@@ -715,6 +756,9 @@ def render_help_pages(records, components, languages=("en", "ru"), translations=
             else:
                 lines = ["# " + component + " — method reference", "", "Pinned source version: `" + str(info.get("version") or "recorded snapshot") + "`. License: " + info.get("license", "see source notices") + ".", "", "Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.", "",
                          "[Argument types and their implementation code](../../types/README.en.md#type-registry).", ""]
+            if any(inferred_meaning(argument) for record in ordered for argument in record["arguments"]):
+                lines += ["† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции." if ru else
+                          "† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.", ""]
             for record in ordered:
                 lines += [render_markdown(record, language, translations=translations), ""]
             path = localized_help_file("bindings/help/" + ident(component) + ".md", language)
@@ -731,19 +775,43 @@ def help_coverage(records, source_revision, evidence_issues=()):
         counts[record["documentation"]] += 1
         counts["available" if record["available"] else "unavailable"] += 1
         counts["arguments"] += len(record["arguments"])
-        counts["arguments_with_source_prose"] += sum(bool(a["description"]) for a in record["arguments"])
+        meanings = sum(bool(a["description"]) for a in record["arguments"])
+        inferred = sum(inferred_meaning(a) for a in record["arguments"])
+        counts["arguments_with_meaning"] += meanings
+        counts["arguments_with_inferred_meaning"] += inferred
+        counts["arguments_with_source_prose"] += meanings - inferred
         counts["arguments_with_lmx_types"] += sum(bool(a.get("type")) for a in record["arguments"])
         counts["arguments_with_reviewed_meaning"] += sum(bool(a.get("meaning_sources")) for a in record["arguments"])
         counts["upstream_examples"] += sum(x["kind"] == "upstream_documentation" for x in record["examples"])
         counts["upstream_usage_excerpts"] += sum(x["kind"] == "upstream_excerpt" for x in record["examples"])
         counts["written_examples"] += sum(x["kind"].startswith("written_") for x in record["examples"])
         kinds.update(a.get("meaning_kind", "declaration_documentation") for a in record["arguments"] if a["description"])
-    counts["arguments_without_meaning"] = counts["arguments"] - counts["arguments_with_source_prose"]
+    counts["arguments_without_meaning"] = counts["arguments"] - counts["arguments_with_meaning"]
     return {"format": FORMAT, "methods": len(records), "components": len(components),
             "counts": dict(counts), "meaning_kinds": dict(sorted(kinds.items())), "execution": "NOT_RUN",
             "source_revision": source_revision, "evidence_issues": list(evidence_issues),
-            "definition": "Source prose coverage counts exact declaration comments or reviewed source-based explanations. Prepared-object contents describe the information held by a value; they do not infer ownership or pointer direction. Generated call shapes are not argument meanings.",
+            "definition": "Meaning coverage includes retained source prose, reviewed source-based explanations and explicitly marked interpretations from names, types and function context. Inferred meanings are counted separately and excluded from source-prose coverage. Prepared-object contents describe the information held by a value; pointer type alone does not establish ownership or direction. Generated call shapes are not argument meanings.",
             "gaps": [eid for eid, row in sorted(records.items()) if row["documentation"] == "declaration_only"]}
+
+
+def external_reference_coverage(records):
+    """Measure the reading links actually included in both language editions."""
+    counts = Counter(methods=len(records), methods_with_links=0, links=0,
+                     russian_wikipedia_links=0, english_wikipedia_fallbacks=0)
+    providers = Counter()
+    for record in records.values():
+        references = record.get("external_references", [])
+        counts["methods_with_links"] += bool(references)
+        counts["links"] += len(references)
+        for reference in references:
+            providers[reference["provider"]] += 1
+            if reference["provider"] == "wikipedia":
+                russian = reference.get("url_ru") or reference["url"]
+                if russian.startswith("https://ru.wikipedia.org/"):
+                    counts["russian_wikipedia_links"] += 1
+                elif russian.startswith("https://en.wikipedia.org/"):
+                    counts["english_wikipedia_fallbacks"] += 1
+    return dict(counts, providers=dict(sorted(providers.items())))
 
 
 class MethodHelp:
@@ -955,11 +1023,15 @@ class MethodHelp:
 
     def output_files(self, languages=("en", "ru"), translations=None):
         from argument_help import enrich_argument_meanings, load_argument_help
+        from external_references import enrich_external_references, load_external_references
         self.records = enrich_argument_meanings(self.records, load_argument_help(self.root))
+        displayed = enrich_external_references(self.records, self.components,
+                                               load_external_references(self.root))
         coverage = help_coverage(self.records, self.revision, self.evidence_issues)
+        coverage["external_references"] = external_reference_coverage(displayed)
         if any(language.lower().startswith("ru") for language in languages) and translations is None:
             translations = load_translations(self.root / "bindings/method_help.ru.json")
-        outputs = render_help_pages(self.records, self.components, languages, translations)
+        outputs = render_help_pages(displayed, self.components, languages, translations)
         document = {"format": FORMAT, "entries": dict(sorted(self.records.items())), "coverage": coverage,
                     "web_sources": self.web_sources}
         outputs["bindings/help/index.json.gz"] = gzip.compress(json.dumps(document, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode(), mtime=0)

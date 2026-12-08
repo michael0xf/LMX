@@ -6,6 +6,8 @@
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
+† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+
 <a id="method-capi_83856ee6421bfdc5"></a>
 ## `ares_cancel`
 
@@ -13,7 +15,7 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@ares_channel_t` | — |
+| `channel` | `@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
 
 ```c
 CARES_EXTERN void ares_cancel ( ares_channel_t * channel )
@@ -33,6 +35,8 @@ net\dns\cares\ares_cancel(input_channel)
 
 Источник: [ares_cancel.c:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/src/lib/ares_cancel.c#L29) · [ares.h:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L513)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_d3385e7b78e22336"></a>
 ## `ares_create_query`
@@ -47,7 +51,7 @@ net\dns\cares\ares_cancel(input_channel)
 | `id` | `ushort` | — |
 | `rd` | `int` | — |
 | `buf` | `@@uchar` | — |
-| `buflen` | `@int` | — |
+| `buflen` | `@int` | Длина или размер данных, на которые ссылается `buf`. † |
 | `max_udp_size` | `int` | — |
 
 ```c
@@ -60,7 +64,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_record_create ) int ares_create_que
 
 Источник: [ares.h:965](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L965)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_792ff55d21c6ae27"></a>
@@ -70,7 +74,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_record_create ) int ares_create_que
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@ares_channel_t` | — |
+| `channel` | `@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
 
 ```c
 CARES_EXTERN void ares_destroy ( ares_channel_t * channel )
@@ -88,7 +92,7 @@ net\dns\cares\ares_destroy(input_channel)
 
 Источник: [ares.h:511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L511)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_091731932eef1916"></a>
@@ -117,6 +121,8 @@ net\dns\cares\ares_destroy_options(input_options)
 Источник: [ares.h:505](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L505)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_95809b6660a7f8f9"></a>
@@ -147,6 +153,8 @@ net\dns\cares\ares_dns_addr_to_ptr(input_addr)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [ares_dns_record.h:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L500) · [ares_dns_record.h:505](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L505)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_61f2a9a5a248f604"></a>
@@ -179,6 +187,8 @@ net\dns\cares\ares_dns_class_fromstr(input_qclass input_str)
 
 Источник: [ares_dns_record.h:461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L461) · [ares_dns_record.h:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L467)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_879a54335204b2d6"></a>
 ## `ares_dns_class_tostr`
@@ -209,6 +219,8 @@ net\dns\cares\ares_dns_class_tostr(input_qclass)
 
 Источник: [ares_dns_record.h:433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L433) · [ares_dns_record.h:438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L438)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_98de33338fcca3e0"></a>
 ## `ares_dns_opcode_tostr`
@@ -238,6 +250,8 @@ net\dns\cares\ares_dns_opcode_tostr(input_opcode)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [ares_dns_record.h:440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L440) · [ares_dns_record.h:445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L445)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_5e31b73e9347383e"></a>
@@ -270,6 +284,8 @@ net\dns\cares\ares_dns_opt_get_datatype(input_key input_opt)
 
 Источник: [ares_dns_record.h:508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L508) · [ares_dns_record.h:517](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L517)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_540c65abe4f2515c"></a>
 ## `ares_dns_opt_get_name`
@@ -300,6 +316,8 @@ net\dns\cares\ares_dns_opt_get_name(input_key input_opt)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [ares_dns_record.h:519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L519) · [ares_dns_record.h:526](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L526)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_9b15b418c478e2b5"></a>
@@ -334,6 +352,8 @@ net\dns\cares\ares_dns_parse(input_buf input_buf_len input_flags input_dnsrec)
 
 Источник: [ares_dns_record.h:1079](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L1079) · [ares_dns_record.h:1088](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L1088)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_96d1bd314071e312"></a>
 ## `ares_dns_pton`
@@ -366,6 +386,8 @@ net\dns\cares\ares_dns_pton(input_ipaddr input_addr input_out_len)
 
 Источник: [ares_dns_record.h:487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L487) · [ares_dns_record.h:497](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L497)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_1ad890c4da890955"></a>
 ## `ares_dns_rcode_tostr`
@@ -395,6 +417,8 @@ net\dns\cares\ares_dns_rcode_tostr(input_rcode)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [ares_dns_record.h:480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L480) · [ares_dns_record.h:485](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L485)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_b3d075c874774e31"></a>
@@ -427,6 +451,8 @@ net\dns\cares\ares_dns_rec_type_fromstr(input_qtype input_str)
 
 Источник: [ares_dns_record.h:470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L470) · [ares_dns_record.h:476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L476)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_49cb5484744d2db5"></a>
 ## `ares_dns_rec_type_tostr`
@@ -456,6 +482,8 @@ net\dns\cares\ares_dns_rec_type_tostr(input_type)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [ares_dns_record.h:426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L426) · [ares_dns_record.h:431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L431)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_d7c7020a8feffb51"></a>
@@ -491,6 +519,8 @@ net\dns\cares\ares_dns_record_create(input_dnsrec input_id input_flags input_opc
 
 Источник: [ares_dns_record.h:575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L575) · [ares_dns_record.h:587](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L587)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_3a08efdb6d63d01c"></a>
 ## `ares_dns_record_destroy`
@@ -518,6 +548,8 @@ net\dns\cares\ares_dns_record_destroy(input_dnsrec)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [ares_dns_record.h:593](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L593) · [ares_dns_record.h:597](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L597)
+
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_e2c34a778b222905"></a>
@@ -549,6 +581,8 @@ net\dns\cares\ares_dns_record_duplicate(input_dnsrec)
 
 Источник: [ares_dns_record.h:1104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L1104) · [ares_dns_record.h:1111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L1111)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_2d64466ec580d39c"></a>
 ## `ares_dns_record_get_flags`
@@ -578,6 +612,8 @@ net\dns\cares\ares_dns_record_get_flags(input_dnsrec)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [ares_dns_record.h:616](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L616) · [ares_dns_record.h:622](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L622)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_fbe2e96ca80ea351"></a>
@@ -609,6 +645,8 @@ net\dns\cares\ares_dns_record_get_id(input_dnsrec)
 
 Источник: [ares_dns_record.h:599](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L599) · [ares_dns_record.h:605](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L605)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_25afe6be428f43fe"></a>
 ## `ares_dns_record_get_opcode`
@@ -639,6 +677,8 @@ net\dns\cares\ares_dns_record_get_opcode(input_dnsrec)
 
 Источник: [ares_dns_record.h:624](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L624) · [ares_dns_record.h:630](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L630)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_11b9d00c9dbfb9d6"></a>
 ## `ares_dns_record_get_rcode`
@@ -668,6 +708,8 @@ net\dns\cares\ares_dns_record_get_rcode(input_dnsrec)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [ares_dns_record.h:632](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L632) · [ares_dns_record.h:638](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L638)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_8f93739099bd771c"></a>
@@ -702,6 +744,8 @@ net\dns\cares\ares_dns_record_query_add(input_dnsrec input_name input_qtype inpu
 
 Источник: [ares_dns_record.h:640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L640) · [ares_dns_record.h:649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L649)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_4218afbeac84ae3a"></a>
 ## `ares_dns_record_query_cnt`
@@ -731,6 +775,8 @@ net\dns\cares\ares_dns_record_query_cnt(input_dnsrec)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [ares_dns_record.h:680](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L680) · [ares_dns_record.h:685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L685)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_feb5df27859f4cd1"></a>
@@ -766,6 +812,8 @@ net\dns\cares\ares_dns_record_query_get(input_dnsrec input_idx input_name input_
 
 Источник: [ares_dns_record.h:687](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L687) · [ares_dns_record.h:698](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L698)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_7b3036322d12205c"></a>
 ## `ares_dns_record_query_set_name`
@@ -800,6 +848,8 @@ net\dns\cares\ares_dns_record_query_set_name(input_dnsrec input_idx input_name)
 
 Источник: [ares_dns_record.h:654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L654) · [ares_dns_record.h:665](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L665)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_e1adc67dd016803f"></a>
 ## `ares_dns_record_query_set_type`
@@ -831,6 +881,8 @@ net\dns\cares\ares_dns_record_query_set_type(input_dnsrec input_idx input_qtype)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [ares_dns_record.h:669](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L669) · [ares_dns_record.h:677](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L677)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_78cd562107992c9e"></a>
@@ -868,6 +920,8 @@ net\dns\cares\ares_dns_record_rr_add(input_rr_out input_dnsrec input_sect input_
 
 Источник: [ares_dns_record.h:712](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L712) · [ares_dns_record.h:725](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L725)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_93fa1976bf4969f0"></a>
 ## `ares_dns_record_rr_cnt`
@@ -898,6 +952,8 @@ net\dns\cares\ares_dns_record_rr_cnt(input_dnsrec input_sect)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [ares_dns_record.h:702](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L702) · [ares_dns_record.h:708](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L708)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_358a6f7ab279bd96"></a>
@@ -931,6 +987,8 @@ net\dns\cares\ares_dns_record_rr_del(input_dnsrec input_sect input_idx)
 
 Источник: [ares_dns_record.h:753](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L753) · [ares_dns_record.h:760](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L760)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_7945c9ae1a81faf1"></a>
 ## `ares_dns_record_rr_get`
@@ -962,6 +1020,8 @@ net\dns\cares\ares_dns_record_rr_get(input_dnsrec input_sect input_idx)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [ares_dns_record.h:730](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L730) · [ares_dns_record.h:737](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L737)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_c2cd2732de18ff7f"></a>
@@ -995,6 +1055,8 @@ net\dns\cares\ares_dns_record_rr_get_const(input_dnsrec input_sect input_idx)
 
 Источник: [ares_dns_record.h:741](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L741) · [ares_dns_record.h:749](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L749)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_94a9d522015c7d62"></a>
 ## `ares_dns_record_set_id`
@@ -1025,6 +1087,8 @@ net\dns\cares\ares_dns_record_set_id(input_dnsrec input_id)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [ares_dns_record.h:607](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L607) · [ares_dns_record.h:613](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L613)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_6da5cbfe3dd8e37a"></a>
@@ -1059,6 +1123,8 @@ net\dns\cares\ares_dns_rr_add_abin(input_dns_rr input_key input_val input_len)
 
 Источник: [ares_dns_record.h:879](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L879) · [ares_dns_record.h:889](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L889)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_a4e765215250b1c0"></a>
 ## `ares_dns_rr_del_abin`
@@ -1091,6 +1157,8 @@ net\dns\cares\ares_dns_rr_del_abin(input_dns_rr input_key input_idx)
 
 Источник: [ares_dns_record.h:894](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L894) · [ares_dns_record.h:903](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L903)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_777c43a0f5fc5d04"></a>
 ## `ares_dns_rr_del_opt_byid`
@@ -1122,6 +1190,8 @@ net\dns\cares\ares_dns_rr_del_opt_byid(input_dns_rr input_key input_opt)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [ares_dns_record.h:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L922) · [ares_dns_record.h:929](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L929)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_8fbd989b9fbc671a"></a>
@@ -1156,6 +1226,8 @@ net\dns\cares\ares_dns_rr_get_abin(input_dns_rr input_key input_idx input_len)
 
 Источник: [ares_dns_record.h:1017](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L1017) · [ares_dns_record.h:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L1030)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_8a052f9607f2f9ec"></a>
 ## `ares_dns_rr_get_abin_cnt`
@@ -1186,6 +1258,8 @@ net\dns\cares\ares_dns_rr_get_abin_cnt(input_dns_rr input_key)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [ares_dns_record.h:1007](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L1007) · [ares_dns_record.h:1014](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L1014)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_2204be01d024ac10"></a>
@@ -1218,6 +1292,8 @@ net\dns\cares\ares_dns_rr_get_addr(input_dns_rr input_key)
 
 Источник: [ares_dns_record.h:933](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L933) · [ares_dns_record.h:941](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L941)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_d0a7c50d45265781"></a>
 ## `ares_dns_rr_get_addr6`
@@ -1248,6 +1324,8 @@ net\dns\cares\ares_dns_rr_get_addr6(input_dns_rr input_key)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [ares_dns_record.h:943](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L943) · [ares_dns_record.h:951](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L951)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_c8514c8a7bc40dc7"></a>
@@ -1281,6 +1359,8 @@ net\dns\cares\ares_dns_rr_get_bin(input_dns_rr input_key input_len)
 
 Источник: [ares_dns_record.h:993](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L993) · [ares_dns_record.h:1004](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L1004)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_1a51fa52f61f403b"></a>
 ## `ares_dns_rr_get_class`
@@ -1310,6 +1390,8 @@ net\dns\cares\ares_dns_rr_get_class(input_rr)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [ares_dns_record.h:779](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L779) · [ares_dns_record.h:784](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L784)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_85f538d133a7931c"></a>
@@ -1342,6 +1424,8 @@ net\dns\cares\ares_dns_rr_get_keys(input_type input_cnt)
 
 Источник: [ares_dns_record.h:530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L530) · [ares_dns_record.h:538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L538)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_4868370ad7e232c1"></a>
 ## `ares_dns_rr_get_name`
@@ -1371,6 +1455,8 @@ net\dns\cares\ares_dns_rr_get_name(input_rr)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [ares_dns_record.h:765](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L765) · [ares_dns_record.h:770](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L770)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_f9aed0058419a873"></a>
@@ -1406,6 +1492,8 @@ net\dns\cares\ares_dns_rr_get_opt(input_dns_rr input_key input_idx input_val inp
 
 Источник: [ares_dns_record.h:1043](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L1043) · [ares_dns_record.h:1057](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L1057)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_68caaf0ae8f9f305"></a>
 ## `ares_dns_rr_get_opt_byid`
@@ -1440,6 +1528,8 @@ net\dns\cares\ares_dns_rr_get_opt_byid(input_dns_rr input_key input_opt input_va
 
 Источник: [ares_dns_record.h:1060](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L1060) · [ares_dns_record.h:1073](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L1073)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_70f991f790b56231"></a>
 ## `ares_dns_rr_get_opt_cnt`
@@ -1470,6 +1560,8 @@ net\dns\cares\ares_dns_rr_get_opt_cnt(input_dns_rr input_key)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [ares_dns_record.h:1034](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L1034) · [ares_dns_record.h:1040](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L1040)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_a4adb4b74aeb9a31"></a>
@@ -1502,6 +1594,8 @@ net\dns\cares\ares_dns_rr_get_str(input_dns_rr input_key)
 
 Источник: [ares_dns_record.h:953](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L953) · [ares_dns_record.h:960](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L960)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_4226932c0c050588"></a>
 ## `ares_dns_rr_get_ttl`
@@ -1532,6 +1626,8 @@ net\dns\cares\ares_dns_rr_get_ttl(input_rr)
 
 Источник: [ares_dns_record.h:786](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L786) · [ares_dns_record.h:791](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L791)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_f70f85b99395bb80"></a>
 ## `ares_dns_rr_get_type`
@@ -1561,6 +1657,8 @@ net\dns\cares\ares_dns_rr_get_type(input_rr)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [ares_dns_record.h:772](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L772) · [ares_dns_record.h:777](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L777)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_68cb4a1d8764fbf1"></a>
@@ -1593,6 +1691,8 @@ net\dns\cares\ares_dns_rr_get_u16(input_dns_rr input_key)
 
 Источник: [ares_dns_record.h:973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L973) · [ares_dns_record.h:980](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L980)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_93ce5fc85bf98ea8"></a>
 ## `ares_dns_rr_get_u32`
@@ -1623,6 +1723,8 @@ net\dns\cares\ares_dns_rr_get_u32(input_dns_rr input_key)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [ares_dns_record.h:983](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L983) · [ares_dns_record.h:990](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L990)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_4fdc58ba6fd48bd9"></a>
@@ -1655,6 +1757,8 @@ net\dns\cares\ares_dns_rr_get_u8(input_dns_rr input_key)
 
 Источник: [ares_dns_record.h:963](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L963) · [ares_dns_record.h:970](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L970)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_f99422192939846c"></a>
 ## `ares_dns_rr_key_datatype`
@@ -1684,6 +1788,8 @@ net\dns\cares\ares_dns_rr_key_datatype(input_key)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [ares_dns_record.h:540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L540) · [ares_dns_record.h:546](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L546)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_e0cb70d9a0b6cc87"></a>
@@ -1715,6 +1821,8 @@ net\dns\cares\ares_dns_rr_key_to_rec_type(input_key)
 
 Источник: [ares_dns_record.h:548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L548) · [ares_dns_record.h:554](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L554)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_c128aed7d890fa57"></a>
 ## `ares_dns_rr_key_tostr`
@@ -1744,6 +1852,8 @@ net\dns\cares\ares_dns_rr_key_tostr(input_key)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [ares_dns_record.h:447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L447) · [ares_dns_record.h:452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L452)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_ea14c86843b97f38"></a>
@@ -1777,6 +1887,8 @@ net\dns\cares\ares_dns_rr_set_addr(input_dns_rr input_key input_addr)
 
 Источник: [ares_dns_record.h:793](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L793) · [ares_dns_record.h:801](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L801)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_e8a43ab044c688a9"></a>
 ## `ares_dns_rr_set_addr6`
@@ -1808,6 +1920,8 @@ net\dns\cares\ares_dns_rr_set_addr6(input_dns_rr input_key input_addr)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [ares_dns_record.h:805](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L805) · [ares_dns_record.h:814](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L814)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_6ff1a0624ffafe35"></a>
@@ -1841,6 +1955,8 @@ net\dns\cares\ares_dns_rr_set_bin(input_dns_rr input_key input_val input_len)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [ares_dns_record.h:865](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L865) · [ares_dns_record.h:874](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L874)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_2f32d2f215d6b02f"></a>
@@ -1876,6 +1992,8 @@ net\dns\cares\ares_dns_rr_set_opt(input_dns_rr input_key input_opt input_val inp
 
 Источник: [ares_dns_record.h:907](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L907) · [ares_dns_record.h:916](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L916)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_8c8b5e2d0478c77e"></a>
 ## `ares_dns_rr_set_str`
@@ -1907,6 +2025,8 @@ net\dns\cares\ares_dns_rr_set_str(input_dns_rr input_key input_val)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [ares_dns_record.h:817](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L817) · [ares_dns_record.h:825](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L825)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_f1f3015036ab5d79"></a>
@@ -1940,6 +2060,8 @@ net\dns\cares\ares_dns_rr_set_u16(input_dns_rr input_key input_val)
 
 Источник: [ares_dns_record.h:841](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L841) · [ares_dns_record.h:849](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L849)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_1d710394ee00f7a6"></a>
 ## `ares_dns_rr_set_u32`
@@ -1971,6 +2093,8 @@ net\dns\cares\ares_dns_rr_set_u32(input_dns_rr input_key input_val)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [ares_dns_record.h:853](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L853) · [ares_dns_record.h:861](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L861)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_394d3770ab292d20"></a>
@@ -2004,6 +2128,8 @@ net\dns\cares\ares_dns_rr_set_u8(input_dns_rr input_key input_val)
 
 Источник: [ares_dns_record.h:829](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L829) · [ares_dns_record.h:837](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L837)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_a83a786e726ddfe5"></a>
 ## `ares_dns_section_tostr`
@@ -2033,6 +2159,8 @@ net\dns\cares\ares_dns_section_tostr(input_section)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [ares_dns_record.h:454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L454) · [ares_dns_record.h:459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L459)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_9ee4bebf729fdf66"></a>
@@ -2066,6 +2194,8 @@ net\dns\cares\ares_dns_write(input_dnsrec input_buf input_buf_len)
 
 Источник: [ares_dns_record.h:1092](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L1092) · [ares_dns_record.h:1100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L1100)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_15b5ce8c9d6d8513"></a>
 ## `ares_dup`
@@ -2074,8 +2204,8 @@ net\dns\cares\ares_dns_write(input_dnsrec input_buf input_buf_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@@ares_channel_t` | — |
-| `src` | `@const_ares_channel_t` | — |
+| `dest` | `@@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
+| `src` | `@const_ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2096,6 +2226,8 @@ net\dns\cares\ares_dup(input_dest input_src)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [ares_init.c:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/src/lib/ares_init.c#L471) · [ares.h:507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L507)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_cdc4f4f22f9795a8"></a>
@@ -2131,6 +2263,8 @@ net\dns\cares\ares_expand_name(input_encoded input_abuf input_alen input_s input
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_c486dcf8191f6586"></a>
 ## `ares_expand_string`
@@ -2165,6 +2299,8 @@ net\dns\cares\ares_expand_string(input_encoded input_abuf input_alen input_s inp
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_a0a0c8239d43796e"></a>
 ## `ares_fds`
@@ -2173,7 +2309,7 @@ net\dns\cares\ares_expand_string(input_encoded input_abuf input_alen input_s inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@const_ares_channel_t` | — |
+| `channel` | `@const_ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
 | `read_fds` | `@fd_set` | — |
 | `write_fds` | `@fd_set` | — |
 
@@ -2187,7 +2323,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ARES_OPT_EVENT_THREAD or ARES_OPT_SOCK_STATE
 
 Источник: [ares.h:906](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L906)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_b1064b31d55f5f3a"></a>
@@ -2217,6 +2353,8 @@ net\dns\cares\ares_free_data(input_dataptr)
 
 Источник: [ares_data.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/src/lib/ares_data.c#L32) · [ares.h:1149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1149)
 
+**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_68fdf2dc52c98222"></a>
 ## `ares_free_hostent`
@@ -2244,6 +2382,8 @@ net\dns\cares\ares_free_hostent(input_host)
 Источник: [ares.h:1147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1147)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_c49114d93684ea26"></a>
@@ -2273,6 +2413,8 @@ net\dns\cares\ares_free_string(input_str)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_5f018e78b7c0d450"></a>
 ## `ares_freeaddrinfo`
@@ -2301,6 +2443,8 @@ net\dns\cares\ares_freeaddrinfo(input_ai)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_3a76d772a579a006"></a>
 ## `ares_get_servers`
@@ -2309,7 +2453,7 @@ net\dns\cares\ares_freeaddrinfo(input_ai)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@const_ares_channel_t` | — |
+| `channel` | `@const_ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
 | `servers` | `@@struct_ares_addr_node` | — |
 
 ```c
@@ -2322,7 +2466,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_get_servers_csv ) int ares_get_servers 
 
 Источник: [ares.h:1191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1191)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_d9e2d1f368565667"></a>
@@ -2332,7 +2476,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_get_servers_csv ) int ares_get_servers 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@const_ares_channel_t` | — |
+| `channel` | `@const_ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -2352,7 +2496,7 @@ net\dns\cares\ares_get_servers_csv(input_channel)
 
 Источник: [ares.h:1189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1189)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_de6cfc047109d74b"></a>
@@ -2362,7 +2506,7 @@ net\dns\cares\ares_get_servers_csv(input_channel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@const_ares_channel_t` | — |
+| `channel` | `@const_ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
 | `servers` | `@@struct_ares_addr_port_node` | — |
 
 ```c
@@ -2375,7 +2519,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_get_servers_csv ) int ares_get_servers_
 
 Источник: [ares.h:1196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1196)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_15f3c8db47e42d04"></a>
@@ -2385,7 +2529,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_get_servers_csv ) int ares_get_servers_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@ares_channel_t` | — |
+| `channel` | `@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
 | `node` | `const_char_ptr` | — |
 | `service` | `const_char_ptr` | — |
 | `hints` | `@const_struct_ares_addrinfo_hints` | — |
@@ -2408,7 +2552,7 @@ net\dns\cares\ares_getaddrinfo(input_channel input_node input_service input_hint
 
 Источник: [ares.h:551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L551)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_89577fdb87e71175"></a>
@@ -2418,9 +2562,9 @@ net\dns\cares\ares_getaddrinfo(input_channel input_node input_service input_hint
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@ares_channel_t` | — |
+| `channel` | `@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
 | `addr` | `const_void_ptr` | — |
-| `addrlen` | `int` | — |
+| `addrlen` | `int` | Длина или размер данных, на которые ссылается `addr`. † |
 | `family` | `int` | — |
 | `callback` | `ares_host_callback` | — |
 | `arg` | `@` | — |
@@ -2441,7 +2585,7 @@ net\dns\cares\ares_gethostbyaddr(input_channel input_addr input_addrlen input_fa
 
 Источник: [ares.h:895](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L895)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_8b4dcaf574db13d7"></a>
@@ -2451,7 +2595,7 @@ net\dns\cares\ares_gethostbyaddr(input_channel input_addr input_addrlen input_fa
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@ares_channel_t` | — |
+| `channel` | `@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
 | `name` | `const_char_ptr` | — |
 | `family` | `int` | — |
 | `callback` | `ares_host_callback` | — |
@@ -2467,7 +2611,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_getaddrinfo ) void ares_gethostbyname (
 
 Источник: [ares.h:887](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L887)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_029ba1da4ebb3bdf"></a>
@@ -2477,7 +2621,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_getaddrinfo ) void ares_gethostbyname (
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@ares_channel_t` | — |
+| `channel` | `@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
 | `name` | `const_char_ptr` | — |
 | `family` | `int` | — |
 | `host` | `@@struct_hostent` | — |
@@ -2500,7 +2644,7 @@ net\dns\cares\ares_gethostbyname_file(input_channel input_name input_family inpu
 
 Источник: [ares.h:891](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L891)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_e9c711fad2fb8f29"></a>
@@ -2510,9 +2654,9 @@ net\dns\cares\ares_gethostbyname_file(input_channel input_name input_family inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@ares_channel_t` | — |
+| `channel` | `@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
 | `sa` | `@const_struct_sockaddr` | — |
-| `salen` | `ares_socklen_t` | — |
+| `salen` | `ares_socklen_t` | Длина или размер данных, на которые ссылается `sa`. † |
 | `flags` | `int` | — |
 | `callback` | `ares_nameinfo_callback` | — |
 | `arg` | `@` | — |
@@ -2533,7 +2677,7 @@ net\dns\cares\ares_getnameinfo(input_channel input_sa input_salen input_flags in
 
 Источник: [ares.h:899](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L899)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_288ca4cd988aecea"></a>
@@ -2543,9 +2687,9 @@ net\dns\cares\ares_getnameinfo(input_channel input_sa input_salen input_flags in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@const_ares_channel_t` | — |
+| `channel` | `@const_ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
 | `socks` | `@ares_socket_t` | — |
-| `numsocks` | `int` | — |
+| `numsocks` | `int` | Количество элементов `socks`. † |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ARES_OPT_EVENT_THREAD or ARES_OPT_SOCK_STATE_CB ) int ares_getsock ( const ares_channel_t * channel , ares_socket_t * socks , int numsocks )
@@ -2557,7 +2701,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ARES_OPT_EVENT_THREAD or ARES_OPT_SOCK_STATE
 
 Источник: [ares.h:911](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L911)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_2a1d5121729b5dcd"></a>
@@ -2594,6 +2738,8 @@ net\dns\cares\ares_inet_ntop(input_af input_src input_dst input_size)
 
 Источник: [inet_ntop.c:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/src/lib/inet_ntop.c#L56) · [ares.h:1199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1199)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_fff5ee4c01044ed1"></a>
 ## `ares_inet_pton`
@@ -2627,6 +2773,8 @@ net\dns\cares\ares_inet_pton(input_af input_src input_dst)
 
 Источник: [inet_net_pton.c:429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/src/lib/inet_net_pton.c#L429) · [ares.h:1202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1202)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_59e2ba490163eff2"></a>
 ## `ares_init`
@@ -2635,7 +2783,7 @@ net\dns\cares\ares_inet_pton(input_af input_src input_dst)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channelptr` | `@@ares_channel_t` | — |
+| `channelptr` | `@@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_init_options ) int ares_init ( ares_channel_t * * channelptr )
@@ -2649,6 +2797,8 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_init_options ) int ares_init ( ares_cha
 
 Источник: [ares_init.c:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/src/lib/ares_init.c#L51) · [ares.h:495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L495)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_991c18a082ed5e40"></a>
 ## `ares_init_options`
@@ -2657,7 +2807,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_init_options ) int ares_init ( ares_cha
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channelptr` | `@@ares_channel_t` | — |
+| `channelptr` | `@@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
 | `options` | `@const_struct_ares_options` | — |
 | `optmask` | `int` | — |
 
@@ -2679,7 +2829,7 @@ net\dns\cares\ares_init_options(input_channelptr input_options input_optmask)
 
 Источник: [ares.h:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L498)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_e8addecd50cc7713"></a>
@@ -2709,6 +2859,8 @@ net\dns\cares\ares_library_android_initialized()
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_d80d92fb038d9e2e"></a>
 ## `ares_library_cleanup`
@@ -2734,6 +2886,8 @@ net\dns\cares\ares_library_cleanup()
 Источник: [ares.h:491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L491)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_3a55036aae11e3df"></a>
@@ -2765,6 +2919,8 @@ net\dns\cares\ares_library_init(input_flags)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_6baf33201308c6cb"></a>
 ## `ares_library_init_android`
@@ -2795,6 +2951,8 @@ net\dns\cares\ares_library_init_android(input_connectivity_manager)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_698a5eec775b2fb5"></a>
 ## `ares_library_init_jvm`
@@ -2822,6 +2980,8 @@ net\dns\cares\ares_library_init_jvm(input_jvm)
 Источник: [ares.h:481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L481)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_fc92568cc42f1100"></a>
@@ -2856,6 +3016,8 @@ net\dns\cares\ares_library_init_mem(input_flags input_amalloc input_afree input_
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_cd8b686efdaccac9"></a>
 ## `ares_library_initialized`
@@ -2884,6 +3046,8 @@ net\dns\cares\ares_library_initialized()
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_34f55336748dadb8"></a>
 ## `ares_mkquery`
@@ -2898,7 +3062,7 @@ net\dns\cares\ares_library_initialized()
 | `id` | `ushort` | — |
 | `rd` | `int` | — |
 | `buf` | `@@uchar` | — |
-| `buflen` | `@int` | — |
+| `buflen` | `@int` | Длина или размер данных, на которые ссылается `buf`. † |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_record_create ) int ares_mkquery ( const char * name , int dnsclass , int type , unsigned short id , int rd , unsigned char * * buf , int * buflen )
@@ -2910,7 +3074,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_record_create ) int ares_mkquery ( 
 
 Источник: [ares.h:969](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L969)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_444979bf6982a56c"></a>
@@ -2924,7 +3088,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_record_create ) int ares_mkquery ( 
 | `alen` | `int` | — |
 | `host` | `@@struct_hostent` | — |
 | `addrttls` | `@struct_ares_addrttl` | — |
-| `naddrttls` | `@int` | — |
+| `naddrttls` | `@int` | Количество элементов `addrttls`. † |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_a_reply ( const unsigned char * abuf , int alen , struct hostent * * host , struct ares_addrttl * addrttls , int * naddrttls )
@@ -2938,6 +3102,8 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_a_reply ( co
 
 Источник: [ares.h:1098](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1098) · [ares.h:1106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1106)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_ff85b05e2a514ba7"></a>
 ## `ares_parse_aaaa_reply`
@@ -2950,7 +3116,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_a_reply ( co
 | `alen` | `int` | — |
 | `host` | `@@struct_hostent` | — |
 | `addrttls` | `@struct_ares_addr6ttl` | — |
-| `naddrttls` | `@int` | — |
+| `naddrttls` | `@int` | Количество элементов `addrttls`. † |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_aaaa_reply ( const unsigned char * abuf , int alen , struct hostent * * host , struct ares_addr6ttl * addrttls , int * naddrttls )
@@ -2962,7 +3128,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_aaaa_reply (
 
 Источник: [ares.h:1110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1110)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_4e93763143f1ac53"></a>
@@ -2988,6 +3154,8 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_caa_reply ( 
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_2d2e1fe3150272c1"></a>
 ## `ares_parse_mx_reply`
@@ -3011,6 +3179,8 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_mx_reply ( c
 Источник: [ares.h:1127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1127)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_865b1ce5110a50f5"></a>
@@ -3036,6 +3206,8 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_naptr_reply 
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_d8c54d3ac76afb16"></a>
 ## `ares_parse_ns_reply`
@@ -3060,6 +3232,8 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_ns_reply ( c
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_b7ade3b482baad48"></a>
 ## `ares_parse_ptr_reply`
@@ -3071,7 +3245,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_ns_reply ( c
 | `abuf` | `const_uchar_ptr` | — |
 | `alen` | `int` | — |
 | `addr` | `const_void_ptr` | — |
-| `addrlen` | `int` | — |
+| `addrlen` | `int` | Длина или размер данных, на которые ссылается `addr`. † |
 | `family` | `int` | — |
 | `host` | `@@struct_hostent` | — |
 
@@ -3085,7 +3259,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_ptr_reply ( 
 
 Источник: [ares.h:1117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1117)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_fc4340bd09fcf4f5"></a>
@@ -3111,6 +3285,8 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_soa_reply ( 
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_944c47b59f462df1"></a>
 ## `ares_parse_srv_reply`
@@ -3134,6 +3310,8 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_srv_reply ( 
 Источник: [ares.h:1124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1124)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_905a01a7abffc3f0"></a>
@@ -3159,6 +3337,8 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_txt_reply ( 
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_5731d24b8dfd6562"></a>
 ## `ares_parse_txt_reply_ext`
@@ -3182,6 +3362,8 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_txt_reply_ex
 Источник: [ares.h:1133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1133)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_c9145241c3e6e291"></a>
@@ -3207,6 +3389,8 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_uri_reply ( 
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_86dbe5150ff40109"></a>
 ## `ares_process`
@@ -3215,7 +3399,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_uri_reply ( 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@ares_channel_t` | — |
+| `channel` | `@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
 | `read_fds` | `@fd_set` | — |
 | `write_fds` | `@fd_set` | — |
 
@@ -3231,6 +3415,8 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_process_fds ) void ares_process ( ares_
 
 Источник: [ares_process.c:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/src/lib/ares_process.c#L406) · [ares.h:918](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L918)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_3a37d80311d6830f"></a>
 ## `ares_process_fd`
@@ -3239,7 +3425,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_process_fds ) void ares_process ( ares_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@ares_channel_t` | — |
+| `channel` | `@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
 | `read_fd` | `ares_socket_t` | — |
 | `write_fd` | `ares_socket_t` | — |
 
@@ -3259,7 +3445,7 @@ net\dns\cares\ares_process_fd(input_channel input_read_fd input_write_fd)
 
 Источник: [ares.h:961](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L961)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_b34497ee63110d14"></a>
@@ -3294,6 +3480,8 @@ net\dns\cares\ares_process_fds(input_channel input_events input_nevents input_fl
 
 Источник: [ares.h:943](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L943) · [ares.h:957](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L957)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_43e22a64386cf964"></a>
 ## `ares_process_pending_write`
@@ -3302,7 +3490,7 @@ net\dns\cares\ares_process_fds(input_channel input_events input_nevents input_fl
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@ares_channel_t` | — |
+| `channel` | `@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
 
 ```c
 CARES_EXTERN void ares_process_pending_write ( ares_channel_t * channel )
@@ -3320,7 +3508,7 @@ net\dns\cares\ares_process_pending_write(input_channel)
 
 Источник: [ares.h:546](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L546)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_53cf74c128c6a1db"></a>
@@ -3330,7 +3518,7 @@ net\dns\cares\ares_process_pending_write(input_channel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@ares_channel_t` | — |
+| `channel` | `@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
 | `name` | `const_char_ptr` | — |
 | `dnsclass` | `int` | — |
 | `type` | `int` | — |
@@ -3347,7 +3535,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_query_dnsrec ) void ares_query ( ares_c
 
 Источник: [ares.h:844](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L844)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_11409c9d5a38c999"></a>
@@ -3385,6 +3573,8 @@ net\dns\cares\ares_query_dnsrec(input_channel input_name input_dnsclass input_ty
 
 Источник: [ares.h:848](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L848) · [ares.h:860](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L860)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_699c3c3096d1aba2"></a>
 ## `ares_queue_active_queries`
@@ -3414,6 +3604,8 @@ net\dns\cares\ares_queue_active_queries(input_channel)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [ares.h:1224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1224) · [ares.h:1231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1231)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_71af72266a23225e"></a>
@@ -3448,6 +3640,8 @@ net\dns\cares\ares_queue_wait_empty(input_channel input_timeout_ms)
 
 Источник: [ares_threads.c:550](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/src/lib/util/ares_threads.c#L550) · [ares.h:1211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1211) · [ares.h:1220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1220)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_741974da32c24070"></a>
 ## `ares_reinit`
@@ -3456,7 +3650,7 @@ net\dns\cares\ares_queue_wait_empty(input_channel input_timeout_ms)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@ares_channel_t` | — |
+| `channel` | `@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
 
 **Тип результата LMX:** `ares_status_t`.
 
@@ -3476,7 +3670,7 @@ net\dns\cares\ares_reinit(input_channel)
 
 Источник: [ares.h:509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L509)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_7ebe9fafc20a6270"></a>
@@ -3486,7 +3680,7 @@ net\dns\cares\ares_reinit(input_channel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@const_ares_channel_t` | — |
+| `channel` | `@const_ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
 | `options` | `@struct_ares_options` | — |
 | `optmask` | `@int` | — |
 
@@ -3508,7 +3702,7 @@ net\dns\cares\ares_save_options(input_channel input_options input_optmask)
 
 Источник: [ares.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L502)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_1e5f90fa5f6dcce2"></a>
@@ -3518,7 +3712,7 @@ net\dns\cares\ares_save_options(input_channel input_options input_optmask)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@ares_channel_t` | — |
+| `channel` | `@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
 | `name` | `const_char_ptr` | — |
 | `dnsclass` | `int` | — |
 | `type` | `int` | — |
@@ -3536,6 +3730,8 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_search_dnsrec ) void ares_search ( ares
 **Форма вызова `ares_search`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [ares_search.c:428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/src/lib/ares_search.c#L428) · [ares.h:867](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L867)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_02347021975fa015"></a>
@@ -3572,6 +3768,8 @@ net\dns\cares\ares_search_dnsrec(input_channel input_dnsrec input_callback input
 
 Источник: [ares_search.c:477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/src/lib/ares_search.c#L477) · [ares.h:871](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L871) · [ares.h:882](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L882)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_46361b7488313b91"></a>
 ## `ares_send`
@@ -3580,7 +3778,7 @@ net\dns\cares\ares_search_dnsrec(input_channel input_dnsrec input_callback input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@ares_channel_t` | — |
+| `channel` | `@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
 | `qbuf` | `const_uchar_ptr` | — |
 | `qlen` | `int` | — |
 | `callback` | `ares_callback` | — |
@@ -3596,7 +3794,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_send_dnsrec ) void ares_send ( ares_cha
 
 Источник: [ares.h:824](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L824)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_fe47db7a87993a61"></a>
@@ -3632,6 +3830,8 @@ net\dns\cares\ares_send_dnsrec(input_channel input_dnsrec input_callback input_a
 
 Источник: [ares.h:828](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L828) · [ares.h:839](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L839)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_14f8ddbc0fe0c1be"></a>
 ## `ares_set_local_dev`
@@ -3640,7 +3840,7 @@ net\dns\cares\ares_send_dnsrec(input_channel input_dnsrec input_callback input_a
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@ares_channel_t` | — |
+| `channel` | `@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
 | `local_dev_name` | `const_char_ptr` | — |
 
 ```c
@@ -3661,6 +3861,8 @@ net\dns\cares\ares_set_local_dev(input_channel input_local_dev_name)
 
 Источник: [ares_init.c:595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/src/lib/ares_init.c#L595) · [ares.h:526](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L526) · [ares.h:527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L527)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_c5996966a624fd1e"></a>
 ## `ares_set_local_ip4`
@@ -3669,7 +3871,7 @@ net\dns\cares\ares_set_local_dev(input_channel input_local_dev_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@ares_channel_t` | — |
+| `channel` | `@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
 | `local_ip` | `uint` | — |
 
 ```c
@@ -3690,6 +3892,8 @@ net\dns\cares\ares_set_local_ip4(input_channel input_local_ip)
 
 Источник: [ares.h:515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L515) · [ares.h:519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L519)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_5a81d39361521666"></a>
 ## `ares_set_local_ip6`
@@ -3698,7 +3902,7 @@ net\dns\cares\ares_set_local_ip4(input_channel input_local_ip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@ares_channel_t` | — |
+| `channel` | `@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
 | `local_ip6` | `const_uchar_ptr` | — |
 
 ```c
@@ -3719,6 +3923,8 @@ net\dns\cares\ares_set_local_ip6(input_channel input_local_ip6)
 
 Источник: [ares_init.c:584](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/src/lib/ares_init.c#L584) · [ares.h:522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L522) · [ares.h:523](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L523)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_95ed920f8fd47384"></a>
 ## `ares_set_pending_write_cb`
@@ -3727,9 +3933,9 @@ net\dns\cares\ares_set_local_ip6(input_channel input_local_ip6)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@ares_channel_t` | — |
+| `channel` | `@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
 | `callback` | `ares_pending_write_cb` | — |
-| `user_data` | `@` | — |
+| `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 ```c
 CARES_EXTERN void ares_set_pending_write_cb ( ares_channel_t * channel , ares_pending_write_cb callback , void * user_data )
@@ -3747,7 +3953,7 @@ net\dns\cares\ares_set_pending_write_cb(input_channel input_callback input_user_
 
 Источник: [ares.h:542](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L542)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_b75362b8fd7ff0dd"></a>
@@ -3757,9 +3963,9 @@ net\dns\cares\ares_set_pending_write_cb(input_channel input_callback input_user_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@ares_channel_t` | — |
+| `channel` | `@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
 | `callback` | `ares_server_state_callback` | — |
-| `user_data` | `@` | — |
+| `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 ```c
 CARES_EXTERN void ares_set_server_state_callback ( ares_channel_t * channel , ares_server_state_callback callback , void * user_data )
@@ -3777,7 +3983,7 @@ net\dns\cares\ares_set_server_state_callback(input_channel input_callback input_
 
 Источник: [ares.h:538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L538)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_b1ad1ac624ed6bd5"></a>
@@ -3787,7 +3993,7 @@ net\dns\cares\ares_set_server_state_callback(input_channel input_callback input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@ares_channel_t` | — |
+| `channel` | `@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
 | `servers` | `@const_struct_ares_addr_node` | — |
 
 ```c
@@ -3800,7 +4006,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_set_servers_csv ) int ares_set_servers 
 
 Источник: [ares.h:1176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1176)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_715108815d0e7412"></a>
@@ -3810,7 +4016,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_set_servers_csv ) int ares_set_servers 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@ares_channel_t` | — |
+| `channel` | `@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
 | `servers` | `const_char_ptr` | — |
 
 **Тип результата LMX:** `int`.
@@ -3835,6 +4041,8 @@ net\dns\cares\ares_set_servers_csv(input_channel input_servers)
 
 Источник: [ares_update_servers.c:1347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/src/lib/ares_update_servers.c#L1347) · [ares.h:1184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1184) · [ares.h:1185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1185)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_9e7d233b6a4276af"></a>
 ## `ares_set_servers_ports`
@@ -3843,7 +4051,7 @@ net\dns\cares\ares_set_servers_csv(input_channel input_servers)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@ares_channel_t` | — |
+| `channel` | `@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
 | `servers` | `@const_struct_ares_addr_port_node` | — |
 
 ```c
@@ -3856,7 +4064,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_set_servers_ports_csv ) int ares_set_se
 
 Источник: [ares.h:1181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1181)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_25b6328d8178cc30"></a>
@@ -3866,7 +4074,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_set_servers_ports_csv ) int ares_set_se
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@ares_channel_t` | — |
+| `channel` | `@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
 | `servers` | `const_char_ptr` | — |
 
 **Тип результата LMX:** `int`.
@@ -3887,7 +4095,7 @@ net\dns\cares\ares_set_servers_ports_csv(input_channel input_servers)
 
 Источник: [ares.h:1187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1187)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_8fdfc5ebc0e98255"></a>
@@ -3897,9 +4105,9 @@ net\dns\cares\ares_set_servers_ports_csv(input_channel input_servers)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@ares_channel_t` | — |
+| `channel` | `@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
 | `callback` | `ares_sock_create_callback` | — |
-| `user_data` | `@` | — |
+| `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 ```c
 CARES_EXTERN void ares_set_socket_callback ( ares_channel_t * channel , ares_sock_create_callback callback , void * user_data )
@@ -3917,7 +4125,7 @@ net\dns\cares\ares_set_socket_callback(input_channel input_callback input_user_d
 
 Источник: [ares.h:530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L530)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_e8f5e9ed10e6718d"></a>
@@ -3927,9 +4135,9 @@ net\dns\cares\ares_set_socket_callback(input_channel input_callback input_user_d
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@ares_channel_t` | — |
+| `channel` | `@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
 | `callback` | `ares_sock_config_callback` | — |
-| `user_data` | `@` | — |
+| `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 ```c
 CARES_EXTERN void ares_set_socket_configure_callback ( ares_channel_t * channel , ares_sock_config_callback callback , void * user_data )
@@ -3947,7 +4155,7 @@ net\dns\cares\ares_set_socket_configure_callback(input_channel input_callback in
 
 Источник: [ares.h:534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L534)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_6d43c933f0fe6dc6"></a>
@@ -3957,9 +4165,9 @@ net\dns\cares\ares_set_socket_configure_callback(input_channel input_callback in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@ares_channel_t` | — |
+| `channel` | `@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
 | `funcs` | `@const_struct_ares_socket_functions` | — |
-| `user_data` | `@` | — |
+| `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_set_socket_functions_ex ) void ares_set_socket_functions ( ares_channel_t * channel , const struct ares_socket_functions * funcs , void * user_data )
@@ -3971,7 +4179,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_set_socket_functions_ex ) void ares_set
 
 Источник: [ares.h:579](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L579)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_8ed3763acd42b9f5"></a>
@@ -4005,6 +4213,8 @@ net\dns\cares\ares_set_socket_functions_ex(input_channel input_funcs input_user_
 
 Источник: [ares.h:805](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L805) · [ares.h:819](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L819)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_2d16246768afc03b"></a>
 ## `ares_set_sortlist`
@@ -4013,7 +4223,7 @@ net\dns\cares\ares_set_socket_functions_ex(input_channel input_funcs input_user_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@ares_channel_t` | — |
+| `channel` | `@ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
 | `sortstr` | `const_char_ptr` | — |
 
 **Тип результата LMX:** `int`.
@@ -4034,7 +4244,7 @@ net\dns\cares\ares_set_sortlist(input_channel input_sortstr)
 
 Источник: [ares.h:548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L548)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_62a605ecb60b1bde"></a>
@@ -4066,6 +4276,8 @@ net\dns\cares\ares_strerror(input_code)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_a168d376a044b0de"></a>
 ## `ares_threadsafety`
@@ -4094,6 +4306,8 @@ net\dns\cares\ares_threadsafety()
 
 Источник: [ares.h:1204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1204) · [ares.h:1208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1208)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
+
 
 <a id="method-capi_aba9e7c6d99a1a4c"></a>
 ## `ares_timeout`
@@ -4102,7 +4316,7 @@ net\dns\cares\ares_threadsafety()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@const_ares_channel_t` | — |
+| `channel` | `@const_ares_channel_t` | Канал асинхронного DNS-разрешения и состояние его запросов. † |
 | `maxtv` | `@struct_timeval` | — |
 | `tv` | `@struct_timeval` | — |
 
@@ -4124,7 +4338,7 @@ net\dns\cares\ares_timeout(input_channel input_maxtv input_tv)
 
 Источник: [ares.h:914](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L914)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)
 
 
 <a id="method-capi_c3ac82fe01cec1dd"></a>
@@ -4155,3 +4369,5 @@ net\dns\cares\ares_version(input_version)
 Источник: [ares.h:493](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L493)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Репозиторий: cares](https://github.com/c-ares/c-ares)

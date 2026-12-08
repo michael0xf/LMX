@@ -56,6 +56,8 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_ba6873cef6396084).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFReadRGBAImageOriented`](../../docs/core_catalog/bindings/image.lm2#L81838)
 
   Read the specified image into an ABGR-format rastertaking in account specified orientation.
@@ -71,6 +73,8 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
   Source: [tif_getimage.c:630](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_getimage.c#L630) · [tiffio.h:480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L480)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_863e3bba3696bc69).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFReadRGBAStrip`](../../docs/core_catalog/bindings/image.lm2#L81732)
 
@@ -88,6 +92,8 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_4c9231f42126911b).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFReadRGBAStripExt`](../../docs/core_catalog/bindings/image.lm2#L81748)
 
   **Call shape [`TIFFReadRGBAStripExt`](../../docs/core_catalog/bindings/image.lm2#L81748):**
@@ -98,9 +104,11 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [tiffio.h:486](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L486)
+  Source: [tiffio.h:486](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L486) · [tif_getimage.c:3432](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_getimage.c#L3432)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_cd8b457c903fdcb0).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFReadRGBATile`](../../docs/core_catalog/bindings/image.lm2#L81781)
 
@@ -118,6 +126,8 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_ff4e3f3b2ecfd4ce).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFReadRGBATileExt`](../../docs/core_catalog/bindings/image.lm2#L81817)
 
   **Call shape [`TIFFReadRGBATileExt`](../../docs/core_catalog/bindings/image.lm2#L81817):**
@@ -128,9 +138,11 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [tiffio.h:488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L488)
+  Source: [tiffio.h:488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L488) · [tif_getimage.c:3507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_getimage.c#L3507)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_8e58091c671188f5).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 <a id="family-read-tiles"></a>
 ### Reading tiles
@@ -159,6 +171,8 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_79772dcd77b41f63).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFReadEncodedTile`](../../docs/core_catalog/bindings/image.lm2#L81632)
 
   Read a tile of data and decompress the specified amount into the user-supplied buffer.
@@ -174,6 +188,8 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
   Source: [tif_read.c:1035](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_read.c#L1035) · [tiffio.h:572](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L572)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_319fbd1a381ed05a).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFReadRawTile`](../../docs/core_catalog/bindings/image.lm2#L81641)
 
@@ -191,6 +207,8 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_f27dedd1d73e13c9).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFReadTile`](../../docs/core_catalog/bindings/image.lm2#L81305)
 
   Read and decompress a tile of data. The tile is selected by the (x,y,z,s) coordinates.
@@ -206,6 +224,8 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
   Source: [tif_read.c:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_read.c#L1022) · [tiffio.h:562](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L562)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_84e6ffeda825c37a).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 <a id="family-read-strips"></a>
 ### Reading strips
@@ -234,6 +254,8 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_4ca06bd01fc79f91).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFReadRawStrip`](../../docs/core_catalog/bindings/image.lm2#L81591)
 
   Read a strip of data from the file.
@@ -249,6 +271,8 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
   Source: [tif_read.c:772](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_read.c#L772) · [tiffio.h:570](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L570)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_0a2a4603f90c33ba).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 <a id="family-read-lines"></a>
 ### Scanlines and input buffers
@@ -278,6 +302,8 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_cdc2701fa9b2720b).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFRasterScanlineSize`](../../docs/core_catalog/bindings/image.lm2#L82425)
 
   **Call shape [`TIFFRasterScanlineSize`](../../docs/core_catalog/bindings/image.lm2#L82425):**
@@ -291,6 +317,8 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
   Source: [tiffio.h:400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L400)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_3d3392e9d73b2725).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFRasterScanlineSize64`](../../docs/core_catalog/bindings/image.lm2#L82471)
 
@@ -308,6 +336,8 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_11dfc8b0ba97efd3).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFReadBufferSetup`](../../docs/core_catalog/bindings/image.lm2#L81252)
 
   Setup the raw data buffer in preparation for reading a strip of raw data. If the buffer is specified as zero, then a buffer of appropriate size is allocated by the library. Otherwise, the client must guarantee that the buffer is large enough to hold any individual strip of raw data.
@@ -323,6 +353,8 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
   Source: [tif_read.c:1477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_read.c#L1477) · [tiffio.h:440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L440)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_b4ffc73dad62de61).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFReadFromUserBuffer`](../../docs/core_catalog/bindings/image.lm2#L81692)
 
@@ -340,6 +372,8 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_0aa823f358536136).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFReadScanline`](../../docs/core_catalog/bindings/image.lm2#L81276)
 
   **Call shape [`TIFFReadScanline`](../../docs/core_catalog/bindings/image.lm2#L81276):**
@@ -353,6 +387,8 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
   Source: [tiffio.h:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L475)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_532880442c2a0dc9).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 <a id="family-read-directory"></a>
 ### Selecting a directory to read
@@ -381,6 +417,8 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_4cde705b661748e6).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFReadDirectory`](../../docs/core_catalog/bindings/image.lm2#L82416)
 
   Read the next TIFF directory from a file and convert it to the internal format. We read directories sequentially.
@@ -396,6 +434,8 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
   Source: [tif_dirread.c:4324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_dirread.c#L4324) · [tiffio.h:392](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L392)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_e9f0444ab9f7c29e).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFReadEXIFDirectory`](../../docs/core_catalog/bindings/image.lm2#L81402)
 
@@ -413,6 +453,8 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_ec3b982d4dd93cb4).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFReadGPSDirectory`](../../docs/core_catalog/bindings/image.lm2#L81409)
 
   --: EXIF-GPS custom directory reading as another special case of custom IFD.
@@ -428,6 +470,8 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
   Source: [tif_dirread.c:5565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_dirread.c#L5565) · [tiffio.h:396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L396)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_f3a1383a41b42dc3).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 <a id="family-read-chromaticity"></a>
 ### Chromaticity decoding
@@ -452,6 +496,8 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
   Source: [tiffio.h:619](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L619)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_1487229d27c7dc59).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 <a id="purpose-write"></a>
 ## Image writing
@@ -485,6 +531,8 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_617db38a761fd4a2).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFWriteRawTile`](../../docs/core_catalog/bindings/image.lm2#L81669)
 
   Write the supplied data to the specified strip. There must be space for the data; we don't check if strips overlap!
@@ -501,6 +549,8 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_9c328cc646a8e45b).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFWriteTile`](../../docs/core_catalog/bindings/image.lm2#L81316)
 
   Write and compress a tile of data. The tile is selected by the (x,y,z,s) coordinates.
@@ -516,6 +566,8 @@ Before writing, set dimensions, sample types and data organization through tags.
   Source: [tif_write.c:417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_write.c#L417) · [tiffio.h:564](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L564)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_19ec7bf35183aa91).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 <a id="family-write-strips"></a>
 ### Writing strips
@@ -544,6 +596,8 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_6b16e2d9fe14ac5b).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFWriteRawStrip`](../../docs/core_catalog/bindings/image.lm2#L81616)
 
   Write the supplied data to the specified strip.
@@ -559,6 +613,8 @@ Before writing, set dimensions, sample types and data organization through tags.
   Source: [tif_write.c:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_write.c#L357) · [tiffio.h:581](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L581)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_dcf0dd20aa8c5a8c).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 <a id="family-write-lines"></a>
 ### Scanlines and output buffers
@@ -587,6 +643,8 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_d7db1f3e93a3fddb).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFWriteBufferSetup`](../../docs/core_catalog/bindings/image.lm2#L81260)
 
   Setup the raw data buffer used for encoding.
@@ -603,6 +661,8 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_96404151f108f5b0).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFWriteScanline`](../../docs/core_catalog/bindings/image.lm2#L81284)
 
   **Call shape [`TIFFWriteScanline`](../../docs/core_catalog/bindings/image.lm2#L81284):**
@@ -616,6 +676,8 @@ Before writing, set dimensions, sample types and data organization through tags.
   Source: [tiffio.h:477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L477)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_9ebf776d5177c96c).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 <a id="family-write-directory"></a>
 ### Writing an image directory
@@ -643,6 +705,8 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_5f569faf90aca047).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFWriteCustomDirectory`](../../docs/core_catalog/bindings/image.lm2#L81355)
 
   **Call shape [`TIFFWriteCustomDirectory`](../../docs/core_catalog/bindings/image.lm2#L81355):**
@@ -653,9 +717,11 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [tiffio.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L457)
+  Source: [tiffio.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L457) · [tif_dirwrite.c:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_dirwrite.c#L303)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_4d69ea5273519ed3).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFWriteDirectory`](../../docs/core_catalog/bindings/image.lm2#L82309)
 
@@ -672,6 +738,8 @@ Before writing, set dimensions, sample types and data organization through tags.
   Source: [tif_dirwrite.c:232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_dirwrite.c#L232) · [tiffio.h:456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L456)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_a919531025ef3d06).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 <a id="family-write-finish"></a>
 ### Write checks and flushing
@@ -700,6 +768,8 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_f6195af5dbe83e48).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFFlushData`](../../docs/core_catalog/bindings/image.lm2#L82409)
 
   Flush buffered data to the file.
@@ -715,6 +785,8 @@ Before writing, set dimensions, sample types and data organization through tags.
   Source: [tif_flush.c:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_flush.c#L137) · [tiffio.h:387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L387)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_559f8fa69fd607f2).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFSetWriteOffset`](../../docs/core_catalog/bindings/image.lm2#L81421)
 
@@ -732,6 +804,8 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_faa83f12d3a96423).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFWriteCheck`](../../docs/core_catalog/bindings/image.lm2#L81208)
 
   Verify file is writable and that the directory information is setup properly. In doing the latter we also "freeze" the state of the directory so that important information is not changed.
@@ -747,6 +821,8 @@ Before writing, set dimensions, sample types and data organization through tags.
   Source: [tif_write.c:635](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_write.c#L635) · [tiffio.h:443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L443)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_8a2ec1a9c73af85f).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 <a id="family-write-chromaticity"></a>
 ### Chromaticity encoding
@@ -771,6 +847,8 @@ Before writing, set dimensions, sample types and data organization through tags.
   Source: [tiffio.h:631](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L631)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_1d060f56690b4b9b).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 <a id="purpose-directories"></a>
 ## Directories, tags and metadata
@@ -810,6 +888,8 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_dca1c65fad6c17d4).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFFieldDataType`](../../docs/core_catalog/bindings/image.lm2#L82552)
 
   **Call shape [`TIFFFieldDataType`](../../docs/core_catalog/bindings/image.lm2#L82552):**
@@ -820,9 +900,11 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [tiffio.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L357)
+  Source: [tiffio.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L357) · [tif_dirinfo.c:959](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_dirinfo.c#L959)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_5b670b232d17c9f4).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFFieldIsAnonymous`](../../docs/core_catalog/bindings/image.lm2#L82570)
 
@@ -834,9 +916,11 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [tiffio.h:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L367)
+  Source: [tiffio.h:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L367) · [tif_dirinfo.c:967](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_dirinfo.c#L967)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_23a61b4e5c0db6ca).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFFieldName`](../../docs/core_catalog/bindings/image.lm2#L82561)
 
@@ -848,9 +932,11 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [tiffio.h:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L356)
+  Source: [tiffio.h:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L356) · [tif_dirinfo.c:957](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_dirinfo.c#L957)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_913e1579e5066dd2).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFFieldPassCount`](../../docs/core_catalog/bindings/image.lm2#L82575)
 
@@ -862,9 +948,11 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [tiffio.h:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L358)
+  Source: [tiffio.h:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L358) · [tif_dirinfo.c:961](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_dirinfo.c#L961)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_8489bb758c25b9d5).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFFieldSetGetCountSize`](../../docs/core_catalog/bindings/image.lm2#L82587)
 
@@ -882,6 +970,8 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_5230f1cf4da420d7).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFFieldSetGetSize`](../../docs/core_catalog/bindings/image.lm2#L82595)
 
   Return internal storage size of TIFFSetGetFieldType in bytes. TIFFSetField() and TIFFGetField() have to provide the parameter accordingly. Replaces internal functions _TIFFDataSize() and _TIFFSetGetFieldSize() with now extern available function TIFFFieldSetGetSize().
@@ -898,6 +988,8 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_e14f409ed493cebb).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFFieldTag`](../../docs/core_catalog/bindings/image.lm2#L82609)
 
   **Call shape [`TIFFFieldTag`](../../docs/core_catalog/bindings/image.lm2#L82609):**
@@ -908,9 +1000,11 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [tiffio.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L355)
+  Source: [tiffio.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L355) · [tif_dirinfo.c:955](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_dirinfo.c#L955)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_a32cf226c4f86d2c).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFFieldWithName`](../../docs/core_catalog/bindings/image.lm2#L81161)
 
@@ -922,9 +1016,11 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [tiffio.h:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L353)
+  Source: [tiffio.h:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L353) · [tif_dirinfo.c:944](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_dirinfo.c#L944)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_2fc87dccb6479729).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFFieldWithTag`](../../docs/core_catalog/bindings/image.lm2#L81460)
 
@@ -936,9 +1032,11 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [tiffio.h:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L352)
+  Source: [tiffio.h:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L352) · [tif_dirinfo.c:933](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_dirinfo.c#L933)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_1945b6f1842bfd18).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFFindField`](../../docs/core_catalog/bindings/image.lm2#L81565)
 
@@ -950,9 +1048,11 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [tiffio.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L351)
+  Source: [tiffio.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L351) · [tif_dirinfo.c:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_dirinfo.c#L881)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_bf185ab1a2612a30).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFGetField`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_2b008a5394fb44b1)
 
@@ -962,6 +1062,8 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_2b008a5394fb44b1).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFGetFieldDefaulted`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_b4fcd502ccb905ce)
 
   **Call form `TIFFGetFieldDefaulted`:** variadic arguments require a finite typed specialization
@@ -969,6 +1071,8 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
   Source: [tiffio.h:390](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L390)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_b4fcd502ccb905ce).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFGetTagListCount`](../../docs/core_catalog/bindings/image.lm2#L82247)
 
@@ -986,6 +1090,8 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_1b9d32b0a518e2f2).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFGetTagListEntry`](../../docs/core_catalog/bindings/image.lm2#L81192)
 
   **Call shape [`TIFFGetTagListEntry`](../../docs/core_catalog/bindings/image.lm2#L81192):**
@@ -996,9 +1102,11 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [tiffio.h:339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L339)
+  Source: [tiffio.h:339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L339) · [tif_extension.c:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_extension.c#L42)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_6e8a6abc74f90ea2).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFMergeFieldInfo`](../../docs/core_catalog/bindings/image.lm2#L81126)
 
@@ -1010,9 +1118,11 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [tiffio.h:666](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L666)
+  Source: [tiffio.h:666](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L666) · [tif_dirinfo.c:1244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_dirinfo.c#L1244)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_ecc289faeb7dc23e).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFOpenOptionsSetWarnAboutUnknownTags`](../../docs/core_catalog/bindings/image.lm2#L81005)
 
@@ -1030,6 +1140,8 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_a6bef27d58dc8fcf).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFSetField`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_ab3690704a5f8f8a)
 
   **Call form `TIFFSetField`:** variadic arguments require a finite typed specialization
@@ -1037,6 +1149,8 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
   Source: [tiffio.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L453)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_ab3690704a5f8f8a).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFSetTagExtender`](../../docs/core_catalog/bindings/image.lm2#L80561)
 
@@ -1051,6 +1165,8 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
   Source: [tiffio.h:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L556)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_0e36a2e402132539).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFUnsetField`](../../docs/core_catalog/bindings/image.lm2#L81449)
 
@@ -1068,6 +1184,8 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_80116722000e87e3).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFVGetField`](../../docs/core_catalog/bindings/image.lm2#L81906)
 
   Like TIFFGetField, but taking a varargs parameter list. This routine is useful for building higher-level interfaces on top of the library.
@@ -1083,6 +1201,8 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
   Source: [tif_dir.c:1618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_dir.c#L1618) · [tiffio.h:389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L389)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_6e9f2e354f94add4).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFVGetFieldDefaulted`](../../docs/core_catalog/bindings/image.lm2#L81914)
 
@@ -1100,6 +1220,8 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_c10f304ef092d5dd).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFVSetField`](../../docs/core_catalog/bindings/image.lm2#L81891)
 
   Like TIFFSetField, but taking a varargs parameter list. This routine is useful for building higher-level interfaces on top of the library.
@@ -1116,6 +1238,8 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_e0de4c18a277a747).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFFieldReadCount`](../../docs/core_catalog/bindings/image.lm2#L82580)
 
   **Call shape [`TIFFFieldReadCount`](../../docs/core_catalog/bindings/image.lm2#L82580):**
@@ -1126,9 +1250,11 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [tiffio.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L359)
+  Source: [tiffio.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L359) · [tif_dirinfo.c:963](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_dirinfo.c#L963)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_0c2100868675643c).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFFieldWriteCount`](../../docs/core_catalog/bindings/image.lm2#L82600)
 
@@ -1140,9 +1266,11 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [tiffio.h:360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L360)
+  Source: [tiffio.h:360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L360) · [tif_dirinfo.c:965](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_dirinfo.c#L965)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_08a1474bca012659).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 <a id="family-directories-directories"></a>
 ### Directory navigation and layout
@@ -1174,6 +1302,8 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_5ee4b887845d9bf6).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFCreateCustomDirectory`](../../docs/core_catalog/bindings/image.lm2#L81328)
 
   **Call shape [`TIFFCreateCustomDirectory`](../../docs/core_catalog/bindings/image.lm2#L81328):**
@@ -1184,9 +1314,11 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [tiffio.h:446](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L446)
+  Source: [tiffio.h:446](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L446) · [tif_dir.c:1742](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_dir.c#L1742)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_6bf1c0aec1268038).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFCreateDirectory`](../../docs/core_catalog/bindings/image.lm2#L82201)
 
@@ -1204,6 +1336,8 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_23b071c619d9eab0).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFCreateEXIFDirectory`](../../docs/core_catalog/bindings/image.lm2#L82206)
 
   **Call shape [`TIFFCreateEXIFDirectory`](../../docs/core_catalog/bindings/image.lm2#L82206):**
@@ -1214,9 +1348,11 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [tiffio.h:447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L447)
+  Source: [tiffio.h:447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L447) · [tif_dir.c:1767](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_dir.c#L1767)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_5a11271476b2fbd4).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFCreateGPSDirectory`](../../docs/core_catalog/bindings/image.lm2#L82212)
 
@@ -1234,6 +1370,8 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_38b3ee78405a08cc).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFCurrentDirOffset`](../../docs/core_catalog/bindings/image.lm2#L82384)
 
   Return file offset of the current directory.
@@ -1249,6 +1387,8 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
   Source: [tif_dir.c:2257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_dir.c#L2257) · [tiffio.h:437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L437)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_20a04f8ee4e0230f).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFCurrentDirectory`](../../docs/core_catalog/bindings/image.lm2#L82330)
 
@@ -1266,6 +1406,8 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_868688993e9bc2fe).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFFreeDirectory`](../../docs/core_catalog/bindings/image.lm2#L82393)
 
   Release storage associated with a directory.
@@ -1281,6 +1423,8 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
   Source: [tif_dir.c:1656](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_dir.c#L1656) · [tiffio.h:444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L444)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_8689ece2a64e6379).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFGetStrileOffset`](../../docs/core_catalog/bindings/image.lm2#L81528)
 
@@ -1298,6 +1442,8 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_7875a8ce1a075a56).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFGetStrileOffsetWithErr`](../../docs/core_catalog/bindings/image.lm2#L81715)
 
   Return the value of the TileOffsets/StripOffsets array for the specified tile/strile
@@ -1313,6 +1459,8 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
   Source: [tif_dirread.c:8512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_dirread.c#L8512) · [tiffio.h:607](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L607)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_b4d8378c3f655c3c).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFLastDirectory`](../../docs/core_catalog/bindings/image.lm2#L82289)
 
@@ -1330,6 +1478,8 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_86ece1600e0f5b9e).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFPrintDirectory`](../../docs/core_catalog/bindings/image.lm2#L81222)
 
   Print the contents of the current directory to the specified stdio file stream.
@@ -1345,6 +1495,8 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
   Source: [tif_print.c:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_print.c#L244) · [tiffio.h:474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L474)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_f9e78e8d853eec90).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFSetDirectory`](../../docs/core_catalog/bindings/image.lm2#L81368)
 
@@ -1362,6 +1514,8 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_ab883e94cc4792b6).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFSetSubDirectory`](../../docs/core_catalog/bindings/image.lm2#L81928)
 
   Set the current directory to be the directory located at the specified file offset. This interface is used mainly to access directories linked with the SubIFD tag (e.g. thumbnail images).
@@ -1378,6 +1532,8 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_f7611985755f4d20).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFUnlinkDirectory`](../../docs/core_catalog/bindings/image.lm2#L81376)
 
   Unlink the specified directory from the directory chain. Note: First directory starts with number dirn=1. This is different to TIFFSetDirectory() where the first directory starts with zero.
@@ -1393,6 +1549,8 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
   Source: [tif_dir.c:2268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_dir.c#L2268) · [tiffio.h:452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L452)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_8eda840c1ac7f599).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 <a id="family-directories-striles"></a>
 ### Strip and tile tables
@@ -1420,6 +1578,8 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_3f451298305ee3fb).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFForceStrileArrayWriting`](../../docs/core_catalog/bindings/image.lm2#L82235)
 
   This is an advanced writing function that must be used in a particular sequence, and together with TIFFDeferStrileArrayWriting(), to make its intended effect. Its aim is to force the writing of the [Strip/Tile][Offsets/ByteCounts] arrays at the end of the file, when they have not yet been rewritten.
@@ -1435,6 +1595,8 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
   Source: [tif_flush.c:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_flush.c#L57) · [tiffio.h:461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L461)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_b15fa1d0e83e876a).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFGetStrileByteCount`](../../docs/core_catalog/bindings/image.lm2#L81521)
 
@@ -1452,6 +1614,8 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_415a7315472816f7).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFGetStrileByteCountWithErr`](../../docs/core_catalog/bindings/image.lm2#L81707)
 
   Return the value of the TileByteCounts/StripByteCounts array for the specified tile/strile
@@ -1467,6 +1631,8 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
   Source: [tif_dirread.c:8529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_dirread.c#L8529) · [tiffio.h:609](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L609)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_b4f686f54d79ca21).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 <a id="purpose-tiles"></a>
 ## Tiles, strips and sizes
@@ -1499,6 +1665,8 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_d7d9a70488e0fc69).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFComputeStrip`](../../docs/core_catalog/bindings/image.lm2#L81763)
 
   Compute which strip a (row,sample) value is in.
@@ -1514,6 +1682,8 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
   Source: [tif_strip.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_strip.c#L32) · [tiffio.h:566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L566)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_843d1824801f5d1f).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFComputeTile`](../../docs/core_catalog/bindings/image.lm2#L81875)
 
@@ -1531,6 +1701,8 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_e7ff8f0f575ff3c8).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFCurrentRow`](../../docs/core_catalog/bindings/image.lm2#L82356)
 
   Return current row being read/written.
@@ -1546,6 +1718,8 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
   Source: [tif_open.c:868](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_open.c#L868) · [tiffio.h:434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L434)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_7887e78c9af88c88).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFCurrentStrip`](../../docs/core_catalog/bindings/image.lm2#L82362)
 
@@ -1563,6 +1737,8 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_30d158839436359e).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFCurrentTile`](../../docs/core_catalog/bindings/image.lm2#L82455)
 
   Return current tile.
@@ -1578,6 +1754,8 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
   Source: [tif_open.c:883](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_open.c#L883) · [tiffio.h:439](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L439)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_271b4d4a42e5ff5b).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFDefaultStripSize`](../../docs/core_catalog/bindings/image.lm2#L81509)
 
@@ -1595,6 +1773,8 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_7f9680242e78a362).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFDefaultTileSize`](../../docs/core_catalog/bindings/image.lm2#L81343)
 
   Compute a default tile size based on the image characteristics and a requested value. If a request is <1 then we choose a size according to certain heuristics.
@@ -1610,6 +1790,8 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
   Source: [tif_tile.c:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_tile.c#L254) · [tiffio.h:414](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L414)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_b1cf2f88c39b7d4e).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFGetSizeProc`](../../docs/core_catalog/bindings/image.lm2#L82163)
 
@@ -1627,6 +1809,8 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_792bd1bd025a65c6).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFNumberOfDirectories`](../../docs/core_catalog/bindings/image.lm2#L82336)
 
   Count the number of directories in a file.
@@ -1642,6 +1826,8 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
   Source: [tif_dir.c:2066](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_dir.c#L2066) · [tiffio.h:436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L436)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_c3255f8fc70ac1b8).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFNumberOfStrips`](../../docs/core_catalog/bindings/image.lm2#L82368)
 
@@ -1659,6 +1845,8 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_d4b9df1ecb67ba36).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFNumberOfTiles`](../../docs/core_catalog/bindings/image.lm2#L82374)
 
   Compute how many tiles are in an image.
@@ -1675,6 +1863,8 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_fe0f060a176adfa4).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFRawStripSize`](../../docs/core_catalog/bindings/image.lm2#L81539)
 
   **Call shape [`TIFFRawStripSize`](../../docs/core_catalog/bindings/image.lm2#L81539):**
@@ -1688,6 +1878,8 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
   Source: [tiffio.h:404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L404)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_3eac30a68537a58c).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFRawStripSize64`](../../docs/core_catalog/bindings/image.lm2#L81551)
 
@@ -1705,6 +1897,8 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_953253e1220d3ca5).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFScanlineSize`](../../docs/core_catalog/bindings/image.lm2#L82430)
 
   **Call shape [`TIFFScanlineSize`](../../docs/core_catalog/bindings/image.lm2#L82430):**
@@ -1718,6 +1912,8 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
   Source: [tiffio.h:398](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L398)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_041f379714864404).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFScanlineSize64`](../../docs/core_catalog/bindings/image.lm2#L82480)
 
@@ -1735,6 +1931,8 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_1a6ec3c9113a2c9e).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFSetupStrips`](../../docs/core_catalog/bindings/image.lm2#L82302)
 
   **Call shape [`TIFFSetupStrips`](../../docs/core_catalog/bindings/image.lm2#L82302):**
@@ -1749,6 +1947,8 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_0a27f26c3b2c3576).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFStripSize`](../../docs/core_catalog/bindings/image.lm2#L82435)
 
   **Call shape [`TIFFStripSize`](../../docs/core_catalog/bindings/image.lm2#L82435):**
@@ -1762,6 +1962,8 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
   Source: [tiffio.h:402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L402)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_41e4d8a19c0c0dc0).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFStripSize64`](../../docs/core_catalog/bindings/image.lm2#L82486)
 
@@ -1779,6 +1981,8 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_aae128034e23d557).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFTileRowSize`](../../docs/core_catalog/bindings/image.lm2#L82440)
 
   **Call shape [`TIFFTileRowSize`](../../docs/core_catalog/bindings/image.lm2#L82440):**
@@ -1792,6 +1996,8 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
   Source: [tiffio.h:408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L408)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_8b7337419c298b30).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFTileRowSize64`](../../docs/core_catalog/bindings/image.lm2#L82492)
 
@@ -1809,6 +2015,8 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_8196b5263367e9b0).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFTileSize`](../../docs/core_catalog/bindings/image.lm2#L82445)
 
   **Call shape [`TIFFTileSize`](../../docs/core_catalog/bindings/image.lm2#L82445):**
@@ -1822,6 +2030,8 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
   Source: [tiffio.h:410](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L410)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_f3d03e38144f0933).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFTileSize64`](../../docs/core_catalog/bindings/image.lm2#L82498)
 
@@ -1839,6 +2049,8 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_1f5dab2d7c1602eb).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFVStripSize`](../../docs/core_catalog/bindings/image.lm2#L81471)
 
   **Call shape [`TIFFVStripSize`](../../docs/core_catalog/bindings/image.lm2#L81471):**
@@ -1852,6 +2064,8 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
   Source: [tiffio.h:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L406)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_58e8ca0381008125).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFVStripSize64`](../../docs/core_catalog/bindings/image.lm2#L81489)
 
@@ -1869,6 +2083,8 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_ca5bede6ba017b51).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFVTileSize`](../../docs/core_catalog/bindings/image.lm2#L81477)
 
   **Call shape [`TIFFVTileSize`](../../docs/core_catalog/bindings/image.lm2#L81477):**
@@ -1882,6 +2098,8 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
   Source: [tiffio.h:412](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L412)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_c80a3d2af5e14b65).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFVTileSize64`](../../docs/core_catalog/bindings/image.lm2#L81496)
 
@@ -1898,6 +2116,8 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
   Source: [tif_tile.c:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_tile.c#L223) · [tiffio.h:411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L411)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_c8578504c8149dad).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 <a id="purpose-colors"></a>
 ## Colors and conversions
@@ -1936,6 +2156,8 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_2a83eef3b8fde6e7).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFCIELabToXYZ`](../../docs/core_catalog/bindings/image.lm2#L80968)
 
   Convert color value from the CIE L*a*b* 1976 space to CIE XYZ.
@@ -1952,6 +2174,8 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_600338a7ca3e5721).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFRGBAImageBegin`](../../docs/core_catalog/bindings/image.lm2#L81048)
 
   **Call shape [`TIFFRGBAImageBegin`](../../docs/core_catalog/bindings/image.lm2#L81048):**
@@ -1962,9 +2186,11 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [tiffio.h:491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L491)
+  Source: [tiffio.h:491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L491) · [tif_getimage.c:311](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_getimage.c#L311)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_42836e305fd73d7b).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFRGBAImageEnd`](../../docs/core_catalog/bindings/image.lm2#L82542)
 
@@ -1980,6 +2206,8 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_2372a73a4af01b09).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFRGBAImageGet`](../../docs/core_catalog/bindings/image.lm2#L81064)
 
   **Call shape [`TIFFRGBAImageGet`](../../docs/core_catalog/bindings/image.lm2#L81064):**
@@ -1994,6 +2222,8 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_327d51e00922fa33).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFRGBAImageOK`](../../docs/core_catalog/bindings/image.lm2#L81112)
 
   **Call shape [`TIFFRGBAImageOK`](../../docs/core_catalog/bindings/image.lm2#L81112):**
@@ -2004,9 +2234,11 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [tiffio.h:490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L490)
+  Source: [tiffio.h:490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L490) · [tif_getimage.c:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_getimage.c#L84)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_c3b86d9dcf1f64f7).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFReverseBits`](../../docs/core_catalog/bindings/image.lm2#L82037)
 
@@ -2022,6 +2254,8 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_141fc35b342c54e2).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFSwabArrayOfDouble`](../../docs/core_catalog/bindings/image.lm2#L81953)
 
   **Call shape [`TIFFSwabArrayOfDouble`](../../docs/core_catalog/bindings/image.lm2#L81953):**
@@ -2035,6 +2269,8 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
   Source: [tiffio.h:601](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L601)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_c75172a049f460f0).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFSwabArrayOfFloat`](../../docs/core_catalog/bindings/image.lm2#L81993)
 
@@ -2050,6 +2286,8 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_484c1f4b618834e4).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFSwabArrayOfLong`](../../docs/core_catalog/bindings/image.lm2#L82015)
 
   **Call shape [`TIFFSwabArrayOfLong`](../../docs/core_catalog/bindings/image.lm2#L82015):**
@@ -2063,6 +2301,8 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
   Source: [tiffio.h:598](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L598)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_e4ee8b9e92d256d7).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFSwabArrayOfLong8`](../../docs/core_catalog/bindings/image.lm2#L82026)
 
@@ -2078,6 +2318,8 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_516882ab55283a80).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFSwabArrayOfShort`](../../docs/core_catalog/bindings/image.lm2#L82004)
 
   **Call shape [`TIFFSwabArrayOfShort`](../../docs/core_catalog/bindings/image.lm2#L82004):**
@@ -2091,6 +2333,8 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
   Source: [tiffio.h:596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L596)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_9d52ebecbf3326b4).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFSwabArrayOfTriples`](../../docs/core_catalog/bindings/image.lm2#L82047)
 
@@ -2106,6 +2350,8 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_227d656ebd7432f7).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFSwabDouble`](../../docs/core_catalog/bindings/image.lm2#L82618)
 
   **Call shape [`TIFFSwabDouble`](../../docs/core_catalog/bindings/image.lm2#L82618):**
@@ -2119,6 +2365,8 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
   Source: [tiffio.h:595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L595)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_cf72dd17e4edf009).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFSwabFloat`](../../docs/core_catalog/bindings/image.lm2#L82627)
 
@@ -2134,6 +2382,8 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_e2b5499b719023a9).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFSwabLong`](../../docs/core_catalog/bindings/image.lm2#L82646)
 
   **Call shape [`TIFFSwabLong`](../../docs/core_catalog/bindings/image.lm2#L82646):**
@@ -2148,6 +2398,8 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_0b8054fd0565a9de).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFSwabLong8`](../../docs/core_catalog/bindings/image.lm2#L82655)
 
   **Call shape [`TIFFSwabLong8`](../../docs/core_catalog/bindings/image.lm2#L82655):**
@@ -2161,6 +2413,8 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
   Source: [tiffio.h:593](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L593)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_4173a3c9b4de31e9).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFSwabShort`](../../docs/core_catalog/bindings/image.lm2#L82637)
 
@@ -2178,6 +2432,8 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_734fa8948d2118f0).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFXYZToRGB`](../../docs/core_catalog/bindings/image.lm2#L80931)
 
   Convert color value from the XYZ space to RGB.
@@ -2193,6 +2449,8 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
   Source: [tif_color.c:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_color.c#L86) · [tiffio.h:641](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L641)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_b89f3b03741355b3).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFYCbCrToRGBInit`](../../docs/core_catalog/bindings/image.lm2#L81079)
 
@@ -2210,6 +2468,8 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_64f7e6315e64ab2c).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFYCbCrtoRGB`](../../docs/core_catalog/bindings/image.lm2#L81100)
 
   **Call shape [`TIFFYCbCrtoRGB`](../../docs/core_catalog/bindings/image.lm2#L81100):**
@@ -2223,6 +2483,8 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
   Source: [tiffio.h:645](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L645)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_03f7623eee27e85d).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\XYZtoRGB24`](../../docs/core_catalog/bindings/image.lm2#L81982)
 
@@ -2238,6 +2500,8 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_34f84cf4f4f0c972).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\LogL10fromY`](../../docs/core_catalog/bindings/image.lm2#L80873)
 
   **Call shape [`LogL10fromY`](../../docs/core_catalog/bindings/image.lm2#L80873):**
@@ -2251,6 +2515,8 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
   Source: [tiffio.h:630](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L630)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_eeec952f04222238).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\LogL10toY`](../../docs/core_catalog/bindings/image.lm2#L80743)
 
@@ -2274,6 +2540,8 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_a5bc24f63861b7ce).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\LogL16fromY`](../../docs/core_catalog/bindings/image.lm2#L80879)
 
   **Call shape [`LogL16fromY`](../../docs/core_catalog/bindings/image.lm2#L80879):**
@@ -2287,6 +2555,8 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
   Source: [tiffio.h:629](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L629)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_6a8196a96eae671d).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\LogL16toY`](../../docs/core_catalog/bindings/image.lm2#L80748)
 
@@ -2302,6 +2572,8 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_4fca2cdd7ed0edba).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\LogLuv24fromXYZ`](../../docs/core_catalog/bindings/image.lm2#L81965)
 
   **Call shape [`LogLuv24fromXYZ`](../../docs/core_catalog/bindings/image.lm2#L81965):**
@@ -2315,6 +2587,8 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
   Source: [tiffio.h:632](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L632)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_5db8d9a7cc3299ac).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\LogLuv24toXYZ`](../../docs/core_catalog/bindings/image.lm2#L82072)
 
@@ -2330,6 +2604,8 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_106d81dd4e0dadd6).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\LogLuv32fromXYZ`](../../docs/core_catalog/bindings/image.lm2#L81971)
 
   **Call shape [`LogLuv32fromXYZ`](../../docs/core_catalog/bindings/image.lm2#L81971):**
@@ -2344,6 +2620,8 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_f4445094569745d7).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\LogLuv32toXYZ`](../../docs/core_catalog/bindings/image.lm2#L82078)
 
   **Call shape [`LogLuv32toXYZ`](../../docs/core_catalog/bindings/image.lm2#L82078):**
@@ -2357,6 +2635,8 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
   Source: [tiffio.h:621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L621)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_5694797d6f607801).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 <a id="example-capi_a5bc24f63861b7ce"></a>
 ### Example: `image\tiff\LogL10toY`
@@ -2431,6 +2711,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_dbb674a8e648e521).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFClientOpen`](../../docs/core_catalog/bindings/image.lm2#L80790)
 
   **Call shape [`TIFFClientOpen`](../../docs/core_catalog/bindings/image.lm2#L80790):**
@@ -2445,6 +2727,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_af73a2540ee87539).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFClientOpenExt`](../../docs/core_catalog/bindings/image.lm2#L80820)
 
   **Call shape [`TIFFClientOpenExt`](../../docs/core_catalog/bindings/image.lm2#L80820):**
@@ -2458,6 +2742,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
   Source: [tiffio.h:551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L551)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_3ef190a6aebffb71).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFClientdata`](../../docs/core_catalog/bindings/image.lm2#L82346)
 
@@ -2475,6 +2761,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_b4cedcf31d41fe72).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFClose`](../../docs/core_catalog/bindings/image.lm2#L82515)
 
   Close a previously opened TIFF file.
@@ -2491,6 +2779,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_29dfd2be8f6a5fce).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFFdOpen`](../../docs/core_catalog/bindings/image.lm2#L80893)
 
   **Call shape [`TIFFFdOpen`](../../docs/core_catalog/bindings/image.lm2#L80893):**
@@ -2505,6 +2795,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_b679ebb18f145e9c).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFFdOpenExt`](../../docs/core_catalog/bindings/image.lm2#L80909)
 
   **Call shape [`TIFFFdOpenExt`](../../docs/core_catalog/bindings/image.lm2#L80909):**
@@ -2518,6 +2810,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
   Source: [tiffio.h:545](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L545)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_409086e7d13acead).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFFileName`](../../docs/core_catalog/bindings/image.lm2#L82183)
 
@@ -2535,6 +2829,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_90a5af98a126e695).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFFileno`](../../docs/core_catalog/bindings/image.lm2#L82227)
 
   Return open file's I/O descriptor.
@@ -2551,6 +2847,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_8529c80af56ed092).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFGetClientInfo`](../../docs/core_catalog/bindings/image.lm2#L81150)
 
   **Call shape [`TIFFGetClientInfo`](../../docs/core_catalog/bindings/image.lm2#L81150):**
@@ -2561,9 +2859,11 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [tiffio.h:381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L381)
+  Source: [tiffio.h:381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L381) · [tif_extension.c:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_extension.c#L64)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_2086fcb9db45882b).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFGetCloseProc`](../../docs/core_catalog/bindings/image.lm2#L82117)
 
@@ -2581,6 +2881,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_187370964aacabcd).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFGetMode`](../../docs/core_catalog/bindings/image.lm2#L82241)
 
   Return read/write mode.
@@ -2596,6 +2898,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
   Source: [tif_open.c:847](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_open.c#L847) · [tiffio.h:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L419)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_2ddc4c296b2d696d).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFOpen`](../../docs/core_catalog/bindings/image.lm2#L80724)
 
@@ -2613,6 +2917,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_14f3b07949f990f4).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFOpenExt`](../../docs/core_catalog/bindings/image.lm2#L80762)
 
   **Call shape [`TIFFOpenExt`](../../docs/core_catalog/bindings/image.lm2#L80762):**
@@ -2626,6 +2932,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
   Source: [tiffio.h:538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L538)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_e1a1dc5ee55ded25).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFOpenOptionsAlloc`](../../docs/core_catalog/bindings/image.lm2#L82106)
 
@@ -2641,6 +2949,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_cc2c2737f00f8acd).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFOpenOptionsFree`](../../docs/core_catalog/bindings/image.lm2#L82533)
 
   **Call shape [`TIFFOpenOptionsFree`](../../docs/core_catalog/bindings/image.lm2#L82533):**
@@ -2651,9 +2961,11 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [tiffio.h:518](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L518)
+  Source: [tiffio.h:518](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L518) · [tif_open.c:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_open.c#L87)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_0d93ccd814d07697).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFOpenOptionsSetErrorHandlerExtR`](../../docs/core_catalog/bindings/image.lm2#L80981)
 
@@ -2668,6 +2980,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
   Source: [tiffio.h:529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L529)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_b6ed0ba09abd0ae8).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFOpenOptionsSetMaxCumulatedMemAlloc`](../../docs/core_catalog/bindings/image.lm2#L81019)
 
@@ -2685,6 +2999,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_50f31fb7d12463c3).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFOpenOptionsSetMaxSingleMemAlloc`](../../docs/core_catalog/bindings/image.lm2#L81032)
 
   Define a limit in bytes for a single memory allocation done by libtiff. If max_single_mem_alloc is set to 0, which is the default, no other limit that the underlying _TIFFmalloc() or TIFFOpenOptionsSetMaxCumulatedMemAlloc() will be applied.
@@ -2701,6 +3017,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_70f4c4f33f29ecea).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFOpenOptionsSetWarningHandlerExtR`](../../docs/core_catalog/bindings/image.lm2#L80993)
 
   **Call shape [`TIFFOpenOptionsSetWarningHandlerExtR`](../../docs/core_catalog/bindings/image.lm2#L80993):**
@@ -2714,6 +3032,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
   Source: [tiffio.h:533](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L533)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_df072e46746d1476).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFOpenW`](../../docs/core_catalog/bindings/image.lm2#L80833)
 
@@ -2731,6 +3051,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_0995f39b4a2e6f7d).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFOpenWExt`](../../docs/core_catalog/bindings/image.lm2#L80847)
 
   **Call shape [`TIFFOpenWExt`](../../docs/core_catalog/bindings/image.lm2#L80847):**
@@ -2745,6 +3067,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_7c022437737fc613).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFSetClientInfo`](../../docs/core_catalog/bindings/image.lm2#L81235)
 
   **Call shape [`TIFFSetClientInfo`](../../docs/core_catalog/bindings/image.lm2#L81235):**
@@ -2755,9 +3079,11 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [tiffio.h:382](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L382)
+  Source: [tiffio.h:382](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L382) · [tif_extension.c:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_extension.c#L78)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_be2bc553eb1ac087).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFSetClientdata`](../../docs/core_catalog/bindings/image.lm2#L81389)
 
@@ -2775,6 +3101,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_93c995472fb61b11).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFSetFileName`](../../docs/core_catalog/bindings/image.lm2#L81139)
 
   Set the file name.
@@ -2790,6 +3118,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
   Source: [tif_open.c:807](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_open.c#L807) · [tiffio.h:497](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L497)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_c99669b805e2d0d7).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFSetFileno`](../../docs/core_catalog/bindings/image.lm2#L81174)
 
@@ -2807,6 +3137,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_53024d794b1ce445).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFSetMode`](../../docs/core_catalog/bindings/image.lm2#L81181)
 
   Return read/write mode.
@@ -2822,6 +3154,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
   Source: [tif_open.c:852](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_open.c#L852) · [tiffio.h:420](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L420)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_e5328a2d35478bd7).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 <a id="family-resources-diagnostics"></a>
 ### Diagnostics and library information
@@ -2844,6 +3178,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_e592f8646a758913).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFErrorExt`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_44446e60d02774c0)
 
   **Call form `TIFFErrorExt`:** variadic arguments require a finite typed specialization
@@ -2852,6 +3188,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_44446e60d02774c0).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFErrorExtR`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_41497ac628389a63)
 
   **Call form `TIFFErrorExtR`:** variadic arguments require a finite typed specialization
@@ -2859,6 +3197,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
   Source: [tiffio.h:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L513)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_41497ac628389a63).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFFindCODEC`](../../docs/core_catalog/bindings/image.lm2#L82716)
 
@@ -2873,6 +3213,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
   Source: [tiffio.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L316)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_76e0c4e696c94d70).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFGetConfiguredCODECs`](../../docs/core_catalog/bindings/image.lm2#L82098)
 
@@ -2893,6 +3235,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_581ba05e313b9013).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFGetVersion`](../../docs/core_catalog/bindings/image.lm2#L82087)
 
   **Call shape [`TIFFGetVersion`](../../docs/core_catalog/bindings/image.lm2#L82087):**
@@ -2906,6 +3250,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
   Source: [tiffio.h:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L314)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_e431c40c18f4fcd4).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFIsCODECConfigured`](../../docs/core_catalog/bindings/image.lm2#L82707)
 
@@ -2926,6 +3272,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_f0701bb764382ae6).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFRegisterCODEC`](../../docs/core_catalog/bindings/image.lm2#L82061)
 
   **Call shape [`TIFFRegisterCODEC`](../../docs/core_catalog/bindings/image.lm2#L82061):**
@@ -2939,6 +3287,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
   Source: [tiffio.h:317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L317)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_0835b957c51240b4).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFSetErrorHandler`](../../docs/core_catalog/bindings/image.lm2#L80536)
 
@@ -2954,6 +3304,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_ee236d3c225a9e82).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFSetErrorHandlerExt`](../../docs/core_catalog/bindings/image.lm2#L80521)
 
   **Call shape [`TIFFSetErrorHandlerExt`](../../docs/core_catalog/bindings/image.lm2#L80521):**
@@ -2967,6 +3319,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
   Source: [tiffio.h:507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L507)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_dc3f46e3ee5abb15).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFSetWarningHandler`](../../docs/core_catalog/bindings/image.lm2#L80541)
 
@@ -2982,6 +3336,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_687c3e87744108ea).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFSetWarningHandlerExt`](../../docs/core_catalog/bindings/image.lm2#L80526)
 
   **Call shape [`TIFFSetWarningHandlerExt`](../../docs/core_catalog/bindings/image.lm2#L80526):**
@@ -2995,6 +3351,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
   Source: [tiffio.h:509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L509)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_98db305019e654b9).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFUnRegisterCODEC`](../../docs/core_catalog/bindings/image.lm2#L82524)
 
@@ -3010,6 +3368,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_465110cddc65ee67).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFWarning`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_fed3a927e75c05ae)
 
   **Call form `TIFFWarning`:** variadic arguments require a finite typed specialization
@@ -3017,6 +3377,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
   Source: [tiffio.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L502)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_fed3a927e75c05ae).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFWarningExt`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_5b4acd641e597672)
 
@@ -3026,6 +3388,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_5b4acd641e597672).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFWarningExtR`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_3800512ee49a1863)
 
   **Call form `TIFFWarningExtR`:** variadic arguments require a finite typed specialization
@@ -3033,6 +3397,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
   Source: [tiffio.h:511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L511)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_3800512ee49a1863).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 <a id="family-resources-format"></a>
 ### Sample representation and byte order
@@ -3061,6 +3427,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_b8fc4b2cb6320a09).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFGetBitRevTable`](../../docs/core_catalog/bindings/image.lm2#L80734)
 
   **Call shape [`TIFFGetBitRevTable`](../../docs/core_catalog/bindings/image.lm2#L80734):**
@@ -3075,6 +3443,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_4cf7b52b520f4da9).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFGetMaxCompressionRatio`](../../docs/core_catalog/bindings/image.lm2#L82464)
 
   **Call shape [`TIFFGetMaxCompressionRatio`](../../docs/core_catalog/bindings/image.lm2#L82464):**
@@ -3088,6 +3458,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
   Source: [tiffio.h:587](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L587)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_d3fb917aa6d28da6).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFIsBigEndian`](../../docs/core_catalog/bindings/image.lm2#L82253)
 
@@ -3105,6 +3477,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_afdb2f613c7e81d6).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFIsBigTIFF`](../../docs/core_catalog/bindings/image.lm2#L82259)
 
   Return nonzero if given file is BigTIFF style.
@@ -3120,6 +3494,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
   Source: [tif_open.c:911](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_open.c#L911) · [tiffio.h:426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L426)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_155e1eadb483a51f).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 - [`image\tiff\TIFFIsByteSwapped`](../../docs/core_catalog/bindings/image.lm2#L82265)
 
@@ -3137,6 +3513,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_c64e1b49f4c3aff0).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFIsMSB2LSB`](../../docs/core_catalog/bindings/image.lm2#L82271)
 
   Return nonzero if the data is returned in MSB-to-LSB bit order.
@@ -3153,6 +3531,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_c92fe91053e52bbf).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFIsUpSampled`](../../docs/core_catalog/bindings/image.lm2#L82283)
 
   Return nonzero if the data is returned up-sampled.
@@ -3168,6 +3548,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
   Source: [tif_open.c:893](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_open.c#L893) · [tiffio.h:423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L423)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_acbd6252251b79e4).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 <a id="family-resources-file-access"></a>
 ### File-access callbacks
@@ -3194,6 +3576,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_137116ccc523adf8).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFGetSeekProc`](../../docs/core_catalog/bindings/image.lm2#L82153)
 
   Return pointer to file seek method.
@@ -3210,6 +3594,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_c19e78d8cd579d7f).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+
 - [`image\tiff\TIFFGetUnmapFileProc`](../../docs/core_catalog/bindings/image.lm2#L82173)
 
   Return pointer to memory unmapping method.
@@ -3225,5 +3611,7 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
   Source: [tif_open.c:946](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_open.c#L946) · [tiffio.h:433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L433)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_f9b37096c068f4b2).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
 [All operator groups](../operators.en.md)

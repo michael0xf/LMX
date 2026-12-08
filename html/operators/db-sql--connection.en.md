@@ -44,6 +44,8 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_a0999f2735e6cf5f).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQclosePortal](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQconnectPoll`](../../docs/core_catalog/bindings/db.lm2#L23890)
 
   ---------------- PQconnectPoll
@@ -60,6 +62,8 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_40aedac9b316bbf2).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQconnectPoll](https://www.postgresql.org/docs/18/libpq-connect.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQconnectStart`](../../docs/core_catalog/bindings/db.lm2#L22278)
 
   Asynchronous (non-blocking)
@@ -75,6 +79,8 @@ Open a connection with database options, then configure encoding, limits and cal
   Source: [fe-connect.c:928](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L928) · [libpq-fe.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L324)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_eef84ccdc21c5c80).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQconnectStart](https://www.postgresql.org/docs/18/libpq-connect.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQconnectdb`](../../docs/core_catalog/bindings/db.lm2#L22284)
 
@@ -112,6 +118,8 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_2ddfc3605fd1818d).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQconnectdb](https://www.postgresql.org/docs/18/libpq-connect.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQconnectionNeedsPassword`](../../docs/core_catalog/bindings/db.lm2#L24199)
 
   **Call shape [`PQconnectionNeedsPassword`](../../docs/core_catalog/bindings/db.lm2#L24199):**
@@ -125,6 +133,8 @@ Open a connection with database options, then configure encoding, limits and cal
   Source: [libpq-fe.h:418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L418)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_c3a619e8250a7eeb).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQconnectionNeedsPassword](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQconnectionUsedGSSAPI`](../../docs/core_catalog/bindings/db.lm2#L24204)
 
@@ -140,6 +150,8 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_3567d8859dfc4107).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQconnectionUsedGSSAPI](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQconnectionUsedPassword`](../../docs/core_catalog/bindings/db.lm2#L24209)
 
   **Call shape [`PQconnectionUsedPassword`](../../docs/core_catalog/bindings/db.lm2#L24209):**
@@ -153,6 +165,8 @@ Open a connection with database options, then configure encoding, limits and cal
   Source: [libpq-fe.h:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L419)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_fd90d2e5a36024f0).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQconnectionUsedPassword](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQdefaultSSLKeyPassHook_OpenSSL`](../../docs/core_catalog/bindings/db.lm2#L23497)
 
@@ -169,6 +183,8 @@ Open a connection with database options, then configure encoding, limits and cal
   Source: [fe-secure-openssl.c:1930](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-secure-openssl.c#L1930) · [libpq-fe.h:831](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L831)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_1848d80ca12651af).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQfinish`](../../docs/core_catalog/bindings/db.lm2#L24073)
 
@@ -206,6 +222,8 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_135fd64ce24116bc).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQfinish](https://www.postgresql.org/docs/18/libpq-connect.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQinitOpenSSL`](../../docs/core_catalog/bindings/db.lm2#L22349)
 
   More detailed way to tell libpq whether it needs to initialize OpenSSL
@@ -221,6 +239,8 @@ Open a connection with database options, then configure encoding, limits and cal
   Source: [fe-secure.c:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-secure.c#L122) · [libpq-fe.h:437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L437)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_9a93daf5c6108986).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQinitOpenSSL](https://www.postgresql.org/docs/18/libpq-ssl.html#LIBPQ-SSL-INITIALIZE) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQreset`](../../docs/core_catalog/bindings/db.lm2#L24079)
 
@@ -238,6 +258,8 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_2a5e68a16c1c201c).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQreset](https://www.postgresql.org/docs/18/libpq-connect.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQresetPoll`](../../docs/core_catalog/bindings/db.lm2#L23896)
 
   PQresetPoll: resets the connection to the backend closes the existing connection and makes a new one
@@ -254,6 +276,8 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_c1e3bbf5e177a551).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQresetPoll](https://www.postgresql.org/docs/18/libpq-connect.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQresetStart`](../../docs/core_catalog/bindings/db.lm2#L23971)
 
   Asynchronous (non-blocking)
@@ -269,6 +293,8 @@ Open a connection with database options, then configure encoding, limits and cal
   Source: [fe-connect.c:5347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L5347) · [libpq-fe.h:361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L361)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_fb6b9afa7f627f9e).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQresetStart](https://www.postgresql.org/docs/18/libpq-connect.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQsendClosePortal`](../../docs/core_catalog/bindings/db.lm2#L22748)
 
@@ -289,6 +315,8 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_1574e6bb85dda079).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsendClosePortal](https://www.postgresql.org/docs/18/libpq-async.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQsetSSLKeyPassHook_OpenSSL`](../../docs/core_catalog/bindings/db.lm2#L22187)
 
   **Call shape [`PQsetSSLKeyPassHook_OpenSSL`](../../docs/core_catalog/bindings/db.lm2#L22187):**
@@ -302,6 +330,8 @@ Open a connection with database options, then configure encoding, limits and cal
   Source: [libpq-fe.h:830](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L830)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_841abab3e29dbefb).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsetSSLKeyPassHook_OpenSSL](https://www.postgresql.org/docs/18/libpq-connect.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\dbd_close`](../../docs/core_catalog/bindings/db.lm2#L21506)
 
@@ -320,6 +350,8 @@ Open a connection with database options, then configure encoding, limits and cal
   Source: [apr_dbd.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L159) · [apr_dbd.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L165)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_a0419a6ef21d4ade).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
 - [`db\sql\dbd_open`](../../docs/core_catalog/bindings/db.lm2#L21640)
 
@@ -340,6 +372,8 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_1dc9920e6c348060).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\sql\dbd_open_ex`](../../docs/core_catalog/bindings/db.lm2#L21622)
 
   apr_dbd_open_ex: open a connection to a backend
@@ -359,6 +393,8 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_75d9368837832de1).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\sql\close`](../../docs/core_catalog/bindings/db.lm2#L28818)
 
   * CAPI3REF: Closing A Database Connection * DESTRUCTOR: sqlite3 * * ^The sqlite3_close() and sqlite3_close_v2() routines are destructors * for the [sqlite3] object. * ^Calls to sqlite3_close() and sqlite3_close_v2() return [SQLITE_OK] if * the [sqlite3] object is successfully destroyed and all associated * resources are deallocated. * * Ideally, applications should [sqlite3_finalize | finalize] all * [prepared statements], [sqlite3_blob_close | close] all [BLOB handles], and * [sqlite3_backup_finish | finish] all [sqlite3_backup] objects associated * with the [sqlite3] object prior to attempting to close the object. * ^If the database connection is associated with unfinalized prepared * statements, BLOB handlers, and/or unfinished sqlite3_backup objects then * sqlite3_close() will leave the database connection open and return * [SQLITE_BUSY]. ^If sqlite3_close_v2() is called with unfinalized prepared * statements, unclosed BLOB handlers, and/or unfinished sqlite3_backups, * it returns [SQLITE_OK] regardless, but instead of deallocating the database * connection immediately, it marks the database connection as an unusable * "zombie" and makes arrangements to automatically deallocate the database * connection after all prepared statements are finalized, all BLOB handles * are closed, and all backups have finished. The sqlite3_close_v2() interface * is intended for use with host languages that are garbage collected, and * where the order in which destructors are called is arbitrary. * * ^If an [sqlite3] object is destroyed while a transaction is open, * the transaction is automatically rolled back. * * The C parameter to [sqlite3_close(C)] and [sqlite3_close_v2(C)] * must be either a NULL * pointer or an [sqlite3] object pointer obtained * from [sqlite3_open()], [sqlite3_open16()], or * [sqlite3_open_v2()], and not previously closed. * ^Calling sqlite3_close() or sqlite3_close_v2() with a NULL pointer * argument is a harmless no-op.
@@ -375,6 +411,8 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_cb59b44b1ad13b08).
 
+  **Further reading:** [DevDocs: sqlite3_close](https://devdocs.io/sqlite/c3ref/close) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_close](https://www.sqlite.org/c3ref/close.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\close_v2`](../../docs/core_catalog/bindings/db.lm2#L28824)
 
   **Call shape [`sqlite3_close_v2`](../../docs/core_catalog/bindings/db.lm2#L28824):**
@@ -388,6 +426,8 @@ Open a connection with database options, then configure encoding, limits and cal
   Source: [sqlite3.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L357) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_f934fefe31fd494d).
+
+  **Further reading:** [DevDocs: sqlite3_close_v2](https://devdocs.io/sqlite/c3ref/close) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_close_v2](https://www.sqlite.org/c3ref/close.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\open`](../../docs/core_catalog/bindings/db.lm2#L25002)
 
@@ -405,6 +445,8 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_b1344ff538ee4437).
 
+  **Further reading:** [DevDocs: sqlite3_open](https://devdocs.io/sqlite/c3ref/open) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_open](https://www.sqlite.org/c3ref/open.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\open16`](../../docs/core_catalog/bindings/db.lm2#L25044)
 
   * Open a new database handle.
@@ -421,6 +463,8 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_f3f4e2577c4c258b).
 
+  **Further reading:** [DevDocs: sqlite3_open16](https://devdocs.io/sqlite/c3ref/open) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_open16](https://www.sqlite.org/c3ref/open.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\open_v2`](../../docs/core_catalog/bindings/db.lm2#L25018)
 
   **Call shape [`sqlite3_open_v2`](../../docs/core_catalog/bindings/db.lm2#L25018):**
@@ -434,6 +478,8 @@ Open a connection with database options, then configure encoding, limits and cal
   Source: [sqlite3.h:4036](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4036) · [sqlite3.c:4358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4358)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_bfa0ea99e1c243fe).
+
+  **Further reading:** [DevDocs: sqlite3_open_v2](https://devdocs.io/sqlite/c3ref/open) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_open_v2](https://www.sqlite.org/c3ref/open.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 ### Connection and access settings
 
@@ -458,6 +504,8 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_8dde6bdd53981b7c).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQclientEncoding](https://www.postgresql.org/docs/18/libpq-control.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQconninfo`](../../docs/core_catalog/bindings/db.lm2#L24064)
 
   return the connection options used by a live connection
@@ -473,6 +521,8 @@ Open a connection with database options, then configure encoding, limits and cal
   Source: [fe-connect.c:7417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L7417) · [libpq-fe.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L351)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_6cf3398d17f83664).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQconninfo](https://www.postgresql.org/docs/18/libpq-connect.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQconninfoFree`](../../docs/core_catalog/bindings/db.lm2#L24121)
 
@@ -490,6 +540,8 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_52121c86e83cf04b).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQconninfoFree](https://www.postgresql.org/docs/18/libpq-misc.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQconninfoParse`](../../docs/core_catalog/bindings/db.lm2#L22458)
 
   parse connection options in same way as PQconnectdb
@@ -505,6 +557,8 @@ Open a connection with database options, then configure encoding, limits and cal
   Source: [fe-connect.c:6165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L6165) · [libpq-fe.h:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L348)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_40dd27759e00f603).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQconninfoParse](https://www.postgresql.org/docs/18/libpq-connect.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQisBusy`](../../docs/core_catalog/bindings/db.lm2#L23953)
 
@@ -522,6 +576,8 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_eb9f0e6c4b851751).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQisBusy](https://www.postgresql.org/docs/18/libpq-async.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQoptions`](../../docs/core_catalog/bindings/db.lm2#L24268)
 
   **Call shape [`PQoptions`](../../docs/core_catalog/bindings/db.lm2#L24268):**
@@ -535,6 +591,8 @@ Open a connection with database options, then configure encoding, limits and cal
   Source: [libpq-fe.h:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L406)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_659cd3481e2a06ac).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQoptions](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQsetClientEncoding`](../../docs/core_catalog/bindings/db.lm2#L22711)
 
@@ -550,6 +608,8 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_c0ec5f7560a1f09c).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsetClientEncoding](https://www.postgresql.org/docs/18/libpq-control.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQsslAttribute`](../../docs/core_catalog/bindings/db.lm2#L22700)
 
   **Call shape [`PQsslAttribute`](../../docs/core_catalog/bindings/db.lm2#L22700):**
@@ -564,6 +624,8 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_e13bce1f165db1d9).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsslAttribute](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQsslAttributeNames`](../../docs/core_catalog/bindings/db.lm2#L23905)
 
   **Call shape [`PQsslAttributeNames`](../../docs/core_catalog/bindings/db.lm2#L23905):**
@@ -577,6 +639,8 @@ Open a connection with database options, then configure encoding, limits and cal
   Source: [libpq-fe.h:428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L428)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_168a90da81afb603).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsslAttributeNames](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQsslInUse`](../../docs/core_catalog/bindings/db.lm2#L23996)
 
@@ -594,6 +658,8 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_6437f8275ec19391).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsslInUse](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQsslStruct`](../../docs/core_catalog/bindings/db.lm2#L22864)
 
   **Call shape [`PQsslStruct`](../../docs/core_catalog/bindings/db.lm2#L22864):**
@@ -607,6 +673,8 @@ Open a connection with database options, then configure encoding, limits and cal
   Source: [libpq-fe.h:426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L426)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_ebbc602c948bdeef).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsslStruct](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\busy_handler`](../../docs/core_catalog/bindings/db.lm2#L27475)
 
@@ -624,6 +692,8 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_fe74d2bb7cd96f4d).
 
+  **Further reading:** [DevDocs: sqlite3_busy_handler](https://devdocs.io/sqlite/c3ref/busy_handler) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_busy_handler](https://www.sqlite.org/c3ref/busy_handler.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\busy_timeout`](../../docs/core_catalog/bindings/db.lm2#L26879)
 
   * CAPI3REF: Set A Busy Timeout * METHOD: sqlite3 * * ^This routine sets a [sqlite3_busy_handler | busy handler] that sleeps * for a specified amount of time when a table is locked. ^The handler * will sleep multiple times until at least "ms" milliseconds of sleeping * have accumulated. ^After at least "ms" milliseconds of sleeping, * the handler returns 0 which causes [sqlite3_step()] to return * [SQLITE_BUSY]. * * ^Calling this routine with an argument less than or equal to zero * turns off all busy handlers. * * ^(There can only be a single busy handler for a particular * [database connection] at any given moment. If another busy handler * was defined (using [sqlite3_busy_handler()]) prior to calling * this routine, that other busy handler is cleared.)^ * * See also: [PRAGMA busy_timeout]
@@ -639,6 +709,8 @@ Open a connection with database options, then configure encoding, limits and cal
   Source: [sqlite3.c:190223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190223) · [sqlite3.h:3070](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3070)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_38df05db6916d7dd).
+
+  **Further reading:** [DevDocs: sqlite3_busy_timeout](https://devdocs.io/sqlite/c3ref/busy_timeout) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_busy_timeout](https://www.sqlite.org/c3ref/busy_timeout.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\compileoption_get`](../../docs/core_catalog/bindings/db.lm2#L24832)
 
@@ -656,6 +728,8 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_5ef40bfcfae99a6b).
 
+  **Further reading:** [DevDocs: sqlite3_compileoption_get](https://devdocs.io/sqlite/c3ref/compileoption_get) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_compileoption_get](https://www.sqlite.org/c3ref/compileoption_get.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\compileoption_used`](../../docs/core_catalog/bindings/db.lm2#L24767)
 
   * CAPI3REF: Run-Time Library Compilation Options Diagnostics * * ^The sqlite3_compileoption_used() function returns 0 or 1 * indicating whether the specified option was defined at * compile time. ^The SQLITE_ prefix may be omitted from the * option name passed to sqlite3_compileoption_used(). * * ^The sqlite3_compileoption_get() function allows iterating * over the list of options that were defined at compile time by * returning the N-th compile time option string. ^If N is out of range, * sqlite3_compileoption_get() returns a NULL pointer. ^The SQLITE_ * prefix is omitted from any strings returned by * sqlite3_compileoption_get(). * * ^Support for the diagnostic functions sqlite3_compileoption_used() * and sqlite3_compileoption_get() may be omitted by specifying the * [SQLITE_OMIT_COMPILEOPTION_DIAGS] option at compile time. * * See also: SQL functions [sqlite_compileoption_used()] and * [sqlite_compileoption_get()] and the [compile_options pragma].
@@ -672,6 +746,8 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_741f8af29f4db37b).
 
+  **Further reading:** [DevDocs: sqlite3_compileoption_used](https://devdocs.io/sqlite/c3ref/compileoption_get) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_compileoption_used](https://www.sqlite.org/c3ref/compileoption_get.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\config`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ef68998fd2592423)
 
   * CAPI3REF: Configuring The SQLite Library * * The sqlite3_config() interface is used to make global configuration * changes to SQLite in order to tune SQLite to the specific needs of * the application. The default configuration is recommended for most * applications and so this routine is usually not necessary. It is * provided to support rare applications with unusual needs. * * The sqlite3_config() interface is not threadsafe. The application * must ensure that no other SQLite interfaces are invoked by other * threads while sqlite3_config() is running. * * The first argument to sqlite3_config() is an integer * [configuration option] that determines * what property of SQLite is to be configured. Subsequent arguments * vary depending on the [configuration option] * in the first argument. * * For most configuration options, the sqlite3_config() interface * may only be invoked prior to library initialization using * [sqlite3_initialize()] or after shutdown by [sqlite3_shutdown()]. * The exceptional configuration options that may be invoked at any time * are called "anytime configuration options". * ^If sqlite3_config() is called after [sqlite3_initialize()] and before * [sqlite3_shutdown()] with a first argument that is not an anytime * configuration option, then the sqlite3_config() call will * return SQLITE_MISUSE. * Note, however, that ^sqlite3_config() can be called as part of the * implementation of an application-defined [sqlite3_os_init()]. * * ^When a configuration option is set, sqlite3_config() returns [SQLITE_OK]. * ^If the option is unknown or SQLite is unable to set the option * then this routine returns a non-zero [error code].
@@ -682,6 +758,8 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ef68998fd2592423).
 
+  **Further reading:** [DevDocs: sqlite3_config](https://devdocs.io/sqlite/c3ref/config) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_config](https://www.sqlite.org/c3ref/config.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\db_config`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_807cf0845ec7fe13)
 
   * CAPI3REF: Configure database connections * METHOD: sqlite3 * * The sqlite3_db_config() interface is used to make configuration * changes to a [database connection]. The interface is similar to * [sqlite3_config()] except that the changes apply to a single * [database connection] (specified in the first argument). * * The second argument to sqlite3_db_config(D,V,...) is the * [SQLITE_DBCONFIG_LOOKASIDE | configuration verb] - an integer code * that indicates what aspect of the [database connection] is being configured. * Subsequent arguments vary depending on the configuration verb. * * ^Calls to sqlite3_db_config() return SQLITE_OK if and only if * the call is considered successful.
@@ -691,6 +769,8 @@ Open a connection with database options, then configure encoding, limits and cal
   Source: [sqlite3.h:1731](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L1731) · [sqlite3.h:1748](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L1748)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_807cf0845ec7fe13).
+
+  **Further reading:** [DevDocs: sqlite3_db_config](https://devdocs.io/sqlite/c3ref/db_config) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_db_config](https://www.sqlite.org/c3ref/db_config.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\setlk_timeout`](../../docs/core_catalog/bindings/db.lm2#L26996)
 
@@ -707,6 +787,8 @@ Open a connection with database options, then configure encoding, limits and cal
   Source: [sqlite3.c:190246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190246) · [sqlite3.h:3093](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3093)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_e62820e6929cc853).
+
+  **Further reading:** [DevDocs: sqlite3_setlk_timeout](https://devdocs.io/sqlite/c3ref/setlk_timeout) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_setlk_timeout](https://www.sqlite.org/c3ref/setlk_timeout.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 ### Connection and resource information
 
@@ -734,6 +816,8 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_9a1e18835fd02f0a).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQconndefaults](https://www.postgresql.org/docs/18/libpq-connect.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQdb`](../../docs/core_catalog/bindings/db.lm2#L24248)
 
   Accessor functions for PGconn objects
@@ -749,6 +833,8 @@ Open a connection with database options, then configure encoding, limits and cal
   Source: [fe-connect.c:7476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L7476) · [libpq-fe.h:398](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L398)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_800110ccae66107f).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQdb](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQgssEncInUse`](../../docs/core_catalog/bindings/db.lm2#L23947)
 
@@ -766,6 +852,8 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_22504fbe18361486).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQhost`](../../docs/core_catalog/bindings/db.lm2#L24258)
 
   **Call shape [`PQhost`](../../docs/core_catalog/bindings/db.lm2#L24258):**
@@ -779,6 +867,8 @@ Open a connection with database options, then configure encoding, limits and cal
   Source: [libpq-fe.h:402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L402)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_fa1a70c2384010a5).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQhost](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQhostaddr`](../../docs/core_catalog/bindings/db.lm2#L24263)
 
@@ -794,6 +884,8 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_f345c1bfb592b769).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQhostaddr](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQpass`](../../docs/core_catalog/bindings/db.lm2#L24273)
 
   **Call shape [`PQpass`](../../docs/core_catalog/bindings/db.lm2#L24273):**
@@ -807,6 +899,8 @@ Open a connection with database options, then configure encoding, limits and cal
   Source: [libpq-fe.h:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L401)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_fe7ea39cdccb8474).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQpass](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQping`](../../docs/core_catalog/bindings/db.lm2#L22268)
 
@@ -824,6 +918,8 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_6e2d3baf67cf8618).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQping](https://www.postgresql.org/docs/18/libpq-connect.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQport`](../../docs/core_catalog/bindings/db.lm2#L24278)
 
   **Call shape [`PQport`](../../docs/core_catalog/bindings/db.lm2#L24278):**
@@ -837,6 +933,8 @@ Open a connection with database options, then configure encoding, limits and cal
   Source: [libpq-fe.h:404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L404)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_608f8b8d54740278).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQport](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQprotocolVersion`](../../docs/core_catalog/bindings/db.lm2#L24225)
 
@@ -852,6 +950,8 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_1536917162c64970).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQprotocolVersion](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQserverVersion`](../../docs/core_catalog/bindings/db.lm2#L24230)
 
   **Call shape [`PQserverVersion`](../../docs/core_catalog/bindings/db.lm2#L24230):**
@@ -865,6 +965,8 @@ Open a connection with database options, then configure encoding, limits and cal
   Source: [libpq-fe.h:413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L413)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_49d20a699dab8821).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQserverVersion](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQsetdbLogin`](../../docs/core_catalog/bindings/db.lm2#L22328)
 
@@ -881,6 +983,8 @@ Open a connection with database options, then configure encoding, limits and cal
   Source: [fe-connect.c:2218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L2218) · [libpq-fe.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L334)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_07cb86e3c1e643f5).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsetdbLogin](https://www.postgresql.org/docs/18/libpq-connect.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQsocket`](../../docs/core_catalog/bindings/db.lm2#L24238)
 
@@ -918,6 +1022,8 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_0973d5d1bdfcd4a4).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsocket](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQsocketPoll`](../../docs/core_catalog/bindings/db.lm2#L22504)
 
   Poll a socket for reading and/or writing with an optional timeout
@@ -933,6 +1039,8 @@ Open a connection with database options, then configure encoding, limits and cal
   Source: [fe-misc.c:1273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-misc.c#L1273) · [libpq-fe.h:711](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L711)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_7c0046fbe1bb1c37).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsocketPoll](https://www.postgresql.org/docs/18/libpq-connect.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQstatus`](../../docs/core_catalog/bindings/db.lm2#L24162)
 
@@ -968,6 +1076,8 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_9b2050117e282cc1).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQstatus](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQtty`](../../docs/core_catalog/bindings/db.lm2#L24284)
 
   No longer does anything, but the function remains for API backwards compatibility.
@@ -984,6 +1094,8 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_accd3a7c7c3ee010).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQtty](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQuser`](../../docs/core_catalog/bindings/db.lm2#L24289)
 
   **Call shape [`PQuser`](../../docs/core_catalog/bindings/db.lm2#L24289):**
@@ -997,6 +1109,8 @@ Open a connection with database options, then configure encoding, limits and cal
   Source: [libpq-fe.h:400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L400)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_d1d4ae74e15e059b).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQuser](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\dbd_check_conn`](../../docs/core_catalog/bindings/db.lm2#L21676)
 
@@ -1016,6 +1130,8 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_ec09b7891bd18b77).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\sql\dbd_set_dbname`](../../docs/core_catalog/bindings/db.lm2#L21694)
 
   apr_dbd_set_dbname: select database name. May be a no-op if not supported.
@@ -1034,6 +1150,8 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_614a4ae39d730047).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\sql\context_db_handle`](../../docs/core_catalog/bindings/db.lm2#L29138)
 
   * CAPI3REF: Database Connection For Functions * METHOD: sqlite3_context * * ^The sqlite3_context_db_handle() interface returns a copy of * the pointer to the [database connection] (the 1st parameter) * of the [sqlite3_create_function()] * and [sqlite3_create_function16()] routines that originally * registered the application defined function.
@@ -1049,6 +1167,8 @@ Open a connection with database options, then configure encoding, limits and cal
   Source: [sqlite3.c:94286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L94286) · [sqlite3.h:6320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6320)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_4e030dfc1904c4ae).
+
+  **Further reading:** [DevDocs: sqlite3_context_db_handle](https://devdocs.io/sqlite/c3ref/context_db_handle) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_context_db_handle](https://www.sqlite.org/c3ref/context_db_handle.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\create_filename`](../../docs/core_catalog/bindings/db.lm2#L24944)
 
@@ -1066,6 +1186,8 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_b0e2c4b8eee4cad2).
 
+  **Further reading:** [DevDocs: sqlite3_create_filename](https://devdocs.io/sqlite/c3ref/create_filename) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_create_filename](https://www.sqlite.org/c3ref/create_filename.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\db_cacheflush`](../../docs/core_catalog/bindings/db.lm2#L28834)
 
   * CAPI3REF: Flush caches to disk mid-transaction * METHOD: sqlite3 * * ^If a write-transaction is open on [database connection] D when the * [sqlite3_db_cacheflush(D)] interface is invoked, any dirty * pages in the pager-cache that are not currently in use are written out * to disk. A dirty page may be in use if a database cursor created by an * active SQL statement is reading from it, or if it is page 1 of a database * file (page 1 is always "in use"). ^The [sqlite3_db_cacheflush(D)] * interface flushes caches for all schemas - "main", "temp", and * any [attached] databases. * * ^If this function needs to obtain extra database locks before dirty pages * can be flushed to disk, it does so. ^If those locks cannot be obtained * immediately and there is a busy-handler callback configured, it is invoked * in the usual manner. ^If the required lock still cannot be obtained, then * the database is skipped and an attempt made to flush any dirty pages * belonging to the next (if any) database. ^If any databases are skipped * because locks cannot be obtained, but no other error occurs, this * function returns SQLITE_BUSY. * * ^If any other error occurs while flushing dirty pages to disk (for * example an IO error or out-of-memory condition), then processing is * abandoned and an SQLite [error code] is returned to the caller immediately. * * ^Otherwise, if no error occurs, [sqlite3_db_cacheflush()] returns SQLITE_OK. * * ^This function does not set the database handle error code or message * returned by the [sqlite3_errcode()] and [sqlite3_errmsg()] functions.
@@ -1081,6 +1203,8 @@ Open a connection with database options, then configure encoding, limits and cal
   Source: [sqlite3.c:189285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L189285) · [sqlite3.h:10857](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10857)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ff01cf500b14c235).
+
+  **Further reading:** [DevDocs: sqlite3_db_cacheflush](https://devdocs.io/sqlite/c3ref/db_cacheflush) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_db_cacheflush](https://www.sqlite.org/c3ref/db_cacheflush.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\db_filename`](../../docs/core_catalog/bindings/db.lm2#L25774)
 
@@ -1098,6 +1222,8 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_8fbf4fc0ef0a09ef).
 
+  **Further reading:** [DevDocs: sqlite3_db_filename](https://devdocs.io/sqlite/c3ref/db_filename) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_db_filename](https://www.sqlite.org/c3ref/db_filename.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\db_handle`](../../docs/core_catalog/bindings/db.lm2#L29391)
 
   * CAPI3REF: Find The Database Handle Of A Prepared Statement * METHOD: sqlite3_stmt * * ^The sqlite3_db_handle interface returns the [database connection] handle * to which a [prepared statement] belongs. ^The [database connection] * returned by sqlite3_db_handle is the same [database connection] * that was the first argument * to the [sqlite3_prepare_v2()] call (or its variants) that was used to * create the statement in the first place.
@@ -1113,6 +1239,8 @@ Open a connection with database options, then configure encoding, limits and cal
   Source: [sqlite3.c:95362](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95362) · [sqlite3.h:7020](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7020)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ee27609a8233fe47).
+
+  **Further reading:** [DevDocs: sqlite3_db_handle](https://devdocs.io/sqlite/c3ref/db_handle) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_db_handle](https://www.sqlite.org/c3ref/db_handle.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\db_mutex`](../../docs/core_catalog/bindings/db.lm2#L28927)
 
@@ -1130,6 +1258,8 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_8467ada5f9df7b03).
 
+  **Further reading:** [DevDocs: sqlite3_db_mutex](https://devdocs.io/sqlite/c3ref/db_mutex) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_db_mutex](https://www.sqlite.org/c3ref/db_mutex.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\db_name`](../../docs/core_catalog/bindings/db.lm2#L26910)
 
   * CAPI3REF: Return The Schema Name For A Database Connection * METHOD: sqlite3 * * ^The sqlite3_db_name(D,N) interface returns a pointer to the schema name * for the N-th database on database connection D, or a NULL pointer if N is * out of range. An N value of 0 means the main database file. An N of 1 is * the "temp" schema. Larger values of N correspond to various ATTACH-ed * databases. * * Space to hold the string that is returned by sqlite3_db_name() is managed * by SQLite itself. The string might be deallocated by any operation that * changes the schema, including [ATTACH] or [DETACH] or calls to * [sqlite3_serialize()] or [sqlite3_deserialize()], even operations that * occur on a different thread. Applications that need to * remember the string long-term should make their own copy. Applications that * are accessing the same database connection simultaneously on multiple * threads should mutex-protect calls to this API and should make their own * private copy of the result prior to releasing the mutex.
@@ -1145,6 +1275,8 @@ Open a connection with database options, then configure encoding, limits and cal
   Source: [sqlite3.c:193385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L193385) · [sqlite3.h:7033](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7033)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_053651a828523ed2).
+
+  **Further reading:** [DevDocs: sqlite3_db_name](https://devdocs.io/sqlite/c3ref/db_name) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_db_name](https://www.sqlite.org/c3ref/db_name.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\db_readonly`](../../docs/core_catalog/bindings/db.lm2#L25758)
 
@@ -1162,6 +1294,8 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_cd46868aab6f2840).
 
+  **Further reading:** [DevDocs: sqlite3_db_readonly](https://devdocs.io/sqlite/c3ref/db_readonly) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_db_readonly](https://www.sqlite.org/c3ref/db_readonly.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\db_release_memory`](../../docs/core_catalog/bindings/db.lm2#L28844)
 
   * CAPI3REF: Free Memory Used By A Database Connection * METHOD: sqlite3 * * ^The sqlite3_db_release_memory(D) interface attempts to free as much heap * memory as possible from database connection D. Unlike the * [sqlite3_release_memory()] interface, this interface is in effect even * when the [SQLITE_ENABLE_MEMORY_MANAGEMENT] compile-time option is * omitted. * * See also: [sqlite3_release_memory()]
@@ -1177,6 +1311,8 @@ Open a connection with database options, then configure encoding, limits and cal
   Source: [sqlite3.c:189261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L189261) · [sqlite3.h:7405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7405)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_b467eea7e8963018).
+
+  **Further reading:** [DevDocs: sqlite3_db_release_memory](https://devdocs.io/sqlite/c3ref/db_release_memory) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_db_release_memory](https://www.sqlite.org/c3ref/db_release_memory.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\db_status`](../../docs/core_catalog/bindings/db.lm2#L27093)
 
@@ -1194,6 +1330,8 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3a057499e65c4bea).
 
+  **Further reading:** [DevDocs: sqlite3_db_status](https://devdocs.io/sqlite/c3ref/db_status) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_db_status](https://www.sqlite.org/c3ref/db_status.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\db_status64`](../../docs/core_catalog/bindings/db.lm2#L27140)
 
   **Call shape [`sqlite3_db_status64`](../../docs/core_catalog/bindings/db.lm2#L27140):**
@@ -1207,6 +1345,8 @@ Open a connection with database options, then configure encoding, limits and cal
   Source: [sqlite3.h:9152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9152) · [sqlite3.c:25512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L25512)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_0c0ccfdab8d73ac1).
+
+  **Further reading:** [DevDocs: sqlite3_db_status64](https://devdocs.io/sqlite/c3ref/db_status) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_db_status64](https://www.sqlite.org/c3ref/db_status.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\enable_shared_cache`](../../docs/core_catalog/bindings/db.lm2#L24856)
 
@@ -1224,6 +1364,8 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a5f8e0423f9f73ca).
 
+  **Further reading:** [DevDocs: sqlite3_enable_shared_cache](https://devdocs.io/sqlite/c3ref/enable_shared_cache) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_enable_shared_cache](https://www.sqlite.org/c3ref/enable_shared_cache.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\filename_database`](../../docs/core_catalog/bindings/db.lm2#L30205)
 
   * CAPI3REF: Translate filenames * * These routines are available to [VFS|custom VFS implementations] for * translating filenames between the main database file, the journal file, * and the WAL file. * * If F is the name of an sqlite database file, journal file, or WAL file * passed by the SQLite core into the VFS, then sqlite3_filename_database(F) * returns the name of the corresponding database file. * * If F is the name of an sqlite database file, journal file, or WAL file * passed by the SQLite core into the VFS, or if F is a database filename * obtained from [sqlite3_db_filename()], then sqlite3_filename_journal(F) * returns the name of the corresponding rollback journal file. * * If F is the name of an sqlite database file, journal file, or WAL file * that was passed by the SQLite core into the VFS, or if F is a database * filename obtained from [sqlite3_db_filename()], then * sqlite3_filename_wal(F) returns the name of the corresponding * WAL file. * * In all of the above, if F is not the name of a database, journal or WAL * filename passed into the VFS from the SQLite core and F is not the * return value from [sqlite3_db_filename()], then the result is * undefined and is likely a memory access violation.
@@ -1240,6 +1382,8 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3105247726da05c6).
 
+  **Further reading:** [DevDocs: sqlite3_filename_database](https://devdocs.io/sqlite/c3ref/filename_database) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_filename_database](https://www.sqlite.org/c3ref/filename_database.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\filename_journal`](../../docs/core_catalog/bindings/db.lm2#L30210)
 
   **Call shape [`sqlite3_filename_journal`](../../docs/core_catalog/bindings/db.lm2#L30210):**
@@ -1253,6 +1397,8 @@ Open a connection with database options, then configure encoding, limits and cal
   Source: [sqlite3.h:4141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4141)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_7a44ff40296cf362).
+
+  **Further reading:** [DevDocs: sqlite3_filename_journal](https://devdocs.io/sqlite/c3ref/filename_database) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_filename_journal](https://www.sqlite.org/c3ref/filename_database.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\filename_wal`](../../docs/core_catalog/bindings/db.lm2#L30215)
 
@@ -1268,6 +1414,8 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_81d7b9ac367ec0c9).
 
+  **Further reading:** [DevDocs: sqlite3_filename_wal](https://devdocs.io/sqlite/c3ref/filename_database) · [Wikipedia: Write-ahead logging](https://en.wikipedia.org/wiki/Write-ahead_logging) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_filename_wal](https://www.sqlite.org/c3ref/filename_database.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\free_filename`](../../docs/core_catalog/bindings/db.lm2#L30223)
 
   **Call shape [`sqlite3_free_filename`](../../docs/core_catalog/bindings/db.lm2#L30223):**
@@ -1281,6 +1429,8 @@ Open a connection with database options, then configure encoding, limits and cal
   Source: [sqlite3.h:4215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4215)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_1ec15449ce437cb1).
+
+  **Further reading:** [DevDocs: sqlite3_free_filename](https://devdocs.io/sqlite/c3ref/create_filename) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_free_filename](https://www.sqlite.org/c3ref/create_filename.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\hard_heap_limit64`](../../docs/core_catalog/bindings/db.lm2#L30257)
 
@@ -1298,6 +1448,8 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_96addae727b9c47b).
 
+  **Further reading:** [DevDocs: sqlite3_hard_heap_limit64](https://devdocs.io/sqlite/c3ref/hard_heap_limit64) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_hard_heap_limit64](https://www.sqlite.org/c3ref/hard_heap_limit64.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\limit`](../../docs/core_catalog/bindings/db.lm2#L26978)
 
   * CAPI3REF: Run-time Limits * METHOD: sqlite3 * * ^(This interface allows the size of various constructs to be limited * on a connection by connection basis. The first parameter is the * [database connection] whose limit is to be set or queried. The * second parameter is one of the [limit categories] that define a * class of constructs to be size limited. The third parameter is the * new limit for that construct.)^ * * ^If the new limit is a negative number, the limit is unchanged. * ^(For each limit category SQLITE_LIMIT_<i>NAME</i> there is a * [limits | hard upper bound] * set at compile-time by a C preprocessor macro called * [limits | SQLITE_MAX_<i>NAME</i>]. * (The "_LIMIT_" in the name is changed to "_MAX_".))^ * ^Attempts to increase a limit above its hard upper bound are * silently truncated to the hard upper bound. * * ^Regardless of whether or not the limit was changed, the * [sqlite3_limit()] interface returns the prior value of the limit. * ^Hence, to find the current value of a limit without changing it, * simply invoke this interface with the third parameter set to -1. * * Run-time limits are intended for use in applications that manage * both their own internal database and also databases that are controlled * by untrusted external sources. An example application might be a * web browser that has its own databases for storing history and * separate databases controlled by JavaScript applications downloaded * off the Internet. The internal databases can be given the * large, default limits. Databases managed by external sources can * be given much smaller limits designed to prevent a denial of service * attack. Developers might also want to use the [sqlite3_set_authorizer()] * interface to further control untrusted SQL. The size of the database * created by an untrusted script can be contained using the * [max_page_count] [PRAGMA]. * * New run-time limit categories may be added in future releases.
@@ -1313,6 +1465,8 @@ Open a connection with database options, then configure encoding, limits and cal
   Source: [sqlite3.c:191397](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L191397) · [sqlite3.h:4342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4342)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_55cb1f20c8f9f1e2).
+
+  **Further reading:** [DevDocs: sqlite3_limit](https://devdocs.io/sqlite/c3ref/limit) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_limit](https://www.sqlite.org/c3ref/limit.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\soft_heap_limit`](../../docs/core_catalog/bindings/db.lm2#L24843)
 
@@ -1330,6 +1484,8 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_51f30e3e2f6cc9a5).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\soft_heap_limit64`](../../docs/core_catalog/bindings/db.lm2#L30266)
 
   * CAPI3REF: Impose A Limit On Heap Size * * These interfaces impose limits on the amount of heap memory that will be * used by all database connections within a single process. * * ^The sqlite3_soft_heap_limit64() interface sets and/or queries the * soft limit on the amount of heap memory that may be allocated by SQLite. * ^SQLite strives to keep heap memory utilization below the soft heap * limit by reducing the number of pages held in the page cache * as heap memory usages approaches the limit. * ^The soft heap limit is "soft" because even though SQLite strives to stay * below the limit, it will exceed the limit rather than generate * an [SQLITE_NOMEM] error. In other words, the soft heap limit * is advisory only. * * ^The sqlite3_hard_heap_limit64(N) interface sets a hard upper bound of * N bytes on the amount of memory that will be allocated. ^The * sqlite3_hard_heap_limit64(N) interface is similar to * sqlite3_soft_heap_limit64(N) except that memory allocations will fail * when the hard heap limit is reached. * * ^The return value from both sqlite3_soft_heap_limit64() and * sqlite3_hard_heap_limit64() is the size of * the heap limit prior to the call, or negative in the case of an * error. ^If the argument N is negative * then no change is made to the heap limit. Hence, the current * size of heap limits can be determined by invoking * sqlite3_soft_heap_limit64(-1) or sqlite3_hard_heap_limit(-1). * * ^Setting the heap limits to zero disables the heap limiter mechanism. * * ^The soft heap limit may not be greater than the hard heap limit. * ^If the hard heap limit is enabled and if sqlite3_soft_heap_limit(N) * is invoked with a value of N that is greater than the hard heap limit, * the soft heap limit is set to the value of the hard heap limit. * ^The soft heap limit is automatically enabled whenever the hard heap * limit is enabled. ^When sqlite3_hard_heap_limit64(N) is invoked and * the soft heap limit is outside the range of 1..N, then the soft heap * limit is set to N. ^Invoking sqlite3_soft_heap_limit64(0) when the * hard heap limit is enabled makes the soft heap limit equal to the * hard heap limit. * * The memory allocation limits can also be adjusted using * [PRAGMA soft_heap_limit] and [PRAGMA hard_heap_limit]. * * ^(The heap limits are not enforced in the current implementation * if one or more of following conditions are true: * * <ul> * <li> The limit value is set to zero. * <li> Memory accounting is disabled using a combination of the * [sqlite3_config]([SQLITE_CONFIG_MEMSTATUS],...) start-time option and * the [SQLITE_DEFAULT_MEMSTATUS] compile-time option. * <li> An alternative page cache implementation is specified using * [sqlite3_config]([SQLITE_CONFIG_PCACHE2],...). * <li> The page cache allocates from its own memory pool supplied * by [sqlite3_config]([SQLITE_CONFIG_PAGECACHE],...) rather than * from the heap. * </ul>)^ * * The circumstances under which SQLite will enforce the heap limits may * change in future releases of SQLite.
@@ -1346,6 +1502,8 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_f5f0c1e1305103c7).
 
+  **Further reading:** [DevDocs: sqlite3_soft_heap_limit64](https://devdocs.io/sqlite/c3ref/hard_heap_limit64) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_soft_heap_limit64](https://www.sqlite.org/c3ref/hard_heap_limit64.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\uri_boolean`](../../docs/core_catalog/bindings/db.lm2#L28473)
 
   **Call shape [`sqlite3_uri_boolean`](../../docs/core_catalog/bindings/db.lm2#L28473):**
@@ -1359,6 +1517,8 @@ Open a connection with database options, then configure encoding, limits and cal
   Source: [sqlite3.h:4109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4109)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_5900abc2d7735c9b).
+
+  **Further reading:** [DevDocs: sqlite3_uri_boolean](https://devdocs.io/sqlite/c3ref/uri_boolean) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_uri_boolean](https://www.sqlite.org/c3ref/uri_boolean.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\uri_int64`](../../docs/core_catalog/bindings/db.lm2#L28487)
 
@@ -1374,6 +1534,8 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_fb2baf64b4c94840).
 
+  **Further reading:** [DevDocs: sqlite3_uri_int64](https://devdocs.io/sqlite/c3ref/uri_boolean) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_uri_int64](https://www.sqlite.org/c3ref/uri_boolean.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\uri_key`](../../docs/core_catalog/bindings/db.lm2#L28499)
 
   **Call shape [`sqlite3_uri_key`](../../docs/core_catalog/bindings/db.lm2#L28499):**
@@ -1387,5 +1549,7 @@ Open a connection with database options, then configure encoding, limits and cal
   Source: [sqlite3.h:4111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4111)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_f8e6219babec8ef6).
+
+  **Further reading:** [DevDocs: sqlite3_uri_key](https://devdocs.io/sqlite/c3ref/uri_boolean) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_uri_key](https://www.sqlite.org/c3ref/uri_boolean.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 [All operator groups](../operators.en.md) · [SQL databases](db-sql.en.md)

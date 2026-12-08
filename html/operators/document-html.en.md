@@ -50,6 +50,8 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8393bec132e885e2).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlCreateMemoryParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L62505)
 
   Create a parser context for an HTML in-memory document. The input buffer must not contain any terminating null bytes.
@@ -67,6 +69,8 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
   Source: [HTMLparser.c:4670](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L4670) · [HTMLparser.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L147)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5c226153d6de3468).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\html\htmlCreatePushParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L62820)
 
@@ -87,6 +91,8 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d8af7ab2f6a3d1dd).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlCtxtReset`](../../docs/core_catalog/bindings/document.lm2#L63295)
 
   Reset a parser context
@@ -102,6 +108,8 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
   Source: [HTMLparser.c:5483](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5483) · [HTMLparser.h:299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L299)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b9a749a3cfdd86f8).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\html\htmlCtxtSetOptions`](../../docs/core_catalog/bindings/document.lm2#L62764)
 
@@ -122,6 +130,8 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_54666ed822a6148a).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlCtxtUseOptions`](../../docs/core_catalog/bindings/document.lm2#L62772)
 
   Applies the options to the parser context. The following options are never cleared and can only be enabled:
@@ -141,6 +151,8 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_fc747a640127d44a).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L63301)
 
   Free all the memory used by a parser context. However the parsed document in `ctxt->myDoc` is not freed.
@@ -156,6 +168,8 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
   Source: [HTMLparser.c:4576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L4576) · [HTMLparser.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L211)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9ad7ae0db4d717ae).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\html\htmlNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L63180)
 
@@ -175,6 +189,8 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9d8fb9ada012a8a9).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlNewSAXParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L62681)
 
   Allocate and initialize a new HTML SAX parser context. If `userData` is NULL, the parser context will be passed as user data.
@@ -192,6 +208,8 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
   Source: [HTMLparser.c:4608](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L4608) · [HTMLparser.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L143)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_59fef8f394eab9e5).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\html\hubbub_parser_create`](../../docs/core_catalog/bindings/document.lm2#L62215)
 
@@ -214,6 +232,8 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.md#method-capi_86a323297ca71ae4).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Repository: libhubbub: hubbub_parser_create](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/parser.h#L67)
+
 - [`document\html\hubbub_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L62289)
 
   Destroy a hubbub parser
@@ -231,6 +251,8 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
   Source: [parser.c:96](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/src/parser.c#L96) · [parser.h:69](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/parser.h#L69)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.md#method-capi_8d1840bcbefef2a3).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Repository: libhubbub: hubbub_parser_destroy](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/parser.h#L70)
 
 - [`document\html\hubbub_parser_read_charset`](../../docs/core_catalog/bindings/document.lm2#L62270)
 
@@ -250,6 +272,8 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.md#method-capi_e2784a553a9c62f1).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Repository: libhubbub: hubbub_parser_read_charset](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/parser.h#L102)
+
 - [`document\html\hubbub_parser_setopt`](../../docs/core_catalog/bindings/document.lm2#L62256)
 
   Configure a hubbub parser
@@ -267,6 +291,8 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
   Source: [parser.c:118](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/src/parser.c#L118) · [parser.h:72](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/parser.h#L72)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.md#method-capi_53e6c2b008cdd53d).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Repository: libhubbub: hubbub_parser_setopt](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/parser.h#L73)
 
 ### Parsing documents and chunks
 
@@ -294,6 +320,8 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_11f1ae941b26a5e2).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlCtxtReadDoc`](../../docs/core_catalog/bindings/document.lm2#L63109)
 
   Parse an HTML in-memory document and build a tree.
@@ -311,6 +339,8 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
   Source: [HTMLparser.c:5837](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5837) · [HTMLparser.h:337](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L337)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ed04e8707b462b55).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\html\htmlCtxtReadFd`](../../docs/core_catalog/bindings/document.lm2#L63089)
 
@@ -330,6 +360,8 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_bb909daa38e0818c).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlCtxtReadFile`](../../docs/core_catalog/bindings/document.lm2#L63047)
 
   Parse an HTML file from the filesystem, the network or a user-defined resource loader.
@@ -347,6 +379,8 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
   Source: [HTMLparser.c:5869](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5869) · [HTMLparser.h:343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L343)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1b903145c34b1de2).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\html\htmlCtxtReadIO`](../../docs/core_catalog/bindings/document.lm2#L63133)
 
@@ -366,6 +400,8 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_31f4aada4be6f0d2).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlCtxtReadMemory`](../../docs/core_catalog/bindings/document.lm2#L63069)
 
   Parse an HTML in-memory document and build a tree. The input buffer must not contain any terminating null bytes.
@@ -383,6 +419,8 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
   Source: [HTMLparser.c:5900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5900) · [HTMLparser.h:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L348)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e8940987c859ecda).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\html\htmlParseChunk`](../../docs/core_catalog/bindings/document.lm2#L62750)
 
@@ -402,6 +440,8 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_672df058f269aa56).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlParseDoc`](../../docs/core_catalog/bindings/document.lm2#L62695)
 
   Parse an HTML in-memory document and build a tree.
@@ -419,6 +459,8 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
   Source: [HTMLparser.c:5289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5289) · [HTMLparser.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L159)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_81286061657f6dc4).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\html\htmlParseDocument`](../../docs/core_catalog/bindings/document.lm2#L63286)
 
@@ -438,6 +480,8 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ad5b75884791da72).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlParseElement`](../../docs/core_catalog/bindings/document.lm2#L63274)
 
   This is kept for compatibility with previous code versions
@@ -453,6 +497,8 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
   Source: [HTMLparser.c:4299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L4299) · [HTMLparser.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L138)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1dd78901faf0e1aa).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\html\htmlParseFile`](../../docs/core_catalog/bindings/document.lm2#L62391)
 
@@ -472,6 +518,8 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_63fb2f2c9da20a24).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlReadDoc`](../../docs/core_catalog/bindings/document.lm2#L62713)
 
   Convenience function to parse an HTML document from a zero-terminated string.
@@ -489,6 +537,8 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
   Source: [HTMLparser.c:5653](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5653) · [HTMLparser.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L307)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_87eccb35e77d2c9f).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\html\htmlReadFd`](../../docs/core_catalog/bindings/document.lm2#L62592)
 
@@ -508,6 +558,8 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c3bd21c478838235).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlReadFile`](../../docs/core_catalog/bindings/document.lm2#L62470)
 
   Convenience function to parse an HTML file from the filesystem, the network or a global user-defined resource loader.
@@ -525,6 +577,8 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
   Source: [HTMLparser.c:5689](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5689) · [HTMLparser.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L312)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_34acf63c3ecc1941).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\html\htmlReadIO`](../../docs/core_catalog/bindings/document.lm2#L63155)
 
@@ -544,6 +598,8 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e7a3144acdb46a0d).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlReadMemory`](../../docs/core_catalog/bindings/document.lm2#L62526)
 
   Convenience function to parse an HTML document from memory. The input buffer must not contain any terminating null bytes.
@@ -561,6 +617,8 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
   Source: [HTMLparser.c:5722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5722) · [HTMLparser.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L316)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8de8fd71e53ca73c).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\html\htmlSAXParseDoc`](../../docs/core_catalog/bindings/document.lm2#L62732)
 
@@ -581,6 +639,8 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4bb4b6c3b7f9c1d9).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlSAXParseFile`](../../docs/core_catalog/bindings/document.lm2#L62490)
 
   parse an HTML file and build a tree. Automatic support for ZLIB/Compress compressed document is provided by default if found at compile-time. It use the given SAX function block to handle the parsing callback. If sax is NULL, fallback to the default DOM tree building routines.
@@ -600,6 +660,8 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a7c7622ba7fcaac8).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\hubbub_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L62282)
 
   Inform the parser that the last chunk of data has been parsed
@@ -617,6 +679,8 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
   Source: [parser.c:273](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/src/parser.c#L273) · [parser.h:98](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/parser.h#L98)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.md#method-capi_4cd886a8d69706ad).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Repository: libhubbub: hubbub_parser_completed](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/parser.h#L99)
 
 - [`document\html\hubbub_parser_insert_chunk`](../../docs/core_catalog/bindings/document.lm2#L62231)
 
@@ -636,6 +700,8 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.md#method-capi_08a5921e4bfab31c).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Repository: libhubbub: hubbub_parser_insert_chunk](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/parser.h#L96)
+
 - [`document\html\hubbub_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L62240)
 
   This data is encoded in the input charset
@@ -653,6 +719,8 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
   Source: [parser.c:227](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/src/parser.c#L227) · [parser.h:78](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/parser.h#L78)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.md#method-capi_23415260c32947c8).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Repository: libhubbub: hubbub_parser_parse_chunk](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/parser.h#L79)
 
 <a id="example-capi_4cd886a8d69706ad"></a>
 #### Call template: `document\html\hubbub_parser_completed`
@@ -717,6 +785,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d290060082c8b3e9).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlAutoCloseTag`](../../docs/core_catalog/bindings/document.lm2#L62910)
 
   The HTML DTD allows a tag to implicitly close other tags. The list is kept in htmlStartClose array. This function checks if the element or one of it's children would autoclose the given tag.
@@ -735,6 +805,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f853e8ad985646c8).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlElementAllowedHere`](../../docs/core_catalog/bindings/document.lm2#L62651)
 
   **Call shape [`htmlElementAllowedHere`](../../docs/core_catalog/bindings/document.lm2#L62651):**
@@ -749,6 +821,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f28a22cf311da822).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlElementStatusHere`](../../docs/core_catalog/bindings/document.lm2#L63192)
 
   **Call shape [`htmlElementStatusHere`](../../docs/core_catalog/bindings/document.lm2#L63192):**
@@ -762,6 +836,8 @@ Test execution status: `NOT_RUN`.
   Source: [HTMLparser.h:388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L388)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b25acf0a3821f4ab).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\html\htmlEncodeEntities`](../../docs/core_catalog/bindings/document.lm2#L62862)
 
@@ -784,6 +860,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0c524fcd50efe970).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlEntityLookup`](../../docs/core_catalog/bindings/document.lm2#L63243)
 
   Lookup the given entity in EntitiesTable
@@ -801,6 +879,8 @@ Test execution status: `NOT_RUN`.
   Source: [HTMLparser.c:1883](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L1883) · [HTMLparser.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L115)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_16d58fa24bc5d4dd).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\html\htmlEntityValueLookup`](../../docs/core_catalog/bindings/document.lm2#L63325)
 
@@ -820,6 +900,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2e79d9d41fda12bb).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlHandleOmittedElem`](../../docs/core_catalog/bindings/document.lm2#L62453)
 
   Set and return the previous value for handling HTML omitted tags.
@@ -838,6 +920,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4468d0dba82a2fb5).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlInitAutoClose`](../../docs/core_catalog/bindings/document.lm2#L63170)
 
   There is only few public functions.
@@ -853,6 +937,8 @@ Test execution status: `NOT_RUN`.
   Source: [HTMLparser.c:1241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L1241) · [HTMLparser.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L104)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_051ff4681a148e3e).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\html\htmlIsAutoClosed`](../../docs/core_catalog/bindings/document.lm2#L62957)
 
@@ -872,6 +958,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_db9c43b7f028951b).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlIsScriptAttribute`](../../docs/core_catalog/bindings/document.lm2#L63232)
 
   Check if an attribute is of content type Script
@@ -890,6 +978,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c0b2f5e39c4f7b3b).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlNodeStatus`](../../docs/core_catalog/bindings/document.lm2#L62969)
 
   **Call shape [`htmlNodeStatus`](../../docs/core_catalog/bindings/document.lm2#L62969):**
@@ -903,6 +993,8 @@ Test execution status: `NOT_RUN`.
   Source: [HTMLparser.h:390](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L390)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5eb083bf48cb1e56).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\html\htmlParseCharRef`](../../docs/core_catalog/bindings/document.lm2#L63264)
 
@@ -918,6 +1010,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_eb45d178916ffdae).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlParseEntityRef`](../../docs/core_catalog/bindings/document.lm2#L62784)
 
   **Call shape [`htmlParseEntityRef`](../../docs/core_catalog/bindings/document.lm2#L62784):**
@@ -931,6 +1025,8 @@ Test execution status: `NOT_RUN`.
   Source: [HTMLparser.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L131)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e1b998525c62ee99).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\html\htmlTagLookup`](../../docs/core_catalog/bindings/document.lm2#L63254)
 
@@ -949,6 +1045,8 @@ Test execution status: `NOT_RUN`.
   Source: [HTMLparser.c:1256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L1256) · [HTMLparser.h:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L112)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_34f49b53634b8f84).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\html\htmlUTF8ToHtml`](../../docs/core_catalog/bindings/document.lm2#L62840)
 
@@ -970,6 +1068,8 @@ Test execution status: `NOT_RUN`.
   Source: [HTMLparser.c:1936](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L1936) · [HTMLparser.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L175)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5c11e7de2ea85a2a).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 <a id="purpose-serialization"></a>
 ## HTML output
@@ -995,6 +1095,8 @@ Serialization writes a document or node to memory, a file or an output stream. F
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c731cf166741cf73).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlDocContentDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L62982)
 
   **Call shape [`htmlDocContentDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L62982):**
@@ -1008,6 +1110,8 @@ Serialization writes a document or node to memory, a file or an output stream. F
   Source: [HTMLtree.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLtree.h#L100)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_efccc1b94bd67996).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\html\htmlDocDump`](../../docs/core_catalog/bindings/document.lm2#L62606)
 
@@ -1027,6 +1131,8 @@ Serialization writes a document or node to memory, a file or an output stream. F
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3a5bf4c89e476eb2).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L62925)
 
   Same as #htmlDocDumpMemoryFormat with `format` set to 1 which is typically undesired. Also see the warnings there. Use of this function is DISCOURAGED in favor of #htmlDocContentDumpFormatOutput.
@@ -1043,6 +1149,8 @@ Serialization writes a document or node to memory, a file or an output stream. F
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_32961f78c865db65).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlDocDumpMemoryFormat`](../../docs/core_catalog/bindings/document.lm2#L62942)
 
   Serialize an HTML node to a memory, also returning the size of the result. It's up to the caller to free the memory.
@@ -1058,6 +1166,8 @@ Serialization writes a document or node to memory, a file or an output stream. F
   Source: [HTMLtree.c:587](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLtree.c#L587) · [HTMLtree.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLtree.h#L54)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_12cfd49e6d4a9b15).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\html\htmlNodeDump`](../../docs/core_catalog/bindings/document.lm2#L62878)
 
@@ -1077,6 +1187,8 @@ Serialization writes a document or node to memory, a file or an output stream. F
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3af4115cfda5bbee).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlNodeDumpFile`](../../docs/core_catalog/bindings/document.lm2#L62621)
 
   Same as #htmlNodeDumpFileFormat with `format` set to 1 which is typically undesired. Use of this function is DISCOURAGED in favor of #htmlNodeDumpFileFormat.
@@ -1093,6 +1205,8 @@ Serialization writes a document or node to memory, a file or an output stream. F
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_14ee6c5bfc4105f4).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlNodeDumpFileFormat`](../../docs/core_catalog/bindings/document.lm2#L62639)
 
   **Call shape [`htmlNodeDumpFileFormat`](../../docs/core_catalog/bindings/document.lm2#L62639):**
@@ -1106,6 +1220,8 @@ Serialization writes a document or node to memory, a file or an output stream. F
   Source: [HTMLtree.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLtree.h#L82)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c3d54f6a39afe1df).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\html\htmlNodeDumpFormatOutput`](../../docs/core_catalog/bindings/document.lm2#L63029)
 
@@ -1121,6 +1237,8 @@ Serialization writes a document or node to memory, a file or an output stream. F
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_bca5c497b46a5686).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlNodeDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L63012)
 
   **Call shape [`htmlNodeDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L63012):**
@@ -1134,6 +1252,8 @@ Serialization writes a document or node to memory, a file or an output stream. F
   Source: [HTMLtree.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLtree.h#L89)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8b4eb78c9f6bff90).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\html\htmlSaveFile`](../../docs/core_catalog/bindings/document.lm2#L62540)
 
@@ -1153,6 +1273,8 @@ Serialization writes a document or node to memory, a file or an output stream. F
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ed6778065df8e8b0).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlSaveFileEnc`](../../docs/core_catalog/bindings/document.lm2#L62556)
 
   Serialize an HTML document to a file.
@@ -1171,6 +1293,8 @@ Serialization writes a document or node to memory, a file or an output stream. F
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d0119b3a4c861ae0).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlSaveFileFormat`](../../docs/core_catalog/bindings/document.lm2#L62574)
 
   Serialize an HTML document to a file using a given encoding.
@@ -1188,6 +1312,8 @@ Serialization writes a document or node to memory, a file or an output stream. F
   Source: [HTMLtree.c:1247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLtree.c#L1247) · [HTMLtree.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLtree.h#L66)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_59a27fc74244c192).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 <a id="purpose-tree"></a>
 ## Tree, elements and properties
@@ -1213,6 +1339,8 @@ A document holds HTML structure and encoding information. Helpers identify tag a
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3037e19b85c044a6).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlGetMetaEncoding`](../../docs/core_catalog/bindings/document.lm2#L63313)
 
   Look up and encoding declaration in the meta tags.
@@ -1230,6 +1358,8 @@ A document holds HTML structure and encoding information. Helpers identify tag a
   Source: [HTMLtree.c:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLtree.c#L253) · [HTMLtree.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLtree.h#L44)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_988e44ca2edb0836).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\html\htmlIsBooleanAttr`](../../docs/core_catalog/bindings/document.lm2#L63225)
 
@@ -1249,6 +1379,8 @@ A document holds HTML structure and encoding information. Helpers identify tag a
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_30d6fec7ef74dd90).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlNewDoc`](../../docs/core_catalog/bindings/document.lm2#L63206)
 
   Creates a new HTML document
@@ -1267,6 +1399,8 @@ A document holds HTML structure and encoding information. Helpers identify tag a
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ae9c41d03439067e).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\htmlNewDocNoDtD`](../../docs/core_catalog/bindings/document.lm2#L63214)
 
   Creates a new HTML document without a DTD node if `URI` and `publicId` are NULL
@@ -1284,6 +1418,8 @@ A document holds HTML structure and encoding information. Helpers identify tag a
   Source: [HTMLparser.c:2220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L2220) · [HTMLtree.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLtree.h#L41)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_768c5290e505c981).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
 - [`document\html\htmlSetMetaEncoding`](../../docs/core_catalog/bindings/document.lm2#L62893)
 
@@ -1304,6 +1440,8 @@ A document holds HTML structure and encoding information. Helpers identify tag a
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1889663e66243c7c).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+
 - [`document\html\hubbub_error_to_string`](../../docs/core_catalog/bindings/document.lm2#L62168)
 
   Convert a hubbub error value to a string
@@ -1321,5 +1459,7 @@ A document holds HTML structure and encoding information. Helpers identify tag a
   Source: [errors.c:12](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/src/utils/errors.c#L12) · [errors.h:34](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/errors.h#L34)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.md#method-capi_17cca74c4d6d4e21).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Repository: libhubbub: hubbub_error_to_string](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/errors.h#L35)
 
 [All operator groups](../operators.en.md)

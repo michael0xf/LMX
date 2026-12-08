@@ -70,6 +70,8 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0c4e7861afb94ae4).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncConnect](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L120)
+
 - [`db\redis\redisAsyncConnectBind`](../../docs/core_catalog/bindings/db.lm2#L17922)
 
   **Call shape [`redisAsyncConnectBind`](../../docs/core_catalog/bindings/db.lm2#L17922):**
@@ -83,6 +85,8 @@ A synchronous context waits for command replies. An asynchronous context attache
   Source: [async.h:121](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L121)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_83edad76e9bec3a1).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncConnectBind](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L121)
 
 - [`db\redis\redisAsyncConnectBindWithReuse`](../../docs/core_catalog/bindings/db.lm2#L17929)
 
@@ -98,6 +102,8 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_09de4a221fa36d19).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncConnectBindWithReuse](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L122)
+
 - [`db\redis\redisAsyncConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L17267)
 
   **Call shape [`redisAsyncConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L17267):**
@@ -111,6 +117,8 @@ A synchronous context waits for command replies. An asynchronous context attache
   Source: [async.h:124](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L124)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_1ecfffa584a16868).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncConnectUnix](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L124)
 
 - [`db\redis\redisAsyncConnectWithOptions`](../../docs/core_catalog/bindings/db.lm2#L20054)
 
@@ -127,6 +135,8 @@ A synchronous context waits for command replies. An asynchronous context attache
   Source: [async.h:118](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L118) · [async.h:119](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L119)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_6ec48896532c5ceb).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncConnectWithOptions](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L119)
 
 - [`db\redis\redisAsyncDisconnect`](../../docs/core_catalog/bindings/db.lm2#L20148)
 
@@ -164,6 +174,8 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_58e2fd3c29629174).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncDisconnect](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L131)
+
 - [`db\redis\redisAsyncHandleTimeout`](../../docs/core_catalog/bindings/db.lm2#L20167)
 
   **Call shape [`redisAsyncHandleTimeout`](../../docs/core_catalog/bindings/db.lm2#L20167):**
@@ -177,6 +189,8 @@ A synchronous context waits for command replies. An asynchronous context attache
   Source: [async.h:137](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L137)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_4c8f658626d0a607).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncHandleTimeout](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L137)
 
 - [`db\redis\redisAsyncSetConnectCallback`](../../docs/core_catalog/bindings/db.lm2#L18487)
 
@@ -212,6 +226,8 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_ef18b315062a682b).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncSetConnectCallback](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L125)
+
 - [`db\redis\redisAsyncSetConnectCallbackNC`](../../docs/core_catalog/bindings/db.lm2#L18499)
 
   **Call shape [`redisAsyncSetConnectCallbackNC`](../../docs/core_catalog/bindings/db.lm2#L18499):**
@@ -225,6 +241,8 @@ A synchronous context waits for command replies. An asynchronous context attache
   Source: [async.h:126](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L126)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_dd0ed4396cfc86f6).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncSetConnectCallbackNC](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L126)
 
 - [`db\redis\redisAsyncSetDisconnectCallback`](../../docs/core_catalog/bindings/db.lm2#L18511)
 
@@ -260,6 +278,8 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_06aaf1ab1be2401e).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncSetDisconnectCallback](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L127)
+
 - [`db\redis\redisAsyncSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18559)
 
   **Call shape [`redisAsyncSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18559):**
@@ -273,6 +293,8 @@ A synchronous context waits for command replies. An asynchronous context attache
   Source: [async.h:130](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L130)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2e09b5ef036246fd).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncSetTimeout](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L130)
 
 - [`db\redis\redisConnectUnixWithTimeout`](../../docs/core_catalog/bindings/db.lm2#L17877)
 
@@ -308,6 +330,8 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_3b8a2746a2ea4b2f).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisConnectUnixWithTimeout](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L308)
+
 - [`db\redis\redisConnectWithTimeout`](../../docs/core_catalog/bindings/db.lm2#L17983)
 
   **Upstream usage excerpt:**
@@ -342,6 +366,8 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_13bae3d6d987b06a).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisConnectWithTimeout](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L301)
+
 - [`db\redis\redisContextSetTcpUserTimeout`](../../docs/core_catalog/bindings/db.lm2#L18834)
 
   **Call shape [`redisContextSetTcpUserTimeout`](../../docs/core_catalog/bindings/db.lm2#L18834):**
@@ -355,6 +381,8 @@ A synchronous context waits for command replies. An asynchronous context attache
   Source: [net.h:55](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/net.h#L55)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_b9af3248c2275f09).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisContextSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18667)
 
@@ -370,6 +398,8 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_08d3713f7c867bd6).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisLibevSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18185)
 
   **Call shape [`redisLibevSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18185):**
@@ -383,6 +413,8 @@ A synchronous context waits for command replies. An asynchronous context attache
   Source: [libev.h:136](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libev.h#L136)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_54cea881b9a358c0).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisLibevTimeout`](../../docs/core_catalog/bindings/db.lm2#L18096)
 
@@ -398,6 +430,8 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_b3e309904b2c4613).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisLibeventSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18191)
 
   **Call shape [`redisLibeventSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18191):**
@@ -411,6 +445,8 @@ A synchronous context waits for command replies. An asynchronous context attache
   Source: [libevent.h:138](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libevent.h#L138)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_11c24d239d2f500f).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisLibhvSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18197)
 
@@ -426,6 +462,8 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_078c112a5b96652b).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisLibhvTimeout`](../../docs/core_catalog/bindings/db.lm2#L20112)
 
   **Call shape [`redisLibhvTimeout`](../../docs/core_catalog/bindings/db.lm2#L20112):**
@@ -439,6 +477,8 @@ A synchronous context waits for command replies. An asynchronous context attache
   Source: [libhv.h:57](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libhv.h#L57)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_f74289522acbe4c3).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisLibsdeventSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18219)
 
@@ -454,6 +494,8 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_9ed609415ae2b81f).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisLibsdeventTimeoutHandler`](../../docs/core_catalog/bindings/db.lm2#L18960)
 
   **Call shape [`redisLibsdeventTimeoutHandler`](../../docs/core_catalog/bindings/db.lm2#L18960):**
@@ -467,6 +509,8 @@ A synchronous context waits for command replies. An asynchronous context attache
   Source: [libsdevent.h:31](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libsdevent.h#L31)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_02bca6d5c05d6513).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisLibuvSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18203)
 
@@ -482,6 +526,8 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2525806e8b941f68).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisLibuvTimeout`](../../docs/core_catalog/bindings/db.lm2#L19046)
 
   **Call shape [`redisLibuvTimeout`](../../docs/core_catalog/bindings/db.lm2#L19046):**
@@ -495,6 +541,8 @@ A synchronous context waits for command replies. An asynchronous context attache
   Source: [libuv.h:105](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libuv.h#L105)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_51f37cf36ff3fa1f).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisModuleSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18209)
 
@@ -510,6 +558,8 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_a9e5f631d07221ae).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisModuleTimeout`](../../docs/core_catalog/bindings/db.lm2#L18133)
 
   **Call shape [`redisModuleTimeout`](../../docs/core_catalog/bindings/db.lm2#L18133):**
@@ -523,6 +573,8 @@ A synchronous context waits for command replies. An asynchronous context attache
   Source: [redismoduleapi.h:84](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/redismoduleapi.h#L84)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_5e9bf1dc624607b2).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisSetTcpUserTimeout`](../../docs/core_catalog/bindings/db.lm2#L18841)
 
@@ -540,6 +592,8 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_fab36c0cf739fdb4).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisSetTcpUserTimeout](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L327)
+
 - [`db\redis\redisSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18674)
 
   Set read/write timeout on a blocking socket.
@@ -555,6 +609,8 @@ A synchronous context waits for command replies. An asynchronous context attache
   Source: [hiredis.c:950](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.c#L950) · [hiredis.h:324](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L324)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_88032263b64c4a77).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisSetTimeout](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L324)
 
 ### Creating and configuring connections
 
@@ -578,6 +634,8 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_5f8b85a8c33b2c87).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisConnect`](../../docs/core_catalog/bindings/db.lm2#L17902)
 
   Connect to a Redis instance. On error the field error in the returned context will be set to the return value of the error function. When no set of reply functions is given, the default set will be used.
@@ -594,6 +652,8 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0f369f836396b201).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisConnect](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L300)
+
 - [`db\redis\redisConnectBindNonBlock`](../../docs/core_catalog/bindings/db.lm2#L17942)
 
   **Call shape [`redisConnectBindNonBlock`](../../docs/core_catalog/bindings/db.lm2#L17942):**
@@ -607,6 +667,8 @@ A synchronous context waits for command replies. An asynchronous context attache
   Source: [hiredis.h:303](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L303)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_8056b9b91dddc767).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisConnectBindNonBlock](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L303)
 
 - [`db\redis\redisConnectBindNonBlockWithReuse`](../../docs/core_catalog/bindings/db.lm2#L17949)
 
@@ -622,6 +684,8 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_99d77ffa2485b14b).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisConnectBindNonBlockWithReuse](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L305)
+
 - [`db\redis\redisConnectFd`](../../docs/core_catalog/bindings/db.lm2#L19600)
 
   **Call shape [`redisConnectFd`](../../docs/core_catalog/bindings/db.lm2#L19600):**
@@ -635,6 +699,8 @@ A synchronous context waits for command replies. An asynchronous context attache
   Source: [hiredis.h:310](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L310)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_94582831454d18d9).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisConnectFd](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L310)
 
 - [`db\redis\redisConnectNonBlock`](../../docs/core_catalog/bindings/db.lm2#L17908)
 
@@ -650,6 +716,8 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2df90ea392573b13).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisConnectNonBlock](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L302)
+
 - [`db\redis\redisConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L17276)
 
   **Call shape [`redisConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L17276):**
@@ -664,6 +732,8 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_7eb0d7c9a7b51076).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisConnectUnix](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L307)
+
 - [`db\redis\redisConnectUnixNonBlock`](../../docs/core_catalog/bindings/db.lm2#L17281)
 
   **Call shape [`redisConnectUnixNonBlock`](../../docs/core_catalog/bindings/db.lm2#L17281):**
@@ -677,6 +747,8 @@ A synchronous context waits for command replies. An asynchronous context attache
   Source: [hiredis.h:309](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L309)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_9e08f133778f5b47).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisConnectUnixNonBlock](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L309)
 
 - [`db\redis\redisConnectWithOptions`](../../docs/core_catalog/bindings/db.lm2#L20063)
 
@@ -712,6 +784,8 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_56cc03626d7bd5c0).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisConnectWithOptions](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L299)
+
 - [`db\redis\redisInitiateSSL`](../../docs/core_catalog/bindings/db.lm2#L18822)
 
   Initiate SSL/TLS negotiation on a provided OpenSSL SSL object.
@@ -727,6 +801,8 @@ A synchronous context waits for command replies. An asynchronous context attache
   Source: [hiredis_ssl.h:171](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L171) · [hiredis_ssl.h:175](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L175)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_881242c51dc4465a).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisInitiateSSLWithContext`](../../docs/core_catalog/bindings/db.lm2#L18787)
 
@@ -744,6 +820,8 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_bbf6dab8cef20c5c).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisReconnect`](../../docs/core_catalog/bindings/db.lm2#L20211)
 
   Reconnect the given context using the saved information.
@@ -759,6 +837,8 @@ A synchronous context waits for command replies. An asynchronous context attache
   Source: [hiredis.h:312](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L312) · [hiredis.h:321](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L321)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_44152a5735857fa5).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisReconnect](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L321)
 
 ### Transport and event-loop integration
 
@@ -783,6 +863,8 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2d3ce92b3f6ff183).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisContextConnectTcp`](../../docs/core_catalog/bindings/db.lm2#L18575)
 
   **Call shape [`redisContextConnectTcp`](../../docs/core_catalog/bindings/db.lm2#L18575):**
@@ -797,6 +879,8 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_755dc136337c847d).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisContextConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L18607)
 
   **Call shape [`redisContextConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L18607):**
@@ -810,6 +894,8 @@ A synchronous context waits for command replies. An asynchronous context attache
   Source: [net.h:50](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/net.h#L50)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_c80eaa03ef3b2bda).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisCreateSSLContext`](../../docs/core_catalog/bindings/db.lm2#L17772)
 
@@ -827,6 +913,8 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_128bca8e69906960).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisCreateSSLContextWithOptions`](../../docs/core_catalog/bindings/db.lm2#L18881)
 
   Helper function to initialize an OpenSSL context that can be used to initiate SSL connections. This is a more extensible version of redisCreateSSLContext().
@@ -842,6 +930,8 @@ A synchronous context waits for command replies. An asynchronous context attache
   Source: [hiredis_ssl.h:144](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L144) · [hiredis_ssl.h:153](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L153)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_45a93c32c3d73347).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisFreeSSLContext`](../../docs/core_catalog/bindings/db.lm2#L20295)
 
@@ -859,6 +949,8 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_fbc98851836ec6dd).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisInitOpenSSL`](../../docs/core_catalog/bindings/db.lm2#L19479)
 
   Helper function to initialize the OpenSSL library.
@@ -874,6 +966,8 @@ A synchronous context waits for command replies. An asynchronous context attache
   Source: [hiredis_ssl.h:108](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L108) · [hiredis_ssl.h:115](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L115)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_5b6ff81e5e32a64c).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisSSLContextGetError`](../../docs/core_catalog/bindings/db.lm2#L19681)
 
@@ -891,6 +985,8 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_568167b3f322b8d6).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\win32_bind`](../../docs/core_catalog/bindings/db.lm2#L17730)
 
   **Call shape [`win32_bind`](../../docs/core_catalog/bindings/db.lm2#L17730):**
@@ -905,6 +1001,8 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_d8ac9ee770ed0bec).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\win32_connect`](../../docs/core_catalog/bindings/db.lm2#L17737)
 
   **Call shape [`win32_connect`](../../docs/core_catalog/bindings/db.lm2#L17737):**
@@ -918,6 +1016,8 @@ A synchronous context waits for command replies. An asynchronous context attache
   Source: [sockcompat.h:66](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L66)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0e6b308cc80313b5).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 <a id="purpose-commands"></a>
 ## Commands and arguments
@@ -939,6 +1039,8 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_17e4234e0279bd7a).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAppendCommand](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L347)
+
 - [`db\redis\redisAppendCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18708)
 
   **Call shape [`redisAppendCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18708):**
@@ -952,6 +1054,8 @@ Supply a command as a format string or an argument array with lengths. Append qu
   Source: [hiredis.h:348](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L348)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_61a4b4b1d14d8b7a).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAppendCommandArgv](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L348)
 
 - [`db\redis\redisAppendFormattedCommand`](../../docs/core_catalog/bindings/db.lm2#L18623)
 
@@ -968,6 +1072,8 @@ Supply a command as a format string or an argument array with lengths. Append qu
   Source: [hiredis.h:340](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L340) · [hiredis.h:342](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L342)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_22ad5640fbe781bb).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAppendFormattedCommand](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L342)
 
 - [`db\redis\redisAsyncCommand`](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0b1ee0ce1c286c18)
 
@@ -997,6 +1103,8 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0b1ee0ce1c286c18).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncCommand](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L144)
+
 - [`db\redis\redisAsyncCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18475)
 
   **Call shape [`redisAsyncCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18475):**
@@ -1011,6 +1119,8 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_a431c12dac94a1fb).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncCommandArgv](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L145)
+
 - [`db\redis\redisAsyncFormattedCommand`](../../docs/core_catalog/bindings/db.lm2#L18435)
 
   **Call shape [`redisAsyncFormattedCommand`](../../docs/core_catalog/bindings/db.lm2#L18435):**
@@ -1024,6 +1134,8 @@ Supply a command as a format string or an argument array with lengths. Append qu
   Source: [async.h:146](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L146)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_ebf5fb4dd47db3ec).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncFormattedCommand](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L146)
 
 - [`db\redis\redisCommand`](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_180454d543fad9c2)
 
@@ -1052,6 +1164,8 @@ Supply a command as a format string or an argument array with lengths. Append qu
   Source: [hiredis.h:356](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L356) · [example.c:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/hiredis/examples/example.c#L91)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_180454d543fad9c2).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisCommand](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L356)
 
 - [`db\redis\redisCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18723)
 
@@ -1087,6 +1201,8 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_b917bba49abc7171).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisCommandArgv](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L357)
+
 - [`db\redis\redisFormatCommand`](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2d3cb82f2fc80432)
 
   **Call form `redisFormatCommand`:** variadic arguments require a finite typed specialization
@@ -1094,6 +1210,8 @@ Supply a command as a format string or an argument array with lengths. Append qu
   Source: [hiredis.h:141](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L141)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2d3cb82f2fc80432).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisFormatCommand](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L141)
 
 - [`db\redis\redisFormatCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18915)
 
@@ -1111,6 +1229,8 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_b605fa0d5546549d).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisFormatCommandArgv](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L142)
+
 - [`db\redis\redisFormatSdsCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18991)
 
   Format a command according to the Redis protocol using an sds string and sdscatfmt for the processing of arguments. This function takes the number of arguments, an array with arguments and an array with their lengths. If the latter is set to NULL, strlen will be used to compute the argument lengths.
@@ -1127,6 +1247,8 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_4a84191e1a0e863d).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisFormatSdsCommandArgv](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L143)
+
 - [`db\redis\redisFreeCommand`](../../docs/core_catalog/bindings/db.lm2#L20043)
 
   **Call shape [`redisFreeCommand`](../../docs/core_catalog/bindings/db.lm2#L20043):**
@@ -1141,6 +1263,8 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2f2e9b9f58f0ccdd).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisFreeCommand](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L144)
+
 - [`db\redis\redisFreeSdsCommand`](../../docs/core_catalog/bindings/db.lm2#L20357)
 
   **Call shape [`redisFreeSdsCommand`](../../docs/core_catalog/bindings/db.lm2#L20357):**
@@ -1154,6 +1278,8 @@ Supply a command as a format string or an argument array with lengths. Append qu
   Source: [hiredis.h:145](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L145)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_4b805eb7ae50ca2a).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisFreeSdsCommand](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L145)
 
 - [`db\redis\redisvAppendCommand`](../../docs/core_catalog/bindings/db.lm2#L18638)
 
@@ -1171,6 +1297,8 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_dbfbe2817adb86ab).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisvAppendCommand](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L346)
+
 - [`db\redis\redisvAsyncCommand`](../../docs/core_catalog/bindings/db.lm2#L18455)
 
   Command functions for an async context. Write the command to the output buffer and register the provided callback.
@@ -1186,6 +1314,8 @@ Supply a command as a format string or an argument array with lengths. Append qu
   Source: [async.h:141](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L141) · [async.h:143](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L143)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_22af62533c2900ae).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisvAsyncCommand](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L143)
 
 - [`db\redis\redisvCommand`](../../docs/core_catalog/bindings/db.lm2#L18655)
 
@@ -1203,6 +1333,8 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_7574b3cb7b6069d2).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisvCommand](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L355)
+
 - [`db\redis\redisvFormatCommand`](../../docs/core_catalog/bindings/db.lm2#L18896)
 
   Functions to format a command according to the protocol.
@@ -1218,6 +1350,8 @@ Supply a command as a format string or an argument array with lengths. Append qu
   Source: [hiredis.h:139](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L139) · [hiredis.h:140](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L140)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_1a0bf8e8a4c09416).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisvFormatCommand](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L140)
 
 <a id="example-capi_4a84191e1a0e863d"></a>
 ### Call template: `db\redis\redisFormatSdsCommandArgv`
@@ -1288,6 +1422,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_40b401407505a808).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\ffc_parse_double_simple`](../../docs/core_catalog/bindings/db.lm2#L19413)
 
   A simplified API; the result will be 0.0 on error, not uninitialized. If outcome is null, it will not be written to
@@ -1304,6 +1440,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_1d9bc786dd3ccf3f).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\ffc_parse_float`](../../docs/core_catalog/bindings/db.lm2#L19442)
 
   **Call shape [`ffc_parse_float`](../../docs/core_catalog/bindings/db.lm2#L19442):**
@@ -1317,6 +1455,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
   Source: [ffc.h:262](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L262)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_1f91e9b907ca0bc7).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\ffc_parse_float_simple`](../../docs/core_catalog/bindings/db.lm2#L19428)
 
@@ -1334,6 +1474,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_51d67e7a15bf968f).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\ffc_parse_i32`](../../docs/core_catalog/bindings/db.lm2#L19335)
 
   **Call shape [`ffc_parse_i32`](../../docs/core_catalog/bindings/db.lm2#L19335):**
@@ -1347,6 +1489,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
   Source: [ffc.h:268](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L268)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_c414a583cbf0fbd3).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\ffc_parse_i32_simple`](../../docs/core_catalog/bindings/db.lm2#L19272)
 
@@ -1362,6 +1506,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_486ca6eb613bbb8b).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\ffc_parse_i64`](../../docs/core_catalog/bindings/db.lm2#L19351)
 
   **Call shape [`ffc_parse_i64`](../../docs/core_catalog/bindings/db.lm2#L19351):**
@@ -1375,6 +1521,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
   Source: [ffc.h:266](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L266)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_44a0be4da138442c).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\ffc_parse_i64_simple`](../../docs/core_catalog/bindings/db.lm2#L19289)
 
@@ -1392,6 +1540,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_155d64650e0de4f0).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\ffc_parse_json_number`](../../docs/core_catalog/bindings/db.lm2#L17835)
 
   **Call shape [`ffc_parse_json_number`](../../docs/core_catalog/bindings/db.lm2#L17835):**
@@ -1405,6 +1555,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
   Source: [ffc.h:304](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L304)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2ad69eaf16e0f6e6).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\ffc_parse_options_default`](../../docs/core_catalog/bindings/db.lm2#L19470)
 
@@ -1422,6 +1574,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_47c6178c8c2bca40).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\ffc_parse_u32`](../../docs/core_catalog/bindings/db.lm2#L19367)
 
   **Call shape [`ffc_parse_u32`](../../docs/core_catalog/bindings/db.lm2#L19367):**
@@ -1435,6 +1589,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
   Source: [ffc.h:269](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L269)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_d416b928c9cdea1d).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\ffc_parse_u32_simple`](../../docs/core_catalog/bindings/db.lm2#L19304)
 
@@ -1450,6 +1606,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_184dd47bcb413711).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\ffc_parse_u64`](../../docs/core_catalog/bindings/db.lm2#L19383)
 
   **Call shape [`ffc_parse_u64`](../../docs/core_catalog/bindings/db.lm2#L19383):**
@@ -1464,6 +1622,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_014edf9043f2ce65).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\ffc_parse_u64_simple`](../../docs/core_catalog/bindings/db.lm2#L19319)
 
   **Call shape [`ffc_parse_u64_simple`](../../docs/core_catalog/bindings/db.lm2#L19319):**
@@ -1477,6 +1637,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
   Source: [ffc.h:276](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L276)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_88b5858c0731f8fc).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 ### Incremental RESP parsing
 
@@ -1499,6 +1661,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_24f2ad1183e3ec27).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisReaderCreate](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L134)
+
 - [`db\redis\redisReaderCreateWithFunctions`](../../docs/core_catalog/bindings/db.lm2#L20285)
 
   Public API for the protocol parser.
@@ -1515,6 +1679,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_b43120338b695dd9).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisReaderFeed`](../../docs/core_catalog/bindings/db.lm2#L18855)
 
   **Call shape [`redisReaderFeed`](../../docs/core_catalog/bindings/db.lm2#L18855):**
@@ -1528,6 +1694,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
   Source: [read.h:123](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/read.h#L123)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_c5165d3c00919540).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisReaderFree`](../../docs/core_catalog/bindings/db.lm2#L20274)
 
@@ -1543,6 +1711,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_4d82c0eef00b0154).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisReaderGetReply`](../../docs/core_catalog/bindings/db.lm2#L18867)
 
   **Call shape [`redisReaderGetReply`](../../docs/core_catalog/bindings/db.lm2#L18867):**
@@ -1556,6 +1726,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
   Source: [read.h:124](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/read.h#L124)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_79e1f0601dcfe170).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 ### Replies and input-byte transfer
 
@@ -1601,6 +1773,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_622ed1acc07f52ac).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: freeReplyObject](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L137)
+
 - [`db\redis\redisAeAddRead`](../../docs/core_catalog/bindings/db.lm2#L19741)
 
   **Call shape [`redisAeAddRead`](../../docs/core_catalog/bindings/db.lm2#L19741):**
@@ -1614,6 +1788,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
   Source: [ae.h:59](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/ae.h#L59)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_7662d148aeb4ac9f).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisAeDelRead`](../../docs/core_catalog/bindings/db.lm2#L19756)
 
@@ -1629,6 +1805,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_ab61925b09a6219d).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisAeReadEvent`](../../docs/core_catalog/bindings/db.lm2#L18234)
 
   **Call shape [`redisAeReadEvent`](../../docs/core_catalog/bindings/db.lm2#L18234):**
@@ -1642,6 +1820,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
   Source: [ae.h:45](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/ae.h#L45)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_7475fa512fa446ec).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisAsyncHandleRead`](../../docs/core_catalog/bindings/db.lm2#L20162)
 
@@ -1659,6 +1839,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_3ec6cf1138b5bda5).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncHandleRead](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L135)
+
 - [`db\redis\redisAsyncRead`](../../docs/core_catalog/bindings/db.lm2#L20177)
 
   **Call shape [`redisAsyncRead`](../../docs/core_catalog/bindings/db.lm2#L20177):**
@@ -1672,6 +1854,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
   Source: [async.h:138](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L138)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_e069a9fa84543ce1).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncRead](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L138)
 
 - [`db\redis\redisBufferRead`](../../docs/core_catalog/bindings/db.lm2#L20194)
 
@@ -1689,6 +1873,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0105c75108213bcd).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisBufferRead](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L330)
+
 - [`db\redis\redisGetReply`](../../docs/core_catalog/bindings/db.lm2#L18802)
 
   In a blocking context, this function first checks if there are unconsumed replies to return and returns one if so. Otherwise, it flushes the output buffer to the socket and reads until it has a reply. In a non-blocking context, it will return unconsumed replies until there are no more.
@@ -1704,6 +1890,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
   Source: [hiredis.h:333](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L333) · [hiredis.h:337](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L337)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_f7ac7d2f306ce3e6).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisGetReply](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L337)
 
 - [`db\redis\redisGetReplyFromReader`](../../docs/core_catalog/bindings/db.lm2#L18809)
 
@@ -1721,6 +1909,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_fa0c23fefdb1d5e7).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisGetReplyFromReader](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L338)
+
 - [`db\redis\redisIvykisAddRead`](../../docs/core_catalog/bindings/db.lm2#L19766)
 
   **Call shape [`redisIvykisAddRead`](../../docs/core_catalog/bindings/db.lm2#L19766):**
@@ -1734,6 +1924,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
   Source: [ivykis.h:22](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/ivykis.h#L22)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_6d2b8c8fc8f22c10).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisIvykisDelRead`](../../docs/core_catalog/bindings/db.lm2#L19781)
 
@@ -1749,6 +1941,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_f15ba7c54ba3f3dd).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisIvykisReadEvent`](../../docs/core_catalog/bindings/db.lm2#L19700)
 
   **Call shape [`redisIvykisReadEvent`](../../docs/core_catalog/bindings/db.lm2#L19700):**
@@ -1762,6 +1956,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
   Source: [ivykis.h:12](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/ivykis.h#L12)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_dc3a8b21b9b1293c).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisLibevAddRead`](../../docs/core_catalog/bindings/db.lm2#L19791)
 
@@ -1777,6 +1973,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_02a4049c28ffb981).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisLibevDelRead`](../../docs/core_catalog/bindings/db.lm2#L19806)
 
   **Call shape [`redisLibevDelRead`](../../docs/core_catalog/bindings/db.lm2#L19806):**
@@ -1790,6 +1988,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
   Source: [libev.h:78](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libev.h#L78)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_fc3a4bc04700f739).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisLibevReadEvent`](../../docs/core_catalog/bindings/db.lm2#L18079)
 
@@ -1805,6 +2005,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_8556d3d5c1bc4691).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisLibeventAddRead`](../../docs/core_catalog/bindings/db.lm2#L19821)
 
   **Call shape [`redisLibeventAddRead`](../../docs/core_catalog/bindings/db.lm2#L19821):**
@@ -1818,6 +2020,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
   Source: [libevent.h:106](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libevent.h#L106)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_5c09ff19cea7bfc0).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisLibeventDelRead`](../../docs/core_catalog/bindings/db.lm2#L19836)
 
@@ -1833,6 +2037,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_bfd091d35727bf0c).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisLibhvAddRead`](../../docs/core_catalog/bindings/db.lm2#L19846)
 
   **Call shape [`redisLibhvAddRead`](../../docs/core_catalog/bindings/db.lm2#L19846):**
@@ -1846,6 +2052,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
   Source: [libhv.h:25](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libhv.h#L25)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0fa11ede812434e4).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisLibhvDelRead`](../../docs/core_catalog/bindings/db.lm2#L19861)
 
@@ -1861,6 +2069,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_7422f34038b6941d).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisLibsdeventAddRead`](../../docs/core_catalog/bindings/db.lm2#L19976)
 
   **Call shape [`redisLibsdeventAddRead`](../../docs/core_catalog/bindings/db.lm2#L19976):**
@@ -1874,6 +2084,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
   Source: [libsdevent.h:66](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libsdevent.h#L66)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_39983d8dd78b434c).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisLibsdeventDelRead`](../../docs/core_catalog/bindings/db.lm2#L19991)
 
@@ -1889,6 +2101,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_fc13878078c43c12).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisLibuvAddRead`](../../docs/core_catalog/bindings/db.lm2#L19871)
 
   **Call shape [`redisLibuvAddRead`](../../docs/core_catalog/bindings/db.lm2#L19871):**
@@ -1902,6 +2116,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
   Source: [libuv.h:30](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libuv.h#L30)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_11147d9c163b7a08).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisLibuvDelRead`](../../docs/core_catalog/bindings/db.lm2#L19886)
 
@@ -1917,6 +2133,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_19d5e8b55e0611ec).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisMacOSAddRead`](../../docs/core_catalog/bindings/db.lm2#L19896)
 
   **Call shape [`redisMacOSAddRead`](../../docs/core_catalog/bindings/db.lm2#L19896):**
@@ -1930,6 +2148,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
   Source: [macosx.h:63](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/macosx.h#L63)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_93e33681b3af9750).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisMacOSDelRead`](../../docs/core_catalog/bindings/db.lm2#L19911)
 
@@ -1945,6 +2165,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_c0622d992e302e6d).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisModuleAddRead`](../../docs/core_catalog/bindings/db.lm2#L19921)
 
   **Call shape [`redisModuleAddRead`](../../docs/core_catalog/bindings/db.lm2#L19921):**
@@ -1958,6 +2180,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
   Source: [redismoduleapi.h:36](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/redismoduleapi.h#L36)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_1ad03d3962b1d439).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisModuleDelRead`](../../docs/core_catalog/bindings/db.lm2#L19936)
 
@@ -1973,6 +2197,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_058c456774b376fc).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisModuleReadEvent`](../../docs/core_catalog/bindings/db.lm2#L18061)
 
   **Call shape [`redisModuleReadEvent`](../../docs/core_catalog/bindings/db.lm2#L18061):**
@@ -1986,6 +2212,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
   Source: [redismoduleapi.h:20](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/redismoduleapi.h#L20)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_6a2392adc836261a).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisNetRead`](../../docs/core_catalog/bindings/db.lm2#L18737)
 
@@ -2001,6 +2229,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_596f8725306fd670).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisPollAddRead`](../../docs/core_catalog/bindings/db.lm2#L19713)
 
   **Call shape [`redisPollAddRead`](../../docs/core_catalog/bindings/db.lm2#L19713):**
@@ -2014,6 +2244,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
   Source: [poll.h:129](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/poll.h#L129)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_43dd209abb78b890).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisPollDelRead`](../../docs/core_catalog/bindings/db.lm2#L19728)
 
@@ -2029,6 +2261,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_9a7aa526e2cc8594).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redis_source_add_read`](../../docs/core_catalog/bindings/db.lm2#L17525)
 
   **Call shape [`redis_source_add_read`](../../docs/core_catalog/bindings/db.lm2#L17525):**
@@ -2043,6 +2277,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_e21ced71d3f77542).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redis_source_del_read`](../../docs/core_catalog/bindings/db.lm2#L17540)
 
   **Call shape [`redis_source_del_read`](../../docs/core_catalog/bindings/db.lm2#L17540):**
@@ -2056,6 +2292,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
   Source: [glib.h:26](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/glib.h#L26)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_41b5d1a93d1a3243).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 <a id="purpose-async"></a>
 ## Asynchronous events and callbacks
@@ -2082,6 +2320,8 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_7fd1700a46455e14).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisAeWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L18242)
 
   **Call shape [`redisAeWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L18242):**
@@ -2095,6 +2335,8 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
   Source: [ae.h:52](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/ae.h#L52)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_5638c67dfc8c135e).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisAsyncFree`](../../docs/core_catalog/bindings/db.lm2#L20156)
 
@@ -2112,6 +2354,8 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_90ab66d82a8938c0).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncFree](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L132)
+
 - [`db\redis\redisAsyncHandleWrite`](../../docs/core_catalog/bindings/db.lm2#L20172)
 
   **Call shape [`redisAsyncHandleWrite`](../../docs/core_catalog/bindings/db.lm2#L20172):**
@@ -2125,6 +2369,8 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
   Source: [async.h:136](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L136)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_d0b3b4254736f724).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncHandleWrite](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L136)
 
 - [`db\redis\redisAsyncSetPushCallback`](../../docs/core_catalog/bindings/db.lm2#L18417)
 
@@ -2140,6 +2386,8 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_a64d0373cb5c13d2).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncSetPushCallback](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L129)
+
 - [`db\redis\redisAsyncWrite`](../../docs/core_catalog/bindings/db.lm2#L20182)
 
   **Call shape [`redisAsyncWrite`](../../docs/core_catalog/bindings/db.lm2#L20182):**
@@ -2153,6 +2401,8 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
   Source: [async.h:139](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L139)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_a69c5aa3d3c638dc).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncWrite](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L139)
 
 - [`db\redis\redisIvykisWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L19705)
 
@@ -2168,6 +2418,8 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_930d0977ca12c002).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisLibevWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L18085)
 
   **Call shape [`redisLibevWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L18085):**
@@ -2181,6 +2433,8 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
   Source: [libev.h:57](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libev.h#L57)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_cd6cf4616ddb9db4).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisLibeventAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19826)
 
@@ -2196,6 +2450,8 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_af62d21f7f06c418).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisLibeventAttach`](../../docs/core_catalog/bindings/db.lm2#L18523)
 
   **Call shape [`redisLibeventAttach`](../../docs/core_catalog/bindings/db.lm2#L18523):**
@@ -2209,6 +2465,8 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
   Source: [libevent.h:146](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libevent.h#L146)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_c6e4e6e5477893e9).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisLibeventCleanup`](../../docs/core_catalog/bindings/db.lm2#L19831)
 
@@ -2224,6 +2482,8 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_c42ca7051f0207bf).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisLibeventDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19841)
 
   **Call shape [`redisLibeventDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19841):**
@@ -2237,6 +2497,8 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
   Source: [libevent.h:118](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libevent.h#L118)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_acc6f5d049aaac6a).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisLibeventDestroy`](../../docs/core_catalog/bindings/db.lm2#L20256)
 
@@ -2252,6 +2514,8 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_7ee98ea449cf96e8).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisLibeventHandler`](../../docs/core_catalog/bindings/db.lm2#L18036)
 
   **Call shape [`redisLibeventHandler`](../../docs/core_catalog/bindings/db.lm2#L18036):**
@@ -2265,6 +2529,8 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
   Source: [libevent.h:53](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libevent.h#L53)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_6831c51d87ce20ec).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisLibeventUpdate`](../../docs/core_catalog/bindings/db.lm2#L18146)
 
@@ -2280,6 +2546,8 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_f5c3504e33072eee).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisLibhvHandleEvents`](../../docs/core_catalog/bindings/db.lm2#L20092)
 
   **Call shape [`redisLibhvHandleEvents`](../../docs/core_catalog/bindings/db.lm2#L20092):**
@@ -2293,6 +2561,8 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
   Source: [libhv.h:13](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libhv.h#L13)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_a68bcc66ed08af3e).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisLibsdeventAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19981)
 
@@ -2308,6 +2578,8 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_757142c2eface892).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisLibsdeventAttach`](../../docs/core_catalog/bindings/db.lm2#L18535)
 
   **Call shape [`redisLibsdeventAttach`](../../docs/core_catalog/bindings/db.lm2#L18535):**
@@ -2321,6 +2593,8 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
   Source: [libsdevent.h:147](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libsdevent.h#L147)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0213ccb5fa33199a).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisLibsdeventCleanup`](../../docs/core_catalog/bindings/db.lm2#L19986)
 
@@ -2336,6 +2610,8 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_a7ce0a505eccb1aa).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisLibsdeventDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19996)
 
   **Call shape [`redisLibsdeventDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19996):**
@@ -2349,6 +2625,8 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
   Source: [libsdevent.h:110](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libsdevent.h#L110)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_bf028fa7dbefae66).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisLibsdeventDestroy`](../../docs/core_catalog/bindings/db.lm2#L20265)
 
@@ -2364,6 +2642,8 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_3eee01950962774b).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisLibsdeventHandler`](../../docs/core_catalog/bindings/db.lm2#L18946)
 
   **Call shape [`redisLibsdeventHandler`](../../docs/core_catalog/bindings/db.lm2#L18946):**
@@ -2377,6 +2657,8 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
   Source: [libsdevent.h:39](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libsdevent.h#L39)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_47223b057b754518).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisLibuvPoll`](../../docs/core_catalog/bindings/db.lm2#L19035)
 
@@ -2392,6 +2674,8 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_afd9b90c2c11f934).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisMacOSAsyncCallback`](../../docs/core_catalog/bindings/db.lm2#L17636)
 
   **Call shape [`redisMacOSAsyncCallback`](../../docs/core_catalog/bindings/db.lm2#L17636):**
@@ -2405,6 +2689,8 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
   Source: [macosx.h:88](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/macosx.h#L88)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_ba029d60e4b996f1).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisModuleWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L18068)
 
@@ -2420,6 +2706,8 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_1bceb9a0ad00e5ed).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisPollAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19718)
 
   **Call shape [`redisPollAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19718):**
@@ -2433,6 +2721,8 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
   Source: [poll.h:139](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/poll.h#L139)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_b8ee4f1a9f53c0f8).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisPollAttach`](../../docs/core_catalog/bindings/db.lm2#L20127)
 
@@ -2468,6 +2758,8 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_da040babca26d447).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisPollCleanup`](../../docs/core_catalog/bindings/db.lm2#L19723)
 
   **Call shape [`redisPollCleanup`](../../docs/core_catalog/bindings/db.lm2#L19723):**
@@ -2481,6 +2773,8 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
   Source: [poll.h:149](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/poll.h#L149)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_e473b63e32f63b44).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisPollDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19733)
 
@@ -2496,6 +2790,8 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_b4470f35adac0394).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisPollGetNow`](../../docs/core_catalog/bindings/db.lm2#L19461)
 
   **Call shape [`redisPollGetNow`](../../docs/core_catalog/bindings/db.lm2#L19461):**
@@ -2510,6 +2806,8 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_747b5fe698787578).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisPollScheduleTimer`](../../docs/core_catalog/bindings/db.lm2#L18175)
 
   **Call shape [`redisPollScheduleTimer`](../../docs/core_catalog/bindings/db.lm2#L18175):**
@@ -2523,6 +2821,8 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
   Source: [poll.h:159](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/poll.h#L159)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2bfe5df84cc577d6).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisPollTick`](../../docs/core_catalog/bindings/db.lm2#L18381)
 
@@ -2556,6 +2856,8 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_84c7c7d74a5b2376).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisPollTimevalToDouble`](../../docs/core_catalog/bindings/db.lm2#L20314)
 
   **Call shape [`redisPollTimevalToDouble`](../../docs/core_catalog/bindings/db.lm2#L20314):**
@@ -2569,6 +2871,8 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
   Source: [poll.h:28](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/poll.h#L28)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_8e22746b40b4a3f1).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisSetPushCallback`](../../docs/core_catalog/bindings/db.lm2#L18774)
 
@@ -2586,6 +2890,8 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_689f3fd55904c3b9).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisSetPushCallback](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L323)
+
 - [`db\redis\win32_poll`](../../docs/core_catalog/bindings/db.lm2#L19022)
 
   **Call shape [`win32_poll`](../../docs/core_catalog/bindings/db.lm2#L19022):**
@@ -2599,6 +2905,8 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
   Source: [sockcompat.h:73](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L73)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0ef10083ac492e03).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 <a id="purpose-strings"></a>
 ## Strings and buffers
@@ -2629,6 +2937,8 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_5ea7d1363dddcc81).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsAllocPtr](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L270)
+
 - [`db\redis\sdsAllocSize`](../../docs/core_catalog/bindings/db.lm2#L20390)
 
   Return the total size of the allocation of the specifed sds string, including: 1) The sds header before the pointer. 2) The string. 3) The free buffer at the end if any. 4) The implicit null term.
@@ -2644,6 +2954,8 @@ SDS strings track length and capacity separately from content. They can grow or 
   Source: [sds.c:276](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L276) · [sds.h:269](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L269)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_c372b436a49df255).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsAllocSize](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L269)
 
 - [`db\redis\sdsIncrLen`](../../docs/core_catalog/bindings/db.lm2#L19186)
 
@@ -2661,6 +2973,8 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_d65909a53c2109f9).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsIncrLen](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L267)
+
 - [`db\redis\sdsMakeRoomFor`](../../docs/core_catalog/bindings/db.lm2#L19217)
 
   Low level functions exposed to the user API
@@ -2676,6 +2990,8 @@ SDS strings track length and capacity separately from content. They can grow or 
   Source: [sds.c:191](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L191) · [sds.h:265](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L265)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_625857ea8da979dd).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsMakeRoomFor](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L266)
 
 - [`db\redis\sdsRemoveFreeSpace`](../../docs/core_catalog/bindings/db.lm2#L20368)
 
@@ -2693,6 +3009,8 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0e8553d2517efa63).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsRemoveFreeSpace](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L268)
+
 - [`db\redis\sdsTest`](../../docs/core_catalog/bindings/db.lm2#L18048)
 
   **Call shape [`sdsTest`](../../docs/core_catalog/bindings/db.lm2#L18048):**
@@ -2707,6 +3025,8 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_3140008981a5ca51).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsTest](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L281)
+
 - [`db\redis\sds_free`](../../docs/core_catalog/bindings/db.lm2#L19959)
 
   **Call shape [`sds_free`](../../docs/core_catalog/bindings/db.lm2#L19959):**
@@ -2720,6 +3040,8 @@ SDS strings track length and capacity separately from content. They can grow or 
   Source: [sds.h:278](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L278)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_cff81671f128a4bf).
+
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sds_free](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L278)
 
 - [`db\redis\sds_malloc`](../../docs/core_catalog/bindings/db.lm2#L20455)
 
@@ -2737,6 +3059,8 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_1195bd3f70855df0).
 
+  **Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sds_malloc](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L276)
+
 - [`db\redis\sds_realloc`](../../docs/core_catalog/bindings/db.lm2#L18164)
 
   **Call shape [`sds_realloc`](../../docs/core_catalog/bindings/db.lm2#L18164):**
@@ -2750,6 +3074,8 @@ SDS strings track length and capacity separately from content. They can grow or 
   Source: [sds.h:277](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L277)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_d5f2eea9b536de88).
+
+  **Further reading:** [DevDocs: realloc (related C operation)](https://devdocs.io/c/memory/realloc) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sds_realloc](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L277)
 
 - [`db\redis\sdsalloc`](../../docs/core_catalog/bindings/db.lm2#L17346)
 
@@ -2767,6 +3093,8 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_a07f1f7b78e3037c).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsalloc](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L190)
+
 - [`db\redis\sdsavail`](../../docs/core_catalog/bindings/db.lm2#L17351)
 
   **Call shape [`sdsavail`](../../docs/core_catalog/bindings/db.lm2#L17351):**
@@ -2780,6 +3108,8 @@ SDS strings track length and capacity separately from content. They can grow or 
   Source: [sds.h:114](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L114)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_6f092252bab7e64b).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsavail](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L114)
 
 - [`db\redis\sdscat`](../../docs/core_catalog/bindings/db.lm2#L19072)
 
@@ -2797,6 +3127,8 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_c663a12f3c6c3465).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdscat](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L235)
+
 - [`db\redis\sdscatfmt`](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_ea1817eabf280a90)
 
   **Call form `sdscatfmt`:** variadic arguments require a finite typed specialization
@@ -2804,6 +3136,8 @@ SDS strings track length and capacity separately from content. They can grow or 
   Source: [sds.h:248](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L248)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_ea1817eabf280a90).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdscatfmt](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L248)
 
 - [`db\redis\sdscatlen`](../../docs/core_catalog/bindings/db.lm2#L19173)
 
@@ -2821,6 +3155,8 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_770021b9490020c8).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdscatlen](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L234)
+
 - [`db\redis\sdscatprintf`](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_22804c7b2d8d47ab)
 
   **Call form `sdscatprintf`:** variadic arguments require a finite typed specialization
@@ -2828,6 +3164,8 @@ SDS strings track length and capacity separately from content. They can grow or 
   Source: [sds.h:242](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L242)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_22804c7b2d8d47ab).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdscatprintf](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L242)
 
 - [`db\redis\sdscatrepr`](../../docs/core_catalog/bindings/db.lm2#L19114)
 
@@ -2845,6 +3183,8 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_15a8ebc275173bed).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdscatrepr](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L259)
+
 - [`db\redis\sdscatsds`](../../docs/core_catalog/bindings/db.lm2#L19157)
 
   Append the specified sds 't' to the existing sds 's'.
@@ -2860,6 +3200,8 @@ SDS strings track length and capacity separately from content. They can grow or 
   Source: [sds.c:400](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L400) · [sds.h:236](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L236)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_1219456f18aa2970).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdscatsds](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L236)
 
 - [`db\redis\sdscatvprintf`](../../docs/core_catalog/bindings/db.lm2#L19144)
 
@@ -2877,6 +3219,8 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_36effcd5d7e6769b).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdscatvprintf](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L240)
+
 - [`db\redis\sdsclear`](../../docs/core_catalog/bindings/db.lm2#L20401)
 
   Modify an sds string in-place to make it empty (zero length). However all the existing buffer is not discarded but set as free space so that next append operations will not require allocations up to the number of bytes previously available.
@@ -2892,6 +3236,8 @@ SDS strings track length and capacity separately from content. They can grow or 
   Source: [sds.c:182](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L182) · [sds.h:252](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L252)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_904e39db26b10c4f).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsclear](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L252)
 
 - [`db\redis\sdscmp`](../../docs/core_catalog/bindings/db.lm2#L17326)
 
@@ -2917,6 +3263,8 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_eb5f7451e448fa2e).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdscmp](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L253)
+
 - [`db\redis\sdscpy`](../../docs/core_catalog/bindings/db.lm2#L19080)
 
   Like sdscpylen() but 't' must be a null-terminated string so that the length of the string is obtained with strlen().
@@ -2932,6 +3280,8 @@ SDS strings track length and capacity separately from content. They can grow or 
   Source: [sds.c:421](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L421) · [sds.h:238](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L238)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_b4ce178c3dd22948).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdscpy](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L238)
 
 - [`db\redis\sdscpylen`](../../docs/core_catalog/bindings/db.lm2#L19129)
 
@@ -2949,6 +3299,8 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_208fff52ff97d2c0).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdscpylen](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L237)
+
 - [`db\redis\sdsdup`](../../docs/core_catalog/bindings/db.lm2#L17336)
 
   Duplicate an sds string.
@@ -2964,6 +3316,8 @@ SDS strings track length and capacity separately from content. They can grow or 
   Source: [sds.c:152](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L152) · [sds.h:231](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L231)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2573fd0ba47db05c).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsdup](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L231)
 
 - [`db\redis\sdsempty`](../../docs/core_catalog/bindings/db.lm2#L19502)
 
@@ -2981,6 +3335,8 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_71b9a254666d4ec2).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsempty](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L230)
+
 - [`db\redis\sdsfree`](../../docs/core_catalog/bindings/db.lm2#L20407)
 
   Free an sds string. No operation is performed if 's' is NULL.
@@ -2996,6 +3352,8 @@ SDS strings track length and capacity separately from content. They can grow or 
   Source: [sds.c:157](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L157) · [sds.h:232](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L232)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_571e7a3d75625160).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsfree](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L232)
 
 - [`db\redis\sdsfreesplitres`](../../docs/core_catalog/bindings/db.lm2#L18972)
 
@@ -3013,6 +3371,8 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_6070977ddb5dcee7).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsfreesplitres](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L255)
+
 - [`db\redis\sdsfromlonglong`](../../docs/core_catalog/bindings/db.lm2#L17619)
 
   Create an sds string from a long long value. It is much faster than:
@@ -3028,6 +3388,8 @@ SDS strings track length and capacity separately from content. They can grow or 
   Source: [sds.c:494](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L494) · [sds.h:258](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L258)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_7bc95fdc5e030697).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsfromlonglong](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L258)
 
 - [`db\redis\sdsgrowzero`](../../docs/core_catalog/bindings/db.lm2#L19240)
 
@@ -3045,6 +3407,8 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_e28f98ce51d45b5a).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsgrowzero](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L233)
+
 - [`db\redis\sdsinclen`](../../docs/core_catalog/bindings/db.lm2#L19227)
 
   **Call shape [`sdsinclen`](../../docs/core_catalog/bindings/db.lm2#L19227):**
@@ -3058,6 +3422,8 @@ SDS strings track length and capacity separately from content. They can grow or 
   Source: [sds.h:164](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L164)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_ac4646f1a3f022cb).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsinclen](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L164)
 
 - [`db\redis\sdsjoin`](../../docs/core_catalog/bindings/db.lm2#L18930)
 
@@ -3075,6 +3441,8 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_62cc635fee6ac47e).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsjoin](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L262)
+
 - [`db\redis\sdsjoinsds`](../../docs/core_catalog/bindings/db.lm2#L19008)
 
   Like sdsjoin, but joins an array of SDS strings.
@@ -3091,6 +3459,8 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_1aeb3ac667375cb6).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsjoinsds](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L263)
+
 - [`db\redis\sdslen`](../../docs/core_catalog/bindings/db.lm2#L17356)
 
   **Call shape [`sdslen`](../../docs/core_catalog/bindings/db.lm2#L17356):**
@@ -3104,6 +3474,8 @@ SDS strings track length and capacity separately from content. They can grow or 
   Source: [sds.h:97](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L97)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_7c33f7f035161c35).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdslen](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L97)
 
 - [`db\redis\sdsmapchars`](../../docs/core_catalog/bindings/db.lm2#L19098)
 
@@ -3121,6 +3493,8 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_cb6a6d6763f47f98).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsmapchars](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L261)
+
 - [`db\redis\sdsnew`](../../docs/core_catalog/bindings/db.lm2#L17258)
 
   Create a new sds string starting from a null terminated C string.
@@ -3137,6 +3511,8 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_de12b44eb4bf15d6).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsnew](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L229)
+
 - [`db\redis\sdsnewlen`](../../docs/core_catalog/bindings/db.lm2#L18023)
 
   Create a new sds string with the content specified by the 'init' pointer and 'initlen'. If NULL is used for 'init' the string is initialized with zero bytes.
@@ -3152,6 +3528,8 @@ SDS strings track length and capacity separately from content. They can grow or 
   Source: [sds.c:71](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L71) · [sds.h:228](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L228)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_de7fa1cce642e54b).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsnewlen](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L228)
 
 - [`db\redis\sdsrange`](../../docs/core_catalog/bindings/db.lm2#L19204)
 
@@ -3177,6 +3555,8 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_89268329fd5df91a).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsrange](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L250)
+
 - [`db\redis\sdssetalloc`](../../docs/core_catalog/bindings/db.lm2#L19250)
 
   **Call shape [`sdssetalloc`](../../docs/core_catalog/bindings/db.lm2#L19250):**
@@ -3191,6 +3571,8 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_b8a0ebd788edd852).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdssetalloc](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L207)
+
 - [`db\redis\sdssetlen`](../../docs/core_catalog/bindings/db.lm2#L19256)
 
   **Call shape [`sdssetlen`](../../docs/core_catalog/bindings/db.lm2#L19256):**
@@ -3204,6 +3586,8 @@ SDS strings track length and capacity separately from content. They can grow or 
   Source: [sds.h:140](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L140)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_1ef63e9b3ad0032a).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdssetlen](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L140)
 
 - [`db\redis\sdssplitargs`](../../docs/core_catalog/bindings/db.lm2#L17996)
 
@@ -3221,6 +3605,8 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_9ecdf24d0dd115d4).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdssplitargs](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L260)
+
 - [`db\redis\sdssplitlen`](../../docs/core_catalog/bindings/db.lm2#L17969)
 
   Split 's' with separator in 'sep'. An array of sds strings is returned. *count will be set by reference to the number of tokens returned.
@@ -3236,6 +3622,8 @@ SDS strings track length and capacity separately from content. They can grow or 
   Source: [sds.c:796](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L796) · [sds.h:254](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L254)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0b17891cf6ecd908).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdssplitlen](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L254)
 
 - [`db\redis\sdstolower`](../../docs/core_catalog/bindings/db.lm2#L20413)
 
@@ -3253,6 +3641,8 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_dcd2fb8040cfc31d).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdstolower](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L256)
+
 - [`db\redis\sdstoupper`](../../docs/core_catalog/bindings/db.lm2#L20419)
 
   Apply toupper() to every character of the sds string 's'.
@@ -3268,6 +3658,8 @@ SDS strings track length and capacity separately from content. They can grow or 
   Source: [sds.c:766](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L766) · [sds.h:257](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L257)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_6c891d56da70276e).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdstoupper](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L257)
 
 - [`db\redis\sdstrim`](../../docs/core_catalog/bindings/db.lm2#L19060)
 
@@ -3285,6 +3677,8 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0b44087a60a6b5ad).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdstrim](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L249)
+
 - [`db\redis\sdsupdatelen`](../../docs/core_catalog/bindings/db.lm2#L20426)
 
   Set the sds string length to the length as obtained with strlen(), so considering as content only up to the first null term character.
@@ -3300,6 +3694,8 @@ SDS strings track length and capacity separately from content. They can grow or 
   Source: [sds.c:163](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L163) · [sds.h:251](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L251)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_945373c122e9a167).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsupdatelen](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L251)
 
 ### Allocators and cleanup
 
@@ -3322,6 +3718,8 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_488d49dfcff1691e).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\hi_calloc`](../../docs/core_catalog/bindings/db.lm2#L20438)
 
   **Call shape [`hi_calloc`](../../docs/core_catalog/bindings/db.lm2#L20438):**
@@ -3335,6 +3733,8 @@ SDS strings track length and capacity separately from content. They can grow or 
   Source: [alloc.h:85](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/alloc.h#L85)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_bdfd54abc10f2e40).
+
+  **Further reading:** [DevDocs: calloc (related C operation)](https://devdocs.io/c/memory/calloc) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\hi_free`](../../docs/core_catalog/bindings/db.lm2#L19954)
 
@@ -3350,6 +3750,8 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_d7b9f5be111eda8f).
 
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\hi_malloc`](../../docs/core_catalog/bindings/db.lm2#L20447)
 
   **Call shape [`hi_malloc`](../../docs/core_catalog/bindings/db.lm2#L20447):**
@@ -3363,6 +3765,8 @@ SDS strings track length and capacity separately from content. They can grow or 
   Source: [alloc.h:84](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/alloc.h#L84)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_db3d2228f8aae427).
+
+  **Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\hi_realloc`](../../docs/core_catalog/bindings/db.lm2#L18158)
 
@@ -3378,6 +3782,8 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_5ee611f80c09ef31).
 
+  **Further reading:** [DevDocs: realloc (related C operation)](https://devdocs.io/c/memory/realloc) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\hi_strdup`](../../docs/core_catalog/bindings/db.lm2#L17290)
 
   **Call shape [`hi_strdup`](../../docs/core_catalog/bindings/db.lm2#L17290):**
@@ -3391,6 +3797,8 @@ SDS strings track length and capacity separately from content. They can grow or 
   Source: [alloc.h:87](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/alloc.h#L87)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_561f2934b320712c).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\hiredisResetAllocators`](../../docs/core_catalog/bindings/db.lm2#L19510)
 
@@ -3408,6 +3816,8 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_5f2e7f93f9abcdca).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\hiredisSetAllocators`](../../docs/core_catalog/bindings/db.lm2#L20103)
 
   Override hiredis' allocators with ones supplied by the user
@@ -3423,6 +3833,8 @@ SDS strings track length and capacity separately from content. They can grow or 
   Source: [alloc.c:44](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/alloc.c#L44) · [alloc.h:50](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/alloc.h#L50)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_1deb0c51eaec7ca4).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisFree`](../../docs/core_catalog/bindings/db.lm2#L20242)
 
@@ -3458,6 +3870,8 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_14aab942ef923835).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisFree](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L328)
+
 - [`db\redis\redisFreeKeepFd`](../../docs/core_catalog/bindings/db.lm2#L20234)
 
   **Call shape [`redisFreeKeepFd`](../../docs/core_catalog/bindings/db.lm2#L20234):**
@@ -3472,6 +3886,8 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_a5f503659de112ca).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisFreeKeepFd](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L329)
+
 - [`db\redis\win32_freeaddrinfo`](../../docs/core_catalog/bindings/db.lm2#L20304)
 
   **Call shape [`win32_freeaddrinfo`](../../docs/core_catalog/bindings/db.lm2#L20304):**
@@ -3485,6 +3901,8 @@ SDS strings track length and capacity separately from content. They can grow or 
   Source: [sockcompat.h:62](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L62)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_5720252c7608f449).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 ### Connection buffers
 
@@ -3508,6 +3926,8 @@ SDS strings track length and capacity separately from content. They can grow or 
   Source: [hiredis.c:1002](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.c#L1002) · [hiredis.h:331](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L331)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_a52bcefafbc2c14e).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisBufferWrite](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L331)
 
 <a id="purpose-resources"></a>
 ## Support operations
@@ -3540,6 +3960,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_02111ffbc879e844).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\redis\redis_create`](../../docs/core_catalog/bindings/db.lm2#L16792)
 
   Creates a new redisd client object
@@ -3555,6 +3977,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
   Source: [apr_redis.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_redis.h#L239) · [apr_redis.h:246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_redis.h#L246)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_d0e1566f5fa06fc1).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
 - [`db\redis\redis_decr`](../../docs/core_catalog/bindings/db.lm2#L16888)
 
@@ -3572,6 +3996,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_eaa565f194e81e59).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\redis\redis_delete`](../../docs/core_catalog/bindings/db.lm2#L16928)
 
   Deletes a key from a server
@@ -3587,6 +4013,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
   Source: [apr_redis.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_redis.h#L298) · [apr_redis.h:304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_redis.h#L304)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_58d75b1a88e7f02f).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
 - [`db\redis\redis_disable_server`](../../docs/core_catalog/bindings/db.lm2#L17036)
 
@@ -3604,6 +4032,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_0a3d190135de4c7e).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\redis\redis_enable_server`](../../docs/core_catalog/bindings/db.lm2#L17043)
 
   Enables a Server for use again
@@ -3619,6 +4049,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
   Source: [apr_redis.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_redis.h#L199) · [apr_redis.h:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_redis.h#L204)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_adb2913a005881ce).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
 - [`db\redis\redis_find_server`](../../docs/core_catalog/bindings/db.lm2#L16913)
 
@@ -3638,6 +4070,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_6c9ccb4c518c0e89).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\redis\redis_find_server_hash`](../../docs/core_catalog/bindings/db.lm2#L16871)
 
   Picks a server based on a hash
@@ -3656,6 +4090,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_0ea96f1bf90f2e84).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\redis\redis_find_server_hash_default`](../../docs/core_catalog/bindings/db.lm2#L16775)
 
   server selection compatible with the standard Perl Client.
@@ -3672,6 +4108,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_a13472fb8435ba91).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\redis\redis_getp`](../../docs/core_catalog/bindings/db.lm2#L17006)
 
   Gets a value from the server, allocating the value out of p
@@ -3687,6 +4125,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
   Source: [apr_redis.h:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_redis.h#L251) · [apr_redis.h:261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_redis.h#L261)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_f21095fc223f0872).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
 - [`db\redis\redis_hash`](../../docs/core_catalog/bindings/db.lm2#L16945)
 
@@ -3706,6 +4146,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_b24fb25c54aac5c7).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\redis\redis_hash_crc32`](../../docs/core_catalog/bindings/db.lm2#L16752)
 
   Pure CRC32 Hash. Used by some clients.
@@ -3721,6 +4163,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
   Source: [apr_redis.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_redis.h#L145) · [apr_redis.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_redis.h#L148)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_4505ddcc0ec4daa8).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
 - [`db\redis\redis_hash_default`](../../docs/core_catalog/bindings/db.lm2#L16760)
 
@@ -3738,6 +4182,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_960531d96badc468).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\redis\redis_incr`](../../docs/core_catalog/bindings/db.lm2#L16897)
 
   Increments a value
@@ -3753,6 +4199,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
   Source: [apr_redis.h:328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_redis.h#L328) · [apr_redis.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_redis.h#L335)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_ef8ec22de442f1ba).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
 - [`db\redis\redis_info`](../../docs/core_catalog/bindings/db.lm2#L16849)
 
@@ -3770,6 +4218,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_38172d803dec10d1).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\redis\redis_multgetp`](../../docs/core_catalog/bindings/db.lm2#L17023)
 
   Gets multiple values from the server, allocating the values out of p
@@ -3785,6 +4235,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
   Source: [apr_redis.h:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_redis.h#L358) · [apr_redis.h:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_redis.h#L368)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_b6263fa623c9a745).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
 - [`db\redis\redis_ping`](../../docs/core_catalog/bindings/db.lm2#L17066)
 
@@ -3802,6 +4254,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_11ab2d4c063bdbd4).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\redis\redis_server_create`](../../docs/core_catalog/bindings/db.lm2#L16819)
 
   Creates a new Server Object min, smax, and max are only used when APR_HAS_THREADS
@@ -3817,6 +4271,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
   Source: [apr_redis.h:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_redis.h#L216) · [apr_redis.h:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_redis.h#L230)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_412f78c8ad3acb3e).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
 - [`db\redis\redis_set`](../../docs/core_catalog/bindings/db.lm2#L16964)
 
@@ -3834,6 +4290,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_80c8ecce28d0e018).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\redis\redis_setex`](../../docs/core_catalog/bindings/db.lm2#L16985)
 
   Sets a value by key on the server
@@ -3849,6 +4307,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
   Source: [apr_redis.h:282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_redis.h#L282) · [apr_redis.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_redis.h#L291)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_0a2ec092cfb05510).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
 - [`db\redis\redis_stats`](../../docs/core_catalog/bindings/db.lm2#L16834)
 
@@ -3866,6 +4326,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_583fa44a8e49f382).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\redis\redis_version`](../../docs/core_catalog/bindings/db.lm2#L16857)
 
   Query a server's version
@@ -3881,6 +4343,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
   Source: [apr_redis.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_redis.h#L308) · [apr_redis.h:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_redis.h#L314)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_1dba297c8f4325cd).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
 ### Parsing numbers from a range
 
@@ -3904,6 +4368,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_c20f64d947d812e6).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\ffc_from_chars_double_options`](../../docs/core_catalog/bindings/db.lm2#L17821)
 
   **Call shape [`ffc_from_chars_double_options`](../../docs/core_catalog/bindings/db.lm2#L17821):**
@@ -3917,6 +4383,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
   Source: [ffc.h:255](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L255)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_9f6bb8556ee14c00).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\ffc_from_chars_float`](../../docs/core_catalog/bindings/db.lm2#L17849)
 
@@ -3932,6 +4400,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_84adb41ef766db8e).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\ffc_from_chars_float_options`](../../docs/core_catalog/bindings/db.lm2#L17865)
 
   **Call shape [`ffc_from_chars_float_options`](../../docs/core_catalog/bindings/db.lm2#L17865):**
@@ -3945,6 +4415,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
   Source: [ffc.h:264](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L264)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_f85d584416170f96).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 ### Event-loop integration
 
@@ -3967,6 +4439,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_a729ce022c8e7f65).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisAeAttach`](../../docs/core_catalog/bindings/db.lm2#L18254)
 
   **Call shape [`redisAeAttach`](../../docs/core_catalog/bindings/db.lm2#L18254):**
@@ -3980,6 +4454,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
   Source: [ae.h:102](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/ae.h#L102)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_52bd84af92e0f68e).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisAeCleanup`](../../docs/core_catalog/bindings/db.lm2#L19751)
 
@@ -3995,6 +4471,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_061c000d7963d72d).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisAeDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19761)
 
   **Call shape [`redisAeDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19761):**
@@ -4008,6 +4486,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
   Source: [ae.h:86](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/ae.h#L86)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_bae0f1fffd9ea52f).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisIvykisAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19771)
 
@@ -4023,6 +4503,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_5344a5e34dddbe7a).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisIvykisAttach`](../../docs/core_catalog/bindings/db.lm2#L20122)
 
   **Call shape [`redisIvykisAttach`](../../docs/core_catalog/bindings/db.lm2#L20122):**
@@ -4036,6 +4518,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
   Source: [ivykis.h:49](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/ivykis.h#L49)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_803804b828958406).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisIvykisCleanup`](../../docs/core_catalog/bindings/db.lm2#L19776)
 
@@ -4051,6 +4535,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_ad04ea2705820db9).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisIvykisDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19786)
 
   **Call shape [`redisIvykisDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19786):**
@@ -4064,6 +4550,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
   Source: [ivykis.h:37](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/ivykis.h#L37)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2a420727fbda1435).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisLibevAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19796)
 
@@ -4079,6 +4567,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0f5f29223203528c).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisLibevAttach`](../../docs/core_catalog/bindings/db.lm2#L20006)
 
   **Call shape [`redisLibevAttach`](../../docs/core_catalog/bindings/db.lm2#L20006):**
@@ -4092,6 +4582,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
   Source: [libev.h:151](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libev.h#L151)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_d697c81ed25abb1d).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisLibevCleanup`](../../docs/core_catalog/bindings/db.lm2#L19801)
 
@@ -4107,6 +4599,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_9d87d56092f09fcd).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisLibevDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19811)
 
   **Call shape [`redisLibevDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19811):**
@@ -4120,6 +4614,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
   Source: [libev.h:100](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libev.h#L100)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_fa768db5a9553699).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisLibevStopTimer`](../../docs/core_catalog/bindings/db.lm2#L19816)
 
@@ -4135,6 +4631,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_d7e12583337ca943).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisLibhvAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19851)
 
   **Call shape [`redisLibhvAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19851):**
@@ -4148,6 +4646,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
   Source: [libhv.h:35](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libhv.h#L35)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_6964d195f2d3ff73).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisLibhvAttach`](../../docs/core_catalog/bindings/db.lm2#L18405)
 
@@ -4163,6 +4663,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_512c7fb10db7b3e9).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisLibhvCleanup`](../../docs/core_catalog/bindings/db.lm2#L19856)
 
   **Call shape [`redisLibhvCleanup`](../../docs/core_catalog/bindings/db.lm2#L19856):**
@@ -4176,6 +4678,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
   Source: [libhv.h:45](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libhv.h#L45)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_182d170259738625).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisLibhvDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19866)
 
@@ -4191,6 +4695,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_a83fa4edba7662e2).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisLibuvAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19876)
 
   **Call shape [`redisLibuvAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19876):**
@@ -4204,6 +4710,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
   Source: [libuv.h:56](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libuv.h#L56)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_9ee686d3535eca00).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisLibuvAttach`](../../docs/core_catalog/bindings/db.lm2#L18547)
 
@@ -4219,6 +4727,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0903a6bfd11a53df).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisLibuvCleanup`](../../docs/core_catalog/bindings/db.lm2#L19881)
 
   **Call shape [`redisLibuvCleanup`](../../docs/core_catalog/bindings/db.lm2#L19881):**
@@ -4233,6 +4743,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_876b7bc4111d9397).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisLibuvDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19891)
 
   **Call shape [`redisLibuvDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19891):**
@@ -4246,6 +4758,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
   Source: [libuv.h:69](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libuv.h#L69)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_fc56578a3e0ac071).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 ### Context, settings and support operations
 
@@ -4265,6 +4779,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_cafc2c3b84540eff).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\c99_vsnprintf`](../../docs/core_catalog/bindings/db.lm2#L18270)
 
   **Call shape [`c99_vsnprintf`](../../docs/core_catalog/bindings/db.lm2#L18270):**
@@ -4278,6 +4794,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
   Source: [win32.h:26](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/win32.h#L26)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_45d67b73f59a1b65).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\dictAdd`](../../docs/core_catalog/bindings/db.lm2#L18333)
 
@@ -4295,6 +4813,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_6c985de3d60a1217).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\dictCreate`](../../docs/core_catalog/bindings/db.lm2#L18294)
 
   Create a new hash table
@@ -4310,6 +4830,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
   Source: [dict.c:73](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.c#L73) · [dict.h:115](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.h#L115)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_b88b58751d0c0b8d).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\dictDelete`](../../docs/core_catalog/bindings/db.lm2#L18307)
 
@@ -4327,6 +4849,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_84f36d21d82a24e4).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\dictExpand`](../../docs/core_catalog/bindings/db.lm2#L18355)
 
   Expand or create the hashtable
@@ -4343,6 +4867,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_eab6179b517c14eb).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\dictFind`](../../docs/core_catalog/bindings/db.lm2#L18318)
 
   **Call shape [`dictFind`](../../docs/core_catalog/bindings/db.lm2#L18318):**
@@ -4356,6 +4882,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
   Source: [dict.h:121](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.h#L121)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_44143ce98ef4e967).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\dictGenHashFunction`](../../docs/core_catalog/bindings/db.lm2#L18009)
 
@@ -4373,6 +4901,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_b61fc4bffd70b419).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\dictInitIterator`](../../docs/core_catalog/bindings/db.lm2#L18281)
 
   **Call shape [`dictInitIterator`](../../docs/core_catalog/bindings/db.lm2#L18281):**
@@ -4387,6 +4917,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_8674c7657b82480d).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\dictNext`](../../docs/core_catalog/bindings/db.lm2#L20083)
 
   **Call shape [`dictNext`](../../docs/core_catalog/bindings/db.lm2#L20083):**
@@ -4400,6 +4932,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
   Source: [dict.h:123](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.h#L123)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_1222f651ba47fe69).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\dictRelease`](../../docs/core_catalog/bindings/db.lm2#L20073)
 
@@ -4417,6 +4951,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_eec8535436eb8863).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\dictReplace`](../../docs/core_catalog/bindings/db.lm2#L18342)
 
   Add an element, discarding the old if the key already exists. Return 1 if the key was added from scratch, 0 if there was already an element with such key and dictReplace() just performed a value update operation.
@@ -4433,6 +4969,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_e0afef6809a7fa0e).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\on_timer_close`](../../docs/core_catalog/bindings/db.lm2#L20328)
 
   **Call shape [`on_timer_close`](../../docs/core_catalog/bindings/db.lm2#L20328):**
@@ -4447,6 +4985,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_e0726c60d4af8a88).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisCheckSocketError`](../../docs/core_catalog/bindings/db.lm2#L20199)
 
   **Call shape [`redisCheckSocketError`](../../docs/core_catalog/bindings/db.lm2#L20199):**
@@ -4460,6 +5000,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
   Source: [net.h:44](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/net.h#L44)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_559ad4b4f88b4b10).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisEnableKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L20205)
 
@@ -4477,6 +5019,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_955be16b68d646f4).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisEnableKeepAlive](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L325)
+
 - [`db\redis\redisEnableKeepAliveWithInterval`](../../docs/core_catalog/bindings/db.lm2#L18686)
 
   **Call shape [`redisEnableKeepAliveWithInterval`](../../docs/core_catalog/bindings/db.lm2#L18686):**
@@ -4490,6 +5034,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
   Source: [hiredis.h:326](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L326)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_7f76854790dd2ded).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisEnableKeepAliveWithInterval](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L326)
 
 - [`db\redis\redisKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L18692)
 
@@ -4505,6 +5051,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_1a890f2e8ae171a5).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisMacOSAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19901)
 
   **Call shape [`redisMacOSAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19901):**
@@ -4518,6 +5066,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
   Source: [macosx.h:73](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/macosx.h#L73)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2695bb2b37d2fcd6).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisMacOSAttach`](../../docs/core_catalog/bindings/db.lm2#L18367)
 
@@ -4533,6 +5083,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_16f3d21c09ed15a4).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisMacOSCleanup`](../../docs/core_catalog/bindings/db.lm2#L19906)
 
   **Call shape [`redisMacOSCleanup`](../../docs/core_catalog/bindings/db.lm2#L19906):**
@@ -4546,6 +5098,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
   Source: [macosx.h:83](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/macosx.h#L83)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2a6f21834bd8d1de).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisMacOSDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19916)
 
@@ -4561,6 +5115,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_cf81fd622f32f667).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisModuleAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19926)
 
   **Call shape [`redisModuleAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19926):**
@@ -4574,6 +5130,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
   Source: [redismoduleapi.h:52](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/redismoduleapi.h#L52)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_9eb677e93dfe3e5e).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisModuleAttach`](../../docs/core_catalog/bindings/db.lm2#L18393)
 
@@ -4589,6 +5147,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_e0f05508d838d2e2).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisModuleCleanup`](../../docs/core_catalog/bindings/db.lm2#L19931)
 
   **Call shape [`redisModuleCleanup`](../../docs/core_catalog/bindings/db.lm2#L19931):**
@@ -4602,6 +5162,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
   Source: [redismoduleapi.h:76](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/redismoduleapi.h#L76)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_57cf7dc4da8adab9).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisModuleCompatibilityCheck`](../../docs/core_catalog/bindings/db.lm2#L19485)
 
@@ -4619,6 +5181,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_512bbb171abeae85).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisModuleDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19941)
 
   **Call shape [`redisModuleDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19941):**
@@ -4632,6 +5196,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
   Source: [redismoduleapi.h:60](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/redismoduleapi.h#L60)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_e1f7947ecaa73fd3).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisModuleStopTimer`](../../docs/core_catalog/bindings/db.lm2#L19946)
 
@@ -4647,6 +5213,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_b45cf12e162eb917).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisNetClose`](../../docs/core_catalog/bindings/db.lm2#L20247)
 
   **Call shape [`redisNetClose`](../../docs/core_catalog/bindings/db.lm2#L20247):**
@@ -4660,6 +5228,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
   Source: [net.h:40](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/net.h#L40)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_c8c1f4162486ba59).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redisNetWrite`](../../docs/core_catalog/bindings/db.lm2#L20225)
 
@@ -4675,6 +5245,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_34fec9fb989d494c).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redisSetTcpNoDelay`](../../docs/core_catalog/bindings/db.lm2#L20216)
 
   **Call shape [`redisSetTcpNoDelay`](../../docs/core_catalog/bindings/db.lm2#L20216):**
@@ -4688,6 +5260,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
   Source: [net.h:54](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/net.h#L54)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_45f0944409996f9b).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redis_source_add_write`](../../docs/core_catalog/bindings/db.lm2#L17530)
 
@@ -4703,6 +5277,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_4add2314b4811bfb).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redis_source_check`](../../docs/core_catalog/bindings/db.lm2#L20016)
 
   **Call shape [`redis_source_check`](../../docs/core_catalog/bindings/db.lm2#L20016):**
@@ -4716,6 +5292,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
   Source: [glib.h:81](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/glib.h#L81)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_d79dc39de175364d).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redis_source_cleanup`](../../docs/core_catalog/bindings/db.lm2#L17535)
 
@@ -4731,6 +5309,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_34b877c2c0ab18a9).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redis_source_del_write`](../../docs/core_catalog/bindings/db.lm2#L17545)
 
   **Call shape [`redis_source_del_write`](../../docs/core_catalog/bindings/db.lm2#L17545):**
@@ -4744,6 +5324,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
   Source: [glib.h:44](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/glib.h#L44)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_c447784ef3bbdf40).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redis_source_dispatch`](../../docs/core_catalog/bindings/db.lm2#L18110)
 
@@ -4759,6 +5341,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_d6ba2717bf01f030).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redis_source_finalize`](../../docs/core_catalog/bindings/db.lm2#L20024)
 
   **Call shape [`redis_source_finalize`](../../docs/core_catalog/bindings/db.lm2#L20024):**
@@ -4772,6 +5356,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
   Source: [glib.h:112](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/glib.h#L112)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_058192825da3ede6).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\redis_source_new`](../../docs/core_catalog/bindings/db.lm2#L20136)
 
@@ -4787,6 +5373,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_ff9f3f142ed2ba79).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\redis_source_prepare`](../../docs/core_catalog/bindings/db.lm2#L18122)
 
   **Call shape [`redis_source_prepare`](../../docs/core_catalog/bindings/db.lm2#L18122):**
@@ -4800,6 +5388,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
   Source: [glib.h:72](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/glib.h#L72)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_93d55d746da9d125).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\win32_close`](../../docs/core_catalog/bindings/db.lm2#L17237)
 
@@ -4815,6 +5405,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_a7762eb72fa5f09e).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\win32_gai_strerror`](../../docs/core_catalog/bindings/db.lm2#L17608)
 
   **Call shape [`win32_gai_strerror`](../../docs/core_catalog/bindings/db.lm2#L17608):**
@@ -4828,6 +5420,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
   Source: [sockcompat.h:61](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L61)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_6a67ff95e916f58c).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\win32_getaddrinfo`](../../docs/core_catalog/bindings/db.lm2#L17789)
 
@@ -4845,6 +5439,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_5101ecdadc8fa69f).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\win32_getsockopt`](../../docs/core_catalog/bindings/db.lm2#L17700)
 
   **Call shape [`win32_getsockopt`](../../docs/core_catalog/bindings/db.lm2#L17700):**
@@ -4858,6 +5454,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
   Source: [sockcompat.h:67](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L67)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_3b181a98bef1d52c).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\win32_ioctl`](../../docs/core_catalog/bindings/db.lm2#L17751)
 
@@ -4873,6 +5471,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_c7627eb20901d8dc).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\win32_recv`](../../docs/core_catalog/bindings/db.lm2#L17716)
 
   **Call shape [`win32_recv`](../../docs/core_catalog/bindings/db.lm2#L17716):**
@@ -4886,6 +5486,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
   Source: [sockcompat.h:70](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L70)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_fec60fdb93692e5e).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\win32_redisKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L17664)
 
@@ -4901,6 +5503,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_6cafc390fc89a60a).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\win32_send`](../../docs/core_catalog/bindings/db.lm2#L17652)
 
   **Call shape [`win32_send`](../../docs/core_catalog/bindings/db.lm2#L17652):**
@@ -4914,6 +5518,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
   Source: [sockcompat.h:71](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L71)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_3494eb43032b7283).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 - [`db\redis\win32_setsockopt`](../../docs/core_catalog/bindings/db.lm2#L17682)
 
@@ -4929,6 +5535,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_397aa8afc2818807).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+
 - [`db\redis\win32_socket`](../../docs/core_catalog/bindings/db.lm2#L17599)
 
   **Call shape [`win32_socket`](../../docs/core_catalog/bindings/db.lm2#L17599):**
@@ -4942,5 +5550,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
   Source: [sockcompat.h:63](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L63)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_65f8b3864284898b).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
 [All operator groups](../operators.en.md)

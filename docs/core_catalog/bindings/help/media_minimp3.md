@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_78e4e0e0ed659329"></a>
 ## `mp3dec_decode_frame`
 
@@ -39,6 +41,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [minimp3.h:1791](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3.h#L1791) · [minimp3.h:36](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3.h#L36)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_decode_frame](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3.h#L36)
+
 
 <a id="method-capi_b313b25441d4e1f5"></a>
 ## `mp3dec_detect`
@@ -47,7 +51,7 @@ Source: [minimp3.h:1791](https://github.com/lieff/minimp3/blob/48e3a085f0e1a9944
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file_name` | `const_char_ptr` | — |
+| `file_name` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 
 **LMX result type:** `int`.
 
@@ -69,6 +73,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [minimp3_ex.h:128](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L128) · [minimp3_ex.h:129](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L129)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_detect](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L129)
+
 
 <a id="method-capi_7e39e65659d399ff"></a>
 ## `mp3dec_detect_buf`
@@ -78,7 +84,7 @@ Source: [minimp3_ex.h:128](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99
 | Name | LMX type | Meaning |
 |---|---|---|
 | `buf` | `const_uint8_t_ptr` | — |
-| `buf_size` | `size_t` | — |
+| `buf_size` | `size_t` | Length or extent of the data referenced by `buf`. † |
 
 **LMX result type:** `int`.
 
@@ -100,6 +106,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [minimp3_ex.h:111](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L111) · [minimp3_ex.h:112](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L112)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_detect_buf](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L112)
+
 
 <a id="method-capi_b5821f136a1da6ac"></a>
 ## `mp3dec_detect_cb`
@@ -110,7 +118,7 @@ Source: [minimp3_ex.h:111](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99
 |---|---|---|
 | `io` | `@mp3dec_io_t` | — |
 | `buf` | `@uint8_t` | — |
-| `buf_size` | `size_t` | — |
+| `buf_size` | `size_t` | Length or extent of the data referenced by `buf`. † |
 
 **LMX result type:** `int`.
 
@@ -130,7 +138,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [minimp3_ex.h:113](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L113)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_detect_cb](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L113)
 
 
 <a id="method-capi_4dc354e12a705be6"></a>
@@ -162,6 +170,8 @@ Source: [minimp3_ex.h:134](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_detect_w](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L134)
+
 
 <a id="method-capi_e09c6536df236407"></a>
 ## `mp3dec_ex_close`
@@ -190,6 +200,8 @@ Source: [minimp3_ex.h:123](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_ex_close](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L123)
+
 
 <a id="method-capi_52d2135103a491db"></a>
 ## `mp3dec_ex_open`
@@ -199,7 +211,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dec` | `@mp3dec_ex_t` | — |
-| `file_name` | `const_char_ptr` | — |
+| `file_name` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 | `flags` | `int` | — |
 
 **LMX result type:** `int`.
@@ -220,7 +232,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [minimp3_ex.h:132](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L132)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_ex_open](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L132)
 
 
 <a id="method-capi_bbb82ed76de042e8"></a>
@@ -232,7 +244,7 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `dec` | `@mp3dec_ex_t` | — |
 | `buf` | `const_uint8_t_ptr` | — |
-| `buf_size` | `size_t` | — |
+| `buf_size` | `size_t` | Length or extent of the data referenced by `buf`. † |
 | `flags` | `int` | — |
 
 **LMX result type:** `int`.
@@ -254,6 +266,8 @@ audio\minimp3\mp3dec_ex_open_buf(input_dec input_buf input_buf_size input_flags)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [minimp3_ex.h:120](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L120) · [minimp3_ex.h:121](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L121)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_ex_open_buf](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L121)
 
 
 <a id="method-capi_56c1d346c362e5a7"></a>
@@ -287,6 +301,8 @@ Source: [minimp3_ex.h:122](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_ex_open_cb](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L122)
+
 
 <a id="method-capi_9bc6cfce8e6365db"></a>
 ## `mp3dec_ex_open_w`
@@ -319,6 +335,8 @@ Source: [minimp3_ex.h:137](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_ex_open_w](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L137)
+
 
 <a id="method-capi_d90207d202d0351e"></a>
 ## `mp3dec_ex_read`
@@ -350,6 +368,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [minimp3_ex.h:126](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L126)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_ex_read](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L126)
 
 
 <a id="method-capi_b27b07194f0c01b3"></a>
@@ -384,6 +404,8 @@ Source: [minimp3_ex.h:125](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_ex_read_frame](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L125)
+
 
 <a id="method-capi_006e1e36ac88decf"></a>
 ## `mp3dec_ex_seek`
@@ -415,6 +437,8 @@ Source: [minimp3_ex.h:124](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_ex_seek](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L124)
+
 
 <a id="method-capi_688dd86b048a6b71"></a>
 ## `mp3dec_f32_to_s16`
@@ -445,6 +469,8 @@ Source: [minimp3.h:34](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_f32_to_s16](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3.h#L34)
+
 
 <a id="method-capi_826d8c880af3e96c"></a>
 ## `mp3dec_init`
@@ -473,6 +499,8 @@ Source: [minimp3.h:29](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_init](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3.h#L29)
+
 
 <a id="method-capi_48960870eab676e3"></a>
 ## `mp3dec_iterate`
@@ -481,9 +509,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file_name` | `const_char_ptr` | — |
+| `file_name` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 | `callback` | `MP3D_ITERATE_CB` | — |
-| `user_data` | `@` | — |
+| `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `int`.
 
@@ -503,7 +531,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [minimp3_ex.h:131](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L131)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_iterate](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L131)
 
 
 <a id="method-capi_5c23372f0261e08c"></a>
@@ -514,9 +542,9 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `buf` | `const_uint8_t_ptr` | — |
-| `buf_size` | `size_t` | — |
+| `buf_size` | `size_t` | Length or extent of the data referenced by `buf`. † |
 | `callback` | `MP3D_ITERATE_CB` | — |
-| `user_data` | `@` | — |
+| `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `int`.
 
@@ -538,6 +566,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [minimp3_ex.h:117](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L117) · [minimp3_ex.h:118](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L118)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_iterate_buf](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L118)
+
 
 <a id="method-capi_e2a7abe504114a0c"></a>
 ## `mp3dec_iterate_cb`
@@ -548,9 +578,9 @@ Source: [minimp3_ex.h:117](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99
 |---|---|---|
 | `io` | `@mp3dec_io_t` | — |
 | `buf` | `@uint8_t` | — |
-| `buf_size` | `size_t` | — |
+| `buf_size` | `size_t` | Length or extent of the data referenced by `buf`. † |
 | `callback` | `MP3D_ITERATE_CB` | — |
-| `user_data` | `@` | — |
+| `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `int`.
 
@@ -570,7 +600,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [minimp3_ex.h:119](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L119)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_iterate_cb](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L119)
 
 
 <a id="method-capi_49daa7512a1cc6a1"></a>
@@ -582,7 +612,7 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `file_name` | `const_wchar_t_ptr` | — |
 | `callback` | `MP3D_ITERATE_CB` | — |
-| `user_data` | `@` | — |
+| `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `int`.
 
@@ -602,7 +632,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [minimp3_ex.h:136](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L136)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_iterate_w](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L136)
 
 
 <a id="method-capi_412788c6a4131acd"></a>
@@ -613,10 +643,10 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dec` | `@mp3dec_t` | — |
-| `file_name` | `const_char_ptr` | — |
+| `file_name` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 | `info` | `@mp3dec_file_info_t` | — |
 | `progress_cb` | `MP3D_PROGRESS_CB` | — |
-| `user_data` | `@` | — |
+| `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `int`.
 
@@ -636,7 +666,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [minimp3_ex.h:130](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L130)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_load](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L130)
 
 
 <a id="method-capi_d1c3fc89c8031670"></a>
@@ -648,10 +678,10 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `dec` | `@mp3dec_t` | — |
 | `buf` | `const_uint8_t_ptr` | — |
-| `buf_size` | `size_t` | — |
+| `buf_size` | `size_t` | Length or extent of the data referenced by `buf`. † |
 | `info` | `@mp3dec_file_info_t` | — |
 | `progress_cb` | `MP3D_PROGRESS_CB` | — |
-| `user_data` | `@` | — |
+| `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `int`.
 
@@ -673,6 +703,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [minimp3_ex.h:114](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L114) · [minimp3_ex.h:115](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L115)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_load_buf](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L115)
+
 
 <a id="method-capi_b387f78a758f511f"></a>
 ## `mp3dec_load_cb`
@@ -684,10 +716,10 @@ Source: [minimp3_ex.h:114](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99
 | `dec` | `@mp3dec_t` | — |
 | `io` | `@mp3dec_io_t` | — |
 | `buf` | `@uint8_t` | — |
-| `buf_size` | `size_t` | — |
+| `buf_size` | `size_t` | Length or extent of the data referenced by `buf`. † |
 | `info` | `@mp3dec_file_info_t` | — |
 | `progress_cb` | `MP3D_PROGRESS_CB` | — |
-| `user_data` | `@` | — |
+| `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `int`.
 
@@ -707,7 +739,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [minimp3_ex.h:116](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L116)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_load_cb](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L116)
 
 
 <a id="method-capi_09ef368158620a73"></a>
@@ -721,7 +753,7 @@ The retained source has no individual prose comment for this declaration. The si
 | `file_name` | `const_wchar_t_ptr` | — |
 | `info` | `@mp3dec_file_info_t` | — |
 | `progress_cb` | `MP3D_PROGRESS_CB` | — |
-| `user_data` | `@` | — |
+| `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `int`.
 
@@ -741,4 +773,4 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [minimp3_ex.h:135](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L135)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_load_w](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L135)

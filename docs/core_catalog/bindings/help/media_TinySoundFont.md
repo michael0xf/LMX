@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_5afbbd2e0744d75a"></a>
 ## `tml_free`
 
@@ -34,6 +36,8 @@ audio\TinySoundFont\tml_free(input_f)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [tml.h:140](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tml.h#L140) · [tml.h:141](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tml.h#L141)
+
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_4ad8a8d6d2152512"></a>
@@ -70,6 +74,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tml.h:127](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tml.h#L127) · [tml.h:135](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tml.h#L135)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+
 
 <a id="method-capi_7a84557756d9192b"></a>
 ## `tml_get_tempo_value`
@@ -99,6 +105,8 @@ audio\TinySoundFont\tml_get_tempo_value(input_set_tempo_message)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [tml.h:137](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tml.h#L137) · [tml.h:138](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tml.h#L138)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_ddc63b9a40b06947"></a>
@@ -130,6 +138,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tml.h:153](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tml.h#L153) · [tml.h:154](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tml.h#L154)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+
 
 <a id="method-capi_c493c7a42dd2b68f"></a>
 ## `tml_load_filename`
@@ -138,7 +148,7 @@ Source: [tml.h:153](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const_char_ptr` | — |
+| `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 
 **LMX result type:** `@TMLDEF_tml_message`.
 
@@ -159,6 +169,8 @@ audio\TinySoundFont\tml_load_filename(input_filename)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [tml.h:120](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tml.h#L120) · [tml.h:121](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tml.h#L121)
+
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_8f224458342e90f4"></a>
@@ -191,6 +203,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tml.h:124](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tml.h#L124) · [tml.h:125](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tml.h#L125)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+
 
 <a id="method-capi_89daeabab65789da"></a>
 ## `tml_load_tsf_stream`
@@ -221,6 +235,8 @@ Source: [tml.h:158](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+
 
 <a id="method-capi_f2e9ece13cafbdf3"></a>
 ## `tsf_active_voice_count`
@@ -229,7 +245,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
 
 **LMX result type:** `TSFDEF_int`.
 
@@ -251,6 +267,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tsf.h:186](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L186) · [tsf.h:187](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L187)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+
 
 <a id="method-capi_85175a4c92ab2315"></a>
 ## `tsf_bank_get_presetname`
@@ -259,7 +277,7 @@ Source: [tsf.h:186](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@const_tsf` | — |
+| `f` | `@const_tsf` | SoundFont synthesizer state, including its instruments and voices. † |
 | `bank` | `int` | — |
 | `preset_number` | `int` | — |
 
@@ -283,6 +301,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tsf.h:113](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L113) · [tsf.h:114](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L114)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+
 
 <a id="method-capi_ffac70403c7a305e"></a>
 ## `tsf_bank_note_off`
@@ -291,7 +311,7 @@ Source: [tsf.h:113](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
 | `bank` | `int` | — |
 | `preset_number` | `int` | — |
 | `key` | `int` | — |
@@ -314,7 +334,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tsf.h:181](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L181)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_ca5d802ff3da1cf9"></a>
@@ -324,7 +344,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
 | `bank` | `int` | — |
 | `preset_number` | `int` | — |
 | `key` | `int` | — |
@@ -348,7 +368,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tsf.h:176](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L176)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_b8797dd94873af92"></a>
@@ -358,7 +378,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
 | `channel` | `int` | — |
 
 **LMX result type:** `TSFDEF_float`.
@@ -379,7 +399,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tsf.h:241](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L241)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Stereophonic sound](https://en.wikipedia.org/wiki/Stereophonic_sound) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_0b936e162d73bae2"></a>
@@ -389,7 +409,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
 | `channel` | `int` | — |
 
 **LMX result type:** `TSFDEF_float`.
@@ -410,7 +430,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tsf.h:244](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L244)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Stereophonic sound](https://en.wikipedia.org/wiki/Stereophonic_sound) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_7177723fd49006ad"></a>
@@ -420,7 +440,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
 | `channel` | `int` | — |
 
 **LMX result type:** `TSFDEF_int`.
@@ -441,7 +461,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tsf.h:243](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L243)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Stereophonic sound](https://en.wikipedia.org/wiki/Stereophonic_sound) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_c05fcbbcaabccced"></a>
@@ -451,7 +471,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
 | `channel` | `int` | — |
 
 **LMX result type:** `TSFDEF_int`.
@@ -472,7 +492,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tsf.h:239](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L239)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Stereophonic sound](https://en.wikipedia.org/wiki/Stereophonic_sound) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_e497da609bd35e47"></a>
@@ -482,7 +502,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
 | `channel` | `int` | — |
 
 **LMX result type:** `TSFDEF_int`.
@@ -505,6 +525,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tsf.h:237](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L237) · [tsf.h:238](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L238)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Stereophonic sound](https://en.wikipedia.org/wiki/Stereophonic_sound) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+
 
 <a id="method-capi_054e2cf4591ee664"></a>
 ## `tsf_channel_get_preset_number`
@@ -513,7 +535,7 @@ Source: [tsf.h:237](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
 | `channel` | `int` | — |
 
 **LMX result type:** `TSFDEF_int`.
@@ -534,7 +556,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tsf.h:240](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L240)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Stereophonic sound](https://en.wikipedia.org/wiki/Stereophonic_sound) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_a22cdae3eeaf4418"></a>
@@ -544,7 +566,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
 | `channel` | `int` | — |
 
 **LMX result type:** `TSFDEF_float`.
@@ -565,7 +587,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tsf.h:245](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L245)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Stereophonic sound](https://en.wikipedia.org/wiki/Stereophonic_sound) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_4be8b14810c9ad54"></a>
@@ -575,7 +597,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
 | `channel` | `int` | — |
 
 **LMX result type:** `TSFDEF_float`.
@@ -596,7 +618,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tsf.h:242](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L242)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Stereophonic sound](https://en.wikipedia.org/wiki/Stereophonic_sound) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_c6546233be2c9254"></a>
@@ -606,7 +628,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
 | `channel` | `int` | — |
 | `controller` | `int` | — |
 | `control_value` | `int` | — |
@@ -629,7 +651,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tsf.h:235](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L235)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Stereophonic sound](https://en.wikipedia.org/wiki/Stereophonic_sound) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_194ec59560ebb39f"></a>
@@ -639,7 +661,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
 | `channel` | `int` | — |
 | `key` | `int` | — |
 
@@ -661,7 +683,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tsf.h:229](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L229)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Stereophonic sound](https://en.wikipedia.org/wiki/Stereophonic_sound) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_3c0f79d2ff75cf11"></a>
@@ -671,7 +693,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
 | `channel` | `int` | — |
 
 **LMX result type:** `TSFDEF_void`.
@@ -692,7 +714,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tsf.h:230](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L230)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Stereophonic sound](https://en.wikipedia.org/wiki/Stereophonic_sound) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_b32accd926dcfba4"></a>
@@ -702,7 +724,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
 | `channel` | `int` | channel number |
 | `key` | `int` | note value between 0 and 127 (60 being middle C) |
 | `vel` | `float` | velocity as a float between 0.0 (equal to note off) and 1.0 (full) |
@@ -727,6 +749,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tsf.h:223](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L223) · [tsf.h:228](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L228)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Stereophonic sound](https://en.wikipedia.org/wiki/Stereophonic_sound) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+
 
 <a id="method-capi_4e5ebb1de501f411"></a>
 ## `tsf_channel_set_bank`
@@ -735,7 +759,7 @@ Source: [tsf.h:223](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
 | `channel` | `int` | — |
 | `bank` | `int` | — |
 
@@ -757,7 +781,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tsf.h:214](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L214)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Stereophonic sound](https://en.wikipedia.org/wiki/Stereophonic_sound) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_a524fcfe5fcab86e"></a>
@@ -767,7 +791,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
 | `channel` | `int` | — |
 | `bank` | `int` | — |
 | `preset_number` | `int` | — |
@@ -790,7 +814,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tsf.h:215](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L215)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Stereophonic sound](https://en.wikipedia.org/wiki/Stereophonic_sound) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_04728fc46dade23e"></a>
@@ -800,7 +824,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
 | `channel` | `int` | — |
 | `pan` | `float` | — |
 
@@ -822,7 +846,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tsf.h:216](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L216)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Stereophonic sound](https://en.wikipedia.org/wiki/Stereophonic_sound) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_85d6991570e2b95d"></a>
@@ -832,7 +856,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
 | `channel` | `int` | — |
 | `pitch_range` | `float` | — |
 
@@ -854,7 +878,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tsf.h:219](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L219)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Stereophonic sound](https://en.wikipedia.org/wiki/Stereophonic_sound) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_146b47c5e1f98ed6"></a>
@@ -864,7 +888,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
 | `channel` | `int` | — |
 | `pitch_wheel` | `int` | — |
 
@@ -886,7 +910,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tsf.h:218](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L218)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Stereophonic sound](https://en.wikipedia.org/wiki/Stereophonic_sound) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_3516db733864dbaa"></a>
@@ -896,7 +920,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
 | `channel` | `int` | channel number |
 | `preset_index` | `int` | preset index >= 0 and < tsf_get_presetcount() |
 
@@ -920,6 +944,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tsf.h:198](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L198) · [tsf.h:212](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L212)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Stereophonic sound](https://en.wikipedia.org/wiki/Stereophonic_sound) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+
 
 <a id="method-capi_d6e4eae2c1006f2f"></a>
 ## `tsf_channel_set_presetnumber`
@@ -928,7 +954,7 @@ Source: [tsf.h:198](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
 | `channel` | `int` | — |
 | `preset_number` | `int` | — |
 | `CPP_DEFAULT0` | `int_flag_mididrums` | — |
@@ -951,7 +977,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tsf.h:213](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L213)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Stereophonic sound](https://en.wikipedia.org/wiki/Stereophonic_sound) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_1bde72d49baceb0f"></a>
@@ -961,7 +987,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
 | `channel` | `int` | — |
 | `flag_sustain` | `int` | — |
 
@@ -983,7 +1009,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tsf.h:221](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L221)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Stereophonic sound](https://en.wikipedia.org/wiki/Stereophonic_sound) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_881b6b9fbdd9bf25"></a>
@@ -993,7 +1019,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
 | `channel` | `int` | — |
 | `tuning` | `float` | — |
 
@@ -1015,7 +1041,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tsf.h:220](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L220)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Stereophonic sound](https://en.wikipedia.org/wiki/Stereophonic_sound) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_e0247e4e8de2c29a"></a>
@@ -1025,7 +1051,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
 | `channel` | `int` | — |
 | `volume` | `float` | — |
 
@@ -1047,7 +1073,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tsf.h:217](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L217)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Stereophonic sound](https://en.wikipedia.org/wiki/Stereophonic_sound) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_de912829bc4d2845"></a>
@@ -1057,7 +1083,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
 | `channel` | `int` | — |
 
 **LMX result type:** `TSFDEF_void`.
@@ -1078,7 +1104,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tsf.h:231](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L231)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Stereophonic sound](https://en.wikipedia.org/wiki/Stereophonic_sound) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_25392c31f14654c5"></a>
@@ -1088,7 +1114,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
 
 **LMX result type:** `TSFDEF_void`.
 
@@ -1110,6 +1136,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tsf.h:98](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L98) · [tsf.h:99](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L99)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+
 
 <a id="method-capi_df9a966c4510b295"></a>
 ## `tsf_copy`
@@ -1118,7 +1146,7 @@ Source: [tsf.h:98](https://github.com/schellingb/TinySoundFont/blob/a3621a19c650
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
 
 **LMX result type:** `@TSFDEF_tsf`.
 
@@ -1140,6 +1168,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tsf.h:92](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L92) · [tsf.h:96](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L96)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+
 
 <a id="method-capi_1c8aa7870cef8a56"></a>
 ## `tsf_get_presetcount`
@@ -1148,7 +1178,7 @@ Source: [tsf.h:92](https://github.com/schellingb/TinySoundFont/blob/a3621a19c650
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@const_tsf` | — |
+| `f` | `@const_tsf` | SoundFont synthesizer state, including its instruments and voices. † |
 
 **LMX result type:** `TSFDEF_int`.
 
@@ -1170,6 +1200,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tsf.h:107](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L107) · [tsf.h:108](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L108)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+
 
 <a id="method-capi_486b056f147d2cf9"></a>
 ## `tsf_get_presetindex`
@@ -1178,7 +1210,7 @@ Source: [tsf.h:107](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@const_tsf` | — |
+| `f` | `@const_tsf` | SoundFont synthesizer state, including its instruments and voices. † |
 | `bank` | `int` | — |
 | `preset_number` | `int` | — |
 
@@ -1202,6 +1234,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tsf.h:104](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L104) · [tsf.h:105](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L105)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+
 
 <a id="method-capi_8a4eb5f102dd917f"></a>
 ## `tsf_get_presetname`
@@ -1210,7 +1244,7 @@ Source: [tsf.h:104](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@const_tsf` | — |
+| `f` | `@const_tsf` | SoundFont synthesizer state, including its instruments and voices. † |
 | `preset_index` | `int` | — |
 
 **LMX result type:** `@TSFDEF_const_char`.
@@ -1232,6 +1266,8 @@ audio\TinySoundFont\tsf_get_presetname(input_f input_preset_index)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [tsf.h:110](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L110) · [tsf.h:111](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L111)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_2d1cec361388f64c"></a>
@@ -1263,6 +1299,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tsf.h:89](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L89) · [tsf.h:90](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L90)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+
 
 <a id="method-capi_eff01f1da4cf7ae6"></a>
 ## `tsf_load_filename`
@@ -1271,7 +1309,7 @@ Source: [tsf.h:89](https://github.com/schellingb/TinySoundFont/blob/a3621a19c650
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const_char_ptr` | — |
+| `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 
 **LMX result type:** `@TSFDEF_tsf`.
 
@@ -1292,6 +1330,8 @@ audio\TinySoundFont\tsf_load_filename(input_filename)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [tsf.h:69](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L69) · [tsf.h:70](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L70)
+
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_bc1551804c844b00"></a>
@@ -1324,6 +1364,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tsf.h:73](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L73) · [tsf.h:74](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L74)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+
 
 <a id="method-capi_e7488aa46dd5910f"></a>
 ## `tsf_note_off`
@@ -1332,7 +1374,7 @@ Source: [tsf.h:73](https://github.com/schellingb/TinySoundFont/blob/a3621a19c650
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
 | `preset_index` | `int` | — |
 | `key` | `int` | — |
 
@@ -1356,6 +1398,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tsf.h:178](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L178) · [tsf.h:180](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L180)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+
 
 <a id="method-capi_7b29f6374cd9f265"></a>
 ## `tsf_note_off_all`
@@ -1364,7 +1408,7 @@ Source: [tsf.h:178](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
 
 **LMX result type:** `TSFDEF_void`.
 
@@ -1386,6 +1430,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tsf.h:183](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L183) · [tsf.h:184](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L184)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+
 
 <a id="method-capi_ed4d04c2447d0540"></a>
 ## `tsf_note_on`
@@ -1394,7 +1440,7 @@ Source: [tsf.h:183](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
 | `preset_index` | `int` | preset index >= 0 and < tsf_get_presetcount() |
 | `key` | `int` | note value between 0 and 127 (60 being middle C) |
 | `vel` | `float` | velocity as a float between 0.0 (equal to note off) and 1.0 (full) |
@@ -1419,6 +1465,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tsf.h:167](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L167) · [tsf.h:175](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L175)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+
 
 <a id="method-capi_eb73428d6a125c45"></a>
 ## `tsf_render_float`
@@ -1427,7 +1475,7 @@ Source: [tsf.h:167](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
 | `buffer` | `@float` | — |
 | `samples` | `int` | — |
 | `CPP_DEFAULT0` | `int_flag_mixing` | — |
@@ -1450,7 +1498,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tsf.h:196](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L196)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
 
 
 <a id="method-capi_35a64b7fc0b0dff8"></a>
@@ -1460,7 +1508,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
 | `buffer` | `@short` | target buffer of size samples * output_channels * sizeof(type) |
 | `samples` | `int` | number of samples to render |
 | `CPP_DEFAULT0` | `int_flag_mixing` | — |
@@ -1485,6 +1533,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tsf.h:189](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L189) · [tsf.h:195](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L195)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+
 
 <a id="method-capi_67ce18d22980401c"></a>
 ## `tsf_reset`
@@ -1493,7 +1543,7 @@ Source: [tsf.h:189](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
 
 **LMX result type:** `TSFDEF_void`.
 
@@ -1515,6 +1565,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tsf.h:101](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L101) · [tsf.h:102](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L102)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+
 
 <a id="method-capi_bcd2e06d1ba68838"></a>
 ## `tsf_set_max_voices`
@@ -1523,7 +1575,7 @@ Source: [tsf.h:101](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
 | `max_voices` | `int` | maximum number to pre-allocate and set the limit to |
 
 **LMX result type:** `TSFDEF_int`.
@@ -1546,6 +1598,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tsf.h:160](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L160) · [tsf.h:165](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L165)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+
 
 <a id="method-capi_7119b990a0e5d12c"></a>
 ## `tsf_set_output`
@@ -1554,7 +1608,7 @@ Source: [tsf.h:160](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
 | `outputmode` | `enum_TSFOutputMode` | if mono or stereo and how stereo channel data is ordered |
 | `samplerate` | `int` | the number of samples per second (output frequency) |
 | `CPP_DEFAULT0` | `float_global_gain_db` | — |
@@ -1603,6 +1657,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tsf.h:127](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L127) · [tsf.h:154](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L154)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+
 
 <a id="method-capi_0427211921e9adb4"></a>
 ## `tsf_set_volume`
@@ -1611,7 +1667,7 @@ Source: [tsf.h:127](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@tsf` | — |
+| `f` | `@tsf` | SoundFont synthesizer state, including its instruments and voices. † |
 | `global_gain` | `float` | the desired volume where 1.0 is 100% |
 
 **LMX result type:** `TSFDEF_void`.
@@ -1633,3 +1689,5 @@ audio\TinySoundFont\tsf_set_volume(input_f input_global_gain)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [tsf.h:156](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L156) · [tsf.h:158](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L158)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)

@@ -45,9 +45,11 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [miniaudio.h:9967](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9967)
+  Source: [miniaudio.h:9967](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9967) · [miniaudio.h:63087](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L63087)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_96dc4eaa8fa25a04).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
 - [`audio\ma_decode_file`](../../docs/core_catalog/bindings/audio.lm2#L43155)
 
@@ -62,6 +64,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   Source: [miniaudio.h:10120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10120) · [miniaudio.h:10011](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10011)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_91b60f0ddd265fcb).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
 - [`audio\ma_decode_from_vfs`](../../docs/core_catalog/bindings/audio.lm2#L52145)
 
@@ -79,6 +83,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_a348ed08f04d9605).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+
 - [`audio\ma_decode_memory`](../../docs/core_catalog/bindings/audio.lm2#L43264)
 
   **Call shape [`ma_decode_memory`](../../docs/core_catalog/bindings/audio.lm2#L43264):**
@@ -89,9 +95,11 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [miniaudio.h:10121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10121) · [miniaudio.h:10011](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10011)
+  Source: [miniaudio.h:10121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10121) · [miniaudio.h:68020](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L68020)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_f5901d21eedef23b).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
 - [`audio\ma_decoder_config_init`](../../docs/core_catalog/bindings/audio.lm2#L43505)
 
@@ -127,6 +135,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_20b67e7955ddb3b7).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+
 - [`audio\ma_decoder_config_init_default`](../../docs/core_catalog/bindings/audio.lm2#L52510)
 
   **Call shape [`ma_decoder_config_init_default`](../../docs/core_catalog/bindings/audio.lm2#L52510):**
@@ -140,6 +150,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   Source: [miniaudio.h:10050](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10050)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_46eb0b0aa08e46d6).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
 - [`audio\ma_decoder_get_available_frames`](../../docs/core_catalog/bindings/audio.lm2#L47741)
 
@@ -157,6 +169,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_8f2313698877c114).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+
 - [`audio\ma_decoder_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47754)
 
   Retrieves the current position of the read cursor in PCM frames.
@@ -172,6 +186,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   Source: [miniaudio.h:10083](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10083) · [miniaudio.h:10086](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10086)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_f91692c53f2c7b62).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
 - [`audio\ma_decoder_get_data_format`](../../docs/core_catalog/bindings/audio.lm2#L47727)
 
@@ -189,6 +205,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_05d1a92e63d6736c).
 
+  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+
 - [`audio\ma_decoder_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47767)
 
   Retrieves the length of the decoder in PCM frames.
@@ -205,6 +223,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_f6ef15ef3ff2a9e5).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+
 - [`audio\ma_decoder_init`](../../docs/core_catalog/bindings/audio.lm2#L43329)
 
   **Call shape [`ma_decoder_init`](../../docs/core_catalog/bindings/audio.lm2#L43329):**
@@ -215,9 +235,11 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [miniaudio.h:10052](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10052) · [miniaudio.h:10011](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10011)
+  Source: [miniaudio.h:10052](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10052) · [miniaudio.h:66581](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L66581)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_2ba8b20bfd0e7977).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
 - [`audio\ma_decoder_init_file`](../../docs/core_catalog/bindings/audio.lm2#L43109)
 
@@ -253,6 +275,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_1cecd47770daf344).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+
 - [`audio\ma_decoder_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L43281)
 
   **Call shape [`ma_decoder_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L43281):**
@@ -267,6 +291,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_ab434cf2dc14a3ff).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+
 - [`audio\ma_decoder_init_memory`](../../docs/core_catalog/bindings/audio.lm2#L43244)
 
   **Call shape [`ma_decoder_init_memory`](../../docs/core_catalog/bindings/audio.lm2#L43244):**
@@ -277,9 +303,11 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [miniaudio.h:10053](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10053) · [miniaudio.h:10011](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10011)
+  Source: [miniaudio.h:10053](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10053) · [miniaudio.h:66700](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L66700)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_0581f1c5e110282b).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
 - [`audio\ma_decoder_init_vfs`](../../docs/core_catalog/bindings/audio.lm2#L52106)
 
@@ -295,6 +323,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_899020f987b6a9a6).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+
 - [`audio\ma_decoder_init_vfs_w`](../../docs/core_catalog/bindings/audio.lm2#L52199)
 
   **Call shape [`ma_decoder_init_vfs_w`](../../docs/core_catalog/bindings/audio.lm2#L52199):**
@@ -308,6 +338,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   Source: [miniaudio.h:10055](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10055) · [miniaudio.h:10011](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10011)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_002ba43ed9701840).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
 - [`audio\ma_decoder_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47705)
 
@@ -345,6 +377,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_b17b92db3bb2d1d9).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+
 - [`audio\ma_decoder_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L47683)
 
   Seeks to a PCM frame based on its absolute index.
@@ -360,6 +394,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   Source: [miniaudio.h:10071](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10071) · [miniaudio.h:10076](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10076)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_a10f3dcaf3f9b603).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
 - [`audio\ma_decoder_uninit`](../../docs/core_catalog/bindings/audio.lm2#L53885)
 
@@ -396,6 +432,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   Source: [miniaudio.h:10059](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10059) · [miniaudio.h:10062](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10062)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_b8ccdd0c02ce05d8).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
 <a id="family-audio-wav"></a>
 ### WAV data
@@ -435,6 +473,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0c91dc97821361fb).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_LoadWAV](https://wiki.libsdl.org/SDL3/SDL_LoadWAV) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`audio\LoadWAV_IO`](../../docs/core_catalog/bindings/audio.lm2#L58981)
 
   Load the audio data of a WAVE file into memory.
@@ -462,6 +502,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e1d97068500936de).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_LoadWAV_IO](https://wiki.libsdl.org/SDL3/SDL_LoadWAV_IO) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`audio\cs_load_wav`](../../docs/core_catalog/bindings/audio.lm2#L1131)
 
   Load a WAV file from disk or memory.
@@ -477,6 +519,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   Source: [cute_sound.h:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L226) · [cute_sound.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L239)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.md#method-capi_0e9a258fd43788d6).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 - [`audio\cs_load_wav_rw`](../../docs/core_catalog/bindings/audio.lm2#L1256)
 
@@ -494,6 +538,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.md#method-capi_1bd191ee30ad090b).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
+
 - [`audio\cs_read_mem_wav`](../../docs/core_catalog/bindings/audio.lm2#L1153)
 
   **Call shape [`cs_read_mem_wav`](../../docs/core_catalog/bindings/audio.lm2#L1153):**
@@ -508,6 +554,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.md#method-capi_f27bdb9f5215efae).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
+
 - [`audio\drwav_open_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L3328)
 
   **Call shape [`drwav_open_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L3328):**
@@ -521,6 +569,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   Source: [dr_wav.h:1302](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1302)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_f5fcd4760cf15ddf).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_open_and_read_pcm_frames_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1302)
 
 - [`audio\drwav_open_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L3352)
 
@@ -538,6 +588,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_77ff4621b798a080).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_open_and_read_pcm_frames_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1301)
+
 - [`audio\drwav_open_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L3305)
 
   **Call shape [`drwav_open_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L3305):**
@@ -551,6 +603,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   Source: [dr_wav.h:1303](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1303)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_167eb6d7fe93afa5).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_open_and_read_pcm_frames_s32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1303)
 
 - [`audio\drwav_open_file_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L3170)
 
@@ -566,6 +620,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_f35251402823d34b).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_open_file_and_read_pcm_frames_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1311)
+
 - [`audio\drwav_open_file_and_read_pcm_frames_f32_w`](../../docs/core_catalog/bindings/audio.lm2#L3281)
 
   **Call shape [`drwav_open_file_and_read_pcm_frames_f32_w`](../../docs/core_catalog/bindings/audio.lm2#L3281):**
@@ -579,6 +635,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   Source: [dr_wav.h:1314](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1314)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_ca17a62c788ce4c2).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_open_file_and_read_pcm_frames_f32_w](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1314)
 
 - [`audio\drwav_open_file_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L3153)
 
@@ -596,6 +654,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_74821280f041fba7).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_open_file_and_read_pcm_frames_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1310)
+
 - [`audio\drwav_open_file_and_read_pcm_frames_s16_w`](../../docs/core_catalog/bindings/audio.lm2#L3264)
 
   **Call shape [`drwav_open_file_and_read_pcm_frames_s16_w`](../../docs/core_catalog/bindings/audio.lm2#L3264):**
@@ -609,6 +669,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   Source: [dr_wav.h:1313](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1313)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_c1af2b5ae0c356ca).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_open_file_and_read_pcm_frames_s16_w](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1313)
 
 - [`audio\drwav_open_file_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L3135)
 
@@ -624,6 +686,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_6052c3db8740cc7b).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_open_file_and_read_pcm_frames_s32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1312)
+
 - [`audio\drwav_open_file_and_read_pcm_frames_s32_w`](../../docs/core_catalog/bindings/audio.lm2#L3247)
 
   **Call shape [`drwav_open_file_and_read_pcm_frames_s32_w`](../../docs/core_catalog/bindings/audio.lm2#L3247):**
@@ -638,6 +702,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_eed503c64fe737a3).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_open_file_and_read_pcm_frames_s32_w](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1315)
+
 - [`audio\drwav_open_memory_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L3210)
 
   **Call shape [`drwav_open_memory_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L3210):**
@@ -651,6 +717,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   Source: [dr_wav.h:1323](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1323)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_0c84cea94cae767c).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_open_memory_and_read_pcm_frames_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1323)
 
 - [`audio\drwav_open_memory_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L3191)
 
@@ -668,6 +736,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_117d7d0a27773e19).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_open_memory_and_read_pcm_frames_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1322)
+
 - [`audio\drwav_open_memory_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L3229)
 
   **Call shape [`drwav_open_memory_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L3229):**
@@ -681,6 +751,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   Source: [dr_wav.h:1324](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1324)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_913fb1d9b85f4ca0).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_open_memory_and_read_pcm_frames_s32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1324)
 
 - [`audio\drwav_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3782)
 
@@ -698,6 +770,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_3a67d69966095e3f).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_read_pcm_frames](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1086)
+
 - [`audio\drwav_read_pcm_frames_be`](../../docs/core_catalog/bindings/audio.lm2#L3789)
 
   **Call shape [`drwav_read_pcm_frames_be`](../../docs/core_catalog/bindings/audio.lm2#L3789):**
@@ -711,6 +785,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   Source: [dr_wav.h:1088](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1088)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_ddb265b12d242270).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_read_pcm_frames_be](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1088)
 
 - [`audio\drwav_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L3869)
 
@@ -728,6 +804,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_22fbebefbef5e9eb).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_read_pcm_frames_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1174)
+
 - [`audio\drwav_read_pcm_frames_f32be`](../../docs/core_catalog/bindings/audio.lm2#L3876)
 
   **Call shape [`drwav_read_pcm_frames_f32be`](../../docs/core_catalog/bindings/audio.lm2#L3876):**
@@ -741,6 +819,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   Source: [dr_wav.h:1176](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1176)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_12f5ed0e72f48cf0).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_read_pcm_frames_f32be](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1176)
 
 - [`audio\drwav_read_pcm_frames_f32le`](../../docs/core_catalog/bindings/audio.lm2#L3883)
 
@@ -756,6 +836,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_90046c70917c294d).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_read_pcm_frames_f32le](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1175)
+
 - [`audio\drwav_read_pcm_frames_le`](../../docs/core_catalog/bindings/audio.lm2#L3796)
 
   **Call shape [`drwav_read_pcm_frames_le`](../../docs/core_catalog/bindings/audio.lm2#L3796):**
@@ -769,6 +851,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   Source: [dr_wav.h:1087](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1087)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_85c25c75e85248bb).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_read_pcm_frames_le](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1087)
 
 - [`audio\drwav_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L3811)
 
@@ -786,6 +870,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_320367d21209cd34).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_read_pcm_frames_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1139)
+
 - [`audio\drwav_read_pcm_frames_s16be`](../../docs/core_catalog/bindings/audio.lm2#L3818)
 
   **Call shape [`drwav_read_pcm_frames_s16be`](../../docs/core_catalog/bindings/audio.lm2#L3818):**
@@ -800,6 +886,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_eea3e89123a29b8f).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_read_pcm_frames_s16be](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1141)
+
 - [`audio\drwav_read_pcm_frames_s16le`](../../docs/core_catalog/bindings/audio.lm2#L3825)
 
   **Call shape [`drwav_read_pcm_frames_s16le`](../../docs/core_catalog/bindings/audio.lm2#L3825):**
@@ -813,6 +901,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   Source: [dr_wav.h:1140](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1140)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_6fd5eea3255302be).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_read_pcm_frames_s16le](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1140)
 
 - [`audio\drwav_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L3840)
 
@@ -830,6 +920,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_9752ad971985c899).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_read_pcm_frames_s32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1209)
+
 - [`audio\drwav_read_pcm_frames_s32be`](../../docs/core_catalog/bindings/audio.lm2#L3847)
 
   **Call shape [`drwav_read_pcm_frames_s32be`](../../docs/core_catalog/bindings/audio.lm2#L3847):**
@@ -844,6 +936,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_db39b5f2ce2827fb).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_read_pcm_frames_s32be](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1211)
+
 - [`audio\drwav_read_pcm_frames_s32le`](../../docs/core_catalog/bindings/audio.lm2#L3854)
 
   **Call shape [`drwav_read_pcm_frames_s32le`](../../docs/core_catalog/bindings/audio.lm2#L3854):**
@@ -857,6 +951,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   Source: [dr_wav.h:1210](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1210)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_6fe3860e12a2027f).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_read_pcm_frames_s32le](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1210)
 
 - [`audio\drwav_read_raw`](../../docs/core_catalog/bindings/audio.lm2#L4242)
 
@@ -873,6 +969,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   Source: [dr_wav.h:1057](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1057) · [dr_wav.h:1070](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1070)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_9fc407beecafe0c6).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [Repository: dr_wav: drwav_read_raw](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1070)
 
 <a id="family-audio-ogg"></a>
 ### Ogg data
@@ -898,6 +996,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.md#method-capi_4ad2585d388c7fbc).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
+
 - [`audio\cs_load_ogg_rw`](../../docs/core_catalog/bindings/audio.lm2#L1268)
 
   Provides the ability to use cs_load_ogg with an SDL_RWops object.
@@ -914,6 +1014,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.md#method-capi_9b6f2eef056c4204).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
+
 - [`audio\cs_read_mem_ogg`](../../docs/core_catalog/bindings/audio.lm2#L1146)
 
   If stb_vorbis was included *before* cute_sound go ahead and create some functions for dealing with OGG files.
@@ -929,6 +1031,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   Source: [cute_sound.h:1795](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L1795) · [cute_sound.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sound.h#L248)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.md#method-capi_8168050afbc0dc42).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
 
 <a id="family-audio-flac"></a>
 ### FLAC data
@@ -958,6 +1062,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_flac.md#method-capi_fd74c21c47a41fe2).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_close](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L903)
+
 - [`audio\drflac_free`](../../docs/core_catalog/bindings/audio.lm2#L2021)
 
   Frees memory that was allocated internally by dr_flac.
@@ -973,6 +1079,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   Source: [dr_flac.h:1201](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1201) · [dr_flac.h:1206](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1206)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_flac.md#method-capi_b8ac4e94f7c1f22e).
+
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_free](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1206)
 
 - [`audio\drflac_init_cuesheet_track_iterator`](../../docs/core_catalog/bindings/audio.lm2#L2036)
 
@@ -990,6 +1098,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_flac.md#method-capi_9a30ab5a82f773fb).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_init_cuesheet_track_iterator](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1259)
+
 - [`audio\drflac_init_vorbis_comment_iterator`](../../docs/core_catalog/bindings/audio.lm2#L2123)
 
   Initializes a vorbis comment iterator. This can be used for iterating over the vorbis comments in a VORBIS_COMMENT metadata block.
@@ -1005,6 +1115,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   Source: [dr_flac.h:1216](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1216) · [dr_flac.h:1220](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1220)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_flac.md#method-capi_af1c823c0d985232).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_init_vorbis_comment_iterator](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1220)
 
 - [`audio\drflac_next_cuesheet_track`](../../docs/core_catalog/bindings/audio.lm2#L2050)
 
@@ -1022,6 +1134,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_flac.md#method-capi_a992fafae4402adf).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_next_cuesheet_track](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1262)
+
 - [`audio\drflac_next_vorbis_comment`](../../docs/core_catalog/bindings/audio.lm2#L2137)
 
   Goes to the next vorbis comment in the given iterator. If null is returned it means there are no more comments. The returned string is NOT null terminated.
@@ -1037,6 +1151,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   Source: [dr_flac.h:1222](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1222) · [dr_flac.h:1226](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1226)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_flac.md#method-capi_f8b08c531ffee621).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_next_vorbis_comment](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1226)
 
 - [`audio\drflac_open`](../../docs/core_catalog/bindings/audio.lm2#L1935)
 
@@ -1054,6 +1170,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_flac.md#method-capi_e55c01161d8af916).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_open](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L761)
+
 - [`audio\drflac_open_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2009)
 
   Same as drflac_open_and_read_pcm_frames_s32(), except returns 32-bit floating-point samples.
@@ -1069,6 +1187,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   Source: [dr_flac.h:1178](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1178) · [dr_flac.h:1179](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1179)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_flac.md#method-capi_89b4dc8f781f88b4).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_open_and_read_pcm_frames_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1179)
 
 - [`audio\drflac_open_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L1960)
 
@@ -1086,6 +1206,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_flac.md#method-capi_1100b14cd28755b1).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_open_and_read_pcm_frames_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1176)
+
 - [`audio\drflac_open_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L1985)
 
   Opens a FLAC stream from the given callbacks and fully decodes it in a single operation. The return value is a pointer to the sample data as interleaved signed 32-bit PCM. The returned data must be freed with drflac_free().
@@ -1101,6 +1223,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   Source: [dr_flac.h:1161](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1161) · [dr_flac.h:1173](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1173)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_flac.md#method-capi_d0eded0a34f584ee).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_open_and_read_pcm_frames_s32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1173)
 
 - [`audio\drflac_open_file`](../../docs/core_catalog/bindings/audio.lm2#L1664)
 
@@ -1118,6 +1242,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_flac.md#method-capi_541b7bb70ab5f213).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_open_file](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1049)
+
 - [`audio\drflac_open_file_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L1719)
 
   Same as drflac_open_file_and_read_pcm_frames_s32(), except returns 32-bit floating-point samples.
@@ -1133,6 +1259,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   Source: [dr_flac.h:1188](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1188) · [dr_flac.h:1189](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1189)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_flac.md#method-capi_7aaf991770aa51a3).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_open_file_and_read_pcm_frames_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1189)
 
 - [`audio\drflac_open_file_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L1683)
 
@@ -1150,6 +1278,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_flac.md#method-capi_154eaa19d93be1fa).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_open_file_and_read_pcm_frames_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1186)
+
 - [`audio\drflac_open_file_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L1701)
 
   Same as drflac_open_and_read_pcm_frames_s32() except opens the decoder from a file.
@@ -1166,6 +1296,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_flac.md#method-capi_494f31faa603ddb6).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_open_file_and_read_pcm_frames_s32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1183)
+
 - [`audio\drflac_open_file_w`](../../docs/core_catalog/bindings/audio.lm2#L1845)
 
   **Call shape [`drflac_open_file_w`](../../docs/core_catalog/bindings/audio.lm2#L1845):**
@@ -1179,6 +1311,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   Source: [dr_flac.h:1050](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1050)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_flac.md#method-capi_346e0280b5c335c6).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_open_file_w](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1050)
 
 - [`audio\drflac_open_file_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L1649)
 
@@ -1196,6 +1330,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_flac.md#method-capi_c8ef8cb4e9b58217).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_open_file_with_metadata](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1085)
+
 - [`audio\drflac_open_file_with_metadata_w`](../../docs/core_catalog/bindings/audio.lm2#L1833)
 
   **Call shape [`drflac_open_file_with_metadata_w`](../../docs/core_catalog/bindings/audio.lm2#L1833):**
@@ -1209,6 +1345,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   Source: [dr_flac.h:1086](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1086)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_flac.md#method-capi_a1f14027539b1d43).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_open_file_with_metadata_w](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1086)
 
 - [`audio\drflac_open_memory`](../../docs/core_catalog/bindings/audio.lm2#L1756)
 
@@ -1226,6 +1364,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_flac.md#method-capi_69054cdaa7adc713).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_open_memory](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1120)
+
 - [`audio\drflac_open_memory_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L1817)
 
   Same as drflac_open_memory_and_read_pcm_frames_s32(), except returns 32-bit floating-point samples.
@@ -1241,6 +1381,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   Source: [dr_flac.h:1198](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1198) · [dr_flac.h:1199](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1199)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_flac.md#method-capi_0aaa806ba95cd1a4).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_open_memory_and_read_pcm_frames_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1199)
 
 - [`audio\drflac_open_memory_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L1777)
 
@@ -1258,6 +1400,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_flac.md#method-capi_379b9e7fbd87a999).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_open_memory_and_read_pcm_frames_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1196)
+
 - [`audio\drflac_open_memory_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L1797)
 
   Same as drflac_open_and_read_pcm_frames_s32() except opens the decoder from a block of memory.
@@ -1273,6 +1417,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   Source: [dr_flac.h:1192](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1192) · [dr_flac.h:1193](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1193)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_flac.md#method-capi_4675971f7bda25b4).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_open_memory_and_read_pcm_frames_s32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1193)
 
 - [`audio\drflac_open_memory_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L1740)
 
@@ -1290,6 +1436,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_flac.md#method-capi_5d7ff0d83c29226a).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_open_memory_with_metadata](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1155)
+
 - [`audio\drflac_open_relaxed`](../../docs/core_catalog/bindings/audio.lm2#L1868)
 
   Opens a FLAC stream with relaxed validation of the header block.
@@ -1305,6 +1453,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   Source: [dr_flac.h:763](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L763) · [dr_flac.h:805](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L805)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_flac.md#method-capi_c6d3b855e5f36436).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_open_relaxed](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L805)
 
 - [`audio\drflac_open_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L1891)
 
@@ -1322,6 +1472,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_flac.md#method-capi_9705b14678078375).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_open_with_metadata](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L865)
+
 - [`audio\drflac_open_with_metadata_relaxed`](../../docs/core_catalog/bindings/audio.lm2#L1915)
 
   The same as drflac_open_with_metadata(), except attempts to open the stream even when a header block is not present.
@@ -1337,6 +1489,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   Source: [dr_flac.h:867](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L867) · [dr_flac.h:875](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L875)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_flac.md#method-capi_5c14b0e462217f26).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_open_with_metadata_relaxed](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L875)
 
 - [`audio\drflac_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2108)
 
@@ -1354,6 +1508,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_flac.md#method-capi_3be7058dbe806c2e).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_read_pcm_frames_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L990)
+
 - [`audio\drflac_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L2078)
 
   Reads sample data from the given FLAC decoder, output as interleaved signed 16-bit PCM.
@@ -1369,6 +1525,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   Source: [dr_flac.h:934](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L934) · [dr_flac.h:961](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L961)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_flac.md#method-capi_155ab251e562252f).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_read_pcm_frames_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L961)
 
 - [`audio\drflac_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L2093)
 
@@ -1386,6 +1544,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_flac.md#method-capi_693467a90ba19824).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_read_pcm_frames_s32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L931)
+
 - [`audio\drflac_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L2063)
 
   Seeks to the PCM frame at the given index.
@@ -1402,6 +1562,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_flac.md#method-capi_f08afdc52770e901).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_seek_to_pcm_frame](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1009)
+
 - [`audio\drflac_version`](../../docs/core_catalog/bindings/audio.lm2#L2169)
 
   **Call shape [`drflac_version`](../../docs/core_catalog/bindings/audio.lm2#L2169):**
@@ -1416,6 +1578,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_flac.md#method-capi_6c7fa1baa53efea3).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_version](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L215)
+
 - [`audio\drflac_version_string`](../../docs/core_catalog/bindings/audio.lm2#L2146)
 
   **Call shape [`drflac_version_string`](../../docs/core_catalog/bindings/audio.lm2#L2146):**
@@ -1429,6 +1593,8 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   Source: [dr_flac.h:216](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L216)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_flac.md#method-capi_c0e6c38a3e9ff2aa).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_version_string](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L216)
 
 <a id="example-capi_f08afdc52770e901"></a>
 #### Call template: `audio\drflac_seek_to_pcm_frame`
@@ -1498,6 +1664,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_mp3.md#method-capi_ffb82c47e638cc0a).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_bind_seek_table](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L552)
+
 - [`audio\drmp3_calculate_seek_points`](../../docs/core_catalog/bindings/audio.lm2#L2716)
 
   Calculates the seekpoints based on PCM frames. This is slow.
@@ -1513,6 +1681,8 @@ Test execution status: `NOT_RUN`.
   Source: [dr_mp3.h:533](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L533) · [dr_mp3.h:542](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L542)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_mp3.md#method-capi_02b6cd57bf5d28c2).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_calculate_seek_points](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L542)
 
 - [`audio\drmp3_free`](../../docs/core_catalog/bindings/audio.lm2#L2518)
 
@@ -1530,6 +1700,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_mp3.md#method-capi_dca02f86a9ac18f9).
 
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_free](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L581)
+
 - [`audio\drmp3_get_mp3_and_pcm_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L2732)
 
   Calculates the total number of MP3 and PCM frames in the MP3 stream. Cannot be used for infinite streams such as internet radio. Runs in linear time. Returns 0 on error.
@@ -1545,6 +1717,8 @@ Test execution status: `NOT_RUN`.
   Source: [dr_mp3.h:525](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L525) · [dr_mp3.h:531](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L531)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_mp3.md#method-capi_5b23779478a1ccfb).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_get_mp3_and_pcm_frame_count](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L531)
 
 - [`audio\drmp3_get_mp3_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L2785)
 
@@ -1562,6 +1736,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_mp3.md#method-capi_3af2fcdadc405762).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_get_mp3_frame_count](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L523)
+
 - [`audio\drmp3_get_pcm_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L2793)
 
   Calculates the total number of PCM frames in the MP3 stream. Cannot be used for infinite streams such as internet radio. Should be considered a hint. Unreliable for malformed streams. Runs in linear time. Returns 0 on error.
@@ -1577,6 +1753,8 @@ Test execution status: `NOT_RUN`.
   Source: [dr_mp3.h:513](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L513) · [dr_mp3.h:517](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L517)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_mp3.md#method-capi_d184673810071299).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_get_pcm_frame_count](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L517)
 
 - [`audio\drmp3_init`](../../docs/core_catalog/bindings/audio.lm2#L2643)
 
@@ -1594,6 +1772,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_mp3.md#method-capi_e085bfdfad662f72).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_init](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L459)
+
 - [`audio\drmp3_init_file`](../../docs/core_catalog/bindings/audio.lm2#L2551)
 
   **Call shape [`drmp3_init_file`](../../docs/core_catalog/bindings/audio.lm2#L2551):**
@@ -1608,6 +1788,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_mp3.md#method-capi_4e5b4cd0e49f2b71).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_init_file](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L483)
+
 - [`audio\drmp3_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L2620)
 
   **Call shape [`drmp3_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L2620):**
@@ -1621,6 +1803,8 @@ Test execution status: `NOT_RUN`.
   Source: [dr_mp3.h:484](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L484)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_mp3.md#method-capi_e2badf4fd026a58a).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_init_file_w](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L484)
 
 - [`audio\drmp3_init_file_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L2537)
 
@@ -1638,6 +1822,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_mp3.md#method-capi_3c59bd94c51fe71e).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_init_file_with_metadata](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L480)
+
 - [`audio\drmp3_init_file_with_metadata_w`](../../docs/core_catalog/bindings/audio.lm2#L2606)
 
   **Call shape [`drmp3_init_file_with_metadata_w`](../../docs/core_catalog/bindings/audio.lm2#L2606):**
@@ -1652,6 +1838,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_mp3.md#method-capi_f2e026c539af0c54).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_init_file_with_metadata_w](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L481)
+
 - [`audio\drmp3_init_memory`](../../docs/core_catalog/bindings/audio.lm2#L2588)
 
   **Call shape [`drmp3_init_memory`](../../docs/core_catalog/bindings/audio.lm2#L2588):**
@@ -1665,6 +1853,8 @@ Test execution status: `NOT_RUN`.
   Source: [dr_mp3.h:470](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L470)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_mp3.md#method-capi_71510c3f6821670c).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_init_memory](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L470)
 
 - [`audio\drmp3_init_memory_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L2572)
 
@@ -1682,6 +1872,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_mp3.md#method-capi_dbbf5f7627f74072).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_init_memory_with_metadata](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L469)
+
 - [`audio\drmp3_malloc`](../../docs/core_catalog/bindings/audio.lm2#L2764)
 
   Allocates a block of memory on the heap.
@@ -1697,6 +1889,8 @@ Test execution status: `NOT_RUN`.
   Source: [dr_mp3.h:573](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L573) · [dr_mp3.h:576](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L576)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_mp3.md#method-capi_72b8288581f542a9).
+
+  **Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_malloc](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L576)
 
 - [`audio\drmp3_open_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2506)
 
@@ -1714,6 +1908,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_mp3.md#method-capi_a73287fd983ed9d4).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_open_and_read_pcm_frames_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L562)
+
 - [`audio\drmp3_open_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L2484)
 
   **Call shape [`drmp3_open_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L2484):**
@@ -1727,6 +1923,8 @@ Test execution status: `NOT_RUN`.
   Source: [dr_mp3.h:563](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L563)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_mp3.md#method-capi_467d2b60e547912c).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_open_and_read_pcm_frames_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L563)
 
 - [`audio\drmp3_open_file_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2413)
 
@@ -1742,6 +1940,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_mp3.md#method-capi_3b890ca4e6169b3e).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_open_file_and_read_pcm_frames_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L569)
+
 - [`audio\drmp3_open_file_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L2398)
 
   **Call shape [`drmp3_open_file_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L2398):**
@@ -1755,6 +1955,8 @@ Test execution status: `NOT_RUN`.
   Source: [dr_mp3.h:570](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L570)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_mp3.md#method-capi_fb5ea65dcbaa74b6).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_open_file_and_read_pcm_frames_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L570)
 
 - [`audio\drmp3_open_memory_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2462)
 
@@ -1770,6 +1972,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_mp3.md#method-capi_96123dd58c6e46f8).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_open_memory_and_read_pcm_frames_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L565)
+
 - [`audio\drmp3_open_memory_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L2445)
 
   **Call shape [`drmp3_open_memory_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L2445):**
@@ -1783,6 +1987,8 @@ Test execution status: `NOT_RUN`.
   Source: [dr_mp3.h:566](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L566)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_mp3.md#method-capi_6f5de296d84f8864).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_open_memory_and_read_pcm_frames_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L566)
 
 - [`audio\drmp3_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2701)
 
@@ -1800,6 +2006,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_mp3.md#method-capi_fceecda4040169b4).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_read_pcm_frames_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L497)
+
 - [`audio\drmp3_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L2686)
 
   Reads PCM frames as interleaved signed 16-bit integer PCM.
@@ -1815,6 +2023,8 @@ Test execution status: `NOT_RUN`.
   Source: [dr_mp3.h:499](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L499) · [dr_mp3.h:504](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L504)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_mp3.md#method-capi_3ebdcf0c906fed1a).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_read_pcm_frames_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L504)
 
 - [`audio\drmp3_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L2671)
 
@@ -1832,6 +2042,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_mp3.md#method-capi_1b35f3dee35d54f1).
 
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_seek_to_pcm_frame](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L511)
+
 - [`audio\drmp3_uninit`](../../docs/core_catalog/bindings/audio.lm2#L2802)
 
   Uninitializes an MP3 decoder.
@@ -1847,6 +2059,8 @@ Test execution status: `NOT_RUN`.
   Source: [dr_mp3.h:487](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L487) · [dr_mp3.h:490](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L490)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_mp3.md#method-capi_a101fa4df106c49e).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_uninit](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L490)
 
 - [`audio\drmp3_version`](../../docs/core_catalog/bindings/audio.lm2#L2816)
 
@@ -1864,6 +2078,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_mp3.md#method-capi_9d5683221e476793).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_version](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L241)
+
 - [`audio\drmp3_version_string`](../../docs/core_catalog/bindings/audio.lm2#L2773)
 
   **Call shape [`drmp3_version_string`](../../docs/core_catalog/bindings/audio.lm2#L2773):**
@@ -1877,6 +2093,8 @@ Test execution status: `NOT_RUN`.
   Source: [dr_mp3.h:242](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L242)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_mp3.md#method-capi_03e76879a2152b91).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3_version_string](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L242)
 
 - [`audio\drmp3dec_decode_frame`](../../docs/core_catalog/bindings/audio.lm2#L2751)
 
@@ -1894,6 +2112,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_mp3.md#method-capi_decf731eafcbadf0).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3dec_decode_frame](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L309)
+
 - [`audio\drmp3dec_f32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L2427)
 
   Helper for converting between f32 and s16.
@@ -1910,6 +2130,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_mp3.md#method-capi_bca8f284b0f812cd).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3dec_f32_to_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L312)
+
 - [`audio\drmp3dec_init`](../../docs/core_catalog/bindings/audio.lm2#L2826)
 
   Initializes a low level decoder.
@@ -1925,6 +2147,8 @@ Test execution status: `NOT_RUN`.
   Source: [dr_mp3.h:305](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L305) · [dr_mp3.h:306](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L306)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_mp3.md#method-capi_bd4b77ae672c761d).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: dr_mp3: drmp3dec_init](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L306)
 
 - [`audio\mp3dec_decode_frame`](../../docs/core_catalog/bindings/audio.lm2#L56671)
 
@@ -1944,6 +2168,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_minimp3.md#method-capi_78e4e0e0ed659329).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_decode_frame](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3.h#L36)
+
 - [`audio\mp3dec_detect`](../../docs/core_catalog/bindings/audio.lm2#L56418)
 
   stdio versions of file detect, load, iterate and stream
@@ -1959,6 +2185,8 @@ Test execution status: `NOT_RUN`.
   Source: [minimp3_ex.h:128](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L128) · [minimp3_ex.h:129](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L129)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_minimp3.md#method-capi_b313b25441d4e1f5).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_detect](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L129)
 
 - [`audio\mp3dec_detect_buf`](../../docs/core_catalog/bindings/audio.lm2#L56468)
 
@@ -1976,6 +2204,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_minimp3.md#method-capi_7e39e65659d399ff).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_detect_buf](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L112)
+
 - [`audio\mp3dec_detect_cb`](../../docs/core_catalog/bindings/audio.lm2#L56614)
 
   **Call shape [`mp3dec_detect_cb`](../../docs/core_catalog/bindings/audio.lm2#L56614):**
@@ -1989,6 +2219,8 @@ Test execution status: `NOT_RUN`.
   Source: [minimp3_ex.h:113](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L113)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_minimp3.md#method-capi_b5821f136a1da6ac).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_detect_cb](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L113)
 
 - [`audio\mp3dec_detect_w`](../../docs/core_catalog/bindings/audio.lm2#L56428)
 
@@ -2004,6 +2236,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_minimp3.md#method-capi_4dc354e12a705be6).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_detect_w](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L134)
+
 - [`audio\mp3dec_ex_close`](../../docs/core_catalog/bindings/audio.lm2#L56801)
 
   **Call shape [`mp3dec_ex_close`](../../docs/core_catalog/bindings/audio.lm2#L56801):**
@@ -2018,6 +2252,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_minimp3.md#method-capi_e09c6536df236407).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_ex_close](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L123)
+
 - [`audio\mp3dec_ex_open`](../../docs/core_catalog/bindings/audio.lm2#L56513)
 
   **Call shape [`mp3dec_ex_open`](../../docs/core_catalog/bindings/audio.lm2#L56513):**
@@ -2031,6 +2267,8 @@ Test execution status: `NOT_RUN`.
   Source: [minimp3_ex.h:132](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L132)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_minimp3.md#method-capi_52d2135103a491db).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_ex_open](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L132)
 
 - [`audio\mp3dec_ex_open_buf`](../../docs/core_catalog/bindings/audio.lm2#L56530)
 
@@ -2048,6 +2286,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_minimp3.md#method-capi_bbb82ed76de042e8).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_ex_open_buf](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L121)
+
 - [`audio\mp3dec_ex_open_cb`](../../docs/core_catalog/bindings/audio.lm2#L56572)
 
   **Call shape [`mp3dec_ex_open_cb`](../../docs/core_catalog/bindings/audio.lm2#L56572):**
@@ -2061,6 +2301,8 @@ Test execution status: `NOT_RUN`.
   Source: [minimp3_ex.h:122](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L122)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_minimp3.md#method-capi_56c1d346c362e5a7).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_ex_open_cb](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L122)
 
 - [`audio\mp3dec_ex_open_w`](../../docs/core_catalog/bindings/audio.lm2#L56544)
 
@@ -2076,6 +2318,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_minimp3.md#method-capi_9bc6cfce8e6365db).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_ex_open_w](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L137)
+
 - [`audio\mp3dec_ex_read`](../../docs/core_catalog/bindings/audio.lm2#L56558)
 
   **Call shape [`mp3dec_ex_read`](../../docs/core_catalog/bindings/audio.lm2#L56558):**
@@ -2089,6 +2333,8 @@ Test execution status: `NOT_RUN`.
   Source: [minimp3_ex.h:126](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L126)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_minimp3.md#method-capi_d90207d202d0351e).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_ex_read](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L126)
 
 - [`audio\mp3dec_ex_read_frame`](../../docs/core_catalog/bindings/audio.lm2#L56588)
 
@@ -2104,6 +2350,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_minimp3.md#method-capi_b27b07194f0c01b3).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_ex_read_frame](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L125)
+
 - [`audio\mp3dec_ex_seek`](../../docs/core_catalog/bindings/audio.lm2#L56600)
 
   **Call shape [`mp3dec_ex_seek`](../../docs/core_catalog/bindings/audio.lm2#L56600):**
@@ -2117,6 +2365,8 @@ Test execution status: `NOT_RUN`.
   Source: [minimp3_ex.h:124](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L124)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_minimp3.md#method-capi_006e1e36ac88decf).
+
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_ex_seek](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L124)
 
 - [`audio\mp3dec_f32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L56455)
 
@@ -2132,6 +2382,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_minimp3.md#method-capi_688dd86b048a6b71).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_f32_to_s16](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3.h#L34)
+
 - [`audio\mp3dec_init`](../../docs/core_catalog/bindings/audio.lm2#L56810)
 
   **Call shape [`mp3dec_init`](../../docs/core_catalog/bindings/audio.lm2#L56810):**
@@ -2146,6 +2398,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_minimp3.md#method-capi_826d8c880af3e96c).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_init](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3.h#L29)
+
 - [`audio\mp3dec_iterate`](../../docs/core_catalog/bindings/audio.lm2#L56442)
 
   **Call shape [`mp3dec_iterate`](../../docs/core_catalog/bindings/audio.lm2#L56442):**
@@ -2159,6 +2413,8 @@ Test execution status: `NOT_RUN`.
   Source: [minimp3_ex.h:131](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L131)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_minimp3.md#method-capi_48960870eab676e3).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_iterate](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L131)
 
 - [`audio\mp3dec_iterate_buf`](../../docs/core_catalog/bindings/audio.lm2#L56485)
 
@@ -2176,6 +2432,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_minimp3.md#method-capi_5c23372f0261e08c).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_iterate_buf](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L118)
+
 - [`audio\mp3dec_iterate_cb`](../../docs/core_catalog/bindings/audio.lm2#L56632)
 
   **Call shape [`mp3dec_iterate_cb`](../../docs/core_catalog/bindings/audio.lm2#L56632):**
@@ -2189,6 +2447,8 @@ Test execution status: `NOT_RUN`.
   Source: [minimp3_ex.h:119](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L119)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_minimp3.md#method-capi_e2a7abe504114a0c).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_iterate_cb](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L119)
 
 - [`audio\mp3dec_iterate_w`](../../docs/core_catalog/bindings/audio.lm2#L56499)
 
@@ -2204,6 +2464,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_minimp3.md#method-capi_49daa7512a1cc6a1).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_iterate_w](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L136)
+
 - [`audio\mp3dec_load`](../../docs/core_catalog/bindings/audio.lm2#L56650)
 
   **Call shape [`mp3dec_load`](../../docs/core_catalog/bindings/audio.lm2#L56650):**
@@ -2217,6 +2479,8 @@ Test execution status: `NOT_RUN`.
   Source: [minimp3_ex.h:130](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L130)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_minimp3.md#method-capi_412788c6a4131acd).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_load](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L130)
 
 - [`audio\mp3dec_load_buf`](../../docs/core_catalog/bindings/audio.lm2#L56692)
 
@@ -2234,6 +2498,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_minimp3.md#method-capi_d1c3fc89c8031670).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_load_buf](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L115)
+
 - [`audio\mp3dec_load_cb`](../../docs/core_catalog/bindings/audio.lm2#L56732)
 
   **Call shape [`mp3dec_load_cb`](../../docs/core_catalog/bindings/audio.lm2#L56732):**
@@ -2248,6 +2514,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_minimp3.md#method-capi_b387f78a758f511f).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_load_cb](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L116)
+
 - [`audio\mp3dec_load_w`](../../docs/core_catalog/bindings/audio.lm2#L56710)
 
   **Call shape [`mp3dec_load_w`](../../docs/core_catalog/bindings/audio.lm2#L56710):**
@@ -2261,6 +2529,8 @@ Test execution status: `NOT_RUN`.
   Source: [minimp3_ex.h:135](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L135)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_minimp3.md#method-capi_09ef368158620a73).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [Repository: minimp3: mp3dec_load_w](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L135)
 
 <a id="example-capi_decf731eafcbadf0"></a>
 #### Call template: `audio\drmp3dec_decode_frame`
@@ -2353,9 +2623,11 @@ Test execution status: `NOT_RUN`.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [miniaudio.h:5950](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5950)
+  Source: [miniaudio.h:5950](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5950) · [miniaudio.h:60629](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L60629)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_521a9bfbad8a2922).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
 - [`audio\ma_audio_buffer_ref_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47077)
 
@@ -2367,9 +2639,11 @@ Test execution status: `NOT_RUN`.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [miniaudio.h:5914](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5914)
+  Source: [miniaudio.h:5914](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5914) · [miniaudio.h:60294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L60294)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_79fc9e7e632c09e1).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
 <a id="family-audio-source"></a>
 ### Data-source interface
@@ -2391,9 +2665,11 @@ Test execution status: `NOT_RUN`.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [miniaudio.h:5876](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5876) · [miniaudio.h:5876](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5876)
+  Source: [miniaudio.h:5876](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5876) · [miniaudio.h:59536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L59536)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_a52772972a3599e4).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
 <a id="family-audio-resource"></a>
 ### Resource management
@@ -2414,9 +2690,11 @@ Test execution status: `NOT_RUN`.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [miniaudio.h:10579](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10579) · [miniaudio.h:10461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10461)
+  Source: [miniaudio.h:10579](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10579) · [miniaudio.h:71635](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L71635)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_790295cf67e1abf5).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
 - [`audio\ma_resource_manager_data_source_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L50614)
 
@@ -2428,9 +2706,11 @@ Test execution status: `NOT_RUN`.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [miniaudio.h:10610](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10610) · [miniaudio.h:10510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10510)
+  Source: [miniaudio.h:10610](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10610) · [miniaudio.h:72868](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L72868)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_b68ccfc5a649d700).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
 - [`audio\ma_resource_manager_data_stream_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L50715)
 
@@ -2442,9 +2722,11 @@ Test execution status: `NOT_RUN`.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [miniaudio.h:10594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10594) · [miniaudio.h:10482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10482)
+  Source: [miniaudio.h:10594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10594) · [miniaudio.h:72478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L72478)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_95f0b9656a4f556e).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
 - [`audio\ma_resource_manager_register_decoded_data`](../../docs/core_catalog/bindings/audio.lm2#L50223)
 
@@ -2458,9 +2740,11 @@ Test execution status: `NOT_RUN`.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [miniaudio.h:10564](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10564) · [miniaudio.h:10564](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10564)
+  Source: [miniaudio.h:10564](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10564) · [miniaudio.h:71974](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L71974)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_ead7284cebdfbfae).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
 - [`audio\ma_resource_manager_register_decoded_data_w`](../../docs/core_catalog/bindings/audio.lm2#L50373)
 
@@ -2472,8 +2756,10 @@ Test execution status: `NOT_RUN`.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [miniaudio.h:10565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10565) · [miniaudio.h:10543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10543)
+  Source: [miniaudio.h:10565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10565) · [miniaudio.h:71979](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L71979)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_50c0cff205c65dc1).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
 [All operator groups](../operators.en.md) · [Audio](audio.en.md)

@@ -41,6 +41,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_d5e2cb9251bf7022).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decContextGetStatus`](../../docs/core_catalog/bindings/number.lm2#L6366)
 
   **Call shape [`decContextGetStatus`](../../docs/core_catalog/bindings/number.lm2#L6366):**
@@ -54,6 +56,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [decContext.h:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L240) · [decContext.c:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L144)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_674e4e21cf941e37).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
 - [`number\decimal\decContextSetRounding`](../../docs/core_catalog/bindings/number.lm2#L4283)
 
@@ -69,6 +73,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_6fe45db96b355dd1).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decContextSetStatus`](../../docs/core_catalog/bindings/number.lm2#L4314)
 
   **Call shape [`decContextSetStatus`](../../docs/core_catalog/bindings/number.lm2#L4314):**
@@ -82,6 +88,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [decContext.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L244)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_91c6a5d7ad010199).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
 - [`number\decimal\decContextSetStatusFromString`](../../docs/core_catalog/bindings/number.lm2#L4265)
 
@@ -97,6 +105,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_a5387950c4e0e44a).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decContextSetStatusFromStringQuiet`](../../docs/core_catalog/bindings/number.lm2#L4271)
 
   **Call shape [`decContextSetStatusFromStringQuiet`](../../docs/core_catalog/bindings/number.lm2#L4271):**
@@ -110,6 +120,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [decContext.h:246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L246) · [decContext.c:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L270)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_d2bb62770d6c37c6).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
 - [`number\decimal\decContextSetStatusQuiet`](../../docs/core_catalog/bindings/number.lm2#L4320)
 
@@ -125,6 +137,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_1a94f002b7163f6e).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decContextStatusToString`](../../docs/core_catalog/bindings/number.lm2#L6037)
 
   **Call shape [`decContextStatusToString`](../../docs/core_catalog/bindings/number.lm2#L6037):**
@@ -139,6 +153,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_c71bc50fc8d7dca2).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decContextTestEndian`](../../docs/core_catalog/bindings/number.lm2#L6434)
 
   **Call shape [`decContextTestEndian`](../../docs/core_catalog/bindings/number.lm2#L6434):**
@@ -152,6 +168,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [decContext.h:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L249)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_ccd6f7c45cce979e).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
 <a id="family-decimal64"></a>
 ### decimal64 format
@@ -175,6 +193,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_58a8fdece990688d).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decDoubleFromBCD`](../../docs/core_catalog/bindings/number.lm2#L4441)
 
   Utilities and conversions, extractors, etc.)
@@ -191,6 +211,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_524743201b16b06f).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decDoubleFromInt32`](../../docs/core_catalog/bindings/number.lm2#L4393)
 
   **Call shape [`decDoubleFromInt32`](../../docs/core_catalog/bindings/number.lm2#L4393):**
@@ -204,6 +226,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [decDouble.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L60)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_36cf41fa25818e0f).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
 - [`number\decimal\decDoubleFromPacked`](../../docs/core_catalog/bindings/number.lm2#L4411)
 
@@ -219,6 +243,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_af51c4a249ca3684).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decDoubleFromPackedChecked`](../../docs/core_catalog/bindings/number.lm2#L4421)
 
   **Call shape [`decDoubleFromPackedChecked`](../../docs/core_catalog/bindings/number.lm2#L4421):**
@@ -232,6 +258,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [decDouble.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L62) · [decCommon.c:693](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L693)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_26f5079771c4c267).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
 - [`number\decimal\decDoubleFromString`](../../docs/core_catalog/bindings/number.lm2#L4366)
 
@@ -247,6 +275,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_d435912bf867284d).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decDoubleFromUInt32`](../../docs/core_catalog/bindings/number.lm2#L4822)
 
   **Call shape [`decDoubleFromUInt32`](../../docs/core_catalog/bindings/number.lm2#L4822):**
@@ -260,6 +290,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [decDouble.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L64)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_5119b9490698e524).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
 - [`number\decimal\decDoubleFromWider`](../../docs/core_catalog/bindings/number.lm2#L4796)
 
@@ -275,6 +307,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_3616e30f80687432).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decDoubleGetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L3896)
 
   **Call shape [`decDoubleGetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L3896):**
@@ -288,6 +322,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [decDouble.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L66) · [decCommon.c:1047](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1047)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_8cc4a09f027a89d9).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
 - [`number\decimal\decDoubleGetExponent`](../../docs/core_catalog/bindings/number.lm2#L6077)
 
@@ -303,6 +339,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_4e3e66e0357ed90f).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decDoubleSetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L4381)
 
   **Call shape [`decDoubleSetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L4381):**
@@ -316,6 +354,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [decDouble.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L68) · [decCommon.c:1086](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1086)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_021b94c1761dfde4).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
 - [`number\decimal\decDoubleSetExponent`](../../docs/core_catalog/bindings/number.lm2#L4810)
 
@@ -331,6 +371,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_e40b02f1737c3cf6).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decDoubleShow`](../../docs/core_catalog/bindings/number.lm2#L3786)
 
   **Call shape [`decDoubleShow`](../../docs/core_catalog/bindings/number.lm2#L3786):**
@@ -344,6 +386,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [decDouble.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L70) · [decCommon.c:1151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1151)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_109c66eb999af4c4).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
 - [`number\decimal\decDoubleToBCD`](../../docs/core_catalog/bindings/number.lm2#L3873)
 
@@ -359,6 +403,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_290e0a6c1e585755).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decDoubleToEngString`](../../docs/core_catalog/bindings/number.lm2#L3798)
 
   **Call shape [`decDoubleToEngString`](../../docs/core_catalog/bindings/number.lm2#L3798):**
@@ -372,6 +418,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [decDouble.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L72) · [decCommon.c:1212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1212)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_6a82adc9ec62aa01).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
 - [`number\decimal\decDoubleToInt32`](../../docs/core_catalog/bindings/number.lm2#L3818)
 
@@ -387,6 +435,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_2fb30dd9fa691868).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decDoubleToInt32Exact`](../../docs/core_catalog/bindings/number.lm2#L3825)
 
   **Call shape [`decDoubleToInt32Exact`](../../docs/core_catalog/bindings/number.lm2#L3825):**
@@ -400,6 +450,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [decDouble.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L74)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_cde5c427736c1c1b).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
 - [`number\decimal\decDoubleToIntegralExact`](../../docs/core_catalog/bindings/number.lm2#L4766)
 
@@ -415,6 +467,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_cfc16077f99843a7).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decDoubleToIntegralValue`](../../docs/core_catalog/bindings/number.lm2#L4782)
 
   **Call shape [`decDoubleToIntegralValue`](../../docs/core_catalog/bindings/number.lm2#L4782):**
@@ -428,6 +482,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [decDouble.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L110)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_233eabadce4a6f8e).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
 - [`number\decimal\decDoubleToPacked`](../../docs/core_catalog/bindings/number.lm2#L3883)
 
@@ -443,6 +499,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_61af29be22baee9a).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decDoubleToString`](../../docs/core_catalog/bindings/number.lm2#L3804)
 
   **Call shape [`decDoubleToString`](../../docs/core_catalog/bindings/number.lm2#L3804):**
@@ -456,6 +514,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [decDouble.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L76) · [decCommon.c:1491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1491)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_4e935c1108fb259f).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
 - [`number\decimal\decDoubleToUInt32`](../../docs/core_catalog/bindings/number.lm2#L3838)
 
@@ -471,6 +531,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_b4240de2602d6544).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decDoubleToUInt32Exact`](../../docs/core_catalog/bindings/number.lm2#L3845)
 
   **Call shape [`decDoubleToUInt32Exact`](../../docs/core_catalog/bindings/number.lm2#L3845):**
@@ -485,6 +547,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_c92702c116dc820c).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decDoubleToWider`](../../docs/core_catalog/bindings/number.lm2#L3857)
 
   **Call shape [`decDoubleToWider`](../../docs/core_catalog/bindings/number.lm2#L3857):**
@@ -498,6 +562,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [decDouble.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L79) · [decCommon.c:1703](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1703)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_91b2d0614845c9f9).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
 - [`number\decimal\decimal64FromNumber`](../../docs/core_catalog/bindings/number.lm2#L5974)
 
@@ -515,6 +581,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_4aafd1953b532f3b).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decimal64FromString`](../../docs/core_catalog/bindings/number.lm2#L5959)
 
   String conversions
@@ -531,6 +599,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_9dbe4699655c028c).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decimal64ToEngString`](../../docs/core_catalog/bindings/number.lm2#L4235)
 
   **Call shape [`decimal64ToEngString`](../../docs/core_catalog/bindings/number.lm2#L4235):**
@@ -541,9 +611,11 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decimal64.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.h#L72)
+  Source: [decimal64.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.h#L72) · [decimal64.c:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.c#L285)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_bcceacd8f4e689f9).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
 - [`number\decimal\decimal64ToNumber`](../../docs/core_catalog/bindings/number.lm2#L4253)
 
@@ -559,6 +631,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_2a15a16da9f5038a).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decimal64ToString`](../../docs/core_catalog/bindings/number.lm2#L4241)
 
   **Call shape [`decimal64ToString`](../../docs/core_catalog/bindings/number.lm2#L4241):**
@@ -569,9 +643,11 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decimal64.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.h#L71)
+  Source: [decimal64.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.h#L71) · [decimal64.c:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.c#L292)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_f18520962ce3fbbc).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
 <a id="family-precision"></a>
 ### Configurable precision
@@ -599,6 +675,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_2bd038f274daf88e).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decNumberFromInt32`](../../docs/core_catalog/bindings/number.lm2#L4865)
 
   Conversions
@@ -615,6 +693,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_a11de71ff6110661).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decNumberFromString`](../../docs/core_catalog/bindings/number.lm2#L4838)
 
   **Call shape [`decNumberFromString`](../../docs/core_catalog/bindings/number.lm2#L4838):**
@@ -628,6 +708,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [decNumber.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L101) · [decNumber.c:462](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L462)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_cd925b4b9fb536c1).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
 - [`number\decimal\decNumberFromUInt32`](../../docs/core_catalog/bindings/number.lm2#L5297)
 
@@ -643,6 +725,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_085f6cd256db992e).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decNumberGetBCD`](../../docs/core_catalog/bindings/number.lm2#L3974)
 
   **Call shape [`decNumberGetBCD`](../../docs/core_catalog/bindings/number.lm2#L3974):**
@@ -656,6 +740,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [decNumber.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L106)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_59ebd4d203e4d590).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
 - [`number\decimal\decNumberSetBCD`](../../docs/core_catalog/bindings/number.lm2#L4852)
 
@@ -671,6 +757,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_7618bd67b05fd75a).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decNumberToEngString`](../../docs/core_catalog/bindings/number.lm2#L3908)
 
   **Call shape [`decNumberToEngString`](../../docs/core_catalog/bindings/number.lm2#L3908):**
@@ -681,9 +769,11 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decNumber.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L103)
+  Source: [decNumber.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L103) · [decNumber.c:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L453)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_808fa7a4ed45747b).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
 - [`number\decimal\decNumberToInt32`](../../docs/core_catalog/bindings/number.lm2#L3951)
 
@@ -699,6 +789,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_950d09c9247538d6).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decNumberToIntegralExact`](../../docs/core_catalog/bindings/number.lm2#L5278)
 
   **Call shape [`decNumberToIntegralExact`](../../docs/core_catalog/bindings/number.lm2#L5278):**
@@ -712,6 +804,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [decNumber.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L146) · [decNumber.c:3159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3159)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_7b2f0ce86c8ecfa2).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
 - [`number\decimal\decNumberToIntegralValue`](../../docs/core_catalog/bindings/number.lm2#L5285)
 
@@ -727,6 +821,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_7baff53195532044).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decNumberToString`](../../docs/core_catalog/bindings/number.lm2#L3914)
 
   **Call shape [`decNumberToString`](../../docs/core_catalog/bindings/number.lm2#L3914):**
@@ -737,9 +833,11 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decNumber.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L102)
+  Source: [decNumber.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L102) · [decNumber.c:448](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L448)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_e6d2118bf042bb2e).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
 - [`number\decimal\decNumberToUInt32`](../../docs/core_catalog/bindings/number.lm2#L3962)
 
@@ -754,6 +852,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [decNumber.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L104)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_b25980f4583e47c0).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
 - [`number\decimal\decPackedFromNumber`](../../docs/core_catalog/bindings/number.lm2#L6003)
 
@@ -771,6 +871,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_695c0b8d0368871a).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decPackedToNumber`](../../docs/core_catalog/bindings/number.lm2#L3763)
 
   **Call shape [`decPackedToNumber`](../../docs/core_catalog/bindings/number.lm2#L3763):**
@@ -784,6 +886,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [decPacked.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decPacked.h#L49)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_f60686a060749105).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
 - [`number\decimal\decShowNum`](../../docs/core_catalog/bindings/number.lm2#L3775)
 
@@ -801,6 +905,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_39c38906bbbe35dd).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\as_uint128_triple`](../../docs/core_catalog/bindings/number.lm2#L10683)
 
   **Call shape [`mpd_as_uint128_triple`](../../docs/core_catalog/bindings/number.lm2#L10683):**
@@ -811,9 +917,11 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mpdecimal.h.in:346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L346)
+  Source: [mpdecimal.h.in:346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L346) · [mpdecimal.h.in:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L300)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_a40066e5124980e8).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
 - [`number\decimal\digits_to_size`](../../docs/core_catalog/bindings/number.lm2#L10477)
 
@@ -831,6 +939,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_d2ebf9001f6855f8).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\export_u16`](../../docs/core_catalog/bindings/number.lm2#L10331)
 
   **Call shape [`mpd_export_u16`](../../docs/core_catalog/bindings/number.lm2#L10331):**
@@ -845,6 +955,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_13ce664c69c3655c).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\export_u32`](../../docs/core_catalog/bindings/number.lm2#L10371)
 
   **Call shape [`mpd_export_u32`](../../docs/core_catalog/bindings/number.lm2#L10371):**
@@ -858,6 +970,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [mpdecimal.h.in:554](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L554) · [mpdecimal.h.in:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L203)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_6a144a1d01f65d62).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
 - [`number\decimal\format`](../../docs/core_catalog/bindings/number.lm2#L6981)
 
@@ -875,6 +989,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_7b783662234827b7).
 
+  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\fprint`](../../docs/core_catalog/bindings/number.lm2#L6883)
 
   output to a file
@@ -891,6 +1007,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_d38f4f547251826e).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\from_uint128_triple`](../../docs/core_catalog/bindings/number.lm2#L10040)
 
   **Call shape [`mpd_from_uint128_triple`](../../docs/core_catalog/bindings/number.lm2#L10040):**
@@ -901,9 +1019,11 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mpdecimal.h.in:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L345)
+  Source: [mpdecimal.h.in:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L345) · [mpdecimal.h.in:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L300)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_1bbb20a34c40ade4).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
 - [`number\decimal\get_i32`](../../docs/core_catalog/bindings/number.lm2#L7099)
 
@@ -919,6 +1039,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_435e1aecebe478d0).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\get_i64`](../../docs/core_catalog/bindings/number.lm2#L7112)
 
   **Call shape [`mpd_get_i64`](../../docs/core_catalog/bindings/number.lm2#L7112):**
@@ -932,6 +1054,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [mpdecimal.h.in:578](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L578) · [mpsignal.c:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpsignal.c#L266)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_0afad6e2901594f6).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
 - [`number\decimal\get_ssize`](../../docs/core_catalog/bindings/number.lm2#L7126)
 
@@ -949,6 +1073,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_5242fb07e1bc2329).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\get_u32`](../../docs/core_catalog/bindings/number.lm2#L7161)
 
   **Call shape [`mpd_get_u32`](../../docs/core_catalog/bindings/number.lm2#L7161):**
@@ -962,6 +1088,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [mpdecimal.h.in:576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L576) · [mpsignal.c:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpsignal.c#L300)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_5b6b75c11601fb0b).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
 - [`number\decimal\get_u64`](../../docs/core_catalog/bindings/number.lm2#L7174)
 
@@ -977,6 +1105,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_712d27a88a56aeaa).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\get_uint`](../../docs/core_catalog/bindings/number.lm2#L7148)
 
   **Call shape [`mpd_get_uint`](../../docs/core_catalog/bindings/number.lm2#L7148):**
@@ -990,6 +1120,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [mpdecimal.h.in:573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L573) · [mpsignal.c:278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpsignal.c#L278)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_70c1fc322c4abf05).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
 - [`number\decimal\getclamp`](../../docs/core_catalog/bindings/number.lm2#L10609)
 
@@ -1005,6 +1137,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_13172771ffe6e2ab).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\getcr`](../../docs/core_catalog/bindings/number.lm2#L10615)
 
   **Call shape [`mpd_getcr`](../../docs/core_catalog/bindings/number.lm2#L10615):**
@@ -1018,6 +1152,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [mpdecimal.h.in:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L283) · [mpdecimal.h.in:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L203)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_145070c7718f46fe).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
 - [`number\decimal\getemax`](../../docs/core_catalog/bindings/number.lm2#L10645)
 
@@ -1033,6 +1169,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_6fedd5139b965241).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\getemin`](../../docs/core_catalog/bindings/number.lm2#L10651)
 
   **Call shape [`mpd_getemin`](../../docs/core_catalog/bindings/number.lm2#L10651):**
@@ -1046,6 +1184,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [mpdecimal.h.in:278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L278) · [mpdecimal.h.in:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L203)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_4a1f18758f1a2cb7).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
 - [`number\decimal\getprec`](../../docs/core_catalog/bindings/number.lm2#L10657)
 
@@ -1061,6 +1201,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_08b7c7e3c17d284b).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\getround`](../../docs/core_catalog/bindings/number.lm2#L10621)
 
   **Call shape [`mpd_getround`](../../docs/core_catalog/bindings/number.lm2#L10621):**
@@ -1074,6 +1216,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [mpdecimal.h.in:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L279) · [mpdecimal.h.in:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L203)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_7c729c39c08813ba).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
 - [`number\decimal\getstatus`](../../docs/core_catalog/bindings/number.lm2#L10667)
 
@@ -1089,6 +1233,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_ff82cbb5d5755068).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\gettraps`](../../docs/core_catalog/bindings/number.lm2#L10673)
 
   **Call shape [`mpd_gettraps`](../../docs/core_catalog/bindings/number.lm2#L10673):**
@@ -1102,6 +1248,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [mpdecimal.h.in:280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L280) · [mpdecimal.h.in:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L203)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_529227235a96e38d).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
 - [`number\decimal\import_u16`](../../docs/core_catalog/bindings/number.lm2#L7502)
 
@@ -1117,6 +1265,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_08e799d296751bd7).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\import_u32`](../../docs/core_catalog/bindings/number.lm2#L7546)
 
   **Call shape [`mpd_import_u32`](../../docs/core_catalog/bindings/number.lm2#L7546):**
@@ -1130,6 +1280,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [mpdecimal.h.in:552](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L552) · [mpdecimal.h.in:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L203)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_eccd2c01e9a87a8f).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
 - [`number\decimal\lsnprint_flags`](../../docs/core_catalog/bindings/number.lm2#L6932)
 
@@ -1147,6 +1299,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_e760e0d7a553359f).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\lsnprint_signals`](../../docs/core_catalog/bindings/number.lm2#L6948)
 
   print signals to buffer, in list form
@@ -1163,6 +1317,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_36313788b7d65c73).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\parse_fmt_str`](../../docs/core_catalog/bindings/number.lm2#L7405)
 
   **Call shape [`mpd_parse_fmt_str`](../../docs/core_catalog/bindings/number.lm2#L7405):**
@@ -1177,6 +1333,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_a808ad21e2c84351).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\print`](../../docs/core_catalog/bindings/number.lm2#L10905)
 
   **Call shape [`mpd_print`](../../docs/core_catalog/bindings/number.lm2#L10905):**
@@ -1187,9 +1345,11 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mpdecimal.h.in:387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L387)
+  Source: [mpdecimal.h.in:387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L387) · [mpdecimal.h.in:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L300)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_8aadd68b829eada2).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
 - [`number\decimal\qexport_u16`](../../docs/core_catalog/bindings/number.lm2#L10352)
 
@@ -1210,6 +1370,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_9647db99b3d1b28f).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\qexport_u32`](../../docs/core_catalog/bindings/number.lm2#L10392)
 
   Convert an integer mpd_t to a multiprecision integer with base<=UINT32_MAX. The least significant word of the result is (*rdata)[0].
@@ -1229,6 +1391,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_0805eaa8914e5267).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\qformat`](../../docs/core_catalog/bindings/number.lm2#L6965)
 
   **Call shape [`mpd_qformat`](../../docs/core_catalog/bindings/number.lm2#L6965):**
@@ -1242,6 +1406,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [mpdecimal.h.in:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L375) · [mpdecimal.h.in:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L203)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_9debdd19922f91b2).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
 - [`number\decimal\qformat_spec`](../../docs/core_catalog/bindings/number.lm2#L7055)
 
@@ -1259,6 +1425,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_decd3c79bbfa1a25).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\qget_i32`](../../docs/core_catalog/bindings/number.lm2#L7187)
 
   quietly get an int32_t from a decimal
@@ -1274,6 +1442,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [mpdecimal.c:1555](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L1555) · [mpdecimal.h.in:424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L424)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_9e35051f12bc7545).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
 - [`number\decimal\qget_i64`](../../docs/core_catalog/bindings/number.lm2#L7199)
 
@@ -1291,6 +1461,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_41254ebc3e87e90a).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\qget_ssize`](../../docs/core_catalog/bindings/number.lm2#L7211)
 
   quietly get a C integer type from an mpd_t
@@ -1306,6 +1478,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [mpdecimal.c:1410](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L1410) · [mpdecimal.h.in:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L419)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_17241ea38e45538a).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
 - [`number\decimal\qget_u32`](../../docs/core_catalog/bindings/number.lm2#L7242)
 
@@ -1323,6 +1497,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_dc79ed094fd93a9a).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\qget_u64`](../../docs/core_catalog/bindings/number.lm2#L7254)
 
   quietly get a uint64_t from a decimal
@@ -1338,6 +1514,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [mpdecimal.c:1522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L1522) · [mpdecimal.h.in:428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L428)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_e1fc065c9085093b).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
 - [`number\decimal\qget_uint`](../../docs/core_catalog/bindings/number.lm2#L7230)
 
@@ -1355,6 +1533,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_d90f35955c7ddbdf).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\qimport_u16`](../../docs/core_catalog/bindings/number.lm2#L7482)
 
   Converts a multiprecision integer with base <= UINT16_MAX+1 to an mpd_t. The least significant word of the source is srcdata[0].
@@ -1370,6 +1550,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [mpdecimal.c:8679](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L8679) · [mpdecimal.h.in:534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L534)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_28e1cc46235459ac).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
 - [`number\decimal\qimport_u32`](../../docs/core_catalog/bindings/number.lm2#L7526)
 
@@ -1387,6 +1569,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_2d674b5c4eb091cc).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\qround_to_int`](../../docs/core_catalog/bindings/number.lm2#L8732)
 
   **Call shape [`mpd_qround_to_int`](../../docs/core_catalog/bindings/number.lm2#L8732):**
@@ -1401,6 +1585,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_6ac06cb7ec3cc9c9).
 
+  **Further reading:** [DevDocs: Numeric conversions (related C reference)](https://devdocs.io/c/language/conversion) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\qround_to_intx`](../../docs/core_catalog/bindings/number.lm2#L8744)
 
   **Call shape [`mpd_qround_to_intx`](../../docs/core_catalog/bindings/number.lm2#L8744):**
@@ -1414,6 +1600,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [mpdecimal.h.in:468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L468) · [mpdecimal.c:7476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L7476)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_8956a9c8b7048a50).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
 - [`number\decimal\qset_i32`](../../docs/core_catalog/bindings/number.lm2#L7565)
 
@@ -1431,6 +1619,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_30a11435d6e09686).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\qset_i64`](../../docs/core_catalog/bindings/number.lm2#L7622)
 
   quietly set a decimal from an int64_t
@@ -1446,6 +1636,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [mpdecimal.c:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L1260) · [mpdecimal.h.in:407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L407)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_e90730f1fcd7cc7e).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
 - [`number\decimal\qset_i64_exact`](../../docs/core_catalog/bindings/number.lm2#L7674)
 
@@ -1463,6 +1655,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_c79286b082b0cf21).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\qset_ssize`](../../docs/core_catalog/bindings/number.lm2#L7707)
 
   quietly assign a C integer type to an mpd_t
@@ -1478,6 +1672,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [mpdecimal.c:1163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L1163) · [mpdecimal.h.in:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L401)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_a477bc711ace37b5).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
 - [`number\decimal\qset_string`](../../docs/core_catalog/bindings/number.lm2#L7425)
 
@@ -1495,6 +1691,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_b790c46b3c00b5e5).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\qset_string_exact`](../../docs/core_catalog/bindings/number.lm2#L7458)
 
   convert a character string to a decimal, use a maxcontext for conversion
@@ -1510,6 +1708,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [io.c:328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/io.c#L328) · [mpdecimal.h.in:391](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L391)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_9c6a984297435eba).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
 - [`number\decimal\qset_u32`](../../docs/core_catalog/bindings/number.lm2#L10119)
 
@@ -1527,6 +1727,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_ac12e26543937568).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\qset_u64`](../../docs/core_catalog/bindings/number.lm2#L10190)
 
   quietly set a decimal from a uint64_t
@@ -1542,6 +1744,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [mpdecimal.c:1293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L1293) · [mpdecimal.h.in:408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L408)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_beabe232dc00a5ce).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
 - [`number\decimal\qset_u64_exact`](../../docs/core_catalog/bindings/number.lm2#L10242)
 
@@ -1559,6 +1763,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_b38e775e5300a3e0).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\qset_uint`](../../docs/core_catalog/bindings/number.lm2#L7825)
 
   quietly set a decimal from an mpd_uint_t
@@ -1575,6 +1781,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_9e47ba39072b00e2).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\qsetclamp`](../../docs/core_catalog/bindings/number.lm2#L7292)
 
   **Call shape [`mpd_qsetclamp`](../../docs/core_catalog/bindings/number.lm2#L7292):**
@@ -1588,6 +1796,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [mpdecimal.h.in:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L291) · [mpdecimal.h.in:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L203)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_7bc1d0ca456c40b5).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
 - [`number\decimal\qsetcr`](../../docs/core_catalog/bindings/number.lm2#L7299)
 
@@ -1603,6 +1813,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_b3defecdc90d59ac).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\qsetemax`](../../docs/core_catalog/bindings/number.lm2#L7324)
 
   **Call shape [`mpd_qsetemax`](../../docs/core_catalog/bindings/number.lm2#L7324):**
@@ -1616,6 +1828,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [mpdecimal.h.in:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L286) · [mpdecimal.h.in:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L203)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_badf01ca7f5be8f3).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
 - [`number\decimal\qsetemin`](../../docs/core_catalog/bindings/number.lm2#L7336)
 
@@ -1631,6 +1845,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_0dfc82c6c596b814).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\qsetprec`](../../docs/core_catalog/bindings/number.lm2#L7348)
 
   **Call shape [`mpd_qsetprec`](../../docs/core_catalog/bindings/number.lm2#L7348):**
@@ -1644,6 +1860,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [mpdecimal.h.in:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L285) · [mpdecimal.h.in:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L203)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_5629f1f936262237).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
 - [`number\decimal\qsetround`](../../docs/core_catalog/bindings/number.lm2#L7311)
 
@@ -1659,6 +1877,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_efb307872f0d6af7).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\qsetstatus`](../../docs/core_catalog/bindings/number.lm2#L7372)
 
   **Call shape [`mpd_qsetstatus`](../../docs/core_catalog/bindings/number.lm2#L7372):**
@@ -1673,6 +1893,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_00050a387be62d53).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\qsettraps`](../../docs/core_catalog/bindings/number.lm2#L7379)
 
   **Call shape [`mpd_qsettraps`](../../docs/core_catalog/bindings/number.lm2#L7379):**
@@ -1686,6 +1908,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [mpdecimal.h.in:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L289) · [mpdecimal.h.in:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L203)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_33ac85a9f1945ec6).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
 - [`number\decimal\qsset_i32`](../../docs/core_catalog/bindings/number.lm2#L7578)
 
@@ -1703,6 +1927,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_e163903178c6d215).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\qsset_i64`](../../docs/core_catalog/bindings/number.lm2#L7635)
 
   quietly set a static decimal from an int64_t
@@ -1718,6 +1944,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [mpdecimal.c:1146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L1146) · [mpdecimal.h.in:667](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L667)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_13254895d9bdcdab).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
 - [`number\decimal\qsset_ssize`](../../docs/core_catalog/bindings/number.lm2#L7720)
 
@@ -1735,6 +1963,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_0cebec6b55f2d282).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\qsset_u32`](../../docs/core_catalog/bindings/number.lm2#L10132)
 
   quietly set a static decimal from a uint32_t
@@ -1750,6 +1980,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [mpdecimal.c:1137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L1137) · [mpdecimal.h.in:417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L417)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_811b08b4f675a6e2).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
 - [`number\decimal\qsset_u64`](../../docs/core_catalog/bindings/number.lm2#L10203)
 
@@ -1767,6 +1999,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_e942bb9198ed978d).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\qsset_uint`](../../docs/core_catalog/bindings/number.lm2#L7838)
 
   quietly set a static decimal from an mpd_uint_t
@@ -1783,6 +2017,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_f37720e9e6a0f6bf).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\round_to_int`](../../docs/core_catalog/bindings/number.lm2#L9732)
 
   **Call shape [`mpd_round_to_int`](../../docs/core_catalog/bindings/number.lm2#L9732):**
@@ -1797,6 +2033,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_86352a1681e974ab).
 
+  **Further reading:** [DevDocs: Numeric conversions (related C reference)](https://devdocs.io/c/language/conversion) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\round_to_intx`](../../docs/core_catalog/bindings/number.lm2#L9742)
 
   **Call shape [`mpd_round_to_intx`](../../docs/core_catalog/bindings/number.lm2#L9742):**
@@ -1810,6 +2048,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [mpdecimal.h.in:643](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L643) · [mpsignal.c:913](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpsignal.c#L913)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_b9c598e307f2610e).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
 - [`number\decimal\set_const_data`](../../docs/core_catalog/bindings/number.lm2#L10991)
 
@@ -1827,6 +2067,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_7cdd6d59b4a78de9).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\set_dynamic`](../../docs/core_catalog/bindings/number.lm2#L10997)
 
   Set to dynamic
@@ -1842,6 +2084,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [mpdecimal.c:678](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L678) · [mpdecimal.h.in:743](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L743)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_696c1de3b48d09ac).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
 - [`number\decimal\set_dynamic_data`](../../docs/core_catalog/bindings/number.lm2#L11003)
 
@@ -1859,6 +2103,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_7fa2e124afca33ec).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\set_flags`](../../docs/core_catalog/bindings/number.lm2#L10254)
 
   Set flags, preserving memory attributes.
@@ -1875,6 +2121,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_4a879a9d551a11b3).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\set_i32`](../../docs/core_catalog/bindings/number.lm2#L7593)
 
   **Call shape [`mpd_set_i32`](../../docs/core_catalog/bindings/number.lm2#L7593):**
@@ -1889,6 +2137,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_06e17d7748be1163).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\set_i64`](../../docs/core_catalog/bindings/number.lm2#L7650)
 
   **Call shape [`mpd_set_i64`](../../docs/core_catalog/bindings/number.lm2#L7650):**
@@ -1902,6 +2152,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [mpdecimal.h.in:569](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L569) · [mpsignal.c:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpsignal.c#L206)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_eb87744862b1323b).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
 - [`number\decimal\set_infinity`](../../docs/core_catalog/bindings/number.lm2#L11009)
 
@@ -1919,6 +2171,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_9c9572159f27bf97).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\set_negative`](../../docs/core_catalog/bindings/number.lm2#L11015)
 
   Set to negative
@@ -1934,6 +2188,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [mpdecimal.c:664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L664) · [mpdecimal.h.in:741](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L741)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_fb680819e2214c44).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
 - [`number\decimal\set_positive`](../../docs/core_catalog/bindings/number.lm2#L11021)
 
@@ -1951,6 +2207,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_62db07bba1f38cc0).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\set_qnan`](../../docs/core_catalog/bindings/number.lm2#L11027)
 
   Set qNaN
@@ -1966,6 +2224,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [mpdecimal.c:648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L648) · [mpdecimal.h.in:739](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L739)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_c2f97f04a02f75a1).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
 - [`number\decimal\set_shared_data`](../../docs/core_catalog/bindings/number.lm2#L11033)
 
@@ -1983,6 +2243,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_845fb43957813535).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\set_sign`](../../docs/core_catalog/bindings/number.lm2#L10265)
 
   Set sign
@@ -1998,6 +2260,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [mpdecimal.c:622](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L622) · [mpdecimal.h.in:735](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L735)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_bcabcce5036cb73e).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
 - [`number\decimal\set_snan`](../../docs/core_catalog/bindings/number.lm2#L11039)
 
@@ -2015,6 +2279,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_6f0371a9040fc06d).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\set_ssize`](../../docs/core_catalog/bindings/number.lm2#L7736)
 
   set mpd from signed integer
@@ -2030,6 +2296,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [mpsignal.c:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpsignal.c#L187) · [mpdecimal.h.in:564](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L564)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_a209d3fa84fe84a6).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
 - [`number\decimal\set_static`](../../docs/core_catalog/bindings/number.lm2#L11045)
 
@@ -2047,6 +2315,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_fe43a77da9c31e6d).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\set_static_data`](../../docs/core_catalog/bindings/number.lm2#L11051)
 
   Set data to static
@@ -2063,6 +2333,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_99cd67865d0c4ad2).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\set_string`](../../docs/core_catalog/bindings/number.lm2#L7441)
 
   **Call shape [`mpd_set_string`](../../docs/core_catalog/bindings/number.lm2#L7441):**
@@ -2076,6 +2348,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [mpdecimal.h.in:558](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L558) · [mpsignal.c:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpsignal.c#L118)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_eb39b3f1d3245c8c).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
 - [`number\decimal\set_u32`](../../docs/core_catalog/bindings/number.lm2#L10147)
 
@@ -2091,6 +2365,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_fa9d843549a2d233).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\set_u64`](../../docs/core_catalog/bindings/number.lm2#L10218)
 
   **Call shape [`mpd_set_u64`](../../docs/core_catalog/bindings/number.lm2#L10218):**
@@ -2104,6 +2380,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [mpdecimal.h.in:570](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L570) · [mpsignal.c:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpsignal.c#L233)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_ed1508852758315e).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
 - [`number\decimal\set_uint`](../../docs/core_catalog/bindings/number.lm2#L7854)
 
@@ -2121,6 +2399,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_c061783771108727).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\setdigits`](../../docs/core_catalog/bindings/number.lm2#L11057)
 
   set number of decimal digits in the coefficient
@@ -2136,6 +2416,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [mpdecimal.c:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L614) · [mpdecimal.h.in:733](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L733)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_20c51e6173227caf).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
 - [`number\decimal\seterror`](../../docs/core_catalog/bindings/number.lm2#L10171)
 
@@ -2153,6 +2435,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_d984798d3580c9d6).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\setminalloc`](../../docs/core_catalog/bindings/number.lm2#L10498)
 
   Set guaranteed minimum number of coefficient words. The function may be used once at program start. Setting MPD_MINALLOC to out-of-bounds values is a catastrophic error, so in that case the function exits rather than relying on the user to check a return value.
@@ -2168,6 +2452,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [context.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/context.c#L45) · [mpdecimal.h.in:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L268)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_449b5b3db138e472).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
 - [`number\decimal\setspecial`](../../docs/core_catalog/bindings/number.lm2#L10279)
 
@@ -2185,6 +2471,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_73e9658e26b13252).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\snprint_flags`](../../docs/core_catalog/bindings/number.lm2#L6915)
 
   print conditions to buffer, separated by spaces
@@ -2201,6 +2489,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_2f8fb6fa09f49f91).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\sset_i32`](../../docs/core_catalog/bindings/number.lm2#L7603)
 
   **Call shape [`mpd_sset_i32`](../../docs/core_catalog/bindings/number.lm2#L7603):**
@@ -2215,6 +2505,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_99e68c4ab8f4d054).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\sset_i64`](../../docs/core_catalog/bindings/number.lm2#L7660)
 
   **Call shape [`mpd_sset_i64`](../../docs/core_catalog/bindings/number.lm2#L7660):**
@@ -2228,6 +2520,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [mpdecimal.h.in:669](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L669) · [mpsignal.c:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpsignal.c#L152)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_43d6f20a463f848f).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
 - [`number\decimal\sset_ssize`](../../docs/core_catalog/bindings/number.lm2#L7747)
 
@@ -2245,6 +2539,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_3d124cfe6ed39ab2).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\sset_u32`](../../docs/core_catalog/bindings/number.lm2#L10157)
 
   **Call shape [`mpd_sset_u32`](../../docs/core_catalog/bindings/number.lm2#L10157):**
@@ -2259,6 +2555,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_db361987e08c9cc8).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\sset_u64`](../../docs/core_catalog/bindings/number.lm2#L10228)
 
   **Call shape [`mpd_sset_u64`](../../docs/core_catalog/bindings/number.lm2#L10228):**
@@ -2272,6 +2570,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [mpdecimal.h.in:670](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L670) · [mpsignal.c:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpsignal.c#L179)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_03cd21ef3f5b8a7f).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
 - [`number\decimal\sset_uint`](../../docs/core_catalog/bindings/number.lm2#L7865)
 
@@ -2289,6 +2589,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_c380eb506f2570ac).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\to_eng`](../../docs/core_catalog/bindings/number.lm2#L6993)
 
   **Call shape [`mpd_to_eng`](../../docs/core_catalog/bindings/number.lm2#L6993):**
@@ -2299,9 +2601,11 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mpdecimal.h.in:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L369)
+  Source: [mpdecimal.h.in:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L369) · [mpdecimal.h.in:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L300)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_be3b64fd80f351ac).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
 - [`number\decimal\to_eng_size`](../../docs/core_catalog/bindings/number.lm2#L10305)
 
@@ -2313,9 +2617,11 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mpdecimal.h.in:371](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L371)
+  Source: [mpdecimal.h.in:371](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L371) · [mpdecimal.h.in:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L300)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_27bc65fbb08e2ac4).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
 - [`number\decimal\to_sci`](../../docs/core_catalog/bindings/number.lm2#L7000)
 
@@ -2333,6 +2639,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_c66a0b2cee26d33b).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+
 - [`number\decimal\to_sci_size`](../../docs/core_catalog/bindings/number.lm2#L10312)
 
   **Call shape [`mpd_to_sci_size`](../../docs/core_catalog/bindings/number.lm2#L10312):**
@@ -2343,9 +2651,11 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mpdecimal.h.in:370](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L370)
+  Source: [mpdecimal.h.in:370](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L370) · [mpdecimal.h.in:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L300)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_bb338f5ca9b58195).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
 
 <a id="family-decimal128"></a>
 ### decimal128 format
@@ -2369,6 +2679,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_922396eebd770d02).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decQuadFromBCD`](../../docs/core_catalog/bindings/number.lm2#L5387)
 
   Utilities and conversions, extractors, etc.)
@@ -2385,6 +2697,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_72816b36f55f256d).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decQuadFromInt32`](../../docs/core_catalog/bindings/number.lm2#L5339)
 
   **Call shape [`decQuadFromInt32`](../../docs/core_catalog/bindings/number.lm2#L5339):**
@@ -2398,6 +2712,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [decQuad.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L84)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_d384c570acc8ebe3).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
 - [`number\decimal\decQuadFromPacked`](../../docs/core_catalog/bindings/number.lm2#L5357)
 
@@ -2413,6 +2729,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_dc732c1322a4da4c).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decQuadFromPackedChecked`](../../docs/core_catalog/bindings/number.lm2#L5367)
 
   **Call shape [`decQuadFromPackedChecked`](../../docs/core_catalog/bindings/number.lm2#L5367):**
@@ -2426,6 +2744,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [decQuad.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L86) · [decCommon.c:693](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L693)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_49daef7eacc123c6).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
 - [`number\decimal\decQuadFromString`](../../docs/core_catalog/bindings/number.lm2#L5312)
 
@@ -2441,6 +2761,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_05207857cfaa479e).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decQuadFromUInt32`](../../docs/core_catalog/bindings/number.lm2#L5754)
 
   **Call shape [`decQuadFromUInt32`](../../docs/core_catalog/bindings/number.lm2#L5754):**
@@ -2454,6 +2776,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [decQuad.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L88)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_a1c7d2bb66cd75c5).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
 - [`number\decimal\decQuadGetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L4083)
 
@@ -2469,6 +2793,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_6832a3cedc6ae7c0).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decQuadGetExponent`](../../docs/core_catalog/bindings/number.lm2#L6201)
 
   **Call shape [`decQuadGetExponent`](../../docs/core_catalog/bindings/number.lm2#L6201):**
@@ -2482,6 +2808,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [decQuad.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L90) · [decCommon.c:1070](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1070)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_3d485108e85aacfe).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
 - [`number\decimal\decQuadSetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L5327)
 
@@ -2497,6 +2825,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_e873aac6e620efdd).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decQuadSetExponent`](../../docs/core_catalog/bindings/number.lm2#L5742)
 
   **Call shape [`decQuadSetExponent`](../../docs/core_catalog/bindings/number.lm2#L5742):**
@@ -2510,6 +2840,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [decQuad.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L92) · [decCommon.c:1115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1115)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_4d4ee9961f2b3304).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
 - [`number\decimal\decQuadShow`](../../docs/core_catalog/bindings/number.lm2#L3985)
 
@@ -2525,6 +2857,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_33473a4a5ecaf158).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decQuadToBCD`](../../docs/core_catalog/bindings/number.lm2#L4060)
 
   **Call shape [`decQuadToBCD`](../../docs/core_catalog/bindings/number.lm2#L4060):**
@@ -2538,6 +2872,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [decQuad.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L94) · [decCommon.c:1180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1180)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_d4aabec026564d22).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
 - [`number\decimal\decQuadToEngString`](../../docs/core_catalog/bindings/number.lm2#L3997)
 
@@ -2553,6 +2889,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_37dde2db560afc79).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decQuadToInt32`](../../docs/core_catalog/bindings/number.lm2#L4017)
 
   **Call shape [`decQuadToInt32`](../../docs/core_catalog/bindings/number.lm2#L4017):**
@@ -2566,6 +2904,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [decQuad.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L96)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_7b5dc7f8c8dc8a87).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
 - [`number\decimal\decQuadToInt32Exact`](../../docs/core_catalog/bindings/number.lm2#L4024)
 
@@ -2581,6 +2921,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_ac8274b712698ae7).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decQuadToIntegralExact`](../../docs/core_catalog/bindings/number.lm2#L5712)
 
   **Call shape [`decQuadToIntegralExact`](../../docs/core_catalog/bindings/number.lm2#L5712):**
@@ -2594,6 +2936,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [decQuad.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L133)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_bba5e66210bf5b1c).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
 - [`number\decimal\decQuadToIntegralValue`](../../docs/core_catalog/bindings/number.lm2#L5728)
 
@@ -2609,6 +2953,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_7a3af058ae375a9d).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decQuadToPacked`](../../docs/core_catalog/bindings/number.lm2#L4070)
 
   **Call shape [`decQuadToPacked`](../../docs/core_catalog/bindings/number.lm2#L4070):**
@@ -2622,6 +2968,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [decQuad.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L98) · [decCommon.c:1443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1443)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_575d78feb4daf59f).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
 - [`number\decimal\decQuadToString`](../../docs/core_catalog/bindings/number.lm2#L4003)
 
@@ -2637,6 +2985,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_418ecba25574ac32).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decQuadToUInt32`](../../docs/core_catalog/bindings/number.lm2#L4037)
 
   **Call shape [`decQuadToUInt32`](../../docs/core_catalog/bindings/number.lm2#L4037):**
@@ -2651,6 +3001,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_82b8da62336bfa72).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decQuadToUInt32Exact`](../../docs/core_catalog/bindings/number.lm2#L4044)
 
   **Call shape [`decQuadToUInt32Exact`](../../docs/core_catalog/bindings/number.lm2#L4044):**
@@ -2664,6 +3016,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [decQuad.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L101)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_b7a12e2de3a5afd1).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
 - [`number\decimal\decimal128FromNumber`](../../docs/core_catalog/bindings/number.lm2#L5890)
 
@@ -2681,6 +3035,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_95431fe9de508da7).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decimal128FromString`](../../docs/core_catalog/bindings/number.lm2#L5875)
 
   String conversions
@@ -2697,6 +3053,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_c38a5d3b10539a7b).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decimal128ToEngString`](../../docs/core_catalog/bindings/number.lm2#L4175)
 
   **Call shape [`decimal128ToEngString`](../../docs/core_catalog/bindings/number.lm2#L4175):**
@@ -2707,9 +3065,11 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decimal128.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.h#L70)
+  Source: [decimal128.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.h#L70) · [decimal128.c:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.c#L269)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_b9586f949d78839a).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
 - [`number\decimal\decimal128ToNumber`](../../docs/core_catalog/bindings/number.lm2#L4193)
 
@@ -2725,6 +3085,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_91a0d1217b142049).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decimal128ToString`](../../docs/core_catalog/bindings/number.lm2#L4181)
 
   **Call shape [`decimal128ToString`](../../docs/core_catalog/bindings/number.lm2#L4181):**
@@ -2735,9 +3097,11 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decimal128.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.h#L69)
+  Source: [decimal128.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.h#L69) · [decimal128.c:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.c#L276)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_e2f2e264928b8e15).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
 <a id="family-decimal32"></a>
 ### decimal32 format
@@ -2763,6 +3127,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_cf976dca26a472ef).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decSingleFromPacked`](../../docs/core_catalog/bindings/number.lm2#L5802)
 
   **Call shape [`decSingleFromPacked`](../../docs/core_catalog/bindings/number.lm2#L5802):**
@@ -2776,6 +3142,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [decSingle.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L58) · [decCommon.c:651](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L651)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_2bcdf1cfccd7c656).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
 - [`number\decimal\decSingleFromPackedChecked`](../../docs/core_catalog/bindings/number.lm2#L5812)
 
@@ -2791,6 +3159,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_602b65b8b50cf3a9).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decSingleFromString`](../../docs/core_catalog/bindings/number.lm2#L5769)
 
   **Call shape [`decSingleFromString`](../../docs/core_catalog/bindings/number.lm2#L5769):**
@@ -2804,6 +3174,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [decSingle.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L60) · [decCommon.c:757](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L757)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_ad0fd95341f5dd91).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
 - [`number\decimal\decSingleFromWider`](../../docs/core_catalog/bindings/number.lm2#L5846)
 
@@ -2819,6 +3191,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_03a60060eb3b26b2).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decSingleGetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L4163)
 
   **Call shape [`decSingleGetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L4163):**
@@ -2832,6 +3206,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [decSingle.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L62) · [decCommon.c:1047](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1047)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_f93ff981eb41c900).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
 - [`number\decimal\decSingleGetExponent`](../../docs/core_catalog/bindings/number.lm2#L6295)
 
@@ -2847,6 +3223,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_8520f675cf5f8b55).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decSingleSetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L5784)
 
   **Call shape [`decSingleSetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L5784):**
@@ -2860,6 +3238,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [decSingle.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L64) · [decCommon.c:1086](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1086)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_bc20bf1a11dcc32e).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
 - [`number\decimal\decSingleSetExponent`](../../docs/core_catalog/bindings/number.lm2#L5860)
 
@@ -2875,6 +3255,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_19b6ab2c1f7a875d).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decSingleShow`](../../docs/core_catalog/bindings/number.lm2#L4094)
 
   **Call shape [`decSingleShow`](../../docs/core_catalog/bindings/number.lm2#L4094):**
@@ -2888,6 +3270,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [decSingle.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L66) · [decCommon.c:1151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1151)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_0eb08595f8565dbe).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
 - [`number\decimal\decSingleToBCD`](../../docs/core_catalog/bindings/number.lm2#L4140)
 
@@ -2903,6 +3287,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_0113dadab6370ce3).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decSingleToEngString`](../../docs/core_catalog/bindings/number.lm2#L4106)
 
   **Call shape [`decSingleToEngString`](../../docs/core_catalog/bindings/number.lm2#L4106):**
@@ -2916,6 +3302,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [decSingle.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L68) · [decCommon.c:1212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1212)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_9559c02dfa211e84).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
 - [`number\decimal\decSingleToPacked`](../../docs/core_catalog/bindings/number.lm2#L4150)
 
@@ -2931,6 +3319,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_079be26c5df97cb1).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decSingleToString`](../../docs/core_catalog/bindings/number.lm2#L4112)
 
   **Call shape [`decSingleToString`](../../docs/core_catalog/bindings/number.lm2#L4112):**
@@ -2945,6 +3335,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_2263f3ddd7255a59).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decSingleToWider`](../../docs/core_catalog/bindings/number.lm2#L4124)
 
   **Call shape [`decSingleToWider`](../../docs/core_catalog/bindings/number.lm2#L4124):**
@@ -2958,6 +3350,8 @@ Choose source and destination representations: text, an integer, an encoded deci
   Source: [decSingle.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L71) · [decCommon.c:1703](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1703)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_a112334e94791ebc).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
 - [`number\decimal\decimal32FromNumber`](../../docs/core_catalog/bindings/number.lm2#L5932)
 
@@ -2975,6 +3369,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_0efa4c72367f9cdb).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decimal32FromString`](../../docs/core_catalog/bindings/number.lm2#L5917)
 
   String conversions
@@ -2991,6 +3387,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_d5a7e94343a976f3).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decimal32ToEngString`](../../docs/core_catalog/bindings/number.lm2#L4205)
 
   **Call shape [`decimal32ToEngString`](../../docs/core_catalog/bindings/number.lm2#L4205):**
@@ -3001,9 +3399,11 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decimal32.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.h#L70)
+  Source: [decimal32.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.h#L70) · [decimal32.c:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.c#L240)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_1a14a53fe85953cb).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
 - [`number\decimal\decimal32ToNumber`](../../docs/core_catalog/bindings/number.lm2#L4223)
 
@@ -3019,6 +3419,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_8efa091a8ee2e453).
 
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+
 - [`number\decimal\decimal32ToString`](../../docs/core_catalog/bindings/number.lm2#L4211)
 
   **Call shape [`decimal32ToString`](../../docs/core_catalog/bindings/number.lm2#L4211):**
@@ -3029,8 +3431,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [decimal32.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.h#L69)
+  Source: [decimal32.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.h#L69) · [decimal32.c:247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.c#L247)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_c2831c7d932e9b11).
+
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
 [All operator groups](../operators.en.md) · [Decimal arithmetic](number-decimal.en.md)

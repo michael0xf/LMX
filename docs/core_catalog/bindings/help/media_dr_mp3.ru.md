@@ -6,6 +6,8 @@
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
+† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+
 <a id="method-capi_ffb82c47e638cc0a"></a>
 ## `drmp3_bind_seek_table`
 
@@ -13,7 +15,7 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMP3` | `@drmp3` | — |
+| `pMP3` | `@drmp3` | Декодер аудио MP3 и текущее состояние потока. † |
 | `seekPointCount` | `drmp3_uint32` | — |
 | `pSeekPoints` | `@drmp3_seek_point` | — |
 
@@ -41,6 +43,8 @@ audio\dr_mp3\drmp3_bind_seek_table(input_pMP3 input_seekPointCount input_pSeekPo
 
 Источник: [dr_mp3.h:544](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L544) · [dr_mp3.h:552](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L552)
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: dr_mp3: drmp3_bind_seek_table](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L552)
+
 
 <a id="method-capi_02b6cd57bf5d28c2"></a>
 ## `drmp3_calculate_seek_points`
@@ -49,7 +53,7 @@ audio\dr_mp3\drmp3_bind_seek_table(input_pMP3 input_seekPointCount input_pSeekPo
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMP3` | `@drmp3` | — |
+| `pMP3` | `@drmp3` | Декодер аудио MP3 и текущее состояние потока. † |
 | `pSeekPointCount` | `@drmp3_uint32` | — |
 | `pSeekPoints` | `@drmp3_seek_point` | — |
 
@@ -77,6 +81,8 @@ audio\dr_mp3\drmp3_calculate_seek_points(input_pMP3 input_pSeekPointCount input_
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [dr_mp3.h:533](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L533) · [dr_mp3.h:542](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L542)
+
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: dr_mp3: drmp3_calculate_seek_points](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L542)
 
 
 <a id="method-capi_dca02f86a9ac18f9"></a>
@@ -107,6 +113,8 @@ audio\dr_mp3\drmp3_free(input_p input_pAllocationCallbacks)
 
 Источник: [dr_mp3.h:578](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L578) · [dr_mp3.h:581](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L581)
 
+**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: dr_mp3: drmp3_free](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L581)
+
 
 <a id="method-capi_5b23779478a1ccfb"></a>
 ## `drmp3_get_mp3_and_pcm_frame_count`
@@ -115,7 +123,7 @@ audio\dr_mp3\drmp3_free(input_p input_pAllocationCallbacks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMP3` | `@drmp3` | — |
+| `pMP3` | `@drmp3` | Декодер аудио MP3 и текущее состояние потока. † |
 | `pMP3FrameCount` | `@drmp3_uint64` | — |
 | `pPCMFrameCount` | `@drmp3_uint64` | — |
 
@@ -141,6 +149,8 @@ audio\dr_mp3\drmp3_get_mp3_and_pcm_frame_count(input_pMP3 input_pMP3FrameCount i
 
 Источник: [dr_mp3.h:525](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L525) · [dr_mp3.h:531](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L531)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: dr_mp3: drmp3_get_mp3_and_pcm_frame_count](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L531)
+
 
 <a id="method-capi_3af2fcdadc405762"></a>
 ## `drmp3_get_mp3_frame_count`
@@ -149,7 +159,7 @@ audio\dr_mp3\drmp3_get_mp3_and_pcm_frame_count(input_pMP3 input_pMP3FrameCount i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMP3` | `@drmp3` | — |
+| `pMP3` | `@drmp3` | Декодер аудио MP3 и текущее состояние потока. † |
 
 **Тип результата LMX:** `drmp3_uint64`.
 
@@ -171,6 +181,8 @@ audio\dr_mp3\drmp3_get_mp3_frame_count(input_pMP3)
 
 Источник: [dr_mp3.h:519](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L519) · [dr_mp3.h:523](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L523)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: dr_mp3: drmp3_get_mp3_frame_count](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L523)
+
 
 <a id="method-capi_d184673810071299"></a>
 ## `drmp3_get_pcm_frame_count`
@@ -179,7 +191,7 @@ audio\dr_mp3\drmp3_get_mp3_frame_count(input_pMP3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMP3` | `@drmp3` | — |
+| `pMP3` | `@drmp3` | Декодер аудио MP3 и текущее состояние потока. † |
 
 **Тип результата LMX:** `drmp3_uint64`.
 
@@ -201,6 +213,8 @@ audio\dr_mp3\drmp3_get_pcm_frame_count(input_pMP3)
 
 Источник: [dr_mp3.h:513](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L513) · [dr_mp3.h:517](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L517)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: dr_mp3: drmp3_get_pcm_frame_count](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L517)
+
 
 <a id="method-capi_e085bfdfad662f72"></a>
 ## `drmp3_init`
@@ -209,12 +223,12 @@ audio\dr_mp3\drmp3_get_pcm_frame_count(input_pMP3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMP3` | `@drmp3` | — |
+| `pMP3` | `@drmp3` | Декодер аудио MP3 и текущее состояние потока. † |
 | `onRead` | `drmp3_read_proc` | — |
 | `onSeek` | `drmp3_seek_proc` | — |
 | `onTell` | `drmp3_tell_proc` | — |
 | `onMeta` | `drmp3_meta_proc` | — |
-| `pUserData` | `@` | — |
+| `pUserData` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 | `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
 
 **Тип результата LMX:** `drmp3_bool32`.
@@ -248,6 +262,8 @@ audio\dr_mp3\drmp3_init(input_pMP3 input_onRead input_onSeek input_onTell input_
 
 Источник: [dr_mp3.h:445](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L445) · [dr_mp3.h:459](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L459)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: dr_mp3: drmp3_init](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L459)
+
 
 <a id="method-capi_4e5b4cd0e49f2b71"></a>
 ## `drmp3_init_file`
@@ -256,7 +272,7 @@ audio\dr_mp3\drmp3_init(input_pMP3 input_onRead input_onSeek input_onTell input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMP3` | `@drmp3` | — |
+| `pMP3` | `@drmp3` | Декодер аудио MP3 и текущее состояние потока. † |
 | `pFilePath` | `const_char_ptr` | — |
 | `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
 
@@ -278,7 +294,7 @@ audio\dr_mp3\drmp3_init_file(input_pMP3 input_pFilePath input_pAllocationCallbac
 
 Источник: [dr_mp3.h:483](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L483)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: dr_mp3: drmp3_init_file](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L483)
 
 
 <a id="method-capi_e2badf4fd026a58a"></a>
@@ -288,7 +304,7 @@ audio\dr_mp3\drmp3_init_file(input_pMP3 input_pFilePath input_pAllocationCallbac
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMP3` | `@drmp3` | — |
+| `pMP3` | `@drmp3` | Декодер аудио MP3 и текущее состояние потока. † |
 | `pFilePath` | `const_wchar_t_ptr` | — |
 | `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
 
@@ -310,7 +326,7 @@ audio\dr_mp3\drmp3_init_file_w(input_pMP3 input_pFilePath input_pAllocationCallb
 
 Источник: [dr_mp3.h:484](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L484)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: dr_mp3: drmp3_init_file_w](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L484)
 
 
 <a id="method-capi_3c59bd94c51fe71e"></a>
@@ -320,7 +336,7 @@ audio\dr_mp3\drmp3_init_file_w(input_pMP3 input_pFilePath input_pAllocationCallb
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMP3` | `@drmp3` | — |
+| `pMP3` | `@drmp3` | Декодер аудио MP3 и текущее состояние потока. † |
 | `pFilePath` | `const_char_ptr` | — |
 | `onMeta` | `drmp3_meta_proc` | — |
 | `pUserDataMeta` | `@` | — |
@@ -348,6 +364,8 @@ audio\dr_mp3\drmp3_init_file_with_metadata(input_pMP3 input_pFilePath input_onMe
 
 Источник: [dr_mp3.h:473](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L473) · [dr_mp3.h:480](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L480)
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: dr_mp3: drmp3_init_file_with_metadata](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L480)
+
 
 <a id="method-capi_f2e026c539af0c54"></a>
 ## `drmp3_init_file_with_metadata_w`
@@ -356,7 +374,7 @@ audio\dr_mp3\drmp3_init_file_with_metadata(input_pMP3 input_pFilePath input_onMe
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMP3` | `@drmp3` | — |
+| `pMP3` | `@drmp3` | Декодер аудио MP3 и текущее состояние потока. † |
 | `pFilePath` | `const_wchar_t_ptr` | — |
 | `onMeta` | `drmp3_meta_proc` | — |
 | `pUserDataMeta` | `@` | — |
@@ -380,7 +398,7 @@ audio\dr_mp3\drmp3_init_file_with_metadata_w(input_pMP3 input_pFilePath input_on
 
 Источник: [dr_mp3.h:481](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L481)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: dr_mp3: drmp3_init_file_with_metadata_w](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L481)
 
 
 <a id="method-capi_71510c3f6821670c"></a>
@@ -390,7 +408,7 @@ audio\dr_mp3\drmp3_init_file_with_metadata_w(input_pMP3 input_pFilePath input_on
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMP3` | `@drmp3` | — |
+| `pMP3` | `@drmp3` | Декодер аудио MP3 и текущее состояние потока. † |
 | `pData` | `const_void_ptr` | — |
 | `dataSize` | `size_t` | — |
 | `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
@@ -413,7 +431,7 @@ audio\dr_mp3\drmp3_init_memory(input_pMP3 input_pData input_dataSize input_pAllo
 
 Источник: [dr_mp3.h:470](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L470)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: dr_mp3: drmp3_init_memory](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L470)
 
 
 <a id="method-capi_dbbf5f7627f74072"></a>
@@ -423,7 +441,7 @@ audio\dr_mp3\drmp3_init_memory(input_pMP3 input_pData input_dataSize input_pAllo
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMP3` | `@drmp3` | — |
+| `pMP3` | `@drmp3` | Декодер аудио MP3 и текущее состояние потока. † |
 | `pData` | `const_void_ptr` | — |
 | `dataSize` | `size_t` | — |
 | `onMeta` | `drmp3_meta_proc` | — |
@@ -453,6 +471,8 @@ audio\dr_mp3\drmp3_init_memory_with_metadata(input_pMP3 input_pData input_dataSi
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [dr_mp3.h:461](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L461) · [dr_mp3.h:469](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L469)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: dr_mp3: drmp3_init_memory_with_metadata](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L469)
 
 
 <a id="method-capi_72b8288581f542a9"></a>
@@ -485,6 +505,8 @@ audio\dr_mp3\drmp3_malloc(input_sz input_pAllocationCallbacks)
 
 Источник: [dr_mp3.h:573](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L573) · [dr_mp3.h:576](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L576)
 
+**По теме:** [DevDocs: malloc (связанная операция C)](https://devdocs.io/c/memory/malloc) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: dr_mp3: drmp3_malloc](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L576)
+
 
 <a id="method-capi_a73287fd983ed9d4"></a>
 ## `drmp3_open_and_read_pcm_frames_f32`
@@ -496,7 +518,7 @@ audio\dr_mp3\drmp3_malloc(input_sz input_pAllocationCallbacks)
 | `onRead` | `drmp3_read_proc` | — |
 | `onSeek` | `drmp3_seek_proc` | — |
 | `onTell` | `drmp3_tell_proc` | — |
-| `pUserData` | `@` | — |
+| `pUserData` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 | `pConfig` | `@drmp3_config` | — |
 | `pTotalFrameCount` | `@drmp3_uint64` | — |
 | `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
@@ -525,6 +547,8 @@ audio\dr_mp3\drmp3_open_and_read_pcm_frames_f32(input_onRead input_onSeek input_
 
 Источник: [dr_mp3.h:555](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L555) · [dr_mp3.h:562](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L562)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: dr_mp3: drmp3_open_and_read_pcm_frames_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L562)
+
 
 <a id="method-capi_467d2b60e547912c"></a>
 ## `drmp3_open_and_read_pcm_frames_s16`
@@ -536,7 +560,7 @@ audio\dr_mp3\drmp3_open_and_read_pcm_frames_f32(input_onRead input_onSeek input_
 | `onRead` | `drmp3_read_proc` | — |
 | `onSeek` | `drmp3_seek_proc` | — |
 | `onTell` | `drmp3_tell_proc` | — |
-| `pUserData` | `@` | — |
+| `pUserData` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 | `pConfig` | `@drmp3_config` | — |
 | `pTotalFrameCount` | `@drmp3_uint64` | — |
 | `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
@@ -559,7 +583,7 @@ audio\dr_mp3\drmp3_open_and_read_pcm_frames_s16(input_onRead input_onSeek input_
 
 Источник: [dr_mp3.h:563](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L563)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: dr_mp3: drmp3_open_and_read_pcm_frames_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L563)
 
 
 <a id="method-capi_3b890ca4e6169b3e"></a>
@@ -594,6 +618,8 @@ audio\dr_mp3\drmp3_open_file_and_read_pcm_frames_f32(input_filePath input_pConfi
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: dr_mp3: drmp3_open_file_and_read_pcm_frames_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L569)
+
 
 <a id="method-capi_fb5ea65dcbaa74b6"></a>
 ## `drmp3_open_file_and_read_pcm_frames_s16`
@@ -626,6 +652,8 @@ audio\dr_mp3\drmp3_open_file_and_read_pcm_frames_s16(input_filePath input_pConfi
 Источник: [dr_mp3.h:570](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L570)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: dr_mp3: drmp3_open_file_and_read_pcm_frames_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L570)
 
 
 <a id="method-capi_96123dd58c6e46f8"></a>
@@ -661,6 +689,8 @@ audio\dr_mp3\drmp3_open_memory_and_read_pcm_frames_f32(input_pData input_dataSiz
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: dr_mp3: drmp3_open_memory_and_read_pcm_frames_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L565)
+
 
 <a id="method-capi_6f5de296d84f8864"></a>
 ## `drmp3_open_memory_and_read_pcm_frames_s16`
@@ -695,6 +725,8 @@ audio\dr_mp3\drmp3_open_memory_and_read_pcm_frames_s16(input_pData input_dataSiz
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: dr_mp3: drmp3_open_memory_and_read_pcm_frames_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L566)
+
 
 <a id="method-capi_fceecda4040169b4"></a>
 ## `drmp3_read_pcm_frames_f32`
@@ -703,7 +735,7 @@ audio\dr_mp3\drmp3_open_memory_and_read_pcm_frames_s16(input_pData input_dataSiz
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMP3` | `@drmp3` | — |
+| `pMP3` | `@drmp3` | Декодер аудио MP3 и текущее состояние потока. † |
 | `framesToRead` | `drmp3_uint64` | — |
 | `pBufferOut` | `@float` | — |
 
@@ -729,6 +761,8 @@ audio\dr_mp3\drmp3_read_pcm_frames_f32(input_pMP3 input_framesToRead input_pBuff
 
 Источник: [dr_mp3.h:492](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L492) · [dr_mp3.h:497](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L497)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: dr_mp3: drmp3_read_pcm_frames_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L497)
+
 
 <a id="method-capi_3ebdcf0c906fed1a"></a>
 ## `drmp3_read_pcm_frames_s16`
@@ -737,7 +771,7 @@ audio\dr_mp3\drmp3_read_pcm_frames_f32(input_pMP3 input_framesToRead input_pBuff
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMP3` | `@drmp3` | — |
+| `pMP3` | `@drmp3` | Декодер аудио MP3 и текущее состояние потока. † |
 | `framesToRead` | `drmp3_uint64` | — |
 | `pBufferOut` | `@drmp3_int16` | — |
 
@@ -763,6 +797,8 @@ audio\dr_mp3\drmp3_read_pcm_frames_s16(input_pMP3 input_framesToRead input_pBuff
 
 Источник: [dr_mp3.h:499](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L499) · [dr_mp3.h:504](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L504)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: dr_mp3: drmp3_read_pcm_frames_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L504)
+
 
 <a id="method-capi_1b35f3dee35d54f1"></a>
 ## `drmp3_seek_to_pcm_frame`
@@ -771,7 +807,7 @@ audio\dr_mp3\drmp3_read_pcm_frames_s16(input_pMP3 input_framesToRead input_pBuff
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMP3` | `@drmp3` | — |
+| `pMP3` | `@drmp3` | Декодер аудио MP3 и текущее состояние потока. † |
 | `frameIndex` | `drmp3_uint64` | — |
 
 **Тип результата LMX:** `drmp3_bool32`.
@@ -796,6 +832,8 @@ audio\dr_mp3\drmp3_seek_to_pcm_frame(input_pMP3 input_frameIndex)
 
 Источник: [dr_mp3.h:506](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L506) · [dr_mp3.h:511](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L511)
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: dr_mp3: drmp3_seek_to_pcm_frame](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L511)
+
 
 <a id="method-capi_a101fa4df106c49e"></a>
 ## `drmp3_uninit`
@@ -804,7 +842,7 @@ audio\dr_mp3\drmp3_seek_to_pcm_frame(input_pMP3 input_frameIndex)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMP3` | `@drmp3` | — |
+| `pMP3` | `@drmp3` | Декодер аудио MP3 и текущее состояние потока. † |
 
 ```c
 DRMP3_API void drmp3_uninit ( drmp3 * pMP3 )
@@ -823,6 +861,8 @@ audio\dr_mp3\drmp3_uninit(input_pMP3)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [dr_mp3.h:487](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L487) · [dr_mp3.h:490](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L490)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: dr_mp3: drmp3_uninit](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L490)
 
 
 <a id="method-capi_9d5683221e476793"></a>
@@ -854,6 +894,8 @@ audio\dr_mp3\drmp3_version(input_pMajor input_pMinor input_pRevision)
 
 Источник: [dr_mp3.h:238](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L238) · [dr_mp3.h:241](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L241)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: dr_mp3: drmp3_version](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L241)
+
 
 <a id="method-capi_03e76879a2152b91"></a>
 ## `drmp3_version_string`
@@ -881,6 +923,8 @@ audio\dr_mp3\drmp3_version_string()
 Источник: [dr_mp3.h:242](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L242)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: dr_mp3: drmp3_version_string](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L242)
 
 
 <a id="method-capi_decf731eafcbadf0"></a>
@@ -916,6 +960,8 @@ audio\dr_mp3\drmp3dec_decode_frame(input_dec input_mp3 input_mp3_bytes input_pcm
 
 Источник: [dr_mp3.h:308](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L308) · [dr_mp3.h:309](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L309)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: dr_mp3: drmp3dec_decode_frame](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L309)
+
 
 <a id="method-capi_bca8f284b0f812cd"></a>
 ## `drmp3dec_f32_to_s16`
@@ -946,6 +992,8 @@ audio\dr_mp3\drmp3dec_f32_to_s16(input_in input_out input_num_samples)
 
 Источник: [dr_mp3.h:311](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L311) · [dr_mp3.h:312](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L312)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: dr_mp3: drmp3dec_f32_to_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L312)
+
 
 <a id="method-capi_bd4b77ae672c761d"></a>
 ## `drmp3dec_init`
@@ -973,3 +1021,5 @@ audio\dr_mp3\drmp3dec_init(input_dec)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [dr_mp3.h:305](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L305) · [dr_mp3.h:306](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L306)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: dr_mp3: drmp3dec_init](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L306)

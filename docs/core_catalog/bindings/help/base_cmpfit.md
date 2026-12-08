@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_093ab4309a828439"></a>
 ## `mpfit`
 
@@ -15,11 +17,11 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 |---|---|---|
 | `funct` | `mp_func` | — |
 | `m` | `int` | — |
-| `npar` | `int` | — |
+| `npar` | `int` | Number of entries in `pars`. † |
 | `xall` | `@double` | — |
 | `pars` | `@mp_par` | — |
 | `config` | `@mp_config` | — |
-| `private_data` | `@` | — |
+| `private_data` | `@` | Application-defined context associated with this operation or object. † |
 | `result` | `@mp_result` | — |
 
 **LMX result type:** `int`.
@@ -247,3 +249,5 @@ math\fit\cmpfit\mpfit(input_funct input_m input_npar input_xall input_pars input
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [mpfit.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cmpfit/mpfit.c#L62) · [mpfit.h:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cmpfit/mpfit.h#L171) · [mpfit.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cmpfit/mpfit.h#L172)
+
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [Author's source: cmpfit](https://pages.physics.wisc.edu/~craigm/idl/cmpfit.html)

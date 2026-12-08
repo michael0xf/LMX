@@ -12,7 +12,8 @@ from method_help import (HelpTranslations, MethodHelp, TRANSLATION_FORMAT,
                          comment_definition_index, declaration_comment,
                          declaration_surfaces, macro_declaration_comment, macro_definitions,
                          display_examples, enrich_binding_contracts, load_translations, parse_comment, record_translation_sources,
-                         render_help_pages, render_markdown, source_file, usage_occurrences)
+                         render_help_pages, render_markdown, render_external_references,
+                         help_coverage, source_file, usage_occurrences)
 
 
 class MethodHelpTests(unittest.TestCase):
@@ -216,6 +217,60 @@ class MethodHelpTranslationTests(unittest.TestCase):
         self.assertIn("Прочитать входные данные.", rendered)
         self.assertNotIn("### Аргументы", rendered)
         self.assertNotIn(self.record["signature"], rendered)
+
+    def test_shared_source_location_is_displayed_once_without_losing_evidence_roles(self):
+        duplicate = dict(self.record["sources"][0], role="inferred_parameter_support")
+        self.record["sources"].insert(1, duplicate)
+        for compact in (False, True):
+            rendered = render_markdown(self.record, compact=compact)
+            self.assertEqual(rendered.count("https://example.test/api.h#L7"), 1)
+            self.assertIn("https://example.test/manual", rendered)
+        self.assertEqual(len(self.record["sources"]), 3)
+        self.assertEqual(self.record["sources"][1]["role"], "inferred_parameter_support")
+
+    def test_reading_links_localize_topics_and_keep_exact_english_fallback(self):
+        # The fixture deliberately simulates an EN-only topic; availability is
+        # checked by the reference catalogue, not inferred by this renderer.
+        references = [
+            {"provider": "devdocs", "kind": "related_c", "title": "memcpy", "title_ru": "memcpy",
+             "url": "https://devdocs.io/c/string/byte/memcpy"},
+            {"provider": "wikipedia", "kind": "concept", "title": "Specialized topic",
+             "title_ru": "Специальная тема (англ.)", "url": "https://en.wikipedia.org/wiki/Example",
+             "ru_unavailable": True},
+            {"provider": "wikipedia", "kind": "concept", "title": "Digital signal processing",
+             "title_ru": "Цифровая обработка сигналов",
+             "url": "https://en.wikipedia.org/wiki/Digital_signal_processing",
+             "url_ru": "https://ru.wikipedia.org/wiki/Цифровая_обработка_сигналов"},
+            {"provider": "upstream", "kind": "repository", "title": "Library source",
+             "title_ru": "Исходники библиотеки", "url": "https://example.test/repository"},
+        ]
+        self.record["external_references"] = references
+        for compact in (False, True):
+            for language in ("en", "ru"):
+                rendered = render_markdown(self.record, language, compact=compact,
+                                           translations=HelpTranslations(self.text))
+                self.assertIn("https://en.wikipedia.org/wiki/Example", rendered)
+                self.assertIn(references[2]["url_ru" if language == "ru" else "url"], rendered)
+                self.assertTrue(rendered.rstrip().endswith("https://example.test/repository)"))
+                if language == "ru":
+                    self.assertIn("Специальная тема (англ.)", rendered)
+                    self.assertNotIn("(англ.) (англ.)", rendered)
+                    self.assertNotIn(references[2]["url"], rendered)
+        distribution = dict(references[-1], kind="distribution")
+        self.assertIn("Исходники автора:", render_external_references([distribution], "ru"))
+        self.assertNotIn("Репозиторий:", render_external_references([distribution], "ru"))
+
+    def test_inferred_role_is_marked_and_counted_separately_from_source_prose(self):
+        self.record["arguments"][0]["meaning_kind"] = "inferred_parameter_role"
+        records = {self.record["id"]: self.record}
+        pages = render_help_pages(records, {"test:library": {}}, translations=HelpTranslations(self.text))
+        self.assertIn("Входные байты. †", pages["bindings/help/test_library.ru.md"])
+        self.assertIn("† — назначение восстановлено", pages["bindings/help/test_library.ru.md"])
+        coverage = help_coverage(records, "fixture")["counts"]
+        self.assertEqual(coverage["arguments_with_meaning"], 1)
+        self.assertEqual(coverage["arguments_with_inferred_meaning"], 1)
+        self.assertEqual(coverage["arguments_with_source_prose"], 0)
+        self.assertEqual(coverage["arguments_without_meaning"], 0)
 
     def test_page_pair_shares_ids_and_does_not_modify_the_source_record(self):
         before = json.dumps(self.record, sort_keys=True)

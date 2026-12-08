@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_315cb96c839b6e83"></a>
 ## `css_add_fixed`
 
@@ -36,6 +38,8 @@ Source: [fpmath.h:29](https://github.com/netsurf-browser/libcss/blob/0c4f51901a1
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
+
 
 <a id="method-capi_c9b9ba8bac8023fa"></a>
 ## `css_computed_align_content`
@@ -44,7 +48,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -64,7 +68,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:496](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L496)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_align_content](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L496)
 
 
 <a id="method-capi_a8fde3542ff7b2c5"></a>
@@ -74,7 +78,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -94,7 +98,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:499](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L499)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_align_items](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L499)
 
 
 <a id="method-capi_c6be7d348fd6cbec"></a>
@@ -104,7 +108,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -124,7 +128,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:502](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L502)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_align_self](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L502)
 
 
 <a id="method-capi_ff8701bf1d5f9499"></a>
@@ -134,7 +138,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -154,7 +158,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:262](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L262)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_background_attachment](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L262)
 
 
 <a id="method-capi_5f8197c9547d4fe0"></a>
@@ -164,7 +168,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `color` | `@css_color` | — |
 
 **LMX result type:** `uint8_t`.
@@ -185,7 +189,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:238](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L238)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_background_color](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L238)
 
 
 <a id="method-capi_1d46a1f8f2615577"></a>
@@ -195,7 +199,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `url` | `@@lwc_string` | — |
 
 **LMX result type:** `uint8_t`.
@@ -216,7 +220,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:179](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L179)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_background_image](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L179)
 
 
 <a id="method-capi_0c042d9d479727f9"></a>
@@ -226,7 +230,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `hlength` | `@css_fixed` | — |
 | `hunit` | `@css_unit` | — |
 | `vlength` | `@css_fixed` | — |
@@ -250,7 +254,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:380](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L380)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_background_position](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L380)
 
 
 <a id="method-capi_6f14260b77dd80e3"></a>
@@ -260,7 +264,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -280,7 +284,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:327](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L327)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_background_repeat](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L327)
 
 
 <a id="method-capi_b268fa4c85a36298"></a>
@@ -290,7 +294,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `color` | `@css_color` | — |
 
 **LMX result type:** `uint8_t`.
@@ -311,7 +315,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:219](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L219)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_border_bottom_color](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L219)
 
 
 <a id="method-capi_ff7c95481ed2e994"></a>
@@ -321,7 +325,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -341,7 +345,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:449](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L449)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_border_bottom_style](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L449)
 
 
 <a id="method-capi_3d86e28379dbba51"></a>
@@ -351,7 +355,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | — |
 | `unit` | `@css_unit` | — |
 
@@ -373,7 +377,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:171](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L171)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_border_bottom_width](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L171)
 
 
 <a id="method-capi_f1ab169b2c491612"></a>
@@ -383,7 +387,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -403,7 +407,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:265](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L265)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_border_collapse](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L265)
 
 
 <a id="method-capi_bd9814eeea6c655a"></a>
@@ -413,7 +417,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `color` | `@css_color` | — |
 
 **LMX result type:** `uint8_t`.
@@ -434,7 +438,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:223](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L223)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_border_left_color](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L223)
 
 
 <a id="method-capi_7c4b48a30bf906b8"></a>
@@ -444,7 +448,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -464,7 +468,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:452](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L452)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_border_left_style](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L452)
 
 
 <a id="method-capi_7686248e1008f84b"></a>
@@ -474,7 +478,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | — |
 | `unit` | `@css_unit` | — |
 
@@ -496,7 +500,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:175](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L175)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_border_left_width](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L175)
 
 
 <a id="method-capi_3de720b500d46295"></a>
@@ -506,7 +510,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `color` | `@css_color` | — |
 
 **LMX result type:** `uint8_t`.
@@ -527,7 +531,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:215](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L215)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_border_right_color](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L215)
 
 
 <a id="method-capi_e5a624529e0d35da"></a>
@@ -537,7 +541,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -557,7 +561,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:446](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L446)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_border_right_style](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L446)
 
 
 <a id="method-capi_87179eb7351cd6b1"></a>
@@ -567,7 +571,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | — |
 | `unit` | `@css_unit` | — |
 
@@ -589,7 +593,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:167](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L167)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_border_right_width](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L167)
 
 
 <a id="method-capi_8614575738748f5b"></a>
@@ -599,7 +603,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `hlength` | `@css_fixed` | — |
 | `hunit` | `@css_unit` | — |
 | `vlength` | `@css_fixed` | — |
@@ -623,7 +627,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:126](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L126)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_border_spacing](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L126)
 
 
 <a id="method-capi_907c27bafcd5e22a"></a>
@@ -633,7 +637,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `color` | `@css_color` | — |
 
 **LMX result type:** `uint8_t`.
@@ -654,7 +658,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:211](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L211)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_border_top_color](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L211)
 
 
 <a id="method-capi_fb978c63ada390a3"></a>
@@ -664,7 +668,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -684,7 +688,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:443](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L443)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_border_top_style](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L443)
 
 
 <a id="method-capi_d9c0a2fd9a8f56e2"></a>
@@ -694,7 +698,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | — |
 | `unit` | `@css_unit` | — |
 
@@ -716,7 +720,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:163](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L163)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_border_top_width](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L163)
 
 
 <a id="method-capi_4b8122c60dbd7531"></a>
@@ -726,7 +730,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | — |
 | `unit` | `@css_unit` | — |
 
@@ -748,7 +752,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:203](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L203)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_bottom](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L203)
 
 
 <a id="method-capi_3ba6ba5a12f344b9"></a>
@@ -758,7 +762,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -778,7 +782,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:227](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L227)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_box_sizing](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L227)
 
 
 <a id="method-capi_939a37f458ac393b"></a>
@@ -788,7 +792,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -808,7 +812,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:385](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L385)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_break_after](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L385)
 
 
 <a id="method-capi_e3a8cdddc8394cea"></a>
@@ -818,7 +822,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -838,7 +842,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:388](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L388)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_break_before](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L388)
 
 
 <a id="method-capi_b7198fe807ac25b6"></a>
@@ -848,7 +852,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -868,7 +872,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:391](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L391)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_break_inside](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L391)
 
 
 <a id="method-capi_2626f68cec4561a0"></a>
@@ -878,7 +882,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -898,7 +902,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:268](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L268)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_caption_side](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L268)
 
 
 <a id="method-capi_bcdcad5b71b006f5"></a>
@@ -908,7 +912,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -928,7 +932,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:330](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L330)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_clear](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L330)
 
 
 <a id="method-capi_45910c35c48ad55a"></a>
@@ -938,7 +942,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `rect` | `@css_computed_clip_rect` | — |
 
 **LMX result type:** `uint8_t`.
@@ -959,7 +963,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:147](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L147)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_clip](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L147)
 
 
 <a id="method-capi_077db7f2875e6d82"></a>
@@ -969,7 +973,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `color` | `@css_color` | — |
 
 **LMX result type:** `uint8_t`.
@@ -990,7 +994,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:183](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L183)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_color](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L183)
 
 
 <a id="method-capi_555951df40efa7cf"></a>
@@ -1000,7 +1004,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `column_count` | `@int32_t` | — |
 
 **LMX result type:** `uint8_t`.
@@ -1021,7 +1025,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:394](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L394)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_column_count](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L394)
 
 
 <a id="method-capi_7925b92ceb40ab97"></a>
@@ -1031,7 +1035,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -1051,7 +1055,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:398](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L398)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_column_fill](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L398)
 
 
 <a id="method-capi_39044cf8c064c97d"></a>
@@ -1061,7 +1065,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | — |
 | `unit` | `@css_unit` | — |
 
@@ -1083,7 +1087,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:401](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L401)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_column_gap](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L401)
 
 
 <a id="method-capi_37b6a1339cb0672d"></a>
@@ -1093,7 +1097,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `color` | `@css_color` | — |
 
 **LMX result type:** `uint8_t`.
@@ -1114,7 +1118,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:405](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L405)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_column_rule_color](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L405)
 
 
 <a id="method-capi_cf069582bf9726bf"></a>
@@ -1124,7 +1128,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -1144,7 +1148,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:409](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L409)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_column_rule_style](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L409)
 
 
 <a id="method-capi_51bbe120cad17832"></a>
@@ -1154,7 +1158,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | — |
 | `unit` | `@css_unit` | — |
 
@@ -1176,7 +1180,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:412](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L412)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_column_rule_width](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L412)
 
 
 <a id="method-capi_929e9fa2233bf63e"></a>
@@ -1186,7 +1190,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -1206,7 +1210,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:416](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L416)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_column_span](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L416)
 
 
 <a id="method-capi_bd4f832aa4197d4c"></a>
@@ -1216,7 +1220,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | — |
 | `unit` | `@css_unit` | — |
 
@@ -1238,7 +1242,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:419](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L419)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_column_width](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L419)
 
 
 <a id="method-capi_a11fe91bde69df2b"></a>
@@ -1248,7 +1252,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `content` | `@@const_css_computed_content_item` | — |
 
 **LMX result type:** `uint8_t`.
@@ -1269,7 +1273,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:151](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L151)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_content](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L151)
 
 
 <a id="method-capi_3949bd2169abdc6a"></a>
@@ -1279,7 +1283,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `counters` | `@@const_css_computed_counter` | — |
 
 **LMX result type:** `uint8_t`.
@@ -1300,7 +1304,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:135](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L135)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_counter_increment](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L135)
 
 
 <a id="method-capi_e473c445e6b32615"></a>
@@ -1310,7 +1314,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `counters` | `@@const_css_computed_counter` | — |
 
 **LMX result type:** `uint8_t`.
@@ -1331,7 +1335,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:139](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L139)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_counter_reset](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L139)
 
 
 <a id="method-capi_1555b9cfa5e0d0bc"></a>
@@ -1341,7 +1345,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `urls` | `@@@lwc_string` | — |
 
 **LMX result type:** `uint8_t`.
@@ -1362,7 +1366,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:143](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L143)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_cursor](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L143)
 
 
 <a id="method-capi_f0c2dc39f3745dc3"></a>
@@ -1372,7 +1376,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -1392,7 +1396,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:271](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L271)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_direction](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L271)
 
 
 <a id="method-capi_f2e12e301a92e3fd"></a>
@@ -1402,7 +1406,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `root` | `native_bool` | — |
 
 **LMX result type:** `uint8_t`.
@@ -1423,7 +1427,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:427](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L427)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_display](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L427)
 
 
 <a id="method-capi_2d28df76be62e36d"></a>
@@ -1433,7 +1437,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -1453,7 +1457,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:430](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L430)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_display_static](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L430)
 
 
 <a id="method-capi_b4efa8165fab9328"></a>
@@ -1463,7 +1467,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -1483,7 +1487,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:307](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L307)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_empty_cells](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L307)
 
 
 <a id="method-capi_706627dc2811a6e4"></a>
@@ -1493,7 +1497,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `fill_opacity` | `@css_fixed` | — |
 
 **LMX result type:** `uint8_t`.
@@ -1514,7 +1518,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:362](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L362)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_fill_opacity](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L362)
 
 
 <a id="method-capi_0a51c432d9732be4"></a>
@@ -1524,7 +1528,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | — |
 | `unit` | `@css_unit` | — |
 
@@ -1546,7 +1550,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:505](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L505)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_flex_basis](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L505)
 
 
 <a id="method-capi_ec9c11a060b2f9f7"></a>
@@ -1556,7 +1560,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -1576,7 +1580,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:510](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L510)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_flex_direction](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L510)
 
 
 <a id="method-capi_6b451636e7a028d7"></a>
@@ -1586,7 +1590,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `number` | `@css_fixed` | — |
 
 **LMX result type:** `uint8_t`.
@@ -1607,7 +1611,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:513](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L513)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_flex_grow](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L513)
 
 
 <a id="method-capi_d88d157253acfde2"></a>
@@ -1617,7 +1621,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `number` | `@css_fixed` | — |
 
 **LMX result type:** `uint8_t`.
@@ -1638,7 +1642,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:517](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L517)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_flex_shrink](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L517)
 
 
 <a id="method-capi_180e044cf9db5661"></a>
@@ -1648,7 +1652,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -1668,7 +1672,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:521](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L521)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_flex_wrap](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L521)
 
 
 <a id="method-capi_2f2045241c1ad7c0"></a>
@@ -1678,7 +1682,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -1698,7 +1702,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:310](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L310)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_float](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L310)
 
 
 <a id="method-capi_8fbe70a866e2a503"></a>
@@ -1708,7 +1712,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `names` | `@@@lwc_string` | — |
 
 **LMX result type:** `uint8_t`.
@@ -1729,7 +1733,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:439](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L439)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_font_family](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L439)
 
 
 <a id="method-capi_e0ecc82770deb999"></a>
@@ -1739,7 +1743,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | — |
 | `unit` | `@css_unit` | — |
 
@@ -1761,7 +1765,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:159](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L159)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_font_size](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L159)
 
 
 <a id="method-capi_d5f03bac5f2ed943"></a>
@@ -1771,7 +1775,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -1791,7 +1795,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:316](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L316)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_font_style](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L316)
 
 
 <a id="method-capi_ed42d0741c6d2334"></a>
@@ -1801,7 +1805,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -1821,7 +1825,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:433](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L433)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_font_variant](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L433)
 
 
 <a id="method-capi_cfd99f8008d17782"></a>
@@ -1831,7 +1835,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -1851,7 +1855,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:455](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L455)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_font_weight](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L455)
 
 
 <a id="method-capi_e25444f6455746ef"></a>
@@ -1889,6 +1893,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [format_list_style.c:1191](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/format_list_style.c#L1191) · [computed.h:92](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L92) · [computed.h:104](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L104)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_format_list_style](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L104)
+
 
 <a id="method-capi_2d601333ca5cdb21"></a>
 ## `css_computed_height`
@@ -1897,7 +1903,7 @@ Source: [format_list_style.c:1191](https://github.com/netsurf-browser/libcss/blo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | — |
 | `unit` | `@css_unit` | — |
 
@@ -1919,7 +1925,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:230](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L230)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_height](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L230)
 
 
 <a id="method-capi_b34dc0eb3875bba6"></a>
@@ -1929,7 +1935,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -1949,7 +1955,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:524](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L524)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_justify_content](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L524)
 
 
 <a id="method-capi_0e15381201183947"></a>
@@ -1959,7 +1965,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | — |
 | `unit` | `@css_unit` | — |
 
@@ -1981,7 +1987,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:207](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L207)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_left](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L207)
 
 
 <a id="method-capi_978188605ba42988"></a>
@@ -1991,7 +1997,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | — |
 | `unit` | `@css_unit` | — |
 
@@ -2015,6 +2021,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.c:334](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/computed.c#L334) · [computed.h:111](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L111) · [computed.h:115](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L115)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_letter_spacing](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L115)
+
 
 <a id="method-capi_d4c1d50bbda43084"></a>
 ## `css_computed_line_height`
@@ -2023,7 +2031,7 @@ Source: [computed.c:334](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | — |
 | `unit` | `@css_unit` | — |
 
@@ -2045,7 +2053,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:234](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L234)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_line_height](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L234)
 
 
 <a id="method-capi_7b19aecef074f4ec"></a>
@@ -2055,7 +2063,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `url` | `@@lwc_string` | — |
 
 **LMX result type:** `uint8_t`.
@@ -2076,7 +2084,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:187](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L187)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_list_style_image](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L187)
 
 
 <a id="method-capi_3feeb693ea11d685"></a>
@@ -2086,7 +2094,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -2106,7 +2114,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:473](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L473)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_list_style_position](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L473)
 
 
 <a id="method-capi_5acda1e1e09c6338"></a>
@@ -2116,7 +2124,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -2136,7 +2144,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:458](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L458)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_list_style_type](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L458)
 
 
 <a id="method-capi_d850f76876251c6f"></a>
@@ -2146,7 +2154,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | — |
 | `unit` | `@css_unit` | — |
 
@@ -2168,7 +2176,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:254](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L254)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_margin_bottom](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L254)
 
 
 <a id="method-capi_11bf1fa480f71350"></a>
@@ -2178,7 +2186,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | — |
 | `unit` | `@css_unit` | — |
 
@@ -2200,7 +2208,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:258](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L258)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_margin_left](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L258)
 
 
 <a id="method-capi_427ee470c36d7a2b"></a>
@@ -2210,7 +2218,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | — |
 | `unit` | `@css_unit` | — |
 
@@ -2232,7 +2240,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:250](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L250)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_margin_right](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L250)
 
 
 <a id="method-capi_d80a55932e4195f6"></a>
@@ -2242,7 +2250,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | — |
 | `unit` | `@css_unit` | — |
 
@@ -2264,7 +2272,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:246](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L246)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_margin_top](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L246)
 
 
 <a id="method-capi_251e5b2d31c3aa2d"></a>
@@ -2274,7 +2282,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | — |
 | `unit` | `@css_unit` | — |
 
@@ -2296,7 +2304,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:274](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L274)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_max_height](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L274)
 
 
 <a id="method-capi_21467ef9da445572"></a>
@@ -2306,7 +2314,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | — |
 | `unit` | `@css_unit` | — |
 
@@ -2328,7 +2336,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:278](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L278)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_max_width](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L278)
 
 
 <a id="method-capi_86b67ba2c7176de2"></a>
@@ -2338,7 +2346,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | — |
 | `unit` | `@css_unit` | — |
 
@@ -2360,7 +2368,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:319](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L319)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_min_height](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L319)
 
 
 <a id="method-capi_56d680a3572bfb45"></a>
@@ -2370,7 +2378,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | — |
 | `unit` | `@css_unit` | — |
 
@@ -2392,7 +2400,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:323](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L323)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_min_width](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L323)
 
 
 <a id="method-capi_73b45efb3af53c48"></a>
@@ -2402,7 +2410,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `opacity` | `@css_fixed` | — |
 
 **LMX result type:** `uint8_t`.
@@ -2423,7 +2431,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:358](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L358)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_opacity](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L358)
 
 
 <a id="method-capi_2149a281cbf7803f"></a>
@@ -2433,7 +2441,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `order` | `@int32_t` | — |
 
 **LMX result type:** `uint8_t`.
@@ -2454,7 +2462,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:527](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L527)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_order](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L527)
 
 
 <a id="method-capi_d524ffb05f9a8af6"></a>
@@ -2464,7 +2472,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `orphans` | `@int32_t` | — |
 
 **LMX result type:** `uint8_t`.
@@ -2485,7 +2493,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:488](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L488)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_orphans](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L488)
 
 
 <a id="method-capi_03bd466568cbad08"></a>
@@ -2495,7 +2503,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `color` | `@css_color` | — |
 
 **LMX result type:** `uint8_t`.
@@ -2516,7 +2524,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:119](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L119)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_outline_color](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L119)
 
 
 <a id="method-capi_f4337afff33c482a"></a>
@@ -2526,7 +2534,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -2546,7 +2554,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:461](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L461)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_outline_style](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L461)
 
 
 <a id="method-capi_51fa364151477df3"></a>
@@ -2556,7 +2564,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | — |
 | `unit` | `@css_unit` | — |
 
@@ -2578,7 +2586,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:122](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L122)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_outline_width](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L122)
 
 
 <a id="method-capi_14a1395eb7095fc1"></a>
@@ -2588,7 +2596,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -2608,7 +2616,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:349](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L349)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_overflow_x](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L349)
 
 
 <a id="method-capi_4d00ac3da1001fdf"></a>
@@ -2618,7 +2626,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -2638,7 +2646,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:352](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L352)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_overflow_y](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L352)
 
 
 <a id="method-capi_ea28883186608fb6"></a>
@@ -2648,7 +2656,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | — |
 | `unit` | `@css_unit` | — |
 
@@ -2670,7 +2678,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:341](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L341)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_padding_bottom](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L341)
 
 
 <a id="method-capi_157eff0bf3c8a666"></a>
@@ -2680,7 +2688,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | — |
 | `unit` | `@css_unit` | — |
 
@@ -2702,7 +2710,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:345](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L345)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_padding_left](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L345)
 
 
 <a id="method-capi_a47d359787ba5b78"></a>
@@ -2712,7 +2720,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | — |
 | `unit` | `@css_unit` | — |
 
@@ -2734,7 +2742,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:337](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L337)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_padding_right](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L337)
 
 
 <a id="method-capi_5b0c98a5cfe15718"></a>
@@ -2744,7 +2752,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | — |
 | `unit` | `@css_unit` | — |
 
@@ -2766,7 +2774,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:333](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L333)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_padding_top](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L333)
 
 
 <a id="method-capi_e373f21ebf9cd16c"></a>
@@ -2776,7 +2784,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -2796,7 +2804,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:479](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L479)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_page_break_after](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L479)
 
 
 <a id="method-capi_daecb92acb9cc04b"></a>
@@ -2806,7 +2814,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -2826,7 +2834,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:482](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L482)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_page_break_before](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L482)
 
 
 <a id="method-capi_85d1ac9ba3169d73"></a>
@@ -2836,7 +2844,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -2856,7 +2864,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:485](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L485)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_page_break_inside](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L485)
 
 
 <a id="method-capi_3608aea2c7af298e"></a>
@@ -2866,7 +2874,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -2886,7 +2894,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:355](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L355)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_position](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L355)
 
 
 <a id="method-capi_168e069844c55cc9"></a>
@@ -2896,7 +2904,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `quotes` | `@@@lwc_string` | — |
 
 **LMX result type:** `uint8_t`.
@@ -2917,7 +2925,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:191](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L191)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_quotes](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L191)
 
 
 <a id="method-capi_0d0092a1c6adbca3"></a>
@@ -2927,7 +2935,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | — |
 | `unit` | `@css_unit` | — |
 
@@ -2949,7 +2957,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:199](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L199)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_right](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L199)
 
 
 <a id="method-capi_77daa26727cc4206"></a>
@@ -2959,7 +2967,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | — |
 | `unit` | `@css_unit` | — |
 
@@ -2981,7 +2989,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:423](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L423)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_row_gap](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L423)
 
 
 <a id="method-capi_132ec53bd8cd6762"></a>
@@ -2991,7 +2999,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `stroke_opacity` | `@css_fixed` | — |
 
 **LMX result type:** `uint8_t`.
@@ -3012,7 +3020,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:366](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L366)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_stroke_opacity](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L366)
 
 
 <a id="method-capi_3ea89517dc21e917"></a>
@@ -3049,6 +3057,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.c:283](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/computed.c#L283) · [computed.h:82](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L82)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_style_compose](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L82)
+
 
 <a id="method-capi_e1188fc0ff751cdc"></a>
 ## `css_computed_style_destroy`
@@ -3079,6 +3089,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.c:101](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/computed.c#L101) · [computed.h:80](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L80)
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_style_destroy](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L80)
+
 
 <a id="method-capi_441e9ecffe40cfe9"></a>
 ## `css_computed_table_layout`
@@ -3087,7 +3099,7 @@ Source: [computed.c:101](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -3107,7 +3119,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:464](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L464)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_table_layout](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L464)
 
 
 <a id="method-capi_89fa87ae5ebce5b1"></a>
@@ -3117,7 +3129,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -3137,7 +3149,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:476](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L476)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_text_align](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L476)
 
 
 <a id="method-capi_8b6397b6cfb44710"></a>
@@ -3147,7 +3159,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -3167,7 +3179,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:436](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L436)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_text_decoration](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L436)
 
 
 <a id="method-capi_16ed1c995a3faf6f"></a>
@@ -3177,7 +3189,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | — |
 | `unit` | `@css_unit` | — |
 
@@ -3199,7 +3211,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:373](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L373)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_text_indent](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L373)
 
 
 <a id="method-capi_5b10913bf6b5f5a0"></a>
@@ -3209,7 +3221,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -3229,7 +3241,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:370](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L370)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_text_transform](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L370)
 
 
 <a id="method-capi_853c7b6b9ea19a1f"></a>
@@ -3239,7 +3251,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | — |
 | `unit` | `@css_unit` | — |
 
@@ -3261,7 +3273,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:195](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L195)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_top](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L195)
 
 
 <a id="method-capi_cccaefa3af2bbf9c"></a>
@@ -3271,7 +3283,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -3291,7 +3303,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:467](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L467)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_unicode_bidi](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L467)
 
 
 <a id="method-capi_cc009cefda557394"></a>
@@ -3301,7 +3313,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | — |
 | `unit` | `@css_unit` | — |
 
@@ -3323,7 +3335,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:155](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L155)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_vertical_align](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L155)
 
 
 <a id="method-capi_98aec801991de0e3"></a>
@@ -3333,7 +3345,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -3353,7 +3365,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:470](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L470)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_visibility](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L470)
 
 
 <a id="method-capi_bc15e74a25dbe04c"></a>
@@ -3363,7 +3375,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -3383,7 +3395,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:377](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L377)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_white_space](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L377)
 
 
 <a id="method-capi_637bcd8095608069"></a>
@@ -3393,7 +3405,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `widows` | `@int32_t` | — |
 
 **LMX result type:** `uint8_t`.
@@ -3414,7 +3426,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:492](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L492)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_widows](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L492)
 
 
 <a id="method-capi_596a5dc5062839e0"></a>
@@ -3424,7 +3436,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | — |
 | `unit` | `@css_unit` | — |
 
@@ -3446,7 +3458,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:304](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L304)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_width](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L304)
 
 
 <a id="method-capi_e0caeb8b00940f70"></a>
@@ -3487,6 +3499,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:282](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L282) · [computed.h:298](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L298)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_width_px](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L298)
+
 
 <a id="method-capi_45aac5a3de0e3522"></a>
 ## `css_computed_word_spacing`
@@ -3495,7 +3509,7 @@ Source: [computed.h:282](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | — |
 | `unit` | `@css_unit` | — |
 
@@ -3517,7 +3531,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:131](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L131)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_word_spacing](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L131)
 
 
 <a id="method-capi_2075d58ced58983f"></a>
@@ -3527,7 +3541,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -3547,7 +3561,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:313](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L313)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_writing_mode](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L313)
 
 
 <a id="method-capi_baf343d3301bd45c"></a>
@@ -3557,7 +3571,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | — |
+| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
 | `z_index` | `@int32_t` | — |
 
 **LMX result type:** `uint8_t`.
@@ -3578,7 +3592,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [computed.h:242](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L242)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_z_index](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L242)
 
 
 <a id="method-capi_baa366239306685c"></a>
@@ -3610,6 +3624,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [fpmath.h:55](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/fpmath.h#L55)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
 
 <a id="method-capi_2565fef9f27072d1"></a>
@@ -3643,6 +3659,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [errors.c:12](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/utils/errors.c#L12) · [errors.h:32](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/errors.h#L32) · [errors.h:33](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/errors.h#L33)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
+
 
 <a id="method-capi_eb8f485296e358af"></a>
 ## `css_float_to_fixed`
@@ -3672,6 +3690,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [fpmath.h:94](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/fpmath.h#L94)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
 
 <a id="method-capi_fd7a9b136d1567cb"></a>
@@ -3705,6 +3725,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [font_face.c:144](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L144) · [font_face.h:60](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L60)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
+
 
 <a id="method-capi_724490157bf9407c"></a>
 ## `css_font_face_font_style`
@@ -3735,6 +3757,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [font_face.c:122](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L122) · [font_face.h:72](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L72)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
+
 
 <a id="method-capi_da5eb3a56742f09f"></a>
 ## `css_font_face_font_weight`
@@ -3764,6 +3788,8 @@ document\css\libcss\css_font_face_font_weight(input_font_face)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [font_face.c:133](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L133) · [font_face.h:73](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L73)
+
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
 
 <a id="method-capi_1371fe5a009f8cf8"></a>
@@ -3797,6 +3823,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [font_face.c:103](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L103) · [font_face.h:56](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L56)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
+
 
 <a id="method-capi_fc871ceb124df683"></a>
 ## `css_font_face_get_src`
@@ -3807,7 +3835,7 @@ Source: [font_face.c:103](https://github.com/netsurf-browser/libcss/blob/0c4f519
 |---|---|---|
 | `font_face` | `@const_css_font_face` | The font-face |
 | `index` | `uint32_t` | The index for the wanted src. |
-| `src` | `@@const_css_font_face_src` | — |
+| `src` | `@@const_css_font_face_src` | Font-face source entry selected by the index. † |
 
 **LMX result type:** `css_error`.
 
@@ -3828,7 +3856,9 @@ document\css\libcss\css_font_face_get_src(input_font_face input_index input_src)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [font_face.c:162](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L162) · [font_face.h:62](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L62)
+Source: [font_face.c:162](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L162) · [font_face.h:62](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L62) · [font_face.c:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcss/src/select/font_face.c#L177)
+
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
 
 <a id="method-capi_3972ad1227ba508b"></a>
@@ -3859,6 +3889,8 @@ document\css\libcss\css_font_face_src_format(input_src)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [font_face.c:217](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L217) · [font_face.h:70](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L70)
+
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
 
 <a id="method-capi_a9810ee4e1dd79d5"></a>
@@ -3896,6 +3928,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [font_face.c:182](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L182) · [font_face.h:65](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L65)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
+
 
 <a id="method-capi_b31beab700c08902"></a>
 ## `css_font_face_src_location_type`
@@ -3926,6 +3960,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [font_face.c:205](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L205) · [font_face.h:68](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L68)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
+
 
 <a id="method-capi_d727ee68b3b0352c"></a>
 ## `css_int_to_fixed`
@@ -3955,6 +3991,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [fpmath.h:81](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/fpmath.h#L81)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
 
 <a id="method-capi_1a90a59527bc0641"></a>
@@ -4009,6 +4047,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [select.c:183](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L183) · [select.h:171](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L171) · [select.h:198](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L198)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_libcss_node_data_handler](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L198)
+
 
 <a id="method-capi_e27868817aafe0c4"></a>
 ## `css_multiply_fixed`
@@ -4039,6 +4079,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [fpmath.h:68](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/fpmath.h#L68)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
 
 <a id="method-capi_a6202453d30e45bb"></a>
@@ -4071,6 +4113,8 @@ document\css\libcss\css_round_fixed(input_value)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [fpmath.h:157](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/fpmath.h#L157) · [fpmath.h:165](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/fpmath.h#L165)
+
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
 
 <a id="method-capi_dc9481c01608de7d"></a>
@@ -4105,6 +4149,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [select.c:300](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L300) · [select.h:205](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L205)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_select_ctx_append_sheet](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L205)
+
 
 <a id="method-capi_e44b4587256a2cb8"></a>
 ## `css_select_ctx_count_sheets`
@@ -4136,6 +4182,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [select.c:421](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L421) · [select.h:214](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L214)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_select_ctx_count_sheets](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L214)
+
 
 <a id="method-capi_515eca50da17d0ac"></a>
 ## `css_select_ctx_create`
@@ -4166,6 +4214,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [select.c:234](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L234) · [select.h:202](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L202)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_select_ctx_create](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L202)
+
 
 <a id="method-capi_162b0915aa5af4bf"></a>
 ## `css_select_ctx_destroy`
@@ -4195,6 +4245,8 @@ document\css\libcss\css_select_ctx_destroy(input_ctx)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [select.c:270](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L270) · [select.h:203](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L203)
+
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_select_ctx_destroy](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L203)
 
 
 <a id="method-capi_68e8cb54a596970c"></a>
@@ -4227,6 +4279,8 @@ document\css\libcss\css_select_ctx_get_sheet(input_ctx input_index input_sheet)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [select.c:438](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L438) · [select.h:215](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L215)
+
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_select_ctx_get_sheet](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L215)
 
 
 <a id="method-capi_af5f0b8f85d20410"></a>
@@ -4262,6 +4316,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [select.c:320](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L320) · [select.h:208](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L208)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_select_ctx_insert_sheet](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L208)
+
 
 <a id="method-capi_273e3251e86975fa"></a>
 ## `css_select_ctx_remove_sheet`
@@ -4292,6 +4348,8 @@ document\css\libcss\css_select_ctx_remove_sheet(input_ctx input_sheet)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [select.c:387](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L387) · [select.h:211](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L211)
+
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_select_ctx_remove_sheet](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L211)
 
 
 <a id="method-capi_df18c02f84a02de1"></a>
@@ -4325,6 +4383,8 @@ document\css\libcss\css_select_default_style(input_ctx input_handler input_pw in
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [select.c:498](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L498) · [select.h:218](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L218)
+
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_select_default_style](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L218)
 
 
 <a id="method-capi_4d55caf1b0213847"></a>
@@ -4360,6 +4420,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [select.c:1557](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L1557) · [select.h:228](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L228)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_select_font_faces](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L228)
+
 
 <a id="method-capi_a40eaf1db7860b35"></a>
 ## `css_select_font_faces_results_destroy`
@@ -4390,6 +4452,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [select.c:1670](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L1670) · [select.h:233](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L233)
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_select_font_faces_results_destroy](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L233)
+
 
 <a id="method-capi_8d24c22db59b6570"></a>
 ## `css_select_results_destroy`
@@ -4419,6 +4483,8 @@ document\css\libcss\css_select_results_destroy(input_results)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [select.c:1534](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L1534) · [select.h:226](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L226)
+
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_select_results_destroy](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L226)
 
 
 <a id="method-capi_0675c075dbb701ff"></a>
@@ -4466,6 +4532,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [select.c:1233](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L1233) · [select.h:221](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L221)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_select_style](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L221)
+
 
 <a id="method-capi_c524fac499dafeeb"></a>
 ## `css_stylesheet_append_data`
@@ -4497,6 +4565,8 @@ document\css\libcss\css_stylesheet_append_data(input_sheet input_data input_len)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [stylesheet.c:306](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L306) · [stylesheet.h:142](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L142)
+
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_stylesheet_append_data](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L142)
 
 
 <a id="method-capi_8d68065ab8641ff8"></a>
@@ -4531,6 +4601,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stylesheet.c:119](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L119) · [stylesheet.h:138](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L138)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_stylesheet_create](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L138)
+
 
 <a id="method-capi_2b5b28013e80c753"></a>
 ## `css_stylesheet_data_done`
@@ -4563,6 +4635,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stylesheet.c:326](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L326) · [stylesheet.h:144](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L144)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_stylesheet_data_done](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L144)
+
 
 <a id="method-capi_ea5c46202801267a"></a>
 ## `css_stylesheet_destroy`
@@ -4592,6 +4666,8 @@ document\css\libcss\css_stylesheet_destroy(input_sheet)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [stylesheet.c:249](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L249) · [stylesheet.h:140](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L140)
+
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_stylesheet_destroy](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L140)
 
 
 <a id="method-capi_5dd3193ae10b4656"></a>
@@ -4624,6 +4700,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stylesheet.c:550](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L550) · [stylesheet.h:158](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L158)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_stylesheet_get_disabled](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L158)
+
 
 <a id="method-capi_9715894bede9ee21"></a>
 ## `css_stylesheet_get_language_level`
@@ -4654,6 +4732,8 @@ document\css\libcss\css_stylesheet_get_language_level(input_sheet input_level)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [stylesheet.c:463](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L463) · [stylesheet.h:151](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L151)
+
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_stylesheet_get_language_level](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L151)
 
 
 <a id="method-capi_48c7077751189a02"></a>
@@ -4686,6 +4766,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stylesheet.c:498](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L498) · [stylesheet.h:154](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L154)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_stylesheet_get_title](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L154)
+
 
 <a id="method-capi_dcd5aaa34bbe30e6"></a>
 ## `css_stylesheet_get_url`
@@ -4716,6 +4798,8 @@ document\css\libcss\css_stylesheet_get_url(input_sheet input_url)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [stylesheet.c:481](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L481) · [stylesheet.h:153](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L153)
+
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_stylesheet_get_url](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L153)
 
 
 <a id="method-capi_bfa6e43f326a21d8"></a>
@@ -4762,6 +4846,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stylesheet.c:378](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L378) · [stylesheet.h:146](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L146)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_stylesheet_next_pending_import](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L146)
+
 
 <a id="method-capi_e9f2366b60474298"></a>
 ## `css_stylesheet_quirks_allowed`
@@ -4792,6 +4878,8 @@ document\css\libcss\css_stylesheet_quirks_allowed(input_sheet input_allowed)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [stylesheet.c:515](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L515) · [stylesheet.h:155](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L155)
+
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_stylesheet_quirks_allowed](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L155)
 
 
 <a id="method-capi_2b5c74fa3e4286fb"></a>
@@ -4828,6 +4916,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stylesheet.c:426](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L426) · [stylesheet.h:148](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L148)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_stylesheet_register_import](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L148)
+
 
 <a id="method-capi_9c46cefc8d04c715"></a>
 ## `css_stylesheet_set_disabled`
@@ -4858,6 +4948,8 @@ document\css\libcss\css_stylesheet_set_disabled(input_sheet input_disabled)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [stylesheet.c:567](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L567) · [stylesheet.h:159](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L159)
+
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_stylesheet_set_disabled](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L159)
 
 
 <a id="method-capi_722bc72dad943bde"></a>
@@ -4893,6 +4985,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stylesheet.c:586](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L586) · [stylesheet.h:161](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L161)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_stylesheet_size](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L161)
+
 
 <a id="method-capi_8643f22bc690e4db"></a>
 ## `css_stylesheet_used_quirks`
@@ -4923,6 +5017,8 @@ document\css\libcss\css_stylesheet_used_quirks(input_sheet input_quirks)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [stylesheet.c:533](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L533) · [stylesheet.h:156](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L156)
+
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_stylesheet_used_quirks](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L156)
 
 
 <a id="method-capi_85192469cad7a517"></a>
@@ -4955,6 +5051,8 @@ Source: [fpmath.h:42](https://github.com/netsurf-browser/libcss/blob/0c4f51901a1
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
+
 
 <a id="method-capi_d0b443b616874540"></a>
 ## `css_unit_css2device_px`
@@ -4986,6 +5084,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [unit.h:78](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/unit.h#L78) · [unit.h:85](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/unit.h#L85)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
+
 
 <a id="method-capi_c3a1d57d79f9b47b"></a>
 ## `css_unit_device2css_px`
@@ -5016,6 +5116,8 @@ document\css\libcss\css_unit_device2css_px(input_device_pixels input_device_dpi)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [unit.h:92](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/unit.h#L92) · [unit.h:99](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/unit.h#L99)
+
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
 
 <a id="method-capi_f95ceeafdd355ee3"></a>
@@ -5052,6 +5154,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [unit.c:118](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/unit.c#L118) · [unit.h:106](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/unit.h#L106) · [unit.h:115](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/unit.h#L115)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
+
 
 <a id="method-capi_e74ac8ef874528e5"></a>
 ## `css_unit_len2css_px`
@@ -5087,6 +5191,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [unit.c:337](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/unit.c#L337) · [unit.h:121](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/unit.h#L121) · [unit.h:130](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/unit.h#L130)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
+
 
 <a id="method-capi_56f39ee9b76e6ffc"></a>
 ## `css_unit_len2device_px`
@@ -5121,3 +5227,5 @@ document\css\libcss\css_unit_len2device_px(input_style input_ctx input_length in
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [unit.c:357](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/unit.c#L357) · [unit.h:136](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/unit.h#L136) · [unit.h:145](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/unit.h#L145)
+
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)

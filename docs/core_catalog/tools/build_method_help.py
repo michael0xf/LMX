@@ -17,6 +17,7 @@ import tempfile
 
 import method_help
 import argument_help
+import external_references
 
 
 REPORT = "bindings/verification/help_translations.json"
@@ -56,7 +57,10 @@ def prepared_outputs(root):
         "tools/build_method_help.py": Path(__file__).resolve(),
         "tools/build_adapter_drafts.py": Path(__file__).with_name("build_adapter_drafts.py").resolve(),
         "tools/argument_help.py": Path(argument_help.__file__).resolve(),
+        "tools/external_references.py": Path(external_references.__file__).resolve(),
     }
+    if (root / external_references.CONFIG_PATH).is_file():
+        paths.update({name.as_posix(): root / name for name in external_references.INPUT_PATHS})
     supplement_name = argument_help.SUPPLEMENT.as_posix()
     if (root / argument_help.SUPPLEMENT).is_file():
         paths[supplement_name] = root / argument_help.SUPPLEMENT
@@ -70,6 +74,8 @@ def prepared_outputs(root):
     supplement = (json.loads(gzip.decompress(inputs[supplement_name])) if supplement_name in inputs else
                   {"format": argument_help.FORMAT, "sources": {}, "entries": {}})
     records = argument_help.enrich_argument_meanings(records, supplement)
+    records = external_references.enrich_external_references(
+        records, components, external_references.load_external_references(root))
     previous_files = binding["generated_files"]
     locations = {}
     for record in records.values():
@@ -106,6 +112,7 @@ def prepared_outputs(root):
     retained_coverage = help_index.get("coverage", {})
     coverage = method_help.help_coverage(records, retained_coverage.get("source_revision", ""),
                                          retained_coverage.get("evidence_issues", []))
+    coverage["external_references"] = method_help.external_reference_coverage(records)
     coverage_bytes = json_bytes(coverage, pretty=True)
     generated_hashes = dict(hashes, **{
         "bindings/help/index.json.gz": digest(inputs["bindings/help/index.json.gz"]),
@@ -132,8 +139,10 @@ def prepared_outputs(root):
             "unused_catalogue_entries": len(translations.translations.keys() - required),
             "arguments_with_local_russian_meaning": sum(bool(argument.get("description_ru"))
                 for record in records.values() for argument in record["arguments"]),
-            "arguments_with_meaning": coverage["counts"]["arguments_with_source_prose"],
+            "arguments_with_meaning": coverage["counts"]["arguments_with_meaning"],
+            "arguments_with_inferred_meaning": coverage["counts"]["arguments_with_inferred_meaning"],
             "arguments_without_meaning": coverage["counts"]["arguments_without_meaning"],
+            "external_references": coverage["external_references"],
         },
         "bilingual_generation": {
             "status": "RENDERED_FROM_RETAINED_HELP_AND_BINDING_CONTRACTS",

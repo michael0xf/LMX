@@ -6,6 +6,8 @@
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
+† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+
 <a id="method-capi_a7d97347b980a1f3"></a>
 ## `ini_parse`
 
@@ -13,7 +15,7 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `const_char_ptr` | — |
+| `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 | `handler` | `ini_handler` | — |
 | `user` | `@` | — |
 
@@ -43,6 +45,8 @@ document\config\inih\ini_parse(input_filename input_handler input_user)
 
 Источник: [ini.c:279](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.c#L279) · [ini.h:69](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L69) · [ini.h:82](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L82)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: INI](https://ru.wikipedia.org/wiki/INI) · [Репозиторий: inih: ini_parse](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L82)
+
 
 <a id="method-capi_9a260b6f922c351c"></a>
 ## `ini_parse_file`
@@ -51,7 +55,7 @@ document\config\inih\ini_parse(input_filename input_handler input_user)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `@FILE` | — |
+| `file` | `@FILE` | Файловый поток C, используемый операцией. † |
 | `handler` | `ini_handler` | — |
 | `user` | `@` | — |
 
@@ -76,6 +80,8 @@ document\config\inih\ini_parse_file(input_file input_handler input_user)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [ini.c:272](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.c#L272) · [ini.h:84](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L84) · [ini.h:86](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L86)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: INI](https://ru.wikipedia.org/wiki/INI) · [Репозиторий: inih: ini_parse_file](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L86)
 
 
 <a id="method-capi_40fc52218d9c1768"></a>
@@ -112,6 +118,8 @@ document\config\inih\ini_parse_stream(input_reader input_stream input_handler in
 
 Источник: [ini.c:94](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.c#L94) · [ini.h:88](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L88) · [ini.h:91](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L91)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: INI](https://ru.wikipedia.org/wiki/INI) · [Репозиторий: inih: ini_parse_stream](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L91)
+
 
 <a id="method-capi_1117ef09b39579e4"></a>
 ## `ini_parse_string`
@@ -120,7 +128,7 @@ document\config\inih\ini_parse_stream(input_reader input_stream input_handler in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `string` | `const_char_ptr` | — |
+| `string` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 | `handler` | `ini_handler` | — |
 | `user` | `@` | — |
 
@@ -146,6 +154,8 @@ document\config\inih\ini_parse_string(input_string input_handler input_user)
 
 Источник: [ini.c:320](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.c#L320) · [ini.h:94](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L94) · [ini.h:97](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L97)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: INI](https://ru.wikipedia.org/wiki/INI) · [Репозиторий: inih: ini_parse_string](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L97)
+
 
 <a id="method-capi_9e33c6ee265ffd85"></a>
 ## `ini_parse_string_length`
@@ -154,7 +164,7 @@ document\config\inih\ini_parse_string(input_string input_handler input_user)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `string` | `const_char_ptr` | — |
+| `string` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 | `length` | `size_t` | — |
 | `handler` | `ini_handler` | — |
 | `user` | `@` | — |
@@ -180,3 +190,5 @@ document\config\inih\ini_parse_string_length(input_string input_length input_han
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [ini.c:325](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.c#L325) · [ini.h:99](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L99) · [ini.h:102](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L102)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: INI](https://ru.wikipedia.org/wiki/INI) · [Репозиторий: inih: ini_parse_string_length](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L102)

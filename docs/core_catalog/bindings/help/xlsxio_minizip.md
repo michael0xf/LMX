@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_543c76eec78cad8d"></a>
 ## `call_zopen64`
 
@@ -38,6 +40,8 @@ archive\minizip\call_zopen64(input_pfilefunc input_filename input_mode)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [ioapi.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/ioapi.c#L18) · [ioapi.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/ioapi.h#L165) · [ioapi.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/ioapi.h#L169)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 
 <a id="method-capi_ec8ac7575e83e714"></a>
@@ -72,6 +76,8 @@ Source: [ioapi.h:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 
 <a id="method-capi_1b1f2f90001348d1"></a>
 ## `call_ztell64`
@@ -103,6 +109,8 @@ Source: [ioapi.h:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 
 <a id="method-capi_f85d4a1843b7361c"></a>
 ## `fill_fopen64_filefunc`
@@ -131,6 +139,8 @@ Source: [ioapi.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 
 <a id="method-capi_36a8aa57a3417ebf"></a>
 ## `fill_fopen_filefunc`
@@ -158,6 +168,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [ioapi.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/ioapi.h#L150)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 
 <a id="method-capi_9bd14a0bfea4b759"></a>
@@ -188,6 +200,8 @@ Source: [ioapi.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 
 <a id="method-capi_e62997b436c6391e"></a>
 ## `unzClose`
@@ -196,7 +210,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | — |
+| `file` | `unzFile` | Handle of the ZIP archive being accessed. † |
 
 **LMX result type:** `int`.
 
@@ -223,6 +237,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [unzip.c:663](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L663) · [unzip.h:194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L194) · [unzip.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L199)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 
 <a id="method-capi_060bf366faa7d41b"></a>
 ## `unzCloseCurrentFile`
@@ -231,7 +247,7 @@ Source: [unzip.c:663](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | — |
+| `file` | `unzFile` | Handle of the ZIP archive being accessed. † |
 
 **LMX result type:** `int`.
 
@@ -256,6 +272,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [unzip.c:1863](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1863) · [unzip.h:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L369) · [unzip.h:379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L379)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 
 <a id="method-capi_658d1495b170d3e4"></a>
 ## `unzGetCurrentFileInfo`
@@ -264,7 +282,7 @@ Source: [unzip.c:1863](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | — |
+| `file` | `unzFile` | Handle of the ZIP archive being accessed. † |
 | `pfile_info` | `@unz_file_info` | — |
 | `szFileName` | `@char` | — |
 | `fileNameBufferSize` | `uLong` | — |
@@ -291,7 +309,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [unzip.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L298)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 
 <a id="method-capi_e4570cbb5862b97d"></a>
@@ -301,7 +319,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | — |
+| `file` | `unzFile` | Handle of the ZIP archive being accessed. † |
 | `pfile_info` | `@unz_file_info64` | — |
 | `szFileName` | `@char` | — |
 | `fileNameBufferSize` | `uLong` | — |
@@ -330,6 +348,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [unzip.c:1003](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1003) · [unzip.h:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L289)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 
 <a id="method-capi_fa8be89d24bf47e5"></a>
 ## `unzGetCurrentFileZStreamPos64`
@@ -338,7 +358,7 @@ Source: [unzip.c:1003](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | — |
+| `file` | `unzFile` | Handle of the ZIP archive being accessed. † |
 
 **LMX result type:** `ZPOS64_T`.
 
@@ -360,6 +380,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [unzip.c:1522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1522) · [unzip.h:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L325) · [unzip.h:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L327)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 
 <a id="method-capi_33db17ed768f4f15"></a>
 ## `unzGetFilePos`
@@ -368,7 +390,7 @@ Source: [unzip.c:1522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | — |
+| `file` | `unzFile` | Handle of the ZIP archive being accessed. † |
 | `file_pos` | `@unz_file_pos` | — |
 
 **LMX result type:** `int`.
@@ -389,7 +411,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [unzip.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L265)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 
 <a id="method-capi_96ab2e37489b222f"></a>
@@ -399,7 +421,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | — |
+| `file` | `unzFile` | Handle of the ZIP archive being accessed. † |
 | `file_pos` | `@unz64_file_pos` | — |
 
 **LMX result type:** `int`.
@@ -422,6 +444,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [unzip.c:1178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1178) · [unzip.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L279)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 
 <a id="method-capi_e1c12f37dd13b9a3"></a>
 ## `unzGetGlobalComment`
@@ -430,7 +454,7 @@ Source: [unzip.c:1178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | — |
+| `file` | `unzFile` | Handle of the ZIP archive being accessed. † |
 | `szComment` | `@char` | — |
 | `uSizeBuf` | `uLong` | — |
 
@@ -458,6 +482,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [unzip.c:1908](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1908) · [unzip.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L211) · [unzip.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L217)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 
 <a id="method-capi_b6d41243e73d8c91"></a>
 ## `unzGetGlobalInfo`
@@ -466,7 +492,7 @@ Source: [unzip.c:1908](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | — |
+| `file` | `unzFile` | Handle of the ZIP archive being accessed. † |
 | `pglobal_info` | `@unz_global_info` | — |
 
 **LMX result type:** `int`.
@@ -489,6 +515,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [unzip.h:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L200) · [unzip.h:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L206)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 
 <a id="method-capi_466001e5c810b993"></a>
 ## `unzGetGlobalInfo64`
@@ -497,7 +525,7 @@ Source: [unzip.h:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | — |
+| `file` | `unzFile` | Handle of the ZIP archive being accessed. † |
 | `pglobal_info` | `@unz_global_info64` | — |
 
 **LMX result type:** `int`.
@@ -520,6 +548,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [unzip.c:683](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L683) · [unzip.h:209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L209)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 
 <a id="method-capi_0b2b96eeee1a3952"></a>
 ## `unzGetLocalExtrafield`
@@ -528,7 +558,7 @@ Source: [unzip.c:683](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | — |
+| `file` | `unzFile` | Handle of the ZIP archive being accessed. † |
 | `buf` | `voidp` | — |
 | `len` | `uint` | — |
 
@@ -563,6 +593,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [unzip.c:1808](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1808) · [unzip.h:407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L407) · [unzip.h:411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L411)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 
 <a id="method-capi_f620c092b8f55548"></a>
 ## `unzGetOffset`
@@ -571,7 +603,7 @@ Source: [unzip.c:1808](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | — |
+| `file` | `unzFile` | Handle of the ZIP archive being accessed. † |
 
 **LMX result type:** `uLong`.
 
@@ -591,7 +623,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [unzip.h:431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L431)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 
 <a id="method-capi_696813c9ed34092e"></a>
@@ -601,7 +633,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | — |
+| `file` | `unzFile` | Handle of the ZIP archive being accessed. † |
 
 **LMX result type:** `ZPOS64_T`.
 
@@ -625,6 +657,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [unzip.c:1939](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1939) · [unzip.h:429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L429) · [unzip.h:430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L430)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 
 <a id="method-capi_0032e1989976e501"></a>
 ## `unzGoToFilePos`
@@ -633,7 +667,7 @@ Source: [unzip.c:1939](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | — |
+| `file` | `unzFile` | Handle of the ZIP archive being accessed. † |
 | `file_pos` | `@unz_file_pos` | — |
 
 **LMX result type:** `int`.
@@ -654,7 +688,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [unzip.h:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L269)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 
 <a id="method-capi_84bd2d59413cb3ba"></a>
@@ -664,7 +698,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | — |
+| `file` | `unzFile` | Handle of the ZIP archive being accessed. † |
 | `file_pos` | `@const_unz64_file_pos` | — |
 
 **LMX result type:** `int`.
@@ -685,7 +719,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [unzip.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L283)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 
 <a id="method-capi_d0f4c7de13fd12e0"></a>
@@ -695,7 +729,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | — |
+| `file` | `unzFile` | Handle of the ZIP archive being accessed. † |
 
 **LMX result type:** `int`.
 
@@ -720,6 +754,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [unzip.c:1056](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1056) · [unzip.h:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L228) · [unzip.h:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L230)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 
 <a id="method-capi_a7d25b7166257f0e"></a>
 ## `unzGoToNextFile`
@@ -728,7 +764,7 @@ Source: [unzip.c:1056](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | — |
+| `file` | `unzFile` | Handle of the ZIP archive being accessed. † |
 
 **LMX result type:** `int`.
 
@@ -754,6 +790,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [unzip.c:1075](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1075) · [unzip.h:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L231) · [unzip.h:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L236)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 
 <a id="method-capi_66e0e9bcdded63f0"></a>
 ## `unzLocateFile`
@@ -762,7 +800,7 @@ Source: [unzip.c:1075](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | — |
+| `file` | `unzFile` | Handle of the ZIP archive being accessed. † |
 | `szFileName` | `const_char_ptr` | — |
 | `iCaseSensitivity` | `int` | — |
 
@@ -790,6 +828,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [unzip.c:1104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1104) · [unzip.h:237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L237) · [unzip.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L243)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 
 <a id="method-capi_7ffb05db4a74ddd6"></a>
 ## `unzOpen`
@@ -798,7 +838,7 @@ Source: [unzip.c:1104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const_char_ptr` | — |
+| `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 
 **LMX result type:** `unzFile`.
 
@@ -820,6 +860,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [unzip.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L157) · [unzip.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L167)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 
 <a id="method-capi_26f05af6945b412b"></a>
 ## `unzOpen2`
@@ -828,7 +870,7 @@ Source: [unzip.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const_char_ptr` | — |
+| `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 | `pzlib_filefunc_def` | `@zlib_filefunc_def` | — |
 
 **LMX result type:** `unzFile`.
@@ -850,6 +892,8 @@ archive\minizip\unzOpen2(input_path input_pzlib_filefunc_def)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [unzip.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L169) · [unzip.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L185)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 
 <a id="method-capi_0cef6383b6d85974"></a>
@@ -882,6 +926,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [unzip.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L187) · [unzip.h:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L192)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 
 <a id="method-capi_df6cfdd7f86c6f30"></a>
 ## `unzOpen64`
@@ -912,6 +958,8 @@ Source: [unzip.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 
 <a id="method-capi_92019bb2d44087d9"></a>
 ## `unzOpenCurrentFile`
@@ -920,7 +968,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | — |
+| `file` | `unzFile` | Handle of the ZIP archive being accessed. † |
 
 **LMX result type:** `int`.
 
@@ -942,6 +990,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [unzip.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L333) · [unzip.h:337](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L337)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 
 <a id="method-capi_4bb39c54ace803a6"></a>
 ## `unzOpenCurrentFile2`
@@ -950,7 +1000,7 @@ Source: [unzip.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | — |
+| `file` | `unzFile` | Handle of the ZIP archive being accessed. † |
 | `method` | `@int` | — |
 | `level` | `@int` | — |
 | `raw` | `int` | — |
@@ -975,6 +1025,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [unzip.h:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L345) · [unzip.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L351)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 
 <a id="method-capi_783ed20d27140428"></a>
 ## `unzOpenCurrentFile3`
@@ -983,11 +1035,11 @@ Source: [unzip.h:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | — |
+| `file` | `unzFile` | Handle of the ZIP archive being accessed. † |
 | `method` | `@int` | — |
 | `level` | `@int` | — |
 | `raw` | `int` | — |
-| `password` | `const_char_ptr` | — |
+| `password` | `const_char_ptr` | Password supplied to the authentication or key-derivation operation. † |
 
 **LMX result type:** `int`.
 
@@ -1012,6 +1064,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [unzip.c:1336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1336) · [unzip.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L355) · [unzip.h:364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L364)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 
 <a id="method-capi_ef97593434351b20"></a>
 ## `unzOpenCurrentFilePassword`
@@ -1020,8 +1074,8 @@ Source: [unzip.c:1336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | — |
-| `password` | `const_char_ptr` | — |
+| `file` | `unzFile` | Handle of the ZIP archive being accessed. † |
+| `password` | `const_char_ptr` | Password supplied to the authentication or key-derivation operation. † |
 
 **LMX result type:** `int`.
 
@@ -1043,6 +1097,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [unzip.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L338) · [unzip.h:343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L343)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 
 <a id="method-capi_09af489c1808d665"></a>
 ## `unzReadCurrentFile`
@@ -1051,7 +1107,7 @@ Source: [unzip.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | — |
+| `file` | `unzFile` | Handle of the ZIP archive being accessed. † |
 | `buf` | `voidp` | — |
 | `len` | `uint` | — |
 
@@ -1083,6 +1139,8 @@ archive\minizip\unzReadCurrentFile(input_file input_buf input_len)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [unzip.c:1539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1539) · [unzip.h:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L380) · [unzip.h:385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L385)
+
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 
 <a id="method-capi_8eee807b56a7a573"></a>
@@ -1118,6 +1176,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mztools.h:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/mztools.h#L20) · [mztools.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/mztools.h#L25)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 
 <a id="method-capi_7168f26e441cb5a5"></a>
 ## `unzSetOffset`
@@ -1126,7 +1186,7 @@ Source: [mztools.h:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | — |
+| `file` | `unzFile` | Handle of the ZIP archive being accessed. † |
 | `pos` | `uLong` | — |
 
 **LMX result type:** `int`.
@@ -1147,7 +1207,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [unzip.h:435](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L435)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 
 <a id="method-capi_97d995308904cca8"></a>
@@ -1157,7 +1217,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | — |
+| `file` | `unzFile` | Handle of the ZIP archive being accessed. † |
 | `pos` | `ZPOS64_T` | — |
 
 **LMX result type:** `int`.
@@ -1179,6 +1239,8 @@ archive\minizip\unzSetOffset64(input_file input_pos)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [unzip.h:433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L433) · [unzip.h:434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L434)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 
 <a id="method-capi_7663e78276659375"></a>
@@ -1212,6 +1274,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [unzip.c:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L292) · [unzip.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L154)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 
 <a id="method-capi_1ee9a514ffe55428"></a>
 ## `unzeof`
@@ -1220,7 +1284,7 @@ Source: [unzip.c:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | — |
+| `file` | `unzFile` | Handle of the ZIP archive being accessed. † |
 
 **LMX result type:** `int`.
 
@@ -1244,6 +1308,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [unzip.c:1786](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1786) · [unzip.h:402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L402) · [unzip.h:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L406)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 
 <a id="method-capi_77e0ca4e49272a13"></a>
 ## `unztell`
@@ -1252,7 +1318,7 @@ Source: [unzip.c:1786](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | — |
+| `file` | `unzFile` | Handle of the ZIP archive being accessed. † |
 
 **LMX result type:** `z_off_t`.
 
@@ -1281,6 +1347,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [unzip.c:1753](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1753) · [unzip.h:388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L388) · [unzip.h:399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L399)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 
 <a id="method-capi_3cab8238d2b9846a"></a>
 ## `unztell64`
@@ -1289,7 +1357,7 @@ Source: [unzip.c:1753](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `unzFile` | — |
+| `file` | `unzFile` | Handle of the ZIP archive being accessed. † |
 
 **LMX result type:** `ZPOS64_T`.
 
@@ -1309,7 +1377,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [unzip.h:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L401)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 
 <a id="method-capi_117b749d313fa3eb"></a>
@@ -1319,7 +1387,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `zipFile` | — |
+| `file` | `zipFile` | Handle of the ZIP archive being accessed. † |
 | `name` | `const_char_ptr` | — |
 
 **LMX result type:** `int`.
@@ -1342,6 +1410,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [zip.c:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.c#L467) · [zip.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L335)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 
 <a id="method-capi_b6ce2a1878178583"></a>
 ## `zipClose`
@@ -1350,7 +1420,7 @@ Source: [zip.c:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `zipFile` | — |
+| `file` | `zipFile` | Handle of the ZIP archive being accessed. † |
 | `global_comment` | `const_char_ptr` | — |
 
 **LMX result type:** `int`.
@@ -1373,6 +1443,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [zip.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L341) · [zip.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L347)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 
 <a id="method-capi_ba5531c475088d1b"></a>
 ## `zipCloseFileInZip`
@@ -1381,7 +1453,7 @@ Source: [zip.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `zipFile` | — |
+| `file` | `zipFile` | Handle of the ZIP archive being accessed. † |
 
 **LMX result type:** `int`.
 
@@ -1403,6 +1475,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [zip.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L318) · [zip.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L322)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 
 <a id="method-capi_33523d0cb3332d3e"></a>
 ## `zipCloseFileInZipRaw`
@@ -1411,7 +1485,7 @@ Source: [zip.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `zipFile` | — |
+| `file` | `zipFile` | Handle of the ZIP archive being accessed. † |
 | `uncompressed_size` | `uLong` | — |
 | `crc32` | `uLong` | — |
 
@@ -1435,6 +1509,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [zip.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L323) · [zip.h:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L327)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 
 <a id="method-capi_cbfb00ff16015f23"></a>
 ## `zipCloseFileInZipRaw64`
@@ -1443,7 +1519,7 @@ Source: [zip.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `zipFile` | — |
+| `file` | `zipFile` | Handle of the ZIP archive being accessed. † |
 | `uncompressed_size` | `ZPOS64_T` | — |
 | `crc32` | `uLong` | — |
 
@@ -1465,7 +1541,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [zip.h:331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L331)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 
 <a id="method-capi_1cd9d54730ac100a"></a>
@@ -1475,7 +1551,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pathname` | `const_char_ptr` | — |
+| `pathname` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 | `append` | `int` | — |
 
 **LMX result type:** `zipFile`.
@@ -1496,7 +1572,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [zip.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L117)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 
 <a id="method-capi_e6d33797337cf63e"></a>
@@ -1506,7 +1582,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pathname` | `const_char_ptr` | — |
+| `pathname` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 | `append` | `int` | — |
 | `globalcomment` | `@zipcharpc` | — |
 | `pzlib_filefunc_def` | `@zlib_filefunc_def` | — |
@@ -1530,6 +1606,8 @@ archive\minizip\zipOpen2(input_pathname input_append input_globalcomment input_p
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [zip.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L133) · [zip.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L138)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 
 <a id="method-capi_178e1f0e96ece663"></a>
@@ -1564,6 +1642,8 @@ Source: [zip.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 
 <a id="method-capi_f83ead02103c95db"></a>
 ## `zipOpen3`
@@ -1597,6 +1677,8 @@ Source: [zip.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 
 <a id="method-capi_88278fe620d004fc"></a>
 ## `zipOpen64`
@@ -1628,6 +1710,8 @@ Source: [zip.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 
 <a id="method-capi_7a03b01b20c55bee"></a>
 ## `zipOpenNewFileInZip`
@@ -1636,8 +1720,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `zipFile` | — |
-| `filename` | `const_char_ptr` | — |
+| `file` | `zipFile` | Handle of the ZIP archive being accessed. † |
+| `filename` | `const_char_ptr` | Name of the member inside the ZIP archive. † |
 | `zipfi` | `@const_zip_fileinfo` | — |
 | `extrafield_local` | `const_void_ptr` | — |
 | `size_extrafield_local` | `uInt` | — |
@@ -1665,7 +1749,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [zip.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L153)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 
 <a id="method-capi_84de1cc0699c54b6"></a>
@@ -1675,7 +1759,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `zipFile` | — |
+| `file` | `zipFile` | Handle of the ZIP archive being accessed. † |
 | `filename` | `const_char_ptr` | the filename in zip (if NULL, '-' without quote will be used |
 | `zipfi` | `@const_zip_fileinfo` | — |
 | `extrafield_local` | `const_void_ptr` | — |
@@ -1707,6 +1791,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [zip.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L176) · [zip.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L198)
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 
 <a id="method-capi_5075e2554c4099b3"></a>
 ## `zipOpenNewFileInZip2_64`
@@ -1715,8 +1801,8 @@ Source: [zip.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `zipFile` | — |
-| `filename` | `const_char_ptr` | — |
+| `file` | `zipFile` | Handle of the ZIP archive being accessed. † |
+| `filename` | `const_char_ptr` | Name of the member inside the ZIP archive. † |
 | `zipfi` | `@const_zip_fileinfo` | — |
 | `extrafield_local` | `const_void_ptr` | — |
 | `size_extrafield_local` | `uInt` | — |
@@ -1746,7 +1832,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [zip.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L211)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 
 <a id="method-capi_0a60ca66d565f827"></a>
@@ -1756,8 +1842,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `zipFile` | — |
-| `filename` | `const_char_ptr` | — |
+| `file` | `zipFile` | Handle of the ZIP archive being accessed. † |
+| `filename` | `const_char_ptr` | Name of the member inside the ZIP archive. † |
 | `zipfi` | `@const_zip_fileinfo` | — |
 | `extrafield_local` | `const_void_ptr` | — |
 | `size_extrafield_local` | `uInt` | — |
@@ -1770,7 +1856,7 @@ The retained source has no individual prose comment for this declaration. The si
 | `windowBits` | `int` | — |
 | `memLevel` | `int` | — |
 | `strategy` | `int` | — |
-| `password` | `const_char_ptr` | — |
+| `password` | `const_char_ptr` | Password supplied to the authentication or key-derivation operation. † |
 | `crcForCrypting` | `uLong` | — |
 
 **LMX result type:** `int`.
@@ -1793,6 +1879,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [zip.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L223) · [zip.h:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L227)
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 
 <a id="method-capi_7534e31f1393b419"></a>
 ## `zipOpenNewFileInZip3_64`
@@ -1801,8 +1889,8 @@ Source: [zip.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `zipFile` | — |
-| `filename` | `const_char_ptr` | — |
+| `file` | `zipFile` | Handle of the ZIP archive being accessed. † |
+| `filename` | `const_char_ptr` | Name of the member inside the ZIP archive. † |
 | `zipfi` | `@const_zip_fileinfo` | — |
 | `extrafield_local` | `const_void_ptr` | — |
 | `size_extrafield_local` | `uInt` | — |
@@ -1815,7 +1903,7 @@ Source: [zip.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | `windowBits` | `int` | — |
 | `memLevel` | `int` | — |
 | `strategy` | `int` | — |
-| `password` | `const_char_ptr` | — |
+| `password` | `const_char_ptr` | Password supplied to the authentication or key-derivation operation. † |
 | `crcForCrypting` | `uLong` | — |
 | `zip64` | `int` | — |
 
@@ -1837,7 +1925,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [zip.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L244)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 
 <a id="method-capi_1a19b90f198dc304"></a>
@@ -1847,8 +1935,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `zipFile` | — |
-| `filename` | `const_char_ptr` | — |
+| `file` | `zipFile` | Handle of the ZIP archive being accessed. † |
+| `filename` | `const_char_ptr` | Name of the member inside the ZIP archive. † |
 | `zipfi` | `@const_zip_fileinfo` | — |
 | `extrafield_local` | `const_void_ptr` | — |
 | `size_extrafield_local` | `uInt` | — |
@@ -1886,6 +1974,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [zip.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L262) · [zip.h:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L269)
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 
 <a id="method-capi_3ef6beb11dd92c2a"></a>
 ## `zipOpenNewFileInZip4_64`
@@ -1894,8 +1984,8 @@ Source: [zip.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `zipFile` | — |
-| `filename` | `const_char_ptr` | — |
+| `file` | `zipFile` | Handle of the ZIP archive being accessed. † |
+| `filename` | `const_char_ptr` | Name of the member inside the ZIP archive. † |
 | `zipfi` | `@const_zip_fileinfo` | — |
 | `extrafield_local` | `const_void_ptr` | — |
 | `size_extrafield_local` | `uInt` | — |
@@ -1908,7 +1998,7 @@ Source: [zip.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 | `windowBits` | `int` | — |
 | `memLevel` | `int` | — |
 | `strategy` | `int` | — |
-| `password` | `const_char_ptr` | — |
+| `password` | `const_char_ptr` | Password supplied to the authentication or key-derivation operation. † |
 | `crcForCrypting` | `uLong` | — |
 | `versionMadeBy` | `uLong` | — |
 | `flagBase` | `uLong` | — |
@@ -1937,6 +2027,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [zip.c:1267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.c#L1267) · [zip.h:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L289)
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 
 <a id="method-capi_780c5fa16b887faa"></a>
 ## `zipOpenNewFileInZip64`
@@ -1945,8 +2037,8 @@ Source: [zip.c:1267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `zipFile` | — |
-| `filename` | `const_char_ptr` | — |
+| `file` | `zipFile` | Handle of the ZIP archive being accessed. † |
+| `filename` | `const_char_ptr` | Name of the member inside the ZIP archive. † |
 | `zipfi` | `@const_zip_fileinfo` | — |
 | `extrafield_local` | `const_void_ptr` | — |
 | `size_extrafield_local` | `uInt` | — |
@@ -1975,7 +2067,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [zip.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L164)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
 
 <a id="method-capi_23b4d34b529f338e"></a>
@@ -2009,6 +2101,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [zip.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L349) · [zip.h:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L354)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+
 
 <a id="method-capi_47af86519d9a5e47"></a>
 ## `zipWriteInFileInZip`
@@ -2017,7 +2111,7 @@ Source: [zip.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `zipFile` | — |
+| `file` | `zipFile` | Handle of the ZIP archive being accessed. † |
 | `buf` | `const_void_ptr` | — |
 | `len` | `uint` | — |
 
@@ -2040,3 +2134,5 @@ archive\minizip\zipWriteInFileInZip(input_file input_buf input_len)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [zip.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L308) · [zip.h:315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L315)
+
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)

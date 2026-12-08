@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_a07c7d30624aa936"></a>
 ## `cJSONUtils_AddPatchToArray`
 
@@ -13,10 +15,10 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `array` | `cJSON_ptr_const` | — |
+| `array` | `cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
 | `operation` | `const_char_ptr_const` | — |
-| `path` | `const_char_ptr_const` | — |
-| `value` | `const_cJSON_ptr_const` | — |
+| `path` | `const_char_ptr_const` | JSON Pointer identifying the location changed by the patch operation. † |
+| `value` | `const_cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
 
 ```c
 CJSON_PUBLIC ( void ) cJSONUtils_AddPatchToArray ( cJSON * const array , const char * const operation , const char * const path , const cJSON * const value )
@@ -36,6 +38,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON_Utils.h:41](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L41) · [cJSON_Utils.h:42](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L42)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSONUtils_AddPatchToArray](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L42)
+
 
 <a id="method-capi_6f3e6a0190bcb582"></a>
 ## `cJSONUtils_ApplyPatches`
@@ -44,8 +48,8 @@ Source: [cJSON_Utils.h:41](https://github.com/DaveGamble/cJSON/blob/c859b25da029
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `cJSON_ptr_const` | — |
-| `patches` | `const_cJSON_ptr_const` | — |
+| `object` | `cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
+| `patches` | `const_cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
 
 **LMX result type:** `int`.
 
@@ -67,6 +71,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON_Utils.h:43](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L43) · [cJSON_Utils.h:44](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L44)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSONUtils_ApplyPatches](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L44)
+
 
 <a id="method-capi_0d65ca09e311aefb"></a>
 ## `cJSONUtils_ApplyPatchesCaseSensitive`
@@ -75,8 +81,8 @@ Source: [cJSON_Utils.h:43](https://github.com/DaveGamble/cJSON/blob/c859b25da029
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `cJSON_ptr_const` | — |
-| `patches` | `const_cJSON_ptr_const` | — |
+| `object` | `cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
+| `patches` | `const_cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
 
 **LMX result type:** `int`.
 
@@ -96,7 +102,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON_Utils.h:45](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L45)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSONUtils_ApplyPatchesCaseSensitive](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L45)
 
 
 <a id="method-capi_49935e5612b8f5ae"></a>
@@ -106,8 +112,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `const_cJSON_ptr_const` | — |
-| `target` | `const_cJSON_ptr_const` | — |
+| `object` | `const_cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
+| `target` | `const_cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
 
 **LMX result type:** `@char`.
 
@@ -129,6 +135,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON_Utils.h:77](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L77) · [cJSON_Utils.h:78](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L78)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSONUtils_FindPointerFromObjectTo](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L78)
+
 
 <a id="method-capi_fb19933555533426"></a>
 ## `cJSONUtils_GenerateMergePatch`
@@ -137,8 +145,8 @@ Source: [cJSON_Utils.h:77](https://github.com/DaveGamble/cJSON/blob/c859b25da029
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `from` | `cJSON_ptr_const` | — |
-| `to` | `cJSON_ptr_const` | — |
+| `from` | `cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
+| `to` | `cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
 
 **LMX result type:** `@cJSON`.
 
@@ -160,6 +168,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON_Utils.h:73](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L73) · [cJSON_Utils.h:74](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L74)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSONUtils_GenerateMergePatch](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L74)
+
 
 <a id="method-capi_fdea25977f4a30bd"></a>
 ## `cJSONUtils_GenerateMergePatchCaseSensitive`
@@ -168,8 +178,8 @@ Source: [cJSON_Utils.h:73](https://github.com/DaveGamble/cJSON/blob/c859b25da029
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `from` | `cJSON_ptr_const` | — |
-| `to` | `cJSON_ptr_const` | — |
+| `from` | `cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
+| `to` | `cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
 
 **LMX result type:** `@cJSON`.
 
@@ -189,7 +199,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON_Utils.h:75](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L75)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSONUtils_GenerateMergePatchCaseSensitive](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L75)
 
 
 <a id="method-capi_da0dc2df211ea13d"></a>
@@ -199,8 +209,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `from` | `cJSON_ptr_const` | — |
-| `to` | `cJSON_ptr_const` | — |
+| `from` | `cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
+| `to` | `cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
 
 **LMX result type:** `@cJSON`.
 
@@ -222,6 +232,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON_Utils.h:38](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L38) · [cJSON_Utils.h:39](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L39)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSONUtils_GeneratePatches](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L39)
+
 
 <a id="method-capi_c1342475a3494547"></a>
 ## `cJSONUtils_GeneratePatchesCaseSensitive`
@@ -230,8 +242,8 @@ Source: [cJSON_Utils.h:38](https://github.com/DaveGamble/cJSON/blob/c859b25da029
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `from` | `cJSON_ptr_const` | — |
-| `to` | `cJSON_ptr_const` | — |
+| `from` | `cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
+| `to` | `cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
 
 **LMX result type:** `@cJSON`.
 
@@ -251,7 +263,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON_Utils.h:40](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L40)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSONUtils_GeneratePatchesCaseSensitive](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L40)
 
 
 <a id="method-capi_1489abc5688aab5d"></a>
@@ -261,7 +273,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `cJSON_ptr_const` | — |
+| `object` | `cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
 | `pointer` | `const_char_ptr` | — |
 
 **LMX result type:** `@cJSON`.
@@ -284,6 +296,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON_Utils.h:33](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L33) · [cJSON_Utils.h:34](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L34)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSONUtils_GetPointer](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L34)
+
 
 <a id="method-capi_1081368bfd397ef5"></a>
 ## `cJSONUtils_GetPointerCaseSensitive`
@@ -292,7 +306,7 @@ Source: [cJSON_Utils.h:33](https://github.com/DaveGamble/cJSON/blob/c859b25da029
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `cJSON_ptr_const` | — |
+| `object` | `cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
 | `pointer` | `const_char_ptr` | — |
 
 **LMX result type:** `@cJSON`.
@@ -313,7 +327,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON_Utils.h:35](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L35)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSONUtils_GetPointerCaseSensitive](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L35)
 
 
 <a id="method-capi_3027d21dc7dec654"></a>
@@ -323,8 +337,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `target` | `@cJSON` | — |
-| `patch` | `const_cJSON_ptr_const` | — |
+| `target` | `@cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
+| `patch` | `const_cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
 
 **LMX result type:** `@cJSON`.
 
@@ -346,6 +360,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON_Utils.h:69](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L69) · [cJSON_Utils.h:70](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L70)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSONUtils_MergePatch](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L70)
+
 
 <a id="method-capi_5e58eb7d4eeafcb5"></a>
 ## `cJSONUtils_MergePatchCaseSensitive`
@@ -354,8 +370,8 @@ Source: [cJSON_Utils.h:69](https://github.com/DaveGamble/cJSON/blob/c859b25da029
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `target` | `@cJSON` | — |
-| `patch` | `const_cJSON_ptr_const` | — |
+| `target` | `@cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
+| `patch` | `const_cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
 
 **LMX result type:** `@cJSON`.
 
@@ -375,7 +391,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON_Utils.h:71](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L71)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSONUtils_MergePatchCaseSensitive](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L71)
 
 
 <a id="method-capi_fefb9b455083d88c"></a>
@@ -385,7 +401,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `cJSON_ptr_const` | — |
+| `object` | `cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
 
 ```c
 CJSON_PUBLIC ( void ) cJSONUtils_SortObject ( cJSON * const object )
@@ -405,6 +421,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON_Utils.h:80](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L80) · [cJSON_Utils.h:81](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L81)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSONUtils_SortObject](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L81)
+
 
 <a id="method-capi_9981830564d954f0"></a>
 ## `cJSONUtils_SortObjectCaseSensitive`
@@ -413,7 +431,7 @@ Source: [cJSON_Utils.h:80](https://github.com/DaveGamble/cJSON/blob/c859b25da029
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `cJSON_ptr_const` | — |
+| `object` | `cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
 
 ```c
 CJSON_PUBLIC ( void ) cJSONUtils_SortObjectCaseSensitive ( cJSON * const object )
@@ -431,7 +449,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON_Utils.h:82](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L82)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSONUtils_SortObjectCaseSensitive](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L82)
 
 
 <a id="method-capi_c928ad112b484a48"></a>
@@ -441,7 +459,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `cJSON_ptr_const` | — |
+| `object` | `cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
 | `name` | `const_char_ptr_const` | — |
 
 **LMX result type:** `@cJSON`.
@@ -462,7 +480,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:278](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L278)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_AddArrayToObject](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L278)
 
 
 <a id="method-capi_ae503c3f6aa00f53"></a>
@@ -472,7 +490,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `cJSON_ptr_const` | — |
+| `object` | `cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
 | `name` | `const_char_ptr_const` | — |
 | `boolean` | `const_cJSON_bool` | — |
 
@@ -494,7 +512,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:273](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L273)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_AddBoolToObject](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L273)
 
 
 <a id="method-capi_619bfe8fef63a269"></a>
@@ -504,7 +522,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `cJSON_ptr_const` | — |
+| `object` | `cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
 | `name` | `const_char_ptr_const` | — |
 
 **LMX result type:** `@cJSON`.
@@ -545,7 +563,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:272](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L272) · [test.c:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/cjson/test.c#L174)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_AddFalseToObject](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L272)
 
 
 <a id="method-capi_b4e1b120b313bb47"></a>
@@ -555,8 +573,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `array` | `@cJSON` | — |
-| `item` | `@cJSON` | — |
+| `array` | `@cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
+| `item` | `@cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
 
 **LMX result type:** `cJSON_bool`.
 
@@ -578,6 +596,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:234](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L234) · [cJSON.h:235](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L235)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_AddItemReferenceToArray](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L235)
+
 
 <a id="method-capi_ccb9c7b509eb5562"></a>
 ## `cJSON_AddItemReferenceToObject`
@@ -586,9 +606,9 @@ Source: [cJSON.h:234](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@cJSON` | — |
-| `string` | `const_char_ptr` | — |
-| `item` | `@cJSON` | — |
+| `object` | `@cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
+| `string` | `const_char_ptr` | Name of the JSON object member selected or stored by this operation. † |
+| `item` | `@cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
 
 **LMX result type:** `cJSON_bool`.
 
@@ -608,7 +628,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:236](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L236)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_AddItemReferenceToObject](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L236)
 
 
 <a id="method-capi_ef79228db58cf768"></a>
@@ -618,8 +638,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `array` | `@cJSON` | — |
-| `item` | `@cJSON` | — |
+| `array` | `@cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
+| `item` | `@cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
 
 **LMX result type:** `cJSON_bool`.
 
@@ -661,6 +681,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:227](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L227) · [cJSON.h:228](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L228) · [test.c:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/cjson/test.c#L197)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_AddItemToArray](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L228)
+
 
 <a id="method-capi_a7bba9352476a968"></a>
 ## `cJSON_AddItemToObject`
@@ -669,9 +691,9 @@ Source: [cJSON.h:227](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@cJSON` | — |
-| `string` | `const_char_ptr` | — |
-| `item` | `@cJSON` | — |
+| `object` | `@cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
+| `string` | `const_char_ptr` | Name of the JSON object member selected or stored by this operation. † |
+| `item` | `@cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
 
 **LMX result type:** `cJSON_bool`.
 
@@ -711,7 +733,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:229](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L229) · [test.c:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/cjson/test.c#L169)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_AddItemToObject](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L229)
 
 
 <a id="method-capi_8f0b8b8e2e420729"></a>
@@ -721,9 +743,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@cJSON` | — |
-| `string` | `const_char_ptr` | — |
-| `item` | `@cJSON` | — |
+| `object` | `@cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
+| `string` | `const_char_ptr` | Name of the JSON object member selected or stored by this operation. † |
+| `item` | `@cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
 
 **LMX result type:** `cJSON_bool`.
 
@@ -745,6 +767,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:230](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L230) · [cJSON.h:233](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L233)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_AddItemToObjectCS](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L233)
+
 
 <a id="method-capi_0b051d5f7a7d4b73"></a>
 ## `cJSON_AddNullToObject`
@@ -753,7 +777,7 @@ Source: [cJSON.h:230](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `cJSON_ptr_const` | — |
+| `object` | `cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
 | `name` | `const_char_ptr_const` | — |
 
 **LMX result type:** `@cJSON`.
@@ -776,6 +800,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:268](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L268) · [cJSON.h:270](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L270)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_AddNullToObject](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L270)
+
 
 <a id="method-capi_baa5a20a052977bd"></a>
 ## `cJSON_AddNumberToObject`
@@ -784,7 +810,7 @@ Source: [cJSON.h:268](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `cJSON_ptr_const` | — |
+| `object` | `cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
 | `name` | `const_char_ptr_const` | — |
 | `number` | `const_double` | — |
 
@@ -826,7 +852,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:274](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L274) · [test.c:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/cjson/test.c#L172)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_AddNumberToObject](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L274)
 
 
 <a id="method-capi_ad1fcafe6f903629"></a>
@@ -836,7 +862,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `cJSON_ptr_const` | — |
+| `object` | `cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
 | `name` | `const_char_ptr_const` | — |
 
 **LMX result type:** `@cJSON`.
@@ -857,7 +883,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:277](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L277)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_AddObjectToObject](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L277)
 
 
 <a id="method-capi_2b2aade8d745c3fa"></a>
@@ -867,7 +893,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `cJSON_ptr_const` | — |
+| `object` | `cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
 | `name` | `const_char_ptr_const` | — |
 | `raw` | `const_char_ptr_const` | — |
 
@@ -889,7 +915,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:276](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L276)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_AddRawToObject](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L276)
 
 
 <a id="method-capi_123a39cfe586905a"></a>
@@ -899,9 +925,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `cJSON_ptr_const` | — |
+| `object` | `cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
 | `name` | `const_char_ptr_const` | — |
-| `string` | `const_char_ptr_const` | — |
+| `string` | `const_char_ptr_const` | Name of the JSON object member selected or stored by this operation. † |
 
 **LMX result type:** `@cJSON`.
 
@@ -941,7 +967,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:275](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L275) · [test.c:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/cjson/test.c#L171)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_AddStringToObject](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L275)
 
 
 <a id="method-capi_96b4a336b95e6828"></a>
@@ -951,7 +977,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `cJSON_ptr_const` | — |
+| `object` | `cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
 | `name` | `const_char_ptr_const` | — |
 
 **LMX result type:** `@cJSON`.
@@ -972,7 +998,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:271](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L271)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_AddTrueToObject](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L271)
 
 
 <a id="method-capi_8f265bd96daedb57"></a>
@@ -982,8 +1008,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const_cJSON_ptr_const` | — |
-| `b` | `const_cJSON_ptr_const` | — |
+| `a` | `const_cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
+| `b` | `const_cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
 | `case_sensitive` | `const_cJSON_bool` | — |
 
 **LMX result type:** `cJSON_bool`.
@@ -1005,6 +1031,8 @@ document\json\cjson\Compare(input_a input_b input_case_sensitive)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [cJSON.h:259](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L259) · [cJSON.h:261](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L261)
+
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_Compare](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L261)
 
 
 <a id="method-capi_ddc3525e2fb4c934"></a>
@@ -1054,6 +1082,8 @@ Source: [cJSON.h:209](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_CreateArray](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L209)
+
 
 <a id="method-capi_12d7a6c318ff6b47"></a>
 ## `cJSON_CreateArrayReference`
@@ -1062,7 +1092,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `child` | `@const_cJSON` | — |
+| `child` | `@const_cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
 
 **LMX result type:** `@cJSON`.
 
@@ -1082,7 +1112,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:218](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L218)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_CreateArrayReference](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L218)
 
 
 <a id="method-capi_0ec1f23e77ce61c8"></a>
@@ -1113,6 +1143,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [cJSON.h:204](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L204)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_CreateBool](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L204)
 
 
 <a id="method-capi_6de62591e40aaef6"></a>
@@ -1145,6 +1177,8 @@ Source: [cJSON.h:224](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_CreateDoubleArray](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L224)
+
 
 <a id="method-capi_8d882cbd2e36b344"></a>
 ## `cJSON_CreateFalse`
@@ -1172,6 +1206,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [cJSON.h:203](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L203)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_CreateFalse](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L203)
 
 
 <a id="method-capi_73a73a8a11767810"></a>
@@ -1203,6 +1239,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [cJSON.h:223](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L223)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_CreateFloatArray](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L223)
 
 
 <a id="method-capi_d868d9881e6c8bea"></a>
@@ -1255,6 +1293,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:220](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L220) · [cJSON.h:222](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L222) · [test.c:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/cjson/test.c#L197)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_CreateIntArray](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L222)
+
 
 <a id="method-capi_55eb6cb3082f6b16"></a>
 ## `cJSON_CreateNull`
@@ -1282,6 +1322,8 @@ document\json\cjson\CreateNull()
 This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 Source: [cJSON.h:200](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L200) · [cJSON.h:201](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L201)
+
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_CreateNull](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L201)
 
 
 <a id="method-capi_72fec9bea70cfa89"></a>
@@ -1312,6 +1354,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [cJSON.h:205](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L205)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_CreateNumber](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L205)
 
 
 <a id="method-capi_06f026ea9c0a7001"></a>
@@ -1361,6 +1405,8 @@ Source: [cJSON.h:210](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_CreateObject](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L210)
+
 
 <a id="method-capi_4572a5afe012f72c"></a>
 ## `cJSON_CreateObjectReference`
@@ -1369,7 +1415,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `child` | `@const_cJSON` | — |
+| `child` | `@const_cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
 
 **LMX result type:** `@cJSON`.
 
@@ -1390,6 +1436,8 @@ document\json\cjson\CreateObjectReference(input_child)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [cJSON.h:215](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L215) · [cJSON.h:217](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L217)
+
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_CreateObjectReference](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L217)
 
 
 <a id="method-capi_15c90a02fae96779"></a>
@@ -1421,6 +1469,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:207](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L207) · [cJSON.h:208](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L208)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_CreateRaw](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L208)
+
 
 <a id="method-capi_0896bc4d15671f96"></a>
 ## `cJSON_CreateString`
@@ -1429,7 +1479,7 @@ Source: [cJSON.h:207](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `string` | `const_char_ptr` | — |
+| `string` | `const_char_ptr` | Character data processed by this text operation. † |
 
 **LMX result type:** `@cJSON`.
 
@@ -1469,7 +1519,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:206](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L206) · [test.c:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/cjson/test.c#L169)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_CreateString](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L206)
 
 
 <a id="method-capi_6a4825ad69241e2d"></a>
@@ -1522,6 +1572,8 @@ Source: [cJSON.h:225](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_CreateStringArray](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L225)
+
 
 <a id="method-capi_572f2d4478e81705"></a>
 ## `cJSON_CreateStringReference`
@@ -1530,7 +1582,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `string` | `const_char_ptr` | — |
+| `string` | `const_char_ptr` | Character data processed by this text operation. † |
 
 **LMX result type:** `@cJSON`.
 
@@ -1551,6 +1603,8 @@ document\json\cjson\CreateStringReference(input_string)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [cJSON.h:212](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L212) · [cJSON.h:214](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L214)
+
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_CreateStringReference](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L214)
 
 
 <a id="method-capi_c22f956b8c477581"></a>
@@ -1580,6 +1634,8 @@ Source: [cJSON.h:202](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_CreateTrue](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L202)
+
 
 <a id="method-capi_c285911607d0ab37"></a>
 ## `cJSON_Delete`
@@ -1588,7 +1644,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `@cJSON` | — |
+| `item` | `@cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
 
 ```c
 CJSON_PUBLIC ( void ) cJSON_Delete ( cJSON * item )
@@ -1628,6 +1684,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:170](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L170) · [cJSON.h:171](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L171) · [test.c:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/cjson/test.c#L179)
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_Delete](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L171)
+
 
 <a id="method-capi_5516e9f341108c34"></a>
 ## `cJSON_DeleteItemFromArray`
@@ -1636,7 +1694,7 @@ Source: [cJSON.h:170](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `array` | `@cJSON` | — |
+| `array` | `@cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
 | `which` | `int` | — |
 
 ```c
@@ -1655,7 +1713,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:241](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L241)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_DeleteItemFromArray](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L241)
 
 
 <a id="method-capi_6a81a6b560582431"></a>
@@ -1665,8 +1723,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@cJSON` | — |
-| `string` | `const_char_ptr` | — |
+| `object` | `@cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
+| `string` | `const_char_ptr` | Name of the JSON object member selected or stored by this operation. † |
 
 ```c
 CJSON_PUBLIC ( void ) cJSON_DeleteItemFromObject ( cJSON * object , const char * string )
@@ -1684,7 +1742,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:244](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L244)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_DeleteItemFromObject](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L244)
 
 
 <a id="method-capi_0f9e66223f1bfa29"></a>
@@ -1694,8 +1752,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@cJSON` | — |
-| `string` | `const_char_ptr` | — |
+| `object` | `@cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
+| `string` | `const_char_ptr` | Name of the JSON object member selected or stored by this operation. † |
 
 ```c
 CJSON_PUBLIC ( void ) cJSON_DeleteItemFromObjectCaseSensitive ( cJSON * object , const char * string )
@@ -1713,7 +1771,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:245](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L245)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_DeleteItemFromObjectCaseSensitive](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L245)
 
 
 <a id="method-capi_96fd59068a047c58"></a>
@@ -1723,7 +1781,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `array` | `@cJSON` | — |
+| `array` | `@cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
 | `which` | `int` | — |
 
 **LMX result type:** `@cJSON`.
@@ -1744,7 +1802,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:240](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L240)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_DetachItemFromArray](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L240)
 
 
 <a id="method-capi_b7e2e074353e57a1"></a>
@@ -1754,8 +1812,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@cJSON` | — |
-| `string` | `const_char_ptr` | — |
+| `object` | `@cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
+| `string` | `const_char_ptr` | Name of the JSON object member selected or stored by this operation. † |
 
 **LMX result type:** `@cJSON`.
 
@@ -1775,7 +1833,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:242](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L242)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_DetachItemFromObject](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L242)
 
 
 <a id="method-capi_a7e695f9f8d08be0"></a>
@@ -1785,8 +1843,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@cJSON` | — |
-| `string` | `const_char_ptr` | — |
+| `object` | `@cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
+| `string` | `const_char_ptr` | Name of the JSON object member selected or stored by this operation. † |
 
 **LMX result type:** `@cJSON`.
 
@@ -1806,7 +1864,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:243](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L243)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_DetachItemFromObjectCaseSensitive](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L243)
 
 
 <a id="method-capi_c0efa9342246610d"></a>
@@ -1816,8 +1874,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parent` | `@cJSON` | — |
-| `item` | `cJSON_ptr_const` | — |
+| `parent` | `@cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
+| `item` | `cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
 
 **LMX result type:** `@cJSON`.
 
@@ -1839,6 +1897,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:238](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L238) · [cJSON.h:239](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L239)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_DetachItemViaPointer](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L239)
+
 
 <a id="method-capi_bc19b8166d03b36f"></a>
 ## `cJSON_Duplicate`
@@ -1847,7 +1907,7 @@ Source: [cJSON.h:238](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `@const_cJSON` | — |
+| `item` | `@const_cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
 | `recurse` | `cJSON_bool` | — |
 
 **LMX result type:** `@cJSON`.
@@ -1870,6 +1930,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:254](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L254) · [cJSON.h:255](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L255)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_Duplicate](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L255)
+
 
 <a id="method-capi_7ab11c51415909db"></a>
 ## `cJSON_GetArrayItem`
@@ -1878,7 +1940,7 @@ Source: [cJSON.h:254](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `array` | `@const_cJSON` | — |
+| `array` | `@const_cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
 | `index` | `int` | — |
 
 **LMX result type:** `@cJSON`.
@@ -1901,6 +1963,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:175](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L175) · [cJSON.h:176](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L176)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_GetArrayItem](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L176)
+
 
 <a id="method-capi_7996a557560719f4"></a>
 ## `cJSON_GetArraySize`
@@ -1909,7 +1973,7 @@ Source: [cJSON.h:175](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `array` | `@const_cJSON` | — |
+| `array` | `@const_cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
 
 **LMX result type:** `int`.
 
@@ -1930,6 +1994,8 @@ document\json\cjson\GetArraySize(input_array)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [cJSON.h:173](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L173) · [cJSON.h:174](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L174)
+
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_GetArraySize](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L174)
 
 
 <a id="method-capi_34d6625128c4b72a"></a>
@@ -1959,6 +2025,8 @@ This operation takes no arguments. Its native build profile and documented prere
 
 Source: [cJSON.h:181](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L181) · [cJSON.h:182](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L182)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_GetErrorPtr](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L182)
+
 
 <a id="method-capi_298964f847a81abd"></a>
 ## `cJSON_GetNumberValue`
@@ -1967,7 +2035,7 @@ Source: [cJSON.h:181](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `const_cJSON_ptr_const` | — |
+| `item` | `const_cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
 
 **LMX result type:** `double`.
 
@@ -1987,7 +2055,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:186](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L186)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_GetNumberValue](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L186)
 
 
 <a id="method-capi_4fc6f4796a64735d"></a>
@@ -1997,8 +2065,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `const_cJSON_ptr_const` | — |
-| `string` | `const_char_ptr_const` | — |
+| `object` | `const_cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
+| `string` | `const_char_ptr_const` | Name of the JSON object member selected or stored by this operation. † |
 
 **LMX result type:** `@cJSON`.
 
@@ -2020,6 +2088,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:177](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L177) · [cJSON.h:178](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L178)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_GetObjectItem](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L178)
+
 
 <a id="method-capi_d0b754680b26cd14"></a>
 ## `cJSON_GetObjectItemCaseSensitive`
@@ -2028,8 +2098,8 @@ Source: [cJSON.h:177](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `const_cJSON_ptr_const` | — |
-| `string` | `const_char_ptr_const` | — |
+| `object` | `const_cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
+| `string` | `const_char_ptr_const` | Name of the JSON object member selected or stored by this operation. † |
 
 **LMX result type:** `@cJSON`.
 
@@ -2049,7 +2119,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:179](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L179)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_GetObjectItemCaseSensitive](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L179)
 
 
 <a id="method-capi_262fa54ff6113e0d"></a>
@@ -2059,7 +2129,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `const_cJSON_ptr_const` | — |
+| `item` | `const_cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
 
 **LMX result type:** `@char`.
 
@@ -2081,6 +2151,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:184](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L184) · [cJSON.h:185](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L185)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_GetStringValue](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L185)
+
 
 <a id="method-capi_0c8915191b68c279"></a>
 ## `cJSON_HasObjectItem`
@@ -2089,8 +2161,8 @@ Source: [cJSON.h:184](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@const_cJSON` | — |
-| `string` | `const_char_ptr` | — |
+| `object` | `@const_cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
+| `string` | `const_char_ptr` | Name of the JSON object member selected or stored by this operation. † |
 
 **LMX result type:** `cJSON_bool`.
 
@@ -2110,7 +2182,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:180](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L180)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_HasObjectItem](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L180)
 
 
 <a id="method-capi_df737a5add77b3f8"></a>
@@ -2140,6 +2212,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:149](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L149) · [cJSON.h:150](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L150)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_InitHooks](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L150)
+
 
 <a id="method-capi_0f91941d3da3dfc9"></a>
 ## `cJSON_InsertItemInArray`
@@ -2148,9 +2222,9 @@ Source: [cJSON.h:149](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `array` | `@cJSON` | — |
+| `array` | `@cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
 | `which` | `int` | — |
-| `newitem` | `@cJSON` | — |
+| `newitem` | `@cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
 
 **LMX result type:** `cJSON_bool`.
 
@@ -2172,6 +2246,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:247](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L247) · [cJSON.h:248](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L248)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_InsertItemInArray](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L248)
+
 
 <a id="method-capi_40f72071b318024b"></a>
 ## `cJSON_IsArray`
@@ -2180,7 +2256,7 @@ Source: [cJSON.h:247](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `const_cJSON_ptr_const` | — |
+| `item` | `const_cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
 
 **LMX result type:** `cJSON_bool`.
 
@@ -2200,7 +2276,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:196](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L196)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_IsArray](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L196)
 
 
 <a id="method-capi_6a0ddea37a20d74e"></a>
@@ -2210,7 +2286,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `const_cJSON_ptr_const` | — |
+| `item` | `const_cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
 
 **LMX result type:** `cJSON_bool`.
 
@@ -2230,7 +2306,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:192](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L192)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_IsBool](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L192)
 
 
 <a id="method-capi_c571cb2e33aa3ded"></a>
@@ -2240,7 +2316,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `const_cJSON_ptr_const` | — |
+| `item` | `const_cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
 
 **LMX result type:** `cJSON_bool`.
 
@@ -2260,7 +2336,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:190](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L190)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_IsFalse](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L190)
 
 
 <a id="method-capi_f6edb7b8f71c3b58"></a>
@@ -2270,7 +2346,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `const_cJSON_ptr_const` | — |
+| `item` | `const_cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
 
 **LMX result type:** `cJSON_bool`.
 
@@ -2292,6 +2368,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:188](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L188) · [cJSON.h:189](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L189)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_IsInvalid](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L189)
+
 
 <a id="method-capi_947bbfc53ed53b1c"></a>
 ## `cJSON_IsNull`
@@ -2300,7 +2378,7 @@ Source: [cJSON.h:188](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `const_cJSON_ptr_const` | — |
+| `item` | `const_cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
 
 **LMX result type:** `cJSON_bool`.
 
@@ -2320,7 +2398,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:193](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L193)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_IsNull](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L193)
 
 
 <a id="method-capi_b9de74b4c3d2ce70"></a>
@@ -2330,7 +2408,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `const_cJSON_ptr_const` | — |
+| `item` | `const_cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
 
 **LMX result type:** `cJSON_bool`.
 
@@ -2350,7 +2428,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:194](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L194)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_IsNumber](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L194)
 
 
 <a id="method-capi_a563c3dcd6c9d40b"></a>
@@ -2360,7 +2438,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `const_cJSON_ptr_const` | — |
+| `item` | `const_cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
 
 **LMX result type:** `cJSON_bool`.
 
@@ -2380,7 +2458,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:197](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L197)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_IsObject](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L197)
 
 
 <a id="method-capi_3c12740fda6d7661"></a>
@@ -2390,7 +2468,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `const_cJSON_ptr_const` | — |
+| `item` | `const_cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
 
 **LMX result type:** `cJSON_bool`.
 
@@ -2410,7 +2488,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:198](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L198)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_IsRaw](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L198)
 
 
 <a id="method-capi_cfea6d78c22a84c5"></a>
@@ -2420,7 +2498,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `const_cJSON_ptr_const` | — |
+| `item` | `const_cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
 
 **LMX result type:** `cJSON_bool`.
 
@@ -2440,7 +2518,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:195](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L195)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_IsString](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L195)
 
 
 <a id="method-capi_451fad2f91a06a8f"></a>
@@ -2450,7 +2528,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `const_cJSON_ptr_const` | — |
+| `item` | `const_cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
 
 **LMX result type:** `cJSON_bool`.
 
@@ -2470,7 +2548,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:191](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L191)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_IsTrue](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L191)
 
 
 <a id="method-capi_b9b4174e0abfe58c"></a>
@@ -2499,6 +2577,8 @@ document\json\cjson\Minify(input_json)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [cJSON.h:263](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L263) · [cJSON.h:266](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L266)
+
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_Minify](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L266)
 
 
 <a id="method-capi_c222152e596a3f84"></a>
@@ -2530,6 +2610,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:153](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L153) · [cJSON.h:154](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L154)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Parsing](https://en.wikipedia.org/wiki/Parsing) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_Parse](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L154)
+
 
 <a id="method-capi_38d234b288ea6b0c"></a>
 ## `cJSON_ParseWithLength`
@@ -2560,6 +2642,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [cJSON.h:155](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L155)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Parsing](https://en.wikipedia.org/wiki/Parsing) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_ParseWithLength](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L155)
 
 
 <a id="method-capi_2f39b2e2b0a8865a"></a>
@@ -2594,6 +2678,8 @@ Source: [cJSON.h:159](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Parsing](https://en.wikipedia.org/wiki/Parsing) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_ParseWithLengthOpts](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L159)
+
 
 <a id="method-capi_dd90774df991f74c"></a>
 ## `cJSON_ParseWithOpts`
@@ -2626,6 +2712,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:157](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L157) · [cJSON.h:158](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L158)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Parsing](https://en.wikipedia.org/wiki/Parsing) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_ParseWithOpts](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L158)
+
 
 <a id="method-capi_daa1ad85f1c3d335"></a>
 ## `cJSON_Print`
@@ -2634,7 +2722,7 @@ Source: [cJSON.h:157](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `@const_cJSON` | — |
+| `item` | `@const_cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
 
 **LMX result type:** `@char`.
 
@@ -2676,6 +2764,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:161](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L161) · [cJSON.h:162](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L162) · [test.c:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/cjson/test.c#L53)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_Print](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L162)
+
 
 <a id="method-capi_637eec934817bced"></a>
 ## `cJSON_PrintBuffered`
@@ -2684,7 +2774,7 @@ Source: [cJSON.h:161](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `@const_cJSON` | — |
+| `item` | `@const_cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
 | `prebuffer` | `int` | — |
 | `fmt` | `cJSON_bool` | — |
 
@@ -2708,6 +2798,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:165](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L165) · [cJSON.h:166](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L166)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_PrintBuffered](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L166)
+
 
 <a id="method-capi_f95daf60173b78e0"></a>
 ## `cJSON_PrintPreallocated`
@@ -2716,7 +2808,7 @@ Source: [cJSON.h:165](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `@cJSON` | — |
+| `item` | `@cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
 | `buffer` | `@char` | — |
 | `length` | `const_int` | — |
 | `format` | `const_cJSON_bool` | — |
@@ -2761,6 +2853,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:168](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L168) · [cJSON.h:169](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L169) · [test.c:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/cjson/test.c#L75)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_PrintPreallocated](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L169)
+
 
 <a id="method-capi_7a063f6659c8e1d6"></a>
 ## `cJSON_PrintUnformatted`
@@ -2769,7 +2863,7 @@ Source: [cJSON.h:168](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `item` | `@const_cJSON` | — |
+| `item` | `@const_cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
 
 **LMX result type:** `@char`.
 
@@ -2791,6 +2885,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:163](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L163) · [cJSON.h:164](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L164)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_PrintUnformatted](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L164)
+
 
 <a id="method-capi_e8fcbd1498ab55f2"></a>
 ## `cJSON_ReplaceItemInArray`
@@ -2799,9 +2895,9 @@ Source: [cJSON.h:163](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `array` | `@cJSON` | — |
+| `array` | `@cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
 | `which` | `int` | — |
-| `newitem` | `@cJSON` | — |
+| `newitem` | `@cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
 
 **LMX result type:** `cJSON_bool`.
 
@@ -2821,7 +2917,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:250](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L250)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_ReplaceItemInArray](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L250)
 
 
 <a id="method-capi_b287c1ebacdd63b8"></a>
@@ -2831,9 +2927,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@cJSON` | — |
-| `string` | `const_char_ptr` | — |
-| `newitem` | `@cJSON` | — |
+| `object` | `@cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
+| `string` | `const_char_ptr` | Name of the JSON object member selected or stored by this operation. † |
+| `newitem` | `@cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
 
 **LMX result type:** `cJSON_bool`.
 
@@ -2853,7 +2949,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:251](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L251)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_ReplaceItemInObject](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L251)
 
 
 <a id="method-capi_91544beecd21763f"></a>
@@ -2863,9 +2959,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@cJSON` | — |
-| `string` | `const_char_ptr` | — |
-| `newitem` | `@cJSON` | — |
+| `object` | `@cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
+| `string` | `const_char_ptr` | Name of the JSON object member selected or stored by this operation. † |
+| `newitem` | `@cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
 
 **LMX result type:** `cJSON_bool`.
 
@@ -2885,7 +2981,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:252](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L252)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_ReplaceItemInObjectCaseSensitive](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L252)
 
 
 <a id="method-capi_e6ef052750e8a8e5"></a>
@@ -2895,9 +2991,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parent` | `cJSON_ptr_const` | — |
-| `item` | `cJSON_ptr_const` | — |
-| `replacement` | `@cJSON` | — |
+| `parent` | `cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
+| `item` | `cJSON_ptr_const` | Node representing a JSON value and its links within a JSON object or array. † |
+| `replacement` | `@cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
 
 **LMX result type:** `cJSON_bool`.
 
@@ -2917,7 +3013,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:249](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L249)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_ReplaceItemViaPointer](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L249)
 
 
 <a id="method-capi_64fd9ff7160b37f2"></a>
@@ -2927,7 +3023,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@cJSON` | — |
+| `object` | `@cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
 | `number` | `double` | — |
 
 **LMX result type:** `double`.
@@ -2950,6 +3046,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cJSON.h:282](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L282) · [cJSON.h:283](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L283)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_SetNumberHelper](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L283)
+
 
 <a id="method-capi_e0fcbbfe16a474bd"></a>
 ## `cJSON_SetValuestring`
@@ -2958,7 +3056,7 @@ Source: [cJSON.h:282](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@cJSON` | — |
+| `object` | `@cJSON` | Node representing a JSON value and its links within a JSON object or array. † |
 | `valuestring` | `const_char_ptr` | — |
 
 **LMX result type:** `@char`.
@@ -2980,6 +3078,8 @@ document\json\cjson\SetValuestring(input_object input_valuestring)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [cJSON.h:285](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L285) · [cJSON.h:286](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L286)
+
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_SetValuestring](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L286)
 
 
 <a id="method-capi_f06f233d0a8ebb48"></a>
@@ -3028,6 +3128,8 @@ This operation takes no arguments. Its native build profile and documented prere
 
 Source: [cJSON.h:146](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L146) · [cJSON.h:147](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L147) · [test.c:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/cjson/test.c#L262)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_Version](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L147)
+
 
 <a id="method-capi_82f823ad5301e890"></a>
 ## `cJSON_free`
@@ -3055,6 +3157,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [cJSON.h:300](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L300)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_free](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L300)
 
 
 <a id="method-capi_a969b97d074e0f05"></a>
@@ -3085,3 +3189,5 @@ document\json\cjson\malloc(input_size)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [cJSON.h:298](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L298) · [cJSON.h:299](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L299)
+
+**Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_malloc](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L299)

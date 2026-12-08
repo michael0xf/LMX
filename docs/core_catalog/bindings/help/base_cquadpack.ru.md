@@ -6,6 +6,8 @@
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
+† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+
 <a id="method-capi_7b935e9c40a7af12"></a>
 ## `c99_quad_dqagi`
 
@@ -13,14 +15,14 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c99_quad_1d_func` | — |
+| `func` | `c99_quad_1d_func` | Обработчик подынтегральной функции для квадратурного алгоритма. † |
 | `bound` | `double` | — |
 | `inf` | `int` | — |
-| `epsabs` | `double` | — |
-| `epsrel` | `double` | — |
-| `abserr` | `@double` | — |
-| `neval` | `@int` | — |
-| `ier` | `@int` | — |
+| `epsabs` | `double` | Требуемый допуск абсолютной ошибки оценки интеграла. † |
+| `epsrel` | `double` | Требуемый допуск относительной ошибки оценки интеграла. † |
+| `abserr` | `@double` | Оценка абсолютной ошибки численного интеграла. † |
+| `neval` | `@int` | Количество выполненных вычислений подынтегральной функции. † |
+| `ier` | `@int` | Код состояния с результатом сходимости или проблемой интегрирования. † |
 
 **Тип результата LMX:** `double`.
 
@@ -42,6 +44,8 @@ math\integrate\cquadpack\c99_quad_dqagi(input_func input_bound input_inf input_e
 
 Источник: [c99_quad.h:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/c99_quad.h#L22) · [c99_quad.h:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/c99_quad.h#L23)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
+
 
 <a id="method-capi_38c8a21c4af2c115"></a>
 ## `c99_quad_dqags`
@@ -50,14 +54,14 @@ math\integrate\cquadpack\c99_quad_dqagi(input_func input_bound input_inf input_e
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c99_quad_1d_func` | — |
-| `a` | `double` | — |
-| `b` | `double` | — |
-| `epsabs` | `double` | — |
-| `epsrel` | `double` | — |
-| `abserr` | `@double` | — |
-| `neval` | `@int` | — |
-| `ier` | `@int` | — |
+| `func` | `c99_quad_1d_func` | Обработчик подынтегральной функции для квадратурного алгоритма. † |
+| `a` | `double` | Первый конец интервала интегрирования. † |
+| `b` | `double` | Второй конец интервала интегрирования. † |
+| `epsabs` | `double` | Требуемый допуск абсолютной ошибки оценки интеграла. † |
+| `epsrel` | `double` | Требуемый допуск относительной ошибки оценки интеграла. † |
+| `abserr` | `@double` | Оценка абсолютной ошибки численного интеграла. † |
+| `neval` | `@int` | Количество выполненных вычислений подынтегральной функции. † |
+| `ier` | `@int` | Код состояния с результатом сходимости или проблемой интегрирования. † |
 
 **Тип результата LMX:** `double`.
 
@@ -79,6 +83,8 @@ math\integrate\cquadpack\c99_quad_dqags(input_func input_a input_b input_epsabs 
 
 Источник: [c99_quad.h:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/c99_quad.h#L17) · [c99_quad.h:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/c99_quad.h#L20)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
+
 
 <a id="method-capi_54d41e5bca757aee"></a>
 ## `c99_quad_dqk21`
@@ -87,12 +93,12 @@ math\integrate\cquadpack\c99_quad_dqags(input_func input_a input_b input_epsabs 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c99_quad_1d_func` | — |
-| `a` | `double` | — |
-| `b` | `double` | — |
-| `abserr` | `@double` | — |
-| `resabs` | `@double` | — |
-| `resasc` | `@double` | — |
+| `func` | `c99_quad_1d_func` | Обработчик подынтегральной функции для квадратурного алгоритма. † |
+| `a` | `double` | Первый конец интервала интегрирования. † |
+| `b` | `double` | Второй конец интервала интегрирования. † |
+| `abserr` | `@double` | Оценка абсолютной ошибки численного интеграла. † |
+| `resabs` | `@double` | Квадратурная оценка интеграла абсолютного значения подынтегральной функции. † |
+| `resasc` | `@double` | Квадратурная оценка абсолютного отклонения от среднего по интервалу. † |
 
 **Тип результата LMX:** `double`.
 
@@ -114,6 +120,8 @@ math\integrate\cquadpack\c99_quad_dqk21(input_func input_a input_b input_abserr 
 
 Источник: [c99_quad.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/c99_quad.h#L25) · [c99_quad.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/c99_quad.h#L26)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
+
 
 <a id="method-capi_bfe184924f58ef50"></a>
 ## `c99_quad_qmc_sobol`
@@ -122,10 +130,10 @@ math\integrate\cquadpack\c99_quad_dqk21(input_func input_a input_b input_abserr 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c99_quad_nd_func` | — |
+| `func` | `c99_quad_nd_func` | Обработчик подынтегральной функции для квадратурного алгоритма. † |
 | `dim` | `int` | — |
 | `num_samples` | `int` | — |
-| `userdata` | `@` | — |
+| `userdata` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 **Тип результата LMX:** `double`.
 
@@ -147,6 +155,8 @@ math\integrate\cquadpack\c99_quad_qmc_sobol(input_func input_dim input_num_sampl
 
 Источник: [c99_quad.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/c99_quad.h#L29) · [c99_quad.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/c99_quad.h#L34)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
+
 
 <a id="method-capi_503910d32201e417"></a>
 ## `lmx_quadpack_G_K15`
@@ -155,13 +165,13 @@ math\integrate\cquadpack\c99_quad_qmc_sobol(input_func input_dim input_num_sampl
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | — |
-| `a` | `double` | — |
-| `b` | `double` | — |
-| `abserr` | `@double` | — |
-| `resabs` | `@double` | — |
-| `resasc` | `@double` | — |
-| `user_data` | `@` | — |
+| `f` | `lmx_quadpack_dq_function_type` | Обработчик подынтегральной функции для квадратурного алгоритма. † |
+| `a` | `double` | Первый конец интервала интегрирования. † |
+| `b` | `double` | Второй конец интервала интегрирования. † |
+| `abserr` | `@double` | Оценка абсолютной ошибки численного интеграла. † |
+| `resabs` | `@double` | Квадратурная оценка интеграла абсолютного значения подынтегральной функции. † |
+| `resasc` | `@double` | Квадратурная оценка абсолютного отклонения от среднего по интервалу. † |
+| `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 **Тип результата LMX:** `double`.
 
@@ -183,6 +193,8 @@ math\integrate\cquadpack\lmx_quadpack_G_K15(input_f input_a input_b input_abserr
 
 Источник: [lmx_quadpack.h:11](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L11) · [lmx_quadpack.h:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L12)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
+
 
 <a id="method-capi_4ad1d122c9cf0e29"></a>
 ## `lmx_quadpack_G_K15I`
@@ -191,15 +203,15 @@ math\integrate\cquadpack\lmx_quadpack_G_K15(input_f input_a input_b input_abserr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | — |
+| `f` | `lmx_quadpack_dq_function_type` | Обработчик подынтегральной функции для квадратурного алгоритма. † |
 | `boun` | `double` | — |
 | `inf` | `int` | — |
-| `a` | `double` | — |
-| `b` | `double` | — |
-| `abserr` | `@double` | — |
-| `resabs` | `@double` | — |
-| `resasc` | `@double` | — |
-| `user_data` | `@` | — |
+| `a` | `double` | Первый конец интервала интегрирования. † |
+| `b` | `double` | Второй конец интервала интегрирования. † |
+| `abserr` | `@double` | Оценка абсолютной ошибки численного интеграла. † |
+| `resabs` | `@double` | Квадратурная оценка интеграла абсолютного значения подынтегральной функции. † |
+| `resasc` | `@double` | Квадратурная оценка абсолютного отклонения от среднего по интервалу. † |
+| `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 **Тип результата LMX:** `double`.
 
@@ -221,6 +233,8 @@ math\integrate\cquadpack\lmx_quadpack_G_K15I(input_f input_boun input_inf input_
 
 Источник: [lmx_quadpack.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L25) · [lmx_quadpack.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L26)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
+
 
 <a id="method-capi_e8c5411c6cf317f1"></a>
 ## `lmx_quadpack_G_K15W`
@@ -229,19 +243,19 @@ math\integrate\cquadpack\lmx_quadpack_G_K15I(input_f input_boun input_inf input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | — |
+| `f` | `lmx_quadpack_dq_function_type` | Обработчик подынтегральной функции для квадратурного алгоритма. † |
 | `w` | `lmx_quadpack_G_K15W_w_callback` | — |
 | `p1` | `double` | — |
 | `p2` | `double` | — |
 | `p3` | `double` | — |
 | `p4` | `double` | — |
 | `kp` | `int` | — |
-| `a` | `double` | — |
-| `b` | `double` | — |
-| `abserr` | `@double` | — |
-| `resabs` | `@double` | — |
-| `resasc` | `@double` | — |
-| `user_data` | `@` | — |
+| `a` | `double` | Первый конец интервала интегрирования. † |
+| `b` | `double` | Второй конец интервала интегрирования. † |
+| `abserr` | `@double` | Оценка абсолютной ошибки численного интеграла. † |
+| `resabs` | `@double` | Квадратурная оценка интеграла абсолютного значения подынтегральной функции. † |
+| `resasc` | `@double` | Квадратурная оценка абсолютного отклонения от среднего по интервалу. † |
+| `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 **Тип результата LMX:** `double`.
 
@@ -263,6 +277,8 @@ math\integrate\cquadpack\lmx_quadpack_G_K15W(input_f input_w input_p1 input_p2 i
 
 Источник: [lmx_quadpack.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L29) · [lmx_quadpack.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L30)
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
+
 
 <a id="method-capi_2e6d36976c9173b7"></a>
 ## `lmx_quadpack_G_K21`
@@ -271,13 +287,13 @@ math\integrate\cquadpack\lmx_quadpack_G_K15W(input_f input_w input_p1 input_p2 i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | — |
-| `a` | `double` | — |
-| `b` | `double` | — |
-| `abserr` | `@double` | — |
-| `resabs` | `@double` | — |
-| `resasc` | `@double` | — |
-| `user_data` | `@` | — |
+| `f` | `lmx_quadpack_dq_function_type` | Обработчик подынтегральной функции для квадратурного алгоритма. † |
+| `a` | `double` | Первый конец интервала интегрирования. † |
+| `b` | `double` | Второй конец интервала интегрирования. † |
+| `abserr` | `@double` | Оценка абсолютной ошибки численного интеграла. † |
+| `resabs` | `@double` | Квадратурная оценка интеграла абсолютного значения подынтегральной функции. † |
+| `resasc` | `@double` | Квадратурная оценка абсолютного отклонения от среднего по интервалу. † |
+| `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 **Тип результата LMX:** `double`.
 
@@ -297,7 +313,7 @@ math\integrate\cquadpack\lmx_quadpack_G_K21(input_f input_a input_b input_abserr
 
 Источник: [lmx_quadpack.h:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L14)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
 
 
 <a id="method-capi_eec263c026e1be57"></a>
@@ -307,13 +323,13 @@ math\integrate\cquadpack\lmx_quadpack_G_K21(input_f input_a input_b input_abserr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | — |
-| `a` | `double` | — |
-| `b` | `double` | — |
-| `abserr` | `@double` | — |
-| `resabs` | `@double` | — |
-| `resasc` | `@double` | — |
-| `user_data` | `@` | — |
+| `f` | `lmx_quadpack_dq_function_type` | Обработчик подынтегральной функции для квадратурного алгоритма. † |
+| `a` | `double` | Первый конец интервала интегрирования. † |
+| `b` | `double` | Второй конец интервала интегрирования. † |
+| `abserr` | `@double` | Оценка абсолютной ошибки численного интеграла. † |
+| `resabs` | `@double` | Квадратурная оценка интеграла абсолютного значения подынтегральной функции. † |
+| `resasc` | `@double` | Квадратурная оценка абсолютного отклонения от среднего по интервалу. † |
+| `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 **Тип результата LMX:** `double`.
 
@@ -333,7 +349,7 @@ math\integrate\cquadpack\lmx_quadpack_G_K31(input_f input_a input_b input_abserr
 
 Источник: [lmx_quadpack.h:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L16)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
 
 
 <a id="method-capi_64922beb7488b62e"></a>
@@ -343,13 +359,13 @@ math\integrate\cquadpack\lmx_quadpack_G_K31(input_f input_a input_b input_abserr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | — |
-| `a` | `double` | — |
-| `b` | `double` | — |
-| `abserr` | `@double` | — |
-| `resabs` | `@double` | — |
-| `resasc` | `@double` | — |
-| `user_data` | `@` | — |
+| `f` | `lmx_quadpack_dq_function_type` | Обработчик подынтегральной функции для квадратурного алгоритма. † |
+| `a` | `double` | Первый конец интервала интегрирования. † |
+| `b` | `double` | Второй конец интервала интегрирования. † |
+| `abserr` | `@double` | Оценка абсолютной ошибки численного интеграла. † |
+| `resabs` | `@double` | Квадратурная оценка интеграла абсолютного значения подынтегральной функции. † |
+| `resasc` | `@double` | Квадратурная оценка абсолютного отклонения от среднего по интервалу. † |
+| `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 **Тип результата LMX:** `double`.
 
@@ -369,7 +385,7 @@ math\integrate\cquadpack\lmx_quadpack_G_K41(input_f input_a input_b input_abserr
 
 Источник: [lmx_quadpack.h:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L18)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
 
 
 <a id="method-capi_dba2592ecfa43e3e"></a>
@@ -379,13 +395,13 @@ math\integrate\cquadpack\lmx_quadpack_G_K41(input_f input_a input_b input_abserr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | — |
-| `a` | `double` | — |
-| `b` | `double` | — |
-| `abserr` | `@double` | — |
-| `resabs` | `@double` | — |
-| `resasc` | `@double` | — |
-| `user_data` | `@` | — |
+| `f` | `lmx_quadpack_dq_function_type` | Обработчик подынтегральной функции для квадратурного алгоритма. † |
+| `a` | `double` | Первый конец интервала интегрирования. † |
+| `b` | `double` | Второй конец интервала интегрирования. † |
+| `abserr` | `@double` | Оценка абсолютной ошибки численного интеграла. † |
+| `resabs` | `@double` | Квадратурная оценка интеграла абсолютного значения подынтегральной функции. † |
+| `resasc` | `@double` | Квадратурная оценка абсолютного отклонения от среднего по интервалу. † |
+| `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 **Тип результата LMX:** `double`.
 
@@ -405,7 +421,7 @@ math\integrate\cquadpack\lmx_quadpack_G_K51(input_f input_a input_b input_abserr
 
 Источник: [lmx_quadpack.h:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L20)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
 
 
 <a id="method-capi_eb980b36bb702032"></a>
@@ -415,13 +431,13 @@ math\integrate\cquadpack\lmx_quadpack_G_K51(input_f input_a input_b input_abserr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | — |
-| `a` | `double` | — |
-| `b` | `double` | — |
-| `abserr` | `@double` | — |
-| `resabs` | `@double` | — |
-| `resasc` | `@double` | — |
-| `user_data` | `@` | — |
+| `f` | `lmx_quadpack_dq_function_type` | Обработчик подынтегральной функции для квадратурного алгоритма. † |
+| `a` | `double` | Первый конец интервала интегрирования. † |
+| `b` | `double` | Второй конец интервала интегрирования. † |
+| `abserr` | `@double` | Оценка абсолютной ошибки численного интеграла. † |
+| `resabs` | `@double` | Квадратурная оценка интеграла абсолютного значения подынтегральной функции. † |
+| `resasc` | `@double` | Квадратурная оценка абсолютного отклонения от среднего по интервалу. † |
+| `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 **Тип результата LMX:** `double`.
 
@@ -441,7 +457,7 @@ math\integrate\cquadpack\lmx_quadpack_G_K61(input_f input_a input_b input_abserr
 
 Источник: [lmx_quadpack.h:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L22)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
 
 
 <a id="method-capi_a382b3fa4037ba3e"></a>
@@ -451,16 +467,16 @@ math\integrate\cquadpack\lmx_quadpack_G_K61(input_f input_a input_b input_abserr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | — |
-| `a` | `double` | — |
-| `b` | `double` | — |
-| `epsabs` | `double` | — |
-| `epsrel` | `double` | — |
+| `f` | `lmx_quadpack_dq_function_type` | Обработчик подынтегральной функции для квадратурного алгоритма. † |
+| `a` | `double` | Первый конец интервала интегрирования. † |
+| `b` | `double` | Второй конец интервала интегрирования. † |
+| `epsabs` | `double` | Требуемый допуск абсолютной ошибки оценки интеграла. † |
+| `epsrel` | `double` | Требуемый допуск относительной ошибки оценки интеграла. † |
 | `irule` | `int` | — |
-| `abserr` | `@double` | — |
-| `neval` | `@int` | — |
-| `ier` | `@int` | — |
-| `user_data` | `@` | — |
+| `abserr` | `@double` | Оценка абсолютной ошибки численного интеграла. † |
+| `neval` | `@int` | Количество выполненных вычислений подынтегральной функции. † |
+| `ier` | `@int` | Код состояния с результатом сходимости или проблемой интегрирования. † |
+| `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 **Тип результата LMX:** `double`.
 
@@ -480,7 +496,7 @@ math\integrate\cquadpack\lmx_quadpack_dqag(input_f input_a input_b input_epsabs 
 
 Источник: [lmx_quadpack.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L45)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
 
 
 <a id="method-capi_219e355f12062827"></a>
@@ -490,17 +506,17 @@ math\integrate\cquadpack\lmx_quadpack_dqag(input_f input_a input_b input_epsabs 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | — |
-| `a` | `double` | — |
-| `b` | `double` | — |
-| `epsabs` | `double` | — |
-| `epsrel` | `double` | — |
+| `f` | `lmx_quadpack_dq_function_type` | Обработчик подынтегральной функции для квадратурного алгоритма. † |
+| `a` | `double` | Первый конец интервала интегрирования. † |
+| `b` | `double` | Второй конец интервала интегрирования. † |
+| `epsabs` | `double` | Требуемый допуск абсолютной ошибки оценки интеграла. † |
+| `epsrel` | `double` | Требуемый допуск относительной ошибки оценки интеграла. † |
 | `irule` | `int` | — |
-| `abserr` | `@double` | — |
-| `neval` | `@int` | — |
-| `ier` | `@int` | — |
-| `last` | `@int` | — |
-| `user_data` | `@` | — |
+| `abserr` | `@double` | Оценка абсолютной ошибки численного интеграла. † |
+| `neval` | `@int` | Количество выполненных вычислений подынтегральной функции. † |
+| `ier` | `@int` | Код состояния с результатом сходимости или проблемой интегрирования. † |
+| `last` | `@int` | Количество подынтервалов, сформированных адаптивным интегрированием. † |
+| `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 **Тип результата LMX:** `double`.
 
@@ -520,7 +536,7 @@ math\integrate\cquadpack\lmx_quadpack_dqage(input_f input_a input_b input_epsabs
 
 Источник: [lmx_quadpack.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L47)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
 
 
 <a id="method-capi_9389898cca6fcde1"></a>
@@ -530,15 +546,15 @@ math\integrate\cquadpack\lmx_quadpack_dqage(input_f input_a input_b input_epsabs
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | — |
+| `f` | `lmx_quadpack_dq_function_type` | Обработчик подынтегральной функции для квадратурного алгоритма. † |
 | `bound` | `double` | — |
 | `inf` | `int` | — |
-| `epsabs` | `double` | — |
-| `epsrel` | `double` | — |
-| `abserr` | `@double` | — |
-| `neval` | `@int` | — |
-| `ier` | `@int` | — |
-| `user_data` | `@` | — |
+| `epsabs` | `double` | Требуемый допуск абсолютной ошибки оценки интеграла. † |
+| `epsrel` | `double` | Требуемый допуск относительной ошибки оценки интеграла. † |
+| `abserr` | `@double` | Оценка абсолютной ошибки численного интеграла. † |
+| `neval` | `@int` | Количество выполненных вычислений подынтегральной функции. † |
+| `ier` | `@int` | Код состояния с результатом сходимости или проблемой интегрирования. † |
+| `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 **Тип результата LMX:** `double`.
 
@@ -558,7 +574,7 @@ math\integrate\cquadpack\lmx_quadpack_dqagi(input_f input_bound input_inf input_
 
 Источник: [lmx_quadpack.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L37)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
 
 
 <a id="method-capi_72153020ea6b03ef"></a>
@@ -568,17 +584,17 @@ math\integrate\cquadpack\lmx_quadpack_dqagi(input_f input_bound input_inf input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | — |
-| `a` | `double` | — |
-| `b` | `double` | — |
+| `f` | `lmx_quadpack_dq_function_type` | Обработчик подынтегральной функции для квадратурного алгоритма. † |
+| `a` | `double` | Первый конец интервала интегрирования. † |
+| `b` | `double` | Второй конец интервала интегрирования. † |
 | `npts2` | `int` | — |
 | `points` | `@double` | — |
-| `epsabs` | `double` | — |
-| `epsrel` | `double` | — |
-| `abserr` | `@double` | — |
-| `neval` | `@int` | — |
-| `ier` | `@int` | — |
-| `user_data` | `@` | — |
+| `epsabs` | `double` | Требуемый допуск абсолютной ошибки оценки интеграла. † |
+| `epsrel` | `double` | Требуемый допуск относительной ошибки оценки интеграла. † |
+| `abserr` | `@double` | Оценка абсолютной ошибки численного интеграла. † |
+| `neval` | `@int` | Количество выполненных вычислений подынтегральной функции. † |
+| `ier` | `@int` | Код состояния с результатом сходимости или проблемой интегрирования. † |
+| `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 **Тип результата LMX:** `double`.
 
@@ -598,7 +614,7 @@ math\integrate\cquadpack\lmx_quadpack_dqagp(input_f input_a input_b input_npts2 
 
 Источник: [lmx_quadpack.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L41)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
 
 
 <a id="method-capi_81215fa712490452"></a>
@@ -608,15 +624,15 @@ math\integrate\cquadpack\lmx_quadpack_dqagp(input_f input_a input_b input_npts2 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | — |
-| `a` | `double` | — |
-| `b` | `double` | — |
-| `epsabs` | `double` | — |
-| `epsrel` | `double` | — |
-| `abserr` | `@double` | — |
-| `neval` | `@int` | — |
-| `ier` | `@int` | — |
-| `user_data` | `@` | — |
+| `f` | `lmx_quadpack_dq_function_type` | Обработчик подынтегральной функции для квадратурного алгоритма. † |
+| `a` | `double` | Первый конец интервала интегрирования. † |
+| `b` | `double` | Второй конец интервала интегрирования. † |
+| `epsabs` | `double` | Требуемый допуск абсолютной ошибки оценки интеграла. † |
+| `epsrel` | `double` | Требуемый допуск относительной ошибки оценки интеграла. † |
+| `abserr` | `@double` | Оценка абсолютной ошибки численного интеграла. † |
+| `neval` | `@int` | Количество выполненных вычислений подынтегральной функции. † |
+| `ier` | `@int` | Код состояния с результатом сходимости или проблемой интегрирования. † |
+| `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 **Тип результата LMX:** `double`.
 
@@ -636,7 +652,7 @@ math\integrate\cquadpack\lmx_quadpack_dqags(input_f input_a input_b input_epsabs
 
 Источник: [lmx_quadpack.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L39)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
 
 
 <a id="method-capi_440b608fb8f9d7e0"></a>
@@ -646,16 +662,16 @@ math\integrate\cquadpack\lmx_quadpack_dqags(input_f input_a input_b input_epsabs
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | — |
-| `a` | `double` | — |
-| `b` | `double` | — |
+| `f` | `lmx_quadpack_dq_function_type` | Обработчик подынтегральной функции для квадратурного алгоритма. † |
+| `a` | `double` | Первый конец интервала интегрирования. † |
+| `b` | `double` | Второй конец интервала интегрирования. † |
 | `c` | `double` | — |
-| `epsabs` | `double` | — |
-| `epsrel` | `double` | — |
-| `abserr` | `@double` | — |
-| `neval` | `@int` | — |
-| `ier` | `@int` | — |
-| `user_data` | `@` | — |
+| `epsabs` | `double` | Требуемый допуск абсолютной ошибки оценки интеграла. † |
+| `epsrel` | `double` | Требуемый допуск относительной ошибки оценки интеграла. † |
+| `abserr` | `@double` | Оценка абсолютной ошибки численного интеграла. † |
+| `neval` | `@int` | Количество выполненных вычислений подынтегральной функции. † |
+| `ier` | `@int` | Код состояния с результатом сходимости или проблемой интегрирования. † |
+| `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 **Тип результата LMX:** `double`.
 
@@ -675,7 +691,7 @@ math\integrate\cquadpack\lmx_quadpack_dqawc(input_f input_a input_b input_c inpu
 
 Источник: [lmx_quadpack.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L82)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
 
 
 <a id="method-capi_0f4ff5e7194ca835"></a>
@@ -685,16 +701,16 @@ math\integrate\cquadpack\lmx_quadpack_dqawc(input_f input_a input_b input_c inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | — |
-| `a` | `double` | — |
-| `b` | `double` | — |
+| `f` | `lmx_quadpack_dq_function_type` | Обработчик подынтегральной функции для квадратурного алгоритма. † |
+| `a` | `double` | Первый конец интервала интегрирования. † |
+| `b` | `double` | Второй конец интервала интегрирования. † |
 | `c` | `double` | — |
-| `epsabs` | `double` | — |
-| `epsrel` | `double` | — |
-| `abserr` | `@double` | — |
-| `neval` | `@int` | — |
-| `ier` | `@int` | — |
-| `user_data` | `@` | — |
+| `epsabs` | `double` | Требуемый допуск абсолютной ошибки оценки интеграла. † |
+| `epsrel` | `double` | Требуемый допуск относительной ошибки оценки интеграла. † |
+| `abserr` | `@double` | Оценка абсолютной ошибки численного интеграла. † |
+| `neval` | `@int` | Количество выполненных вычислений подынтегральной функции. † |
+| `ier` | `@int` | Код состояния с результатом сходимости или проблемой интегрирования. † |
+| `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 **Тип результата LMX:** `double`.
 
@@ -714,7 +730,7 @@ math\integrate\cquadpack\lmx_quadpack_dqawce(input_f input_a input_b input_c inp
 
 Источник: [lmx_quadpack.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L84)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
 
 
 <a id="method-capi_1fbd99f93a607102"></a>
@@ -724,15 +740,15 @@ math\integrate\cquadpack\lmx_quadpack_dqawce(input_f input_a input_b input_c inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | — |
-| `a` | `double` | — |
-| `omega` | `double` | — |
+| `f` | `lmx_quadpack_dq_function_type` | Обработчик подынтегральной функции для квадратурного алгоритма. † |
+| `a` | `double` | Первый конец интервала интегрирования. † |
+| `omega` | `double` | Частотный параметр осциллирующей весовой функции интегрирования. † |
 | `integr` | `int` | — |
-| `epsabs` | `double` | — |
-| `abserr` | `@double` | — |
-| `neval` | `@int` | — |
-| `ier` | `@int` | — |
-| `user_data` | `@` | — |
+| `epsabs` | `double` | Требуемый допуск абсолютной ошибки оценки интеграла. † |
+| `abserr` | `@double` | Оценка абсолютной ошибки численного интеграла. † |
+| `neval` | `@int` | Количество выполненных вычислений подынтегральной функции. † |
+| `ier` | `@int` | Код состояния с результатом сходимости или проблемой интегрирования. † |
+| `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 **Тип результата LMX:** `double`.
 
@@ -752,7 +768,7 @@ math\integrate\cquadpack\lmx_quadpack_dqawf(input_f input_a input_omega input_in
 
 Источник: [lmx_quadpack.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L66)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
 
 
 <a id="method-capi_aafa8fef1ef45378"></a>
@@ -762,21 +778,21 @@ math\integrate\cquadpack\lmx_quadpack_dqawf(input_f input_a input_omega input_in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | — |
-| `a` | `double` | — |
-| `omega` | `double` | — |
+| `f` | `lmx_quadpack_dq_function_type` | Обработчик подынтегральной функции для квадратурного алгоритма. † |
+| `a` | `double` | Первый конец интервала интегрирования. † |
+| `omega` | `double` | Частотный параметр осциллирующей весовой функции интегрирования. † |
 | `integr` | `int` | — |
-| `epsabs` | `double` | — |
+| `epsabs` | `double` | Требуемый допуск абсолютной ошибки оценки интеграла. † |
 | `limlst` | `int` | — |
 | `maxp1` | `int` | — |
-| `abserr` | `@double` | — |
-| `neval` | `@int` | — |
-| `ier` | `@int` | — |
+| `abserr` | `@double` | Оценка абсолютной ошибки численного интеграла. † |
+| `neval` | `@int` | Количество выполненных вычислений подынтегральной функции. † |
+| `ier` | `@int` | Код состояния с результатом сходимости или проблемой интегрирования. † |
 | `rslst` | `@double` | — |
 | `erlist` | `@double` | — |
 | `ierlst` | `@int` | — |
 | `chebmo` | `@@double` | — |
-| `user_data` | `@` | — |
+| `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 **Тип результата LMX:** `double`.
 
@@ -796,7 +812,7 @@ math\integrate\cquadpack\lmx_quadpack_dqawfe(input_f input_a input_omega input_i
 
 Источник: [lmx_quadpack.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L63)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
 
 
 <a id="method-capi_e6e672d3c4396ba9"></a>
@@ -806,17 +822,17 @@ math\integrate\cquadpack\lmx_quadpack_dqawfe(input_f input_a input_omega input_i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | — |
-| `a` | `double` | — |
-| `b` | `double` | — |
-| `omega` | `double` | — |
+| `f` | `lmx_quadpack_dq_function_type` | Обработчик подынтегральной функции для квадратурного алгоритма. † |
+| `a` | `double` | Первый конец интервала интегрирования. † |
+| `b` | `double` | Второй конец интервала интегрирования. † |
+| `omega` | `double` | Частотный параметр осциллирующей весовой функции интегрирования. † |
 | `integr` | `int` | — |
-| `epsabs` | `double` | — |
-| `epsrel` | `double` | — |
-| `abserr` | `@double` | — |
-| `neval` | `@int` | — |
-| `ier` | `@int` | — |
-| `user_data` | `@` | — |
+| `epsabs` | `double` | Требуемый допуск абсолютной ошибки оценки интеграла. † |
+| `epsrel` | `double` | Требуемый допуск относительной ошибки оценки интеграла. † |
+| `abserr` | `@double` | Оценка абсолютной ошибки численного интеграла. † |
+| `neval` | `@int` | Количество выполненных вычислений подынтегральной функции. † |
+| `ier` | `@int` | Код состояния с результатом сходимости или проблемой интегрирования. † |
+| `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 **Тип результата LMX:** `double`.
 
@@ -836,7 +852,7 @@ math\integrate\cquadpack\lmx_quadpack_dqawo(input_f input_a input_b input_omega 
 
 Источник: [lmx_quadpack.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L68)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
 
 
 <a id="method-capi_a4952e18580db977"></a>
@@ -846,18 +862,18 @@ math\integrate\cquadpack\lmx_quadpack_dqawo(input_f input_a input_b input_omega 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | — |
-| `a` | `double` | — |
-| `b` | `double` | — |
+| `f` | `lmx_quadpack_dq_function_type` | Обработчик подынтегральной функции для квадратурного алгоритма. † |
+| `a` | `double` | Первый конец интервала интегрирования. † |
+| `b` | `double` | Второй конец интервала интегрирования. † |
 | `alfa` | `double` | — |
 | `beta` | `double` | — |
 | `wgtfunc` | `int` | — |
-| `epsabs` | `double` | — |
-| `epsrel` | `double` | — |
-| `abserr` | `@double` | — |
-| `neval` | `@int` | — |
-| `ier` | `@int` | — |
-| `user_data` | `@` | — |
+| `epsabs` | `double` | Требуемый допуск абсолютной ошибки оценки интеграла. † |
+| `epsrel` | `double` | Требуемый допуск относительной ошибки оценки интеграла. † |
+| `abserr` | `@double` | Оценка абсолютной ошибки численного интеграла. † |
+| `neval` | `@int` | Количество выполненных вычислений подынтегральной функции. † |
+| `ier` | `@int` | Код состояния с результатом сходимости или проблемой интегрирования. † |
+| `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 **Тип результата LMX:** `double`.
 
@@ -877,7 +893,7 @@ math\integrate\cquadpack\lmx_quadpack_dqaws(input_f input_a input_b input_alfa i
 
 Источник: [lmx_quadpack.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L70)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
 
 
 <a id="method-capi_b02dabc0d587e44b"></a>
@@ -887,18 +903,18 @@ math\integrate\cquadpack\lmx_quadpack_dqaws(input_f input_a input_b input_alfa i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | — |
-| `a` | `double` | — |
-| `b` | `double` | — |
+| `f` | `lmx_quadpack_dq_function_type` | Обработчик подынтегральной функции для квадратурного алгоритма. † |
+| `a` | `double` | Первый конец интервала интегрирования. † |
+| `b` | `double` | Второй конец интервала интегрирования. † |
 | `alfa` | `double` | — |
 | `beta` | `double` | — |
 | `wgtfunc` | `int` | — |
-| `epsabs` | `double` | — |
-| `epsrel` | `double` | — |
-| `abserr` | `@double` | — |
-| `neval` | `@int` | — |
-| `ier` | `@int` | — |
-| `user_data` | `@` | — |
+| `epsabs` | `double` | Требуемый допуск абсолютной ошибки оценки интеграла. † |
+| `epsrel` | `double` | Требуемый допуск относительной ошибки оценки интеграла. † |
+| `abserr` | `@double` | Оценка абсолютной ошибки численного интеграла. † |
+| `neval` | `@int` | Количество выполненных вычислений подынтегральной функции. † |
+| `ier` | `@int` | Код состояния с результатом сходимости или проблемой интегрирования. † |
+| `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 **Тип результата LMX:** `double`.
 
@@ -918,7 +934,7 @@ math\integrate\cquadpack\lmx_quadpack_dqawse(input_f input_a input_b input_alfa 
 
 Источник: [lmx_quadpack.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L72)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
 
 
 <a id="method-capi_cd789348e974e9da"></a>
@@ -928,14 +944,14 @@ math\integrate\cquadpack\lmx_quadpack_dqawse(input_f input_a input_b input_alfa 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | — |
-| `a` | `double` | — |
-| `b` | `double` | — |
+| `f` | `lmx_quadpack_dq_function_type` | Обработчик подынтегральной функции для квадратурного алгоритма. † |
+| `a` | `double` | Первый конец интервала интегрирования. † |
+| `b` | `double` | Второй конец интервала интегрирования. † |
 | `c` | `double` | — |
-| `abserr` | `@double` | — |
+| `abserr` | `@double` | Оценка абсолютной ошибки численного интеграла. † |
 | `krul` | `@int` | — |
-| `neval` | `@int` | — |
-| `user_data` | `@` | — |
+| `neval` | `@int` | Количество выполненных вычислений подынтегральной функции. † |
+| `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 **Тип результата LMX:** `double`.
 
@@ -955,7 +971,7 @@ math\integrate\cquadpack\lmx_quadpack_dqc25c(input_f input_a input_b input_c inp
 
 Источник: [lmx_quadpack.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L80)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
 
 
 <a id="method-capi_7aa5e37a0eea92f0"></a>
@@ -965,21 +981,21 @@ math\integrate\cquadpack\lmx_quadpack_dqc25c(input_f input_a input_b input_c inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | — |
-| `a` | `double` | — |
-| `b` | `double` | — |
-| `omega` | `double` | — |
+| `f` | `lmx_quadpack_dq_function_type` | Обработчик подынтегральной функции для квадратурного алгоритма. † |
+| `a` | `double` | Первый конец интервала интегрирования. † |
+| `b` | `double` | Второй конец интервала интегрирования. † |
+| `omega` | `double` | Частотный параметр осциллирующей весовой функции интегрирования. † |
 | `integr` | `int` | — |
 | `nrmom` | `int` | — |
 | `maxp1` | `int` | — |
 | `ksave` | `int` | — |
-| `abserr` | `@double` | — |
-| `neval` | `@int` | — |
-| `resabs` | `@double` | — |
-| `resasc` | `@double` | — |
+| `abserr` | `@double` | Оценка абсолютной ошибки численного интеграла. † |
+| `neval` | `@int` | Количество выполненных вычислений подынтегральной функции. † |
+| `resabs` | `@double` | Квадратурная оценка интеграла абсолютного значения подынтегральной функции. † |
+| `resasc` | `@double` | Квадратурная оценка абсолютного отклонения от среднего по интервалу. † |
 | `momcom` | `@int` | — |
 | `chebmo` | `@@double` | — |
-| `user_data` | `@` | — |
+| `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 **Тип результата LMX:** `double`.
 
@@ -999,7 +1015,7 @@ math\integrate\cquadpack\lmx_quadpack_dqc25o(input_f input_a input_b input_omega
 
 Источник: [lmx_quadpack.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L56)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
 
 
 <a id="method-capi_ac5d8c554e2f2dc9"></a>
@@ -1009,9 +1025,9 @@ math\integrate\cquadpack\lmx_quadpack_dqc25o(input_f input_a input_b input_omega
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | — |
-| `a` | `double` | — |
-| `b` | `double` | — |
+| `f` | `lmx_quadpack_dq_function_type` | Обработчик подынтегральной функции для квадратурного алгоритма. † |
+| `a` | `double` | Первый конец интервала интегрирования. † |
+| `b` | `double` | Второй конец интервала интегрирования. † |
 | `bl` | `double` | — |
 | `br` | `double` | — |
 | `alfa` | `double` | — |
@@ -1020,11 +1036,11 @@ math\integrate\cquadpack\lmx_quadpack_dqc25o(input_f input_a input_b input_omega
 | `rj` | `double_array_parameter` | — |
 | `rg` | `double_array_parameter` | — |
 | `rh` | `double_array_parameter` | — |
-| `abserr` | `@double` | — |
-| `resasc` | `@double` | — |
+| `abserr` | `@double` | Оценка абсолютной ошибки численного интеграла. † |
+| `resasc` | `@double` | Квадратурная оценка абсолютного отклонения от среднего по интервалу. † |
 | `wgtfunc` | `int` | — |
 | `nev` | `@int` | — |
-| `user_data` | `@` | — |
+| `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 **Тип результата LMX:** `double`.
 
@@ -1044,7 +1060,7 @@ math\integrate\cquadpack\lmx_quadpack_dqc25s(input_f input_a input_b input_bl in
 
 Источник: [lmx_quadpack.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L77)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
 
 
 <a id="method-capi_cc67f6ee532b4a27"></a>
@@ -1077,6 +1093,8 @@ math\integrate\cquadpack\lmx_quadpack_dqcheb(input_x input_fval input_cheb12 inp
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
+
 
 <a id="method-capi_77bfb95c3e90f9c8"></a>
 ## `lmx_quadpack_dqext`
@@ -1087,7 +1105,7 @@ math\integrate\cquadpack\lmx_quadpack_dqcheb(input_x input_fval input_cheb12 inp
 |---|---|---|
 | `n` | `@int` | — |
 | `epstab` | `double_array_parameter` | — |
-| `abserr` | `@double` | — |
+| `abserr` | `@double` | Оценка абсолютной ошибки численного интеграла. † |
 | `res3la` | `double_array_parameter` | — |
 | `nres` | `@int` | — |
 
@@ -1109,7 +1127,7 @@ math\integrate\cquadpack\lmx_quadpack_dqext(input_n input_epstab input_abserr in
 
 Источник: [lmx_quadpack.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L33)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
 
 
 <a id="method-capi_09e8995e5e6c6360"></a>
@@ -1119,21 +1137,21 @@ math\integrate\cquadpack\lmx_quadpack_dqext(input_n input_epstab input_abserr in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | — |
-| `a` | `double` | — |
-| `b` | `double` | — |
-| `omega` | `double` | — |
+| `f` | `lmx_quadpack_dq_function_type` | Обработчик подынтегральной функции для квадратурного алгоритма. † |
+| `a` | `double` | Первый конец интервала интегрирования. † |
+| `b` | `double` | Второй конец интервала интегрирования. † |
+| `omega` | `double` | Частотный параметр осциллирующей весовой функции интегрирования. † |
 | `integr` | `int` | — |
-| `epsabs` | `double` | — |
-| `epsrel` | `double` | — |
+| `epsabs` | `double` | Требуемый допуск абсолютной ошибки оценки интеграла. † |
+| `epsrel` | `double` | Требуемый допуск относительной ошибки оценки интеграла. † |
 | `icall` | `int` | — |
 | `maxp1` | `int` | — |
-| `abserr` | `@double` | — |
-| `neval` | `@int` | — |
-| `ier` | `@int` | — |
+| `abserr` | `@double` | Оценка абсолютной ошибки численного интеграла. † |
+| `neval` | `@int` | Количество выполненных вычислений подынтегральной функции. † |
+| `ier` | `@int` | Код состояния с результатом сходимости или проблемой интегрирования. † |
 | `momcom` | `@int` | — |
 | `chebmo` | `@@double` | — |
-| `user_data` | `@` | — |
+| `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 **Тип результата LMX:** `double`.
 
@@ -1153,7 +1171,7 @@ math\integrate\cquadpack\lmx_quadpack_dqfour(input_f input_a input_b input_omega
 
 Источник: [lmx_quadpack.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L59)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
 
 
 <a id="method-capi_02c064fd694cb0a5"></a>
@@ -1189,6 +1207,8 @@ math\integrate\cquadpack\lmx_quadpack_dqmomo(input_alfa input_beta input_ri inpu
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
+
 
 <a id="method-capi_aae7fd6985114d60"></a>
 ## `lmx_quadpack_dqng`
@@ -1197,15 +1217,15 @@ math\integrate\cquadpack\lmx_quadpack_dqmomo(input_alfa input_beta input_ri inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | — |
-| `a` | `double` | — |
-| `b` | `double` | — |
-| `epsabs` | `double` | — |
-| `epsrel` | `double` | — |
-| `abserr` | `@double` | — |
-| `neval` | `@int` | — |
-| `ier` | `@int` | — |
-| `user_data` | `@` | — |
+| `f` | `lmx_quadpack_dq_function_type` | Обработчик подынтегральной функции для квадратурного алгоритма. † |
+| `a` | `double` | Первый конец интервала интегрирования. † |
+| `b` | `double` | Второй конец интервала интегрирования. † |
+| `epsabs` | `double` | Требуемый допуск абсолютной ошибки оценки интеграла. † |
+| `epsrel` | `double` | Требуемый допуск относительной ошибки оценки интеграла. † |
+| `abserr` | `@double` | Оценка абсолютной ошибки численного интеграла. † |
+| `neval` | `@int` | Количество выполненных вычислений подынтегральной функции. † |
+| `ier` | `@int` | Код состояния с результатом сходимости или проблемой интегрирования. † |
+| `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 **Тип результата LMX:** `double`.
 
@@ -1225,7 +1245,7 @@ math\integrate\cquadpack\lmx_quadpack_dqng(input_f input_a input_b input_epsabs 
 
 Источник: [lmx_quadpack.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L43)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
 
 
 <a id="method-capi_60c93f9fa0e1d57b"></a>
@@ -1236,7 +1256,7 @@ math\integrate\cquadpack\lmx_quadpack_dqng(input_f input_a input_b input_epsabs 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `limit` | `int` | — |
-| `last` | `int` | — |
+| `last` | `int` | Количество подынтервалов, сформированных адаптивным интегрированием. † |
 | `maxerr` | `@int` | — |
 | `ermax` | `@double` | — |
 | `elist` | `double_array_parameter` | — |
@@ -1259,7 +1279,7 @@ math\integrate\cquadpack\lmx_quadpack_dqsort(input_limit input_last input_maxerr
 
 Источник: [lmx_quadpack.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L35)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
 
 
 <a id="method-capi_1ac1cfcc2ebda39f"></a>
@@ -1304,6 +1324,8 @@ math\integrate\cquadpack\lmx_quadpack_dqwgtc(input_x input_c input_p2 input_p3 i
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
+
 
 <a id="method-capi_fd00fcd6e99cabca"></a>
 ## `lmx_quadpack_dqwgto`
@@ -1313,7 +1335,7 @@ math\integrate\cquadpack\lmx_quadpack_dqwgtc(input_x input_c input_p2 input_p3 i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `x` | `double` | — |
-| `omega` | `double` | — |
+| `omega` | `double` | Частотный параметр осциллирующей весовой функции интегрирования. † |
 | `p2` | `double` | — |
 | `p3` | `double` | — |
 | `p4` | `double` | — |
@@ -1337,7 +1359,7 @@ math\integrate\cquadpack\lmx_quadpack_dqwgto(input_x input_omega input_p2 input_
 
 Источник: [lmx_quadpack.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L51)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
 
 
 <a id="method-capi_33fa07ad58d3ad1a"></a>
@@ -1348,8 +1370,8 @@ math\integrate\cquadpack\lmx_quadpack_dqwgto(input_x input_omega input_p2 input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `x` | `double` | — |
-| `a` | `double` | — |
-| `b` | `double` | — |
+| `a` | `double` | Первый конец интервала интегрирования. † |
+| `b` | `double` | Второй конец интервала интегрирования. † |
 | `alpha` | `double` | — |
 | `beta` | `double` | — |
 | `integr` | `int` | — |
@@ -1372,4 +1394,4 @@ math\integrate\cquadpack\lmx_quadpack_dqwgts(input_x input_a input_b input_alpha
 
 Источник: [lmx_quadpack.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L53)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)

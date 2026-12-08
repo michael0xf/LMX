@@ -44,6 +44,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_c6fb27c4eff24317).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQcancelErrorMessage](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-FUNCTIONS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQcancelStatus`](../../docs/core_catalog/bindings/db.lm2#L24132)
 
   PQcancelStatus
@@ -59,6 +61,8 @@ Read error codes and messages from the object that performed the operation. Quer
   Source: [fe-cancel.c:296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-cancel.c#L296) · [libpq-fe.h:379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L379)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_977960365a229020).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQcancelStatus](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-FUNCTIONS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQerrorMessage`](../../docs/core_catalog/bindings/db.lm2#L24253)
 
@@ -94,6 +98,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_54127c46fd5b2190).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQerrorMessage](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQpipelineStatus`](../../docs/core_catalog/bindings/db.lm2#L24180)
 
   **Call shape [`PQpipelineStatus`](../../docs/core_catalog/bindings/db.lm2#L24180):**
@@ -108,6 +114,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_a1726c6d25f486d3).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQpipelineStatus](https://www.postgresql.org/docs/18/libpq-pipeline-mode.html#LIBPQ-PIPELINE-FUNCTIONS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQresStatus`](../../docs/core_catalog/bindings/db.lm2#L21979)
 
   **Call shape [`PQresStatus`](../../docs/core_catalog/bindings/db.lm2#L21979):**
@@ -121,6 +129,8 @@ Read error codes and messages from the object that performed the operation. Quer
   Source: [libpq-fe.h:583](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L583)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_531a7731b7f2a7e5).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQresStatus](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQsetErrorContextVisibility`](../../docs/core_catalog/bindings/db.lm2#L22614)
 
@@ -138,6 +148,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_d6ef48a0451aaa70).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsetErrorContextVisibility](https://www.postgresql.org/docs/18/libpq-control.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQsetErrorVerbosity`](../../docs/core_catalog/bindings/db.lm2#L22659)
 
   Set verbosity for PQerrorMessage and PQresultErrorMessage
@@ -154,6 +166,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_07be57f94f2e4840).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsetErrorVerbosity](https://www.postgresql.org/docs/18/libpq-control.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQsetNoticeProcessor`](../../docs/core_catalog/bindings/db.lm2#L22673)
 
   **Call shape [`PQsetNoticeProcessor`](../../docs/core_catalog/bindings/db.lm2#L22673):**
@@ -167,6 +181,8 @@ Read error codes and messages from the object that performed the operation. Quer
   Source: [libpq-fe.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L457)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_9d0efff01db42379).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsetNoticeProcessor](https://www.postgresql.org/docs/18/libpq-notice-processing.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQsetNoticeReceiver`](../../docs/core_catalog/bindings/db.lm2#L22688)
 
@@ -183,6 +199,8 @@ Read error codes and messages from the object that performed the operation. Quer
   Source: [libpq-fe.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L453) · [libpq-fe.h:454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L454)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_7052b33d44523309).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsetNoticeReceiver](https://www.postgresql.org/docs/18/libpq-notice-processing.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\dbd_error`](../../docs/core_catalog/bindings/db.lm2#L21536)
 
@@ -203,6 +221,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_3deef951a4aaabff).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\sql\errcode`](../../docs/core_catalog/bindings/db.lm2#L28995)
 
   * CAPI3REF: Error Codes And Messages * METHOD: sqlite3 * * ^If the most recent sqlite3_* API call associated with * [database connection] D failed, then the sqlite3_errcode(D) interface * returns the numeric [result code] or [extended result code] for that * API call. * ^The sqlite3_extended_errcode() * interface is the same except that it always returns the * [extended result code] even when extended result codes are * disabled. * * The values returned by sqlite3_errcode() and/or * sqlite3_extended_errcode() might change with each API call. * Except, there are some interfaces that are guaranteed to never * change the value of the error code. The error-code preserving * interfaces include the following: * * <ul> * <li> sqlite3_errcode() * <li> sqlite3_extended_errcode() * <li> sqlite3_errmsg() * <li> sqlite3_errmsg16() * <li> sqlite3_error_offset() * <li> sqlite3_db_handle() * </ul> * * ^The sqlite3_errmsg() and sqlite3_errmsg16() return English-language * text that describes the error, as either UTF-8 or UTF-16 respectively, * or NULL if no error message is available. * (See how SQLite handles [invalid UTF] for exceptions to this rule.) * ^(Memory to hold the error message string is managed internally. * The application does not need to worry about freeing the result. * However, the error string might be overwritten or deallocated by * subsequent calls to other SQLite interface functions.)^ * * ^The sqlite3_errstr(E) interface returns the English-language text * that describes the [result code] E, as UTF-8, or NULL if E is not a * result code for which a text error message is available. * ^(Memory to hold the error message string is managed internally * and must not be freed by the application)^. * * ^If the most recent error references a specific token in the input * SQL, the sqlite3_error_offset() interface returns the byte offset * of the start of that token. ^The byte offset returned by * sqlite3_error_offset() assumes that the input SQL is UTF-8. * ^If the most recent error does not reference a specific token in the input * SQL, then the sqlite3_error_offset() function returns -1. * * When the serialized [threading mode] is in use, it might be the * case that a second error occurs on a separate thread in between * the time of the first error and the call to these interfaces. * When that happens, the second error will be reported since these * interfaces always report the most recent result. To avoid * this, each thread can obtain exclusive use of the [database connection] D * by invoking [sqlite3_mutex_enter]([sqlite3_db_mutex](D)) before beginning * to use D and invoking [sqlite3_mutex_leave]([sqlite3_db_mutex](D)) after * all calls to the interfaces listed here are completed. * * If an interface fails with SQLITE_MISUSE, that means the interface * was invoked incorrectly by the application. In that case, the * error code and message may or may not be set.
@@ -218,6 +238,8 @@ Read error codes and messages from the object that performed the operation. Quer
   Source: [sqlite3.c:191201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L191201) · [sqlite3.h:4217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4217)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3a41c2c7a2bb8ef4).
+
+  **Further reading:** [DevDocs: sqlite3_errcode](https://devdocs.io/sqlite/c3ref/errcode) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_errcode](https://www.sqlite.org/c3ref/errcode.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\errmsg`](../../docs/core_catalog/bindings/db.lm2#L28783)
 
@@ -235,6 +257,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_47f0e635e097b535).
 
+  **Further reading:** [DevDocs: sqlite3_errmsg](https://devdocs.io/sqlite/c3ref/errcode) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_errmsg](https://www.sqlite.org/c3ref/errcode.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\errmsg16`](../../docs/core_catalog/bindings/db.lm2#L28794)
 
   * Return UTF-16 encoded English language explanation of the most recent * error.
@@ -250,6 +274,8 @@ Read error codes and messages from the object that performed the operation. Quer
   Source: [sqlite3.c:191159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L191159) · [sqlite3.h:4284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4284)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_d3234185f038b2b5).
+
+  **Further reading:** [DevDocs: sqlite3_errmsg16](https://devdocs.io/sqlite/c3ref/errcode) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_errmsg16](https://www.sqlite.org/c3ref/errcode.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\error_offset`](../../docs/core_catalog/bindings/db.lm2#L29002)
 
@@ -267,6 +293,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_f81c9edd8e5ea845).
 
+  **Further reading:** [DevDocs: sqlite3_error_offset](https://devdocs.io/sqlite/c3ref/errcode) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_error_offset](https://www.sqlite.org/c3ref/errcode.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\errstr`](../../docs/core_catalog/bindings/db.lm2#L24885)
 
   * Return a string that describes the kind of error specified in the * argument. For now, this simply calls the internal sqlite3ErrStr() * function.
@@ -283,6 +311,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_bc0dd4055d49cc95).
 
+  **Further reading:** [DevDocs: sqlite3_errstr](https://devdocs.io/sqlite/c3ref/errcode) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_errstr](https://www.sqlite.org/c3ref/errcode.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\extended_errcode`](../../docs/core_catalog/bindings/db.lm2#L29008)
 
   **Call shape [`sqlite3_extended_errcode`](../../docs/core_catalog/bindings/db.lm2#L29008):**
@@ -296,6 +326,8 @@ Read error codes and messages from the object that performed the operation. Quer
   Source: [sqlite3.h:4282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4282) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_185486f46934c531).
+
+  **Further reading:** [DevDocs: sqlite3_extended_errcode](https://devdocs.io/sqlite/c3ref/errcode) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_extended_errcode](https://www.sqlite.org/c3ref/errcode.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\set_errmsg`](../../docs/core_catalog/bindings/db.lm2#L26960)
 
@@ -313,6 +345,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_203900cc7807ae42).
 
+  **Further reading:** [DevDocs: sqlite3_set_errmsg](https://devdocs.io/sqlite/c3ref/set_errmsg) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_set_errmsg](https://www.sqlite.org/c3ref/set_errmsg.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\status`](../../docs/core_catalog/bindings/db.lm2#L25171)
 
   * CAPI3REF: SQLite Runtime Status * * ^These interfaces are used to retrieve runtime status information * about the performance of SQLite, and optionally to reset various * highwater marks. ^The first argument is an integer code for * the specific parameter to measure. ^(Recognized integer codes * are of the form [status parameters | SQLITE_STATUS_...].)^ * ^The current value of the parameter is returned into *pCurrent. * ^The highest recorded value is returned in *pHighwater. ^If the * resetFlag is true, then the highest record value is reset after * *pHighwater is written. ^(Some parameters do not record the highest * value. For those parameters * nothing is written into *pHighwater and the resetFlag is ignored.)^ * ^(Other parameters record only the highwater mark and not the current * value. For these latter parameters nothing is written into *pCurrent.)^ * * ^The sqlite3_status() and sqlite3_status64() routines return * SQLITE_OK on success and a non-zero [error code] on failure. * * If either the current value or the highwater mark is too large to * be represented by a 32-bit integer, then the values returned by * sqlite3_status() are undefined. * * See also: [sqlite3_db_status()]
@@ -328,6 +362,8 @@ Read error codes and messages from the object that performed the operation. Quer
   Source: [sqlite3.h:9007](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9007) · [sqlite3.h:9033](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9033)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_38a71dea6fe37e55).
+
+  **Further reading:** [DevDocs: sqlite3_status](https://devdocs.io/sqlite/c3ref/status) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_status](https://www.sqlite.org/c3ref/status.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\status64`](../../docs/core_catalog/bindings/db.lm2#L25188)
 
@@ -345,6 +381,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_4bdc0b2d47500fa6).
 
+  **Further reading:** [DevDocs: sqlite3_status64](https://devdocs.io/sqlite/c3ref/status) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_status64](https://www.sqlite.org/c3ref/status.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\str_errcode`](../../docs/core_catalog/bindings/db.lm2#L29514)
 
   * CAPI3REF: Status Of A Dynamic String * METHOD: sqlite3_str * * These interfaces return the current status of an [sqlite3_str] object. * * ^If any prior errors have occurred while constructing the dynamic string * in sqlite3_str X, then the [sqlite3_str_errcode(X)] method will return * an appropriate error code. ^The [sqlite3_str_errcode(X)] method returns * [SQLITE_NOMEM] following any out-of-memory error, or * [SQLITE_TOOBIG] if the size of the dynamic string exceeds * [SQLITE_MAX_LENGTH], or [SQLITE_OK] if there have been no errors. * * ^The [sqlite3_str_length(X)] method returns the current length, in bytes, * of the dynamic string under construction in [sqlite3_str] object X. * ^The length returned by [sqlite3_str_length(X)] does not include the * zero-termination byte. * * ^The [sqlite3_str_value(X)] method returns a pointer to the current * content of the dynamic string under construction in X. The value * returned by [sqlite3_str_value(X)] is managed by the sqlite3_str object X * and might be freed or altered by any subsequent method on the same * [sqlite3_str] object. Applications must not use the pointer returned by * [sqlite3_str_value(X)] after any subsequent method call on the same * object. ^Applications may change the content of the string returned * by [sqlite3_str_value(X)] as long as they do not write into any bytes * outside the range of 0 to [sqlite3_str_length(X)] and do not read or * write any byte after any subsequent sqlite3_str method call.
@@ -360,6 +398,8 @@ Read error codes and messages from the object that performed the operation. Quer
   Source: [sqlite3.c:34106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L34106) · [sqlite3.h:8974](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8974)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_64b99ade2e223050).
+
+  **Further reading:** [DevDocs: sqlite3_str_errcode](https://devdocs.io/sqlite/c3ref/str_errcode) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_str_errcode](https://www.sqlite.org/c3ref/str_errcode.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 ### Cancellation and query completion
 
@@ -384,6 +424,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_fa9c4e69f0a819e8).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQcancel](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-DEPRECATED) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQcancelBlocking`](../../docs/core_catalog/bindings/db.lm2#L23858)
 
   issue a blocking cancel request
@@ -399,6 +441,8 @@ Read error codes and messages from the object that performed the operation. Quer
   Source: [fe-cancel.c:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-cancel.c#L183) · [libpq-fe.h:374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L374)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_70eae5f8c63379e6).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQcancelBlocking](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-FUNCTIONS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQcancelCreate`](../../docs/core_catalog/bindings/db.lm2#L24033)
 
@@ -416,6 +460,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_9f97df9e67db915e).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQcancelCreate](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-FUNCTIONS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQcancelFinish`](../../docs/core_catalog/bindings/db.lm2#L23873)
 
   PQcancelFinish
@@ -431,6 +477,8 @@ Read error codes and messages from the object that performed the operation. Quer
   Source: [fe-cancel.c:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-cancel.c#L347) · [libpq-fe.h:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L383)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_3e0829bd7543e63f).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQcancelFinish](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-FUNCTIONS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQcancelPoll`](../../docs/core_catalog/bindings/db.lm2#L23848)
 
@@ -448,6 +496,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_8994332913ba2743).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQcancelPoll](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-FUNCTIONS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQcancelSocket`](../../docs/core_catalog/bindings/db.lm2#L24142)
 
   PQcancelSocket
@@ -464,6 +514,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_4968037a8dbc9cbd).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQcancelSocket](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-FUNCTIONS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQcancelStart`](../../docs/core_catalog/bindings/db.lm2#L23864)
 
   issue a cancel request in a non-blocking manner
@@ -479,6 +531,8 @@ Read error codes and messages from the object that performed the operation. Quer
   Source: [fe-cancel.c:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-cancel.c#L197) · [libpq-fe.h:371](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L371)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_fa5e0b3a6fa019d3).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQcancelStart](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-FUNCTIONS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQconsumeInput`](../../docs/core_catalog/bindings/db.lm2#L23915)
 
@@ -516,6 +570,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_821206aeb06f01c3).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQconsumeInput](https://www.postgresql.org/docs/18/libpq-async.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQflush`](../../docs/core_catalog/bindings/db.lm2#L23941)
 
   Force the write buffer to be written (or at least try)
@@ -531,6 +587,8 @@ Read error codes and messages from the object that performed the operation. Quer
   Source: [fe-exec.c:4029](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L4029) · [libpq-fe.h:566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L566)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_ce7407ccb78bc59e).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQflush](https://www.postgresql.org/docs/18/libpq-async.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQfreeCancel`](../../docs/core_catalog/bindings/db.lm2#L23837)
 
@@ -548,6 +606,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_36b664606c5510c8).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQfreeCancel](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-DEPRECATED) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQrequestCancel`](../../docs/core_catalog/bindings/db.lm2#L23965)
 
   deprecated version of PQcancel; not thread-safe
@@ -563,6 +623,8 @@ Read error codes and messages from the object that performed the operation. Quer
   Source: [fe-cancel.c:739](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-cancel.c#L739) · [libpq-fe.h:395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L395)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_24f9f58d02f19d73).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQrequestCancel](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-DEPRECATED) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQsendFlushRequest`](../../docs/core_catalog/bindings/db.lm2#L23978)
 
@@ -580,6 +642,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_dc3d7031404d37d9).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsendFlushRequest](https://www.postgresql.org/docs/18/libpq-pipeline-mode.html#LIBPQ-PIPELINE-FUNCTIONS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\interrupt`](../../docs/core_catalog/bindings/db.lm2#L28981)
 
   * CAPI3REF: Interrupt A Long-Running Query * METHOD: sqlite3 * * ^This function causes any pending database operation to abort and * return at its earliest opportunity. This routine is typically * called in response to a user action such as pressing "Cancel" * or Ctrl-C where the user wants a long query operation to halt * immediately. * * ^It is safe to call this routine from a thread different from the * thread that is currently running the database operation. But it * is not safe to call this routine with a [database connection] that * is closed or might close before sqlite3_interrupt() returns. * * ^If an SQL operation is very nearly finished at the time when * sqlite3_interrupt() is called, then it might not have an opportunity * to be interrupted and might continue to completion. * * ^An SQL operation that is interrupted will return [SQLITE_INTERRUPT]. * ^If the interrupted SQL operation is an INSERT, UPDATE, or DELETE * that is inside an explicit transaction, then the entire transaction * will be rolled back automatically. * * ^The sqlite3_interrupt(D) call is in effect until all currently running * SQL statements on [database connection] D complete. ^Any new SQL statements * that are started after the sqlite3_interrupt() call and before the * running statement count reaches zero are interrupted as if they had been * running prior to the sqlite3_interrupt() call. ^New SQL statements * that are started after the running statement count reaches zero are * not effected by the sqlite3_interrupt(). * ^A call to sqlite3_interrupt(D) that occurs when there are no running * SQL statements is a no-op and has no effect on SQL statements * that are started after the sqlite3_interrupt() call returns. * * ^The [sqlite3_is_interrupted(D)] interface can be used to determine whether * or not an interrupt is currently in effect for [database connection] D. * It returns 1 if an interrupt is currently in effect, or 0 otherwise.
@@ -596,6 +660,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_e23d23fe7429275d).
 
+  **Further reading:** [DevDocs: sqlite3_interrupt](https://devdocs.io/sqlite/c3ref/interrupt) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_interrupt](https://www.sqlite.org/c3ref/interrupt.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\is_interrupted`](../../docs/core_catalog/bindings/db.lm2#L28861)
 
   * Return true or false depending on whether or not an interrupt is * pending on connection db.
@@ -611,6 +677,8 @@ Read error codes and messages from the object that performed the operation. Quer
   Source: [sqlite3.c:190295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190295) · [sqlite3.h:2955](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L2955)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_f89fc10dad26500b).
+
+  **Further reading:** [DevDocs: sqlite3_is_interrupted](https://devdocs.io/sqlite/c3ref/interrupt) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_is_interrupted](https://www.sqlite.org/c3ref/interrupt.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 ### Memory and allocators
 
@@ -654,6 +722,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_0deeb3a8e58729c6).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQfreemem](https://www.postgresql.org/docs/18/libpq-misc.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\free`](../../docs/core_catalog/bindings/db.lm2#L28720)
 
   * Free memory previously obtained from sqlite3Malloc().
@@ -670,6 +740,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_5fa4c9e1cc5ba41b).
 
+  **Further reading:** [DevDocs: sqlite3_free](https://devdocs.io/sqlite/c3ref/free) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_free](https://www.sqlite.org/c3ref/free.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\free_table`](../../docs/core_catalog/bindings/db.lm2#L28744)
 
   **Call shape [`sqlite3_free_table`](../../docs/core_catalog/bindings/db.lm2#L28744):**
@@ -683,6 +755,8 @@ Read error codes and messages from the object that performed the operation. Quer
   Source: [sqlite3.h:3212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3212) · [sqlite3.c:158863](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L158863)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_0008331f4a3a97e8).
+
+  **Further reading:** [DevDocs: sqlite3_free_table](https://devdocs.io/sqlite/c3ref/free_table) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_free_table](https://www.sqlite.org/c3ref/free_table.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\malloc`](../../docs/core_catalog/bindings/db.lm2#L24898)
 
@@ -700,6 +774,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_05fedbb2254059fa).
 
+  **Further reading:** [DevDocs: sqlite3_malloc](https://devdocs.io/sqlite/c3ref/free) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_malloc](https://www.sqlite.org/c3ref/free.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\malloc64`](../../docs/core_catalog/bindings/db.lm2#L30556)
 
   **Call shape [`sqlite3_malloc64`](../../docs/core_catalog/bindings/db.lm2#L30556):**
@@ -710,9 +786,11 @@ Read error codes and messages from the object that performed the operation. Quer
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [sqlite3.h:3335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3335)
+  Source: [sqlite3.h:3335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3335) · [sqlite3.c:32148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L32148)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_956c26367beba6a0).
+
+  **Further reading:** [DevDocs: sqlite3_malloc64](https://devdocs.io/sqlite/c3ref/free) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_malloc64](https://www.sqlite.org/c3ref/free.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\memory_alarm`](../../docs/core_catalog/bindings/db.lm2#L28513)
 
@@ -727,6 +805,8 @@ Read error codes and messages from the object that performed the operation. Quer
   Source: [sqlite3.h:6057](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6057)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_4f3044ac5f1062a1).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\memory_highwater`](../../docs/core_catalog/bindings/db.lm2#L24922)
 
@@ -744,6 +824,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_0b8d7127c8a2e91e).
 
+  **Further reading:** [DevDocs: sqlite3_memory_highwater](https://devdocs.io/sqlite/c3ref/memory_highwater) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_memory_highwater](https://www.sqlite.org/c3ref/memory_highwater.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\memory_used`](../../docs/core_catalog/bindings/db.lm2#L28684)
 
   * CAPI3REF: Memory Allocator Statistics * * SQLite provides these two interfaces for reporting on the status * of the [sqlite3_malloc()], [sqlite3_free()], and [sqlite3_realloc()] * routines, which form the built-in memory allocation subsystem. * * ^The [sqlite3_memory_used()] routine returns the number of bytes * of memory currently outstanding (malloced but not freed). * ^The [sqlite3_memory_highwater()] routine returns the maximum * value of [sqlite3_memory_used()] since the high-water mark * was last reset. ^The values returned by [sqlite3_memory_used()] and * [sqlite3_memory_highwater()] include any overhead * added by SQLite in its implementation of [sqlite3_malloc()], * but not overhead added by any underlying system library * routines that [sqlite3_malloc()] may call. * * ^The memory high-water mark is reset to the current value of * [sqlite3_memory_used()] if and only if the parameter to * [sqlite3_memory_highwater()] is true. ^The value returned * by [sqlite3_memory_highwater(1)] is the high-water mark * prior to the reset.
@@ -760,6 +842,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_18e4c749ed01b616).
 
+  **Further reading:** [DevDocs: sqlite3_memory_used](https://devdocs.io/sqlite/c3ref/memory_highwater) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_memory_used](https://www.sqlite.org/c3ref/memory_highwater.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\mprintf`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_4f38b9ae2f16c987)
 
   * CAPI3REF: Formatted String Printing Functions * * These routines are work-alikes of the "printf()" family of functions * from the standard C library. * These routines understand most of the common formatting options from * the standard library printf() * plus some additional non-standard formats ([%q], [%Q], [%w], and [%z]). * See the [built-in printf()] documentation for details. * * ^The sqlite3_mprintf() and sqlite3_vmprintf() routines write their * results into memory obtained from [sqlite3_malloc64()]. * The strings returned by these two routines should be * released by [sqlite3_free()]. ^Both routines return a * NULL pointer if [sqlite3_malloc64()] is unable to allocate enough * memory to hold the resulting string. * * ^(The sqlite3_snprintf() routine is similar to "snprintf()" from * the standard C library. The result is written into the * buffer supplied as the second parameter whose size is given by * the first parameter. Note that the order of the * first two parameters is reversed from snprintf().)^ This is an * historical accident that cannot be fixed without breaking * backwards compatibility. ^(Note also that sqlite3_snprintf() * returns a pointer to its buffer instead of the number of * characters actually written into the buffer.)^ We admit that * the number of characters written would be a more useful return * value but we cannot change the implementation of sqlite3_snprintf() * now without breaking compatibility. * * ^As long as the buffer size is greater than zero, sqlite3_snprintf() * guarantees that the buffer is always zero-terminated. ^The first * parameter "n" is the total size of the buffer, including space for * the zero terminator. So the longest string that can be completely * written will be n-1 characters. * * ^The sqlite3_vsnprintf() routine is a varargs version of sqlite3_snprintf(). * * See also: [built-in printf()], [printf() SQL function]
@@ -769,6 +853,8 @@ Read error codes and messages from the object that performed the operation. Quer
   Source: [sqlite3.h:3214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3214) · [sqlite3.h:3254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3254)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_4f38b9ae2f16c987).
+
+  **Further reading:** [DevDocs: sqlite3_mprintf](https://devdocs.io/sqlite/c3ref/mprintf) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_mprintf](https://www.sqlite.org/c3ref/mprintf.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\mutex_alloc`](../../docs/core_catalog/bindings/db.lm2#L24911)
 
@@ -786,6 +872,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_07e943bfa74782ac).
 
+  **Further reading:** [DevDocs: sqlite3_mutex_alloc](https://devdocs.io/sqlite/c3ref/mutex_alloc) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_mutex_alloc](https://www.sqlite.org/c3ref/mutex_alloc.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\mutex_free`](../../docs/core_catalog/bindings/db.lm2#L29214)
 
   * Free a dynamic mutex.
@@ -801,6 +889,8 @@ Read error codes and messages from the object that performed the operation. Quer
   Source: [sqlite3.c:30678](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L30678) · [sqlite3.h:8508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8508)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_d944ff9d9ec14f13).
+
+  **Further reading:** [DevDocs: sqlite3_mutex_free](https://devdocs.io/sqlite/c3ref/mutex_alloc) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_mutex_free](https://www.sqlite.org/c3ref/mutex_alloc.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\realloc`](../../docs/core_catalog/bindings/db.lm2#L25202)
 
@@ -818,6 +908,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_5f9bd8c04dbb2111).
 
+  **Further reading:** [DevDocs: sqlite3_realloc](https://devdocs.io/sqlite/c3ref/free) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_realloc](https://www.sqlite.org/c3ref/free.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\realloc64`](../../docs/core_catalog/bindings/db.lm2#L25214)
 
   **Call shape [`sqlite3_realloc64`](../../docs/core_catalog/bindings/db.lm2#L25214):**
@@ -828,9 +920,11 @@ Read error codes and messages from the object that performed the operation. Quer
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [sqlite3.h:3337](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3337)
+  Source: [sqlite3.h:3337](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3337) · [sqlite3.c:32395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L32395)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_26a3861a95beba40).
+
+  **Further reading:** [DevDocs: sqlite3_realloc64](https://devdocs.io/sqlite/c3ref/free) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_realloc64](https://www.sqlite.org/c3ref/free.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\release_memory`](../../docs/core_catalog/bindings/db.lm2#L24865)
 
@@ -848,6 +942,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_6078821d134b391c).
 
+  **Further reading:** [DevDocs: sqlite3_release_memory](https://devdocs.io/sqlite/c3ref/release_memory) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_release_memory](https://www.sqlite.org/c3ref/release_memory.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\snprintf`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_24d6f413dadf776f)
 
   **Call form `sqlite3_snprintf`:** variadic arguments require a finite typed specialization
@@ -855,6 +951,8 @@ Read error codes and messages from the object that performed the operation. Quer
   Source: [sqlite3.h:3256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3256)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_24d6f413dadf776f).
+
+  **Further reading:** [DevDocs: sqlite3_snprintf](https://devdocs.io/sqlite/c3ref/mprintf) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_snprintf](https://www.sqlite.org/c3ref/mprintf.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\str_free`](../../docs/core_catalog/bindings/db.lm2#L29548)
 
@@ -872,6 +970,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_67e7d477d35c9e83).
 
+  **Further reading:** [DevDocs: sqlite3_str_free](https://devdocs.io/sqlite/c3ref/str_finish) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_str_free](https://www.sqlite.org/c3ref/str_finish.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\vmprintf`](../../docs/core_catalog/bindings/db.lm2#L25031)
 
   * Print into memory obtained from sqlite3_malloc(). Omit the internal * %-conversion extensions.
@@ -888,6 +988,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_7a3c58c033aa14f8).
 
+  **Further reading:** [DevDocs: sqlite3_vmprintf](https://devdocs.io/sqlite/c3ref/mprintf) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_vmprintf](https://www.sqlite.org/c3ref/mprintf.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\vsnprintf`](../../docs/core_catalog/bindings/db.lm2#L25151)
 
   * sqlite3_snprintf() works like snprintf() except that it ignores the * current locale settings. This is important for SQLite because we * are not able to use a "," as the decimal point in place of "." as * specified by some locales. * * Oops: The first two arguments of sqlite3_snprintf() are backwards * from the snprintf() standard. Unfortunately, it is too late to change * this without breaking compatibility, so we just have to live with the * mistake. * * sqlite3_vsnprintf() is the varargs version.
@@ -903,6 +1005,8 @@ Read error codes and messages from the object that performed the operation. Quer
   Source: [sqlite3.c:34266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L34266) · [sqlite3.h:3257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3257)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_118ed25e2588b8df).
+
+  **Further reading:** [DevDocs: sqlite3_vsnprintf](https://devdocs.io/sqlite/c3ref/mprintf) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_vsnprintf](https://www.sqlite.org/c3ref/mprintf.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 ### File subsystem and synchronization
 
@@ -926,6 +1030,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_7a475eb64559b47d).
 
+  **Further reading:** [DevDocs: sqlite3_file_control](https://devdocs.io/sqlite/c3ref/file_control) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_file_control](https://www.sqlite.org/c3ref/file_control.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\mutex_enter`](../../docs/core_catalog/bindings/db.lm2#L29208)
 
   * Obtain the mutex p. If some other thread already has the mutex, block * until it can be obtained.
@@ -941,6 +1047,8 @@ Read error codes and messages from the object that performed the operation. Quer
   Source: [sqlite3.c:30688](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L30688) · [sqlite3.h:8509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8509)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_525e7e1d3ff5956c).
+
+  **Further reading:** [DevDocs: sqlite3_mutex_enter](https://devdocs.io/sqlite/c3ref/mutex_alloc) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_mutex_enter](https://www.sqlite.org/c3ref/mutex_alloc.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\mutex_held`](../../docs/core_catalog/bindings/db.lm2#L29187)
 
@@ -958,6 +1066,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_33262f6be9ec88ef).
 
+  **Further reading:** [DevDocs: sqlite3_mutex_held](https://devdocs.io/sqlite/c3ref/mutex_held) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_mutex_held](https://www.sqlite.org/c3ref/mutex_held.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\mutex_leave`](../../docs/core_catalog/bindings/db.lm2#L29222)
 
   * The sqlite3_mutex_leave() routine exits a mutex that was previously * entered by the same thread. The behavior is undefined if the mutex * is not currently entered. If a NULL pointer is passed as an argument * this function is a no-op.
@@ -974,6 +1084,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_4c739c9ac7f9538e).
 
+  **Further reading:** [DevDocs: sqlite3_mutex_leave](https://devdocs.io/sqlite/c3ref/mutex_alloc) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_mutex_leave](https://www.sqlite.org/c3ref/mutex_alloc.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\mutex_notheld`](../../docs/core_catalog/bindings/db.lm2#L29192)
 
   **Call shape [`sqlite3_mutex_notheld`](../../docs/core_catalog/bindings/db.lm2#L29192):**
@@ -984,9 +1096,11 @@ Read error codes and messages from the object that performed the operation. Quer
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [sqlite3.h:8622](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8622)
+  Source: [sqlite3.h:8622](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8622) · [sqlite3.c:30742](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L30742)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_f43ff774c78bd957).
+
+  **Further reading:** [DevDocs: sqlite3_mutex_notheld](https://devdocs.io/sqlite/c3ref/mutex_held) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_mutex_notheld](https://www.sqlite.org/c3ref/mutex_held.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\mutex_try`](../../docs/core_catalog/bindings/db.lm2#L29199)
 
@@ -1004,6 +1118,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_9ef1e98e3456d537).
 
+  **Further reading:** [DevDocs: sqlite3_mutex_try](https://devdocs.io/sqlite/c3ref/mutex_alloc) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_mutex_try](https://www.sqlite.org/c3ref/mutex_alloc.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sleep`](../../docs/core_catalog/bindings/db.lm2#L24874)
 
   * CAPI3REF: Suspend Execution For A Short Time * * The sqlite3_sleep() function causes the current thread to suspend execution * for at least a number of milliseconds specified in its parameter. * * If the operating system does not support sleep requests with * millisecond time resolution, then the time will be rounded up to * the nearest second. The number of milliseconds of sleep actually * requested from the operating system is returned. * * ^SQLite implements this interface by calling the xSleep() * method of the default [sqlite3_vfs] object. If the xSleep() method * of the default VFS is not implemented correctly, or not implemented at * all, then the behavior of sqlite3_sleep() may deviate from the description * in the previous paragraphs. * * If a negative argument is passed to sqlite3_sleep() the results vary by * VFS and operating system. Some system treat a negative argument as an * instruction to sleep forever. Others understand it to mean do not sleep * at all. ^In SQLite version 3.42.0 and later, a negative * argument passed into sqlite3_sleep() is changed to zero before it is relayed * down into the xSleep method of the VFS.
@@ -1019,6 +1135,8 @@ Read error codes and messages from the object that performed the operation. Quer
   Source: [sqlite3.c:192543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192543) · [sqlite3.h:6840](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6840)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_b45cd7caf11ab39b).
+
+  **Further reading:** [DevDocs: sqlite3_sleep](https://devdocs.io/sqlite/c3ref/sleep) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_sleep](https://www.sqlite.org/c3ref/sleep.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 ### Preparing, describing and executing queries
 
@@ -1046,6 +1164,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_32b4f45076d1bcd4).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQdescribePortal](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQfn`](../../docs/core_catalog/bindings/db.lm2#L23291)
 
   "Fast path" interface --- not really recommended for application use
@@ -1061,6 +1181,8 @@ Read error codes and messages from the object that performed the operation. Quer
   Source: [fe-exec.c:2975](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2975) · [libpq-fe.h:569](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L569)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_1ed84f44e7849762).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQfn](https://www.postgresql.org/docs/18/libpq-fastpath.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQsendDescribePortal`](../../docs/core_catalog/bindings/db.lm2#L22756)
 
@@ -1081,6 +1203,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_5769a7bbf6a50c23).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsendDescribePortal](https://www.postgresql.org/docs/18/libpq-async.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\dbd_pbquery`](../../docs/core_catalog/bindings/db.lm2#L21763)
 
   apr_dbd_pbquery: query using a prepared statement + binary args
@@ -1098,6 +1222,8 @@ Read error codes and messages from the object that performed the operation. Quer
   Source: [apr_dbd.h:466](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L466) · [apr_dbd.h:476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L476)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_4da9dde6840d4781).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
 - [`db\sql\dbd_pbselect`](../../docs/core_catalog/bindings/db.lm2#L21805)
 
@@ -1117,6 +1243,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_6758ed56751e4344).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\sql\dbd_pvbquery`](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_6de3d6ed4849493a)
 
   apr_dbd_pvbquery: query using a prepared statement + binary args
@@ -1128,6 +1256,8 @@ Read error codes and messages from the object that performed the operation. Quer
   Source: [apr_dbd.h:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L498) · [apr_dbd.h:508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L508)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_6de3d6ed4849493a).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
 - [`db\sql\dbd_pvbselect`](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_c66a9a5a109a231a)
 
@@ -1141,6 +1271,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_c66a9a5a109a231a).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\sql\dbd_pvquery`](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_6be10522cff7f7dd)
 
   apr_dbd_pvquery: query using a prepared statement + args
@@ -1153,6 +1285,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_6be10522cff7f7dd).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\sql\dbd_pvselect`](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_dad671ab628af7bd)
 
   apr_dbd_pvselect: select using a prepared statement + args
@@ -1164,6 +1298,8 @@ Read error codes and messages from the object that performed the operation. Quer
   Source: [apr_dbd.h:449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L449) · [apr_dbd.h:460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L460)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_dad671ab628af7bd).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
 - [`db\sql\dbd_select`](../../docs/core_catalog/bindings/db.lm2#L21828)
 
@@ -1183,6 +1319,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_62a68b8865d915f3).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\sql\complete`](../../docs/core_catalog/bindings/db.lm2#L24729)
 
   * CAPI3REF: Determine If An SQL Statement Is Complete * * These routines are useful during command-line input to determine if the * currently entered text seems to form a complete SQL statement or * if additional input is needed before sending the text into * SQLite for parsing. ^The sqlite3_complete(X) and sqlite3_complete16(X) * routines return 1 if the input string X appears to be a complete SQL * statement. ^A statement is judged to be * complete if it ends with a semicolon token and is not a prefix of a * well-formed CREATE TRIGGER statement. ^Semicolons that are embedded within * string literals or quoted identifier names or comments are not * independent tokens (they are part of the token in which they are * embedded) and thus do not count as a statement terminator. ^Whitespace * and comments that follow the final semicolon are ignored. * * ^The sqlite3_complete(X) and sqlite3_complete16(X) routines return 0 * if the statement is incomplete. ^If a memory allocation fails, then * SQLITE_NOMEM is returned. * * The [sqlite3_incomplete(X)] routine is similar to [sqlite3_complete(X)] * except that sqlite3_incomplete(X) returns SQLITE_OK if the input X is * complete, SQLITE_EMPTY if input X consists entirely of whitespace and/or * comments, SQLITE_MISUSE if X is a NULL pointer, and some other non-zero * value if X is incomplete. The non-zero return from * sqlite3_incomplete(X) contains additional information about what is * needed to complete the input X. See the header comment on the * implemenation of the sqlite3_incomplete() routine for a full description * of its non-zero return values. The sqlite3_incomplete(X) interface * is only available for UTF-8 text. * * ^None of these routines do a full parse the SQL statements and thus * will not detect syntactically incorrect SQL. They only determine if * input text has properly terminated comments, string literals, and * quoted identifiers, and if the statement ends with a semicolon. * * ^(If SQLite has not been initialized using [sqlite3_initialize()] prior * to invoking sqlite3_complete16() then sqlite3_initialize() is invoked * automatically by sqlite3_complete16(). If that initialization fails, * then the return value from sqlite3_complete16() will be non-zero * regardless of whether or not the input SQL is complete.)^ * * The X input to [sqlite3_complete(X)] and [sqlite3_incomplete(X)] * must be a zero-terminated UTF-8 string. * * The input to [sqlite3_complete16()] must be a zero-terminated * UTF-16 string in native byte order.
@@ -1198,6 +1336,8 @@ Read error codes and messages from the object that performed the operation. Quer
   Source: [sqlite3.h:2957](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L2957) · [sqlite3.h:3005](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3005)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a5057cd117b3f1fc).
+
+  **Further reading:** [DevDocs: sqlite3_complete](https://devdocs.io/sqlite/c3ref/complete) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_complete](https://www.sqlite.org/c3ref/complete.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\complete16`](../../docs/core_catalog/bindings/db.lm2#L24821)
 
@@ -1215,6 +1355,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_45f24887f6ed43a0).
 
+  **Further reading:** [DevDocs: sqlite3_complete16](https://devdocs.io/sqlite/c3ref/complete) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_complete16](https://www.sqlite.org/c3ref/complete.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\expanded_sql`](../../docs/core_catalog/bindings/db.lm2#L29501)
 
   * Return the SQL associated with a prepared statement with * bound parameters expanded. Space to hold the returned string is * obtained from sqlite3_malloc(). The caller is responsible for * freeing the returned string by passing it to sqlite3_free(). * * The SQLITE_TRACE_SIZE_LIMIT puts an upper bound on the size of * expanded bound parameters.
@@ -1230,6 +1372,8 @@ Read error codes and messages from the object that performed the operation. Quer
   Source: [sqlite3.c:95496](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95496) · [sqlite3.h:4731](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4731)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_feeaf216fc5af292).
+
+  **Further reading:** [DevDocs: sqlite3_expanded_sql](https://devdocs.io/sqlite/c3ref/expanded_sql) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_expanded_sql](https://www.sqlite.org/c3ref/expanded_sql.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\expired`](../../docs/core_catalog/bindings/db.lm2#L29357)
 
@@ -1247,6 +1391,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_9ef8928b7940590f).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\get_table`](../../docs/core_catalog/bindings/db.lm2#L26214)
 
   * CAPI3REF: Convenience Routines For Running Queries * METHOD: sqlite3 * * This is a legacy interface that is preserved for backwards compatibility. * Use of this interface is not recommended. * * Definition: A result table is a memory data structure created by the * [sqlite3_get_table()] interface. A result table records the * complete query results from one or more queries. * * The table conceptually has a number of rows and columns. But * these numbers are not part of the result table itself. These * numbers are obtained separately. Let N be the number of rows * and M be the number of columns. * * A result table is an array of pointers to zero-terminated UTF-8 strings. * There are (N+1)*M elements in the array. The first M pointers point * to zero-terminated strings that contain the names of the columns. * The remaining entries all point to query results. NULL values result * in NULL pointers. All other values are in their UTF-8 zero-terminated * string representation as returned by [sqlite3_column_text()]. * * A result table might consist of one or more memory allocations. * It is not safe to pass a result table directly to [sqlite3_free()]. * A result table should be deallocated using [sqlite3_free_table()]. * * ^(As an example of the result table format, suppose a query result * is as follows: * * * Name | Age * ----------------------- * Alice | 43 * Bob | 28 * Cindy | 21 * * * There are two columns (M==2) and three rows (N==3). Thus the * result table has 8 entries. Suppose the result table is stored * in an array named azResult. Then azResult holds this content: * * * azResult[0] = "Name"; * azResult[1] = "Age"; * azResult[2] = "Alice"; * azResult[3] = "43"; * azResult[4] = "Bob"; * azResult[5] = "28"; * azResult[6] = "Cindy"; * azResult[7] = "21"; * )^ * * ^The sqlite3_get_table() function evaluates one or more * semicolon-separated SQL statements in the zero-terminated UTF-8 * string of its 2nd parameter and returns a result table to the * pointer given in its 3rd parameter. * * After the application has finished with the result from sqlite3_get_table(), * it must pass the result table pointer to sqlite3_free_table() in order to * release the memory that was malloced. Because of the way the * [sqlite3_malloc()] happens within sqlite3_get_table(), the calling * function must not try to call [sqlite3_free()] directly. Only * [sqlite3_free_table()] is able to release the memory properly and safely. * * The sqlite3_get_table() interface is implemented as a wrapper around * [sqlite3_exec()]. The sqlite3_get_table() routine does not have access * to any internal data structures of SQLite. It uses only the public * interface defined here. As a consequence, errors that occur in the * wrapper layer outside of the internal [sqlite3_exec()] call are not * reflected in subsequent calls to [sqlite3_errcode()] or * [sqlite3_errmsg()].
@@ -1262,6 +1408,8 @@ Read error codes and messages from the object that performed the operation. Quer
   Source: [sqlite3.h:3131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3131) · [sqlite3.h:3204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3204)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_5e720f9210298225).
+
+  **Further reading:** [DevDocs: sqlite3_get_table](https://devdocs.io/sqlite/c3ref/free_table) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_get_table](https://www.sqlite.org/c3ref/free_table.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\incomplete`](../../docs/core_catalog/bindings/db.lm2#L24742)
 
@@ -1279,6 +1427,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_bf38139f7645ccb5).
 
+  **Further reading:** [DevDocs: sqlite3_incomplete](https://devdocs.io/sqlite/c3ref/complete) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_incomplete](https://www.sqlite.org/c3ref/complete.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\normalized_sql`](../../docs/core_catalog/bindings/db.lm2#L29414)
 
   * Return the normalized SQL associated with a prepared statement.
@@ -1295,6 +1445,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_9915dad03d3c7fbb).
 
+  **Further reading:** [DevDocs: sqlite3_normalized_sql](https://devdocs.io/sqlite/c3ref/expanded_sql) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_normalized_sql](https://www.sqlite.org/c3ref/expanded_sql.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sql`](../../docs/core_catalog/bindings/db.lm2#L29424)
 
   * CAPI3REF: Retrieving Statement SQL * METHOD: sqlite3_stmt * * ^The sqlite3_sql(P) interface returns a pointer to a copy of the UTF-8 * SQL text used to create [prepared statement] P if P was * created by [sqlite3_prepare_v2()], [sqlite3_prepare_v3()], * [sqlite3_prepare16_v2()], or [sqlite3_prepare16_v3()]. * ^The sqlite3_expanded_sql(P) interface returns a pointer to a UTF-8 * string containing the SQL text of prepared statement P with * [bound parameters] expanded. * ^The sqlite3_normalized_sql(P) interface returns a pointer to a UTF-8 * string containing the normalized SQL text of prepared statement P. The * semantics used to normalize a SQL statement are unspecified and subject * to change. At a minimum, literal values will be replaced with suitable * placeholders. * * ^(For example, if a prepared statement is created using the SQL * text "SELECT $abc,:xyz" and if parameter $abc is bound to integer 2345 * and parameter :xyz is unbound, then sqlite3_sql() will return * the original string, "SELECT $abc,:xyz" but sqlite3_expanded_sql() * will return "SELECT 2345,NULL".)^ * * ^The sqlite3_expanded_sql() interface returns NULL if insufficient memory * is available to hold the result, or if the result would exceed the * maximum string length determined by the [SQLITE_LIMIT_LENGTH]. * * ^The [SQLITE_TRACE_SIZE_LIMIT] compile-time option limits the size of * bound parameter expansions. ^The [SQLITE_OMIT_TRACE] compile-time * option causes sqlite3_expanded_sql() to always return NULL. * * ^The strings returned by sqlite3_sql(P) and sqlite3_normalized_sql(P) * are managed by SQLite and are automatically freed when the prepared * statement is finalized. * ^The string returned by sqlite3_expanded_sql(P), on the other hand, * is obtained from [sqlite3_malloc()] and must be freed by the application * by passing it to [sqlite3_free()]. * * ^The sqlite3_normalized_sql() interface is only available if * the [SQLITE_ENABLE_NORMALIZE] compile-time option is defined.
@@ -1310,6 +1462,8 @@ Read error codes and messages from the object that performed the operation. Quer
   Source: [sqlite3.c:95488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95488) · [sqlite3.h:4689](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4689)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_63ca093592dff3fb).
+
+  **Further reading:** [DevDocs: sqlite3_sql](https://devdocs.io/sqlite/c3ref/expanded_sql) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_sql](https://www.sqlite.org/c3ref/expanded_sql.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 ### String buffers, encodings and output
 
@@ -1334,6 +1488,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_edd8067cef09edd5).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQdsplen`](../../docs/core_catalog/bindings/db.lm2#L22431)
 
   Determine display length of multibyte encoded char at *s
@@ -1349,6 +1505,8 @@ Read error codes and messages from the object that performed the operation. Quer
   Source: [fe-misc.c:1415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-misc.c#L1415) · [libpq-fe.h:724](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L724)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_05556c4ba271a7d9).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQenv2encoding`](../../docs/core_catalog/bindings/db.lm2#L23757)
 
@@ -1366,6 +1524,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_420d04f9146dce18).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQmblen`](../../docs/core_catalog/bindings/db.lm2#L22438)
 
   Determine length of multibyte encoded char at *s
@@ -1381,6 +1541,8 @@ Read error codes and messages from the object that performed the operation. Quer
   Source: [fe-misc.c:1393](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-misc.c#L1393) · [libpq-fe.h:718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L718)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_167abcbd36f69441).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQmblenBounded`](../../docs/core_catalog/bindings/db.lm2#L22445)
 
@@ -1398,6 +1560,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_4f8444466ea33269).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQprint`](../../docs/core_catalog/bindings/db.lm2#L22518)
 
   === in fe-print.c ===
@@ -1414,6 +1578,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_2014a73354f65f9c).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQprint](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQprintTuples`](../../docs/core_catalog/bindings/db.lm2#L23730)
 
   **Call shape [`PQprintTuples`](../../docs/core_catalog/bindings/db.lm2#L23730):**
@@ -1427,6 +1593,8 @@ Read error codes and messages from the object that performed the operation. Quer
   Source: [libpq-fe.h:678](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L678) · [fe-print.c:704](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-print.c#L704)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_de477fb6bc7fe76f).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\pg_char_to_encoding`](../../docs/core_catalog/bindings/db.lm2#L22294)
 
@@ -1444,6 +1612,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_b00b64568a124534).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\pg_encoding_to_char`](../../docs/core_catalog/bindings/db.lm2#L22367)
 
   **Call shape [`pg_encoding_to_char`](../../docs/core_catalog/bindings/db.lm2#L22367):**
@@ -1458,6 +1628,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_8efc0e1eb3dfa629).
 
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\pg_valid_server_encoding_id`](../../docs/core_catalog/bindings/db.lm2#L22358)
 
   **Call shape [`pg_valid_server_encoding_id`](../../docs/core_catalog/bindings/db.lm2#L22358):**
@@ -1471,6 +1643,8 @@ Read error codes and messages from the object that performed the operation. Quer
   Source: [libpq-fe.h:823](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L823)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_3db551cead9666fa).
+
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\str_append`](../../docs/core_catalog/bindings/db.lm2#L28330)
 
@@ -1488,6 +1662,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ad943f5f079f01b0).
 
+  **Further reading:** [DevDocs: sqlite3_str_append](https://devdocs.io/sqlite/c3ref/str_append) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_str_append](https://www.sqlite.org/c3ref/str_append.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\str_appendall`](../../docs/core_catalog/bindings/db.lm2#L28315)
 
   * Append the complete text of zero-terminated string z[] to the p string.
@@ -1503,6 +1679,8 @@ Read error codes and messages from the object that performed the operation. Quer
   Source: [sqlite3.c:34057](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L34057) · [sqlite3.h:8969](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8969)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_1dc886e4920d8459).
+
+  **Further reading:** [DevDocs: sqlite3_str_appendall](https://devdocs.io/sqlite/c3ref/str_append) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_str_appendall](https://www.sqlite.org/c3ref/str_append.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\str_appendchar`](../../docs/core_catalog/bindings/db.lm2#L28369)
 
@@ -1520,6 +1698,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_9cd9a5b19e181814).
 
+  **Further reading:** [DevDocs: sqlite3_str_appendchar](https://devdocs.io/sqlite/c3ref/str_append) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_str_appendchar](https://www.sqlite.org/c3ref/str_append.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\str_appendf`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_06b177fcd89cf251)
 
   * CAPI3REF: Add Content To A Dynamic String * METHOD: sqlite3_str * * These interfaces add or remove content to an sqlite3_str object * previously obtained from [sqlite3_str_new()]. * * ^The [sqlite3_str_appendf(X,F,...)] and * [sqlite3_str_vappendf(X,F,V)] interfaces uses the [built-in printf] * functionality of SQLite to append formatted text onto the end of * [sqlite3_str] object X. * * ^The [sqlite3_str_append(X,S,N)] method appends exactly N bytes from string S * onto the end of the [sqlite3_str] object X. N must be non-negative. * S must contain at least N non-zero bytes of content. To append a * zero-terminated string in its entirety, use the [sqlite3_str_appendall()] * method instead. * * ^The [sqlite3_str_appendall(X,S)] method appends the complete content of * zero-terminated string S onto the end of [sqlite3_str] object X. * * ^The [sqlite3_str_appendchar(X,N,C)] method appends N copies of the * single-byte character C onto the end of [sqlite3_str] object X. * ^This method can be used, for example, to add whitespace indentation. * * ^The [sqlite3_str_reset(X)] method resets the string under construction * inside [sqlite3_str] object X back to zero bytes in length. * * ^The [sqlite3_str_truncate(X,N)] method changes the length of the string * under construction to be N bytes or less. This routine is a no-op if * N is negative or if the string is already N bytes or smaller in size. * * These methods do not return a result code. ^If an error occurs, that fact * is recorded in the [sqlite3_str] object and can be recovered by a * subsequent call to [sqlite3_str_errcode(X)].
@@ -1529,6 +1709,8 @@ Read error codes and messages from the object that performed the operation. Quer
   Source: [sqlite3.h:8930](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8930) · [sqlite3.h:8966](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8966)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_06b177fcd89cf251).
+
+  **Further reading:** [DevDocs: sqlite3_str_appendf](https://devdocs.io/sqlite/c3ref/str_append) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_str_appendf](https://www.sqlite.org/c3ref/str_append.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\str_finish`](../../docs/core_catalog/bindings/db.lm2#L29533)
 
@@ -1546,6 +1728,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_dbb08f54fc5762e7).
 
+  **Further reading:** [DevDocs: sqlite3_str_finish](https://devdocs.io/sqlite/c3ref/str_finish) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_str_finish](https://www.sqlite.org/c3ref/str_finish.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\str_length`](../../docs/core_catalog/bindings/db.lm2#L29520)
 
   Return the current length of p in bytes
@@ -1561,6 +1745,8 @@ Read error codes and messages from the object that performed the operation. Quer
   Source: [sqlite3.c:34111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L34111) · [sqlite3.h:9004](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9004)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3608b178d2c569a1).
+
+  **Further reading:** [DevDocs: sqlite3_str_length](https://devdocs.io/sqlite/c3ref/str_errcode) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_str_length](https://www.sqlite.org/c3ref/str_errcode.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\str_new`](../../docs/core_catalog/bindings/db.lm2#L28941)
 
@@ -1578,6 +1764,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_7f65c1ee63409164).
 
+  **Further reading:** [DevDocs: sqlite3_str_new](https://devdocs.io/sqlite/c3ref/str_new) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_str_new](https://www.sqlite.org/c3ref/str_new.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\str_truncate`](../../docs/core_catalog/bindings/db.lm2#L28355)
 
   Truncate the text of the string to be no more than N bytes.
@@ -1594,6 +1782,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ee1d2526dd9feec2).
 
+  **Further reading:** [DevDocs: sqlite3_str_truncate](https://devdocs.io/sqlite/c3ref/str_append) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_str_truncate](https://www.sqlite.org/c3ref/str_append.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\str_vappendf`](../../docs/core_catalog/bindings/db.lm2#L28343)
 
   **Call shape [`sqlite3_str_vappendf`](../../docs/core_catalog/bindings/db.lm2#L28343):**
@@ -1607,6 +1797,8 @@ Read error codes and messages from the object that performed the operation. Quer
   Source: [sqlite3.h:8967](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8967) · [sqlite3.c:32938](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L32938)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_641e25bec56e7658).
+
+  **Further reading:** [DevDocs: sqlite3_str_vappendf](https://devdocs.io/sqlite/c3ref/str_append) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_str_vappendf](https://www.sqlite.org/c3ref/str_append.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\strglob`](../../docs/core_catalog/bindings/db.lm2#L24754)
 
@@ -1624,6 +1816,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_20ad0f89442680c7).
 
+  **Further reading:** [DevDocs: sqlite3_strglob](https://devdocs.io/sqlite/c3ref/strglob) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_strglob](https://www.sqlite.org/c3ref/strglob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\stricmp`](../../docs/core_catalog/bindings/db.lm2#L24703)
 
   * CAPI3REF: String Comparison * * ^The [sqlite3_stricmp()] and [sqlite3_strnicmp()] APIs allow applications * and extensions to compare the contents of two buffers containing UTF-8 * strings in a case-independent fashion, using the same definition of "case * independence" that SQLite uses internally when comparing identifiers.
@@ -1639,6 +1833,8 @@ Read error codes and messages from the object that performed the operation. Quer
   Source: [sqlite3.c:37240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L37240) · [sqlite3.h:9969](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9969)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3e40f2f0ada8ddf6).
+
+  **Further reading:** [DevDocs: sqlite3_stricmp](https://devdocs.io/sqlite/c3ref/stricmp) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_stricmp](https://www.sqlite.org/c3ref/stricmp.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\strlike`](../../docs/core_catalog/bindings/db.lm2#L24973)
 
@@ -1656,6 +1852,8 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ea04d06b8b29dfa3).
 
+  **Further reading:** [DevDocs: sqlite3_strlike](https://devdocs.io/sqlite/c3ref/strlike) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_strlike](https://www.sqlite.org/c3ref/strlike.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\strnicmp`](../../docs/core_catalog/bindings/db.lm2#L24958)
 
   **Call shape [`sqlite3_strnicmp`](../../docs/core_catalog/bindings/db.lm2#L24958):**
@@ -1669,6 +1867,8 @@ Read error codes and messages from the object that performed the operation. Quer
   Source: [sqlite3.h:9978](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9978)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_2841b43ff93c2bf7).
+
+  **Further reading:** [DevDocs: sqlite3_strnicmp](https://devdocs.io/sqlite/c3ref/stricmp) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_strnicmp](https://www.sqlite.org/c3ref/stricmp.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 <a id="example-capi_167abcbd36f69441"></a>
 #### Call template: `db\sql\PQmblen`
@@ -1727,6 +1927,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_fa7bfa6a51611c31).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQinstanceData`](../../docs/core_catalog/bindings/db.lm2#L23510)
 
   Gets the PGconn instance data for the provided proc.
@@ -1742,6 +1944,8 @@ Test execution status: `NOT_RUN`.
   Source: [libpq-events.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-events.c#L117) · [libpq-events.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-events.h#L78)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_93f307338fee5218).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQinstanceData](https://www.postgresql.org/docs/18/libpq-events.html#LIBPQ-EVENTS-FUNCS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQnotifies`](../../docs/core_catalog/bindings/db.lm2#L24043)
 
@@ -1779,6 +1983,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_1c54b57dc0028e9e).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQnotifies](https://www.postgresql.org/docs/18/libpq-notify.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQregisterEventProc`](../../docs/core_catalog/bindings/db.lm2#L22631)
 
   Registers an event proc with the given PGconn.
@@ -1795,6 +2001,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_a6ab7031e747b0a8).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQregisterEventProc](https://www.postgresql.org/docs/18/libpq-events.html#LIBPQ-EVENTS-FUNCS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQsetAuthDataHook`](../../docs/core_catalog/bindings/db.lm2#L22138)
 
   **Call shape [`PQsetAuthDataHook`](../../docs/core_catalog/bindings/db.lm2#L22138):**
@@ -1808,6 +2016,8 @@ Test execution status: `NOT_RUN`.
   Source: [libpq-fe.h:815](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L815)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_4862c38c91fee26c).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsetAuthDataHook](https://www.postgresql.org/docs/18/libpq-oauth.html#LIBPQ-OAUTH-AUTHDATA-HOOKS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQsetInstanceData`](../../docs/core_catalog/bindings/db.lm2#L22646)
 
@@ -1825,6 +2035,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_dae8f0e0d686e8d4).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsetInstanceData](https://www.postgresql.org/docs/18/libpq-events.html#LIBPQ-EVENTS-FUNCS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQsetTraceFlags`](../../docs/core_catalog/bindings/db.lm2#L23172)
 
   redact portions of some messages, for testing frameworks
@@ -1840,6 +2052,8 @@ Test execution status: `NOT_RUN`.
   Source: [fe-trace.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-trace.c#L62) · [libpq-fe.h:479](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L479)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_1c5cd23286110e49).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsetTraceFlags](https://www.postgresql.org/docs/18/libpq-control.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQtrace`](../../docs/core_catalog/bindings/db.lm2#L23318)
 
@@ -1857,6 +2071,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_9c441e6a6aa680d9).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQtrace](https://www.postgresql.org/docs/18/libpq-control.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQuntrace`](../../docs/core_catalog/bindings/db.lm2#L24085)
 
   Disable tracing
@@ -1872,6 +2088,8 @@ Test execution status: `NOT_RUN`.
   Source: [fe-trace.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-trace.c#L47) · [libpq-fe.h:474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L474)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_b020f1a8a3c32deb).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQuntrace](https://www.postgresql.org/docs/18/libpq-control.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\get_auxdata`](../../docs/core_catalog/bindings/db.lm2#L26660)
 
@@ -1889,6 +2107,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_c787e9bf28572eb1).
 
+  **Further reading:** [DevDocs: sqlite3_get_auxdata](https://devdocs.io/sqlite/c3ref/get_auxdata) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_get_auxdata](https://www.sqlite.org/c3ref/get_auxdata.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\get_clientdata`](../../docs/core_catalog/bindings/db.lm2#L25712)
 
   * CAPI3REF: Database Connection Client Data * METHOD: sqlite3 * * These functions are used to associate one or more named pointers * with a [database connection]. * A call to sqlite3_set_clientdata(D,N,P,X) causes the pointer P * to be attached to [database connection] D using name N. Subsequent * calls to sqlite3_get_clientdata(D,N) will return a copy of pointer P * or a NULL pointer if there were no prior calls to * sqlite3_set_clientdata() with the same values of D and N. * Names are compared using strcmp() and are thus case sensitive. * It returns 0 on success and SQLITE_NOMEM on allocation failure. * * If P and X are both non-NULL, then the destructor X is invoked with * argument P on the first of the following occurrences: * <ul> * <li> An out-of-memory error occurs during the call to * sqlite3_set_clientdata() which attempts to register pointer P. * <li> A subsequent call to sqlite3_set_clientdata(D,N,P,X) is made * with the same D and N parameters. * <li> The database connection closes. SQLite does not make any guarantees * about the order in which destructors are called, only that all * destructors will be called exactly once at some point during the * database connection closing process. * </ul> * * SQLite does not do anything with client data other than invoke * destructors on the client data at the appropriate time. The intended * use for client data is to provide a mechanism for wrapper libraries * to store additional information about an SQLite database connection. * * There is no limit (other than available memory) on the number of different * client data pointers (with different names) that can be attached to a * single database connection. However, the current implementation stores * the content on a linked list. Insert and retrieval performance will * be proportional to the number of entries. The design use case, and * the use case for which the implementation is optimized, is * that an application will store only small number of client data names, * typically just one or two. This interface is not intended to be a * generalized key/value store for thousands or millions of keys. It * will work for that, but performance might be disappointing. * * There is no way to enumerate the client data pointers * associated with a database connection. The N parameter can be thought * of as a secret key such that only code that knows the secret key is able * to access the associated data. * * Security Warning: These interfaces should not be exposed in scripting * languages or in other circumstances where it might be possible for an * attacker to invoke them. Any agent that can invoke these interfaces * can probably also take control of the process. * * Database connection client data is only available for SQLite * version 3.44.0 ([dateof:3.44.0]) and later. * * See also: [sqlite3_set_auxdata()] and [sqlite3_get_auxdata()].
@@ -1904,6 +2124,8 @@ Test execution status: `NOT_RUN`.
   Source: [sqlite3.c:192269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192269) · [sqlite3.h:6402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6402)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_bee6be10fc6ea36e).
+
+  **Further reading:** [DevDocs: sqlite3_get_clientdata](https://devdocs.io/sqlite/c3ref/get_clientdata) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_get_clientdata](https://www.sqlite.org/c3ref/get_clientdata.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\preupdate_hook`](../../docs/core_catalog/bindings/db.lm2#L27528)
 
@@ -1921,6 +2143,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_57b3f46da3dc78fe).
 
+  **Further reading:** [DevDocs: sqlite3_preupdate_hook](https://devdocs.io/sqlite/c3ref/preupdate_blobwrite) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_preupdate_hook](https://www.sqlite.org/c3ref/preupdate_blobwrite.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\profile`](../../docs/core_catalog/bindings/db.lm2#L27543)
 
   **Call shape [`sqlite3_profile`](../../docs/core_catalog/bindings/db.lm2#L27543):**
@@ -1934,6 +2158,8 @@ Test execution status: `NOT_RUN`.
   Source: [sqlite3.h:3611](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3611) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_145a7bd014926cf6).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\progress_handler`](../../docs/core_catalog/bindings/db.lm2#L27160)
 
@@ -1951,6 +2177,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_1dcf9b2523cf7046).
 
+  **Further reading:** [DevDocs: sqlite3_progress_handler](https://devdocs.io/sqlite/c3ref/progress_handler) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_progress_handler](https://www.sqlite.org/c3ref/progress_handler.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\rtree_geometry_callback`](../../docs/core_catalog/bindings/db.lm2#L26373)
 
   * Register a geometry callback named zGeom that can be used as part of an * R-Tree geometry query as follows: * * SELECT ... FROM <rtree> WHERE <rtree col> MATCH $zGeom(... params ...)
@@ -1966,6 +2194,8 @@ Test execution status: `NOT_RUN`.
   Source: [sqlite3.h:11503](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11503) · [sqlite3.h:11509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11509)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_e38ac8e358bae14f).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\set_authorizer`](../../docs/core_catalog/bindings/db.lm2#L27576)
 
@@ -1983,6 +2213,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a63dd1bfb65d2ed0).
 
+  **Further reading:** [DevDocs: sqlite3_set_authorizer](https://devdocs.io/sqlite/c3ref/set_authorizer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_set_authorizer](https://www.sqlite.org/c3ref/set_authorizer.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\set_auxdata`](../../docs/core_catalog/bindings/db.lm2#L26725)
 
   * Set the auxiliary data pointer and delete function, for the iArg'th * argument to the user-function defined by pCtx. Any previous value is * deleted by calling the delete function specified when it was set. * * The left-most argument is 0. * * Undocumented behavior: If iArg is negative then make the data available * to all functions within the current prepared statement using iArg as an * access code.
@@ -1999,6 +2231,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_11a921a8d8fe752e).
 
+  **Further reading:** [DevDocs: sqlite3_set_auxdata](https://devdocs.io/sqlite/c3ref/get_auxdata) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_set_auxdata](https://www.sqlite.org/c3ref/get_auxdata.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\set_clientdata`](../../docs/core_catalog/bindings/db.lm2#L26153)
 
   **Call shape [`sqlite3_set_clientdata`](../../docs/core_catalog/bindings/db.lm2#L26153):**
@@ -2012,6 +2246,8 @@ Test execution status: `NOT_RUN`.
   Source: [sqlite3.h:6461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6461) · [sqlite3.c:192296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192296)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_56147eb3200577f2).
+
+  **Further reading:** [DevDocs: sqlite3_set_clientdata](https://devdocs.io/sqlite/c3ref/get_clientdata) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_set_clientdata](https://www.sqlite.org/c3ref/get_clientdata.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\trace`](../../docs/core_catalog/bindings/db.lm2#L27595)
 
@@ -2029,6 +2265,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_2f75708a205ba65e).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\trace_v2`](../../docs/core_catalog/bindings/db.lm2#L28389)
 
   * CAPI3REF: SQL Trace Hook * METHOD: sqlite3 * * ^The sqlite3_trace_v2(D,M,X,P) interface registers a trace callback * function X against [database connection] D, using property mask M * and context pointer P. ^If the X callback is * NULL or if the M mask is zero, then tracing is disabled. The * M argument should be the bitwise OR-ed combination of * zero or more [SQLITE_TRACE] constants. * * ^Each call to either sqlite3_trace(D,X,P) or sqlite3_trace_v2(D,M,X,P) * overrides (cancels) all prior calls to sqlite3_trace(D,X,P) or * sqlite3_trace_v2(D,M,X,P) for the [database connection] D. Each * database connection may have at most one trace callback. * * ^The X callback is invoked whenever any of the events identified by * mask M occur. ^The integer return value from the callback is currently * ignored, though this may change in future releases. Callback * implementations should return zero to ensure future compatibility. * * ^A trace callback is invoked with four arguments: callback(T,C,P,X). * ^The T argument is one of the [SQLITE_TRACE] * constants to indicate why the callback was invoked. * ^The C argument is a copy of the context pointer. * The P and X arguments are pointers whose meanings depend on T. * * The sqlite3_trace_v2() interface is intended to replace the legacy * interfaces [sqlite3_trace()] and [sqlite3_profile()], both of which * are deprecated.
@@ -2044,6 +2282,8 @@ Test execution status: `NOT_RUN`.
   Source: [sqlite3.h:3671](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3671) · [sqlite3.h:3702](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3702)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_81c77d997f16dfd1).
+
+  **Further reading:** [DevDocs: sqlite3_trace_v2](https://devdocs.io/sqlite/c3ref/trace_v2) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_trace_v2](https://www.sqlite.org/c3ref/trace_v2.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\unlock_notify`](../../docs/core_catalog/bindings/db.lm2#L27613)
 
@@ -2061,6 +2301,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_fd4a7633271393c9).
 
+  **Further reading:** [DevDocs: sqlite3_unlock_notify](https://devdocs.io/sqlite/c3ref/unlock_notify) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_unlock_notify](https://www.sqlite.org/c3ref/unlock_notify.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\update_hook`](../../docs/core_catalog/bindings/db.lm2#L27632)
 
   * CAPI3REF: Data Change Notification Callbacks * METHOD: sqlite3 * * ^The sqlite3_update_hook() interface registers a callback function * with the [database connection] identified by the first argument * to be invoked whenever a row is updated, inserted or deleted in * a [rowid table]. * ^Any callback set by a previous call to this function * for the same database connection is overridden. * * ^The second argument is a pointer to the function to invoke when a * row is updated, inserted or deleted in a rowid table. * ^The update hook is disabled by invoking sqlite3_update_hook() * with a NULL pointer as the second parameter. * ^The first argument to the callback is a copy of the third argument * to sqlite3_update_hook(). * ^The second callback argument is one of [SQLITE_INSERT], [SQLITE_DELETE], * or [SQLITE_UPDATE], depending on the operation that caused the callback * to be invoked. * ^The third and fourth arguments to the callback contain pointers to the * database and table name containing the affected row. * ^The final callback parameter is the [rowid] of the row. * ^In the case of an update, this is the [rowid] after the update takes place. * * ^(The update hook is not invoked when internal system tables are * modified (i.e. sqlite_sequence).)^ * ^The update hook is not invoked when [WITHOUT ROWID] tables are modified. * * ^In the current implementation, the update hook * is not invoked when conflicting rows are deleted because of an * [ON CONFLICT | ON CONFLICT REPLACE] clause. ^Nor is the update hook * invoked when rows are deleted using the [truncate optimization]. * The exceptions defined in this paragraph might change in a future * release of SQLite. * * Whether the update hook is invoked before or after the * corresponding change is currently unspecified and may differ * depending on the type of change. Do not rely on the order of the * hook call with regards to the final result of the operation which * triggers the hook. * * The update hook implementation must not do anything that will modify * the database connection that invoked the update hook. Any actions * to modify the database connection must be deferred until after the * completion of the [sqlite3_step()] call that triggered the update hook. * Note that [sqlite3_prepare_v2()] and [sqlite3_step()] both modify their * database connections for the meaning of "modify" in this paragraph. * * ^The sqlite3_update_hook(D,C,P) function * returns the P argument from the previous call * on the same [database connection] D, or NULL for * the first call on D. * * See also the [sqlite3_commit_hook()], [sqlite3_rollback_hook()], * and [sqlite3_preupdate_hook()] interfaces.
@@ -2077,6 +2319,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_91317f692dd5b388).
 
+  **Further reading:** [DevDocs: sqlite3_update_hook](https://devdocs.io/sqlite/c3ref/update_hook) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_update_hook](https://www.sqlite.org/c3ref/update_hook.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\user_data`](../../docs/core_catalog/bindings/db.lm2#L29124)
 
   * CAPI3REF: User Data For Functions * METHOD: sqlite3_context * * ^The sqlite3_user_data() interface returns a copy of * the pointer that was the pUserData parameter (the 5th parameter) * of the [sqlite3_create_function()] * and [sqlite3_create_function16()] routines that originally * registered the application defined function. * * This routine must be called from the same thread in which * the application-defined function is running.
@@ -2092,6 +2336,8 @@ Test execution status: `NOT_RUN`.
   Source: [sqlite3.c:94274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L94274) · [sqlite3.h:6305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6305)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_0f5215826561f752).
+
+  **Further reading:** [DevDocs: sqlite3_user_data](https://devdocs.io/sqlite/c3ref/user_data) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_user_data](https://www.sqlite.org/c3ref/user_data.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 ### Protocol, pipelines and transfer mode
 
@@ -2119,6 +2365,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_a9b3bd3df47a365c).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQendcopy](https://www.postgresql.org/docs/18/libpq-copy.html#LIBPQ-COPY-DEPRECATED) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQenterPipelineMode`](../../docs/core_catalog/bindings/db.lm2#L23929)
 
   Routines for pipeline mode management
@@ -2134,6 +2382,8 @@ Test execution status: `NOT_RUN`.
   Source: [fe-exec.c:3053](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L3053) · [libpq-fe.h:536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L536)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_ffdc75db7ebfe1a4).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQenterPipelineMode](https://www.postgresql.org/docs/18/libpq-pipeline-mode.html#LIBPQ-PIPELINE-FUNCTIONS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQexitPipelineMode`](../../docs/core_catalog/bindings/db.lm2#L23935)
 
@@ -2151,6 +2401,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_70379624e079ade6).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQexitPipelineMode](https://www.postgresql.org/docs/18/libpq-pipeline-mode.html#LIBPQ-PIPELINE-FUNCTIONS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQftable`](../../docs/core_catalog/bindings/db.lm2#L23574)
 
   **Call shape [`PQftable`](../../docs/core_catalog/bindings/db.lm2#L23574):**
@@ -2164,6 +2416,8 @@ Test execution status: `NOT_RUN`.
   Source: [libpq-fe.h:594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L594)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_ab2114117f8cbff1).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQftable](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQftablecol`](../../docs/core_catalog/bindings/db.lm2#L23609)
 
@@ -2179,6 +2433,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_2c16cd2c65ad2d13).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQftablecol](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQfullProtocolVersion`](../../docs/core_catalog/bindings/db.lm2#L24214)
 
   **Call shape [`PQfullProtocolVersion`](../../docs/core_catalog/bindings/db.lm2#L24214):**
@@ -2192,6 +2448,8 @@ Test execution status: `NOT_RUN`.
   Source: [libpq-fe.h:412](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L412)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_020b185303706717).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQfullProtocolVersion](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQisnonblocking`](../../docs/core_catalog/bindings/db.lm2#L24220)
 
@@ -2209,6 +2467,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_a8465bd2557f87b1).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQisnonblocking](https://www.postgresql.org/docs/18/libpq-async.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQpipelineSync`](../../docs/core_catalog/bindings/db.lm2#L23959)
 
   PQpipelineSync Send a Sync message as part of a pipeline, and flush to server
@@ -2224,6 +2484,8 @@ Test execution status: `NOT_RUN`.
   Source: [fe-exec.c:3298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L3298) · [libpq-fe.h:539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L539)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_6eba9f66de093279).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQpipelineSync](https://www.postgresql.org/docs/18/libpq-pipeline-mode.html#LIBPQ-PIPELINE-FUNCTIONS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQputnbytes`](../../docs/core_catalog/bindings/db.lm2#L22972)
 
@@ -2241,6 +2503,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_bb0dc4c26c535b9a).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQputnbytes](https://www.postgresql.org/docs/18/libpq-copy.html#LIBPQ-COPY-DEPRECATED) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQsendPipelineSync`](../../docs/core_catalog/bindings/db.lm2#L23984)
 
   PQsendPipelineSync Send a Sync message as part of a pipeline, without flushing to server
@@ -2257,6 +2521,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_500ec2cf085a9f76).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsendPipelineSync](https://www.postgresql.org/docs/18/libpq-pipeline-mode.html#LIBPQ-PIPELINE-FUNCTIONS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQsetnonblocking`](../../docs/core_catalog/bindings/db.lm2#L23118)
 
   Set blocking/nonblocking connection to the backend
@@ -2272,6 +2538,8 @@ Test execution status: `NOT_RUN`.
   Source: [fe-exec.c:3968](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L3968) · [libpq-fe.h:558](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L558)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_e2ff0b29dce9a641).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsetnonblocking](https://www.postgresql.org/docs/18/libpq-async.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 ### Serialization, files and transaction state
 
@@ -2296,6 +2564,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_7a0bd18455d85d0d).
 
+  **Further reading:** [DevDocs: sqlite3_autovacuum_pages](https://devdocs.io/sqlite/c3ref/autovacuum_pages) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_autovacuum_pages](https://www.sqlite.org/c3ref/autovacuum_pages.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\database_file_object`](../../docs/core_catalog/bindings/db.lm2#L24716)
 
   * CAPI3REF: Database File Corresponding To A Journal * * ^If X is the name of a rollback or WAL-mode journal file that is * passed into the xOpen method of [sqlite3_vfs], then * sqlite3_database_file_object(X) returns a pointer to the [sqlite3_file] * object that represents the main database file. * * This routine is intended for use in custom [VFS] implementations * only. It is not a general-purpose interface. * The argument sqlite3_file_object(X) must be a filename pointer that * has been passed into [sqlite3_vfs].xOpen method where the * flags parameter to xOpen contains one of the bits * [SQLITE_OPEN_MAIN_JOURNAL] or [SQLITE_OPEN_WAL]. Any other use * of this routine results in undefined and probably undesirable * behavior.
@@ -2311,6 +2581,8 @@ Test execution status: `NOT_RUN`.
   Source: [sqlite3.c:64106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L64106) · [sqlite3.h:4144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4144)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3b728c6261415403).
+
+  **Further reading:** [DevDocs: sqlite3_database_file_object](https://devdocs.io/sqlite/c3ref/database_file_object) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_database_file_object](https://www.sqlite.org/c3ref/database_file_object.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\deserialize`](../../docs/core_catalog/bindings/db.lm2#L26332)
 
@@ -2328,6 +2600,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_255be25652faa9ad).
 
+  **Further reading:** [DevDocs: sqlite3_deserialize](https://devdocs.io/sqlite/c3ref/deserialize) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_deserialize](https://www.sqlite.org/c3ref/deserialize.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\serialize`](../../docs/core_catalog/bindings/db.lm2#L26289)
 
   * CAPI3REF: Serialize a database * * The sqlite3_serialize(D,S,P,F) interface returns a pointer to * memory that is a serialization of the S database on * [database connection] D. If S is a NULL pointer, the main database is used. * If P is not a NULL pointer, then the size of the database in bytes * is written into *P. * * For an ordinary on-disk database file, the serialization is just a * copy of the disk file. For an in-memory database or a "TEMP" database, * the serialization is the same sequence of bytes which would be written * to disk if that database were backed up to disk. * * The usual case is that sqlite3_serialize() copies the serialization of * the database into memory obtained from [sqlite3_malloc64()] and returns * a pointer to that memory. The caller is responsible for freeing the * returned value to avoid a memory leak. However, if the F argument * contains the SQLITE_SERIALIZE_NOCOPY bit, then no memory allocations * are made, and the sqlite3_serialize() function will return a pointer * to the contiguous memory representation of the database that SQLite * is currently using for that database, or NULL if no such contiguous * memory representation of the database exists. A contiguous memory * representation of the database will usually only exist if there has * been a prior call to [sqlite3_deserialize(D,S,...)] with the same * values of D and S. * The size of the database is written into *P even if the * SQLITE_SERIALIZE_NOCOPY bit is set but no contiguous copy * of the database exists. * * After the call, if the SQLITE_SERIALIZE_NOCOPY bit had been set, * the returned buffer content will remain accessible and unchanged * until either the next write operation on the connection or when * the connection is closed, and applications must not modify the * buffer. If the bit had been clear, the returned buffer will not * be accessed by SQLite after the call. * * A call to sqlite3_serialize(D,S,P,F) might return NULL even if the * SQLITE_SERIALIZE_NOCOPY bit is omitted from argument F if a memory * allocation error occurs. * * This interface is omitted if SQLite is compiled with the * [SQLITE_OMIT_DESERIALIZE] option.
@@ -2343,6 +2617,8 @@ Test execution status: `NOT_RUN`.
   Source: [sqlite3.h:11218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11218) · [sqlite3.h:11262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11262)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_21963b4fe6f427d7).
+
+  **Further reading:** [DevDocs: sqlite3_serialize](https://devdocs.io/sqlite/c3ref/serialize) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_serialize](https://www.sqlite.org/c3ref/serialize.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\txn_state`](../../docs/core_catalog/bindings/db.lm2#L25743)
 
@@ -2360,6 +2636,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_bb556cbb09b13990).
 
+  **Further reading:** [DevDocs: sqlite3_txn_state](https://devdocs.io/sqlite/c3ref/txn_state) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_txn_state](https://www.sqlite.org/c3ref/txn_state.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\win32_set_directory`](../../docs/core_catalog/bindings/db.lm2#L28591)
 
   * CAPI3REF: Win32 Specific Interface * * These interfaces are available only on Windows. The * [sqlite3_win32_set_directory] interface is used to set the value associated * with the [sqlite3_temp_directory] or [sqlite3_data_directory] variable, to * zValue, depending on the value of the type parameter. The zValue parameter * should be NULL to cause the previous value to be freed via [sqlite3_free]; * a non-NULL value will be copied into memory obtained from [sqlite3_malloc] * prior to being used. The [sqlite3_win32_set_directory] interface returns * [SQLITE_OK] to indicate success, [SQLITE_ERROR] if the type is unsupported, * or [SQLITE_NOMEM] if memory could not be allocated. The value of the * [sqlite3_data_directory] variable is intended to act as a replacement for * the current directory on the sub-platforms of Win32 where that concept is * not present, e.g. WinRT and UWP. The [sqlite3_win32_set_directory8] and * [sqlite3_win32_set_directory16] interfaces behave exactly the same as the * sqlite3_win32_set_directory interface except the string parameter must be * UTF-8 or UTF-16, respectively.
@@ -2376,6 +2654,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_da662ed5374069b1).
 
+  **Further reading:** [DevDocs: sqlite3_win32_set_directory](https://devdocs.io/sqlite/c3ref/win32_set_directory) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_win32_set_directory](https://www.sqlite.org/c3ref/win32_set_directory.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\win32_set_directory16`](../../docs/core_catalog/bindings/db.lm2#L28575)
 
   **Call shape [`sqlite3_win32_set_directory16`](../../docs/core_catalog/bindings/db.lm2#L28575):**
@@ -2390,6 +2670,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ce2543d7f21944af).
 
+  **Further reading:** [DevDocs: sqlite3_win32_set_directory16](https://devdocs.io/sqlite/c3ref/win32_set_directory) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_win32_set_directory16](https://www.sqlite.org/c3ref/win32_set_directory.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\win32_set_directory8`](../../docs/core_catalog/bindings/db.lm2#L28563)
 
   **Call shape [`sqlite3_win32_set_directory8`](../../docs/core_catalog/bindings/db.lm2#L28563):**
@@ -2403,6 +2685,8 @@ Test execution status: `NOT_RUN`.
   Source: [sqlite3.h:6984](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6984) · [sqlite3.c:50604](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L50604)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_244c77aa1bf150a4).
+
+  **Further reading:** [DevDocs: sqlite3_win32_set_directory8](https://devdocs.io/sqlite/c3ref/win32_set_directory) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_win32_set_directory8](https://www.sqlite.org/c3ref/win32_set_directory.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 ### Passwords and TLS initialization
 
@@ -2427,6 +2711,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_e10be9994d432cd9).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQchangePassword](https://www.postgresql.org/docs/18/libpq-misc.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQencryptPassword`](../../docs/core_catalog/bindings/db.lm2#L22306)
 
   PQencryptPassword -- exported routine to encrypt a password with MD5
@@ -2442,6 +2728,8 @@ Test execution status: `NOT_RUN`.
   Source: [fe-auth.c:1356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-auth.c#L1356) · [libpq-fe.h:810](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L810)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_5023225378f32410).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQencryptPassword](https://www.postgresql.org/docs/18/libpq-misc.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQencryptPasswordConn`](../../docs/core_catalog/bindings/db.lm2#L22911)
 
@@ -2459,6 +2747,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_1d7460c4d5ff70c6).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQencryptPasswordConn](https://www.postgresql.org/docs/18/libpq-misc.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQinitSSL`](../../docs/core_catalog/bindings/db.lm2#L22338)
 
   Tell libpq whether it needs to initialize OpenSSL
@@ -2474,6 +2764,8 @@ Test execution status: `NOT_RUN`.
   Source: [fe-secure.c:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-secure.c#L110) · [libpq-fe.h:434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L434)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_6c1fe25e5e449290).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQinitSSL](https://www.postgresql.org/docs/18/libpq-ssl.html#LIBPQ-SSL-INITIALIZE) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 ### Version, initialization and capabilities
 
@@ -2497,6 +2789,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_5107febc49b524a0).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQbackendPID](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQisthreadsafe`](../../docs/core_catalog/bindings/db.lm2#L23763)
 
   libpq is thread-safe?
@@ -2512,6 +2806,8 @@ Test execution status: `NOT_RUN`.
   Source: [fe-exec.c:4021](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L4021) · [libpq-fe.h:561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L561)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_552ba7505e6ffeff).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQisthreadsafe](https://www.postgresql.org/docs/18/libpq-threading.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQlibVersion`](../../docs/core_catalog/bindings/db.lm2#L23769)
 
@@ -2529,6 +2825,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_51a6709113661bd7).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQlibVersion](https://www.postgresql.org/docs/18/libpq-misc.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQregisterThreadLock`](../../docs/core_catalog/bindings/db.lm2#L23817)
 
   **Call shape [`PQregisterThreadLock`](../../docs/core_catalog/bindings/db.lm2#L23817):**
@@ -2542,6 +2840,8 @@ Test execution status: `NOT_RUN`.
   Source: [libpq-fe.h:470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L470)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_972d55051d9c385c).
+
+  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\dbd_get_driver`](../../docs/core_catalog/bindings/db.lm2#L21418)
 
@@ -2564,6 +2864,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_7b3340a9777762f7).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\sql\dbd_get_name`](../../docs/core_catalog/bindings/db.lm2#L21456)
 
   apr_dbd_get_name: get an entry name from a result set
@@ -2582,6 +2884,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_68a6a19f0d5a349b).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\sql\dbd_init`](../../docs/core_catalog/bindings/db.lm2#L21881)
 
   apr_dbd_init: perform once-only initialisation. Call once only.
@@ -2597,6 +2901,8 @@ Test execution status: `NOT_RUN`.
   Source: [apr_dbd.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L89) · [apr_dbd.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L93)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_b5a20d7783e3a70d).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
 - [`db\sql\dbd_name`](../../docs/core_catalog/bindings/db.lm2#L21893)
 
@@ -2616,6 +2922,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_ecdcc3ba5f672b2d).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\sql\dbd_native_handle`](../../docs/core_catalog/bindings/db.lm2#L21519)
 
   apr_dbd_native_handle: get native database handle of the underlying db
@@ -2634,6 +2942,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_3913aa85c9090c39).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\sql\activate_cerod`](../../docs/core_catalog/bindings/db.lm2#L24776)
 
   * Specify the activation key for a CEROD database. Unless * activated, none of the CEROD routines will work.
@@ -2649,6 +2959,8 @@ Test execution status: `NOT_RUN`.
   Source: [sqlite3.h:6831](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6831) · [sqlite3.h:6835](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6835)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_26bc3456e01e54cb).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\global_recover`](../../docs/core_catalog/bindings/db.lm2#L28618)
 
@@ -2666,6 +2978,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_185bb9f6d8abe17a).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\initialize`](../../docs/core_catalog/bindings/db.lm2#L28627)
 
   * CAPI3REF: Initialize The SQLite Library * * ^The sqlite3_initialize() routine initializes the * SQLite library. ^The sqlite3_shutdown() routine * deallocates any resources that were allocated by sqlite3_initialize(). * These routines are designed to aid in process initialization and * shutdown on embedded systems. Workstation applications using * SQLite normally do not need to invoke either of these routines. * * A call to sqlite3_initialize() is an "effective" call if it is * the first time sqlite3_initialize() is invoked during the lifetime of * the process, or if it is the first time sqlite3_initialize() is invoked * following a call to sqlite3_shutdown(). ^(Only an effective call * of sqlite3_initialize() does any initialization. All other calls * are harmless no-ops.)^ * * A call to sqlite3_shutdown() is an "effective" call if it is the first * call to sqlite3_shutdown() since the last sqlite3_initialize(). ^(Only * an effective call to sqlite3_shutdown() does any deinitialization. * All other valid calls to sqlite3_shutdown() are harmless no-ops.)^ * * The sqlite3_initialize() interface is threadsafe, but sqlite3_shutdown() * is not. The sqlite3_shutdown() interface must only be called from a * single thread. All open [database connections] must be closed and all * other SQLite resources must be deallocated prior to invoking * sqlite3_shutdown(). * * Among other things, ^sqlite3_initialize() will invoke * sqlite3_os_init(). Similarly, ^sqlite3_shutdown() * will invoke sqlite3_os_end(). * * ^The sqlite3_initialize() routine returns [SQLITE_OK] on success. * ^If for some reason, sqlite3_initialize() is unable to initialize * the library (perhaps it is unable to allocate a needed resource such * as a mutex) it returns an [error code] other than [SQLITE_OK]. * * ^The sqlite3_initialize() routine is called internally by many other * SQLite interfaces so that an application usually does not need to * invoke sqlite3_initialize() directly. For example, [sqlite3_open()] * calls sqlite3_initialize() so the SQLite library will be automatically * initialized when [sqlite3_open()] is called if it has not been initialized * already. ^However, if SQLite is compiled with the [SQLITE_OMIT_AUTOINIT] * compile-time option, then the automatic calls to sqlite3_initialize() * are omitted and the application must call sqlite3_initialize() directly * prior to using any other SQLite interface. For maximum portability, * it is recommended that applications always invoke sqlite3_initialize() * directly prior to using any other SQLite interface. Future releases * of SQLite may require this. In other words, the behavior exhibited * when SQLite is compiled with [SQLITE_OMIT_AUTOINIT] might become the * default behavior in some future release of SQLite. * * The sqlite3_os_init() routine does operating-system specific * initialization of the SQLite library. The sqlite3_os_end() * routine undoes the effect of sqlite3_os_init(). Typical tasks * performed by these routines include allocation or deallocation * of static resources, initialization of global variables, * setting up a default [sqlite3_vfs] module, or setting up * a default configuration using [sqlite3_config()]. * * The application should never invoke either sqlite3_os_init() * or sqlite3_os_end() directly. The application should only invoke * sqlite3_initialize() and sqlite3_shutdown(). The sqlite3_os_init() * interface is called automatically by sqlite3_initialize() and * sqlite3_os_end() is called by sqlite3_shutdown(). Appropriate * implementations for sqlite3_os_init() and sqlite3_os_end() * are built into SQLite when it is compiled for Unix, Windows, or OS/2. * When [custom builds | built for other platforms] * (using the [SQLITE_OS_OTHER=1] compile-time * option) the application must supply a suitable implementation for * sqlite3_os_init() and sqlite3_os_end(). An application-supplied * implementation of sqlite3_os_init() or sqlite3_os_end() * must return [SQLITE_OK] on success and some other [error code] upon * failure.
@@ -2682,6 +2996,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_48d7b0e6e0f41b55).
 
+  **Further reading:** [DevDocs: sqlite3_initialize](https://devdocs.io/sqlite/c3ref/initialize) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_initialize](https://www.sqlite.org/c3ref/initialize.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\keyword_check`](../../docs/core_catalog/bindings/db.lm2#L24985)
 
   **Call shape [`sqlite3_keyword_check`](../../docs/core_catalog/bindings/db.lm2#L24985):**
@@ -2695,6 +3011,8 @@ Test execution status: `NOT_RUN`.
   Source: [sqlite3.h:8829](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8829)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_64d03244817062dc).
+
+  **Further reading:** [DevDocs: sqlite3_keyword_check](https://devdocs.io/sqlite/c3ref/keyword_check) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_keyword_check](https://www.sqlite.org/c3ref/keyword_check.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\keyword_count`](../../docs/core_catalog/bindings/db.lm2#L28635)
 
@@ -2712,6 +3030,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_7ade3f57c6a7b376).
 
+  **Further reading:** [DevDocs: sqlite3_keyword_count](https://devdocs.io/sqlite/c3ref/keyword_check) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_keyword_count](https://www.sqlite.org/c3ref/keyword_check.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\keyword_name`](../../docs/core_catalog/bindings/db.lm2#L25058)
 
   **Call shape [`sqlite3_keyword_name`](../../docs/core_catalog/bindings/db.lm2#L25058):**
@@ -2725,6 +3045,8 @@ Test execution status: `NOT_RUN`.
   Source: [sqlite3.h:8828](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8828)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_b196f5b13addebd0).
+
+  **Further reading:** [DevDocs: sqlite3_keyword_name](https://devdocs.io/sqlite/c3ref/keyword_check) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_keyword_name](https://www.sqlite.org/c3ref/keyword_check.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\libversion`](../../docs/core_catalog/bindings/db.lm2#L28602)
 
@@ -2741,6 +3063,8 @@ Test execution status: `NOT_RUN`.
   Source: [sqlite3.c:188446](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L188446) · [sqlite3.h:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L189)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ddd759b981d420d6).
+
+  **Further reading:** [DevDocs: sqlite3_libversion](https://devdocs.io/sqlite/c3ref/libversion) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_libversion](https://www.sqlite.org/c3ref/libversion.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\libversion_number`](../../docs/core_catalog/bindings/db.lm2#L28642)
 
@@ -2766,6 +3090,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_606884d65faa1050).
 
+  **Further reading:** [DevDocs: sqlite3_libversion_number](https://devdocs.io/sqlite/c3ref/libversion) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_libversion_number](https://www.sqlite.org/c3ref/libversion.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\log`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_fa80c4e4839a61cb)
 
   * CAPI3REF: Error Logging Interface * * ^The [sqlite3_log()] interface writes a message into the [error log] * established by the [SQLITE_CONFIG_LOG] option to [sqlite3_config()]. * ^If logging is enabled, the zFormat string and subsequent arguments are * used with [sqlite3_snprintf()] to generate the final output string. * * The sqlite3_log() interface is intended for use by extensions such as * virtual tables, collating functions, and SQL functions. While there is * nothing to prevent an application from calling sqlite3_log(), doing so * is considered bad form. * * The zFormat string must not be NULL. * * To avoid deadlocks and other threading problems, the sqlite3_log() routine * will not use dynamically allocated memory. The log message is stored in * a fixed-length buffer on the stack. If the log message is longer than * a few hundred characters, it will be truncated to the length of the * buffer.
@@ -2775,6 +3101,8 @@ Test execution status: `NOT_RUN`.
   Source: [sqlite3.h:10020](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10020) · [sqlite3.h:10041](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10041)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_fa80c4e4839a61cb).
+
+  **Further reading:** [DevDocs: sqlite3_log](https://devdocs.io/sqlite/c3ref/log) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_log](https://www.sqlite.org/c3ref/log.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\msize`](../../docs/core_catalog/bindings/db.lm2#L28711)
 
@@ -2789,6 +3117,8 @@ Test execution status: `NOT_RUN`.
   Source: [sqlite3.h:3339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3339)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_e6a958b8348191a0).
+
+  **Further reading:** [DevDocs: sqlite3_msize](https://devdocs.io/sqlite/c3ref/free) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_msize](https://www.sqlite.org/c3ref/free.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\os_end`](../../docs/core_catalog/bindings/db.lm2#L28649)
 
@@ -2806,6 +3136,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ce974760397ae970).
 
+  **Further reading:** [DevDocs: sqlite3_os_end](https://devdocs.io/sqlite/c3ref/initialize) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_os_end](https://www.sqlite.org/c3ref/initialize.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\os_init`](../../docs/core_catalog/bindings/db.lm2#L28654)
 
   **Call shape [`sqlite3_os_init`](../../docs/core_catalog/bindings/db.lm2#L28654):**
@@ -2819,6 +3151,8 @@ Test execution status: `NOT_RUN`.
   Source: [sqlite3.h:1691](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L1691)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_d87f4e49e3926c30).
+
+  **Further reading:** [DevDocs: sqlite3_os_init](https://devdocs.io/sqlite/c3ref/initialize) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_os_init](https://www.sqlite.org/c3ref/initialize.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\preupdate_count`](../../docs/core_catalog/bindings/db.lm2#L28876)
 
@@ -2836,6 +3170,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_506c032abb7f761c).
 
+  **Further reading:** [DevDocs: sqlite3_preupdate_count](https://devdocs.io/sqlite/c3ref/preupdate_blobwrite) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_preupdate_count](https://www.sqlite.org/c3ref/preupdate_blobwrite.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\preupdate_depth`](../../docs/core_catalog/bindings/db.lm2#L28886)
 
   * This function is designed to be called from within a pre-update callback * only. It returns zero if the change that caused the callback was made * immediately by a user SQL statement. Or, if the change was made by a * trigger program, it returns the number of trigger programs currently * on the stack (1 for a top-level trigger, 2 for a trigger fired by a * top-level trigger etc.). * * For the purposes of the previous paragraph, a foreign key CASCADE, SET NULL * or SET DEFAULT action is considered a trigger.
@@ -2851,6 +3187,8 @@ Test execution status: `NOT_RUN`.
   Source: [sqlite3.c:95679](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95679) · [sqlite3.h:11002](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11002)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_f6fce9a960dab316).
+
+  **Further reading:** [DevDocs: sqlite3_preupdate_depth](https://devdocs.io/sqlite/c3ref/preupdate_blobwrite) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_preupdate_depth](https://www.sqlite.org/c3ref/preupdate_blobwrite.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\preupdate_new`](../../docs/core_catalog/bindings/db.lm2#L27111)
 
@@ -2868,6 +3206,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_82bcf2d104be1615).
 
+  **Further reading:** [DevDocs: sqlite3_preupdate_new](https://devdocs.io/sqlite/c3ref/preupdate_blobwrite) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_preupdate_new](https://www.sqlite.org/c3ref/preupdate_blobwrite.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\preupdate_old`](../../docs/core_catalog/bindings/db.lm2#L27122)
 
   * This function is called from within a pre-update callback to retrieve * a field of the row currently being updated or deleted.
@@ -2883,6 +3223,8 @@ Test execution status: `NOT_RUN`.
   Source: [sqlite3.c:95558](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95558) · [sqlite3.h:11000](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11000)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_5732b4aad6daf597).
+
+  **Further reading:** [DevDocs: sqlite3_preupdate_old](https://devdocs.io/sqlite/c3ref/preupdate_blobwrite) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_preupdate_old](https://www.sqlite.org/c3ref/preupdate_blobwrite.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\randomness`](../../docs/core_catalog/bindings/db.lm2#L25093)
 
@@ -2900,6 +3242,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_94e8ae985ba712ca).
 
+  **Further reading:** [DevDocs: sqlite3_randomness](https://devdocs.io/sqlite/c3ref/randomness) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_randomness](https://www.sqlite.org/c3ref/randomness.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\shutdown`](../../docs/core_catalog/bindings/db.lm2#L28663)
 
   * Undo the effects of sqlite3_initialize(). Must not be called while * there are outstanding database connections or memory allocations or * while any part of SQLite is otherwise in use in any thread. This * routine is not threadsafe. But it is safe to invoke this routine * on when SQLite is already shut down. If SQLite is already shut down * when this routine is invoked, then this routine is a harmless no-op.
@@ -2915,6 +3259,8 @@ Test execution status: `NOT_RUN`.
   Source: [sqlite3.c:188732](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L188732) · [sqlite3.h:1690](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L1690)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a241bc744d048a90).
+
+  **Further reading:** [DevDocs: sqlite3_shutdown](https://devdocs.io/sqlite/c3ref/initialize) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_shutdown](https://www.sqlite.org/c3ref/initialize.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sourceid`](../../docs/core_catalog/bindings/db.lm2#L28608)
 
@@ -2932,6 +3278,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_d1f41cb0d76adb67).
 
+  **Further reading:** [DevDocs: sqlite3_sourceid](https://devdocs.io/sqlite/c3ref/libversion) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_sourceid](https://www.sqlite.org/c3ref/libversion.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\system_errno`](../../docs/core_catalog/bindings/db.lm2#L28895)
 
   * CAPI3REF: Low-level system error code * METHOD: sqlite3 * * ^Attempt to return the underlying operating system error code or error * number that caused the most recent I/O error or failure to open a file. * The return value is OS-dependent. For example, on unix systems, after * [sqlite3_open_v2()] returns [SQLITE_CANTOPEN], this interface could be * called to get back the underlying "errno" that caused the problem, such * as ENOSPC, EAUTH, EISDIR, and so forth.
@@ -2948,6 +3296,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_be40c48c9e581b5c).
 
+  **Further reading:** [DevDocs: sqlite3_system_errno](https://devdocs.io/sqlite/c3ref/system_errno) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_system_errno](https://www.sqlite.org/c3ref/system_errno.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\test_control`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3621e8f42a778bb4)
 
   * CAPI3REF: Testing Interface * * ^The sqlite3_test_control() interface is used to read out internal * state of SQLite and to inject faults into SQLite for testing * purposes. ^The first parameter is an operation code that determines * the number, meaning, and operation of all subsequent parameters. * * This interface is not for use by applications. It exists solely * for verifying the correct operation of the SQLite library. Depending * on how the SQLite library is compiled, this interface might not exist. * * The details of the operation codes, their meanings, the parameters * they take, and what they do are all subject to change without notice. * Unlike most of the SQLite API, this function is not guaranteed to * operate consistently from one release to the next.
@@ -2957,6 +3307,8 @@ Test execution status: `NOT_RUN`.
   Source: [sqlite3.h:8711](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8711) · [sqlite3.h:8728](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8728)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3621e8f42a778bb4).
+
+  **Further reading:** [DevDocs: sqlite3_test_control](https://devdocs.io/sqlite/c3ref/test_control) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_test_control](https://www.sqlite.org/c3ref/test_control.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\thread_cleanup`](../../docs/core_catalog/bindings/db.lm2#L28701)
 
@@ -2974,6 +3326,8 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_7e5d7b46288fb594).
 
+  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\threadsafe`](../../docs/core_catalog/bindings/db.lm2#L28672)
 
   * CAPI3REF: Test To See If The Library Is Threadsafe * * ^The sqlite3_threadsafe() function returns zero if and only if * SQLite was compiled with mutexing code omitted due to the * [SQLITE_THREADSAFE] compile-time option being set to 0. * * SQLite can be compiled with or without mutexes. When * the [SQLITE_THREADSAFE] C preprocessor macro is 1 or 2, mutexes * are enabled and SQLite is threadsafe. When the * [SQLITE_THREADSAFE] macro is 0, * the mutexes are omitted. Without the mutexes, it is not safe * to use SQLite concurrently from more than one thread. * * Enabling mutexes incurs a measurable performance penalty. * So if speed is of utmost importance, it makes sense to disable * the mutexes. But for maximum safety, mutexes should be enabled. * ^The default behavior is for mutexes to be enabled. * * This interface can be used by an application to make sure that the * version of SQLite that it is linking against was compiled with * the desired setting of the [SQLITE_THREADSAFE] macro. * * This interface only reports on the compile-time mutex setting * of the [SQLITE_THREADSAFE] flag. If SQLite is compiled with * SQLITE_THREADSAFE=1 or =2 then mutexes are enabled by default but * can be fully or partially disabled using a call to [sqlite3_config()] * with the verbs [SQLITE_CONFIG_SINGLETHREAD], [SQLITE_CONFIG_MULTITHREAD], * or [SQLITE_CONFIG_SERIALIZED]. ^(The return value of the * sqlite3_threadsafe() function shows only the compile-time setting of * thread safety, not any run-time changes to that setting made by * sqlite3_config(). In other words, the return value from sqlite3_threadsafe() * is unchanged by calls to sqlite3_config().)^ * * See the [threading mode] documentation for additional information.
@@ -2989,6 +3343,8 @@ Test execution status: `NOT_RUN`.
   Source: [sqlite3.c:188464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L188464) · [sqlite3.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L223)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a59156859c2773f6).
+
+  **Further reading:** [DevDocs: sqlite3_threadsafe](https://devdocs.io/sqlite/c3ref/threadsafe) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_threadsafe](https://www.sqlite.org/c3ref/threadsafe.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
 <a id="example-capi_606884d65faa1050"></a>
 #### Example: `db\sql\libversion_number`

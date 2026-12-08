@@ -6,6 +6,8 @@
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
+† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+
 <a id="method-capi_5e236de9a4cbdf48"></a>
 ## `XML_DefaultCurrent`
 
@@ -13,7 +15,7 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_DefaultCurrent ( XML_Parser parser )
@@ -31,7 +33,7 @@ document\markup\expat\XML_DefaultCurrent(input_parser)
 
 Источник: [expat.h:685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L685)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_47aa5b7890ac2eb4"></a>
@@ -83,6 +85,8 @@ document\markup\expat\XML_ErrorString(input_code)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 
 <a id="method-capi_580f9c57f65d092f"></a>
 ## `XML_ExpatVersion`
@@ -110,6 +114,8 @@ document\markup\expat\XML_ExpatVersion()
 Источник: [expat.h:1039](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1039)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_0206c199f66d1c0f"></a>
@@ -139,6 +145,8 @@ document\markup\expat\XML_ExpatVersionInfo()
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 
 <a id="method-capi_c0746902cd2ae0dd"></a>
 ## `XML_ExternalEntityParserCreate`
@@ -147,7 +155,7 @@ document\markup\expat\XML_ExpatVersionInfo()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `context` | `@const_XML_Char` | — |
 | `encoding` | `@const_XML_Char` | — |
 
@@ -169,7 +177,7 @@ document\markup\expat\XML_ExternalEntityParserCreate(input_parser input_context 
 
 Источник: [expat.h:887](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L887)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_87474315b2bf15c3"></a>
@@ -179,7 +187,7 @@ document\markup\expat\XML_ExternalEntityParserCreate(input_parser input_context 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `model` | `@XML_Content` | — |
 
 ```c
@@ -218,7 +226,7 @@ document\markup\expat\XML_FreeContentModel(input_parser input_model)
 
 Источник: [expat.h:1014](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1014) · [element_declarations.c:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/expat/examples/element_declarations.c#L183)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_373d980f444c88ae"></a>
@@ -228,7 +236,7 @@ document\markup\expat\XML_FreeContentModel(input_parser input_model)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 
 **Тип результата LMX:** `@const_XML_Char`.
 
@@ -248,7 +256,7 @@ document\markup\expat\XML_GetBase(input_parser)
 
 Источник: [expat.h:761](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L761)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_bb3ecd4e78be4eec"></a>
@@ -258,7 +266,7 @@ document\markup\expat\XML_GetBase(input_parser)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `len` | `int` | — |
 
 **Тип результата LMX:** `@`.
@@ -299,7 +307,7 @@ document\markup\expat\XML_GetBuffer(input_parser input_len)
 
 Источник: [expat.h:793](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L793) · [elements.c:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/expat/examples/elements.c#L90)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_98c2d91e795620fc"></a>
@@ -309,7 +317,7 @@ document\markup\expat\XML_GetBuffer(input_parser input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `len` | `size_t` | — |
 
 **Тип результата LMX:** `@`.
@@ -330,7 +338,7 @@ document\markup\expat\XML_GetBuffer64(input_parser input_len)
 
 Источник: [expat.h:797](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L797)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_3c8b73831a16ce0a"></a>
@@ -340,7 +348,7 @@ document\markup\expat\XML_GetBuffer64(input_parser input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 
 ```c
 XML_ATTR_DEPRECATED ( "please use XML_GetCurrentByteCount64 instead" ) XMLPARSEAPI ( int ) XML_GetCurrentByteCount ( XML_Parser parser )
@@ -354,6 +362,8 @@ XML_ATTR_DEPRECATED ( "please use XML_GetCurrentByteCount64 instead" ) XMLPARSEA
 
 Источник: [xmlparse.c:2969](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/xmlparse.c#L2969) · [expat.h:987](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L987)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 
 <a id="method-capi_fa19884b4c447a37"></a>
 ## `XML_GetCurrentByteCount64`
@@ -362,7 +372,7 @@ XML_ATTR_DEPRECATED ( "please use XML_GetCurrentByteCount64 instead" ) XMLPARSEA
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -382,7 +392,7 @@ document\markup\expat\XML_GetCurrentByteCount64(input_parser)
 
 Источник: [expat.h:989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L989)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_2e5126f02e2cb4ea"></a>
@@ -392,7 +402,7 @@ document\markup\expat\XML_GetCurrentByteCount64(input_parser)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 
 ```c
 XML_ATTR_DEPRECATED ( "please use XML_GetCurrentByteIndex64 instead" ) XMLPARSEAPI ( XML_Index ) XML_GetCurrentByteIndex ( XML_Parser parser )
@@ -406,6 +416,8 @@ XML_ATTR_DEPRECATED ( "please use XML_GetCurrentByteIndex64 instead" ) XMLPARSEA
 
 Источник: [xmlparse.c:2948](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/xmlparse.c#L2948) · [expat.h:979](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L979)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 
 <a id="method-capi_dd08d162f8255bfd"></a>
 ## `XML_GetCurrentByteIndex64`
@@ -414,7 +426,7 @@ XML_ATTR_DEPRECATED ( "please use XML_GetCurrentByteIndex64 instead" ) XMLPARSEA
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 
 **Тип результата LMX:** `int64_t`.
 
@@ -434,7 +446,7 @@ document\markup\expat\XML_GetCurrentByteIndex64(input_parser)
 
 Источник: [expat.h:980](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L980)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_8f61b7318e3fdeca"></a>
@@ -444,7 +456,7 @@ document\markup\expat\XML_GetCurrentByteIndex64(input_parser)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 
 ```c
 XML_ATTR_DEPRECATED ( "please use XML_GetCurrentColumnNumber64 instead" ) XMLPARSEAPI ( XML_Size ) XML_GetCurrentColumnNumber ( XML_Parser parser )
@@ -458,6 +470,8 @@ XML_ATTR_DEPRECATED ( "please use XML_GetCurrentColumnNumber64 instead" ) XMLPAR
 
 Источник: [xmlparse.c:3066](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/xmlparse.c#L3066) · [expat.h:976](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L976)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 
 <a id="method-capi_c03f745c58a8484e"></a>
 ## `XML_GetCurrentColumnNumber64`
@@ -466,7 +480,7 @@ XML_ATTR_DEPRECATED ( "please use XML_GetCurrentColumnNumber64 instead" ) XMLPAR
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -486,7 +500,7 @@ document\markup\expat\XML_GetCurrentColumnNumber64(input_parser)
 
 Источник: [expat.h:977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L977)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_1ad544854b5b006b"></a>
@@ -496,7 +510,7 @@ document\markup\expat\XML_GetCurrentColumnNumber64(input_parser)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 
 ```c
 XML_ATTR_DEPRECATED ( "please use XML_GetCurrentLineNumber64 instead" ) XMLPARSEAPI ( XML_Size ) XML_GetCurrentLineNumber ( XML_Parser parser )
@@ -510,6 +524,8 @@ XML_ATTR_DEPRECATED ( "please use XML_GetCurrentLineNumber64 instead" ) XMLPARSE
 
 Источник: [xmlparse.c:3043](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/xmlparse.c#L3043) · [expat.h:973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L973)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 
 <a id="method-capi_34b7ef32abb4b031"></a>
 ## `XML_GetCurrentLineNumber64`
@@ -518,7 +534,7 @@ XML_ATTR_DEPRECATED ( "please use XML_GetCurrentLineNumber64 instead" ) XMLPARSE
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -558,7 +574,7 @@ document\markup\expat\XML_GetCurrentLineNumber64(input_parser)
 
 Источник: [expat.h:974](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L974) · [elements.c:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/expat/examples/elements.c#L109)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_73a8f7b613882994"></a>
@@ -568,7 +584,7 @@ document\markup\expat\XML_GetCurrentLineNumber64(input_parser)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 
 **Тип результата LMX:** `enum_XML_Error`.
 
@@ -608,7 +624,7 @@ document\markup\expat\XML_GetErrorCode(input_parser)
 
 Источник: [expat.h:950](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L950) · [elements.c:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/expat/examples/elements.c#L110)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_11b025eec4a97283"></a>
@@ -638,6 +654,8 @@ document\markup\expat\XML_GetFeatureList()
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 
 <a id="method-capi_85a480f05b1d394b"></a>
 ## `XML_GetIdAttributeIndex`
@@ -646,7 +664,7 @@ document\markup\expat\XML_GetFeatureList()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 
 **Тип результата LMX:** `int`.
 
@@ -666,7 +684,7 @@ document\markup\expat\XML_GetIdAttributeIndex(input_parser)
 
 Источник: [expat.h:779](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L779)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_bac70aff323f748c"></a>
@@ -676,7 +694,7 @@ document\markup\expat\XML_GetIdAttributeIndex(input_parser)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `offset` | `@int` | — |
 | `size` | `@int` | — |
 
@@ -692,6 +710,8 @@ XML_ATTR_DEPRECATED ( "please use XML_GetInputContext64 instead" ) XMLPARSEAPI (
 
 Источник: [xmlparse.c:2998](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/xmlparse.c#L2998) · [expat.h:1003](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1003)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 
 <a id="method-capi_dd8288bf54fed455"></a>
 ## `XML_GetInputContext64`
@@ -700,7 +720,7 @@ XML_ATTR_DEPRECATED ( "please use XML_GetInputContext64 instead" ) XMLPARSEAPI (
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `offset` | `@int64_t` | — |
 | `size` | `@uint64_t` | — |
 
@@ -722,7 +742,7 @@ document\markup\expat\XML_GetInputContext64(input_parser input_offset input_size
 
 Источник: [expat.h:1005](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1005)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_e4b7490eea144f01"></a>
@@ -732,7 +752,7 @@ document\markup\expat\XML_GetInputContext64(input_parser input_offset input_size
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `status` | `@XML_ParsingStatus` | — |
 
 ```c
@@ -751,7 +771,7 @@ document\markup\expat\XML_GetParsingStatus(input_parser input_status)
 
 Источник: [expat.h:868](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L868)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_714bed509313ae45"></a>
@@ -761,7 +781,7 @@ document\markup\expat\XML_GetParsingStatus(input_parser input_status)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `property` | `enum_XML_Parser_Property` | — |
 | `value` | `@XML_Bool` | — |
 
@@ -783,7 +803,7 @@ document\markup\expat\XML_GetPropertyBool(input_parser input_property input_valu
 
 Источник: [expat.h:1107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1107)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_10a19c4c3251c35f"></a>
@@ -793,7 +813,7 @@ document\markup\expat\XML_GetPropertyBool(input_parser input_property input_valu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `property` | `enum_XML_Parser_Property` | — |
 | `value` | `@double` | — |
 
@@ -815,7 +835,7 @@ document\markup\expat\XML_GetPropertyDouble(input_parser input_property input_va
 
 Источник: [expat.h:1110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1110)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_165a7bd9809470a1"></a>
@@ -825,7 +845,7 @@ document\markup\expat\XML_GetPropertyDouble(input_parser input_property input_va
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `property` | `enum_XML_Parser_Property` | — |
 | `value` | `@uint64_t` | — |
 
@@ -847,7 +867,7 @@ document\markup\expat\XML_GetPropertyUInt64(input_parser input_property input_va
 
 Источник: [expat.h:1113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1113)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_7ecae66ef4559ba7"></a>
@@ -857,7 +877,7 @@ document\markup\expat\XML_GetPropertyUInt64(input_parser input_property input_va
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 
 **Тип результата LMX:** `int`.
 
@@ -877,7 +897,7 @@ document\markup\expat\XML_GetSpecifiedAttributeCount(input_parser)
 
 Источник: [expat.h:770](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L770)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_7704fc04908fea29"></a>
@@ -887,7 +907,7 @@ document\markup\expat\XML_GetSpecifiedAttributeCount(input_parser)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `ptr` | `@` | — |
 
 ```c
@@ -906,7 +926,7 @@ document\markup\expat\XML_MemFree(input_parser input_ptr)
 
 Источник: [expat.h:1027](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1027)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_d7a9b4b51bc49ae8"></a>
@@ -916,7 +936,7 @@ document\markup\expat\XML_MemFree(input_parser input_ptr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `size` | `size_t` | — |
 
 ```c
@@ -929,7 +949,7 @@ XMLPARSEAPI ( void * ) XML_ATTR_MALLOC XML_ATTR_ALLOC_SIZE ( 2 ) XML_MemMalloc (
 
 Источник: [expat.h:1020](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1020)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_7bd378b9cde779d8"></a>
@@ -939,7 +959,7 @@ XMLPARSEAPI ( void * ) XML_ATTR_MALLOC XML_ATTR_ALLOC_SIZE ( 2 ) XML_MemMalloc (
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `ptr` | `@` | — |
 | `size` | `size_t` | — |
 
@@ -953,7 +973,7 @@ XMLPARSEAPI ( void * ) XML_ATTR_ALLOC_SIZE ( 3 ) XML_MemRealloc ( XML_Parser par
 
 Источник: [expat.h:1024](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1024)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_05824a9ffe42e3ee"></a>
@@ -963,7 +983,7 @@ XMLPARSEAPI ( void * ) XML_ATTR_ALLOC_SIZE ( 3 ) XML_MemRealloc ( XML_Parser par
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `s` | `const_char_ptr` | — |
 | `len` | `int` | — |
 | `isFinal` | `int` | — |
@@ -986,7 +1006,7 @@ document\markup\expat\XML_Parse(input_parser input_s input_len input_isFinal)
 
 Источник: [expat.h:786](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L786)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_5e8706ef1c7c4a01"></a>
@@ -996,7 +1016,7 @@ document\markup\expat\XML_Parse(input_parser input_s input_len input_isFinal)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `s` | `const_char_ptr` | — |
 | `len` | `size_t` | — |
 | `isFinal` | `XML_Bool` | — |
@@ -1019,7 +1039,7 @@ document\markup\expat\XML_Parse64(input_parser input_s input_len input_isFinal)
 
 Источник: [expat.h:790](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L790)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_0b4f821583baddb2"></a>
@@ -1029,7 +1049,7 @@ document\markup\expat\XML_Parse64(input_parser input_s input_len input_isFinal)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `len` | `int` | — |
 | `isFinal` | `int` | — |
 
@@ -1051,7 +1071,7 @@ document\markup\expat\XML_ParseBuffer(input_parser input_len input_isFinal)
 
 Источник: [expat.h:800](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L800)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_49d7a904d935c5d9"></a>
@@ -1061,7 +1081,7 @@ document\markup\expat\XML_ParseBuffer(input_parser input_len input_isFinal)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `len` | `size_t` | — |
 | `isFinal` | `XML_Bool` | — |
 
@@ -1103,7 +1123,7 @@ document\markup\expat\XML_ParseBuffer64(input_parser input_len input_isFinal)
 
 Источник: [expat.h:804](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L804) · [elements.c:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/expat/examples/elements.c#L107)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_4ee9f74c4d42665e"></a>
@@ -1155,6 +1175,8 @@ document\markup\expat\XML_ParserCreate(input_encoding)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 
 <a id="method-capi_86661bd30cfac284"></a>
 ## `XML_ParserCreateNS`
@@ -1185,6 +1207,8 @@ document\markup\expat\XML_ParserCreateNS(input_encoding input_namespaceSeparator
 Источник: [expat.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L287)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_62bc54b9f78c93c4"></a>
@@ -1218,6 +1242,8 @@ document\markup\expat\XML_ParserCreate_MM(input_encoding input_memsuite input_na
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 
 <a id="method-capi_f0c0f3421de2450d"></a>
 ## `XML_ParserFree`
@@ -1226,7 +1252,7 @@ document\markup\expat\XML_ParserCreate_MM(input_encoding input_memsuite input_na
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_ParserFree ( XML_Parser parser )
@@ -1264,7 +1290,7 @@ document\markup\expat\XML_ParserFree(input_parser)
 
 Источник: [expat.h:1031](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1031) · [elements.c:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/expat/examples/elements.c#L93)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_4d8855cb3ef63ed4"></a>
@@ -1274,7 +1300,7 @@ document\markup\expat\XML_ParserFree(input_parser)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `encoding` | `@const_XML_Char` | — |
 
 **Тип результата LMX:** `XML_Bool`.
@@ -1295,7 +1321,7 @@ document\markup\expat\XML_ParserReset(input_parser input_encoding)
 
 Источник: [expat.h:313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L313)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_fb0a37ff6a66a134"></a>
@@ -1305,7 +1331,7 @@ document\markup\expat\XML_ParserReset(input_parser input_encoding)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 
 **Тип результата LMX:** `enum_XML_Status`.
 
@@ -1325,7 +1351,7 @@ document\markup\expat\XML_ResumeParser(input_parser)
 
 Источник: [expat.h:853](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L853)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_a767b61602670e98"></a>
@@ -1335,7 +1361,7 @@ document\markup\expat\XML_ResumeParser(input_parser)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `activationThresholdBytes` | `ulonglong` | — |
 
 **Тип результата LMX:** `XML_Bool`.
@@ -1356,7 +1382,7 @@ document\markup\expat\XML_SetAllocTrackerActivationThreshold(input_parser input_
 
 Источник: [expat.h:1145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1145)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_2592bf059f378030"></a>
@@ -1366,7 +1392,7 @@ document\markup\expat\XML_SetAllocTrackerActivationThreshold(input_parser input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `maximumAmplificationFactor` | `float` | — |
 
 **Тип результата LMX:** `XML_Bool`.
@@ -1387,7 +1413,7 @@ document\markup\expat\XML_SetAllocTrackerMaximumAmplification(input_parser input
 
 Источник: [expat.h:1140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1140)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_e8787e17092ed803"></a>
@@ -1397,7 +1423,7 @@ document\markup\expat\XML_SetAllocTrackerMaximumAmplification(input_parser input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `attdecl` | `XML_AttlistDeclHandler` | — |
 
 ```c
@@ -1416,7 +1442,7 @@ document\markup\expat\XML_SetAttlistDeclHandler(input_parser input_attdecl)
 
 Источник: [expat.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L234)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_aaffce21d516dc3e"></a>
@@ -1426,7 +1452,7 @@ document\markup\expat\XML_SetAttlistDeclHandler(input_parser input_attdecl)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `base` | `@const_XML_Char` | — |
 
 **Тип результата LMX:** `enum_XML_Status`.
@@ -1447,7 +1473,7 @@ document\markup\expat\XML_SetBase(input_parser input_base)
 
 Источник: [expat.h:758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L758)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_48901735b112caa2"></a>
@@ -1457,7 +1483,7 @@ document\markup\expat\XML_SetBase(input_parser input_base)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `activationThresholdBytes` | `ulonglong` | — |
 
 **Тип результата LMX:** `XML_Bool`.
@@ -1478,7 +1504,7 @@ document\markup\expat\XML_SetBillionLaughsAttackProtectionActivationThreshold(in
 
 Источник: [expat.h:1135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1135)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_40989275a185221d"></a>
@@ -1488,7 +1514,7 @@ document\markup\expat\XML_SetBillionLaughsAttackProtectionActivationThreshold(in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `maximumAmplificationFactor` | `float` | — |
 
 **Тип результата LMX:** `XML_Bool`.
@@ -1509,7 +1535,7 @@ document\markup\expat\XML_SetBillionLaughsAttackProtectionMaximumAmplification(i
 
 Источник: [expat.h:1129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1129)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_728d60d2550eb950"></a>
@@ -1519,7 +1545,7 @@ document\markup\expat\XML_SetBillionLaughsAttackProtectionMaximumAmplification(i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `start` | `XML_StartCdataSectionHandler` | — |
 | `end` | `XML_EndCdataSectionHandler` | — |
 
@@ -1539,7 +1565,7 @@ document\markup\expat\XML_SetCdataSectionHandler(input_parser input_start input_
 
 Источник: [expat.h:599](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L599)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_c6799fae3f8c5fa1"></a>
@@ -1549,7 +1575,7 @@ document\markup\expat\XML_SetCdataSectionHandler(input_parser input_start input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `handler` | `XML_CharacterDataHandler` | — |
 
 ```c
@@ -1568,7 +1594,7 @@ document\markup\expat\XML_SetCharacterDataHandler(input_parser input_handler)
 
 Источник: [expat.h:589](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L589)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_be0afb9d2301c46f"></a>
@@ -1578,7 +1604,7 @@ document\markup\expat\XML_SetCharacterDataHandler(input_parser input_handler)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `handler` | `XML_CommentHandler` | — |
 
 ```c
@@ -1597,7 +1623,7 @@ document\markup\expat\XML_SetCommentHandler(input_parser input_handler)
 
 Источник: [expat.h:596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L596)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_dd25818782d71bf5"></a>
@@ -1607,7 +1633,7 @@ document\markup\expat\XML_SetCommentHandler(input_parser input_handler)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `handler` | `XML_DefaultHandler` | — |
 
 ```c
@@ -1626,7 +1652,7 @@ document\markup\expat\XML_SetDefaultHandler(input_parser input_handler)
 
 Источник: [expat.h:616](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L616)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_1336f1937a8971c3"></a>
@@ -1636,7 +1662,7 @@ document\markup\expat\XML_SetDefaultHandler(input_parser input_handler)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `handler` | `XML_DefaultHandler` | — |
 
 ```c
@@ -1655,7 +1681,7 @@ document\markup\expat\XML_SetDefaultHandlerExpand(input_parser input_handler)
 
 Источник: [expat.h:623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L623)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_7ebb3ba4a5a246bc"></a>
@@ -1665,7 +1691,7 @@ document\markup\expat\XML_SetDefaultHandlerExpand(input_parser input_handler)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `start` | `XML_StartDoctypeDeclHandler` | — |
 | `end` | `XML_EndDoctypeDeclHandler` | — |
 
@@ -1685,7 +1711,7 @@ document\markup\expat\XML_SetDoctypeDeclHandler(input_parser input_start input_e
 
 Источник: [expat.h:626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L626)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_3bfa2aea74fd02d2"></a>
@@ -1695,7 +1721,7 @@ document\markup\expat\XML_SetDoctypeDeclHandler(input_parser input_start input_e
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `eldecl` | `XML_ElementDeclHandler` | — |
 
 ```c
@@ -1734,7 +1760,7 @@ document\markup\expat\XML_SetElementDeclHandler(input_parser input_eldecl)
 
 Источник: [expat.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L219) · [element_declarations.c:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/expat/examples/element_declarations.c#L200)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_2e2aa41854eb3787"></a>
@@ -1744,7 +1770,7 @@ document\markup\expat\XML_SetElementDeclHandler(input_parser input_eldecl)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `start` | `XML_StartElementHandler` | — |
 | `end` | `XML_EndElementHandler` | — |
 
@@ -1784,7 +1810,7 @@ document\markup\expat\XML_SetElementHandler(input_parser input_start input_end)
 
 Источник: [expat.h:579](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L579) · [elements.c:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/expat/examples/elements.c#L87)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_f6690b77df546973"></a>
@@ -1794,7 +1820,7 @@ document\markup\expat\XML_SetElementHandler(input_parser input_start input_end)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `encoding` | `@const_XML_Char` | — |
 
 **Тип результата LMX:** `enum_XML_Status`.
@@ -1815,7 +1841,7 @@ document\markup\expat\XML_SetEncoding(input_parser input_encoding)
 
 Источник: [expat.h:718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L718)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_dee98d1c89ec874d"></a>
@@ -1825,7 +1851,7 @@ document\markup\expat\XML_SetEncoding(input_parser input_encoding)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `end` | `XML_EndCdataSectionHandler` | — |
 
 ```c
@@ -1844,7 +1870,7 @@ document\markup\expat\XML_SetEndCdataSectionHandler(input_parser input_end)
 
 Источник: [expat.h:608](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L608)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_a6c38536e31815c5"></a>
@@ -1854,7 +1880,7 @@ document\markup\expat\XML_SetEndCdataSectionHandler(input_parser input_end)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `end` | `XML_EndDoctypeDeclHandler` | — |
 
 ```c
@@ -1873,7 +1899,7 @@ document\markup\expat\XML_SetEndDoctypeDeclHandler(input_parser input_end)
 
 Источник: [expat.h:634](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L634)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_0d0ec409060bdff5"></a>
@@ -1883,7 +1909,7 @@ document\markup\expat\XML_SetEndDoctypeDeclHandler(input_parser input_end)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `handler` | `XML_EndElementHandler` | — |
 
 ```c
@@ -1902,7 +1928,7 @@ document\markup\expat\XML_SetEndElementHandler(input_parser input_handler)
 
 Источник: [expat.h:586](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L586)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_484ddf04e0aaf05d"></a>
@@ -1912,7 +1938,7 @@ document\markup\expat\XML_SetEndElementHandler(input_parser input_handler)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `end` | `XML_EndNamespaceDeclHandler` | — |
 
 ```c
@@ -1931,7 +1957,7 @@ document\markup\expat\XML_SetEndNamespaceDeclHandler(input_parser input_end)
 
 Источник: [expat.h:653](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L653)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_965075ee6f9785fd"></a>
@@ -1941,7 +1967,7 @@ document\markup\expat\XML_SetEndNamespaceDeclHandler(input_parser input_end)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `handler` | `XML_EntityDeclHandler` | — |
 
 ```c
@@ -1960,7 +1986,7 @@ document\markup\expat\XML_SetEntityDeclHandler(input_parser input_handler)
 
 Источник: [expat.h:396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L396)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_b25eff3919e44acf"></a>
@@ -1970,7 +1996,7 @@ document\markup\expat\XML_SetEntityDeclHandler(input_parser input_handler)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `handler` | `XML_ExternalEntityRefHandler` | — |
 
 ```c
@@ -1989,7 +2015,7 @@ document\markup\expat\XML_SetExternalEntityRefHandler(input_parser input_handler
 
 Источник: [expat.h:661](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L661)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_1c22ae0285a72254"></a>
@@ -1999,7 +2025,7 @@ document\markup\expat\XML_SetExternalEntityRefHandler(input_parser input_handler
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `arg` | `@` | — |
 
 ```c
@@ -2018,7 +2044,7 @@ document\markup\expat\XML_SetExternalEntityRefHandlerArg(input_parser input_arg)
 
 Источник: [expat.h:669](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L669)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_e3adcb4782dc1a7e"></a>
@@ -2028,7 +2054,7 @@ document\markup\expat\XML_SetExternalEntityRefHandlerArg(input_parser input_arg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `hash_salt` | `ulong` | — |
 
 ```c
@@ -2043,6 +2069,8 @@ XML_ATTR_DEPRECATED ( "please use XML_SetHashSalt16Bytes instead" ) XMLPARSEAPI 
 
 Источник: [xmlparse.c:2309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/xmlparse.c#L2309) · [expat.h:934](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L934)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+
 
 <a id="method-capi_b6cc821d0286eb16"></a>
 ## `XML_SetHashSalt16Bytes`
@@ -2051,7 +2079,7 @@ XML_ATTR_DEPRECATED ( "please use XML_SetHashSalt16Bytes instead" ) XMLPARSEAPI 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `entropy` | `const_uint8_t_array_16_parameter` | — |
 
 **Тип результата LMX:** `XML_Bool`.
@@ -2072,7 +2100,7 @@ document\markup\expat\XML_SetHashSalt16Bytes(input_parser input_entropy)
 
 Источник: [expat.h:944](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L944)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_b250b4e07ab4975a"></a>
@@ -2082,7 +2110,7 @@ document\markup\expat\XML_SetHashSalt16Bytes(input_parser input_entropy)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `start` | `XML_StartNamespaceDeclHandler` | — |
 | `end` | `XML_EndNamespaceDeclHandler` | — |
 
@@ -2102,7 +2130,7 @@ document\markup\expat\XML_SetNamespaceDeclHandler(input_parser input_start input
 
 Источник: [expat.h:644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L644)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_efdc3dc869b1a84d"></a>
@@ -2112,7 +2140,7 @@ document\markup\expat\XML_SetNamespaceDeclHandler(input_parser input_start input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `handler` | `XML_NotStandaloneHandler` | — |
 
 ```c
@@ -2131,7 +2159,7 @@ document\markup\expat\XML_SetNotStandaloneHandler(input_parser input_handler)
 
 Источник: [expat.h:657](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L657)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_ce7de13d8d9cda3a"></a>
@@ -2141,7 +2169,7 @@ document\markup\expat\XML_SetNotStandaloneHandler(input_parser input_handler)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `handler` | `XML_NotationDeclHandler` | — |
 
 ```c
@@ -2160,7 +2188,7 @@ document\markup\expat\XML_SetNotationDeclHandler(input_parser input_handler)
 
 Источник: [expat.h:641](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L641)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_62c9b326f1331e78"></a>
@@ -2170,7 +2198,7 @@ document\markup\expat\XML_SetNotationDeclHandler(input_parser input_handler)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `parsing` | `enum_XML_ParamEntityParsing` | — |
 
 **Тип результата LMX:** `int`.
@@ -2191,7 +2219,7 @@ document\markup\expat\XML_SetParamEntityParsing(input_parser input_parsing)
 
 Источник: [expat.h:921](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L921)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_eabd178e02e3e11f"></a>
@@ -2201,7 +2229,7 @@ document\markup\expat\XML_SetParamEntityParsing(input_parser input_parsing)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `handler` | `XML_ProcessingInstructionHandler` | — |
 
 ```c
@@ -2220,7 +2248,7 @@ document\markup\expat\XML_SetProcessingInstructionHandler(input_parser input_han
 
 Источник: [expat.h:593](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L593)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_f7993c84d3164ab8"></a>
@@ -2230,7 +2258,7 @@ document\markup\expat\XML_SetProcessingInstructionHandler(input_parser input_han
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `property` | `enum_XML_Parser_Property` | — |
 | `value` | `XML_Bool` | — |
 
@@ -2252,7 +2280,7 @@ document\markup\expat\XML_SetPropertyBool(input_parser input_property input_valu
 
 Источник: [expat.h:1116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1116)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_47372c1b3b48b66b"></a>
@@ -2262,7 +2290,7 @@ document\markup\expat\XML_SetPropertyBool(input_parser input_property input_valu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `property` | `enum_XML_Parser_Property` | — |
 | `value` | `double` | — |
 
@@ -2284,7 +2312,7 @@ document\markup\expat\XML_SetPropertyDouble(input_parser input_property input_va
 
 Источник: [expat.h:1119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1119)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_b64ff9a5959b8413"></a>
@@ -2294,7 +2322,7 @@ document\markup\expat\XML_SetPropertyDouble(input_parser input_property input_va
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `property` | `enum_XML_Parser_Property` | — |
 | `value` | `uint64_t` | — |
 
@@ -2316,7 +2344,7 @@ document\markup\expat\XML_SetPropertyUInt64(input_parser input_property input_va
 
 Источник: [expat.h:1122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1122)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_8bf773e1af9d9c4d"></a>
@@ -2326,7 +2354,7 @@ document\markup\expat\XML_SetPropertyUInt64(input_parser input_property input_va
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `enabled` | `XML_Bool` | — |
 
 **Тип результата LMX:** `XML_Bool`.
@@ -2347,7 +2375,7 @@ document\markup\expat\XML_SetReparseDeferralEnabled(input_parser input_enabled)
 
 Источник: [expat.h:1151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1151)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_1eeb86dc0a90d0ba"></a>
@@ -2357,7 +2385,7 @@ document\markup\expat\XML_SetReparseDeferralEnabled(input_parser input_enabled)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `do_nst` | `int` | — |
 
 ```c
@@ -2376,7 +2404,7 @@ document\markup\expat\XML_SetReturnNSTriplet(input_parser input_do_nst)
 
 Источник: [expat.h:702](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L702)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_ffeabc04a4a77d5b"></a>
@@ -2386,7 +2414,7 @@ document\markup\expat\XML_SetReturnNSTriplet(input_parser input_do_nst)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `handler` | `XML_SkippedEntityHandler` | — |
 
 ```c
@@ -2405,7 +2433,7 @@ document\markup\expat\XML_SetSkippedEntityHandler(input_parser input_handler)
 
 Источник: [expat.h:672](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L672)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_08500afb4606471b"></a>
@@ -2415,7 +2443,7 @@ document\markup\expat\XML_SetSkippedEntityHandler(input_parser input_handler)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `start` | `XML_StartCdataSectionHandler` | — |
 
 ```c
@@ -2434,7 +2462,7 @@ document\markup\expat\XML_SetStartCdataSectionHandler(input_parser input_start)
 
 Источник: [expat.h:604](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L604)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_854408799efbcc16"></a>
@@ -2444,7 +2472,7 @@ document\markup\expat\XML_SetStartCdataSectionHandler(input_parser input_start)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `start` | `XML_StartDoctypeDeclHandler` | — |
 
 ```c
@@ -2463,7 +2491,7 @@ document\markup\expat\XML_SetStartDoctypeDeclHandler(input_parser input_start)
 
 Источник: [expat.h:630](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L630)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_28d1d33903a48ba3"></a>
@@ -2473,7 +2501,7 @@ document\markup\expat\XML_SetStartDoctypeDeclHandler(input_parser input_start)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `handler` | `XML_StartElementHandler` | — |
 
 ```c
@@ -2492,7 +2520,7 @@ document\markup\expat\XML_SetStartElementHandler(input_parser input_handler)
 
 Источник: [expat.h:583](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L583)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_a8d752857e97365f"></a>
@@ -2502,7 +2530,7 @@ document\markup\expat\XML_SetStartElementHandler(input_parser input_handler)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `start` | `XML_StartNamespaceDeclHandler` | — |
 
 ```c
@@ -2521,7 +2549,7 @@ document\markup\expat\XML_SetStartNamespaceDeclHandler(input_parser input_start)
 
 Источник: [expat.h:649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L649)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_ffa691af2a3a42cc"></a>
@@ -2531,7 +2559,7 @@ document\markup\expat\XML_SetStartNamespaceDeclHandler(input_parser input_start)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `handler` | `XML_UnknownEncodingHandler` | — |
 | `encodingHandlerData` | `@` | — |
 
@@ -2551,7 +2579,7 @@ document\markup\expat\XML_SetUnknownEncodingHandler(input_parser input_handler i
 
 Источник: [expat.h:676](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L676)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_5ea75af69220e706"></a>
@@ -2561,7 +2589,7 @@ document\markup\expat\XML_SetUnknownEncodingHandler(input_parser input_handler i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `handler` | `XML_UnparsedEntityDeclHandler` | — |
 
 ```c
@@ -2580,7 +2608,7 @@ document\markup\expat\XML_SetUnparsedEntityDeclHandler(input_parser input_handle
 
 Источник: [expat.h:637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L637)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_80fe0daacd35fea2"></a>
@@ -2590,7 +2618,7 @@ document\markup\expat\XML_SetUnparsedEntityDeclHandler(input_parser input_handle
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `userData` | `@` | — |
 
 ```c
@@ -2629,7 +2657,7 @@ document\markup\expat\XML_SetUserData(input_parser input_userData)
 
 Источник: [expat.h:706](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L706) · [elements.c:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/expat/examples/elements.c#L86)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_ef0ebe7d44df20aa"></a>
@@ -2639,7 +2667,7 @@ document\markup\expat\XML_SetUserData(input_parser input_userData)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `xmldecl` | `XML_XmlDeclHandler` | — |
 
 ```c
@@ -2658,7 +2686,7 @@ document\markup\expat\XML_SetXmlDeclHandler(input_parser input_xmldecl)
 
 Источник: [expat.h:250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L250)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_0295af201fc02376"></a>
@@ -2668,7 +2696,7 @@ document\markup\expat\XML_SetXmlDeclHandler(input_parser input_xmldecl)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `resumable` | `XML_Bool` | — |
 
 **Тип результата LMX:** `enum_XML_Status`.
@@ -2709,7 +2737,7 @@ document\markup\expat\XML_StopParser(input_parser input_resumable)
 
 Источник: [expat.h:838](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L838) · [element_declarations.c:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/expat/examples/element_declarations.c#L185)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_b343026eaf45adf0"></a>
@@ -2719,7 +2747,7 @@ document\markup\expat\XML_StopParser(input_parser input_resumable)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 | `useDTD` | `XML_Bool` | — |
 
 **Тип результата LMX:** `enum_XML_Error`.
@@ -2740,7 +2768,7 @@ document\markup\expat\XML_UseForeignDTD(input_parser input_useDTD)
 
 Источник: [expat.h:747](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L747)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
 
 <a id="method-capi_e8720628062353ae"></a>
@@ -2750,7 +2778,7 @@ document\markup\expat\XML_UseForeignDTD(input_parser input_useDTD)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `XML_Parser` | — |
+| `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 
 ```c
 XMLPARSEAPI ( void ) XML_UseParserAsHandlerArg ( XML_Parser parser )
@@ -2768,4 +2796,4 @@ document\markup\expat\XML_UseParserAsHandlerArg(input_parser)
 
 Источник: [expat.h:725](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L725)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)

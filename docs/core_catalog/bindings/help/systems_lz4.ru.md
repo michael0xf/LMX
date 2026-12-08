@@ -6,6 +6,8 @@
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
+† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+
 <a id="method-capi_90399fc52058e896"></a>
 ## `LZ4F_cctx_size`
 
@@ -34,6 +36,8 @@ archive\lz4\LZ4F_cctx_size(input_cctx)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [lz4frame.h:902](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L902) · [lz4frame.h:905](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L905)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4F_cctx_size](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L905)
 
 
 <a id="method-capi_2e464b35b2defd0e"></a>
@@ -68,6 +72,8 @@ archive\lz4\LZ4F_compressBegin(input_cctx input_dstBuffer input_dstCapacity inpu
 
 Источник: [lz4frame.h:375](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L375) · [lz4frame.h:386](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L386)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4F_compressBegin](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L386)
+
 
 <a id="method-capi_6e734cddaa8451e5"></a>
 ## `LZ4F_compressBegin_usingCDict`
@@ -101,6 +107,8 @@ archive\lz4\LZ4F_compressBegin_usingCDict(input_cctx input_dstBuffer input_dstCa
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [lz4frame.h:731](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L731) · [lz4frame.h:740](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L740)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4F_compressBegin_usingCDict](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L740)
 
 
 <a id="method-capi_bf973f07b73f3eb5"></a>
@@ -139,6 +147,8 @@ archive\lz4\LZ4F_compressBegin_usingDict(input_cctx input_dstBuffer input_dstCap
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [lz4frame.h:656](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L656) · [lz4frame.h:672](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L672)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4F_compressBegin_usingDict](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L672)
 
 
 <a id="method-capi_6d7e0d1c4c02c5e9"></a>
@@ -185,6 +195,8 @@ archive\lz4\LZ4F_compressBound(input_srcSize input_prefsPtr)
 
 Источник: [lz4frame.c:1123](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L1123) · [lz4frame.h:390](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L390) · [lz4frame.h:412](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L412)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4F_compressBound](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L412)
+
 
 <a id="method-capi_956619cc8a84e6e8"></a>
 ## `LZ4F_compressEnd`
@@ -227,6 +239,8 @@ archive\lz4\LZ4F_compressEnd(input_cctx input_dstBuffer input_dstCapacity input_
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [lz4frame.c:2645](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L2645) · [lz4frame.h:452](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L452) · [lz4frame.h:466](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L466)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4F_compressEnd](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L466)
 
 
 <a id="method-capi_4c9e983d4377eba2"></a>
@@ -280,6 +294,8 @@ archive\lz4\LZ4F_compressFrame(input_dstBuffer input_dstCapacity input_srcBuffer
 
 Источник: [lz4frame.c:641](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L641) · [lz4frame.h:264](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L264) · [lz4frame.h:284](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L284)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4F_compressFrame](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L284)
+
 
 <a id="method-capi_edec6f0d099544d1"></a>
 ## `LZ4F_compressFrameBound`
@@ -311,6 +327,8 @@ archive\lz4\LZ4F_compressFrameBound(input_srcSize input_preferencesPtr)
 
 Источник: [lz4frame.h:288](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L288) · [lz4frame.h:294](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L294)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4F_compressFrameBound](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L294)
+
 
 <a id="method-capi_315fd6294166b280"></a>
 ## `LZ4F_compressFrame_usingCDict`
@@ -320,10 +338,10 @@ archive\lz4\LZ4F_compressFrameBound(input_srcSize input_preferencesPtr)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `cctx` | `@LZ4F_cctx` | — |
-| `dst` | `@` | — |
-| `dstCapacity` | `size_t` | — |
-| `src` | `const_void_ptr` | — |
-| `srcSize` | `size_t` | — |
+| `dst` | `@` | Целевое хранилище результата операции. † |
+| `dstCapacity` | `size_t` | Доступная вместимость буфера `dst`. † |
+| `src` | `const_void_ptr` | Исходные данные операции. † |
+| `srcSize` | `size_t` | Длина или размер данных, на которые ссылается `src`. † |
 | `cdict` | `@const_LZ4F_CDict` | — |
 | `preferencesPtr` | `@const_LZ4F_preferences_t` | — |
 
@@ -358,6 +376,8 @@ archive\lz4\LZ4F_compressFrame_usingCDict(input_cctx input_dst input_dstCapacity
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [lz4frame.c:570](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L570) · [lz4frame.h:711](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L711) · [lz4frame.h:725](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L725)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4F_compressFrame_usingCDict](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L725)
 
 
 <a id="method-capi_5b4eef8c2c74fc46"></a>
@@ -409,6 +429,8 @@ archive\lz4\LZ4F_compressUpdate(input_cctx input_dstBuffer input_dstCapacity inp
 
 Источник: [lz4frame.c:2523](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L2523) · [lz4frame.h:414](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L414) · [lz4frame.h:429](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L429)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4F_compressUpdate](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L429)
+
 
 <a id="method-capi_519ff7bfd8138dc3"></a>
 ## `LZ4F_compressionLevel_max`
@@ -434,6 +456,8 @@ archive\lz4\LZ4F_compressionLevel_max()
 У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
 Источник: [lz4frame.h:297](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L297) · [lz4frame.h:300](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L300)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4F_compressionLevel_max](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L300)
 
 
 <a id="method-capi_3f7c1ab22daa31ba"></a>
@@ -472,6 +496,8 @@ archive\lz4\LZ4F_createCDict(input_dictBuffer input_dictSize)
 
 Источник: [lz4frame.c:736](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L736) · [lz4frame.h:703](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L703) · [lz4frame.h:708](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L708)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4F_createCDict](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L708)
+
 
 <a id="method-capi_2189444d6c02c9db"></a>
 ## `LZ4F_createCDict_advanced`
@@ -503,6 +529,8 @@ archive\lz4\LZ4F_createCDict_advanced(input_customMem input_dictBuffer input_dic
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [lz4frame.c:694](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L694) · [lz4frame.h:900](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L900)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4F_createCDict_advanced](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L900)
 
 
 <a id="method-capi_5f4bfc960aab214d"></a>
@@ -543,6 +571,8 @@ archive\lz4\LZ4F_createCompressionContext(input_cctxPtr input_version)
 
 Источник: [lz4frame.c:776](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L776) · [lz4frame.h:339](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L339) · [lz4frame.h:354](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L354)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4F_createCompressionContext](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L354)
+
 
 <a id="method-capi_cc52dedfe58be919"></a>
 ## `LZ4F_createCompressionContext_advanced`
@@ -573,6 +603,8 @@ archive\lz4\LZ4F_createCompressionContext_advanced(input_customMem input_version
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [lz4frame.c:758](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L758) · [lz4frame.h:898](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L898)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4F_createCompressionContext_advanced](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L898)
 
 
 <a id="method-capi_8b2d0118f6b5ca8a"></a>
@@ -610,6 +642,8 @@ archive\lz4\LZ4F_createDecompressionContext(input_dctxPtr input_version)
 
 Источник: [lz4frame.c:2764](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L2764) · [lz4frame.h:490](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L490) · [lz4frame.h:500](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L500)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4F_createDecompressionContext](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L500)
+
 
 <a id="method-capi_1576e5d628e1ea65"></a>
 ## `LZ4F_createDecompressionContext_advanced`
@@ -641,6 +675,8 @@ archive\lz4\LZ4F_createDecompressionContext_advanced(input_customMem input_versi
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4F_createDecompressionContext_advanced](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L899)
+
 
 <a id="method-capi_19025645f5c9748a"></a>
 ## `LZ4F_dctx_size`
@@ -670,6 +706,8 @@ archive\lz4\LZ4F_dctx_size(input_dctx)
 Источник: [lz4frame.h:906](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L906)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4F_dctx_size](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L906)
 
 
 <a id="method-capi_682724a25a80e59f"></a>
@@ -753,6 +791,8 @@ archive\lz4\LZ4F_decompress(input_dctx input_dstBuffer input_dstSizePtr input_sr
 
 Источник: [lz4frame.c:3152](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L3152) · [lz4frame.h:571](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L571) · [lz4frame.h:625](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L625)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4F_decompress](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L625)
+
 
 <a id="method-capi_06a5c94488ccffbb"></a>
 ## `LZ4F_decompress_usingDict`
@@ -767,7 +807,7 @@ archive\lz4\LZ4F_decompress(input_dctx input_dstBuffer input_dstSizePtr input_sr
 | `srcBuffer` | `const_void_ptr` | — |
 | `srcSizePtr` | `@size_t` | — |
 | `dict` | `const_void_ptr` | — |
-| `dictSize` | `size_t` | — |
+| `dictSize` | `size_t` | Длина или размер данных, на которые ссылается `dict`. † |
 | `decompressOptionsPtr` | `@const_LZ4F_decompressOptions_t` | — |
 
 **Тип результата LMX:** `size_t`.
@@ -794,6 +834,8 @@ archive\lz4\LZ4F_decompress_usingDict(input_dctxPtr input_dstBuffer input_dstSiz
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [lz4frame.c:3578](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L3578) · [lz4frame.h:677](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L677) · [lz4frame.h:682](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L682)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4F_decompress_usingDict](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L682)
 
 
 <a id="method-capi_ec3c95732054f619"></a>
@@ -842,6 +884,8 @@ archive\lz4\LZ4F_flush(input_cctx input_dstBuffer input_dstCapacity input_cOptPt
 
 Источник: [lz4frame.c:2606](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L2606) · [lz4frame.h:434](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L434) · [lz4frame.h:448](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L448)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4F_flush](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L448)
+
 
 <a id="method-capi_87a1ab23603124d8"></a>
 ## `LZ4F_freeCDict`
@@ -869,6 +913,8 @@ archive\lz4\LZ4F_freeCDict(input_CDict)
 Источник: [lz4frame.h:709](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L709)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4F_freeCDict](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L709)
 
 
 <a id="method-capi_f5c52f591f5cb304"></a>
@@ -900,6 +946,8 @@ archive\lz4\LZ4F_freeCompressionContext(input_cctx)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4F_freeCompressionContext](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L355)
+
 
 <a id="method-capi_350600653c9f475d"></a>
 ## `LZ4F_freeDecompressionContext`
@@ -930,6 +978,8 @@ archive\lz4\LZ4F_freeDecompressionContext(input_dctx)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4F_freeDecompressionContext](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L501)
+
 
 <a id="method-capi_b5fdfcd9b267dfe1"></a>
 ## `LZ4F_getBlockSize`
@@ -957,6 +1007,8 @@ archive\lz4\LZ4F_getBlockSize(input_blockSizeID)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [lz4frame.h:821](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L821) · [lz4frame.h:826](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L826)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4F_getBlockSize](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L826)
 
 
 <a id="method-capi_9d8371761afd7873"></a>
@@ -988,6 +1040,8 @@ archive\lz4\LZ4F_getErrorCode(input_functionResult)
 
 Источник: [lz4frame.h:812](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L812) · [lz4frame.h:815](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L815)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4F_getErrorCode](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L815)
+
 
 <a id="method-capi_d0700752777414d1"></a>
 ## `LZ4F_getErrorName`
@@ -1016,7 +1070,9 @@ archive\lz4\LZ4F_getErrorName(input_code)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lz4frame.h:120](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L120) · [lz4frame.h:120](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L120)
+Источник: [lz4frame.h:120](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L120)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4F_getErrorName](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L120)
 
 
 <a id="method-capi_81734c5f1e7c9f60"></a>
@@ -1091,6 +1147,8 @@ archive\lz4\LZ4F_getFrameInfo(input_dctx input_frameInfoPtr input_srcBuffer inpu
 
 Источник: [lz4frame.c:2946](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L2946) · [lz4frame.h:523](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L523) · [lz4frame.h:567](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L567)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4F_getFrameInfo](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L567)
+
 
 <a id="method-capi_4feb96acae0c09df"></a>
 ## `LZ4F_getMaxNbWorkers`
@@ -1120,6 +1178,8 @@ archive\lz4\LZ4F_getMaxNbWorkers()
 
 Источник: [lz4frame.h:828](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L828) · [lz4frame.h:833](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L833)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4F_getMaxNbWorkers](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L833)
+
 
 <a id="method-capi_6c992c810a9d4bf8"></a>
 ## `LZ4F_getVersion`
@@ -1148,6 +1208,8 @@ archive\lz4\LZ4F_getVersion()
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4F_getVersion](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L337)
+
 
 <a id="method-capi_f89a1e927bcd6da3"></a>
 ## `LZ4F_headerSize`
@@ -1157,7 +1219,7 @@ archive\lz4\LZ4F_getVersion()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `src` | `const_void_ptr` | — |
-| `srcSize` | `size_t` | — |
+| `srcSize` | `size_t` | Длина или размер данных, на которые ссылается `src`. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -1183,6 +1245,8 @@ archive\lz4\LZ4F_headerSize(input_src input_srcSize)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [lz4frame.c:2916](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L2916) · [lz4frame.h:512](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L512) · [lz4frame.h:521](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L521)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4F_headerSize](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L521)
 
 
 <a id="method-capi_961ebc4ec0dc51a1"></a>
@@ -1212,7 +1276,9 @@ archive\lz4\LZ4F_isError(input_code)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [lz4frame.h:119](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L119) · [lz4frame.h:119](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L119)
+Источник: [lz4frame.h:119](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L119)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4F_isError](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L119)
 
 
 <a id="method-capi_be6f4b92f91ba64e"></a>
@@ -1248,6 +1314,8 @@ archive\lz4\LZ4F_read(input_lz4fRead input_buf input_size)
 
 Источник: [lz4file.h:74](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L74) · [lz4file.h:83](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L83)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4](https://github.com/lz4/lz4)
+
 
 <a id="method-capi_67cb41926cdfbb18"></a>
 ## `LZ4F_readClose`
@@ -1277,6 +1345,8 @@ archive\lz4\LZ4F_readClose(input_lz4fRead)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [lz4file.h:104](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L104) · [lz4file.h:108](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L108)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4](https://github.com/lz4/lz4)
 
 
 <a id="method-capi_32e69b164d929bb7"></a>
@@ -1312,6 +1382,8 @@ archive\lz4\LZ4F_readOpen(input_lz4fRead input_fp)
 
 Источник: [lz4file.h:51](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L51) · [lz4file.h:66](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L66)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4](https://github.com/lz4/lz4)
+
 
 <a id="method-capi_027bf0813a7a4eb3"></a>
 ## `LZ4F_readOpen_advanced`
@@ -1321,7 +1393,7 @@ archive\lz4\LZ4F_readOpen(input_lz4fRead input_fp)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `lz4fRead` | `@@LZ4_readFile_t` | — |
-| `fp` | `@FILE` | — |
+| `fp` | `@FILE` | Файловый поток C, используемый операцией. † |
 | `customMem` | `LZ4F_CustomMem` | — |
 
 **Тип результата LMX:** `LZ4F_errorCode_t`.
@@ -1343,6 +1415,8 @@ archive\lz4\LZ4F_readOpen_advanced(input_lz4fRead input_fp input_customMem)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [lz4file.h:68](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L68) · [lz4file.h:72](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L72)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4](https://github.com/lz4/lz4)
 
 
 <a id="method-capi_832e0ca9a0a112cb"></a>
@@ -1374,6 +1448,8 @@ archive\lz4\LZ4F_resetDecompressionContext(input_dctx)
 
 Источник: [lz4frame.c:2803](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L2803) · [lz4frame.h:631](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L631) · [lz4frame.h:636](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L636)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4F_resetDecompressionContext](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L636)
+
 
 <a id="method-capi_50eaa9b6efe028c6"></a>
 ## `LZ4F_resumeFrame`
@@ -1386,7 +1462,7 @@ archive\lz4\LZ4F_resetDecompressionContext(input_dctx)
 | `frameInfo` | `@const_LZ4F_frameInfo_t` | — |
 | `decodedPos` | `ulonglong` | — |
 | `dict` | `const_void_ptr` | — |
-| `dictSize` | `size_t` | — |
+| `dictSize` | `size_t` | Длина или размер данных, на которые ссылается `dict`. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -1410,6 +1486,8 @@ archive\lz4\LZ4F_resumeFrame(input_dctx input_frameInfo input_decodedPos input_d
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [lz4frame.c:3598](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L3598) · [lz4frame.h:850](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L850) · [lz4frame.h:870](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L870)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4F_resumeFrame](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L870)
 
 
 <a id="method-capi_66bf90bcd786c72d"></a>
@@ -1444,6 +1522,8 @@ archive\lz4\LZ4F_seek(input_lz4fRead input_offset input_origin)
 
 Источник: [lz4file.h:85](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L85) · [lz4file.h:97](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L97)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4](https://github.com/lz4/lz4)
+
 
 <a id="method-capi_c34335bc4eeab175"></a>
 ## `LZ4F_tell`
@@ -1474,6 +1554,8 @@ archive\lz4\LZ4F_tell(input_lz4fRead)
 
 Источник: [lz4file.h:99](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L99) · [lz4file.h:102](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L102)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4](https://github.com/lz4/lz4)
+
 
 <a id="method-capi_cdd2c47964ea3cd7"></a>
 ## `LZ4F_uncompressedUpdate`
@@ -1500,6 +1582,8 @@ LZ4F_DEPRECATED ( "use LZ4F_compressUpdate() with LZ4F_compressOptions_t.uncompr
 **Форма вызова `LZ4F_uncompressedUpdate`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
 Источник: [lz4frame.c:2551](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L2551) · [lz4frame.h:841](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L841)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4F_uncompressedUpdate](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L841)
 
 
 <a id="method-capi_f695ee67bdc6b0ed"></a>
@@ -1533,6 +1617,8 @@ archive\lz4\LZ4F_write(input_lz4fWrite input_buf input_size)
 
 Источник: [lz4file.h:136](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L136) · [lz4file.h:142](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L142)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4](https://github.com/lz4/lz4)
+
 
 <a id="method-capi_ca77e4e57f45a637"></a>
 ## `LZ4F_writeClose`
@@ -1563,6 +1649,8 @@ archive\lz4\LZ4F_writeClose(input_lz4fWrite)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [lz4file.h:144](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L144) · [lz4file.h:151](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L151)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4](https://github.com/lz4/lz4)
 
 
 <a id="method-capi_9f7c9d1543b4b367"></a>
@@ -1599,6 +1687,8 @@ archive\lz4\LZ4F_writeOpen(input_lz4fWrite input_fp input_prefsPtr)
 
 Источник: [lz4file.h:112](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L112) · [lz4file.h:127](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L127)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4](https://github.com/lz4/lz4)
+
 
 <a id="method-capi_01133ac1c3853fb0"></a>
 ## `LZ4F_writeOpen_advanced`
@@ -1608,7 +1698,7 @@ archive\lz4\LZ4F_writeOpen(input_lz4fWrite input_fp input_prefsPtr)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `lz4fWrite` | `@@LZ4_writeFile_t` | — |
-| `fp` | `@FILE` | — |
+| `fp` | `@FILE` | Файловый поток C, используемый операцией. † |
 | `prefsPtr` | `@const_LZ4F_preferences_t` | — |
 | `customMem` | `LZ4F_CustomMem` | — |
 
@@ -1631,6 +1721,8 @@ archive\lz4\LZ4F_writeOpen_advanced(input_lz4fWrite input_fp input_prefsPtr inpu
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [lz4file.h:129](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L129) · [lz4file.h:133](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L133)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4](https://github.com/lz4/lz4)
 
 
 <a id="method-capi_827d28a166c98c79"></a>
@@ -1671,6 +1763,8 @@ archive\lz4\attach_HC_dictionary(input_working_stream input_dictionary_stream)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [lz4hc.h:191](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L191) · [lz4hc.h:216](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L216)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4](https://github.com/lz4/lz4)
 
 
 <a id="method-capi_dffbd32229c9d603"></a>
@@ -1719,6 +1813,8 @@ archive\lz4\attach_dictionary(input_workingStream input_dictionaryStream)
 
 Источник: [lz4.h:391](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L391) · [lz4.h:424](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L424)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4_attach_dictionary](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L424)
+
 
 <a id="method-capi_0ee85d15bc2c0093"></a>
 ## `LZ4_compressBound`
@@ -1757,6 +1853,8 @@ archive\lz4\compressBound(input_inputSize)
 
 Источник: [lz4.h:224](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L224) · [lz4.h:233](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L233)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4_compressBound](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L233)
+
 
 <a id="method-capi_5cf766a8517df0ea"></a>
 ## `LZ4_compress_HC`
@@ -1765,11 +1863,11 @@ archive\lz4\compressBound(input_inputSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const_char_ptr` | — |
-| `dst` | `@char` | — |
-| `srcSize` | `int` | — |
-| `dstCapacity` | `int` | — |
-| `compressionLevel` | `int` | — |
+| `src` | `const_char_ptr` | Исходные данные операции. † |
+| `dst` | `@char` | Целевое хранилище результата операции. † |
+| `srcSize` | `int` | Длина или размер данных, на которые ссылается `src`. † |
+| `dstCapacity` | `int` | Доступная вместимость буфера `dst`. † |
+| `compressionLevel` | `int` | Уровень сжатия, используемый кодеком. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1791,6 +1889,8 @@ archive\lz4\compress_HC(input_src input_dst input_srcSize input_dstCapacity inpu
 
 Источник: [lz4hc.h:55](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L55) · [lz4hc.h:69](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L69)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4](https://github.com/lz4/lz4)
+
 
 <a id="method-capi_a4504e2aa87b25fe"></a>
 ## `LZ4_compress_HC_continue`
@@ -1800,9 +1900,9 @@ archive\lz4\compress_HC(input_src input_dst input_srcSize input_dstCapacity inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `streamHCPtr` | `@LZ4_streamHC_t` | — |
-| `src` | `const_char_ptr` | — |
-| `dst` | `@char` | — |
-| `srcSize` | `int` | — |
+| `src` | `const_char_ptr` | Исходные данные операции. † |
+| `dst` | `@char` | Целевое хранилище результата операции. † |
+| `srcSize` | `int` | Длина или размер данных, на которые ссылается `src`. † |
 | `maxDstSize` | `int` | — |
 
 **Тип результата LMX:** `int`.
@@ -1823,7 +1923,7 @@ archive\lz4\compress_HC_continue(input_streamHCPtr input_src input_dst input_src
 
 Источник: [lz4hc.h:163](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L163)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4](https://github.com/lz4/lz4)
 
 
 <a id="method-capi_2ecfc1ead01a8e0b"></a>
@@ -1834,8 +1934,8 @@ archive\lz4\compress_HC_continue(input_streamHCPtr input_src input_dst input_src
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `LZ4_streamHCPtr` | `@LZ4_streamHC_t` | — |
-| `src` | `const_char_ptr` | — |
-| `dst` | `@char` | — |
+| `src` | `const_char_ptr` | Исходные данные операции. † |
+| `dst` | `@char` | Целевое хранилище результата операции. † |
 | `srcSizePtr` | `@int` | — |
 | `targetDstSize` | `int` | — |
 
@@ -1861,6 +1961,8 @@ archive\lz4\compress_HC_continue_destSize(input_LZ4_streamHCPtr input_src input_
 
 Источник: [lz4hc.h:167](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L167) · [lz4hc.h:177](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L177)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4](https://github.com/lz4/lz4)
+
 
 <a id="method-capi_1da1619925921289"></a>
 ## `LZ4_compress_HC_destSize`
@@ -1870,11 +1972,11 @@ archive\lz4\compress_HC_continue_destSize(input_LZ4_streamHCPtr input_src input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `stateHC` | `@` | — |
-| `src` | `const_char_ptr` | — |
-| `dst` | `@char` | — |
+| `src` | `const_char_ptr` | Исходные данные операции. † |
+| `dst` | `@char` | Целевое хранилище результата операции. † |
 | `srcSizePtr` | `@int` | — |
 | `targetDstSize` | `int` | — |
-| `compressionLevel` | `int` | — |
+| `compressionLevel` | `int` | Уровень сжатия, используемый кодеком. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1899,6 +2001,8 @@ archive\lz4\compress_HC_destSize(input_stateHC input_src input_dst input_srcSize
 
 Источник: [lz4hc.c:1638](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.c#L1638) · [lz4hc.h:86](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L86) · [lz4hc.h:94](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L94)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4](https://github.com/lz4/lz4)
+
 
 <a id="method-capi_c15dbbceb7724a9e"></a>
 ## `LZ4_compress_HC_extStateHC`
@@ -1908,11 +2012,11 @@ archive\lz4\compress_HC_destSize(input_stateHC input_src input_dst input_srcSize
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `stateHC` | `@` | — |
-| `src` | `const_char_ptr` | — |
-| `dst` | `@char` | — |
-| `srcSize` | `int` | — |
+| `src` | `const_char_ptr` | Исходные данные операции. † |
+| `dst` | `@char` | Целевое хранилище результата операции. † |
+| `srcSize` | `int` | Длина или размер данных, на которые ссылается `src`. † |
 | `maxDstSize` | `int` | — |
-| `compressionLevel` | `int` | — |
+| `compressionLevel` | `int` | Уровень сжатия, используемый кодеком. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1932,7 +2036,7 @@ archive\lz4\compress_HC_extStateHC(input_stateHC input_src input_dst input_srcSi
 
 Источник: [lz4hc.h:83](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L83)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4](https://github.com/lz4/lz4)
 
 
 <a id="method-capi_45470915828328f6"></a>
@@ -1943,11 +2047,11 @@ archive\lz4\compress_HC_extStateHC(input_stateHC input_src input_dst input_srcSi
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `state` | `@` | — |
-| `src` | `const_char_ptr` | — |
-| `dst` | `@char` | — |
-| `srcSize` | `int` | — |
-| `dstCapacity` | `int` | — |
-| `compressionLevel` | `int` | — |
+| `src` | `const_char_ptr` | Исходные данные операции. † |
+| `dst` | `@char` | Целевое хранилище результата операции. † |
+| `srcSize` | `int` | Длина или размер данных, на которые ссылается `src`. † |
+| `dstCapacity` | `int` | Доступная вместимость буфера `dst`. † |
+| `compressionLevel` | `int` | Уровень сжатия, используемый кодеком. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1973,6 +2077,8 @@ archive\lz4\compress_HC_extStateHC_fastReset(input_state input_src input_dst inp
 
 Источник: [lz4hc.c:1598](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.c#L1598) · [lz4hc.h:380](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L380) · [lz4hc.h:391](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L391)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4](https://github.com/lz4/lz4)
+
 
 <a id="method-capi_0ca034a42c30754a"></a>
 ## `LZ4_compress_default`
@@ -1981,8 +2087,8 @@ archive\lz4\compress_HC_extStateHC_fastReset(input_state input_src input_dst inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const_char_ptr` | — |
-| `dst` | `@char` | — |
+| `src` | `const_char_ptr` | Исходные данные операции. † |
+| `dst` | `@char` | Целевое хранилище результата операции. † |
 | `srcSize` | `int` | максимальное поддерживаемое значение — LZ4_MAX_INPUT_SIZE. |
 | `dstCapacity` | `int` | размер buffer 'dst' (который должен быть уже выделен) |
 
@@ -2006,6 +2112,8 @@ archive\lz4\compress_default(input_src input_dst input_srcSize input_dstCapacity
 
 Источник: [lz4.h:181](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L181) · [lz4.h:195](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L195)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4_compress_default](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L195)
+
 
 <a id="method-capi_d81facf8a6b1433c"></a>
 ## `LZ4_compress_destSize`
@@ -2014,8 +2122,8 @@ archive\lz4\compress_default(input_src input_dst input_srcSize input_dstCapacity
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const_char_ptr` | — |
-| `dst` | `@char` | — |
+| `src` | `const_char_ptr` | Исходные данные операции. † |
+| `dst` | `@char` | Целевое хранилище результата операции. † |
 | `srcSizePtr` | `@int` | — |
 | `targetDstSize` | `int` | — |
 
@@ -2051,6 +2159,8 @@ archive\lz4\compress_destSize(input_src input_dst input_srcSizePtr input_targetD
 
 Источник: [lz4.h:255](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L255) · [lz4.h:281](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L281)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4_compress_destSize](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L281)
+
 
 <a id="method-capi_8515a2519fe9eb72"></a>
 ## `LZ4_compress_destSize_extState`
@@ -2060,8 +2170,8 @@ archive\lz4\compress_destSize(input_src input_dst input_srcSizePtr input_targetD
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `state` | `@` | — |
-| `src` | `const_char_ptr` | — |
-| `dst` | `@char` | — |
+| `src` | `const_char_ptr` | Исходные данные операции. † |
+| `dst` | `@char` | Целевое хранилище результата операции. † |
 | `srcSizePtr` | `@int` | — |
 | `targetDstSize` | `int` | — |
 | `acceleration` | `int` | — |
@@ -2086,6 +2196,8 @@ archive\lz4\compress_destSize_extState(input_state input_src input_dst input_src
 
 Источник: [lz4.h:630](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L630) · [lz4.h:634](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L634)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4_compress_destSize_extState](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L634)
+
 
 <a id="method-capi_b1e0a8d65957c079"></a>
 ## `LZ4_compress_fast`
@@ -2094,10 +2206,10 @@ archive\lz4\compress_destSize_extState(input_state input_src input_dst input_src
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const_char_ptr` | — |
-| `dst` | `@char` | — |
-| `srcSize` | `int` | — |
-| `dstCapacity` | `int` | — |
+| `src` | `const_char_ptr` | Исходные данные операции. † |
+| `dst` | `@char` | Целевое хранилище результата операции. † |
+| `srcSize` | `int` | Длина или размер данных, на которые ссылается `src`. † |
+| `dstCapacity` | `int` | Доступная вместимость буфера `dst`. † |
 | `acceleration` | `int` | — |
 
 **Тип результата LMX:** `int`.
@@ -2120,6 +2232,8 @@ archive\lz4\compress_fast(input_src input_dst input_srcSize input_dstCapacity in
 
 Источник: [lz4.h:235](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L235) · [lz4.h:243](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L243)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4_compress_fast](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L243)
+
 
 <a id="method-capi_cc10d850e9ac99a4"></a>
 ## `LZ4_compress_fast_continue`
@@ -2129,10 +2243,10 @@ archive\lz4\compress_fast(input_src input_dst input_srcSize input_dstCapacity in
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `streamPtr` | `@LZ4_stream_t` | — |
-| `src` | `const_char_ptr` | — |
-| `dst` | `@char` | — |
-| `srcSize` | `int` | — |
-| `dstCapacity` | `int` | — |
+| `src` | `const_char_ptr` | Исходные данные операции. † |
+| `dst` | `@char` | Целевое хранилище результата операции. † |
+| `srcSize` | `int` | Длина или размер данных, на которые ссылается `src`. † |
+| `dstCapacity` | `int` | Доступная вместимость буфера `dst`. † |
 | `acceleration` | `int` | — |
 
 **Тип результата LMX:** `int`.
@@ -2174,6 +2288,8 @@ archive\lz4\compress_fast_continue(input_streamPtr input_src input_dst input_src
 
 Источник: [lz4.c:1848](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.c#L1848) · [lz4.h:427](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L427) · [lz4.h:450](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L450)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4_compress_fast_continue](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L450)
+
 
 <a id="method-capi_88d9eb840c3b84e6"></a>
 ## `LZ4_compress_fast_extState`
@@ -2183,10 +2299,10 @@ archive\lz4\compress_fast_continue(input_streamPtr input_src input_dst input_src
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `state` | `@` | — |
-| `src` | `const_char_ptr` | — |
-| `dst` | `@char` | — |
-| `srcSize` | `int` | — |
-| `dstCapacity` | `int` | — |
+| `src` | `const_char_ptr` | Исходные данные операции. † |
+| `dst` | `@char` | Целевое хранилище результата операции. † |
+| `srcSize` | `int` | Длина или размер данных, на которые ссылается `src`. † |
+| `dstCapacity` | `int` | Доступная вместимость буфера `dst`. † |
 | `acceleration` | `int` | — |
 
 **Тип результата LMX:** `int`.
@@ -2207,7 +2323,7 @@ archive\lz4\compress_fast_extState(input_state input_src input_dst input_srcSize
 
 Источник: [lz4.h:253](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L253)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4_compress_fast_extState](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L253)
 
 
 <a id="method-capi_96bf5921acdc9697"></a>
@@ -2218,10 +2334,10 @@ archive\lz4\compress_fast_extState(input_state input_src input_dst input_srcSize
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `state` | `@` | — |
-| `src` | `const_char_ptr` | — |
-| `dst` | `@char` | — |
-| `srcSize` | `int` | — |
-| `dstCapacity` | `int` | — |
+| `src` | `const_char_ptr` | Исходные данные операции. † |
+| `dst` | `@char` | Целевое хранилище результата операции. † |
+| `srcSize` | `int` | Длина или размер данных, на которые ссылается `src`. † |
+| `dstCapacity` | `int` | Доступная вместимость буфера `dst`. † |
 | `acceleration` | `int` | — |
 
 **Тип результата LMX:** `int`.
@@ -2253,6 +2369,8 @@ archive\lz4\compress_fast_extState_fastReset(input_state input_src input_dst inp
 
 Источник: [lz4.c:1560](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.c#L1560) · [lz4.h:618](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L618) · [lz4.h:628](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L628)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4_compress_fast_extState_fastReset](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L628)
+
 
 <a id="method-capi_3ba7b90f4e0e1228"></a>
 ## `LZ4_createStream`
@@ -2281,6 +2399,8 @@ archive\lz4\createStream()
 
 Источник: [lz4.c:1656](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.c#L1656) · [lz4.h:340](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L340)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4_createStream](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L340)
+
 
 <a id="method-capi_439c57dd8c21b6ec"></a>
 ## `LZ4_createStreamDecode`
@@ -2308,6 +2428,8 @@ archive\lz4\createStreamDecode()
 У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
 Источник: [lz4.c:2684](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.c#L2684) · [lz4.h:474](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L474)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4_createStreamDecode](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L474)
 
 
 <a id="method-capi_67b9f928e1b7b43e"></a>
@@ -2338,6 +2460,8 @@ archive\lz4\createStreamHC()
 У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
 Источник: [lz4hc.c:1653](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.c#L1653) · [lz4hc.h:106](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L106) · [lz4hc.h:112](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L112)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4](https://github.com/lz4/lz4)
 
 
 <a id="method-capi_f34b805dd3ae6eeb"></a>
@@ -2378,6 +2502,8 @@ archive\lz4\decoderRingBufferSize(input_maxBlockSize)
 
 Источник: [lz4.c:2723](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.c#L2723) · [lz4.h:488](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L488) · [lz4.h:499](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L499)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4_decoderRingBufferSize](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L499)
+
 
 <a id="method-capi_20884cc781464c6c"></a>
 ## `LZ4_decompress_fast`
@@ -2386,8 +2512,8 @@ archive\lz4\decoderRingBufferSize(input_maxBlockSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const_char_ptr` | — |
-| `dst` | `@char` | — |
+| `src` | `const_char_ptr` | Исходные данные операции. † |
+| `dst` | `@char` | Целевое хранилище результата операции. † |
 | `originalSize` | `int` | Размер восстанавливаемых несжатых данных. `dst` должен быть заранее выделен и иметь размер >= 'originalSize' bytes. |
 
 ```c
@@ -2400,6 +2526,8 @@ LZ4_DEPRECATED ( "This function is deprecated and unsafe. Consider using LZ4_dec
 
 Источник: [lz4.h:852](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L852) · [lz4.h:839](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lz4/lib/lz4.h#L839)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4_decompress_fast](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L852)
+
 
 <a id="method-capi_03c649b8bd70e8f7"></a>
 ## `LZ4_decompress_fast_continue`
@@ -2409,8 +2537,8 @@ LZ4_DEPRECATED ( "This function is deprecated and unsafe. Consider using LZ4_dec
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `LZ4_streamDecode` | `@LZ4_streamDecode_t` | — |
-| `src` | `const_char_ptr` | — |
-| `dst` | `@char` | — |
+| `src` | `const_char_ptr` | Исходные данные операции. † |
+| `dst` | `@char` | Целевое хранилище результата операции. † |
 | `originalSize` | `int` | — |
 
 ```c
@@ -2423,7 +2551,7 @@ LZ4_DEPRECATED ( "This function is deprecated and unsafe. Consider migrating tow
 
 Источник: [lz4.h:855](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L855)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4_decompress_fast_continue](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L855)
 
 
 <a id="method-capi_413c69d70ce27de1"></a>
@@ -2433,8 +2561,8 @@ LZ4_DEPRECATED ( "This function is deprecated and unsafe. Consider migrating tow
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const_char_ptr` | — |
-| `dst` | `@char` | — |
+| `src` | `const_char_ptr` | Исходные данные операции. † |
+| `dst` | `@char` | Целевое хранилище результата операции. † |
 | `originalSize` | `int` | — |
 | `dictStart` | `const_char_ptr` | — |
 | `dictSize` | `int` | — |
@@ -2449,7 +2577,7 @@ LZ4_DEPRECATED ( "This function is deprecated and unsafe. Consider using LZ4_dec
 
 Источник: [lz4.h:857](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L857)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4_decompress_fast_usingDict](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L857)
 
 
 <a id="method-capi_2624c67b655554ba"></a>
@@ -2459,10 +2587,10 @@ LZ4_DEPRECATED ( "This function is deprecated and unsafe. Consider using LZ4_dec
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const_char_ptr` | — |
-| `dst` | `@char` | — |
+| `src` | `const_char_ptr` | Исходные данные операции. † |
+| `dst` | `@char` | Целевое хранилище результата операции. † |
 | `compressedSize` | `int` | — |
-| `dstCapacity` | `int` | — |
+| `dstCapacity` | `int` | Доступная вместимость буфера `dst`. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2493,6 +2621,8 @@ archive\lz4\decompress_safe(input_src input_dst input_compressedSize input_dstCa
 
 Источник: [lz4.c:2566](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.c#L2566) · [lz4.h:197](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L197) · [lz4.h:215](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L215)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4_decompress_safe](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L215)
+
 
 <a id="method-capi_b7771acf889e315b"></a>
 ## `LZ4_decompress_safe_continue`
@@ -2502,10 +2632,10 @@ archive\lz4\decompress_safe(input_src input_dst input_compressedSize input_dstCa
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `LZ4_streamDecode` | `@LZ4_streamDecode_t` | — |
-| `src` | `const_char_ptr` | — |
-| `dst` | `@char` | — |
-| `srcSize` | `int` | — |
-| `dstCapacity` | `int` | — |
+| `src` | `const_char_ptr` | Исходные данные операции. † |
+| `dst` | `@char` | Целевое хранилище результата операции. † |
+| `srcSize` | `int` | Длина или размер данных, на которые ссылается `src`. † |
+| `dstCapacity` | `int` | Доступная вместимость буфера `dst`. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2550,6 +2680,8 @@ archive\lz4\decompress_safe_continue(input_LZ4_streamDecode input_src input_dst 
 
 Источник: [lz4.c:2746](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.c#L2746) · [lz4.h:502](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L502) · [lz4.h:541](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L541)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4_decompress_safe_continue](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L541)
+
 
 <a id="method-capi_7805f144f9e885f8"></a>
 ## `LZ4_decompress_safe_partial`
@@ -2558,11 +2690,11 @@ archive\lz4\decompress_safe_continue(input_LZ4_streamDecode input_src input_dst 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const_char_ptr` | — |
-| `dst` | `@char` | — |
-| `srcSize` | `int` | — |
+| `src` | `const_char_ptr` | Исходные данные операции. † |
+| `dst` | `@char` | Целевое хранилище результата операции. † |
+| `srcSize` | `int` | Длина или размер данных, на которые ссылается `src`. † |
 | `targetOutputSize` | `int` | — |
-| `dstCapacity` | `int` | — |
+| `dstCapacity` | `int` | Доступная вместимость буфера `dst`. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2603,6 +2735,8 @@ archive\lz4\decompress_safe_partial(input_src input_dst input_srcSize input_targ
 
 Источник: [lz4.h:283](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L283) · [lz4.h:317](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L317)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4_decompress_safe_partial](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L317)
+
 
 <a id="method-capi_fdb66a6865f2b666"></a>
 ## `LZ4_decompress_safe_partial_usingDict`
@@ -2611,8 +2745,8 @@ archive\lz4\decompress_safe_partial(input_src input_dst input_srcSize input_targ
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const_char_ptr` | — |
-| `dst` | `@char` | — |
+| `src` | `const_char_ptr` | Исходные данные операции. † |
+| `dst` | `@char` | Целевое хранилище результата операции. † |
 | `compressedSize` | `int` | — |
 | `targetOutputSize` | `int` | — |
 | `maxOutputSize` | `int` | — |
@@ -2639,6 +2773,8 @@ archive\lz4\decompress_safe_partial_usingDict(input_src input_dst input_compress
 
 Источник: [lz4.h:559](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L559) · [lz4.h:566](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L566)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4_decompress_safe_partial_usingDict](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L566)
+
 
 <a id="method-capi_be7ef5ae67e767e7"></a>
 ## `LZ4_decompress_safe_usingDict`
@@ -2647,10 +2783,10 @@ archive\lz4\decompress_safe_partial_usingDict(input_src input_dst input_compress
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const_char_ptr` | — |
-| `dst` | `@char` | — |
-| `srcSize` | `int` | — |
-| `dstCapacity` | `int` | — |
+| `src` | `const_char_ptr` | Исходные данные операции. † |
+| `dst` | `@char` | Целевое хранилище результата операции. † |
+| `srcSize` | `int` | Длина или размер данных, на которые ссылается `src`. † |
+| `dstCapacity` | `int` | Доступная вместимость буфера `dst`. † |
 | `dictStart` | `const_char_ptr` | — |
 | `dictSize` | `int` | — |
 
@@ -2677,6 +2813,8 @@ archive\lz4\decompress_safe_usingDict(input_src input_dst input_srcSize input_ds
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [lz4.c:2835](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.c#L2835) · [lz4.h:546](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L546) · [lz4.h:555](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L555)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4_decompress_safe_usingDict](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L555)
 
 
 <a id="method-capi_191e3f77f1311bfb"></a>
@@ -2706,6 +2844,8 @@ archive\lz4\favorDecompressionSpeed(input_LZ4_streamHCPtr input_favor)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [lz4hc.h:341](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L341) · [lz4hc.h:347](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L347)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4](https://github.com/lz4/lz4)
 
 
 <a id="method-capi_44ea28d740122cb9"></a>
@@ -2737,6 +2877,8 @@ archive\lz4\freeStream(input_streamPtr)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4_freeStream](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L341)
+
 
 <a id="method-capi_6d91a69eb6b9cacf"></a>
 ## `LZ4_freeStreamDecode`
@@ -2767,6 +2909,8 @@ archive\lz4\freeStreamDecode(input_LZ4_stream)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4_freeStreamDecode](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L475)
+
 
 <a id="method-capi_f4a4e9f9feb23246"></a>
 ## `LZ4_freeStreamHC`
@@ -2796,6 +2940,8 @@ archive\lz4\freeStreamHC(input_streamHCPtr)
 Источник: [lz4hc.h:113](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L113)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4](https://github.com/lz4/lz4)
 
 
 <a id="method-capi_4d134e20d5a29623"></a>
@@ -2836,6 +2982,8 @@ archive\lz4\initStream(input_stateBuffer input_size)
 
 Источник: [lz4.h:752](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L752) · [lz4.h:766](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L766)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4_initStream](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L766)
+
 
 <a id="method-capi_2ca520f16aa82984"></a>
 ## `LZ4_initStreamHC`
@@ -2866,6 +3014,8 @@ archive\lz4\initStreamHC(input_buffer input_size)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [lz4hc.h:281](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L281) · [lz4hc.h:285](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L285)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4](https://github.com/lz4/lz4)
 
 
 <a id="method-capi_b474b88fc128f4f6"></a>
@@ -2899,6 +3049,8 @@ archive\lz4\loadDict(input_streamPtr input_dictionary input_dictSize)
 
 Источник: [lz4.h:369](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L369) · [lz4.h:380](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L380)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4_loadDict](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L380)
+
 
 <a id="method-capi_b136e0761dcffdad"></a>
 ## `LZ4_loadDictHC`
@@ -2930,6 +3082,8 @@ archive\lz4\loadDictHC(input_streamHCPtr input_dictionary input_dictSize)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [lz4hc.c:1730](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.c#L1730) · [lz4hc.h:161](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L161)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4](https://github.com/lz4/lz4)
 
 
 <a id="method-capi_21664c960e7bcfe3"></a>
@@ -2963,6 +3117,8 @@ archive\lz4\loadDictSlow(input_streamPtr input_dictionary input_dictSize)
 
 Источник: [lz4.h:382](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L382) · [lz4.h:389](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L389)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4_loadDictSlow](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L389)
+
 
 <a id="method-capi_4a91aca907d594e4"></a>
 ## `LZ4_resetStream`
@@ -2987,6 +3143,8 @@ resetStream устарел, используйте initStream(), который 
 
 Источник: [lz4.c:1692](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.c#L1692) · [lz4.h:859](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L859) · [lz4.h:863](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L863)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4_resetStream](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L863)
+
 
 <a id="method-capi_61605422b5ff3e24"></a>
 ## `LZ4_resetStreamHC`
@@ -2996,7 +3154,7 @@ resetStream устарел, используйте initStream(), который 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `streamHCPtr` | `@LZ4_streamHC_t` | — |
-| `compressionLevel` | `int` | — |
+| `compressionLevel` | `int` | Уровень сжатия, используемый кодеком. † |
 
 ```c
 LZ4_DEPRECATED ( "use LZ4_initStreamHC(s, sizeof(*s)) then LZ4_resetStreamHC_fast(s, level) instead" ) LZ4LIB_API void LZ4_resetStreamHC ( LZ4_streamHC_t * streamHCPtr , int compressionLevel )
@@ -3012,6 +3170,8 @@ LZ4_DEPRECATED ( "use LZ4_initStreamHC(s, sizeof(*s)) then LZ4_resetStreamHC_fas
 
 Источник: [lz4hc.c:1697](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.c#L1697) · [lz4hc.h:297](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L297) · [lz4hc.h:304](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L304)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4](https://github.com/lz4/lz4)
+
 
 <a id="method-capi_d6d68f9b9b0081ca"></a>
 ## `LZ4_resetStreamHC_fast`
@@ -3021,7 +3181,7 @@ LZ4_DEPRECATED ( "use LZ4_initStreamHC(s, sizeof(*s)) then LZ4_resetStreamHC_fas
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `streamHCPtr` | `@LZ4_streamHC_t` | — |
-| `compressionLevel` | `int` | — |
+| `compressionLevel` | `int` | Уровень сжатия, используемый кодеком. † |
 
 ```c
 LZ4LIB_API void LZ4_resetStreamHC_fast ( LZ4_streamHC_t * streamHCPtr , int compressionLevel )
@@ -3065,6 +3225,8 @@ archive\lz4\resetStreamHC_fast(input_streamHCPtr input_compressionLevel)
 
 Источник: [lz4hc.h:115](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L115) · [lz4hc.h:160](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L160)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4](https://github.com/lz4/lz4)
+
 
 <a id="method-capi_c044169c122a1ba6"></a>
 ## `LZ4_resetStream_fast`
@@ -3106,6 +3268,8 @@ archive\lz4\resetStream_fast(input_streamPtr)
 
 Источник: [lz4.h:345](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L345) · [lz4.h:367](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L367)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4_resetStream_fast](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L367)
+
 
 <a id="method-capi_245644ee0e8808fc"></a>
 ## `LZ4_saveDict`
@@ -3146,6 +3310,8 @@ archive\lz4\saveDict(input_streamPtr input_safeBuffer input_maxDictSize)
 
 Источник: [lz4.c:1958](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.c#L1958) · [lz4.h:452](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L452) · [lz4.h:459](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L459)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4_saveDict](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L459)
+
 
 <a id="method-capi_6a54d0b127fd9d33"></a>
 ## `LZ4_saveDictHC`
@@ -3185,6 +3351,8 @@ archive\lz4\saveDictHC(input_streamHCPtr input_safeBuffer input_maxDictSize)
 
 Источник: [lz4hc.c:1851](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.c#L1851) · [lz4hc.h:181](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L181) · [lz4hc.h:188](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L188)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4](https://github.com/lz4/lz4)
+
 
 <a id="method-capi_b22312df03c82294"></a>
 ## `LZ4_setCompressionLevel`
@@ -3194,7 +3362,7 @@ archive\lz4\saveDictHC(input_streamHCPtr input_safeBuffer input_maxDictSize)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `LZ4_streamHCPtr` | `@LZ4_streamHC_t` | — |
-| `compressionLevel` | `int` | — |
+| `compressionLevel` | `int` | Уровень сжатия, используемый кодеком. † |
 
 ```c
 LZ4LIB_STATIC_API void LZ4_setCompressionLevel ( LZ4_streamHC_t * LZ4_streamHCPtr , int compressionLevel )
@@ -3213,6 +3381,8 @@ archive\lz4\setCompressionLevel(input_LZ4_streamHCPtr input_compressionLevel)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [lz4hc.h:333](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L333) · [lz4hc.h:338](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L338)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4](https://github.com/lz4/lz4)
 
 
 <a id="method-capi_33fee554de88eff4"></a>
@@ -3251,6 +3421,8 @@ archive\lz4\setStreamDecode(input_LZ4_streamDecode input_dictionary input_dictSi
 
 Источник: [lz4.c:2701](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.c#L2701) · [lz4.h:479](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L479) · [lz4.h:486](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L486)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4_setStreamDecode](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L486)
+
 
 <a id="method-capi_a3e61d7d0c1b5b30"></a>
 ## `LZ4_sizeofState`
@@ -3279,6 +3451,8 @@ archive\lz4\sizeofState()
 
 Источник: [lz4.h:246](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L246) · [lz4.h:252](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L252)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4_sizeofState](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L252)
+
 
 <a id="method-capi_1622b4c3fd922208"></a>
 ## `LZ4_sizeofStateHC`
@@ -3306,6 +3480,8 @@ archive\lz4\sizeofStateHC()
 У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
 Источник: [lz4hc.h:77](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L77) · [lz4hc.h:82](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L82)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4](https://github.com/lz4/lz4)
 
 
 <a id="method-capi_f872f19f87a72ee1"></a>
@@ -3336,7 +3512,9 @@ archive\lz4\versionNumber()
 
 У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
-Источник: [lz4.c:774](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.c#L774) · [lz4.h:146](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L146) · [lz4.h:146](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L146)
+Источник: [lz4.c:774](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.c#L774) · [lz4.h:146](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L146)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4_versionNumber](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L146)
 
 
 <a id="method-capi_0e8e0a9aaf11a490"></a>
@@ -3364,7 +3542,9 @@ archive\lz4\versionString()
 
 У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
-Источник: [lz4.h:147](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L147) · [lz4.h:147](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L147)
+Источник: [lz4.h:147](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L147)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4_versionString](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L147)
 
 
 <a id="method-capi_333a3dcb43470d1b"></a>
@@ -3374,9 +3554,9 @@ archive\lz4\versionString()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `const_void_ptr` | — |
+| `input` | `const_void_ptr` | Входные данные, используемые операцией. † |
 | `length` | `size_t` | — |
-| `seed` | `uint` | — |
+| `seed` | `uint` | Начальное значение, примешиваемое к вычислению хеша. † |
 
 **Тип результата LMX:** `XXH32_hash_t`.
 
@@ -3397,6 +3577,8 @@ archive\lz4\XXH32(input_input input_length input_seed)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [xxhash.h:164](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L164) · [xxhash.h:169](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L169)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: XXH32](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L169)
 
 
 <a id="method-capi_74b63ddd20e0abce"></a>
@@ -3427,6 +3609,8 @@ archive\lz4\XXH32_canonicalFromHash(input_dst input_hash)
 
 Источник: [xxhash.c:559](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.c#L559) · [xxhash.h:205](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L205)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: XXH32_canonicalFromHash](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L205)
+
 
 <a id="method-capi_839cae9e58b5db87"></a>
 ## `XXH32_copyState`
@@ -3456,6 +3640,8 @@ archive\lz4\XXH32_copyState(input_dst_state input_src_state)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: XXH32_copyState](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L175)
+
 
 <a id="method-capi_2bc8cd91c141b3fd"></a>
 ## `XXH32_createState`
@@ -3483,6 +3669,8 @@ archive\lz4\XXH32_createState()
 У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
 Источник: [xxhash.c:420](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.c#L420) · [xxhash.h:173](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L173)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: XXH32_createState](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L173)
 
 
 <a id="method-capi_020d9f7dd118c06e"></a>
@@ -3514,6 +3702,8 @@ archive\lz4\XXH32_digest(input_statePtr)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: XXH32_digest](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L179)
+
 
 <a id="method-capi_83575a233cf6f418"></a>
 ## `XXH32_freeState`
@@ -3544,6 +3734,8 @@ archive\lz4\XXH32_freeState(input_statePtr)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: XXH32_freeState](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L174)
+
 
 <a id="method-capi_e2a6119f38bb68b7"></a>
 ## `XXH32_hashFromCanonical`
@@ -3552,7 +3744,7 @@ archive\lz4\XXH32_freeState(input_statePtr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `@const_XXH32_canonical_t` | — |
+| `src` | `@const_XXH32_canonical_t` | Исходные данные операции. † |
 
 **Тип результата LMX:** `XXH32_hash_t`.
 
@@ -3572,7 +3764,7 @@ archive\lz4\XXH32_hashFromCanonical(input_src)
 
 Источник: [xxhash.h:206](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L206)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: XXH32_hashFromCanonical](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L206)
 
 
 <a id="method-capi_a0f7e7b9b288a477"></a>
@@ -3583,7 +3775,7 @@ archive\lz4\XXH32_hashFromCanonical(input_src)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `statePtr` | `@XXH32_state_t` | — |
-| `seed` | `uint` | — |
+| `seed` | `uint` | Начальное значение, примешиваемое к вычислению хеша. † |
 
 **Тип результата LMX:** `XXH_errorcode`.
 
@@ -3603,7 +3795,7 @@ archive\lz4\XXH32_reset(input_statePtr input_seed)
 
 Источник: [xxhash.h:177](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L177)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: XXH32_reset](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L177)
 
 
 <a id="method-capi_4ad88edf4fda95e9"></a>
@@ -3614,7 +3806,7 @@ archive\lz4\XXH32_reset(input_statePtr input_seed)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `statePtr` | `@XXH32_state_t` | — |
-| `input` | `const_void_ptr` | — |
+| `input` | `const_void_ptr` | Входные данные, используемые операцией. † |
 | `length` | `size_t` | — |
 
 **Тип результата LMX:** `XXH_errorcode`.
@@ -3635,7 +3827,7 @@ archive\lz4\XXH32_update(input_statePtr input_input input_length)
 
 Источник: [xxhash.h:178](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L178)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: XXH32_update](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L178)
 
 
 <a id="method-capi_13faa360c257c582"></a>
@@ -3645,9 +3837,9 @@ archive\lz4\XXH32_update(input_statePtr input_input input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `const_void_ptr` | — |
+| `input` | `const_void_ptr` | Входные данные, используемые операцией. † |
 | `length` | `size_t` | — |
-| `seed` | `ulonglong` | — |
+| `seed` | `ulonglong` | Начальное значение, примешиваемое к вычислению хеша. † |
 
 **Тип результата LMX:** `XXH64_hash_t`.
 
@@ -3668,6 +3860,8 @@ archive\lz4\XXH64(input_input input_length input_seed)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [xxhash.h:221](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L221) · [xxhash.h:226](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L226)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: XXH64](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L226)
 
 
 <a id="method-capi_4850cb63b001141c"></a>
@@ -3698,6 +3892,8 @@ archive\lz4\XXH64_canonicalFromHash(input_dst input_hash)
 
 Источник: [xxhash.c:1016](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.c#L1016) · [xxhash.h:240](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L240)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: XXH64_canonicalFromHash](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L240)
+
 
 <a id="method-capi_eb9459af6144c1f8"></a>
 ## `XXH64_copyState`
@@ -3727,6 +3923,8 @@ archive\lz4\XXH64_copyState(input_dst_state input_src_state)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: XXH64_copyState](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L232)
+
 
 <a id="method-capi_a45be822702e4ae1"></a>
 ## `XXH64_createState`
@@ -3754,6 +3952,8 @@ archive\lz4\XXH64_createState()
 У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
 Источник: [xxhash.c:881](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.c#L881) · [xxhash.h:230](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L230)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: XXH64_createState](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L230)
 
 
 <a id="method-capi_c568af6e247c2597"></a>
@@ -3785,6 +3985,8 @@ archive\lz4\XXH64_digest(input_statePtr)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: XXH64_digest](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L236)
+
 
 <a id="method-capi_e62966bfeb11cfe7"></a>
 ## `XXH64_freeState`
@@ -3815,6 +4017,8 @@ archive\lz4\XXH64_freeState(input_statePtr)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: XXH64_freeState](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L231)
+
 
 <a id="method-capi_6dc86d289022441e"></a>
 ## `XXH64_hashFromCanonical`
@@ -3823,7 +4027,7 @@ archive\lz4\XXH64_freeState(input_statePtr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `@const_XXH64_canonical_t` | — |
+| `src` | `@const_XXH64_canonical_t` | Исходные данные операции. † |
 
 **Тип результата LMX:** `XXH64_hash_t`.
 
@@ -3843,7 +4047,7 @@ archive\lz4\XXH64_hashFromCanonical(input_src)
 
 Источник: [xxhash.h:241](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L241)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: XXH64_hashFromCanonical](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L241)
 
 
 <a id="method-capi_882563d7a1ae60e3"></a>
@@ -3854,7 +4058,7 @@ archive\lz4\XXH64_hashFromCanonical(input_src)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `statePtr` | `@XXH64_state_t` | — |
-| `seed` | `ulonglong` | — |
+| `seed` | `ulonglong` | Начальное значение, примешиваемое к вычислению хеша. † |
 
 **Тип результата LMX:** `XXH_errorcode`.
 
@@ -3874,7 +4078,7 @@ archive\lz4\XXH64_reset(input_statePtr input_seed)
 
 Источник: [xxhash.h:234](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L234)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: XXH64_reset](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L234)
 
 
 <a id="method-capi_2d6bc3e529cc381f"></a>
@@ -3885,7 +4089,7 @@ archive\lz4\XXH64_reset(input_statePtr input_seed)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `statePtr` | `@XXH64_state_t` | — |
-| `input` | `const_void_ptr` | — |
+| `input` | `const_void_ptr` | Входные данные, используемые операцией. † |
 | `length` | `size_t` | — |
 
 **Тип результата LMX:** `XXH_errorcode`.
@@ -3906,7 +4110,7 @@ archive\lz4\XXH64_update(input_statePtr input_input input_length)
 
 Источник: [xxhash.h:235](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L235)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: XXH64_update](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L235)
 
 
 <a id="method-capi_06f3187ba047c0ca"></a>
@@ -3935,3 +4139,5 @@ archive\lz4\XXH_versionNumber()
 У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
 Источник: [xxhash.h:149](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L149) · [xxhash.h:156](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L156)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: XXH_versionNumber](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L156)

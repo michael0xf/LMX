@@ -42,6 +42,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_2695176d71d17b37).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_expect_map](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L653)
+
 - [`document\binary\mpack_expect_map_match`](../../docs/core_catalog/bindings/document.lm2#L4433)
 
   Reads the start of a map of the exact size given.
@@ -58,6 +60,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_ebcda0a4de06fc59).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_expect_map_match](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L709)
+
 - [`document\binary\mpack_expect_map_max`](../../docs/core_catalog/bindings/document.lm2#L4460)
 
   Reads the start of a map with a number of elements at most `max_count`, returning its element count.
@@ -73,6 +77,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Source: [mpack-expect.h:674](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L674) · [mpack-expect.h:691](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L691)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_a9c8835183203dd0).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_expect_map_max](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L691)
 
 - [`document\binary\mpack_expect_map_max_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4519)
 
@@ -93,6 +99,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_83f1122d9b0e9f9f).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_expect_map_max_or_nil](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L756)
+
 - [`document\binary\mpack_expect_map_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4192)
 
   Reads a nil node or the start of a map, returning whether a map was read and placing its number of key/value pairs in count.
@@ -112,6 +120,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_e6daeed1dae0a129).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_expect_map_or_nil](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L736)
+
 - [`document\binary\mpack_expect_map_range`](../../docs/core_catalog/bindings/document.lm2#L4542)
 
   Reads the start of a map with a number of elements in the given range, returning its element count.
@@ -128,6 +138,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_fe34f26774ae497e).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_expect_map_range](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L672)
+
 - [`document\binary\pb_close_string_substream`](../../docs/core_catalog/bindings/document.lm2#L8214)
 
   **Call shape [`pb_close_string_substream`](../../docs/core_catalog/bindings/document.lm2#L8214):**
@@ -141,6 +153,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Source: [pb_decode.h:210](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L210)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_1695c2b640333caa).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_close_string_substream](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L210)
 
 ### Numbers and booleans
 
@@ -167,6 +181,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_f2bf8284f9403728).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_expect_int](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L528)
+
 - [`document\binary\mpack_expect_int_match`](../../docs/core_catalog/bindings/document.lm2#L3724)
 
   Reads a signed integer, ensuring that it exactly matches the given value.
@@ -182,6 +198,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Source: [mpack-expect.h:558](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L558) · [mpack-expect.h:564](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L564)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_a081dd9a25a06bbd).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_expect_int_match](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L564)
 
 - [`document\binary\mpack_expect_int_max`](../../docs/core_catalog/bindings/document.lm2#L3644)
 
@@ -199,6 +217,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_25ec711bdab9964b).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_expect_int_max](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L456)
+
 - [`document\binary\mpack_expect_int_range`](../../docs/core_catalog/bindings/document.lm2#L3782)
 
   Reads a signed integer, ensuring that it falls within the given range.
@@ -214,6 +234,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Source: [mpack-expect.h:380](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L380) · [mpack-expect.h:388](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L388)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_00ca852fbe767f76).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_expect_int_range](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L388)
 
 - [`document\binary\mpack_expect_key_uint`](../../docs/core_catalog/bindings/document.lm2#L3903)
 
@@ -231,6 +253,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_ffe428eb0d09b6d3).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_expect_key_uint](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1443)
+
 - [`document\binary\mpack_expect_raw_double`](../../docs/core_catalog/bindings/document.lm2#L6451)
 
   Reads a double as a raw uint64_t. The underlying value must be a double, not a float or an integer.
@@ -246,6 +270,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Source: [mpack-expect.h:206](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L206) · [mpack-expect.h:212](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L212)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_2d6645d0c452875a).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_expect_raw_double](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L212)
 
 - [`document\binary\mpack_expect_raw_float`](../../docs/core_catalog/bindings/document.lm2#L6429)
 
@@ -263,6 +289,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_a4c9af48cacde3dd).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_expect_raw_float](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L202)
+
 - [`document\binary\mpack_expect_u16`](../../docs/core_catalog/bindings/document.lm2#L6401)
 
   Reads a 16-bit unsigned integer.
@@ -278,6 +306,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Source: [mpack-expect.h:79](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L79) · [mpack-expect.h:87](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L87)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_09bab1f53ec43ac3).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_expect_u16](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L87)
 
 - [`document\binary\mpack_expect_u16_max`](../../docs/core_catalog/bindings/document.lm2#L4392)
 
@@ -295,6 +325,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_47fd46011a639476).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_expect_u16_max](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L300)
+
 - [`document\binary\mpack_expect_u16_range`](../../docs/core_catalog/bindings/document.lm2#L4407)
 
   Reads a 16-bit unsigned integer, ensuring that it falls within the given range.
@@ -310,6 +342,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Source: [mpack-expect.h:234](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L234) · [mpack-expect.h:242](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L242)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_4bac13dc6229960b).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_expect_u16_range](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L242)
 
 - [`document\binary\mpack_expect_u32`](../../docs/core_catalog/bindings/document.lm2#L6441)
 
@@ -327,6 +361,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_75d3b006576e23e5).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_expect_u32](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L97)
+
 - [`document\binary\mpack_expect_u32_max`](../../docs/core_catalog/bindings/document.lm2#L4472)
 
   Reads a 32-bit unsigned integer, ensuring that it is at most `max_value.`
@@ -342,6 +378,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Source: [mpack-expect.h:304](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L304) · [mpack-expect.h:312](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L312)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_84737ce81f332b69).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_expect_u32_max](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L312)
 
 - [`document\binary\mpack_expect_u32_range`](../../docs/core_catalog/bindings/document.lm2#L4556)
 
@@ -359,6 +397,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_f72275830625a29c).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_expect_u32_range](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L252)
+
 - [`document\binary\mpack_expect_u64`](../../docs/core_catalog/bindings/document.lm2#L6457)
 
   Reads a 64-bit unsigned integer.
@@ -374,6 +414,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Source: [mpack-expect.h:99](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L99) · [mpack-expect.h:107](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L107)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_a84ea7f7ebec7c62).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_expect_u64](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L107)
 
 - [`document\binary\mpack_expect_u64_max`](../../docs/core_catalog/bindings/document.lm2#L4569)
 
@@ -391,6 +433,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_b750c55b3350c29e).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_expect_u64_max](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L324)
+
 - [`document\binary\mpack_expect_u64_range`](../../docs/core_catalog/bindings/document.lm2#L4595)
 
   Reads a 64-bit unsigned integer, ensuring that it falls within the given range.
@@ -406,6 +450,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Source: [mpack-expect.h:254](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L254) · [mpack-expect.h:262](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L262)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_f7491fc550158fc5).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_expect_u64_range](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L262)
 
 - [`document\binary\mpack_expect_u8`](../../docs/core_catalog/bindings/document.lm2#L6467)
 
@@ -423,6 +469,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_d570d5884efe3c5d).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_expect_u8](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L77)
+
 - [`document\binary\mpack_expect_u8_max`](../../docs/core_catalog/bindings/document.lm2#L4608)
 
   Reads an 8-bit unsigned integer, ensuring that it is at most `max_value.`
@@ -438,6 +486,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Source: [mpack-expect.h:280](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L280) · [mpack-expect.h:288](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L288)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_6403a3d0fc9843b4).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_expect_u8_max](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L288)
 
 - [`document\binary\mpack_expect_u8_range`](../../docs/core_catalog/bindings/document.lm2#L4623)
 
@@ -455,6 +505,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_9054a6c98d5921b6).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_expect_u8_range](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L232)
+
 - [`document\binary\mpack_expect_uint`](../../docs/core_catalog/bindings/document.lm2#L6391)
 
   Reads an unsigned int.
@@ -470,6 +522,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Source: [mpack-expect.h:501](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L501) · [mpack-expect.h:509](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L509)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_fc299a26c547ba2b).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_expect_uint](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L509)
 
 - [`document\binary\mpack_expect_uint_match`](../../docs/core_catalog/bindings/document.lm2#L4580)
 
@@ -487,6 +541,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_628b53b4d678f805).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_expect_uint_match](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L556)
+
 - [`document\binary\mpack_expect_uint_max`](../../docs/core_catalog/bindings/document.lm2#L4379)
 
   Reads an unsigned integer, ensuring that it is at most `max_value.`
@@ -502,6 +558,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Source: [mpack-expect.h:328](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L328) · [mpack-expect.h:336](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L336)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_02a4967853584783).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_expect_uint_max](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L336)
 
 - [`document\binary\mpack_expect_uint_range`](../../docs/core_catalog/bindings/document.lm2#L4638)
 
@@ -519,6 +577,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_9304db0c9d430523).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_expect_uint_range](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L272)
+
 - [`document\binary\mpack_load_double`](../../docs/core_catalog/bindings/document.lm2#L2600)
 
   **Call shape [`mpack_load_double`](../../docs/core_catalog/bindings/document.lm2#L2600):**
@@ -532,6 +592,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Source: [mpack-common.h:961](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L961)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_ac084f2e86f8c33d).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_load_double](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L961)
 
 - [`document\binary\mpack_load_float`](../../docs/core_catalog/bindings/document.lm2#L2609)
 
@@ -547,6 +609,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_d6ad5b8b18ae7ae7).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_load_float](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L948)
+
 - [`document\binary\mpack_load_u16`](../../docs/core_catalog/bindings/document.lm2#L2654)
 
   **Call shape [`mpack_load_u16`](../../docs/core_catalog/bindings/document.lm2#L2654):**
@@ -560,6 +624,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Source: [mpack-common.h:851](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L851)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_ee5b3617036a9f8a).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_load_u16](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L851)
 
 - [`document\binary\mpack_load_u32`](../../docs/core_catalog/bindings/document.lm2#L2663)
 
@@ -575,6 +641,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_fabc9d138d370636).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_load_u32](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L862)
+
 - [`document\binary\mpack_load_u64`](../../docs/core_catalog/bindings/document.lm2#L2672)
 
   **Call shape [`mpack_load_u64`](../../docs/core_catalog/bindings/document.lm2#L2672):**
@@ -588,6 +656,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Source: [mpack-common.h:875](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L875)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_ea2de03725d4048e).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_load_u64](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L875)
 
 - [`document\binary\mpack_load_u8`](../../docs/core_catalog/bindings/document.lm2#L2683)
 
@@ -605,6 +675,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_64e6d84257f9a2fe).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_load_u8](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L847)
+
 - [`document\binary\mpack_print`](../../docs/core_catalog/bindings/document.lm2#L2779)
 
   Deprecated.
@@ -620,6 +692,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Source: [mpack-reader.h:874](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L874) · [mpack-reader.h:879](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L879)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_5adc8578eaba33c6).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
 
 - [`document\binary\mpack_print_data_to_buffer`](../../docs/core_catalog/bindings/document.lm2#L2860)
 
@@ -637,6 +711,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_0dfc6ec159c6765e).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
+
 - [`document\binary\mpack_print_data_to_callback`](../../docs/core_catalog/bindings/document.lm2#L2829)
 
   Converts a node to pseudo-JSON for debugging purposes, calling the given callback as many times as is necessary to output the character data.
@@ -652,6 +728,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Source: [mpack-reader.h:842](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L842) · [mpack-reader.h:851](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L851)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_e4ff647658d9177c).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
 
 - [`document\binary\mpack_print_data_to_file`](../../docs/core_catalog/bindings/document.lm2#L2843)
 
@@ -669,6 +747,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_ec8e994b6b825516).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
+
 - [`document\binary\mpack_print_data_to_stdout`](../../docs/core_catalog/bindings/document.lm2#L2786)
 
   Converts a blob of MessagePack to pseudo-JSON for debugging purposes and pretty-prints it to stdout.
@@ -684,6 +764,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Source: [mpack-reader.h:859](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L859) · [mpack-reader.h:863](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L863)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_1f760cb728faa6ab).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
 
 - [`document\binary\mpack_print_stdfile_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3294)
 
@@ -701,6 +783,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_de464fa28dbcde42).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
+
 - [`document\binary\pb_decode_bool`](../../docs/core_catalog/bindings/document.lm2#L7872)
 
   Decode a bool value in varint format.
@@ -716,6 +800,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Source: [pb_decode.c:1448](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.c#L1448) · [pb_decode.h:182](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L182)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_d09f8c7bad46bb3c).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_decode_bool](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L183)
 
 - [`document\binary\pb_decode_double_as_float`](../../docs/core_catalog/bindings/document.lm2#L7846)
 
@@ -733,6 +819,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_ec49aebf299e2229).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_decode_double_as_float](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L205)
+
 - [`document\binary\pb_decode_svarint`](../../docs/core_catalog/bindings/document.lm2#L7859)
 
   Decode an integer in the zig-zagged svarint format. This works for sint32 and sint64.
@@ -748,6 +836,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Source: [pb_decode.h:185](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L185) · [pb_decode.h:188](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L188)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_d9aadb871499d889).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_decode_svarint](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L188)
 
 - [`document\binary\pb_decode_varint`](../../docs/core_catalog/bindings/document.lm2#L7946)
 
@@ -765,6 +855,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_d4b0434a59cbbe38).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_decode_varint](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L173)
+
 - [`document\binary\pb_decode_varint32`](../../docs/core_catalog/bindings/document.lm2#L7933)
 
   Decode an integer in the varint format. This works for enum, int32, and uint32 field types.
@@ -780,6 +872,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Source: [pb_decode.h:178](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L178) · [pb_decode.h:180](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L180)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_332269acbc6c4581).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_decode_varint32](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L180)
 
 ### Strings, bytes and special values
 
@@ -806,6 +900,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_728bef234dd6cd2e).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_expect_key_cstr](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1471)
+
 - [`document\binary\mpack_expect_nil`](../../docs/core_catalog/bindings/document.lm2#L6519)
 
   Reads a nil, raising `mpack_error_type` if the value is not nil.
@@ -821,6 +917,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Source: [mpack-expect.c:320](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.c#L320) · [mpack-expect.h:575](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L575)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_8e8b572be8ba15ca).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_expect_nil](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L578)
 
 - [`document\binary\mpack_expect_str`](../../docs/core_catalog/bindings/document.lm2#L6435)
 
@@ -838,6 +936,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_53a88264dfa354b5).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_expect_str](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L936)
+
 - [`document\binary\mpack_expect_str_buf`](../../docs/core_catalog/bindings/document.lm2#L3946)
 
   Reads a string of at most the given size, writing it into the given buffer and returning its size in bytes.
@@ -853,6 +953,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Source: [mpack-expect.h:938](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L938) · [mpack-expect.h:947](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L947)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_af21388162d283a7).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_expect_str_buf](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L947)
 
 - [`document\binary\mpack_expect_str_length`](../../docs/core_catalog/bindings/document.lm2#L4441)
 
@@ -870,6 +972,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_b74af754eae42b81).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_expect_str_length](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L997)
+
 - [`document\binary\mpack_expect_str_match`](../../docs/core_catalog/bindings/document.lm2#L3599)
 
   Reads a string, ensuring it exactly matches the given string.
@@ -885,6 +989,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Source: [mpack-expect.h:1002](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1002) · [mpack-expect.h:1008](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1008)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_bae4a17def543ac5).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_expect_str_match](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1008)
 
 - [`document\binary\mpack_expect_str_max`](../../docs/core_catalog/bindings/document.lm2#L4492)
 
@@ -902,6 +1008,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_566153917c9bf9ac).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_expect_str_max](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L977)
+
 - [`document\binary\mpack_expect_tag`](../../docs/core_catalog/bindings/document.lm2#L3875)
 
   Reads a MessagePack object header (an MPack tag), expecting it to exactly match the given tag.
@@ -917,6 +1025,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Source: [mpack-expect.h:1330](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1330) · [mpack-expect.h:1347](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1347)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_5fa7a2d8d2b5f434).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_expect_tag](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1347)
 
 - [`document\binary\mpack_expect_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L3990)
 
@@ -934,6 +1044,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_fe8a49510e768682).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_expect_utf8_cstr](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1030)
+
 - [`document\binary\mpack_expect_utf8_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L4305)
 
   Reads a string with the given total maximum size (including space for a null-terminator), allocates storage for it, ensures it is valid UTF-8 with no null-bytes, and adds a null-terminator at the end. You assume ownership of the returned pointer if reading succeeds.
@@ -949,6 +1061,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Source: [mpack-expect.h:1047](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1047) · [mpack-expect.h:1069](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1069)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_56d5a1ef07d611bb).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_expect_utf8_cstr_alloc](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1069)
 
 - [`document\binary\mpack_peek_tag`](../../docs/core_catalog/bindings/document.lm2#L6345)
 
@@ -966,6 +1080,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_863d677abecce32f).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
+
 - [`document\binary\mpack_read_bytes`](../../docs/core_catalog/bindings/document.lm2#L4016)
 
   Reads bytes from a string, binary blob or extension object, copying them into the given buffer.
@@ -981,6 +1097,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Source: [mpack-reader.h:499](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L499) · [mpack-reader.h:517](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L517)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_675fd5820161b808).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
 
 - [`document\binary\mpack_read_bytes_alloc`](../../docs/core_catalog/bindings/document.lm2#L4270)
 
@@ -998,6 +1116,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_a1ec6f051041eb91).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
+
 - [`document\binary\mpack_read_bytes_alloc_impl`](../../docs/core_catalog/bindings/document.lm2#L4333)
 
   This can optionally add a null-terminator, but it does not check whether the data contains null bytes. This must be done separately in a cstring read function (possibly as part of a UTF-8 check.)
@@ -1013,6 +1133,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Source: [mpack-reader.h:606](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L606) · [mpack-reader.h:609](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L609)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_a4699eac5684a223).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
 
 - [`document\binary\mpack_read_bytes_inplace`](../../docs/core_catalog/bindings/document.lm2#L4206)
 
@@ -1030,6 +1152,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_b39737ed81988f2d).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
+
 - [`document\binary\mpack_read_cstr`](../../docs/core_catalog/bindings/document.lm2#L4050)
 
   Reads bytes from a string, ensures that the string contains no NUL bytes, copies the bytes into the given buffer and adds a null-terminator.
@@ -1045,6 +1169,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Source: [mpack-reader.h:544](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L544) · [mpack-reader.h:570](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L570)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_9615a53f959fe922).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
 
 - [`document\binary\mpack_read_native_straddle`](../../docs/core_catalog/bindings/document.lm2#L4033)
 
@@ -1062,6 +1188,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_41edf4a40ada7cae).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
+
 - [`document\binary\mpack_read_tag`](../../docs/core_catalog/bindings/document.lm2#L6351)
 
   Reads a MessagePack object header (an MPack tag.)
@@ -1077,6 +1205,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Source: [mpack-reader.h:443](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L443) · [mpack-reader.h:465](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L465)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_927f3a2034dcf784).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
 
 - [`document\binary\mpack_read_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L4060)
 
@@ -1094,6 +1224,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_7bb9e3119a3a22ba).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
+
 - [`document\binary\mpack_reader_context`](../../docs/core_catalog/bindings/document.lm2#L6381)
 
   Returns the custom context for reader callbacks.
@@ -1109,6 +1241,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Source: [mpack-reader.h:298](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L298) · [mpack-reader.h:305](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L305)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_d54be581eb873cb0).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
 
 - [`document\binary\mpack_reader_destroy`](../../docs/core_catalog/bindings/document.lm2#L6319)
 
@@ -1126,6 +1260,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_f0a8fe877c8a9bdb).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
+
 - [`document\binary\mpack_reader_ensure_straddle`](../../docs/core_catalog/bindings/document.lm2#L4250)
 
   **Call shape [`mpack_reader_ensure_straddle`](../../docs/core_catalog/bindings/document.lm2#L4250):**
@@ -1139,6 +1275,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Source: [mpack-reader.h:898](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L898)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_455c9ae42eac5e70).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
 
 - [`document\binary\mpack_reader_set_context`](../../docs/core_catalog/bindings/document.lm2#L3915)
 
@@ -1156,6 +1294,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_8e4db64feb283ff9).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
+
 - [`document\binary\mpack_reader_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L4225)
 
   **Call shape [`mpack_reader_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L4225):**
@@ -1170,6 +1310,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_4de283f9ad930ecc).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
+
 - [`document\binary\mpack_reader_track_str_bytes_all`](../../docs/core_catalog/bindings/document.lm2#L4231)
 
   **Call shape [`mpack_reader_track_str_bytes_all`](../../docs/core_catalog/bindings/document.lm2#L4231):**
@@ -1183,6 +1325,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Source: [mpack-reader.h:949](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L949)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_c31a2eef012734fe).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
 
 - [`document\binary\mpack_should_read_bytes_inplace`](../../docs/core_catalog/bindings/document.lm2#L4257)
 
@@ -1200,6 +1344,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_c61408ee6c15329f).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
+
 - [`document\binary\mpack_skip_bytes`](../../docs/core_catalog/bindings/document.lm2#L4282)
 
   Skips bytes from the underlying stream. This is used only to skip the contents of a string, binary blob or extension object.
@@ -1215,6 +1361,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Source: [mpack-reader.h:493](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L493) · [mpack-reader.h:497](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L497)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_8a3379c356e9cefb).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
 
 - [`document\binary\pb_decode_tag`](../../docs/core_catalog/bindings/document.lm2#L7920)
 
@@ -1232,6 +1380,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_bc02e1b443fd3ecf).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_decode_tag](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L165)
+
 - [`document\binary\pb_istream_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L7669)
 
   Create an input stream for reading from a memory buffer.
@@ -1248,6 +1398,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_749724f6a09cbfc0).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_istream_from_buffer](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L151)
+
 - [`document\binary\pb_make_string_substream`](../../docs/core_catalog/bindings/document.lm2#L8221)
 
   Make a limited-length substream for reading a PB_WT_STRING field.
@@ -1263,6 +1415,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Source: [pb_decode.c:362](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.c#L362) · [pb_decode.h:208](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L208)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_310818ad93097060).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_make_string_substream](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L209)
 
 ### State, buffers and completion
 
@@ -1289,6 +1443,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_e1b2d28b4599b0a6).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_expect_timestamp](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L612)
+
 - [`document\binary\mpack_expect_timestamp_truncate`](../../docs/core_catalog/bindings/document.lm2#L6298)
 
   Reads a timestamp in seconds, truncating the nanoseconds (if any).
@@ -1304,6 +1460,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Source: [mpack-expect.h:614](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L614) · [mpack-expect.h:619](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L619)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_3fc710510143c7a5).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_expect_timestamp_truncate](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L619)
 
 - [`document\binary\mpack_expect_true`](../../docs/core_catalog/bindings/document.lm2#L6525)
 
@@ -1321,6 +1479,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_79f2e7587c7af157).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_expect_true](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L590)
+
 - [`document\binary\mpack_expect_utf8`](../../docs/core_catalog/bindings/document.lm2#L3954)
 
   Reads a string into the given buffer, ensuring it is a valid UTF-8 string and returning its size in bytes.
@@ -1337,6 +1497,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_d6ca39c32a2b0212).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_expect_utf8](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L964)
+
 - [`document\binary\mpack_load_i16`](../../docs/core_catalog/bindings/document.lm2#L2618)
 
   **Call shape [`mpack_load_i16`](../../docs/core_catalog/bindings/document.lm2#L2618):**
@@ -1350,6 +1512,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Source: [mpack-common.h:939](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L939)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_ea1d35da5185199d).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_load_i16](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L939)
 
 - [`document\binary\mpack_load_i32`](../../docs/core_catalog/bindings/document.lm2#L2627)
 
@@ -1365,6 +1529,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_81dc0dbe66d1c079).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_load_i32](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L940)
+
 - [`document\binary\mpack_load_i64`](../../docs/core_catalog/bindings/document.lm2#L2636)
 
   **Call shape [`mpack_load_i64`](../../docs/core_catalog/bindings/document.lm2#L2636):**
@@ -1379,6 +1545,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_807438a07dbf2212).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_load_i64](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L941)
+
 - [`document\binary\mpack_load_i8`](../../docs/core_catalog/bindings/document.lm2#L2645)
 
   **Call shape [`mpack_load_i8`](../../docs/core_catalog/bindings/document.lm2#L2645):**
@@ -1392,6 +1560,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Source: [mpack-common.h:938](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L938)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_596d455ce88dd80c).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_load_i8](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L938)
 
 - [`document\binary\mpack_read_native`](../../docs/core_catalog/bindings/document.lm2#L4025)
 
@@ -1409,6 +1579,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_f6cc7b7f97944949).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
+
 - [`document\binary\mpack_read_timestamp`](../../docs/core_catalog/bindings/document.lm2#L4317)
 
   Reads a timestamp contained in an ext object of the given size, closing the ext type.
@@ -1424,6 +1596,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Source: [mpack-reader.h:713](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L713) · [mpack-reader.h:729](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L729)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_fdf53eb3fd9766f4).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
 
 - [`document\binary\mpack_read_utf8`](../../docs/core_catalog/bindings/document.lm2#L4003)
 
@@ -1441,6 +1615,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_cf8a083eca503f7d).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
+
 - [`document\binary\mpack_read_utf8_inplace`](../../docs/core_catalog/bindings/document.lm2#L4214)
 
   Reads bytes from a string in-place in the buffer and ensures they are valid UTF-8. This can be used to avoid copying the data.
@@ -1456,6 +1632,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Source: [mpack-reader.h:658](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L658) · [mpack-reader.h:692](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L692)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_ee785aa1eca1d1da).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
 
 - [`document\binary\mpack_reader_ensure`](../../docs/core_catalog/bindings/document.lm2#L4244)
 
@@ -1473,6 +1651,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_02d8d75f5a0de138).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
+
 - [`document\binary\mpack_reader_error`](../../docs/core_catalog/bindings/document.lm2#L6325)
 
   Queries the error state of the MPack reader.
@@ -1488,6 +1668,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Source: [mpack-reader.h:385](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L385) · [mpack-reader.h:391](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L391)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_f54528396792673e).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
 
 - [`document\binary\mpack_reader_flag_error`](../../docs/core_catalog/bindings/document.lm2#L3807)
 
@@ -1505,6 +1687,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_a251d440ae43e8b5).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
+
 - [`document\binary\mpack_reader_flag_if_error`](../../docs/core_catalog/bindings/document.lm2#L3796)
 
   Places the reader in the given error state if the given error is not mpack_ok, returning the resulting error state of the reader.
@@ -1520,6 +1704,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Source: [mpack-reader.h:407](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L407) · [mpack-reader.h:417](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L417)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_c5c353a24a8ce9ee).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
 
 - [`document\binary\mpack_reader_init`](../../docs/core_catalog/bindings/document.lm2#L4076)
 
@@ -1537,6 +1723,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_2e6b4f7e3f7d3a65).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
+
 - [`document\binary\mpack_reader_init_data`](../../docs/core_catalog/bindings/document.lm2#L3586)
 
   Initializes an MPack reader to parse a pre-loaded contiguous chunk of data. The reader does not assume ownership of the data.
@@ -1552,6 +1740,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Source: [mpack-reader.h:194](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L194) · [mpack-reader.h:202](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L202)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_e21b7ebab4e06978).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
 
 - [`document\binary\mpack_reader_init_error`](../../docs/core_catalog/bindings/document.lm2#L3815)
 
@@ -1569,6 +1759,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_1d1b2b0177d3cd17).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
+
 - [`document\binary\mpack_reader_init_file`](../../docs/core_catalog/bindings/document.lm2#L3506)
 
   Deprecated.
@@ -1584,6 +1776,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Source: [mpack-reader.h:212](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L212) · [mpack-reader.h:217](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L217)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_ddea6cdbba07c56b).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
 
 - [`document\binary\mpack_reader_init_filename`](../../docs/core_catalog/bindings/document.lm2#L3513)
 
@@ -1601,6 +1795,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_a09420e7a56f0e54).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
+
 - [`document\binary\mpack_reader_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L3931)
 
   Initializes an MPack reader that reads from a libc FILE. This can be used to read from stdin, or from a file opened separately.
@@ -1616,6 +1812,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Source: [mpack-reader.h:221](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L221) · [mpack-reader.h:235](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L235)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_eb42b1da50ca6f79).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
 
 - [`document\binary\mpack_reader_remaining`](../../docs/core_catalog/bindings/document.lm2#L3571)
 
@@ -1635,6 +1833,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_2ecef6c77da38e70).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
+
 - [`document\binary\mpack_reader_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L3827)
 
   Sets the error function to call when an error is flagged on the reader.
@@ -1650,6 +1850,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Source: [mpack-reader.h:346](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L346) · [mpack-reader.h:359](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L359)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_87144ef21b8a653b).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
 
 - [`document\binary\mpack_reader_set_fill`](../../docs/core_catalog/bindings/document.lm2#L3839)
 
@@ -1667,6 +1869,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_03394e2272c173ed).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
+
 - [`document\binary\mpack_reader_set_skip`](../../docs/core_catalog/bindings/document.lm2#L3851)
 
   Sets the skip function to discard bytes from the source stream.
@@ -1682,6 +1886,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Source: [mpack-reader.h:328](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L328) · [mpack-reader.h:344](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L344)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_c2ba0969be333332).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
 
 - [`document\binary\mpack_reader_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L3863)
 
@@ -1699,6 +1905,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_4809df38bfd0bd91).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
+
 - [`document\binary\mpack_reader_track_element`](../../docs/core_catalog/bindings/document.lm2#L6330)
 
   **Call shape [`mpack_reader_track_element`](../../docs/core_catalog/bindings/document.lm2#L6330):**
@@ -1713,6 +1921,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_ba9f4684e5afe6a4).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
+
 - [`document\binary\mpack_reader_track_peek_element`](../../docs/core_catalog/bindings/document.lm2#L6335)
 
   **Call shape [`mpack_reader_track_peek_element`](../../docs/core_catalog/bindings/document.lm2#L6335):**
@@ -1726,6 +1936,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Source: [mpack-reader.h:940](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L940)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_61a9de2112d48bf1).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
 
 - [`document\binary\pb_decode`](../../docs/core_catalog/bindings/document.lm2#L7816)
 
@@ -1743,6 +1955,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_eacca447bf380600).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_decode](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L97)
+
 - [`document\binary\pb_decode_ex`](../../docs/core_catalog/bindings/document.lm2#L7833)
 
   Extended version of pb_decode, with several options to control the decoding process:
@@ -1758,6 +1972,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Source: [pb_decode.h:99](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L99) · [pb_decode.h:125](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L125)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_fa118257211c9d67).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_decode_ex](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L125)
 
 - [`document\binary\pb_decode_fixed32`](../../docs/core_catalog/bindings/document.lm2#L7792)
 
@@ -1775,6 +1991,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_442a0972c3731f98).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_decode_fixed32](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L195)
+
 - [`document\binary\pb_decode_fixed64`](../../docs/core_catalog/bindings/document.lm2#L7799)
 
   Decode a fixed64, sfixed64 or double value. You need to pass a pointer to a 8-byte wide C variable.
@@ -1790,6 +2008,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Source: [pb_decode.h:198](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L198) · [pb_decode.h:200](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L200)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_840a79ecd2f52735).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_decode_fixed64](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L200)
 
 - [`document\binary\pb_read`](../../docs/core_catalog/bindings/document.lm2#L7888)
 
@@ -1807,6 +2027,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_82670cb00e26698b).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_read](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L156)
+
 - [`document\binary\pb_release`](../../docs/core_catalog/bindings/document.lm2#L7683)
 
   Release any allocated pointer fields. If you use dynamic allocation, you should call this for any successfully decoded message when you are done with it. If pb_decode() returns with an error, the message is already released.
@@ -1823,6 +2045,8 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_e214601120be9049).
 
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_release](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L137)
+
 - [`document\binary\pb_skip_field`](../../docs/core_catalog/bindings/document.lm2#L7779)
 
   Skip the field payload data, given the wire type.
@@ -1838,5 +2062,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Source: [pb_decode.h:167](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L167) · [pb_decode.h:168](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L168)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_ce05218773a74065).
+
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_skip_field](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L168)
 
 [All operator groups](../operators.en.md) · [Binary data formats](document-binary.en.md)

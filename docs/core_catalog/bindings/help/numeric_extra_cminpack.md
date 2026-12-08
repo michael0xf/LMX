@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_7774c65c31c0e1dd"></a>
 ## `chkder`
 
@@ -13,15 +15,15 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `int` | — |
-| `n` | `int` | — |
-| `x` | `const_double_ptr` | — |
-| `fvec` | `@double` | — |
-| `fjac` | `@double` | — |
-| `ldfjac` | `int` | — |
+| `m` | `int` | Number of residual functions. † |
+| `n` | `int` | Number of optimization variables. † |
+| `x` | `const_double_ptr` | Current or candidate vector of variables for the nonlinear problem. † |
+| `fvec` | `@double` | Vector of function or residual values at the current point. † |
+| `fjac` | `@double` | Jacobian matrix of the function or residual vector. † |
+| `ldfjac` | `int` | Leading dimension of the Jacobian matrix storage. † |
 | `xp` | `@double` | — |
 | `fvecp` | `@double` | — |
-| `mode` | `int` | — |
+| `mode` | `int` | Selects the preparation or checking phase of derivative verification. † |
 | `err` | `@double` | — |
 
 ```c
@@ -40,7 +42,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cminpack.h:311](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L311)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [Repository: cminpack: chkder](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L311)
 
 
 <a id="method-capi_124d7695c502971c"></a>
@@ -53,9 +55,9 @@ The retained source has no individual prose comment for this declaration. The si
 | `n` | `int` | — |
 | `r` | `@double` | — |
 | `ldr` | `int` | — |
-| `ipvt` | `const_int_ptr` | — |
+| `ipvt` | `const_int_ptr` | Column-pivot permutation used by the matrix factorization. † |
 | `tol` | `double` | — |
-| `wa` | `@double` | — |
+| `wa` | `@double` | Work array used by the numerical routine. † |
 
 ```c
 void covar ( int n , double * r , int ldr , const int * ipvt , double tol , double * wa )
@@ -73,7 +75,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cminpack.h:343](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L343)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [Repository: cminpack: covar](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L343)
 
 
 <a id="method-capi_87fc9bbdeb00a280"></a>
@@ -88,9 +90,9 @@ The retained source has no individual prose comment for this declaration. The si
 | `fsumsq` | `double` | — |
 | `r` | `@double` | — |
 | `ldr` | `int` | — |
-| `ipvt` | `const_int_ptr` | — |
+| `ipvt` | `const_int_ptr` | Column-pivot permutation used by the matrix factorization. † |
 | `tol` | `double` | — |
-| `wa` | `@double` | — |
+| `wa` | `@double` | Work array used by the numerical routine. † |
 
 **LMX result type:** `int`.
 
@@ -110,7 +112,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cminpack.h:354](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L354)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [Repository: cminpack: covar1](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L354)
 
 
 <a id="method-capi_cdfb1223f9c4875b"></a>
@@ -123,12 +125,12 @@ The retained source has no individual prose comment for this declaration. The si
 | `n` | `int` | — |
 | `r` | `const_double_ptr` | — |
 | `lr` | `int` | — |
-| `diag` | `const_double_ptr` | — |
+| `diag` | `const_double_ptr` | Scaling factors for the optimization variables. † |
 | `qtb` | `const_double_ptr` | — |
 | `delta` | `double` | — |
 | `x` | `@double` | — |
-| `wa1` | `@double` | — |
-| `wa2` | `@double` | — |
+| `wa1` | `@double` | Work array used by the numerical routine. † |
+| `wa2` | `@double` | Work array used by the numerical routine. † |
 
 ```c
 void dogleg ( int n , const double * r , int lr , const double * diag , const double * qtb , double delta , double * x , double * wa1 , double * wa2 )
@@ -146,7 +148,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cminpack.h:359](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L359)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [Repository: cminpack: dogleg](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L359)
 
 
 <a id="method-capi_aa549ecdc1e6355d"></a>
@@ -178,6 +180,8 @@ Source: [cminpack.h:316](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [Repository: cminpack: dpmpar](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L316)
+
 
 <a id="method-capi_a3b86c2a6774e584"></a>
 ## `enorm`
@@ -186,7 +190,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | — |
+| `n` | `int` | Number of components in the vector whose norm is computed. † |
 | `x` | `const_double_ptr` | — |
 
 **LMX result type:** `double`.
@@ -207,7 +211,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cminpack.h:319](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L319)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [Repository: cminpack: enorm](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L319)
 
 
 <a id="method-capi_0938c6c6897a4a61"></a>
@@ -217,18 +221,18 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fcn_nn` | `cminpack_func_nn` | — |
-| `p` | `@` | — |
-| `n` | `int` | — |
-| `x` | `@double` | — |
-| `fvec` | `const_double_ptr` | — |
-| `fjac` | `@double` | — |
-| `ldfjac` | `int` | — |
+| `fcn_nn` | `cminpack_func_nn` | Callback evaluating the nonlinear functions and, where applicable, their Jacobian. † |
+| `p` | `@` | Application context passed to the function/Jacobian callback. † |
+| `n` | `int` | Number of optimization variables. † |
+| `x` | `@double` | Current or candidate vector of variables for the nonlinear problem. † |
+| `fvec` | `const_double_ptr` | Vector of function or residual values at the current point. † |
+| `fjac` | `@double` | Jacobian matrix of the function or residual vector. † |
+| `ldfjac` | `int` | Leading dimension of the Jacobian matrix storage. † |
 | `ml` | `int` | — |
 | `mu` | `int` | — |
-| `epsfcn` | `double` | — |
-| `wa1` | `@double` | — |
-| `wa2` | `@double` | — |
+| `epsfcn` | `double` | Relative function-error estimate used to choose a finite-difference step. † |
+| `wa1` | `@double` | Work array used by the numerical routine. † |
+| `wa2` | `@double` | Work array used by the numerical routine. † |
 
 **LMX result type:** `int`.
 
@@ -248,7 +252,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cminpack.h:334](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L334)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [Repository: cminpack: fdjac1](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L334)
 
 
 <a id="method-capi_6597ddabd45c6292"></a>
@@ -258,16 +262,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fcn_mn` | `cminpack_func_mn` | — |
-| `p` | `@` | — |
-| `m` | `int` | — |
-| `n` | `int` | — |
-| `x` | `@double` | — |
-| `fvec` | `const_double_ptr` | — |
-| `fjac` | `@double` | — |
-| `ldfjac` | `int` | — |
-| `epsfcn` | `double` | — |
-| `wa` | `@double` | — |
+| `fcn_mn` | `cminpack_func_mn` | Callback evaluating the nonlinear functions and, where applicable, their Jacobian. † |
+| `p` | `@` | Application context passed to the function/Jacobian callback. † |
+| `m` | `int` | Number of residual functions. † |
+| `n` | `int` | Number of optimization variables. † |
+| `x` | `@double` | Current or candidate vector of variables for the nonlinear problem. † |
+| `fvec` | `const_double_ptr` | Vector of function or residual values at the current point. † |
+| `fjac` | `@double` | Jacobian matrix of the function or residual vector. † |
+| `ldfjac` | `int` | Leading dimension of the Jacobian matrix storage. † |
+| `epsfcn` | `double` | Relative function-error estimate used to choose a finite-difference step. † |
+| `wa` | `@double` | Work array used by the numerical routine. † |
 
 **LMX result type:** `int`.
 
@@ -287,7 +291,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cminpack.h:325](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L325)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [Repository: cminpack: fdjac2](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L325)
 
 
 <a id="method-capi_ac25b6f8d8f3096c"></a>
@@ -297,30 +301,30 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fcn_nn` | `cminpack_func_nn` | — |
-| `p` | `@` | — |
-| `n` | `int` | — |
-| `x` | `@double` | — |
-| `fvec` | `@double` | — |
-| `xtol` | `double` | — |
-| `maxfev` | `int` | — |
+| `fcn_nn` | `cminpack_func_nn` | Callback evaluating the nonlinear functions and, where applicable, their Jacobian. † |
+| `p` | `@` | Application context passed to the function/Jacobian callback. † |
+| `n` | `int` | Number of optimization variables. † |
+| `x` | `@double` | Current or candidate vector of variables for the nonlinear problem. † |
+| `fvec` | `@double` | Vector of function or residual values at the current point. † |
+| `xtol` | `double` | Tolerance for relative change in the solution estimate. † |
+| `maxfev` | `int` | Maximum permitted number of function evaluations. † |
 | `ml` | `int` | — |
 | `mu` | `int` | — |
-| `epsfcn` | `double` | — |
-| `diag` | `@double` | — |
-| `mode` | `int` | — |
-| `factor` | `double` | — |
-| `nprint` | `int` | — |
-| `nfev` | `@int` | — |
-| `fjac` | `@double` | — |
-| `ldfjac` | `int` | — |
+| `epsfcn` | `double` | Relative function-error estimate used to choose a finite-difference step. † |
+| `diag` | `@double` | Scaling factors for the optimization variables. † |
+| `mode` | `int` | Selector for internal or caller-supplied variable scaling. † |
+| `factor` | `double` | Factor controlling the initial optimization step bound. † |
+| `nprint` | `int` | Iteration interval for callbacks that report intermediate iterates. † |
+| `nfev` | `@int` | Number of function evaluations performed. † |
+| `fjac` | `@double` | Jacobian matrix of the function or residual vector. † |
+| `ldfjac` | `int` | Leading dimension of the Jacobian matrix storage. † |
 | `r` | `@double` | — |
 | `lr` | `int` | — |
-| `qtf` | `@double` | — |
-| `wa1` | `@double` | — |
-| `wa2` | `@double` | — |
-| `wa3` | `@double` | — |
-| `wa4` | `@double` | — |
+| `qtf` | `@double` | Transformed residual vector obtained by applying the orthogonal factor. † |
+| `wa1` | `@double` | Work array used by the numerical routine. † |
+| `wa2` | `@double` | Work array used by the numerical routine. † |
+| `wa3` | `@double` | Work array used by the numerical routine. † |
+| `wa4` | `@double` | Work array used by the numerical routine. † |
 
 **LMX result type:** `int`.
 
@@ -340,7 +344,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cminpack.h:223](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L223)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [Repository: cminpack: hybrd](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L223)
 
 
 <a id="method-capi_2ba09feffb6cabc4"></a>
@@ -350,13 +354,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fcn_nn` | `cminpack_func_nn` | — |
-| `p` | `@` | — |
-| `n` | `int` | — |
-| `x` | `@double` | — |
-| `fvec` | `@double` | — |
+| `fcn_nn` | `cminpack_func_nn` | Callback evaluating the nonlinear functions and, where applicable, their Jacobian. † |
+| `p` | `@` | Application context passed to the function/Jacobian callback. † |
+| `n` | `int` | Number of optimization variables. † |
+| `x` | `@double` | Current or candidate vector of variables for the nonlinear problem. † |
+| `fvec` | `@double` | Vector of function or residual values at the current point. † |
 | `tol` | `double` | — |
-| `wa` | `@double` | — |
+| `wa` | `@double` | Work array used by the numerical routine. † |
 | `lwa` | `int` | — |
 
 **LMX result type:** `int`.
@@ -377,7 +381,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cminpack.h:215](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L215)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [Repository: cminpack: hybrd1](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L215)
 
 
 <a id="method-capi_8171e2837f370054"></a>
@@ -387,28 +391,28 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fcnder_nn` | `cminpack_funcder_nn` | — |
-| `p` | `@` | — |
-| `n` | `int` | — |
-| `x` | `@double` | — |
-| `fvec` | `@double` | — |
-| `fjac` | `@double` | — |
-| `ldfjac` | `int` | — |
-| `xtol` | `double` | — |
-| `maxfev` | `int` | — |
-| `diag` | `@double` | — |
-| `mode` | `int` | — |
-| `factor` | `double` | — |
-| `nprint` | `int` | — |
-| `nfev` | `@int` | — |
-| `njev` | `@int` | — |
+| `fcnder_nn` | `cminpack_funcder_nn` | Callback evaluating the nonlinear functions and, where applicable, their Jacobian. † |
+| `p` | `@` | Application context passed to the function/Jacobian callback. † |
+| `n` | `int` | Number of optimization variables. † |
+| `x` | `@double` | Current or candidate vector of variables for the nonlinear problem. † |
+| `fvec` | `@double` | Vector of function or residual values at the current point. † |
+| `fjac` | `@double` | Jacobian matrix of the function or residual vector. † |
+| `ldfjac` | `int` | Leading dimension of the Jacobian matrix storage. † |
+| `xtol` | `double` | Tolerance for relative change in the solution estimate. † |
+| `maxfev` | `int` | Maximum permitted number of function evaluations. † |
+| `diag` | `@double` | Scaling factors for the optimization variables. † |
+| `mode` | `int` | Selector for internal or caller-supplied variable scaling. † |
+| `factor` | `double` | Factor controlling the initial optimization step bound. † |
+| `nprint` | `int` | Iteration interval for callbacks that report intermediate iterates. † |
+| `nfev` | `@int` | Number of function evaluations performed. † |
+| `njev` | `@int` | Number of Jacobian evaluations performed. † |
 | `r` | `@double` | — |
 | `lr` | `int` | — |
-| `qtf` | `@double` | — |
-| `wa1` | `@double` | — |
-| `wa2` | `@double` | — |
-| `wa3` | `@double` | — |
-| `wa4` | `@double` | — |
+| `qtf` | `@double` | Transformed residual vector obtained by applying the orthogonal factor. † |
+| `wa1` | `@double` | Work array used by the numerical routine. † |
+| `wa2` | `@double` | Work array used by the numerical routine. † |
+| `wa3` | `@double` | Work array used by the numerical routine. † |
+| `wa4` | `@double` | Work array used by the numerical routine. † |
 
 **LMX result type:** `int`.
 
@@ -428,7 +432,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cminpack.h:241](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L241)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [Repository: cminpack: hybrj](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L241)
 
 
 <a id="method-capi_7369ca7ac0515fd8"></a>
@@ -438,15 +442,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fcnder_nn` | `cminpack_funcder_nn` | — |
-| `p` | `@` | — |
-| `n` | `int` | — |
-| `x` | `@double` | — |
-| `fvec` | `@double` | — |
-| `fjac` | `@double` | — |
-| `ldfjac` | `int` | — |
+| `fcnder_nn` | `cminpack_funcder_nn` | Callback evaluating the nonlinear functions and, where applicable, their Jacobian. † |
+| `p` | `@` | Application context passed to the function/Jacobian callback. † |
+| `n` | `int` | Number of optimization variables. † |
+| `x` | `@double` | Current or candidate vector of variables for the nonlinear problem. † |
+| `fvec` | `@double` | Vector of function or residual values at the current point. † |
+| `fjac` | `@double` | Jacobian matrix of the function or residual vector. † |
+| `ldfjac` | `int` | Leading dimension of the Jacobian matrix storage. † |
 | `tol` | `double` | — |
-| `wa` | `@double` | — |
+| `wa` | `@double` | Work array used by the numerical routine. † |
 | `lwa` | `int` | — |
 
 **LMX result type:** `int`.
@@ -467,7 +471,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cminpack.h:233](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L233)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [Repository: cminpack: hybrj1](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L233)
 
 
 <a id="method-capi_145d7be088dce97c"></a>
@@ -477,30 +481,30 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fcnder_mn` | `cminpack_funcder_mn` | — |
-| `p` | `@` | — |
-| `m` | `int` | — |
-| `n` | `int` | — |
-| `x` | `@double` | — |
-| `fvec` | `@double` | — |
-| `fjac` | `@double` | — |
-| `ldfjac` | `int` | — |
-| `ftol` | `double` | — |
-| `xtol` | `double` | — |
-| `gtol` | `double` | — |
-| `maxfev` | `int` | — |
-| `diag` | `@double` | — |
-| `mode` | `int` | — |
-| `factor` | `double` | — |
-| `nprint` | `int` | — |
-| `nfev` | `@int` | — |
-| `njev` | `@int` | — |
-| `ipvt` | `@int` | — |
-| `qtf` | `@double` | — |
-| `wa1` | `@double` | — |
-| `wa2` | `@double` | — |
-| `wa3` | `@double` | — |
-| `wa4` | `@double` | — |
+| `fcnder_mn` | `cminpack_funcder_mn` | Callback evaluating the nonlinear functions and, where applicable, their Jacobian. † |
+| `p` | `@` | Application context passed to the function/Jacobian callback. † |
+| `m` | `int` | Number of residual functions. † |
+| `n` | `int` | Number of optimization variables. † |
+| `x` | `@double` | Current or candidate vector of variables for the nonlinear problem. † |
+| `fvec` | `@double` | Vector of function or residual values at the current point. † |
+| `fjac` | `@double` | Jacobian matrix of the function or residual vector. † |
+| `ldfjac` | `int` | Leading dimension of the Jacobian matrix storage. † |
+| `ftol` | `double` | Tolerance for relative reduction in the residual sum of squares. † |
+| `xtol` | `double` | Tolerance for relative change in the solution estimate. † |
+| `gtol` | `double` | Tolerance for orthogonality between residuals and Jacobian columns. † |
+| `maxfev` | `int` | Maximum permitted number of function evaluations. † |
+| `diag` | `@double` | Scaling factors for the optimization variables. † |
+| `mode` | `int` | Selector for internal or caller-supplied variable scaling. † |
+| `factor` | `double` | Factor controlling the initial optimization step bound. † |
+| `nprint` | `int` | Iteration interval for callbacks that report intermediate iterates. † |
+| `nfev` | `@int` | Number of function evaluations performed. † |
+| `njev` | `@int` | Number of Jacobian evaluations performed. † |
+| `ipvt` | `@int` | Column-pivot permutation used by the matrix factorization. † |
+| `qtf` | `@double` | Transformed residual vector obtained by applying the orthogonal factor. † |
+| `wa1` | `@double` | Work array used by the numerical routine. † |
+| `wa2` | `@double` | Work array used by the numerical routine. † |
+| `wa3` | `@double` | Work array used by the numerical routine. † |
+| `wa4` | `@double` | Work array used by the numerical routine. † |
 
 **LMX result type:** `int`.
 
@@ -520,7 +524,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cminpack.h:282](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L282)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [Repository: cminpack: lmder](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L282)
 
 
 <a id="method-capi_426e4f1dc54bb345"></a>
@@ -530,17 +534,17 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fcnder_mn` | `cminpack_funcder_mn` | — |
-| `p` | `@` | — |
-| `m` | `int` | — |
-| `n` | `int` | — |
-| `x` | `@double` | — |
-| `fvec` | `@double` | — |
-| `fjac` | `@double` | — |
-| `ldfjac` | `int` | — |
+| `fcnder_mn` | `cminpack_funcder_mn` | Callback evaluating the nonlinear functions and, where applicable, their Jacobian. † |
+| `p` | `@` | Application context passed to the function/Jacobian callback. † |
+| `m` | `int` | Number of residual functions. † |
+| `n` | `int` | Number of optimization variables. † |
+| `x` | `@double` | Current or candidate vector of variables for the nonlinear problem. † |
+| `fvec` | `@double` | Vector of function or residual values at the current point. † |
+| `fjac` | `@double` | Jacobian matrix of the function or residual vector. † |
+| `ldfjac` | `int` | Leading dimension of the Jacobian matrix storage. † |
 | `tol` | `double` | — |
-| `ipvt` | `@int` | — |
-| `wa` | `@double` | — |
+| `ipvt` | `@int` | Column-pivot permutation used by the matrix factorization. † |
+| `wa` | `@double` | Work array used by the numerical routine. † |
 | `lwa` | `int` | — |
 
 **LMX result type:** `int`.
@@ -561,7 +565,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cminpack.h:273](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L273)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [Repository: cminpack: lmder1](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L273)
 
 
 <a id="method-capi_ebba22cf594ca118"></a>
@@ -571,30 +575,30 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fcn_mn` | `cminpack_func_mn` | — |
-| `p` | `@` | — |
-| `m` | `int` | — |
-| `n` | `int` | — |
-| `x` | `@double` | — |
-| `fvec` | `@double` | — |
-| `ftol` | `double` | — |
-| `xtol` | `double` | — |
-| `gtol` | `double` | — |
-| `maxfev` | `int` | — |
-| `epsfcn` | `double` | — |
-| `diag` | `@double` | — |
-| `mode` | `int` | — |
-| `factor` | `double` | — |
-| `nprint` | `int` | — |
-| `nfev` | `@int` | — |
-| `fjac` | `@double` | — |
-| `ldfjac` | `int` | — |
-| `ipvt` | `@int` | — |
-| `qtf` | `@double` | — |
-| `wa1` | `@double` | — |
-| `wa2` | `@double` | — |
-| `wa3` | `@double` | — |
-| `wa4` | `@double` | — |
+| `fcn_mn` | `cminpack_func_mn` | Callback evaluating the nonlinear functions and, where applicable, their Jacobian. † |
+| `p` | `@` | Application context passed to the function/Jacobian callback. † |
+| `m` | `int` | Number of residual functions. † |
+| `n` | `int` | Number of optimization variables. † |
+| `x` | `@double` | Current or candidate vector of variables for the nonlinear problem. † |
+| `fvec` | `@double` | Vector of function or residual values at the current point. † |
+| `ftol` | `double` | Tolerance for relative reduction in the residual sum of squares. † |
+| `xtol` | `double` | Tolerance for relative change in the solution estimate. † |
+| `gtol` | `double` | Tolerance for orthogonality between residuals and Jacobian columns. † |
+| `maxfev` | `int` | Maximum permitted number of function evaluations. † |
+| `epsfcn` | `double` | Relative function-error estimate used to choose a finite-difference step. † |
+| `diag` | `@double` | Scaling factors for the optimization variables. † |
+| `mode` | `int` | Selector for internal or caller-supplied variable scaling. † |
+| `factor` | `double` | Factor controlling the initial optimization step bound. † |
+| `nprint` | `int` | Iteration interval for callbacks that report intermediate iterates. † |
+| `nfev` | `@int` | Number of function evaluations performed. † |
+| `fjac` | `@double` | Jacobian matrix of the function or residual vector. † |
+| `ldfjac` | `int` | Leading dimension of the Jacobian matrix storage. † |
+| `ipvt` | `@int` | Column-pivot permutation used by the matrix factorization. † |
+| `qtf` | `@double` | Transformed residual vector obtained by applying the orthogonal factor. † |
+| `wa1` | `@double` | Work array used by the numerical routine. † |
+| `wa2` | `@double` | Work array used by the numerical routine. † |
+| `wa3` | `@double` | Work array used by the numerical routine. † |
+| `wa4` | `@double` | Work array used by the numerical routine. † |
 
 **LMX result type:** `int`.
 
@@ -614,7 +618,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cminpack.h:261](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L261)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [Repository: cminpack: lmdif](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L261)
 
 
 <a id="method-capi_cedcb3f6954005a6"></a>
@@ -624,15 +628,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fcn_mn` | `cminpack_func_mn` | — |
-| `p` | `@` | — |
-| `m` | `int` | — |
-| `n` | `int` | — |
-| `x` | `@double` | — |
-| `fvec` | `@double` | — |
+| `fcn_mn` | `cminpack_func_mn` | Callback evaluating the nonlinear functions and, where applicable, their Jacobian. † |
+| `p` | `@` | Application context passed to the function/Jacobian callback. † |
+| `m` | `int` | Number of residual functions. † |
+| `n` | `int` | Number of optimization variables. † |
+| `x` | `@double` | Current or candidate vector of variables for the nonlinear problem. † |
+| `fvec` | `@double` | Vector of function or residual values at the current point. † |
 | `tol` | `double` | — |
 | `iwa` | `@int` | — |
-| `wa` | `@double` | — |
+| `wa` | `@double` | Work array used by the numerical routine. † |
 | `lwa` | `int` | — |
 
 **LMX result type:** `int`.
@@ -653,7 +657,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cminpack.h:252](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L252)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [Repository: cminpack: lmdif1](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L252)
 
 
 <a id="method-capi_18d5e629fc8b1c52"></a>
@@ -663,18 +667,18 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | — |
+| `n` | `int` | Number of columns in the matrix. † |
 | `r` | `@double` | — |
 | `ldr` | `int` | — |
-| `ipvt` | `const_int_ptr` | — |
-| `diag` | `const_double_ptr` | — |
+| `ipvt` | `const_int_ptr` | Column-pivot permutation used by the matrix factorization. † |
+| `diag` | `const_double_ptr` | Scaling factors for the optimization variables. † |
 | `qtb` | `const_double_ptr` | — |
 | `delta` | `double` | — |
 | `par` | `@double` | — |
 | `x` | `@double` | — |
 | `sdiag` | `@double` | — |
-| `wa1` | `@double` | — |
-| `wa2` | `@double` | — |
+| `wa1` | `@double` | Work array used by the numerical routine. † |
+| `wa2` | `@double` | Work array used by the numerical routine. † |
 
 ```c
 void lmpar ( int n , double * r , int ldr , const int * ipvt , const double * diag , const double * qtb , double delta , double * par , double * x , double * sdiag , double * wa1 , double * wa2 )
@@ -692,7 +696,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cminpack.h:380](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L380)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [Repository: cminpack: lmpar](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L380)
 
 
 <a id="method-capi_b23100bb9a977a8d"></a>
@@ -702,30 +706,30 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fcnderstr_mn` | `cminpack_funcderstr_mn` | — |
-| `p` | `@` | — |
-| `m` | `int` | — |
-| `n` | `int` | — |
-| `x` | `@double` | — |
-| `fvec` | `@double` | — |
-| `fjac` | `@double` | — |
-| `ldfjac` | `int` | — |
-| `ftol` | `double` | — |
-| `xtol` | `double` | — |
-| `gtol` | `double` | — |
-| `maxfev` | `int` | — |
-| `diag` | `@double` | — |
-| `mode` | `int` | — |
-| `factor` | `double` | — |
-| `nprint` | `int` | — |
-| `nfev` | `@int` | — |
-| `njev` | `@int` | — |
-| `ipvt` | `@int` | — |
-| `qtf` | `@double` | — |
-| `wa1` | `@double` | — |
-| `wa2` | `@double` | — |
-| `wa3` | `@double` | — |
-| `wa4` | `@double` | — |
+| `fcnderstr_mn` | `cminpack_funcderstr_mn` | Callback evaluating the nonlinear functions and, where applicable, their Jacobian. † |
+| `p` | `@` | Application context passed to the function/Jacobian callback. † |
+| `m` | `int` | Number of residual functions. † |
+| `n` | `int` | Number of optimization variables. † |
+| `x` | `@double` | Current or candidate vector of variables for the nonlinear problem. † |
+| `fvec` | `@double` | Vector of function or residual values at the current point. † |
+| `fjac` | `@double` | Jacobian matrix of the function or residual vector. † |
+| `ldfjac` | `int` | Leading dimension of the Jacobian matrix storage. † |
+| `ftol` | `double` | Tolerance for relative reduction in the residual sum of squares. † |
+| `xtol` | `double` | Tolerance for relative change in the solution estimate. † |
+| `gtol` | `double` | Tolerance for orthogonality between residuals and Jacobian columns. † |
+| `maxfev` | `int` | Maximum permitted number of function evaluations. † |
+| `diag` | `@double` | Scaling factors for the optimization variables. † |
+| `mode` | `int` | Selector for internal or caller-supplied variable scaling. † |
+| `factor` | `double` | Factor controlling the initial optimization step bound. † |
+| `nprint` | `int` | Iteration interval for callbacks that report intermediate iterates. † |
+| `nfev` | `@int` | Number of function evaluations performed. † |
+| `njev` | `@int` | Number of Jacobian evaluations performed. † |
+| `ipvt` | `@int` | Column-pivot permutation used by the matrix factorization. † |
+| `qtf` | `@double` | Transformed residual vector obtained by applying the orthogonal factor. † |
+| `wa1` | `@double` | Work array used by the numerical routine. † |
+| `wa2` | `@double` | Work array used by the numerical routine. † |
+| `wa3` | `@double` | Work array used by the numerical routine. † |
+| `wa4` | `@double` | Work array used by the numerical routine. † |
 
 **LMX result type:** `int`.
 
@@ -745,7 +749,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cminpack.h:302](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L302)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [Repository: cminpack: lmstr](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L302)
 
 
 <a id="method-capi_0bc0c6425b59a728"></a>
@@ -755,17 +759,17 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fcnderstr_mn` | `cminpack_funcderstr_mn` | — |
-| `p` | `@` | — |
-| `m` | `int` | — |
-| `n` | `int` | — |
-| `x` | `@double` | — |
-| `fvec` | `@double` | — |
-| `fjac` | `@double` | — |
-| `ldfjac` | `int` | — |
+| `fcnderstr_mn` | `cminpack_funcderstr_mn` | Callback evaluating the nonlinear functions and, where applicable, their Jacobian. † |
+| `p` | `@` | Application context passed to the function/Jacobian callback. † |
+| `m` | `int` | Number of residual functions. † |
+| `n` | `int` | Number of optimization variables. † |
+| `x` | `@double` | Current or candidate vector of variables for the nonlinear problem. † |
+| `fvec` | `@double` | Vector of function or residual values at the current point. † |
+| `fjac` | `@double` | Jacobian matrix of the function or residual vector. † |
+| `ldfjac` | `int` | Leading dimension of the Jacobian matrix storage. † |
 | `tol` | `double` | — |
-| `ipvt` | `@int` | — |
-| `wa` | `@double` | — |
+| `ipvt` | `@int` | Column-pivot permutation used by the matrix factorization. † |
+| `wa` | `@double` | Work array used by the numerical routine. † |
 | `lwa` | `int` | — |
 
 **LMX result type:** `int`.
@@ -786,7 +790,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cminpack.h:294](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L294)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [Repository: cminpack: lmstr1](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L294)
 
 
 <a id="method-capi_c2c36b97ffc4f9f5"></a>
@@ -796,11 +800,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `int` | — |
-| `n` | `int` | — |
+| `m` | `int` | Number of rows in the matrix. † |
+| `n` | `int` | Number of columns in the matrix. † |
 | `q` | `@double` | — |
 | `ldq` | `int` | — |
-| `wa` | `@double` | — |
+| `wa` | `@double` | Work array used by the numerical routine. † |
 
 ```c
 void qform ( int m , int n , double * q , int ldq , double * wa )
@@ -818,7 +822,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cminpack.h:371](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L371)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [Repository: cminpack: qform](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L371)
 
 
 <a id="method-capi_a50d792843e5bdbb"></a>
@@ -828,16 +832,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `int` | — |
-| `n` | `int` | — |
+| `m` | `int` | Number of rows in the matrix. † |
+| `n` | `int` | Number of columns in the matrix. † |
 | `a` | `@double` | — |
 | `lda` | `int` | — |
 | `pivot` | `int` | — |
-| `ipvt` | `@int` | — |
+| `ipvt` | `@int` | Column-pivot permutation used by the matrix factorization. † |
 | `lipvt` | `int` | — |
 | `rdiag` | `@double` | — |
 | `acnorm` | `@double` | — |
-| `wa` | `@double` | — |
+| `wa` | `@double` | Work array used by the numerical routine. † |
 
 ```c
 void qrfac ( int m , int n , double * a , int lda , int pivot , int * ipvt , int lipvt , double * rdiag , double * acnorm , double * wa )
@@ -855,7 +859,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cminpack.h:363](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L363)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [Repository: cminpack: qrfac](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L363)
 
 
 <a id="method-capi_1c4b0c1a60bf29d9"></a>
@@ -865,15 +869,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | — |
+| `n` | `int` | Number of columns in the matrix. † |
 | `r` | `@double` | — |
 | `ldr` | `int` | — |
-| `ipvt` | `const_int_ptr` | — |
-| `diag` | `const_double_ptr` | — |
+| `ipvt` | `const_int_ptr` | Column-pivot permutation used by the matrix factorization. † |
+| `diag` | `const_double_ptr` | Scaling factors for the optimization variables. † |
 | `qtb` | `const_double_ptr` | — |
 | `x` | `@double` | — |
 | `sdiag` | `@double` | — |
-| `wa` | `@double` | — |
+| `wa` | `@double` | Work array used by the numerical routine. † |
 
 ```c
 void qrsolv ( int n , double * r , int ldr , const int * ipvt , const double * diag , const double * qtb , double * x , double * sdiag , double * wa )
@@ -891,7 +895,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cminpack.h:367](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L367)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [Repository: cminpack: qrsolv](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L367)
 
 
 <a id="method-capi_51818d7d8ba22d95"></a>
@@ -901,8 +905,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `int` | — |
-| `n` | `int` | — |
+| `m` | `int` | Number of rows in the matrix. † |
+| `n` | `int` | Number of columns in the matrix. † |
 | `a` | `@double` | — |
 | `lda` | `int` | — |
 | `v` | `const_double_ptr` | — |
@@ -924,7 +928,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cminpack.h:377](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L377)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [Repository: cminpack: r1mpyq](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L377)
 
 
 <a id="method-capi_714df8fa0032c0f6"></a>
@@ -934,8 +938,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `int` | — |
-| `n` | `int` | — |
+| `m` | `int` | Number of rows in the matrix. † |
+| `n` | `int` | Number of columns in the matrix. † |
 | `s` | `@double` | — |
 | `ls` | `int` | — |
 | `u` | `const_double_ptr` | — |
@@ -959,7 +963,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cminpack.h:374](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L374)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [Repository: cminpack: r1updt](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L374)
 
 
 <a id="method-capi_0ae54311ed6ae7be"></a>
@@ -969,7 +973,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `int` | — |
+| `n` | `int` | Number of columns in the matrix. † |
 | `r` | `@double` | — |
 | `ldr` | `int` | — |
 | `w` | `const_double_ptr` | — |
@@ -994,4 +998,4 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cminpack.h:385](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L385)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [Repository: cminpack: rwupdt](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L385)

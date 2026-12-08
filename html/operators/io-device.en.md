@@ -52,6 +52,8 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_52c8bc95baeec7cc).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_hid_get_input_report](https://wiki.libsdl.org/SDL3/SDL_hid_get_input_report) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\device\hid_get_report_descriptor`](../../docs/core_catalog/bindings/io.lm2#L129)
 
   Get a report descriptor from a HID device.
@@ -70,6 +72,8 @@ Reading returns data and the length actually received; handle end of input and e
   Source: [SDL_hidapi.h:540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L540) · [SDL_hidapi.h:554](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L554)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_02e93c1250e57912).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_hid_get_report_descriptor](https://wiki.libsdl.org/SDL3/SDL_hid_get_report_descriptor) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\device\hid_read`](../../docs/core_catalog/bindings/io.lm2#L172)
 
@@ -92,6 +96,8 @@ Reading returns data and the length actually received; handle end of input and e
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f0c71d80cac7b5db).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_hid_read](https://wiki.libsdl.org/SDL3/SDL_hid_read) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\device\hid_read_timeout`](../../docs/core_catalog/bindings/io.lm2#L192)
 
   Read an Input report from a HID device with timeout.
@@ -111,6 +117,8 @@ Reading returns data and the length actually received; handle end of input and e
   Source: [SDL_hidapi.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L332) · [SDL_hidapi.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L351)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1ba930e6a7821a3a).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_hid_read_timeout](https://wiki.libsdl.org/SDL3/SDL_hid_read_timeout) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 <a id="purpose-writing"></a>
 ## Writing
@@ -141,6 +149,8 @@ Writing sends prepared data and reports how much of the operation completed.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_03559425693b43f5).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_hid_send_feature_report](https://wiki.libsdl.org/SDL3/SDL_hid_send_feature_report) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\device\hid_write`](../../docs/core_catalog/bindings/io.lm2#L81)
 
   Write an Output report to a HID device.
@@ -159,6 +169,8 @@ Writing sends prepared data and reports how much of the operation completed.
   Source: [SDL_hidapi.h:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L305) · [SDL_hidapi.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L330)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8fbd36be6838c0d6).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_hid_write](https://wiki.libsdl.org/SDL3/SDL_hid_write) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 <a id="purpose-devices"></a>
 ## Opening, devices and options
@@ -192,6 +204,8 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fb18ed571759d8b6).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_hid_ble_scan](https://wiki.libsdl.org/SDL3/SDL_hid_ble_scan) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\device\hid_close`](../../docs/core_catalog/bindings/io.lm2#L305)
 
   Close a HID device.
@@ -211,6 +225,8 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b4d54f4f91eefd37).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_hid_close](https://wiki.libsdl.org/SDL3/SDL_hid_close) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\device\hid_device_change_count`](../../docs/core_catalog/bindings/io.lm2#L265)
 
   Check to see if devices may have been added or removed.
@@ -229,6 +245,8 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   Source: [SDL_hidapi.h:194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L194) · [SDL_hidapi.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L213)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7dc3ac42d9858536).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_hid_device_change_count](https://wiki.libsdl.org/SDL3/SDL_hid_device_change_count) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\device\hid_enumerate`](../../docs/core_catalog/bindings/io.lm2#L343)
 
@@ -251,6 +269,8 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1951b67f3cebbbd8).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_hid_enumerate](https://wiki.libsdl.org/SDL3/SDL_hid_enumerate) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\device\hid_exit`](../../docs/core_catalog/bindings/io.lm2#L275)
 
   Finalize the HIDAPI library.
@@ -270,6 +290,8 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3946230861bc0584).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_hid_exit](https://wiki.libsdl.org/SDL3/SDL_hid_exit) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\device\hid_free_enumeration`](../../docs/core_catalog/bindings/io.lm2#L327)
 
   Free an enumeration linked list.
@@ -285,6 +307,8 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   Source: [SDL_hidapi.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L243) · [SDL_hidapi.h:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L253)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5bf5a74159897a17).
+
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_hid_free_enumeration](https://wiki.libsdl.org/SDL3/SDL_hid_free_enumeration) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\device\hid_get_device_info`](../../docs/core_catalog/bindings/io.lm2#L317)
 
@@ -306,6 +330,8 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c51ea612764c4e66).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_hid_get_device_info](https://wiki.libsdl.org/SDL3/SDL_hid_get_device_info) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\device\hid_get_feature_report`](../../docs/core_catalog/bindings/io.lm2#L148)
 
   Get a feature report from a HID device.
@@ -326,6 +352,8 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_efc010c3e4ba20dc).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_hid_get_feature_report](https://wiki.libsdl.org/SDL3/SDL_hid_get_feature_report) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\device\hid_get_indexed_string`](../../docs/core_catalog/bindings/io.lm2#L113)
 
   Get a string from a HID device, based on its string index.
@@ -344,6 +372,8 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   Source: [SDL_hidapi.h:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L514) · [SDL_hidapi.h:526](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L526)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_97adcbe6ce69b39b).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_hid_get_indexed_string](https://wiki.libsdl.org/SDL3/SDL_hid_get_indexed_string) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\device\hid_get_manufacturer_string`](../../docs/core_catalog/bindings/io.lm2#L208)
 
@@ -364,6 +394,8 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9b67b2a31ff5a56a).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_hid_get_manufacturer_string](https://wiki.libsdl.org/SDL3/SDL_hid_get_manufacturer_string) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\device\hid_get_product_string`](../../docs/core_catalog/bindings/io.lm2#L217)
 
   Get The Product String from a HID device.
@@ -382,6 +414,8 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   Source: [SDL_hidapi.h:488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L488) · [SDL_hidapi.h:499](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L499)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_57f8d82559a34ec9).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_hid_get_product_string](https://wiki.libsdl.org/SDL3/SDL_hid_get_product_string) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\device\hid_get_properties`](../../docs/core_catalog/bindings/io.lm2#L294)
 
@@ -402,6 +436,8 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_290fb28b0b8e66cf).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_hid_get_properties](https://wiki.libsdl.org/SDL3/SDL_hid_get_properties) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\device\hid_get_serial_number_string`](../../docs/core_catalog/bindings/io.lm2#L226)
 
   Get The Serial Number String from a HID device.
@@ -420,6 +456,8 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   Source: [SDL_hidapi.h:501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L501) · [SDL_hidapi.h:512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L512)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2a2aded1b6ed32a8).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_hid_get_serial_number_string](https://wiki.libsdl.org/SDL3/SDL_hid_get_serial_number_string) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\device\hid_init`](../../docs/core_catalog/bindings/io.lm2#L282)
 
@@ -440,6 +478,8 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_58d415123058211b).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_hid_init](https://wiki.libsdl.org/SDL3/SDL_hid_init) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\device\hid_open`](../../docs/core_catalog/bindings/io.lm2#L243)
 
   Open a HID device using a Vendor ID (VID), Product ID (PID) and optionally a serial number.
@@ -458,6 +498,8 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   Source: [SDL_hidapi.h:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L255) · [SDL_hidapi.h:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L271)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_66a104d18d2902a3).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_hid_open](https://wiki.libsdl.org/SDL3/SDL_hid_open) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\device\hid_open_path`](../../docs/core_catalog/bindings/io.lm2#L56)
 
@@ -478,6 +520,8 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_08eac81d3fb4233d).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_hid_open_path](https://wiki.libsdl.org/SDL3/SDL_hid_open_path) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\device\hid_set_nonblocking`](../../docs/core_catalog/bindings/io.lm2#L95)
 
   Set the device handle to be non-blocking.
@@ -496,5 +540,7 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   Source: [SDL_hidapi.h:374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L374) · [SDL_hidapi.h:391](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L391)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_eed71aaba108679e).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_hid_set_nonblocking](https://wiki.libsdl.org/SDL3/SDL_hid_set_nonblocking) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
 [All operator groups](../operators.en.md)

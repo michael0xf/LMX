@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_44616543c9845426"></a>
 ## `genann_act_linear`
 
@@ -13,7 +15,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `@const_genann` | — |
+| `ann` | `@const_genann` | Feed-forward neural network containing its layer sizes, weights and activation state. † |
 | `a` | `double` | — |
 
 **LMX result type:** `double`.
@@ -34,7 +36,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [genann.h:101](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L101)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: genann: genann_act_linear](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L101)
 
 
 <a id="method-capi_2d8e8e01ac4b3902"></a>
@@ -44,7 +46,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `@const_genann` | — |
+| `ann` | `@const_genann` | Feed-forward neural network containing its layer sizes, weights and activation state. † |
 | `a` | `double` | — |
 
 **LMX result type:** `double`.
@@ -65,7 +67,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [genann.h:103](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L103)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [Repository: genann: genann_act_relu](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L103)
 
 
 <a id="method-capi_4d937a0997541b3b"></a>
@@ -75,7 +77,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `@const_genann` | — |
+| `ann` | `@const_genann` | Feed-forward neural network containing its layer sizes, weights and activation state. † |
 | `a` | `double` | — |
 
 **LMX result type:** `double`.
@@ -96,7 +98,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [genann.h:98](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L98)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: genann: genann_act_sigmoid](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L98)
 
 
 <a id="method-capi_bb1da0ca84abfe93"></a>
@@ -106,7 +108,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `@const_genann` | — |
+| `ann` | `@const_genann` | Feed-forward neural network containing its layer sizes, weights and activation state. † |
 | `a` | `double` | — |
 
 **LMX result type:** `double`.
@@ -127,7 +129,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [genann.h:99](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L99)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: genann: genann_act_sigmoid_cached](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L99)
 
 
 <a id="method-capi_6160f40b0554ee01"></a>
@@ -137,7 +139,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `@const_genann` | — |
+| `ann` | `@const_genann` | Feed-forward neural network containing its layer sizes, weights and activation state. † |
 | `a` | `double` | — |
 
 **LMX result type:** `double`.
@@ -158,7 +160,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [genann.h:102](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L102)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: genann: genann_act_tanh](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L102)
 
 
 <a id="method-capi_e22b8ec1b9ecb5b1"></a>
@@ -168,7 +170,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `@const_genann` | — |
+| `ann` | `@const_genann` | Feed-forward neural network containing its layer sizes, weights and activation state. † |
 | `a` | `double` | — |
 
 **LMX result type:** `double`.
@@ -189,7 +191,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [genann.h:100](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L100)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: genann: genann_act_threshold](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L100)
 
 
 <a id="method-capi_2abeb2ab6b304ac7"></a>
@@ -199,7 +201,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `@genann_const` | — |
+| `ann` | `@genann_const` | Feed-forward neural network containing its layer sizes, weights and activation state. † |
 
 **LMX result type:** `@genann`.
 
@@ -221,6 +223,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [genann.h:82](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L82) · [genann.h:83](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L83)
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: genann: genann_copy](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L83)
+
 
 <a id="method-capi_beec36282fb8680b"></a>
 ## `genann_free`
@@ -229,7 +233,7 @@ Source: [genann.h:82](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `@genann` | — |
+| `ann` | `@genann` | Feed-forward neural network containing its layer sizes, weights and activation state. † |
 
 ```c
 void genann_free ( genann * ann )
@@ -248,6 +252,8 @@ ml\genann\genann_free(input_ann)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [genann.h:85](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L85) · [genann.h:86](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L86)
+
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: genann: genann_free](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L86)
 
 
 <a id="method-capi_43af6dcbdac5233e"></a>
@@ -282,6 +288,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [genann.h:73](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L73) · [genann.h:74](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L74)
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: genann: genann_init](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L74)
+
 
 <a id="method-capi_8a2901250e3e59f5"></a>
 ## `genann_init_sigmoid_lookup`
@@ -290,7 +298,7 @@ Source: [genann.h:73](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `@const_genann` | — |
+| `ann` | `@const_genann` | Feed-forward neural network containing its layer sizes, weights and activation state. † |
 
 ```c
 void genann_init_sigmoid_lookup ( const genann * ann )
@@ -308,7 +316,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [genann.h:97](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L97)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: genann: genann_init_sigmoid_lookup](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L97)
 
 
 <a id="method-capi_2b9e20c496f495a8"></a>
@@ -318,7 +326,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `@genann` | — |
+| `ann` | `@genann` | Feed-forward neural network containing its layer sizes, weights and activation state. † |
 
 ```c
 void genann_randomize ( genann * ann )
@@ -338,6 +346,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [genann.h:79](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L79) · [genann.h:80](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L80)
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: genann: genann_randomize](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L80)
+
 
 <a id="method-capi_1065de2c0e707572"></a>
 ## `genann_read`
@@ -346,7 +356,7 @@ Source: [genann.h:79](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `in` | `@FILE` | — |
+| `in` | `@FILE` | C file stream used by the operation. † |
 
 **LMX result type:** `@genann`.
 
@@ -368,6 +378,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [genann.h:76](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L76) · [genann.h:77](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L77)
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: genann: genann_read](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L77)
+
 
 <a id="method-capi_572c79736224574c"></a>
 ## `genann_run`
@@ -376,7 +388,7 @@ Source: [genann.h:76](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `@genann_const` | — |
+| `ann` | `@genann_const` | Feed-forward neural network containing its layer sizes, weights and activation state. † |
 | `inputs` | `const_double_ptr` | — |
 
 **LMX result type:** `const_double_ptr`.
@@ -399,6 +411,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [genann.h:88](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L88) · [genann.h:89](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L89)
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: genann: genann_run](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L89)
+
 
 <a id="method-capi_eccad1895adfca02"></a>
 ## `genann_train`
@@ -407,7 +421,7 @@ Source: [genann.h:88](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `@genann_const` | — |
+| `ann` | `@genann_const` | Feed-forward neural network containing its layer sizes, weights and activation state. † |
 | `inputs` | `const_double_ptr` | — |
 | `desired_outputs` | `const_double_ptr` | — |
 | `learning_rate` | `double` | — |
@@ -430,6 +444,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [genann.h:91](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L91) · [genann.h:92](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L92)
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Backpropagation](https://en.wikipedia.org/wiki/Backpropagation) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: genann: genann_train](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L92)
+
 
 <a id="method-capi_00abdf2bd40c96b0"></a>
 ## `genann_write`
@@ -438,8 +454,8 @@ Source: [genann.h:91](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `@genann_const` | — |
-| `out` | `@FILE` | — |
+| `ann` | `@genann_const` | Feed-forward neural network containing its layer sizes, weights and activation state. † |
+| `out` | `@FILE` | C file stream used by the operation. † |
 
 ```c
 void genann_write ( genann const * ann , FILE * out )
@@ -458,3 +474,5 @@ ml\genann\genann_write(input_ann input_out)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [genann.h:94](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L94) · [genann.h:95](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L95)
+
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: genann: genann_write](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L95)

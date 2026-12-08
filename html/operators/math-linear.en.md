@@ -124,6 +124,8 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_16b5adbc4650f446).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+
 - [`math\linear\glms_luminance`](../../docs/core_catalog/bindings/math.lm2#L28169)
 
   averages the color channels into one value
@@ -139,6 +141,8 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
   Source: [color.h:16](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/color.h#L16) · [color.h:23](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/color.h#L23)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a1674b50997c9926).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
 <a id="purpose-utilities"></a>
 ## Numeric conversions and comparisons
@@ -166,6 +170,8 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4369e74c7573a9c1).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+
 - [`math\linear\arch_print_name`](../../docs/core_catalog/bindings/math.lm2#L9004)
 
   prints current SIMD path in general
@@ -181,6 +187,8 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
   Source: [io.h:105](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/io.h#L105) · [io.h:112](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/io.h#L112)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7ea3957ebcddba47).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
 - [`math\linear\clamp`](../../docs/core_catalog/bindings/math.lm2#L10172)
 
@@ -198,6 +206,8 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6b9c75118d6b4929).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+
 - [`math\linear\clamp_zo`](../../docs/core_catalog/bindings/math.lm2#L10152)
 
   clamp a number to zero and one
@@ -213,6 +223,8 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
   Source: [util.h:195](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L195) · [util.h:202](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L202)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_eb5cb30a5258e6fa).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
 - [`math\linear\deg`](../../docs/core_catalog/bindings/math.lm2#L9712)
 
@@ -230,6 +242,8 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_aa2c1a7627ff263c).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+
 - [`math\linear\eq`](../../docs/core_catalog/bindings/math.lm2#L9236)
 
   check if two float equal with using EPSILON
@@ -245,6 +259,8 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
   Source: [util.h:315](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L315) · [util.h:323](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L323)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ea397df27d00e438).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
 - [`math\linear\imax`](../../docs/core_catalog/bindings/math.lm2#L10296)
 
@@ -264,6 +280,8 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3041c9f6ae823a45).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+
 - [`math\linear\imin`](../../docs/core_catalog/bindings/math.lm2#L10304)
 
   find minimum of given two values
@@ -282,6 +300,8 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c08bf4a226025e09).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+
 - [`math\linear\make_deg`](../../docs/core_catalog/bindings/math.lm2#L25053)
 
   convert existing radians to degree. this will override radians value
@@ -297,6 +317,8 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
   Source: [util.h:100](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L100) · [util.h:107](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L107)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1e365e07fc78c2c1).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
 - [`math\linear\make_rad`](../../docs/core_catalog/bindings/math.lm2#L25044)
 
@@ -314,6 +336,8 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d35a809b957ef7b7).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+
 - [`math\linear\max`](../../docs/core_catalog/bindings/math.lm2#L9217)
 
   find maximum of given two values
@@ -329,6 +353,8 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
   Source: [util.h:136](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L136) · [util.h:144](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L144)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4655a1a723e649f8).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
 - [`math\linear\min`](../../docs/core_catalog/bindings/math.lm2#L9224)
 
@@ -346,6 +372,8 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ba1f1e5c7bb04976).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+
 - [`math\linear\percent`](../../docs/core_catalog/bindings/math.lm2#L9499)
 
   percentage of current value between start and end value
@@ -361,6 +389,8 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
   Source: [util.h:327](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L327) · [util.h:338](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L338)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_db998023a8d4af9b).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
 - [`math\linear\percentc`](../../docs/core_catalog/bindings/math.lm2#L9507)
 
@@ -378,6 +408,8 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b3c8f7775dde7b04).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+
 - [`math\linear\pow2`](../../docs/core_catalog/bindings/math.lm2#L10219)
 
   multiplies given parameter with itself = x * x or powf(x, 2)
@@ -393,6 +425,8 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
   Source: [util.h:111](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L111) · [util.h:118](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L118)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_79a6696ba8eccf8f).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Exponentiation](https://en.wikipedia.org/wiki/Exponentiation) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
 - [`math\linear\rad`](../../docs/core_catalog/bindings/math.lm2#L9401)
 
@@ -410,6 +444,8 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c92b1e964bf1b08f).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+
 - [`math\linear\sign`](../../docs/core_catalog/bindings/math.lm2#L10314)
 
   get sign of 32 bit integer as +1, -1, 0
@@ -426,6 +462,8 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e6a42943e1541c55).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+
 - [`math\linear\signf`](../../docs/core_catalog/bindings/math.lm2#L10158)
 
   get sign of 32 bit float as +1, -1, 0
@@ -441,6 +479,8 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
   Source: [util.h:54](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L54) · [util.h:63](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L63)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f804af333bd69550).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
 - [`math\linear\step`](../../docs/core_catalog/bindings/math.lm2#L9428)
 
@@ -460,6 +500,8 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6e36f5d7584ee4b2).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+
 - [`math\linear\swapf`](../../docs/core_catalog/bindings/math.lm2#L10250)
 
   swap two float values
@@ -475,6 +517,8 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
   Source: [util.h:360](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L360) · [util.h:368](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L368)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_271834d97495eeef).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
 - [`math\linear\print_fix16_t`](../../docs/core_catalog/bindings/math.lm2#L33450)
 
@@ -492,6 +536,8 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_53fa2f5972d1b2e0).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Repository: libfixmatrix](https://github.com/PetteriAimonen/libfixmatrix)
+
 - [`math\linear\print_mf16`](../../docs/core_catalog/bindings/math.lm2#L33461)
 
   **Call shape [`print_mf16`](../../docs/core_catalog/bindings/math.lm2#L33461):**
@@ -505,6 +551,8 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
   Source: [fixstring.h:16](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixstring.h#L16)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_a489ae06ca7ad3c9).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Repository: libfixmatrix](https://github.com/PetteriAimonen/libfixmatrix)
 
 - [`math\linear\print_qf16`](../../docs/core_catalog/bindings/math.lm2#L33472)
 
@@ -520,6 +568,8 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_2025b4c3e6e2cbd4).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Repository: libfixmatrix](https://github.com/PetteriAimonen/libfixmatrix)
+
 - [`math\linear\print_v2d`](../../docs/core_catalog/bindings/math.lm2#L33483)
 
   **Call shape [`print_v2d`](../../docs/core_catalog/bindings/math.lm2#L33483):**
@@ -534,6 +584,8 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_c621a06c648f2082).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Repository: libfixmatrix](https://github.com/PetteriAimonen/libfixmatrix)
+
 - [`math\linear\print_v3d`](../../docs/core_catalog/bindings/math.lm2#L33494)
 
   **Call shape [`print_v3d`](../../docs/core_catalog/bindings/math.lm2#L33494):**
@@ -547,5 +599,7 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
   Source: [fixstring.h:18](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixstring.h#L18)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_e8fd47bd9eae80d1).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Repository: libfixmatrix](https://github.com/PetteriAimonen/libfixmatrix)
 
 [All operator groups](../operators.en.md)

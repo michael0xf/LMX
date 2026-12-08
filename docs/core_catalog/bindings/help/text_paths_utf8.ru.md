@@ -6,6 +6,8 @@
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
+† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+
 <a id="method-capi_e6711380456bad58"></a>
 ## `utf8casecmp`
 
@@ -13,8 +15,8 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src1` | `@const_utf8_int8_t` | — |
-| `src2` | `@const_utf8_int8_t` | — |
+| `src1` | `@const_utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
+| `src2` | `@const_utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
 
 **Тип результата LMX:** `utf8_nonnull_utf8_pure_int`.
 
@@ -36,6 +38,8 @@ text\utf8\utf8casecmp(input_src1 input_src2)
 
 Источник: [utf8.h:133](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L133) · [utf8.h:136](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L136)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Репозиторий: utf8: utf8casecmp](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L136)
+
 
 <a id="method-capi_232a6c001a15f2c5"></a>
 ## `utf8casestr`
@@ -44,8 +48,8 @@ text\utf8\utf8casecmp(input_src1 input_src2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `haystack` | `@const_utf8_int8_t` | — |
-| `needle` | `@const_utf8_int8_t` | — |
+| `haystack` | `@const_utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
+| `needle` | `@const_utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
 
 **Тип результата LMX:** `@utf8_nonnull_utf8_pure_utf8_int8_t`.
 
@@ -66,6 +70,8 @@ text\utf8\utf8casestr(input_haystack input_needle)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [utf8.h:238](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L238) · [utf8.h:241](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L241)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Репозиторий: utf8: utf8casestr](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L241)
 
 
 <a id="method-capi_2906612735113e7f"></a>
@@ -98,6 +104,8 @@ text\utf8\utf8cat(input_dst input_src)
 
 Источник: [utf8.h:138](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L138) · [utf8.h:140](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L140)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Репозиторий: utf8: utf8cat](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L140)
+
 
 <a id="method-capi_4a78281581f3d204"></a>
 ## `utf8catcodepoint`
@@ -106,7 +114,7 @@ text\utf8\utf8cat(input_dst input_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `@utf8_int8_t` | — |
+| `str` | `@utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
 | `chr` | `utf8_int32_t` | — |
 | `n` | `size_t` | — |
 
@@ -130,6 +138,8 @@ text\utf8\utf8catcodepoint(input_str input_chr input_n)
 
 Источник: [utf8.h:270](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L270) · [utf8.h:275](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L275)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Репозиторий: utf8: utf8catcodepoint](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L275)
+
 
 <a id="method-capi_886733e3c7c58baf"></a>
 ## `utf8chr`
@@ -138,7 +148,7 @@ text\utf8\utf8catcodepoint(input_str input_chr input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `@const_utf8_int8_t` | — |
+| `src` | `@const_utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
 | `chr` | `utf8_int32_t` | — |
 
 **Тип результата LMX:** `@utf8_nonnull_utf8_pure_utf8_int8_t`.
@@ -161,6 +171,8 @@ text\utf8\utf8chr(input_src input_chr)
 
 Источник: [utf8.h:142](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L142) · [utf8.h:144](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L144)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Репозиторий: utf8: utf8chr](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L144)
+
 
 <a id="method-capi_35d7f1dc07c470be"></a>
 ## `utf8cmp`
@@ -169,8 +181,8 @@ text\utf8\utf8chr(input_src input_chr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src1` | `@const_utf8_int8_t` | — |
-| `src2` | `@const_utf8_int8_t` | — |
+| `src1` | `@const_utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
+| `src2` | `@const_utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
 
 **Тип результата LMX:** `utf8_nonnull_utf8_pure_int`.
 
@@ -191,6 +203,8 @@ text\utf8\utf8cmp(input_src1 input_src2)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [utf8.h:146](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L146) · [utf8.h:148](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L148)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Репозиторий: utf8: utf8cmp](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L148)
 
 
 <a id="method-capi_39a4a737ac469144"></a>
@@ -223,6 +237,8 @@ text\utf8\utf8codepoint(input_str input_out_codepoint)
 
 Источник: [utf8.h:257](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L257) · [utf8.h:260](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L260)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Репозиторий: utf8: utf8codepoint](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L260)
+
 
 <a id="method-capi_ccb68f0c180bb2ef"></a>
 ## `utf8codepointcalcsize`
@@ -231,7 +247,7 @@ text\utf8\utf8codepoint(input_str input_out_codepoint)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `@const_utf8_int8_t` | — |
+| `str` | `@const_utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
 
 **Тип результата LMX:** `utf8_nonnull_size_t`.
 
@@ -252,6 +268,8 @@ text\utf8\utf8codepointcalcsize(input_str)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [utf8.h:263](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L263) · [utf8.h:265](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L265)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Репозиторий: utf8: utf8codepointcalcsize](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L265)
 
 
 <a id="method-capi_53f1a42c1a9d876a"></a>
@@ -283,6 +301,8 @@ text\utf8\utf8codepointsize(input_chr)
 
 Источник: [utf8.h:267](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L267) · [utf8.h:268](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L268)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Репозиторий: utf8: utf8codepointsize](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L268)
+
 
 <a id="method-capi_54e0658770c43c1e"></a>
 ## `utf8coll`
@@ -291,8 +311,8 @@ text\utf8\utf8codepointsize(input_chr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src1` | `@const_utf8_int8_t` | — |
-| `src2` | `@const_utf8_int8_t` | — |
+| `src1` | `@const_utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
+| `src2` | `@const_utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
 
 **Тип результата LMX:** `utf8_constexpr14_impl_int`.
 
@@ -306,7 +326,7 @@ utf8_constexpr14_impl int utf8coll ( const utf8_int8_t * src1 , const utf8_int8_
 
 Источник: [utf8.h:429](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L429)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Репозиторий: utf8: utf8coll](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L429)
 
 
 <a id="method-capi_fac68830b9d34f04"></a>
@@ -316,8 +336,8 @@ utf8_constexpr14_impl int utf8coll ( const utf8_int8_t * src1 , const utf8_int8_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dst` | `utf8_int8_t_ptr_utf8_restrict` | — |
-| `src` | `const_utf8_int8_t_ptr_utf8_restrict` | — |
+| `dst` | `utf8_int8_t_ptr_utf8_restrict` | Целевое хранилище результата операции. † |
+| `src` | `const_utf8_int8_t_ptr_utf8_restrict` | Исходные данные операции. † |
 
 **Тип результата LMX:** `@utf8_nonnull_utf8_weak_utf8_int8_t`.
 
@@ -339,6 +359,8 @@ text\utf8\utf8cpy(input_dst input_src)
 
 Источник: [utf8.h:151](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L151) · [utf8.h:153](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L153)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Репозиторий: utf8: utf8cpy](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L153)
+
 
 <a id="method-capi_635fb3bca4c57100"></a>
 ## `utf8cspn`
@@ -347,8 +369,8 @@ text\utf8\utf8cpy(input_dst input_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `@const_utf8_int8_t` | — |
-| `reject` | `@const_utf8_int8_t` | — |
+| `src` | `@const_utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
+| `reject` | `@const_utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
 
 **Тип результата LMX:** `utf8_nonnull_utf8_pure_size_t`.
 
@@ -370,6 +392,8 @@ text\utf8\utf8cspn(input_src input_reject)
 
 Источник: [utf8.h:155](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L155) · [utf8.h:158](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L158)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Репозиторий: utf8: utf8cspn](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L158)
+
 
 <a id="method-capi_02dc4a6cd8914159"></a>
 ## `utf8dup`
@@ -378,7 +402,7 @@ text\utf8\utf8cspn(input_src input_reject)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `@const_utf8_int8_t` | — |
+| `src` | `@const_utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
 
 **Тип результата LMX:** `@utf8_weak_utf8_int8_t`.
 
@@ -400,6 +424,8 @@ text\utf8\utf8dup(input_src)
 
 Источник: [utf8.h:160](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L160) · [utf8.h:162](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L162)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Репозиторий: utf8: utf8dup](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L162)
+
 
 <a id="method-capi_bf9266591a899e9c"></a>
 ## `utf8dup_ex`
@@ -408,9 +434,9 @@ text\utf8\utf8dup(input_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `@const_utf8_int8_t` | — |
+| `src` | `@const_utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
 | `alloc_func_ptr` | `utf8dup_ex_alloc_func_ptr_callback` | — |
-| `user_data` | `@utf8_int8_t` | — |
+| `user_data` | `@utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
 
 **Тип результата LMX:** `@utf8_weak_utf8_int8_t`.
 
@@ -432,6 +458,8 @@ text\utf8\utf8dup_ex(input_src input_alloc_func_ptr input_user_data)
 
 Источник: [utf8.h:301](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L301) · [utf8.h:304](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L304)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Репозиторий: utf8: utf8dup_ex](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L304)
+
 
 <a id="method-capi_dc43988428ce0c5f"></a>
 ## `utf8fry`
@@ -440,7 +468,7 @@ text\utf8\utf8dup_ex(input_src input_alloc_func_ptr input_user_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `@const_utf8_int8_t` | — |
+| `str` | `@const_utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
 
 **Тип результата LMX:** `@utf8_constexpr14_impl_utf8_int8_t`.
 
@@ -454,7 +482,7 @@ utf8_constexpr14_impl utf8_int8_t * utf8fry ( const utf8_int8_t * str )
 
 Источник: [utf8.h:540](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L540)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Репозиторий: utf8: utf8fry](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L540)
 
 
 <a id="method-capi_6cdf68dd97272057"></a>
@@ -486,6 +514,8 @@ text\utf8\utf8islower(input_chr)
 
 Источник: [utf8.h:277](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L277) · [utf8.h:278](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L278)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Репозиторий: utf8: utf8islower](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L278)
+
 
 <a id="method-capi_b5e22c2dc6c171c2"></a>
 ## `utf8isupper`
@@ -516,6 +546,8 @@ text\utf8\utf8isupper(input_chr)
 
 Источник: [utf8.h:280](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L280) · [utf8.h:281](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L281)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Репозиторий: utf8: utf8isupper](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L281)
+
 
 <a id="method-capi_4fda53d8fdb7c33c"></a>
 ## `utf8len`
@@ -524,7 +556,7 @@ text\utf8\utf8isupper(input_chr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `@const_utf8_int8_t` | — |
+| `str` | `@const_utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
 
 **Тип результата LMX:** `utf8_nonnull_utf8_pure_size_t`.
 
@@ -545,6 +577,8 @@ text\utf8\utf8len(input_str)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [utf8.h:164](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L164) · [utf8.h:166](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L166)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Репозиторий: utf8: utf8len](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L166)
 
 
 <a id="method-capi_0e0831e3724ca341"></a>
@@ -576,6 +610,8 @@ text\utf8\utf8lwr(input_str)
 
 Источник: [utf8.h:283](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L283) · [utf8.h:284](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L284)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Репозиторий: utf8: utf8lwr](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L284)
+
 
 <a id="method-capi_e81d3fcc84c908a8"></a>
 ## `utf8lwrcodepoint`
@@ -606,6 +642,8 @@ text\utf8\utf8lwrcodepoint(input_cp)
 
 Источник: [utf8.h:289](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L289) · [utf8.h:290](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L290)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Репозиторий: utf8: utf8lwrcodepoint](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L290)
+
 
 <a id="method-capi_972e0758a5a5fff8"></a>
 ## `utf8makevalid`
@@ -614,7 +652,7 @@ text\utf8\utf8lwrcodepoint(input_cp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `@utf8_int8_t` | — |
+| `str` | `@utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
 | `replacement` | `const_utf8_int32_t` | — |
 
 **Тип результата LMX:** `utf8_nonnull_utf8_weak_int`.
@@ -637,6 +675,8 @@ text\utf8\utf8makevalid(input_str input_replacement)
 
 Источник: [utf8.h:252](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L252) · [utf8.h:254](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L254)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Репозиторий: utf8: utf8makevalid](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L254)
+
 
 <a id="method-capi_d41ec3b26ed672ad"></a>
 ## `utf8ncasecmp`
@@ -645,8 +685,8 @@ text\utf8\utf8makevalid(input_str input_replacement)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src1` | `@const_utf8_int8_t` | — |
-| `src2` | `@const_utf8_int8_t` | — |
+| `src1` | `@const_utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
+| `src2` | `@const_utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
 | `n` | `size_t` | — |
 
 **Тип результата LMX:** `utf8_nonnull_utf8_pure_int`.
@@ -668,6 +708,8 @@ text\utf8\utf8ncasecmp(input_src1 input_src2 input_n)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [utf8.h:172](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L172) · [utf8.h:176](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L176)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Репозиторий: utf8: utf8ncasecmp](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L176)
 
 
 <a id="method-capi_9ffd9125ac9cdca7"></a>
@@ -701,6 +743,8 @@ text\utf8\utf8ncat(input_dst input_src input_n)
 
 Источник: [utf8.h:178](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L178) · [utf8.h:182](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L182)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Репозиторий: utf8: utf8ncat](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L182)
+
 
 <a id="method-capi_cde14fea8273125d"></a>
 ## `utf8ncmp`
@@ -709,8 +753,8 @@ text\utf8\utf8ncat(input_dst input_src input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src1` | `@const_utf8_int8_t` | — |
-| `src2` | `@const_utf8_int8_t` | — |
+| `src1` | `@const_utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
+| `src2` | `@const_utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
 | `n` | `size_t` | — |
 
 **Тип результата LMX:** `utf8_nonnull_utf8_pure_int`.
@@ -733,6 +777,8 @@ text\utf8\utf8ncmp(input_src1 input_src2 input_n)
 
 Источник: [utf8.h:185](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L185) · [utf8.h:189](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L189)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Репозиторий: utf8: utf8ncmp](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L189)
+
 
 <a id="method-capi_aec90389b03506c1"></a>
 ## `utf8ncpy`
@@ -741,8 +787,8 @@ text\utf8\utf8ncmp(input_src1 input_src2 input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dst` | `utf8_int8_t_ptr_utf8_restrict` | — |
-| `src` | `const_utf8_int8_t_ptr_utf8_restrict` | — |
+| `dst` | `utf8_int8_t_ptr_utf8_restrict` | Целевое хранилище результата операции. † |
+| `src` | `const_utf8_int8_t_ptr_utf8_restrict` | Исходные данные операции. † |
 | `n` | `size_t` | — |
 
 **Тип результата LMX:** `@utf8_nonnull_utf8_weak_utf8_int8_t`.
@@ -765,6 +811,8 @@ text\utf8\utf8ncpy(input_dst input_src input_n)
 
 Источник: [utf8.h:191](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L191) · [utf8.h:198](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L198)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Репозиторий: utf8: utf8ncpy](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L198)
+
 
 <a id="method-capi_6b3da43c17b9d43c"></a>
 ## `utf8ndup`
@@ -773,7 +821,7 @@ text\utf8\utf8ncpy(input_dst input_src input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `@const_utf8_int8_t` | — |
+| `src` | `@const_utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
 | `n` | `size_t` | — |
 
 **Тип результата LMX:** `@utf8_weak_utf8_int8_t`.
@@ -798,6 +846,8 @@ text\utf8\utf8ndup(input_src input_n)
 
 Источник: [utf8.h:201](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L201) · [utf8.h:205](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L205)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Репозиторий: utf8: utf8ndup](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L205)
+
 
 <a id="method-capi_f049d65b26e393db"></a>
 ## `utf8ndup_ex`
@@ -806,10 +856,10 @@ text\utf8\utf8ndup(input_src input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `@const_utf8_int8_t` | — |
+| `src` | `@const_utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
 | `n` | `size_t` | — |
 | `alloc_func_ptr` | `utf8ndup_ex_alloc_func_ptr_callback` | — |
-| `user_data` | `@utf8_int8_t` | — |
+| `user_data` | `@utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
 
 **Тип результата LMX:** `@utf8_weak_utf8_int8_t`.
 
@@ -833,6 +883,8 @@ text\utf8\utf8ndup_ex(input_src input_n input_alloc_func_ptr input_user_data)
 
 Источник: [utf8.h:309](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L309) · [utf8.h:313](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L313)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Репозиторий: utf8: utf8ndup_ex](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L313)
+
 
 <a id="method-capi_c987edc43b55b993"></a>
 ## `utf8nlen`
@@ -841,7 +893,7 @@ text\utf8\utf8ndup_ex(input_src input_n input_alloc_func_ptr input_user_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `@const_utf8_int8_t` | — |
+| `str` | `@const_utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
 | `n` | `size_t` | — |
 
 **Тип результата LMX:** `utf8_nonnull_utf8_pure_size_t`.
@@ -864,6 +916,8 @@ text\utf8\utf8nlen(input_str input_n)
 
 Источник: [utf8.h:168](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L168) · [utf8.h:169](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L169)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Репозиторий: utf8: utf8nlen](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L169)
+
 
 <a id="method-capi_b5f9fa92914e7c0e"></a>
 ## `utf8nsize_lazy`
@@ -872,7 +926,7 @@ text\utf8\utf8nlen(input_str input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `@const_utf8_int8_t` | — |
+| `str` | `@const_utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
 | `n` | `size_t` | — |
 
 **Тип результата LMX:** `utf8_nonnull_utf8_pure_size_t`.
@@ -895,6 +949,8 @@ text\utf8\utf8nsize_lazy(input_str input_n)
 
 Источник: [utf8.h:224](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L224) · [utf8.h:227](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L227)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Репозиторий: utf8: utf8nsize_lazy](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L227)
+
 
 <a id="method-capi_1b75e8745ea98eec"></a>
 ## `utf8nvalid`
@@ -903,7 +959,7 @@ text\utf8\utf8nsize_lazy(input_str input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `@const_utf8_int8_t` | — |
+| `str` | `@const_utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
 | `n` | `size_t` | — |
 
 **Тип результата LMX:** `@utf8_nonnull_utf8_pure_utf8_int8_t`.
@@ -926,6 +982,8 @@ text\utf8\utf8nvalid(input_str input_n)
 
 Источник: [utf8.h:248](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L248) · [utf8.h:250](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L250)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Репозиторий: utf8: utf8nvalid](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L250)
+
 
 <a id="method-capi_6d5a7259e943a550"></a>
 ## `utf8pbrk`
@@ -934,8 +992,8 @@ text\utf8\utf8nvalid(input_str input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `@const_utf8_int8_t` | — |
-| `accept` | `@const_utf8_int8_t` | — |
+| `str` | `@const_utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
+| `accept` | `@const_utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
 
 **Тип результата LMX:** `@utf8_nonnull_utf8_pure_utf8_int8_t`.
 
@@ -957,6 +1015,8 @@ text\utf8\utf8pbrk(input_str input_accept)
 
 Источник: [utf8.h:207](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L207) · [utf8.h:210](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L210)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Репозиторий: utf8: utf8pbrk](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L210)
+
 
 <a id="method-capi_8fd7400b89d99c6b"></a>
 ## `utf8rchr`
@@ -965,7 +1025,7 @@ text\utf8\utf8pbrk(input_str input_accept)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `@const_utf8_int8_t` | — |
+| `src` | `@const_utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
 | `chr` | `int` | — |
 
 **Тип результата LMX:** `@utf8_nonnull_utf8_pure_utf8_int8_t`.
@@ -987,6 +1047,8 @@ text\utf8\utf8rchr(input_src input_chr)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [utf8.h:212](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L212) · [utf8.h:214](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L214)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Репозиторий: utf8: utf8rchr](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L214)
 
 
 <a id="method-capi_7f0cca0d23648775"></a>
@@ -1019,6 +1081,8 @@ text\utf8\utf8rcodepoint(input_str input_out_codepoint)
 
 Источник: [utf8.h:295](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L295) · [utf8.h:298](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L298)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Репозиторий: utf8: utf8rcodepoint](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L298)
+
 
 <a id="method-capi_c88f69cfeff3c4d1"></a>
 ## `utf8size`
@@ -1027,7 +1091,7 @@ text\utf8\utf8rcodepoint(input_str input_out_codepoint)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `@const_utf8_int8_t` | — |
+| `str` | `@const_utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
 
 **Тип результата LMX:** `utf8_nonnull_utf8_pure_size_t`.
 
@@ -1049,6 +1113,8 @@ text\utf8\utf8size(input_str)
 
 Источник: [utf8.h:216](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L216) · [utf8.h:218](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L218)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Репозиторий: utf8: utf8size](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L218)
+
 
 <a id="method-capi_1cdde520273e7e30"></a>
 ## `utf8size_lazy`
@@ -1057,7 +1123,7 @@ text\utf8\utf8size(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `@const_utf8_int8_t` | — |
+| `str` | `@const_utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
 
 **Тип результата LMX:** `utf8_nonnull_utf8_pure_size_t`.
 
@@ -1079,6 +1145,8 @@ text\utf8\utf8size_lazy(input_str)
 
 Источник: [utf8.h:220](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L220) · [utf8.h:222](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L222)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Репозиторий: utf8: utf8size_lazy](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L222)
+
 
 <a id="method-capi_2ac0db37a43cd112"></a>
 ## `utf8spn`
@@ -1087,8 +1155,8 @@ text\utf8\utf8size_lazy(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `@const_utf8_int8_t` | — |
-| `accept` | `@const_utf8_int8_t` | — |
+| `src` | `@const_utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
+| `accept` | `@const_utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
 
 **Тип результата LMX:** `utf8_nonnull_utf8_pure_size_t`.
 
@@ -1110,6 +1178,8 @@ text\utf8\utf8spn(input_src input_accept)
 
 Источник: [utf8.h:229](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L229) · [utf8.h:232](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L232)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Репозиторий: utf8: utf8spn](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L232)
+
 
 <a id="method-capi_f4cc4fb5c2d48869"></a>
 ## `utf8str`
@@ -1118,8 +1188,8 @@ text\utf8\utf8spn(input_src input_accept)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `haystack` | `@const_utf8_int8_t` | — |
-| `needle` | `@const_utf8_int8_t` | — |
+| `haystack` | `@const_utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
+| `needle` | `@const_utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
 
 **Тип результата LMX:** `@utf8_nonnull_utf8_pure_utf8_int8_t`.
 
@@ -1140,6 +1210,8 @@ text\utf8\utf8str(input_haystack input_needle)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [utf8.h:234](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L234) · [utf8.h:236](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L236)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Репозиторий: utf8: utf8str](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L236)
 
 
 <a id="method-capi_7e21b60a12aeec03"></a>
@@ -1171,6 +1243,8 @@ text\utf8\utf8upr(input_str)
 
 Источник: [utf8.h:286](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L286) · [utf8.h:287](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L287)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Репозиторий: utf8: utf8upr](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L287)
+
 
 <a id="method-capi_6a51423fc7c61027"></a>
 ## `utf8uprcodepoint`
@@ -1201,6 +1275,8 @@ text\utf8\utf8uprcodepoint(input_cp)
 
 Источник: [utf8.h:292](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L292) · [utf8.h:293](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L293)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Репозиторий: utf8: utf8uprcodepoint](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L293)
+
 
 <a id="method-capi_35a450c3f204b811"></a>
 ## `utf8valid`
@@ -1209,7 +1285,7 @@ text\utf8\utf8uprcodepoint(input_cp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `@const_utf8_int8_t` | — |
+| `str` | `@const_utf8_int8_t` | Символьные данные в кодировке UTF-8. † |
 
 **Тип результата LMX:** `@utf8_nonnull_utf8_pure_utf8_int8_t`.
 
@@ -1230,3 +1306,5 @@ text\utf8\utf8valid(input_str)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [utf8.h:243](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L243) · [utf8.h:246](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L246)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Репозиторий: utf8: utf8valid](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L246)

@@ -6,6 +6,8 @@
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
+† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+
 <a id="method-capi_2ad73c6d2b3f9ad9"></a>
 ## `AesCbc_Decode`
 
@@ -36,6 +38,8 @@ archive\lzma_sdk\AesCbc_Decode(input_ivAes input_data input_numBlocks)
 Источник: [Aes.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Aes.h#L48)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_942b95dff400e6b2"></a>
@@ -69,6 +73,8 @@ archive\lzma_sdk\AesCbc_Decode_HW(input_ivAes input_data input_numBlocks)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_7a269f099b0dce42"></a>
 ## `AesCbc_Decode_HW_256`
@@ -100,6 +106,8 @@ archive\lzma_sdk\AesCbc_Decode_HW_256(input_ivAes input_data input_numBlocks)
 Источник: [Aes.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Aes.h#L55)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_6c112a4d19b29c3e"></a>
@@ -133,6 +141,8 @@ archive\lzma_sdk\AesCbc_Encode(input_ivAes input_data input_numBlocks)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_27a1ccc3c5d43a84"></a>
 ## `AesCbc_Encode_HW`
@@ -165,6 +175,8 @@ archive\lzma_sdk\AesCbc_Encode_HW(input_ivAes input_data input_numBlocks)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_2676b74105034e19"></a>
 ## `AesCbc_Init`
@@ -192,7 +204,9 @@ archive\lzma_sdk\AesCbc_Init(input_ivAes input_iv)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [Aes.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Aes.h#L27) · [Aes.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Aes.h#L28) · [Aes.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Aes.h#L27)
+Источник: [Aes.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Aes.h#L27) · [Aes.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Aes.h#L28)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_20946b57b8db9665"></a>
@@ -226,6 +240,8 @@ archive\lzma_sdk\AesCtr_Code(input_ivAes input_data input_numBlocks)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_05da4b3a9aca36f0"></a>
 ## `AesCtr_Code_HW`
@@ -257,6 +273,8 @@ archive\lzma_sdk\AesCtr_Code_HW(input_ivAes input_data input_numBlocks)
 Источник: [Aes.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Aes.h#L53)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_a0c674a8a37988a6"></a>
@@ -290,6 +308,8 @@ archive\lzma_sdk\AesCtr_Code_HW_256(input_ivAes input_data input_numBlocks)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_fc7b57454c26dcce"></a>
 ## `AesGenTables`
@@ -318,6 +338,8 @@ archive\lzma_sdk\AesGenTables()
 
 Источник: [Aes.h:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Aes.h#L13) · [Aes.h:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Aes.h#L14)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_7892b6e326a9b602"></a>
 ## `Aes_SetKey_Dec`
@@ -328,7 +350,7 @@ archive\lzma_sdk\AesGenTables()
 |---|---|---|
 | `aes` | `@UInt32` | — |
 | `key` | `@const_Byte` | — |
-| `keySize` | `uint` | — |
+| `keySize` | `uint` | Длина или размер данных, на которые ссылается `key`. † |
 
 **Тип результата LMX:** `void_Z7_FASTCALL`.
 
@@ -348,7 +370,7 @@ archive\lzma_sdk\Aes_SetKey_Dec(input_aes input_key input_keySize)
 
 Источник: [Aes.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Aes.h#L25)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_d846925604349a1c"></a>
@@ -360,7 +382,7 @@ archive\lzma_sdk\Aes_SetKey_Dec(input_aes input_key input_keySize)
 |---|---|---|
 | `aes` | `@UInt32` | — |
 | `key` | `@const_Byte` | — |
-| `keySize` | `uint` | — |
+| `keySize` | `uint` | Длина или размер данных, на которые ссылается `key`. † |
 
 **Тип результата LMX:** `void_Z7_FASTCALL`.
 
@@ -380,7 +402,7 @@ archive\lzma_sdk\Aes_SetKey_Enc(input_aes input_key input_keySize)
 
 Источник: [Aes.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Aes.h#L24)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_a840e354f802908e"></a>
@@ -410,6 +432,8 @@ archive\lzma_sdk\AlignOffsetAlloc_CreateVTable(input_p)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_90914f9d3a13ff56"></a>
 ## `AutoResetEvent_Create`
@@ -418,7 +442,7 @@ archive\lzma_sdk\AlignOffsetAlloc_CreateVTable(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CAutoResetEvent` | — |
+| `p` | `@CAutoResetEvent` | Объект события синхронизации потоков. † |
 | `signaled` | `int` | — |
 
 **Тип результата LMX:** `WRes`.
@@ -439,7 +463,7 @@ archive\lzma_sdk\AutoResetEvent_Create(input_p input_signaled)
 
 Источник: [Threads.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L173)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_45ec1972e46fec82"></a>
@@ -449,7 +473,7 @@ archive\lzma_sdk\AutoResetEvent_Create(input_p input_signaled)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CAutoResetEvent` | — |
+| `p` | `@CAutoResetEvent` | Объект события синхронизации потоков. † |
 
 **Тип результата LMX:** `WRes`.
 
@@ -469,7 +493,7 @@ archive\lzma_sdk\AutoResetEvent_CreateNotSignaled(input_p)
 
 Источник: [Threads.h:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L174)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_28d847c3263ec752"></a>
@@ -479,7 +503,7 @@ archive\lzma_sdk\AutoResetEvent_CreateNotSignaled(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CAutoResetEvent` | — |
+| `p` | `@CAutoResetEvent` | Объект события синхронизации потоков. † |
 
 **Тип результата LMX:** `WRes`.
 
@@ -499,7 +523,7 @@ archive\lzma_sdk\AutoResetEvent_OptCreate_And_Reset(input_p)
 
 Источник: [Threads.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L256)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_a7fbb0305abbd0f6"></a>
@@ -529,6 +553,8 @@ archive\lzma_sdk\Bcj2Dec_Decode(input_p)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [Bcj2.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bcj2.h#L117) · [Bcj2.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bcj2.h#L122)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_3e211903061412d0"></a>
@@ -560,6 +586,8 @@ archive\lzma_sdk\Bcj2Dec_Init(input_p)
 
 Источник: [Bcj2.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bcj2.c#L14) · [Bcj2.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bcj2.h#L110) · [Bcj2.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bcj2.h#L114)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_8059e7128a56d11b"></a>
 ## `Bcj2Enc_Encode`
@@ -588,6 +616,8 @@ archive\lzma_sdk\Bcj2Enc_Encode(input_p)
 
 Источник: [Bcj2.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bcj2.h#L294) · [Bcj2.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bcj2.h#L302)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_df1b693f0808e2ca"></a>
 ## `Bcj2Enc_Init`
@@ -615,6 +645,8 @@ archive\lzma_sdk\Bcj2Enc_Init(input_p)
 Источник: [Bcj2.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bcj2.h#L291)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_eae20e335b424a73"></a>
@@ -646,6 +678,8 @@ archive\lzma_sdk\BigAlloc(input_size)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_81c2d4af3b85613f"></a>
 ## `BigFree`
@@ -674,6 +708,8 @@ archive\lzma_sdk\BigFree(input_address)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_f66efaa964e1378f"></a>
 ## `Bt3Zip_MatchFinder_GetMatches`
@@ -682,7 +718,7 @@ archive\lzma_sdk\BigFree(input_address)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CMatchFinder` | — |
+| `p` | `@CMatchFinder` | Состояние поиска повторяющихся последовательностей входных данных. † |
 | `distances` | `@UInt32` | — |
 
 **Тип результата LMX:** `@UInt32`.
@@ -703,7 +739,7 @@ archive\lzma_sdk\Bt3Zip_MatchFinder_GetMatches(input_p input_distances)
 
 Источник: [LzFind.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFind.h#L150)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_f5de13fc57269c4c"></a>
@@ -713,7 +749,7 @@ archive\lzma_sdk\Bt3Zip_MatchFinder_GetMatches(input_p input_distances)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CMatchFinder` | — |
+| `p` | `@CMatchFinder` | Состояние поиска повторяющихся последовательностей входных данных. † |
 | `num` | `UInt32` | — |
 
 ```c
@@ -732,7 +768,7 @@ archive\lzma_sdk\Bt3Zip_MatchFinder_Skip(input_p input_num)
 
 Источник: [LzFind.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFind.h#L153)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_0c38f24d9a2682f0"></a>
@@ -744,7 +780,7 @@ archive\lzma_sdk\Bt3Zip_MatchFinder_Skip(input_p input_num)
 |---|---|---|
 | `p` | `@CBuf` | — |
 | `size` | `size_t` | — |
-| `alloc` | `ISzAllocPtr` | — |
+| `alloc` | `ISzAllocPtr` | Интерфейс выделения и освобождения памяти библиотеки сжатия. † |
 
 **Тип результата LMX:** `int`.
 
@@ -764,7 +800,7 @@ archive\lzma_sdk\Buf_Create(input_p input_size input_alloc)
 
 Источник: [7zBuf.h:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.h#L18)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_1b70b6dc7a2d51c0"></a>
@@ -775,7 +811,7 @@ archive\lzma_sdk\Buf_Create(input_p input_size input_alloc)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `p` | `@CBuf` | — |
-| `alloc` | `ISzAllocPtr` | — |
+| `alloc` | `ISzAllocPtr` | Интерфейс выделения и освобождения памяти библиотеки сжатия. † |
 
 ```c
 void Buf_Free ( CBuf * p , ISzAllocPtr alloc )
@@ -793,7 +829,7 @@ archive\lzma_sdk\Buf_Free(input_p input_alloc)
 
 Источник: [7zBuf.h:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.h#L19)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_63c5cf29c35b6006"></a>
@@ -823,6 +859,8 @@ archive\lzma_sdk\Buf_Init(input_p)
 
 Источник: [7zBuf.c:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.c#L1) · [7zBuf.h:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.h#L17)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_c582f59ae58c28ad"></a>
 ## `CPU_IsSupported_AES`
@@ -850,6 +888,8 @@ archive\lzma_sdk\CPU_IsSupported_AES()
 Источник: [CpuArch.h:679](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/CpuArch.h#L679)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_52cfaa9f009e8a94"></a>
@@ -879,6 +919,8 @@ archive\lzma_sdk\CPU_IsSupported_AVX()
 
 Источник: [CpuArch.c:638](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/CpuArch.c#L638) · [CpuArch.h:680](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/CpuArch.h#L680)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_a47506ef3bc93ebb"></a>
 ## `CPU_IsSupported_AVX2`
@@ -906,6 +948,8 @@ archive\lzma_sdk\CPU_IsSupported_AVX2()
 Источник: [CpuArch.h:681](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/CpuArch.h#L681)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_d7824457f35ea9ff"></a>
@@ -935,6 +979,8 @@ archive\lzma_sdk\CPU_IsSupported_AVX512F_AVX512VL()
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_f04d01dd518d977e"></a>
 ## `CPU_IsSupported_CMOV`
@@ -962,6 +1008,8 @@ archive\lzma_sdk\CPU_IsSupported_CMOV()
 Источник: [CpuArch.h:684](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/CpuArch.h#L684)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_95ae6796c331c2a8"></a>
@@ -991,6 +1039,8 @@ archive\lzma_sdk\CPU_IsSupported_CRC32()
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Арифметические и битовые операции C: по теме](https://devdocs.io/c/language/operator_arithmetic) · [Википедия: Циклический избыточный код](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D0%BA%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B8%D0%B7%D0%B1%D1%8B%D1%82%D0%BE%D1%87%D0%BD%D1%8B%D0%B9_%D0%BA%D0%BE%D0%B4) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_565a367ae57cb878"></a>
 ## `CPU_IsSupported_CRYPTO`
@@ -1018,6 +1068,8 @@ archive\lzma_sdk\CPU_IsSupported_CRYPTO()
 Источник: [CpuArch.h:699](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/CpuArch.h#L699)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_c8150c777608f132"></a>
@@ -1047,6 +1099,8 @@ archive\lzma_sdk\CPU_IsSupported_NEON()
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_7c7518aadd760ace"></a>
 ## `CPU_IsSupported_PageGB`
@@ -1074,6 +1128,8 @@ archive\lzma_sdk\CPU_IsSupported_PageGB()
 Источник: [CpuArch.h:691](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/CpuArch.h#L691)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_c05ee90bf75eca6f"></a>
@@ -1103,6 +1159,8 @@ archive\lzma_sdk\CPU_IsSupported_SHA()
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_4a61c69e3932e676"></a>
 ## `CPU_IsSupported_SHA1`
@@ -1130,6 +1188,8 @@ archive\lzma_sdk\CPU_IsSupported_SHA1()
 У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
 Источник: [CpuArch.c:840](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/CpuArch.c#L840) · [CpuArch.h:704](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/CpuArch.h#L704)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_604b8db1da78dfef"></a>
@@ -1159,6 +1219,8 @@ archive\lzma_sdk\CPU_IsSupported_SHA2()
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_d09769f6217928f5"></a>
 ## `CPU_IsSupported_SHA512`
@@ -1186,6 +1248,8 @@ archive\lzma_sdk\CPU_IsSupported_SHA512()
 Источник: [CpuArch.h:690](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/CpuArch.h#L690)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_9da3ab7cee06be3a"></a>
@@ -1215,6 +1279,8 @@ archive\lzma_sdk\CPU_IsSupported_SSE()
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_4af4cf51e493b35e"></a>
 ## `CPU_IsSupported_SSE2`
@@ -1242,6 +1308,8 @@ archive\lzma_sdk\CPU_IsSupported_SSE2()
 Источник: [CpuArch.h:686](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/CpuArch.h#L686)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_ffccfa8f4b710e81"></a>
@@ -1271,6 +1339,8 @@ archive\lzma_sdk\CPU_IsSupported_SSE41()
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_bb2ed2a38975b3de"></a>
 ## `CPU_IsSupported_SSSE3`
@@ -1298,6 +1368,8 @@ archive\lzma_sdk\CPU_IsSupported_SSSE3()
 Источник: [CpuArch.h:687](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/CpuArch.h#L687)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_8010c6263cdb9338"></a>
@@ -1327,6 +1399,8 @@ archive\lzma_sdk\CPU_IsSupported_VAES_AVX2()
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_bdf8aa0eb25c6746"></a>
 ## `Crc64GenerateTable`
@@ -1354,6 +1428,8 @@ archive\lzma_sdk\Crc64GenerateTable()
 У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
 Источник: [XzCrc64.h:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzCrc64.h#L13) · [XzCrc64.h:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzCrc64.h#L15)
+
+**По теме:** [DevDocs: Арифметические и битовые операции C: по теме](https://devdocs.io/c/language/operator_arithmetic) · [Википедия: Циклический избыточный код](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D0%BA%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B8%D0%B7%D0%B1%D1%8B%D1%82%D0%BE%D1%87%D0%BD%D1%8B%D0%B9_%D0%BA%D0%BE%D0%B4) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_d653177390a6a770"></a>
@@ -1387,6 +1463,8 @@ archive\lzma_sdk\Crc64Update(input_crc input_data input_size)
 
 Источник: [XzCrc64.h:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzCrc64.h#L19) · [XzCrc64.h:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzCrc64.h#L21)
 
+**По теме:** [DevDocs: Арифметические и битовые операции C: по теме](https://devdocs.io/c/language/operator_arithmetic) · [Википедия: Циклический избыточный код](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D0%BA%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B8%D0%B7%D0%B1%D1%8B%D1%82%D0%BE%D1%87%D0%BD%D1%8B%D0%B9_%D0%BA%D0%BE%D0%B4) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_bbee104113a18a45"></a>
 ## `CrcCalc`
@@ -1418,6 +1496,8 @@ archive\lzma_sdk\CrcCalc(input_data input_size)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Арифметические и битовые операции C: по теме](https://devdocs.io/c/language/operator_arithmetic) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_191acfa161c0b61d"></a>
 ## `CrcGenerateTable`
@@ -1445,6 +1525,8 @@ archive\lzma_sdk\CrcGenerateTable()
 У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
 Источник: [7zCrc.h:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zCrc.h#L13) · [7zCrc.h:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zCrc.h#L14)
+
+**По теме:** [DevDocs: Арифметические и битовые операции C: по теме](https://devdocs.io/c/language/operator_arithmetic) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_ab260654a8551074"></a>
@@ -1478,6 +1560,8 @@ archive\lzma_sdk\CrcUpdate(input_crc input_data input_size)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Арифметические и битовые операции C: по теме](https://devdocs.io/c/language/operator_arithmetic) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_f75c164ad7ec90b1"></a>
 ## `CriticalSection_Delete`
@@ -1486,7 +1570,7 @@ archive\lzma_sdk\CrcUpdate(input_crc input_data input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cs` | `@CCriticalSection` | — |
+| `cs` | `@CCriticalSection` | Объект синхронизации критической секции. † |
 
 ```c
 void CriticalSection_Delete ( CCriticalSection * cs )
@@ -1504,7 +1588,7 @@ archive\lzma_sdk\CriticalSection_Delete(input_cs)
 
 Источник: [Threads.h:247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L247)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_2c069425a15a5aea"></a>
@@ -1514,7 +1598,7 @@ archive\lzma_sdk\CriticalSection_Delete(input_cs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cs` | `@CCriticalSection` | — |
+| `cs` | `@CCriticalSection` | Объект синхронизации критической секции. † |
 
 ```c
 void CriticalSection_Enter ( CCriticalSection * cs )
@@ -1532,7 +1616,7 @@ archive\lzma_sdk\CriticalSection_Enter(input_cs)
 
 Источник: [Threads.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L248)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_0e29c4cc0e1cc50d"></a>
@@ -1542,7 +1626,7 @@ archive\lzma_sdk\CriticalSection_Enter(input_cs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CCriticalSection` | — |
+| `p` | `@CCriticalSection` | Объект синхронизации критической секции. † |
 
 **Тип результата LMX:** `WRes`.
 
@@ -1562,7 +1646,7 @@ archive\lzma_sdk\CriticalSection_Init(input_p)
 
 Источник: [Threads.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L187)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_154423e34bfa02f4"></a>
@@ -1572,7 +1656,7 @@ archive\lzma_sdk\CriticalSection_Init(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cs` | `@CCriticalSection` | — |
+| `cs` | `@CCriticalSection` | Объект синхронизации критической секции. † |
 
 ```c
 void CriticalSection_Leave ( CCriticalSection * cs )
@@ -1590,7 +1674,7 @@ archive\lzma_sdk\CriticalSection_Leave(input_cs)
 
 Источник: [Threads.h:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L249)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_144eadfc0744a1b0"></a>
@@ -1623,6 +1707,8 @@ archive\lzma_sdk\Delta_Decode(input_state input_delta input_data input_size)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_bc446e375607c66a"></a>
 ## `Delta_Encode`
@@ -1653,6 +1739,8 @@ archive\lzma_sdk\Delta_Encode(input_state input_delta input_data input_size)
 Источник: [Delta.h:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Delta.h#L14)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_a5ff9fe9acfe68f4"></a>
@@ -1686,6 +1774,8 @@ archive\lzma_sdk\Delta_Init(input_state)
 
 Источник: [Delta.c:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Delta.c#L1) · [Delta.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Delta.h#L1) · [Delta.h:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Delta.h#L13)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_c48af674e304c716"></a>
 ## `DynBuf_Construct`
@@ -1714,6 +1804,8 @@ archive\lzma_sdk\DynBuf_Construct(input_p)
 
 Источник: [7zBuf2.c:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf2.c#L1) · [7zBuf.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.h#L28)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_80f32b08facb9c83"></a>
 ## `DynBuf_Free`
@@ -1723,7 +1815,7 @@ archive\lzma_sdk\DynBuf_Construct(input_p)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `p` | `@CDynBuf` | — |
-| `alloc` | `ISzAllocPtr` | — |
+| `alloc` | `ISzAllocPtr` | Интерфейс выделения и освобождения памяти библиотеки сжатия. † |
 
 ```c
 void DynBuf_Free ( CDynBuf * p , ISzAllocPtr alloc )
@@ -1741,7 +1833,7 @@ archive\lzma_sdk\DynBuf_Free(input_p input_alloc)
 
 Источник: [7zBuf.h:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.h#L31)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_14104f65dd6358ab"></a>
@@ -1771,6 +1863,8 @@ archive\lzma_sdk\DynBuf_SeekToBeg(input_p)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_98a720ba8fdfaefb"></a>
 ## `DynBuf_Write`
@@ -1782,7 +1876,7 @@ archive\lzma_sdk\DynBuf_SeekToBeg(input_p)
 | `p` | `@CDynBuf` | — |
 | `buf` | `@const_Byte` | — |
 | `size` | `size_t` | — |
-| `alloc` | `ISzAllocPtr` | — |
+| `alloc` | `ISzAllocPtr` | Интерфейс выделения и освобождения памяти библиотеки сжатия. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1802,7 +1896,7 @@ archive\lzma_sdk\DynBuf_Write(input_p input_buf input_size input_alloc)
 
 Источник: [7zBuf.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.h#L30)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_019441e4d53cf820"></a>
@@ -1812,7 +1906,7 @@ archive\lzma_sdk\DynBuf_Write(input_p input_buf input_size input_alloc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CEvent` | — |
+| `p` | `@CEvent` | Объект события синхронизации потоков. † |
 
 **Тип результата LMX:** `WRes`.
 
@@ -1832,7 +1926,7 @@ archive\lzma_sdk\Event_Close(input_p)
 
 Источник: [Threads.h:218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L218)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_a6c750fdea97b767"></a>
@@ -1842,7 +1936,7 @@ archive\lzma_sdk\Event_Close(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CEvent` | — |
+| `p` | `@CEvent` | Объект события синхронизации потоков. † |
 
 **Тип результата LMX:** `WRes`.
 
@@ -1862,7 +1956,7 @@ archive\lzma_sdk\Event_Reset(input_p)
 
 Источник: [Threads.h:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L170)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_42860ba0a64c2595"></a>
@@ -1872,7 +1966,7 @@ archive\lzma_sdk\Event_Reset(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CEvent` | — |
+| `p` | `@CEvent` | Объект события синхронизации потоков. † |
 
 **Тип результата LMX:** `WRes`.
 
@@ -1892,7 +1986,7 @@ archive\lzma_sdk\Event_Set(input_p)
 
 Источник: [Threads.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L169)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_1ccd7fff138dfe5b"></a>
@@ -1902,7 +1996,7 @@ archive\lzma_sdk\Event_Set(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CEvent` | — |
+| `p` | `@CEvent` | Объект события синхронизации потоков. † |
 
 **Тип результата LMX:** `WRes`.
 
@@ -1922,7 +2016,7 @@ archive\lzma_sdk\Event_Wait(input_p)
 
 Источник: [Threads.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L217)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_1ae921a255d716a5"></a>
@@ -1952,6 +2046,8 @@ archive\lzma_sdk\FileInStream_CreateVTable(input_p)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_e5c38d8c75813511"></a>
 ## `FileOutStream_CreateVTable`
@@ -1979,6 +2075,8 @@ archive\lzma_sdk\FileOutStream_CreateVTable(input_p)
 Источник: [7zFile.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L87)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_ba03e4c3ec966d20"></a>
@@ -2008,6 +2106,8 @@ archive\lzma_sdk\FileSeqInStream_CreateVTable(input_p)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_bfcf00c1bb1e0d60"></a>
 ## `File_Close`
@@ -2016,7 +2116,7 @@ archive\lzma_sdk\FileSeqInStream_CreateVTable(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CSzFile` | — |
+| `p` | `@CSzFile` | Файловый дескриптор SDK сжатия. † |
 
 **Тип результата LMX:** `WRes`.
 
@@ -2036,7 +2136,7 @@ archive\lzma_sdk\File_Close(input_p)
 
 Источник: [7zFile.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L46)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_cef4c69fcb86a3ed"></a>
@@ -2046,7 +2146,7 @@ archive\lzma_sdk\File_Close(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CSzFile` | — |
+| `p` | `@CSzFile` | Файловый дескриптор SDK сжатия. † |
 
 ```c
 void File_Construct ( CSzFile * p )
@@ -2066,6 +2166,8 @@ archive\lzma_sdk\File_Construct(input_p)
 
 Источник: [7zFile.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.c#L26) · [7zFile.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L37)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_1c281f14de85fefe"></a>
 ## `File_GetLength`
@@ -2074,7 +2176,7 @@ archive\lzma_sdk\File_Construct(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CSzFile` | — |
+| `p` | `@CSzFile` | Файловый дескриптор SDK сжатия. † |
 | `length` | `@UInt64` | — |
 
 **Тип результата LMX:** `WRes`.
@@ -2095,7 +2197,7 @@ archive\lzma_sdk\File_GetLength(input_p input_length)
 
 Источник: [7zFile.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L55)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_88b7ec68c55a7bc7"></a>
@@ -2105,7 +2207,7 @@ archive\lzma_sdk\File_GetLength(input_p input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CSzFile` | — |
+| `p` | `@CSzFile` | Файловый дескриптор SDK сжатия. † |
 | `data` | `@` | — |
 | `size` | `@size_t` | — |
 
@@ -2129,6 +2231,8 @@ archive\lzma_sdk\File_Read(input_p input_data input_size)
 
 Источник: [7zFile.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L48) · [7zFile.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L49)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_8adcec46ac4d9fed"></a>
 ## `File_Seek`
@@ -2137,7 +2241,7 @@ archive\lzma_sdk\File_Read(input_p input_data input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CSzFile` | — |
+| `p` | `@CSzFile` | Файловый дескриптор SDK сжатия. † |
 | `pos` | `@Int64` | — |
 | `origin` | `ESzSeek` | — |
 
@@ -2159,7 +2263,7 @@ archive\lzma_sdk\File_Seek(input_p input_pos input_origin)
 
 Источник: [7zFile.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L54)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_2ac31661116890ca"></a>
@@ -2169,7 +2273,7 @@ archive\lzma_sdk\File_Seek(input_p input_pos input_origin)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CSzFile` | — |
+| `p` | `@CSzFile` | Файловый дескриптор SDK сжатия. † |
 | `data` | `const_void_ptr` | — |
 | `size` | `@size_t` | — |
 
@@ -2192,6 +2296,8 @@ archive\lzma_sdk\File_Write(input_p input_data input_size)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [7zFile.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L51) · [7zFile.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L52)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_76e59a883c275a6a"></a>
@@ -2232,6 +2338,8 @@ archive\lzma_sdk\GetMatchesSpec1(input_lenLimit input_curMatch input_pos input_b
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_231a075e47eb45ea"></a>
 ## `HandlePtr_Close`
@@ -2261,6 +2369,8 @@ archive\lzma_sdk\HandlePtr_Close(input_h)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [Threads.h:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L21) · [Threads.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L41)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_0e9f6d0a4fac6cf0"></a>
@@ -2292,6 +2402,8 @@ archive\lzma_sdk\Handle_WaitObject(input_h)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_5d5cb52426b75b50"></a>
 ## `Hc3Zip_MatchFinder_GetMatches`
@@ -2300,7 +2412,7 @@ archive\lzma_sdk\Handle_WaitObject(input_h)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CMatchFinder` | — |
+| `p` | `@CMatchFinder` | Состояние поиска повторяющихся последовательностей входных данных. † |
 | `distances` | `@UInt32` | — |
 
 **Тип результата LMX:** `@UInt32`.
@@ -2321,7 +2433,7 @@ archive\lzma_sdk\Hc3Zip_MatchFinder_GetMatches(input_p input_distances)
 
 Источник: [LzFind.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFind.h#L151)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_3dc5590b434607c3"></a>
@@ -2331,7 +2443,7 @@ archive\lzma_sdk\Hc3Zip_MatchFinder_GetMatches(input_p input_distances)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CMatchFinder` | — |
+| `p` | `@CMatchFinder` | Состояние поиска повторяющихся последовательностей входных данных. † |
 | `num` | `UInt32` | — |
 
 ```c
@@ -2350,7 +2462,7 @@ archive\lzma_sdk\Hc3Zip_MatchFinder_Skip(input_p input_num)
 
 Источник: [LzFind.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFind.h#L154)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_c92c38cdfc7401b4"></a>
@@ -2383,6 +2495,8 @@ archive\lzma_sdk\HeapSort(input_p input_size)
 
 Источник: [Sort.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Sort.h#L1) · [Sort.h:11](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Sort.h#L11)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_9230b9fb3288f6ac"></a>
 ## `InFile_Open`
@@ -2391,7 +2505,7 @@ archive\lzma_sdk\HeapSort(input_p input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CSzFile` | — |
+| `p` | `@CSzFile` | Файловый дескриптор SDK сжатия. † |
 | `name` | `const_char_ptr` | — |
 
 **Тип результата LMX:** `WRes`.
@@ -2412,7 +2526,7 @@ archive\lzma_sdk\InFile_Open(input_p input_name)
 
 Источник: [7zFile.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L39)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_b9e19c1fd3036a0a"></a>
@@ -2422,7 +2536,7 @@ archive\lzma_sdk\InFile_Open(input_p input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CSzFile` | — |
+| `p` | `@CSzFile` | Файловый дескриптор SDK сжатия. † |
 | `name` | `@const_WCHAR` | — |
 
 **Тип результата LMX:** `WRes`.
@@ -2443,7 +2557,7 @@ archive\lzma_sdk\InFile_OpenW(input_p input_name)
 
 Источник: [7zFile.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L43)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_b50c3dff15bacb2e"></a>
@@ -2475,6 +2589,8 @@ archive\lzma_sdk\InterlockedDecrement(input_addend)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_8619afe34679b9b0"></a>
 ## `InterlockedIncrement`
@@ -2505,6 +2621,8 @@ archive\lzma_sdk\InterlockedIncrement(input_addend)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_0c8db74485af222b"></a>
 ## `LoadSecurityDlls`
@@ -2531,6 +2649,8 @@ archive\lzma_sdk\LoadSecurityDlls()
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_601d0a1570807f6a"></a>
 ## `LookInStream_LookRead`
@@ -2539,7 +2659,7 @@ archive\lzma_sdk\LoadSecurityDlls()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `ILookInStreamPtr` | — |
+| `stream` | `ILookInStreamPtr` | Интерфейс входного потока сжатых или несжатых байтов. † |
 | `buf` | `@` | — |
 | `size` | `@size_t` | — |
 
@@ -2561,7 +2681,7 @@ archive\lzma_sdk\LookInStream_LookRead(input_stream input_buf input_size)
 
 Источник: [7zTypes.h:402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zTypes.h#L402)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_5d8f69b62c82dc20"></a>
@@ -2571,7 +2691,7 @@ archive\lzma_sdk\LookInStream_LookRead(input_stream input_buf input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `ILookInStreamPtr` | — |
+| `stream` | `ILookInStreamPtr` | Интерфейс входного потока сжатых или несжатых байтов. † |
 | `buf` | `@` | — |
 | `size` | `size_t` | — |
 
@@ -2593,7 +2713,7 @@ archive\lzma_sdk\LookInStream_Read(input_stream input_buf input_size)
 
 Источник: [7zTypes.h:407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zTypes.h#L407)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_56f634c61f74c9bb"></a>
@@ -2603,7 +2723,7 @@ archive\lzma_sdk\LookInStream_Read(input_stream input_buf input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `ILookInStreamPtr` | — |
+| `stream` | `ILookInStreamPtr` | Интерфейс входного потока сжатых или несжатых байтов. † |
 | `buf` | `@` | — |
 | `size` | `size_t` | — |
 | `errorType` | `SRes` | — |
@@ -2628,6 +2748,8 @@ archive\lzma_sdk\LookInStream_Read2(input_stream input_buf input_size input_erro
 
 Источник: [7zTypes.h:405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zTypes.h#L405) · [7zTypes.h:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zTypes.h#L406)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_abcac241f253cb48"></a>
 ## `LookInStream_SeekTo`
@@ -2636,7 +2758,7 @@ archive\lzma_sdk\LookInStream_Read2(input_stream input_buf input_size input_erro
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `ILookInStreamPtr` | — |
+| `stream` | `ILookInStreamPtr` | Интерфейс входного потока сжатых или несжатых байтов. † |
 | `offset` | `UInt64` | — |
 
 **Тип результата LMX:** `SRes`.
@@ -2657,7 +2779,7 @@ archive\lzma_sdk\LookInStream_SeekTo(input_stream input_offset)
 
 Источник: [7zTypes.h:403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zTypes.h#L403)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_e185c0c5cb4c4dcc"></a>
@@ -2688,6 +2810,8 @@ archive\lzma_sdk\LookToRead2_CreateVTable(input_p input_lookahead)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_83e70464d4cc3ad9"></a>
 ## `LzFindPrepare`
@@ -2713,6 +2837,8 @@ archive\lzma_sdk\LzFindPrepare()
 Источник: [LzFind.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFind.h#L156)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_2564707aa1fc50d4"></a>
@@ -2742,6 +2868,8 @@ archive\lzma_sdk\Lzma2DecMtProps_Init(input_p)
 
 Источник: [Lzma2DecMt.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2DecMt.h#L24) · [Lzma2DecMt.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2DecMt.h#L25)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_74f1966981851baf"></a>
 ## `Lzma2DecMt_Create`
@@ -2750,8 +2878,8 @@ archive\lzma_sdk\Lzma2DecMtProps_Init(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `alloc` | `ISzAllocPtr` | — |
-| `allocMid` | `ISzAllocPtr` | — |
+| `alloc` | `ISzAllocPtr` | Интерфейс выделения и освобождения памяти библиотеки сжатия. † |
+| `allocMid` | `ISzAllocPtr` | Интерфейс выделения и освобождения памяти библиотеки сжатия. † |
 
 **Тип результата LMX:** `CLzma2DecMtHandle`.
 
@@ -2773,6 +2901,8 @@ archive\lzma_sdk\Lzma2DecMt_Create(input_alloc input_allocMid)
 
 Источник: [Lzma2DecMt.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2DecMt.h#L43) · [Lzma2DecMt.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2DecMt.h#L45)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_69d76e2ac2570be0"></a>
 ## `Lzma2DecMt_Decode`
@@ -2784,13 +2914,13 @@ archive\lzma_sdk\Lzma2DecMt_Create(input_alloc input_allocMid)
 | `p` | `CLzma2DecMtHandle` | — |
 | `prop` | `Byte` | — |
 | `props` | `@const_CLzma2DecMtProps` | — |
-| `outStream` | `ISeqOutStreamPtr` | — |
+| `outStream` | `ISeqOutStreamPtr` | Интерфейс выходного потока закодированных или декодированных байтов. † |
 | `outDataSize` | `@const_UInt64` | NULL означает, что значение не задано |
 | `finishMode` | `int` | 0 — частичная распаковка разрешена; 1 — lzma2 stream должен быть завершён |
-| `inStream` | `ISeqInStreamPtr` | — |
+| `inStream` | `ISeqInStreamPtr` | Интерфейс входного потока сжатых или несжатых байтов. † |
 | `inProcessed` | `@UInt64` | — |
 | `isMT` | `@int` | Выход: (*isMT == 0), если использовалось декодирование в один thread |
-| `progress` | `ICompressProgressPtr` | — |
+| `progress` | `ICompressProgressPtr` | Интерфейс сообщения о ходе операции сжатия. † |
 
 **Тип результата LMX:** `SRes`.
 
@@ -2809,6 +2939,8 @@ archive\lzma_sdk\Lzma2DecMt_Decode(input_p input_prop input_props input_outStrea
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [Lzma2DecMt.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2DecMt.h#L48) · [Lzma2DecMt.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2DecMt.h#L53) · [Lzma2DecMt.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2DecMt.h#L60) · [Lzma2DecMt.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2DecMt.h#L52)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_c6cceee999a5a539"></a>
@@ -2838,6 +2970,8 @@ archive\lzma_sdk\Lzma2DecMt_Destroy(input_p)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_c7421b40f79c0dbc"></a>
 ## `Lzma2DecMt_Init`
@@ -2851,7 +2985,7 @@ archive\lzma_sdk\Lzma2DecMt_Destroy(input_p)
 | `props` | `@const_CLzma2DecMtProps` | — |
 | `outDataSize` | `@const_UInt64` | — |
 | `finishMode` | `int` | — |
-| `inStream` | `ISeqInStreamPtr` | — |
+| `inStream` | `ISeqInStreamPtr` | Интерфейс входного потока сжатых или несжатых байтов. † |
 
 **Тип результата LMX:** `SRes`.
 
@@ -2871,7 +3005,7 @@ archive\lzma_sdk\Lzma2DecMt_Init(input_pp input_prop input_props input_outDataSi
 
 Источник: [Lzma2DecMt.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2DecMt.h#L68)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_f776b3e127290b3f"></a>
@@ -2906,6 +3040,8 @@ archive\lzma_sdk\Lzma2DecMt_Read(input_pp input_data input_outSize input_inStrea
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_4215bfaa6c8fa089"></a>
 ## `Lzma2Dec_Allocate`
@@ -2914,9 +3050,9 @@ archive\lzma_sdk\Lzma2DecMt_Read(input_pp input_data input_outSize input_inStrea
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CLzma2Dec` | — |
+| `p` | `@CLzma2Dec` | Состояние распаковки LZMA. † |
 | `prop` | `Byte` | — |
-| `alloc` | `ISzAllocPtr` | — |
+| `alloc` | `ISzAllocPtr` | Интерфейс выделения и освобождения памяти библиотеки сжатия. † |
 
 **Тип результата LMX:** `SRes`.
 
@@ -2936,7 +3072,7 @@ archive\lzma_sdk\Lzma2Dec_Allocate(input_p input_prop input_alloc)
 
 Источник: [Lzma2Dec.h:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Dec.h#L31)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_8e732bab9cfc1b56"></a>
@@ -2946,9 +3082,9 @@ archive\lzma_sdk\Lzma2Dec_Allocate(input_p input_prop input_alloc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CLzma2Dec` | — |
+| `p` | `@CLzma2Dec` | Состояние распаковки LZMA. † |
 | `prop` | `Byte` | — |
-| `alloc` | `ISzAllocPtr` | — |
+| `alloc` | `ISzAllocPtr` | Интерфейс выделения и освобождения памяти библиотеки сжатия. † |
 
 **Тип результата LMX:** `SRes`.
 
@@ -2968,7 +3104,7 @@ archive\lzma_sdk\Lzma2Dec_AllocateProbs(input_p input_prop input_alloc)
 
 Источник: [Lzma2Dec.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Dec.h#L30)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_ad8be639ead7ed24"></a>
@@ -2978,11 +3114,11 @@ archive\lzma_sdk\Lzma2Dec_AllocateProbs(input_p input_prop input_alloc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CLzma2Dec` | — |
-| `dest` | `@Byte` | — |
-| `destLen` | `@SizeT` | — |
-| `src` | `@const_Byte` | — |
-| `srcLen` | `@SizeT` | — |
+| `p` | `@CLzma2Dec` | Состояние распаковки LZMA. † |
+| `dest` | `@Byte` | Целевое хранилище результата операции. † |
+| `destLen` | `@SizeT` | Длина или размер данных, на которые ссылается `dest`. † |
+| `src` | `@const_Byte` | Исходные данные операции. † |
+| `srcLen` | `@SizeT` | Длина или размер данных, на которые ссылается `src`. † |
 | `finishMode` | `ELzmaFinishMode` | — |
 | `status` | `@ELzmaStatus` | — |
 
@@ -3004,7 +3140,7 @@ archive\lzma_sdk\Lzma2Dec_DecodeToBuf(input_p input_dest input_destLen input_src
 
 Источник: [Lzma2Dec.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Dec.h#L52)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_33284b84197f5bcf"></a>
@@ -3014,10 +3150,10 @@ archive\lzma_sdk\Lzma2Dec_DecodeToBuf(input_p input_dest input_destLen input_src
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CLzma2Dec` | — |
+| `p` | `@CLzma2Dec` | Состояние распаковки LZMA. † |
 | `dicLimit` | `SizeT` | — |
-| `src` | `@const_Byte` | — |
-| `srcLen` | `@SizeT` | — |
+| `src` | `@const_Byte` | Исходные данные операции. † |
+| `srcLen` | `@SizeT` | Длина или размер данных, на которые ссылается `src`. † |
 | `finishMode` | `ELzmaFinishMode` | Имеет значение только при достижении предела вывода (*destLen или dicLimit). LZMA_FINISH_ANY — использовать наименьшее число входных байтов. LZMA_FINISH_END — после декодирования прочитать маркер конца потока EndOfStream. |
 | `status` | `@ELzmaStatus` | Возможные значения: LZMA_STATUS_FINISHED_WITH_MARK, LZMA_STATUS_NOT_FINISHED, LZMA_STATUS_NEEDS_MORE_INPUT. |
 
@@ -3046,6 +3182,8 @@ archive\lzma_sdk\Lzma2Dec_DecodeToDic(input_p input_dicLimit input_src input_src
 
 Источник: [Lzma2Dec.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Dec.h#L34) · [Lzma2Dec.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Dec.h#L49) · [Lzma2Dec.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Dec.h#L35) · [Lzma2Dec.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Dec.h#L42)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_4454b1bca4fa2361"></a>
 ## `Lzma2Dec_Init`
@@ -3054,7 +3192,7 @@ archive\lzma_sdk\Lzma2Dec_DecodeToDic(input_p input_dicLimit input_src input_src
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CLzma2Dec` | — |
+| `p` | `@CLzma2Dec` | Состояние распаковки LZMA. † |
 
 ```c
 void Lzma2Dec_Init ( CLzma2Dec * p )
@@ -3072,7 +3210,7 @@ archive\lzma_sdk\Lzma2Dec_Init(input_p)
 
 Источник: [Lzma2Dec.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Dec.h#L32)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_af80a79fc8a3bcc2"></a>
@@ -3082,10 +3220,10 @@ archive\lzma_sdk\Lzma2Dec_Init(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CLzma2Dec` | — |
+| `p` | `@CLzma2Dec` | Состояние распаковки LZMA. † |
 | `outSize` | `SizeT` | Размер выхода |
 | `src` | `@const_Byte` | — |
-| `srcLen` | `@SizeT` | — |
+| `srcLen` | `@SizeT` | Длина или размер данных, на которые ссылается `src`. † |
 | `checkFinishBlock` | `int` | Установить (checkFinishBlock = 1), если при достижении decoder.dicPos позиции blockMax необходимо прочитать все входные данные. |
 
 **Тип результата LMX:** `ELzma2ParseStatus`.
@@ -3106,6 +3244,8 @@ archive\lzma_sdk\Lzma2Dec_Parse(input_p input_outSize input_src input_srcLen inp
 
 Источник: [Lzma2Dec.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Dec.h#L79) · [Lzma2Dec.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Dec.h#L82) · [Lzma2Dec.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Dec.h#L80)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_b8abfc8ac2ef4898"></a>
 ## `Lzma2Decode`
@@ -3114,14 +3254,14 @@ archive\lzma_sdk\Lzma2Dec_Parse(input_p input_outSize input_src input_srcLen inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@Byte` | — |
-| `destLen` | `@SizeT` | — |
-| `src` | `@const_Byte` | — |
-| `srcLen` | `@SizeT` | — |
+| `dest` | `@Byte` | Целевое хранилище результата операции. † |
+| `destLen` | `@SizeT` | Длина или размер данных, на которые ссылается `dest`. † |
+| `src` | `@const_Byte` | Исходные данные операции. † |
+| `srcLen` | `@SizeT` | Длина или размер данных, на которые ссылается `src`. † |
 | `prop` | `Byte` | — |
 | `finishMode` | `ELzmaFinishMode` | Имеет значение только при достижении предела вывода (*destLen). LZMA_FINISH_ANY — использовать наименьшее число входных байтов. LZMA_FINISH_END — после декодирования прочитать маркер конца потока EndOfStream. |
 | `status` | `@ELzmaStatus` | Возможные значения: LZMA_STATUS_FINISHED_WITH_MARK, LZMA_STATUS_NOT_FINISHED. |
-| `alloc` | `ISzAllocPtr` | — |
+| `alloc` | `ISzAllocPtr` | Интерфейс выделения и освобождения памяти библиотеки сжатия. † |
 
 **Тип результата LMX:** `SRes`.
 
@@ -3146,6 +3286,8 @@ archive\lzma_sdk\Lzma2Decode(input_dest input_destLen input_src input_srcLen inp
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [Lzma2Dec.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Dec.h#L99) · [Lzma2Dec.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Dec.h#L116) · [Lzma2Dec.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Dec.h#L100) · [Lzma2Dec.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Dec.h#L107)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_e2b0589698563d9d"></a>
@@ -3175,6 +3317,8 @@ archive\lzma_sdk\Lzma2EncProps_Init(input_p)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_51f8e6813c822bd5"></a>
 ## `Lzma2EncProps_Normalize`
@@ -3203,6 +3347,8 @@ archive\lzma_sdk\Lzma2EncProps_Normalize(input_p)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_756b24afadc650b9"></a>
 ## `Lzma2Enc_Create`
@@ -3211,8 +3357,8 @@ archive\lzma_sdk\Lzma2EncProps_Normalize(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `alloc` | `ISzAllocPtr` | — |
-| `allocBig` | `ISzAllocPtr` | — |
+| `alloc` | `ISzAllocPtr` | Интерфейс выделения и освобождения памяти библиотеки сжатия. † |
+| `allocBig` | `ISzAllocPtr` | Интерфейс выделения и освобождения памяти библиотеки сжатия. † |
 
 **Тип результата LMX:** `CLzma2EncHandle`.
 
@@ -3234,6 +3380,8 @@ archive\lzma_sdk\Lzma2Enc_Create(input_alloc input_allocBig)
 
 Источник: [Lzma2Enc.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L42) · [Lzma2Enc.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L44)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_c0d11dec3f9aa958"></a>
 ## `Lzma2Enc_Destroy`
@@ -3242,7 +3390,7 @@ archive\lzma_sdk\Lzma2Enc_Create(input_alloc input_allocBig)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `CLzma2EncHandle` | — |
+| `p` | `CLzma2EncHandle` | Состояние кодера сжатия LZMA. † |
 
 ```c
 void Lzma2Enc_Destroy ( CLzma2EncHandle p )
@@ -3260,7 +3408,7 @@ archive\lzma_sdk\Lzma2Enc_Destroy(input_p)
 
 Источник: [Lzma2Enc.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L45)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_bbff482c048867b0"></a>
@@ -3270,14 +3418,14 @@ archive\lzma_sdk\Lzma2Enc_Destroy(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `CLzma2EncHandle` | — |
-| `outStream` | `ISeqOutStreamPtr` | — |
+| `p` | `CLzma2EncHandle` | Состояние кодера сжатия LZMA. † |
+| `outStream` | `ISeqOutStreamPtr` | Интерфейс выходного потока закодированных или декодированных байтов. † |
 | `outBuf` | `@Byte` | — |
-| `outBufSize` | `@size_t` | — |
-| `inStream` | `ISeqInStreamPtr` | — |
+| `outBufSize` | `@size_t` | Длина или размер данных, на которые ссылается `outBuf`. † |
+| `inStream` | `ISeqInStreamPtr` | Интерфейс входного потока сжатых или несжатых байтов. † |
 | `inData` | `@const_Byte` | — |
-| `inDataSize` | `size_t` | — |
-| `progress` | `ICompressProgressPtr` | — |
+| `inDataSize` | `size_t` | Длина или размер данных, на которые ссылается `inData`. † |
+| `progress` | `ICompressProgressPtr` | Интерфейс сообщения о ходе операции сжатия. † |
 
 **Тип результата LMX:** `SRes`.
 
@@ -3297,7 +3445,7 @@ archive\lzma_sdk\Lzma2Enc_Encode2(input_p input_outStream input_outBuf input_out
 
 Источник: [Lzma2Enc.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L49)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_151d319bdff3ecf1"></a>
@@ -3307,7 +3455,7 @@ archive\lzma_sdk\Lzma2Enc_Encode2(input_p input_outStream input_outBuf input_out
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `CLzma2EncHandle` | — |
+| `p` | `CLzma2EncHandle` | Состояние кодера сжатия LZMA. † |
 | `expectedDataSiize` | `UInt64` | — |
 
 ```c
@@ -3326,7 +3474,7 @@ archive\lzma_sdk\Lzma2Enc_SetDataSize(input_p input_expectedDataSiize)
 
 Источник: [Lzma2Enc.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L47)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_ca29934f029a232d"></a>
@@ -3336,7 +3484,7 @@ archive\lzma_sdk\Lzma2Enc_SetDataSize(input_p input_expectedDataSiize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `CLzma2EncHandle` | — |
+| `p` | `CLzma2EncHandle` | Состояние кодера сжатия LZMA. † |
 | `props` | `@const_CLzma2EncProps` | — |
 
 **Тип результата LMX:** `SRes`.
@@ -3357,7 +3505,7 @@ archive\lzma_sdk\Lzma2Enc_SetProps(input_p input_props)
 
 Источник: [Lzma2Enc.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L46)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_ebd4f68894271d78"></a>
@@ -3367,7 +3515,7 @@ archive\lzma_sdk\Lzma2Enc_SetProps(input_p input_props)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `CLzma2EncHandle` | — |
+| `p` | `CLzma2EncHandle` | Состояние кодера сжатия LZMA. † |
 
 **Тип результата LMX:** `Byte`.
 
@@ -3387,7 +3535,7 @@ archive\lzma_sdk\Lzma2Enc_WriteProperties(input_p)
 
 Источник: [Lzma2Enc.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L48)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_b1342c6a681d7eaa"></a>
@@ -3422,6 +3570,8 @@ archive\lzma_sdk\Lzma86_Decode(input_dest input_destLen input_src input_srcLen)
 
 Источник: [Lzma86.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma86.h#L89) · [Lzma86.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma86.h#L107) · [Lzma86.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma86.h#L92) · [Lzma86.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma86.h#L93) · [Lzma86.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma86.h#L94) · [Lzma86.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma86.h#L95)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_85de16af4b40dca2"></a>
 ## `Lzma86_Encode`
@@ -3430,10 +3580,10 @@ archive\lzma_sdk\Lzma86_Decode(input_dest input_destLen input_src input_srcLen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@Byte` | — |
-| `destLen` | `@size_t` | — |
-| `src` | `@const_Byte` | — |
-| `srcLen` | `size_t` | — |
+| `dest` | `@Byte` | Целевое хранилище результата операции. † |
+| `destLen` | `@size_t` | Длина или размер данных, на которые ссылается `dest`. † |
+| `src` | `@const_Byte` | Исходные данные операции. † |
+| `srcLen` | `size_t` | Длина или размер данных, на которые ссылается `src`. † |
 | `level` | `int` | — |
 | `dictSize` | `UInt32` | — |
 | `filterMode` | `int` | — |
@@ -3456,7 +3606,7 @@ archive\lzma_sdk\Lzma86_Encode(input_dest input_destLen input_src input_srcLen i
 
 Источник: [Lzma86.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma86.h#L71)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_41feba63899392cc"></a>
@@ -3489,6 +3639,8 @@ archive\lzma_sdk\Lzma86_GetUnpackSize(input_src input_srcLen input_unpackSize)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [Lzma86.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma86.h#L75) · [Lzma86.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma86.h#L87) · [Lzma86.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma86.h#L78) · [Lzma86.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma86.h#L79) · [Lzma86.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma86.h#L81)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_dbb5fe3d0f1a2708"></a>
@@ -3588,6 +3740,8 @@ archive\lzma_sdk\LzmaCompress(input_dest input_destLen input_src input_srcLen in
 
 Источник: [LzmaLib.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L28) · [LzmaLib.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L103) · [LzmaLib.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L89) · [LzmaLib.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L90) · [LzmaLib.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L59) · [LzmaLib.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L80) · [LzmaLib.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L66) · [LzmaLib.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L40) · [LzmaLib.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L70) · [LzmaLib.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L85) · [LzmaLib.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L104) · [LzmaLib.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L76) · [LzmaLib.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L91) · [LzmaLib.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L92)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_38050a1c80788e0f"></a>
 ## `LzmaDec_Allocate`
@@ -3596,10 +3750,10 @@ archive\lzma_sdk\LzmaCompress(input_dest input_destLen input_src input_srcLen in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CLzmaDec` | — |
+| `p` | `@CLzmaDec` | Состояние распаковки LZMA. † |
 | `props` | `@const_Byte` | — |
-| `propsSize` | `uint` | — |
-| `alloc` | `ISzAllocPtr` | — |
+| `propsSize` | `uint` | Длина или размер данных, на которые ссылается `props`. † |
+| `alloc` | `ISzAllocPtr` | Интерфейс выделения и освобождения памяти библиотеки сжатия. † |
 
 **Тип результата LMX:** `SRes`.
 
@@ -3619,7 +3773,7 @@ archive\lzma_sdk\LzmaDec_Allocate(input_p input_props input_propsSize input_allo
 
 Источник: [LzmaDec.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaDec.h#L143)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_bfa5133ef6dbb568"></a>
@@ -3629,10 +3783,10 @@ archive\lzma_sdk\LzmaDec_Allocate(input_p input_props input_propsSize input_allo
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CLzmaDec` | — |
+| `p` | `@CLzmaDec` | Состояние распаковки LZMA. † |
 | `props` | `@const_Byte` | — |
-| `propsSize` | `uint` | — |
-| `alloc` | `ISzAllocPtr` | — |
+| `propsSize` | `uint` | Длина или размер данных, на которые ссылается `props`. † |
+| `alloc` | `ISzAllocPtr` | Интерфейс выделения и освобождения памяти библиотеки сжатия. † |
 
 **Тип результата LMX:** `SRes`.
 
@@ -3658,6 +3812,8 @@ archive\lzma_sdk\LzmaDec_AllocateProbs(input_p input_props input_propsSize input
 
 Источник: [LzmaDec.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaDec.h#L128) · [LzmaDec.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaDec.h#L140)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_ee6c3eba5faf4fa7"></a>
 ## `LzmaDec_DecodeToBuf`
@@ -3666,11 +3822,11 @@ archive\lzma_sdk\LzmaDec_AllocateProbs(input_p input_props input_propsSize input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CLzmaDec` | — |
-| `dest` | `@Byte` | — |
-| `destLen` | `@SizeT` | — |
-| `src` | `@const_Byte` | — |
-| `srcLen` | `@SizeT` | — |
+| `p` | `@CLzmaDec` | Состояние распаковки LZMA. † |
+| `dest` | `@Byte` | Целевое хранилище результата операции. † |
+| `destLen` | `@SizeT` | Длина или размер данных, на которые ссылается `dest`. † |
+| `src` | `@const_Byte` | Исходные данные операции. † |
+| `srcLen` | `@SizeT` | Длина или размер данных, на которые ссылается `src`. † |
 | `finishMode` | `ELzmaFinishMode` | Имеет значение только при достижении предельного объёма вывода (*destLen). LZMA_FINISH_ANY — декодировать только destLen байтов. LZMA_FINISH_END — поток должен завершиться после (*destLen). |
 | `status` | `@ELzmaStatus` | — |
 
@@ -3699,6 +3855,8 @@ archive\lzma_sdk\LzmaDec_DecodeToBuf(input_p input_dest input_destLen input_src 
 
 Источник: [LzmaDec.h:194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaDec.h#L194) · [LzmaDec.h:205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaDec.h#L205) · [LzmaDec.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaDec.h#L199)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_ab84a067825a1aa5"></a>
 ## `LzmaDec_DecodeToDic`
@@ -3707,10 +3865,10 @@ archive\lzma_sdk\LzmaDec_DecodeToBuf(input_p input_dest input_destLen input_src 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CLzmaDec` | — |
+| `p` | `@CLzmaDec` | Состояние распаковки LZMA. † |
 | `dicLimit` | `SizeT` | — |
-| `src` | `@const_Byte` | — |
-| `srcLen` | `@SizeT` | — |
+| `src` | `@const_Byte` | Исходные данные операции. † |
+| `srcLen` | `@SizeT` | Длина или размер данных, на которые ссылается `src`. † |
 | `finishMode` | `ELzmaFinishMode` | Имеет значение только при достижении предела вывода dicLimit. LZMA_FINISH_ANY — декодировать только dicLimit байтов. LZMA_FINISH_END — поток должен завершиться после dicLimit. |
 | `status` | `@ELzmaStatus` | Возможные значения: LZMA_STATUS_FINISHED_WITH_MARK, LZMA_STATUS_NOT_FINISHED, LZMA_STATUS_NEEDS_MORE_INPUT, LZMA_STATUS_MAYBE_FINISHED_WITHOUT_MARK. |
 
@@ -3748,6 +3906,8 @@ archive\lzma_sdk\LzmaDec_DecodeToDic(input_p input_dicLimit input_src input_srcL
 
 Источник: [LzmaDec.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaDec.h#L167) · [LzmaDec.h:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaDec.h#L188) · [LzmaDec.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaDec.h#L172) · [LzmaDec.h:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaDec.h#L179)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_5a1efea6cb596ca7"></a>
 ## `LzmaDec_Free`
@@ -3756,8 +3916,8 @@ archive\lzma_sdk\LzmaDec_DecodeToDic(input_p input_dicLimit input_src input_srcL
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CLzmaDec` | — |
-| `alloc` | `ISzAllocPtr` | — |
+| `p` | `@CLzmaDec` | Состояние распаковки LZMA. † |
+| `alloc` | `ISzAllocPtr` | Интерфейс выделения и освобождения памяти библиотеки сжатия. † |
 
 ```c
 void LzmaDec_Free ( CLzmaDec * p , ISzAllocPtr alloc )
@@ -3775,7 +3935,7 @@ archive\lzma_sdk\LzmaDec_Free(input_p input_alloc)
 
 Источник: [LzmaDec.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaDec.h#L144)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_0d7cab883232dacf"></a>
@@ -3785,8 +3945,8 @@ archive\lzma_sdk\LzmaDec_Free(input_p input_alloc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CLzmaDec` | — |
-| `alloc` | `ISzAllocPtr` | — |
+| `p` | `@CLzmaDec` | Состояние распаковки LZMA. † |
+| `alloc` | `ISzAllocPtr` | Интерфейс выделения и освобождения памяти библиотеки сжатия. † |
 
 ```c
 void LzmaDec_FreeProbs ( CLzmaDec * p , ISzAllocPtr alloc )
@@ -3804,7 +3964,7 @@ archive\lzma_sdk\LzmaDec_FreeProbs(input_p input_alloc)
 
 Источник: [LzmaDec.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaDec.h#L141)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_f0a58eb6bf2125ca"></a>
@@ -3814,7 +3974,7 @@ archive\lzma_sdk\LzmaDec_FreeProbs(input_p input_alloc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CLzmaDec` | — |
+| `p` | `@CLzmaDec` | Состояние распаковки LZMA. † |
 
 ```c
 void LzmaDec_Init ( CLzmaDec * p )
@@ -3832,7 +3992,7 @@ archive\lzma_sdk\LzmaDec_Init(input_p)
 
 Источник: [LzmaDec.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaDec.h#L79)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_10053ab7084b6456"></a>
@@ -3842,15 +4002,15 @@ archive\lzma_sdk\LzmaDec_Init(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@Byte` | — |
-| `destLen` | `@SizeT` | — |
-| `src` | `@const_Byte` | — |
-| `srcLen` | `@SizeT` | — |
+| `dest` | `@Byte` | Целевое хранилище результата операции. † |
+| `destLen` | `@SizeT` | Длина или размер данных, на которые ссылается `dest`. † |
+| `src` | `@const_Byte` | Исходные данные операции. † |
+| `srcLen` | `@SizeT` | Длина или размер данных, на которые ссылается `src`. † |
 | `propData` | `@const_Byte` | — |
 | `propSize` | `uint` | — |
 | `finishMode` | `ELzmaFinishMode` | Имеет значение только при достижении предельного объёма вывода (*destLen). LZMA_FINISH_ANY — декодировать только destLen байтов. LZMA_FINISH_END — поток должен завершиться после (*destLen). |
 | `status` | `@ELzmaStatus` | Возможные значения: LZMA_STATUS_FINISHED_WITH_MARK, LZMA_STATUS_NOT_FINISHED, LZMA_STATUS_MAYBE_FINISHED_WITHOUT_MARK. |
-| `alloc` | `ISzAllocPtr` | — |
+| `alloc` | `ISzAllocPtr` | Интерфейс выделения и освобождения памяти библиотеки сжатия. † |
 
 **Тип результата LMX:** `SRes`.
 
@@ -3883,6 +4043,8 @@ archive\lzma_sdk\LzmaDecode(input_dest input_destLen input_src input_srcLen inpu
 
 Источник: [LzmaDec.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaDec.h#L211) · [LzmaDec.h:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaDec.h#L231) · [LzmaDec.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaDec.h#L213) · [LzmaDec.h:220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaDec.h#L220)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_aa6ea01878db3f15"></a>
 ## `LzmaEncProps_GetDictSize`
@@ -3913,6 +4075,8 @@ archive\lzma_sdk\LzmaEncProps_GetDictSize(input_props2)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_34172ad2da898484"></a>
 ## `LzmaEncProps_Init`
@@ -3940,6 +4104,8 @@ archive\lzma_sdk\LzmaEncProps_Init(input_p)
 Источник: [LzmaEnc.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L41)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_d33cd1e66e3ff8dd"></a>
@@ -3969,6 +4135,8 @@ archive\lzma_sdk\LzmaEncProps_Normalize(input_p)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_94339ddec32d49c6"></a>
 ## `LzmaEnc_Create`
@@ -3977,7 +4145,7 @@ archive\lzma_sdk\LzmaEncProps_Normalize(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `alloc` | `ISzAllocPtr` | — |
+| `alloc` | `ISzAllocPtr` | Интерфейс выделения и освобождения памяти библиотеки сжатия. † |
 
 **Тип результата LMX:** `CLzmaEncHandle`.
 
@@ -3999,6 +4167,8 @@ archive\lzma_sdk\LzmaEnc_Create(input_alloc)
 
 Источник: [LzmaEnc.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L61) · [LzmaEnc.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L63)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_932e9d642a4e8b86"></a>
 ## `LzmaEnc_Destroy`
@@ -4007,9 +4177,9 @@ archive\lzma_sdk\LzmaEnc_Create(input_alloc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `CLzmaEncHandle` | — |
-| `alloc` | `ISzAllocPtr` | — |
-| `allocBig` | `ISzAllocPtr` | — |
+| `p` | `CLzmaEncHandle` | Состояние кодера сжатия LZMA. † |
+| `alloc` | `ISzAllocPtr` | Интерфейс выделения и освобождения памяти библиотеки сжатия. † |
+| `allocBig` | `ISzAllocPtr` | Интерфейс выделения и освобождения памяти библиотеки сжатия. † |
 
 ```c
 void LzmaEnc_Destroy ( CLzmaEncHandle p , ISzAllocPtr alloc , ISzAllocPtr allocBig )
@@ -4027,7 +4197,7 @@ archive\lzma_sdk\LzmaEnc_Destroy(input_p input_alloc input_allocBig)
 
 Источник: [LzmaEnc.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L64)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_3c868520d8d317e5"></a>
@@ -4037,12 +4207,12 @@ archive\lzma_sdk\LzmaEnc_Destroy(input_p input_alloc input_allocBig)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `CLzmaEncHandle` | — |
-| `outStream` | `ISeqOutStreamPtr` | — |
-| `inStream` | `ISeqInStreamPtr` | — |
-| `progress` | `ICompressProgressPtr` | — |
-| `alloc` | `ISzAllocPtr` | — |
-| `allocBig` | `ISzAllocPtr` | — |
+| `p` | `CLzmaEncHandle` | Состояние кодера сжатия LZMA. † |
+| `outStream` | `ISeqOutStreamPtr` | Интерфейс выходного потока закодированных или декодированных байтов. † |
+| `inStream` | `ISeqInStreamPtr` | Интерфейс входного потока сжатых или несжатых байтов. † |
+| `progress` | `ICompressProgressPtr` | Интерфейс сообщения о ходе операции сжатия. † |
+| `alloc` | `ISzAllocPtr` | Интерфейс выделения и освобождения памяти библиотеки сжатия. † |
+| `allocBig` | `ISzAllocPtr` | Интерфейс выделения и освобождения памяти библиотеки сжатия. † |
 
 **Тип результата LMX:** `SRes`.
 
@@ -4062,7 +4232,7 @@ archive\lzma_sdk\LzmaEnc_Encode(input_p input_outStream input_inStream input_pro
 
 Источник: [LzmaEnc.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L71)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_b51c9756c01df2e8"></a>
@@ -4072,7 +4242,7 @@ archive\lzma_sdk\LzmaEnc_Encode(input_p input_outStream input_inStream input_pro
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `CLzmaEncHandle` | — |
+| `p` | `CLzmaEncHandle` | Состояние кодера сжатия LZMA. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -4092,7 +4262,7 @@ archive\lzma_sdk\LzmaEnc_IsWriteEndMark(input_p)
 
 Источник: [LzmaEnc.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L69)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_20ac83f2ab6dd867"></a>
@@ -4102,15 +4272,15 @@ archive\lzma_sdk\LzmaEnc_IsWriteEndMark(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `CLzmaEncHandle` | — |
-| `dest` | `@Byte` | — |
-| `destLen` | `@SizeT` | — |
-| `src` | `@const_Byte` | — |
-| `srcLen` | `SizeT` | — |
+| `p` | `CLzmaEncHandle` | Состояние кодера сжатия LZMA. † |
+| `dest` | `@Byte` | Целевое хранилище результата операции. † |
+| `destLen` | `@SizeT` | Длина или размер данных, на которые ссылается `dest`. † |
+| `src` | `@const_Byte` | Исходные данные операции. † |
+| `srcLen` | `SizeT` | Длина или размер данных, на которые ссылается `src`. † |
 | `writeEndMark` | `int` | — |
-| `progress` | `ICompressProgressPtr` | — |
-| `alloc` | `ISzAllocPtr` | — |
-| `allocBig` | `ISzAllocPtr` | — |
+| `progress` | `ICompressProgressPtr` | Интерфейс сообщения о ходе операции сжатия. † |
+| `alloc` | `ISzAllocPtr` | Интерфейс выделения и освобождения памяти библиотеки сжатия. † |
+| `allocBig` | `ISzAllocPtr` | Интерфейс выделения и освобождения памяти библиотеки сжатия. † |
 
 **Тип результата LMX:** `SRes`.
 
@@ -4130,7 +4300,7 @@ archive\lzma_sdk\LzmaEnc_MemEncode(input_p input_dest input_destLen input_src in
 
 Источник: [LzmaEnc.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L73)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_00806b834bf773df"></a>
@@ -4140,7 +4310,7 @@ archive\lzma_sdk\LzmaEnc_MemEncode(input_p input_dest input_destLen input_src in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `CLzmaEncHandle` | — |
+| `p` | `CLzmaEncHandle` | Состояние кодера сжатия LZMA. † |
 | `expectedDataSiize` | `UInt64` | — |
 
 ```c
@@ -4159,7 +4329,7 @@ archive\lzma_sdk\LzmaEnc_SetDataSize(input_p input_expectedDataSiize)
 
 Источник: [LzmaEnc.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L67)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_edbef6ce52337374"></a>
@@ -4169,7 +4339,7 @@ archive\lzma_sdk\LzmaEnc_SetDataSize(input_p input_expectedDataSiize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `CLzmaEncHandle` | — |
+| `p` | `CLzmaEncHandle` | Состояние кодера сжатия LZMA. † |
 | `props` | `@const_CLzmaEncProps` | — |
 
 **Тип результата LMX:** `SRes`.
@@ -4190,7 +4360,7 @@ archive\lzma_sdk\LzmaEnc_SetProps(input_p input_props)
 
 Источник: [LzmaEnc.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L66)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_e44bc8909a8ba438"></a>
@@ -4200,7 +4370,7 @@ archive\lzma_sdk\LzmaEnc_SetProps(input_p input_props)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `CLzmaEncHandle` | — |
+| `p` | `CLzmaEncHandle` | Состояние кодера сжатия LZMA. † |
 | `properties` | `@Byte` | — |
 | `size` | `@SizeT` | — |
 
@@ -4222,7 +4392,7 @@ archive\lzma_sdk\LzmaEnc_WriteProperties(input_p input_properties input_size)
 
 Источник: [LzmaEnc.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L68)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_93b2bea978caf310"></a>
@@ -4232,17 +4402,17 @@ archive\lzma_sdk\LzmaEnc_WriteProperties(input_p input_properties input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@Byte` | — |
-| `destLen` | `@SizeT` | — |
-| `src` | `@const_Byte` | — |
-| `srcLen` | `SizeT` | — |
+| `dest` | `@Byte` | Целевое хранилище результата операции. † |
+| `destLen` | `@SizeT` | Длина или размер данных, на которые ссылается `dest`. † |
+| `src` | `@const_Byte` | Исходные данные операции. † |
+| `srcLen` | `SizeT` | Длина или размер данных, на которые ссылается `src`. † |
 | `props` | `@const_CLzmaEncProps` | — |
 | `propsEncoded` | `@Byte` | — |
-| `propsSize` | `@SizeT` | — |
+| `propsSize` | `@SizeT` | Длина или размер данных, на которые ссылается `props`. † |
 | `writeEndMark` | `int` | — |
-| `progress` | `ICompressProgressPtr` | — |
-| `alloc` | `ISzAllocPtr` | — |
-| `allocBig` | `ISzAllocPtr` | — |
+| `progress` | `ICompressProgressPtr` | Интерфейс сообщения о ходе операции сжатия. † |
+| `alloc` | `ISzAllocPtr` | Интерфейс выделения и освобождения памяти библиотеки сжатия. † |
+| `allocBig` | `ISzAllocPtr` | Интерфейс выделения и освобождения памяти библиотеки сжатия. † |
 
 **Тип результата LMX:** `SRes`.
 
@@ -4262,7 +4432,7 @@ archive\lzma_sdk\LzmaEncode(input_dest input_destLen input_src input_srcLen inpu
 
 Источник: [LzmaEnc.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L79)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_cba760168e78c782"></a>
@@ -4297,6 +4467,8 @@ archive\lzma_sdk\LzmaProps_Decode(input_p input_data input_size)
 
 Источник: [LzmaDec.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaDec.h#L37) · [LzmaDec.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaDec.h#L43)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_2c17b07ecf284df4"></a>
 ## `LzmaUncompress`
@@ -4310,7 +4482,7 @@ archive\lzma_sdk\LzmaProps_Decode(input_p input_data input_size)
 | `src` | `const_uchar_ptr` | Входные данные |
 | `srcLen` | `@SizeT` | Размер входных данных. |
 | `props` | `const_uchar_ptr` | — |
-| `propsSize` | `size_t` | — |
+| `propsSize` | `size_t` | Длина или размер данных, на которые ссылается `props`. † |
 
 **Тип результата LMX:** `Z7_STDAPI`.
 
@@ -4333,6 +4505,8 @@ archive\lzma_sdk\LzmaUncompress(input_dest input_destLen input_src input_srcLen 
 
 Источник: [LzmaLib.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L114) · [LzmaLib.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L133) · [LzmaLib.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L118) · [LzmaLib.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L119) · [LzmaLib.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L120) · [LzmaLib.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L121)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_fc64aeac41e0f916"></a>
 ## `ManualResetEvent_Create`
@@ -4341,7 +4515,7 @@ archive\lzma_sdk\LzmaUncompress(input_dest input_destLen input_src input_srcLen 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CManualResetEvent` | — |
+| `p` | `@CManualResetEvent` | Объект события синхронизации потоков. † |
 | `signaled` | `int` | — |
 
 **Тип результата LMX:** `WRes`.
@@ -4362,7 +4536,7 @@ archive\lzma_sdk\ManualResetEvent_Create(input_p input_signaled)
 
 Источник: [Threads.h:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L171)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_4d3679c85b996b1f"></a>
@@ -4372,7 +4546,7 @@ archive\lzma_sdk\ManualResetEvent_Create(input_p input_signaled)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CManualResetEvent` | — |
+| `p` | `@CManualResetEvent` | Объект события синхронизации потоков. † |
 
 **Тип результата LMX:** `WRes`.
 
@@ -4392,7 +4566,7 @@ archive\lzma_sdk\ManualResetEvent_CreateNotSignaled(input_p)
 
 Источник: [Threads.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L172)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_2decd468b05e047f"></a>
@@ -4402,7 +4576,7 @@ archive\lzma_sdk\ManualResetEvent_CreateNotSignaled(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CMatchFinderMt` | — |
+| `p` | `@CMatchFinderMt` | Состояние поиска повторяющихся последовательностей входных данных. † |
 
 ```c
 void MatchFinderMt_Construct ( CMatchFinderMt * p )
@@ -4422,6 +4596,8 @@ archive\lzma_sdk\MatchFinderMt_Construct(input_p)
 
 Источник: [LzFindMt.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFindMt.h#L100) · [LzFindMt.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFindMt.h#L101)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_15551a859b7b8309"></a>
 ## `MatchFinderMt_Create`
@@ -4430,12 +4606,12 @@ archive\lzma_sdk\MatchFinderMt_Construct(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CMatchFinderMt` | — |
+| `p` | `@CMatchFinderMt` | Состояние поиска повторяющихся последовательностей входных данных. † |
 | `historySize` | `UInt32` | — |
 | `keepAddBufferBefore` | `UInt32` | — |
 | `matchMaxLen` | `UInt32` | — |
 | `keepAddBufferAfter` | `UInt32` | — |
-| `alloc` | `ISzAllocPtr` | — |
+| `alloc` | `ISzAllocPtr` | Интерфейс выделения и освобождения памяти библиотеки сжатия. † |
 
 **Тип результата LMX:** `SRes`.
 
@@ -4455,7 +4631,7 @@ archive\lzma_sdk\MatchFinderMt_Create(input_p input_historySize input_keepAddBuf
 
 Источник: [LzFindMt.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFindMt.h#L104)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_02ae59eb95277dff"></a>
@@ -4465,7 +4641,7 @@ archive\lzma_sdk\MatchFinderMt_Create(input_p input_historySize input_keepAddBuf
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CMatchFinderMt` | — |
+| `p` | `@CMatchFinderMt` | Состояние поиска повторяющихся последовательностей входных данных. † |
 | `vTable` | `@IMatchFinder2` | — |
 
 ```c
@@ -4484,7 +4660,7 @@ archive\lzma_sdk\MatchFinderMt_CreateVTable(input_p input_vTable)
 
 Источник: [LzFindMt.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFindMt.h#L106)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_f85d5c0243dc442b"></a>
@@ -4494,8 +4670,8 @@ archive\lzma_sdk\MatchFinderMt_CreateVTable(input_p input_vTable)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CMatchFinderMt` | — |
-| `alloc` | `ISzAllocPtr` | — |
+| `p` | `@CMatchFinderMt` | Состояние поиска повторяющихся последовательностей входных данных. † |
+| `alloc` | `ISzAllocPtr` | Интерфейс выделения и освобождения памяти библиотеки сжатия. † |
 
 ```c
 void MatchFinderMt_Destruct ( CMatchFinderMt * p , ISzAllocPtr alloc )
@@ -4513,7 +4689,7 @@ archive\lzma_sdk\MatchFinderMt_Destruct(input_p input_alloc)
 
 Источник: [LzFindMt.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFindMt.h#L102)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_653465804516f13d"></a>
@@ -4523,7 +4699,7 @@ archive\lzma_sdk\MatchFinderMt_Destruct(input_p input_alloc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CMatchFinderMt` | — |
+| `p` | `@CMatchFinderMt` | Состояние поиска повторяющихся последовательностей входных данных. † |
 
 **Тип результата LMX:** `SRes`.
 
@@ -4545,6 +4721,8 @@ archive\lzma_sdk\MatchFinderMt_InitMt(input_p)
 
 Источник: [LzFindMt.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFindMt.h#L108) · [LzFindMt.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFindMt.h#L109)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_3f477c10165e161d"></a>
 ## `MatchFinderMt_ReleaseStream`
@@ -4553,7 +4731,7 @@ archive\lzma_sdk\MatchFinderMt_InitMt(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CMatchFinderMt` | — |
+| `p` | `@CMatchFinderMt` | Состояние поиска повторяющихся последовательностей входных данных. † |
 
 ```c
 void MatchFinderMt_ReleaseStream ( CMatchFinderMt * p )
@@ -4571,7 +4749,7 @@ archive\lzma_sdk\MatchFinderMt_ReleaseStream(input_p)
 
 Источник: [LzFindMt.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFindMt.h#L110)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_9386629ab08056eb"></a>
@@ -4581,7 +4759,7 @@ archive\lzma_sdk\MatchFinderMt_ReleaseStream(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CMatchFinder` | — |
+| `p` | `@CMatchFinder` | Состояние поиска повторяющихся последовательностей входных данных. † |
 
 ```c
 void MatchFinder_Construct ( CMatchFinder * p )
@@ -4599,7 +4777,7 @@ archive\lzma_sdk\MatchFinder_Construct(input_p)
 
 Источник: [LzFind.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFind.h#L72)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_ec1d568e1489a8eb"></a>
@@ -4609,12 +4787,12 @@ archive\lzma_sdk\MatchFinder_Construct(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CMatchFinder` | — |
+| `p` | `@CMatchFinder` | Состояние поиска повторяющихся последовательностей входных данных. † |
 | `historySize` | `UInt32` | — |
 | `keepAddBufferBefore` | `UInt32` | — |
 | `matchMaxLen` | `UInt32` | — |
 | `keepAddBufferAfter` | `UInt32` | — |
-| `alloc` | `ISzAllocPtr` | — |
+| `alloc` | `ISzAllocPtr` | Интерфейс выделения и освобождения памяти библиотеки сжатия. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4634,7 +4812,7 @@ archive\lzma_sdk\MatchFinder_Create(input_p input_historySize input_keepAddBuffe
 
 Источник: [LzFind.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFind.h#L99)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_9aee373ca7867b61"></a>
@@ -4644,7 +4822,7 @@ archive\lzma_sdk\MatchFinder_Create(input_p input_historySize input_keepAddBuffe
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CMatchFinder` | — |
+| `p` | `@CMatchFinder` | Состояние поиска повторяющихся последовательностей входных данных. † |
 | `vTable` | `@IMatchFinder2` | — |
 
 ```c
@@ -4663,7 +4841,7 @@ archive\lzma_sdk\MatchFinder_CreateVTable(input_p input_vTable)
 
 Источник: [LzFind.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFind.h#L142)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_c2cdd034a93dcdfa"></a>
@@ -4673,8 +4851,8 @@ archive\lzma_sdk\MatchFinder_CreateVTable(input_p input_vTable)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CMatchFinder` | — |
-| `alloc` | `ISzAllocPtr` | — |
+| `p` | `@CMatchFinder` | Состояние поиска повторяющихся последовательностей входных данных. † |
+| `alloc` | `ISzAllocPtr` | Интерфейс выделения и освобождения памяти библиотеки сжатия. † |
 
 ```c
 void MatchFinder_Free ( CMatchFinder * p , ISzAllocPtr alloc )
@@ -4692,7 +4870,7 @@ archive\lzma_sdk\MatchFinder_Free(input_p input_alloc)
 
 Источник: [LzFind.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFind.h#L102)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_c4a4fe4a12ab3a91"></a>
@@ -4722,6 +4900,8 @@ archive\lzma_sdk\MatchFinder_Init(input_p)
 
 Источник: [LzFind.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFind.h#L147) · [LzFind.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFind.h#L148)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_7c5847136ffb4713"></a>
 ## `MatchFinder_Init_4`
@@ -4730,7 +4910,7 @@ archive\lzma_sdk\MatchFinder_Init(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CMatchFinder` | — |
+| `p` | `@CMatchFinder` | Состояние поиска повторяющихся последовательностей входных данных. † |
 
 ```c
 void MatchFinder_Init_4 ( CMatchFinder * p )
@@ -4748,7 +4928,7 @@ archive\lzma_sdk\MatchFinder_Init_4(input_p)
 
 Источник: [LzFind.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFind.h#L146)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_a85fa87d89593bbb"></a>
@@ -4758,7 +4938,7 @@ archive\lzma_sdk\MatchFinder_Init_4(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CMatchFinder` | — |
+| `p` | `@CMatchFinder` | Состояние поиска повторяющихся последовательностей входных данных. † |
 
 ```c
 void MatchFinder_Init_HighHash ( CMatchFinder * p )
@@ -4776,7 +4956,7 @@ archive\lzma_sdk\MatchFinder_Init_HighHash(input_p)
 
 Источник: [LzFind.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFind.h#L145)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_c4d3981d8c654952"></a>
@@ -4786,7 +4966,7 @@ archive\lzma_sdk\MatchFinder_Init_HighHash(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CMatchFinder` | — |
+| `p` | `@CMatchFinder` | Состояние поиска повторяющихся последовательностей входных данных. † |
 
 ```c
 void MatchFinder_Init_LowHash ( CMatchFinder * p )
@@ -4804,7 +4984,7 @@ archive\lzma_sdk\MatchFinder_Init_LowHash(input_p)
 
 Источник: [LzFind.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFind.h#L144)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_2f61eaf6328d196d"></a>
@@ -4814,7 +4994,7 @@ archive\lzma_sdk\MatchFinder_Init_LowHash(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CMatchFinder` | — |
+| `p` | `@CMatchFinder` | Состояние поиска повторяющихся последовательностей входных данных. † |
 
 ```c
 void MatchFinder_MoveBlock ( CMatchFinder * p )
@@ -4834,6 +5014,8 @@ archive\lzma_sdk\MatchFinder_MoveBlock(input_p)
 
 Источник: [LzFind.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFind.h#L68) · [LzFind.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFind.h#L69)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_5101770240f841b1"></a>
 ## `MatchFinder_NeedMove`
@@ -4842,7 +5024,7 @@ archive\lzma_sdk\MatchFinder_MoveBlock(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CMatchFinder` | — |
+| `p` | `@CMatchFinder` | Состояние поиска повторяющихся последовательностей входных данных. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4864,6 +5046,8 @@ archive\lzma_sdk\MatchFinder_NeedMove(input_p)
 
 Источник: [LzFind.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFind.h#L60) · [LzFind.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFind.h#L67)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_04364e121ba41e3d"></a>
 ## `MatchFinder_Normalize3`
@@ -4874,7 +5058,7 @@ archive\lzma_sdk\MatchFinder_NeedMove(input_p)
 |---|---|---|
 | `subValue` | `UInt32` | — |
 | `items` | `@CLzRef` | — |
-| `numItems` | `size_t` | — |
+| `numItems` | `size_t` | Количество элементов `items`. † |
 
 ```c
 void MatchFinder_Normalize3 ( UInt32 subValue , CLzRef * items , size_t numItems )
@@ -4892,7 +5076,7 @@ archive\lzma_sdk\MatchFinder_Normalize3(input_subValue input_items input_numItem
 
 Источник: [LzFind.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFind.h#L103)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_89f4e0a903af3406"></a>
@@ -4902,7 +5086,7 @@ archive\lzma_sdk\MatchFinder_Normalize3(input_subValue input_items input_numItem
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CMatchFinder` | — |
+| `p` | `@CMatchFinder` | Состояние поиска повторяющихся последовательностей входных данных. † |
 
 ```c
 void MatchFinder_ReadIfRequired ( CMatchFinder * p )
@@ -4920,7 +5104,7 @@ archive\lzma_sdk\MatchFinder_ReadIfRequired(input_p)
 
 Источник: [LzFind.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFind.h#L70)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_35ec9d373ef14646"></a>
@@ -4952,6 +5136,8 @@ archive\lzma_sdk\MidAlloc(input_size)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_6dca5f3800472f9b"></a>
 ## `MidFree`
@@ -4980,6 +5166,8 @@ archive\lzma_sdk\MidFree(input_address)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_c1e196b2e7279b82"></a>
 ## `MtCoder_Code`
@@ -4988,7 +5176,7 @@ archive\lzma_sdk\MidFree(input_address)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CMtCoder` | — |
+| `p` | `@CMtCoder` | Состояние многопоточного сжатия или распаковки. † |
 
 **Тип результата LMX:** `SRes`.
 
@@ -5008,7 +5196,7 @@ archive\lzma_sdk\MtCoder_Code(input_p)
 
 Источник: [MtCoder.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtCoder.h#L136)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_996a3b21e3253d90"></a>
@@ -5018,7 +5206,7 @@ archive\lzma_sdk\MtCoder_Code(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CMtCoder` | — |
+| `p` | `@CMtCoder` | Состояние многопоточного сжатия или распаковки. † |
 
 ```c
 void MtCoder_Construct ( CMtCoder * p )
@@ -5036,7 +5224,7 @@ archive\lzma_sdk\MtCoder_Construct(input_p)
 
 Источник: [MtCoder.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtCoder.h#L134)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_24b6c73f3d88ef09"></a>
@@ -5046,7 +5234,7 @@ archive\lzma_sdk\MtCoder_Construct(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CMtCoder` | — |
+| `p` | `@CMtCoder` | Состояние многопоточного сжатия или распаковки. † |
 
 ```c
 void MtCoder_Destruct ( CMtCoder * p )
@@ -5064,7 +5252,7 @@ archive\lzma_sdk\MtCoder_Destruct(input_p)
 
 Источник: [MtCoder.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtCoder.h#L135)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_a1105c1c6b05ecb5"></a>
@@ -5094,6 +5282,8 @@ archive\lzma_sdk\MtDecThread_FreeInBufs(input_t)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_53230e60128dc070"></a>
 ## `MtDec_Code`
@@ -5102,7 +5292,7 @@ archive\lzma_sdk\MtDecThread_FreeInBufs(input_t)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CMtDec` | — |
+| `p` | `@CMtDec` | Состояние многопоточного сжатия или распаковки. † |
 
 **Тип результата LMX:** `SRes`.
 
@@ -5124,6 +5314,8 @@ archive\lzma_sdk\MtDec_Code(input_p)
 
 Источник: [MtDec.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtDec.h#L186) · [MtDec.h:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtDec.h#L192)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_721336b99185d769"></a>
 ## `MtDec_Construct`
@@ -5132,7 +5324,7 @@ archive\lzma_sdk\MtDec_Code(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CMtDec` | — |
+| `p` | `@CMtDec` | Состояние многопоточного сжатия или распаковки. † |
 
 ```c
 void MtDec_Construct ( CMtDec * p )
@@ -5150,7 +5342,7 @@ archive\lzma_sdk\MtDec_Construct(input_p)
 
 Источник: [MtDec.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtDec.h#L183)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_75ecb90ac962c66b"></a>
@@ -5160,7 +5352,7 @@ archive\lzma_sdk\MtDec_Construct(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CMtDec` | — |
+| `p` | `@CMtDec` | Состояние многопоточного сжатия или распаковки. † |
 
 ```c
 void MtDec_Destruct ( CMtDec * p )
@@ -5178,7 +5370,7 @@ archive\lzma_sdk\MtDec_Destruct(input_p)
 
 Источник: [MtDec.h:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtDec.h#L184)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_756fca6f956a5b3c"></a>
@@ -5188,7 +5380,7 @@ archive\lzma_sdk\MtDec_Destruct(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CMtDec` | — |
+| `p` | `@CMtDec` | Состояние многопоточного сжатия или распаковки. † |
 
 **Тип результата LMX:** `@Byte`.
 
@@ -5208,7 +5400,7 @@ archive\lzma_sdk\MtDec_GetCrossBuff(input_p)
 
 Источник: [MtDec.h:193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtDec.h#L193)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_bf4c6e3472bfa8b7"></a>
@@ -5218,7 +5410,7 @@ archive\lzma_sdk\MtDec_GetCrossBuff(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CMtDec` | — |
+| `p` | `@CMtDec` | Состояние многопоточного сжатия или распаковки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5238,7 +5430,7 @@ archive\lzma_sdk\MtDec_PrepareRead(input_p)
 
 Источник: [MtDec.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtDec.h#L195)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_288615ba6cf109fe"></a>
@@ -5248,7 +5440,7 @@ archive\lzma_sdk\MtDec_PrepareRead(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CMtDec` | — |
+| `p` | `@CMtDec` | Состояние многопоточного сжатия или распаковки. † |
 | `inLim` | `@size_t` | — |
 
 **Тип результата LMX:** `@const_Byte`.
@@ -5269,7 +5461,7 @@ archive\lzma_sdk\MtDec_Read(input_p input_inLim)
 
 Источник: [MtDec.h:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtDec.h#L196)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_9f871b498a7b2046"></a>
@@ -5298,6 +5490,8 @@ archive\lzma_sdk\MtProgressThunk_CreateVTable(input_p)
 Источник: [MtCoder.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtCoder.h#L38)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_0572204ee180fa13"></a>
@@ -5329,6 +5523,8 @@ archive\lzma_sdk\MtProgress_GetError(input_p)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_378cd2be3c74be7f"></a>
 ## `MtProgress_Init`
@@ -5338,7 +5534,7 @@ archive\lzma_sdk\MtProgress_GetError(input_p)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `p` | `@CMtProgress` | — |
-| `progress` | `ICompressProgressPtr` | — |
+| `progress` | `ICompressProgressPtr` | Интерфейс сообщения о ходе операции сжатия. † |
 
 ```c
 void MtProgress_Init ( CMtProgress * p , ICompressProgressPtr progress )
@@ -5356,7 +5552,7 @@ archive\lzma_sdk\MtProgress_Init(input_p input_progress)
 
 Источник: [MtDec.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtDec.h#L33)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_700ad6e3c0bcadef"></a>
@@ -5390,6 +5586,8 @@ archive\lzma_sdk\MtProgress_ProgressAdd(input_p input_inSize input_outSize)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_d634784551208bb4"></a>
 ## `MtProgress_Progress_ST`
@@ -5420,6 +5618,8 @@ archive\lzma_sdk\MtProgress_Progress_ST(input_p)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_1c7a3683e020d9ab"></a>
 ## `MtProgress_SetError`
@@ -5448,6 +5648,8 @@ archive\lzma_sdk\MtProgress_SetError(input_p input_res)
 Источник: [MtDec.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtDec.h#L37)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_fdaaec6546c064eb"></a>
@@ -5479,6 +5681,8 @@ archive\lzma_sdk\MyAlloc(input_size)
 
 Источник: [Alloc.h:11](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Alloc.h#L11) · [Alloc.h:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Alloc.h#L21)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_50edf92c04c9fa3d"></a>
 ## `MyFree`
@@ -5506,6 +5710,8 @@ archive\lzma_sdk\MyFree(input_address)
 Источник: [Alloc.h:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Alloc.h#L22)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_995b18af81b1d421"></a>
@@ -5538,6 +5744,8 @@ archive\lzma_sdk\MyRealloc(input_address input_size)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_e9065355e35f6e3e"></a>
 ## `My_SetDefaultDllDirectories`
@@ -5566,6 +5774,8 @@ archive\lzma_sdk\My_SetDefaultDllDirectories()
 
 Источник: [DllSecur.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/DllSecur.h#L1) · [DllSecur.h:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/DllSecur.h#L13)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_bb3fcdeabc8cc937"></a>
 ## `OutFile_Open`
@@ -5574,7 +5784,7 @@ archive\lzma_sdk\My_SetDefaultDllDirectories()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CSzFile` | — |
+| `p` | `@CSzFile` | Файловый дескриптор SDK сжатия. † |
 | `name` | `const_char_ptr` | — |
 
 **Тип результата LMX:** `WRes`.
@@ -5595,7 +5805,7 @@ archive\lzma_sdk\OutFile_Open(input_p input_name)
 
 Источник: [7zFile.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L40)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_28118bd0c223b982"></a>
@@ -5605,7 +5815,7 @@ archive\lzma_sdk\OutFile_Open(input_p input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CSzFile` | — |
+| `p` | `@CSzFile` | Файловый дескриптор SDK сжатия. † |
 | `name` | `@const_WCHAR` | — |
 
 **Тип результата LMX:** `WRes`.
@@ -5626,7 +5836,7 @@ archive\lzma_sdk\OutFile_OpenW(input_p input_name)
 
 Источник: [7zFile.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L44)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_a4393a2a7c06427f"></a>
@@ -5636,9 +5846,9 @@ archive\lzma_sdk\OutFile_OpenW(input_p input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CPpmd7` | — |
+| `p` | `@CPpmd7` | Модель и состояние кодирования PPMd. † |
 | `size` | `UInt32` | — |
-| `alloc` | `ISzAllocPtr` | — |
+| `alloc` | `ISzAllocPtr` | Интерфейс выделения и освобождения памяти библиотеки сжатия. † |
 
 **Тип результата LMX:** `BoolInt`.
 
@@ -5658,7 +5868,7 @@ archive\lzma_sdk\Ppmd7_Alloc(input_p input_size input_alloc)
 
 Источник: [Ppmd7.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L107)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_4ad7b33260f1f11d"></a>
@@ -5668,7 +5878,7 @@ archive\lzma_sdk\Ppmd7_Alloc(input_p input_size input_alloc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CPpmd7` | — |
+| `p` | `@CPpmd7` | Модель и состояние кодирования PPMd. † |
 
 ```c
 void Ppmd7_Construct ( CPpmd7 * p )
@@ -5686,7 +5896,7 @@ archive\lzma_sdk\Ppmd7_Construct(input_p)
 
 Источник: [Ppmd7.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L106)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_66ee8b34b2b5e9a7"></a>
@@ -5696,8 +5906,8 @@ archive\lzma_sdk\Ppmd7_Construct(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CPpmd7` | — |
-| `alloc` | `ISzAllocPtr` | — |
+| `p` | `@CPpmd7` | Модель и состояние кодирования PPMd. † |
+| `alloc` | `ISzAllocPtr` | Интерфейс выделения и освобождения памяти библиотеки сжатия. † |
 
 ```c
 void Ppmd7_Free ( CPpmd7 * p , ISzAllocPtr alloc )
@@ -5715,7 +5925,7 @@ archive\lzma_sdk\Ppmd7_Free(input_p input_alloc)
 
 Источник: [Ppmd7.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L108)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_463e36d7276ad98c"></a>
@@ -5725,7 +5935,7 @@ archive\lzma_sdk\Ppmd7_Free(input_p input_alloc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CPpmd7` | — |
+| `p` | `@CPpmd7` | Модель и состояние кодирования PPMd. † |
 | `maxOrder` | `uint` | — |
 
 ```c
@@ -5744,7 +5954,7 @@ archive\lzma_sdk\Ppmd7_Init(input_p input_maxOrder)
 
 Источник: [Ppmd7.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L109)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_268116de36e5df14"></a>
@@ -5754,7 +5964,7 @@ archive\lzma_sdk\Ppmd7_Init(input_p input_maxOrder)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CPpmd7` | — |
+| `p` | `@CPpmd7` | Модель и состояние кодирования PPMd. † |
 | `numMasked` | `uint` | — |
 | `scale` | `@UInt32` | — |
 
@@ -5776,7 +5986,7 @@ archive\lzma_sdk\Ppmd7_MakeEscFreq(input_p input_numMasked input_scale)
 
 Источник: [Ppmd7.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L135)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_9a420dc2b9529c3e"></a>
@@ -5786,7 +5996,7 @@ archive\lzma_sdk\Ppmd7_MakeEscFreq(input_p input_numMasked input_scale)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CPpmd7` | — |
+| `p` | `@CPpmd7` | Модель и состояние кодирования PPMd. † |
 
 ```c
 void Ppmd7_Update1 ( CPpmd7 * p )
@@ -5804,7 +6014,7 @@ archive\lzma_sdk\Ppmd7_Update1(input_p)
 
 Источник: [Ppmd7.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L119)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_67008ba256df9164"></a>
@@ -5814,7 +6024,7 @@ archive\lzma_sdk\Ppmd7_Update1(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CPpmd7` | — |
+| `p` | `@CPpmd7` | Модель и состояние кодирования PPMd. † |
 
 ```c
 void Ppmd7_Update1_0 ( CPpmd7 * p )
@@ -5832,7 +6042,7 @@ archive\lzma_sdk\Ppmd7_Update1_0(input_p)
 
 Источник: [Ppmd7.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L120)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_f4cfc7d0816c0c7f"></a>
@@ -5842,7 +6052,7 @@ archive\lzma_sdk\Ppmd7_Update1_0(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CPpmd7` | — |
+| `p` | `@CPpmd7` | Модель и состояние кодирования PPMd. † |
 
 ```c
 void Ppmd7_Update2 ( CPpmd7 * p )
@@ -5862,6 +6072,8 @@ archive\lzma_sdk\Ppmd7_Update2(input_p)
 
 Источник: [Ppmd7.c:1005](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.c#L1005) · [Ppmd7.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L121)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_245f2256db21757c"></a>
 ## `Ppmd7a_DecodeSymbol`
@@ -5870,7 +6082,7 @@ archive\lzma_sdk\Ppmd7_Update2(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CPpmd7` | — |
+| `p` | `@CPpmd7` | Модель и состояние кодирования PPMd. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5890,7 +6102,7 @@ archive\lzma_sdk\Ppmd7a_DecodeSymbol(input_p)
 
 Источник: [Ppmd7.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L163)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_8db2325d20765e99"></a>
@@ -5922,6 +6134,8 @@ archive\lzma_sdk\Ppmd7a_RangeDec_Init(input_p)
 
 Источник: [Ppmd7.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L160) · [Ppmd7.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L161)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_85c270961063ece7"></a>
 ## `Ppmd7z_DecodeSymbol`
@@ -5930,7 +6144,7 @@ archive\lzma_sdk\Ppmd7a_RangeDec_Init(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CPpmd7` | — |
+| `p` | `@CPpmd7` | Модель и состояние кодирования PPMd. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5952,6 +6166,8 @@ archive\lzma_sdk\Ppmd7z_DecodeSymbol(input_p)
 
 Источник: [Ppmd7Dec.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7Dec.c#L62) · [Ppmd7.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L168)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_cffad1c5bc3d1803"></a>
 ## `Ppmd7z_EncodeSymbols`
@@ -5960,7 +6176,7 @@ archive\lzma_sdk\Ppmd7z_DecodeSymbol(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CPpmd7` | — |
+| `p` | `@CPpmd7` | Модель и состояние кодирования PPMd. † |
 | `buf` | `@const_Byte` | — |
 | `lim` | `@const_Byte` | — |
 
@@ -5982,6 +6198,8 @@ archive\lzma_sdk\Ppmd7z_EncodeSymbols(input_p input_buf input_lim)
 
 Источник: [Ppmd7.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L176) · [Ppmd7.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L177)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_7a7443e8c6e09c65"></a>
 ## `Ppmd7z_Flush_RangeEnc`
@@ -5990,7 +6208,7 @@ archive\lzma_sdk\Ppmd7z_EncodeSymbols(input_p input_buf input_lim)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CPpmd7` | — |
+| `p` | `@CPpmd7` | Модель и состояние кодирования PPMd. † |
 
 ```c
 void Ppmd7z_Flush_RangeEnc ( CPpmd7 * p )
@@ -6008,7 +6226,7 @@ archive\lzma_sdk\Ppmd7z_Flush_RangeEnc(input_p)
 
 Источник: [Ppmd7.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L175)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_dc4661165c5a4a2b"></a>
@@ -6018,7 +6236,7 @@ archive\lzma_sdk\Ppmd7z_Flush_RangeEnc(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CPpmd7` | — |
+| `p` | `@CPpmd7` | Модель и состояние кодирования PPMd. † |
 
 ```c
 void Ppmd7z_Init_RangeEnc ( CPpmd7 * p )
@@ -6036,7 +6254,7 @@ archive\lzma_sdk\Ppmd7z_Init_RangeEnc(input_p)
 
 Источник: [Ppmd7.h:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L174)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_95482de3e29f1f83"></a>
@@ -6071,6 +6289,8 @@ archive\lzma_sdk\Ppmd7z_RangeDec_Init(input_p)
 
 Источник: [Ppmd7Dec.c:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7Dec.c#L1) · [Ppmd7.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L165) · [Ppmd7.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L166)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_c83bc8c5436dd03e"></a>
 ## `SecToLook_CreateVTable`
@@ -6098,6 +6318,8 @@ archive\lzma_sdk\SecToLook_CreateVTable(input_p)
 Источник: [7zTypes.h:434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zTypes.h#L434)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_6c3761bb2a237aab"></a>
@@ -6127,6 +6349,8 @@ archive\lzma_sdk\SecToRead_CreateVTable(input_p)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_cbbac3ae80ea81f9"></a>
 ## `Semaphore_Close`
@@ -6135,7 +6359,7 @@ archive\lzma_sdk\SecToRead_CreateVTable(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CSemaphore` | — |
+| `p` | `@CSemaphore` | Семафор синхронизации потоков. † |
 
 **Тип результата LMX:** `WRes`.
 
@@ -6155,7 +6379,7 @@ archive\lzma_sdk\Semaphore_Close(input_p)
 
 Источник: [Threads.h:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L238)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_50f6fe8945c11884"></a>
@@ -6165,7 +6389,7 @@ archive\lzma_sdk\Semaphore_Close(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CSemaphore` | — |
+| `p` | `@CSemaphore` | Семафор синхронизации потоков. † |
 | `initCount` | `UInt32` | — |
 | `maxCount` | `UInt32` | — |
 
@@ -6187,7 +6411,7 @@ archive\lzma_sdk\Semaphore_Create(input_p input_initCount input_maxCount)
 
 Источник: [Threads.h:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L181)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_643fd9fea1b0664d"></a>
@@ -6197,7 +6421,7 @@ archive\lzma_sdk\Semaphore_Create(input_p input_initCount input_maxCount)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CSemaphore` | — |
+| `p` | `@CSemaphore` | Семафор синхронизации потоков. † |
 | `initCount` | `UInt32` | — |
 | `maxCount` | `UInt32` | — |
 
@@ -6219,7 +6443,7 @@ archive\lzma_sdk\Semaphore_OptCreateInit(input_p input_initCount input_maxCount)
 
 Источник: [Threads.h:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L182)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_5066e7d365b195a9"></a>
@@ -6229,7 +6453,7 @@ archive\lzma_sdk\Semaphore_OptCreateInit(input_p input_initCount input_maxCount)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CSemaphore` | — |
+| `p` | `@CSemaphore` | Семафор синхронизации потоков. † |
 
 **Тип результата LMX:** `WRes`.
 
@@ -6249,7 +6473,7 @@ archive\lzma_sdk\Semaphore_Release1(input_p)
 
 Источник: [Threads.h:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L184)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_2db4164d6bc8d494"></a>
@@ -6259,7 +6483,7 @@ archive\lzma_sdk\Semaphore_Release1(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CSemaphore` | — |
+| `p` | `@CSemaphore` | Семафор синхронизации потоков. † |
 | `num` | `UInt32` | — |
 
 **Тип результата LMX:** `WRes`.
@@ -6280,7 +6504,7 @@ archive\lzma_sdk\Semaphore_ReleaseN(input_p input_num)
 
 Источник: [Threads.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L183)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_c2112f2f32071215"></a>
@@ -6290,7 +6514,7 @@ archive\lzma_sdk\Semaphore_ReleaseN(input_p input_num)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CSemaphore` | — |
+| `p` | `@CSemaphore` | Семафор синхронизации потоков. † |
 
 **Тип результата LMX:** `WRes`.
 
@@ -6310,7 +6534,7 @@ archive\lzma_sdk\Semaphore_Wait(input_p)
 
 Источник: [Threads.h:237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L237)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_3af223889aafd1b0"></a>
@@ -6320,7 +6544,7 @@ archive\lzma_sdk\Semaphore_Wait(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `ISeqInStreamPtr` | — |
+| `stream` | `ISeqInStreamPtr` | Интерфейс входного потока сжатых или несжатых байтов. † |
 | `buf` | `@Byte` | — |
 
 **Тип результата LMX:** `SRes`.
@@ -6362,6 +6586,8 @@ archive\lzma_sdk\SeqInStream_ReadByte(input_stream input_buf)
 
 Источник: [7zStream.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zStream.c#L30) · [7zTypes.h:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zTypes.h#L353) · [7zTypes.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zTypes.h#L355)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_e604efaf8baf89a2"></a>
 ## `SeqInStream_ReadMax`
@@ -6370,7 +6596,7 @@ archive\lzma_sdk\SeqInStream_ReadByte(input_stream input_buf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `ISeqInStreamPtr` | — |
+| `stream` | `ISeqInStreamPtr` | Интерфейс входного потока сжатых или несжатых байтов. † |
 | `buf` | `@` | — |
 | `processedSize` | `@size_t` | — |
 
@@ -6395,6 +6621,8 @@ archive\lzma_sdk\SeqInStream_ReadMax(input_stream input_buf input_processedSize)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [7zStream.c:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zStream.c#L1) · [7zTypes.h:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zTypes.h#L350) · [7zTypes.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zTypes.h#L351)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_6058ff26ea4d79ba"></a>
@@ -6422,6 +6650,8 @@ archive\lzma_sdk\Sha256Prepare()
 
 Источник: [Sha256.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Sha256.h#L77) · [Sha256.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Sha256.h#L82)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_1bf0462f6e2bb8cd"></a>
 ## `Sha256_Final`
@@ -6430,7 +6660,7 @@ archive\lzma_sdk\Sha256Prepare()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CSha256` | — |
+| `p` | `@CSha256` | Состояние поэтапного хеширования SHA-256. † |
 | `digest` | `@Byte` | — |
 
 ```c
@@ -6449,7 +6679,7 @@ archive\lzma_sdk\Sha256_Final(input_p input_digest)
 
 Источник: [Sha256.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Sha256.h#L70)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_cac6b8088009928a"></a>
@@ -6459,7 +6689,7 @@ archive\lzma_sdk\Sha256_Final(input_p input_digest)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CSha256` | — |
+| `p` | `@CSha256` | Состояние поэтапного хеширования SHA-256. † |
 
 ```c
 void Sha256_Init ( CSha256 * p )
@@ -6477,7 +6707,7 @@ archive\lzma_sdk\Sha256_Init(input_p)
 
 Источник: [Sha256.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Sha256.h#L68)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_417b3d3b006effd9"></a>
@@ -6487,7 +6717,7 @@ archive\lzma_sdk\Sha256_Init(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CSha256` | — |
+| `p` | `@CSha256` | Состояние поэтапного хеширования SHA-256. † |
 
 ```c
 void Sha256_InitState ( CSha256 * p )
@@ -6505,7 +6735,7 @@ archive\lzma_sdk\Sha256_InitState(input_p)
 
 Источник: [Sha256.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Sha256.h#L67)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_ff5051eb8ecbf20d"></a>
@@ -6515,7 +6745,7 @@ archive\lzma_sdk\Sha256_InitState(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CSha256` | — |
+| `p` | `@CSha256` | Состояние поэтапного хеширования SHA-256. † |
 | `algo` | `uint` | — |
 
 **Тип результата LMX:** `BoolInt`.
@@ -6538,6 +6768,8 @@ archive\lzma_sdk\Sha256_SetFunction(input_p input_algo)
 
 Источник: [Sha256.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Sha256.h#L58) · [Sha256.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Sha256.h#L65)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_1847108accd55c54"></a>
 ## `Sha256_Update`
@@ -6546,7 +6778,7 @@ archive\lzma_sdk\Sha256_SetFunction(input_p input_algo)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CSha256` | — |
+| `p` | `@CSha256` | Состояние поэтапного хеширования SHA-256. † |
 | `data` | `@const_Byte` | — |
 | `size` | `size_t` | — |
 
@@ -6566,7 +6798,7 @@ archive\lzma_sdk\Sha256_Update(input_p input_data input_size)
 
 Источник: [Sha256.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Sha256.h#L69)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_46dd6a691edb7b39"></a>
@@ -6576,7 +6808,7 @@ archive\lzma_sdk\Sha256_Update(input_p input_data input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `ISzAllocPtr` | — |
+| `p` | `ISzAllocPtr` | Интерфейс выделения и освобождения памяти библиотеки сжатия. † |
 | `size` | `size_t` | — |
 
 **Тип результата LMX:** `@EXTERN_C_BEGIN_void`.
@@ -6599,6 +6831,8 @@ archive\lzma_sdk\SzAlloc(input_p input_size)
 
 Источник: [7zAlloc.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zAlloc.h#L1) · [7zAlloc.h:11](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zAlloc.h#L11)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_a8513a999a59f4c9"></a>
 ## `SzAllocTemp`
@@ -6607,7 +6841,7 @@ archive\lzma_sdk\SzAlloc(input_p input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `ISzAllocPtr` | — |
+| `p` | `ISzAllocPtr` | Интерфейс выделения и освобождения памяти библиотеки сжатия. † |
 | `size` | `size_t` | — |
 
 **Тип результата LMX:** `@`.
@@ -6628,7 +6862,7 @@ archive\lzma_sdk\SzAllocTemp(input_p input_size)
 
 Источник: [7zAlloc.h:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zAlloc.h#L14)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_129fb708ed963e15"></a>
@@ -6638,16 +6872,16 @@ archive\lzma_sdk\SzAllocTemp(input_p input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `@const_CSzArEx` | — |
-| `inStream` | `ILookInStreamPtr` | — |
+| `db` | `@const_CSzArEx` | Каталог и метаданные декодирования архива 7-Zip. † |
+| `inStream` | `ILookInStreamPtr` | Интерфейс входного потока сжатых или несжатых байтов. † |
 | `fileIndex` | `UInt32` | Index файла |
 | `blockIndex` | `@UInt32` | Index solid block |
 | `outBuffer` | `@@Byte` | Указатель на указатель на выходной буфер, выделенный с помощью allocMain. |
 | `outBufferSize` | `@size_t` | Размер выходного buffer |
 | `offset` | `@size_t` | Offset stream нужного файла в *outBuffer |
 | `outSizeProcessed` | `@size_t` | Размер файла в *outBuffer |
-| `allocMain` | `ISzAllocPtr` | — |
-| `allocTemp` | `ISzAllocPtr` | — |
+| `allocMain` | `ISzAllocPtr` | Интерфейс выделения и освобождения памяти библиотеки сжатия. † |
+| `allocTemp` | `ISzAllocPtr` | Интерфейс выделения и освобождения памяти библиотеки сжатия. † |
 
 **Тип результата LMX:** `SRes`.
 
@@ -6682,6 +6916,8 @@ archive\lzma_sdk\SzArEx_Extract(input_db input_inStream input_fileIndex input_bl
 
 Источник: [7z.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L155) · [7z.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L175) · [7z.h:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L179) · [7z.h:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L178) · [7z.h:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L182) · [7z.h:180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L180) · [7z.h:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L181) · [7z.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L183)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_045ea1790a6ee0bc"></a>
 ## `SzArEx_Free`
@@ -6690,8 +6926,8 @@ archive\lzma_sdk\SzArEx_Extract(input_db input_inStream input_fileIndex input_bl
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CSzArEx` | — |
-| `alloc` | `ISzAllocPtr` | — |
+| `p` | `@CSzArEx` | Каталог и метаданные декодирования архива 7-Zip. † |
+| `alloc` | `ISzAllocPtr` | Интерфейс выделения и освобождения памяти библиотеки сжатия. † |
 
 ```c
 void SzArEx_Free ( CSzArEx * p , ISzAllocPtr alloc )
@@ -6709,7 +6945,7 @@ archive\lzma_sdk\SzArEx_Free(input_p input_alloc)
 
 Источник: [7z.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L136)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_7915902e2274ebd4"></a>
@@ -6719,7 +6955,7 @@ archive\lzma_sdk\SzArEx_Free(input_p input_alloc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@const_CSzArEx` | — |
+| `p` | `@const_CSzArEx` | Каталог и метаданные декодирования архива 7-Zip. † |
 | `fileIndex` | `size_t` | — |
 | `dest` | `@UInt16` | — |
 
@@ -6743,6 +6979,8 @@ archive\lzma_sdk\SzArEx_GetFileNameUtf16(input_p input_fileIndex input_dest)
 
 Источник: [7z.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L140) · [7z.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L146)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_891e9f66a39807ee"></a>
 ## `SzArEx_GetFolderFullPackSize`
@@ -6751,7 +6989,7 @@ archive\lzma_sdk\SzArEx_GetFileNameUtf16(input_p input_fileIndex input_dest)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@const_CSzArEx` | — |
+| `p` | `@const_CSzArEx` | Каталог и метаданные декодирования архива 7-Zip. † |
 | `folderIndex` | `UInt32` | — |
 | `resSize` | `@UInt64` | — |
 
@@ -6767,7 +7005,7 @@ int SzArEx_GetFolderFullPackSize ( const CSzArEx * p , UInt32 folderIndex , UInt
 
 Источник: [7z.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L138)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_402528a16b0f02bc"></a>
@@ -6777,7 +7015,7 @@ int SzArEx_GetFolderFullPackSize ( const CSzArEx * p , UInt32 folderIndex , UInt
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@const_CSzArEx` | — |
+| `p` | `@const_CSzArEx` | Каталог и метаданные декодирования архива 7-Zip. † |
 | `folderIndex` | `UInt32` | — |
 | `indexInFolder` | `UInt32` | — |
 
@@ -6793,7 +7031,7 @@ UInt64 SzArEx_GetFolderStreamPos ( const CSzArEx * p , UInt32 folderIndex , UInt
 
 Источник: [7z.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L137)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_e593529153a14804"></a>
@@ -6803,7 +7041,7 @@ UInt64 SzArEx_GetFolderStreamPos ( const CSzArEx * p , UInt32 folderIndex , UInt
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CSzArEx` | — |
+| `p` | `@CSzArEx` | Каталог и метаданные декодирования архива 7-Zip. † |
 
 ```c
 void SzArEx_Init ( CSzArEx * p )
@@ -6821,7 +7059,7 @@ archive\lzma_sdk\SzArEx_Init(input_p)
 
 Источник: [7z.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L135)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_095cda4e784a1bfd"></a>
@@ -6831,10 +7069,10 @@ archive\lzma_sdk\SzArEx_Init(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CSzArEx` | — |
-| `inStream` | `ILookInStreamPtr` | — |
-| `allocMain` | `ISzAllocPtr` | — |
-| `allocTemp` | `ISzAllocPtr` | — |
+| `p` | `@CSzArEx` | Каталог и метаданные декодирования архива 7-Zip. † |
+| `inStream` | `ILookInStreamPtr` | Интерфейс входного потока сжатых или несжатых байтов. † |
+| `allocMain` | `ISzAllocPtr` | Интерфейс выделения и освобождения памяти библиотеки сжатия. † |
+| `allocTemp` | `ISzAllocPtr` | Интерфейс выделения и освобождения памяти библиотеки сжатия. † |
 
 **Тип результата LMX:** `SRes`.
 
@@ -6856,6 +7094,8 @@ archive\lzma_sdk\SzArEx_Open(input_p input_inStream input_allocMain input_allocT
 
 Источник: [7z.h:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L188) · [7z.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L199)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_370a7833effae010"></a>
 ## `SzAr_DecodeFolder`
@@ -6864,13 +7104,13 @@ archive\lzma_sdk\SzArEx_Open(input_p input_inStream input_allocMain input_allocT
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@const_CSzAr` | — |
+| `p` | `@const_CSzAr` | Каталог и метаданные декодирования архива 7-Zip. † |
 | `folderIndex` | `UInt32` | — |
-| `stream` | `ILookInStreamPtr` | — |
+| `stream` | `ILookInStreamPtr` | Интерфейс входного потока сжатых или несжатых байтов. † |
 | `startPos` | `UInt64` | — |
 | `outBuffer` | `@Byte` | — |
 | `outSize` | `size_t` | — |
-| `allocMain` | `ISzAllocPtr` | — |
+| `allocMain` | `ISzAllocPtr` | Интерфейс выделения и освобождения памяти библиотеки сжатия. † |
 
 **Тип результата LMX:** `SRes`.
 
@@ -6890,7 +7130,7 @@ archive\lzma_sdk\SzAr_DecodeFolder(input_p input_folderIndex input_stream input_
 
 Источник: [7z.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L100)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_67e42cf1bc4e0005"></a>
@@ -6900,7 +7140,7 @@ archive\lzma_sdk\SzAr_DecodeFolder(input_p input_folderIndex input_stream input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@const_CSzAr` | — |
+| `p` | `@const_CSzAr` | Каталог и метаданные декодирования архива 7-Zip. † |
 | `folderIndex` | `UInt32` | — |
 
 **Тип результата LMX:** `UInt64`.
@@ -6921,7 +7161,7 @@ archive\lzma_sdk\SzAr_GetFolderUnpackSize(input_p input_folderIndex)
 
 Источник: [7z.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L98)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_0fde5807fe2e6492"></a>
@@ -6931,7 +7171,7 @@ archive\lzma_sdk\SzAr_GetFolderUnpackSize(input_p input_folderIndex)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `ISzAllocPtr` | — |
+| `p` | `ISzAllocPtr` | Интерфейс выделения и освобождения памяти библиотеки сжатия. † |
 | `address` | `@` | — |
 
 ```c
@@ -6950,7 +7190,7 @@ archive\lzma_sdk\SzFree(input_p input_address)
 
 Источник: [7zAlloc.h:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zAlloc.h#L12)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_6380116b057a9c7a"></a>
@@ -6960,7 +7200,7 @@ archive\lzma_sdk\SzFree(input_p input_address)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `ISzAllocPtr` | — |
+| `p` | `ISzAllocPtr` | Интерфейс выделения и освобождения памяти библиотеки сжатия. † |
 | `address` | `@` | — |
 
 ```c
@@ -6979,7 +7219,7 @@ archive\lzma_sdk\SzFreeTemp(input_p input_address)
 
 Источник: [7zAlloc.h:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zAlloc.h#L15)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_b7c78653b4b87f51"></a>
@@ -7012,6 +7252,8 @@ archive\lzma_sdk\SzGetNextFolderItem(input_f input_sd)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_e78321a45061d3f5"></a>
 ## `ThreadNextGroup_GetNext`
@@ -7041,6 +7283,8 @@ archive\lzma_sdk\ThreadNextGroup_GetNext(input_p)
 Источник: [Threads.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L157)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_a024fae4902e247a"></a>
@@ -7072,6 +7316,8 @@ archive\lzma_sdk\ThreadNextGroup_Init(input_p input_numGroups input_startGroup)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_256df3f9057a57c2"></a>
 ## `Thread_Close`
@@ -7080,7 +7326,7 @@ archive\lzma_sdk\ThreadNextGroup_Init(input_p input_numGroups input_startGroup)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CThread` | — |
+| `p` | `@CThread` | Объект рабочего потока выполнения. † |
 
 **Тип результата LMX:** `WRes`.
 
@@ -7100,7 +7346,7 @@ archive\lzma_sdk\Thread_Close(input_p)
 
 Источник: [Threads.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L83)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_001f7fa8d8478dc0"></a>
@@ -7110,7 +7356,7 @@ archive\lzma_sdk\Thread_Close(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CThread` | — |
+| `p` | `@CThread` | Объект рабочего потока выполнения. † |
 | `func` | `THREAD_FUNC_TYPE` | — |
 | `param` | `LPVOID` | — |
 
@@ -7132,7 +7378,7 @@ archive\lzma_sdk\Thread_Create(input_p input_func input_param)
 
 Источник: [Threads.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L138)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_d2724a75ee394086"></a>
@@ -7142,7 +7388,7 @@ archive\lzma_sdk\Thread_Create(input_p input_func input_param)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CThread` | — |
+| `p` | `@CThread` | Объект рабочего потока выполнения. † |
 | `func` | `THREAD_FUNC_TYPE` | — |
 | `param` | `LPVOID` | — |
 | `affinity` | `CAffinityMask` | — |
@@ -7165,7 +7411,7 @@ archive\lzma_sdk\Thread_Create_With_Affinity(input_p input_func input_param inpu
 
 Источник: [Threads.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L139)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_5f33c35acd21637f"></a>
@@ -7175,7 +7421,7 @@ archive\lzma_sdk\Thread_Create_With_Affinity(input_p input_func input_param inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CThread` | — |
+| `p` | `@CThread` | Объект рабочего потока выполнения. † |
 | `func` | `THREAD_FUNC_TYPE` | — |
 | `param` | `LPVOID` | — |
 | `cpuSet` | `@const_CCpuSet` | — |
@@ -7198,7 +7444,7 @@ archive\lzma_sdk\Thread_Create_With_CpuSet(input_p input_func input_param input_
 
 Источник: [Threads.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L147)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_b9ee5d4d4e242871"></a>
@@ -7208,7 +7454,7 @@ archive\lzma_sdk\Thread_Create_With_CpuSet(input_p input_func input_param input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CThread` | — |
+| `p` | `@CThread` | Объект рабочего потока выполнения. † |
 | `func` | `THREAD_FUNC_TYPE` | — |
 | `param` | `LPVOID` | — |
 | `group` | `uint` | — |
@@ -7232,7 +7478,7 @@ archive\lzma_sdk\Thread_Create_With_Group(input_p input_func input_param input_g
 
 Источник: [Threads.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L143)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_2264742d1be4ffc3"></a>
@@ -7242,7 +7488,7 @@ archive\lzma_sdk\Thread_Create_With_Group(input_p input_func input_param input_g
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CThread` | — |
+| `p` | `@CThread` | Объект рабочего потока выполнения. † |
 
 **Тип результата LMX:** `WRes`.
 
@@ -7262,7 +7508,7 @@ archive\lzma_sdk\Thread_Wait_Close(input_p)
 
 Источник: [Threads.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L140)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_384306a894335c5d"></a>
@@ -7295,6 +7541,8 @@ archive\lzma_sdk\XzBlock_Parse(input_p input_header)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_b5a103ed4d363a4a"></a>
 ## `XzBlock_ReadHeader`
@@ -7304,7 +7552,7 @@ archive\lzma_sdk\XzBlock_Parse(input_p input_header)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `p` | `@CXzBlock` | — |
-| `inStream` | `ISeqInStreamPtr` | — |
+| `inStream` | `ISeqInStreamPtr` | Интерфейс входного потока сжатых или несжатых байтов. † |
 | `isIndex` | `@BoolInt` | — |
 | `headerSizeRes` | `@UInt32` | — |
 
@@ -7326,7 +7574,7 @@ archive\lzma_sdk\XzBlock_ReadHeader(input_p input_inStream input_isIndex input_h
 
 Источник: [Xz.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L59)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_87cb8e97d322f752"></a>
@@ -7359,6 +7607,8 @@ archive\lzma_sdk\XzCheck_Final(input_p input_digest)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_722b45497f850207"></a>
 ## `XzCheck_Init`
@@ -7387,6 +7637,8 @@ archive\lzma_sdk\XzCheck_Init(input_p input_mode)
 Источник: [Xz.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L95)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_49f8f083c267fd22"></a>
@@ -7418,6 +7670,8 @@ archive\lzma_sdk\XzCheck_Update(input_p input_data input_size)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_71aa1a68b1dac5df"></a>
 ## `XzDecMtProps_Init`
@@ -7445,6 +7699,8 @@ archive\lzma_sdk\XzDecMtProps_Init(input_p)
 Источник: [Xz.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L457)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_7670cfae59085ab3"></a>
@@ -7475,6 +7731,8 @@ archive\lzma_sdk\XzDecMt_Create(input_alloc input_allocMid)
 
 Источник: [Xz.h:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L463) · [Xz.h:468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L468)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_299ee1d125f40022"></a>
 ## `XzDecMt_Decode`
@@ -7483,15 +7741,15 @@ archive\lzma_sdk\XzDecMt_Create(input_alloc input_allocMid)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `CXzDecMtHandle` | — |
+| `p` | `CXzDecMtHandle` | Состояние распаковки потока XZ. † |
 | `props` | `@const_CXzDecMtProps` | — |
 | `outDataSize` | `@const_UInt64` | NULL означает, что значение не задано |
 | `finishMode` | `int` | 0 — частичная распаковка разрешена; 1 — xz stream(s) должны быть завершены |
-| `outStream` | `ISeqOutStreamPtr` | — |
-| `inStream` | `ISeqInStreamPtr` | — |
+| `outStream` | `ISeqOutStreamPtr` | Интерфейс выходного потока закодированных или декодированных байтов. † |
+| `inStream` | `ISeqInStreamPtr` | Интерфейс входного потока сжатых или несжатых байтов. † |
 | `stat` | `@CXzStatInfo` | Выход: результаты и статистика декодирования |
 | `isMT` | `@int` | Выходной признак: 0 означает использование однопоточной версии (ST), 1 — многопоточной версии (MT). |
-| `progress` | `ICompressProgressPtr` | — |
+| `progress` | `ICompressProgressPtr` | Интерфейс сообщения о ходе операции сжатия. † |
 
 **Тип результата LMX:** `SRes`.
 
@@ -7517,6 +7775,8 @@ archive\lzma_sdk\XzDecMt_Decode(input_p input_props input_outDataSize input_fini
 
 Источник: [Xz.h:504](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L504) · [Xz.h:527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L527) · [Xz.h:530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L530) · [Xz.h:536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L536) · [Xz.h:529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L529) · [Xz.h:535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L535)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_a231f06416bea8dc"></a>
 ## `XzDecMt_Destroy`
@@ -7525,7 +7785,7 @@ archive\lzma_sdk\XzDecMt_Decode(input_p input_props input_outDataSize input_fini
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `CXzDecMtHandle` | — |
+| `p` | `CXzDecMtHandle` | Состояние распаковки потока XZ. † |
 
 ```c
 void XzDecMt_Destroy ( CXzDecMtHandle p )
@@ -7543,7 +7803,7 @@ archive\lzma_sdk\XzDecMt_Destroy(input_p)
 
 Источник: [Xz.h:469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L469)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_e4e67b2a14f85836"></a>
@@ -7553,8 +7813,8 @@ archive\lzma_sdk\XzDecMt_Destroy(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `alloc` | `ISzAllocPtr` | — |
-| `allocBig` | `ISzAllocPtr` | — |
+| `alloc` | `ISzAllocPtr` | Интерфейс выделения и освобождения памяти библиотеки сжатия. † |
+| `allocBig` | `ISzAllocPtr` | Интерфейс выделения и освобождения памяти библиотеки сжатия. † |
 
 **Тип результата LMX:** `CXzEncHandle`.
 
@@ -7576,6 +7836,8 @@ archive\lzma_sdk\XzEnc_Create(input_alloc input_allocBig)
 
 Источник: [XzEnc.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L47) · [XzEnc.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L49)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_838816b18ad119c8"></a>
 ## `XzEnc_Destroy`
@@ -7584,7 +7846,7 @@ archive\lzma_sdk\XzEnc_Create(input_alloc input_allocBig)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `CXzEncHandle` | — |
+| `p` | `CXzEncHandle` | Состояние кодера потока XZ. † |
 
 ```c
 void XzEnc_Destroy ( CXzEncHandle p )
@@ -7602,7 +7864,7 @@ archive\lzma_sdk\XzEnc_Destroy(input_p)
 
 Источник: [XzEnc.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L50)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_180a177dbb38e2f1"></a>
@@ -7612,10 +7874,10 @@ archive\lzma_sdk\XzEnc_Destroy(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `CXzEncHandle` | — |
-| `outStream` | `ISeqOutStreamPtr` | — |
-| `inStream` | `ISeqInStreamPtr` | — |
-| `progress` | `ICompressProgressPtr` | — |
+| `p` | `CXzEncHandle` | Состояние кодера потока XZ. † |
+| `outStream` | `ISeqOutStreamPtr` | Интерфейс выходного потока закодированных или декодированных байтов. † |
+| `inStream` | `ISeqInStreamPtr` | Интерфейс входного потока сжатых или несжатых байтов. † |
+| `progress` | `ICompressProgressPtr` | Интерфейс сообщения о ходе операции сжатия. † |
 
 **Тип результата LMX:** `SRes`.
 
@@ -7635,7 +7897,7 @@ archive\lzma_sdk\XzEnc_Encode(input_p input_outStream input_inStream input_progr
 
 Источник: [XzEnc.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L53)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_5eae06bea828ca52"></a>
@@ -7645,7 +7907,7 @@ archive\lzma_sdk\XzEnc_Encode(input_p input_outStream input_inStream input_progr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `CXzEncHandle` | — |
+| `p` | `CXzEncHandle` | Состояние кодера потока XZ. † |
 | `expectedDataSiize` | `UInt64` | — |
 
 ```c
@@ -7664,7 +7926,7 @@ archive\lzma_sdk\XzEnc_SetDataSize(input_p input_expectedDataSiize)
 
 Источник: [XzEnc.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L52)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_d0a72de0f62d9f8f"></a>
@@ -7674,7 +7936,7 @@ archive\lzma_sdk\XzEnc_SetDataSize(input_p input_expectedDataSiize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `CXzEncHandle` | — |
+| `p` | `CXzEncHandle` | Состояние кодера потока XZ. † |
 | `props` | `@const_CXzProps` | — |
 
 **Тип результата LMX:** `SRes`.
@@ -7695,7 +7957,7 @@ archive\lzma_sdk\XzEnc_SetProps(input_p input_props)
 
 Источник: [XzEnc.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L51)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_96735bd0cda0115f"></a>
@@ -7724,6 +7986,8 @@ archive\lzma_sdk\XzFilterProps_Init(input_p)
 Источник: [XzEnc.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L26)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_35830e5254859224"></a>
@@ -7755,6 +8019,8 @@ archive\lzma_sdk\XzFlags_GetCheckSize(input_f)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_a35956fddf606937"></a>
 ## `XzProps_Init`
@@ -7782,6 +8048,8 @@ archive\lzma_sdk\XzProps_Init(input_p)
 Источник: [XzEnc.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L43)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_50f69c9e8bc1bf20"></a>
@@ -7811,6 +8079,8 @@ archive\lzma_sdk\XzStatInfo_Clear(input_p)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_ac9a919122bc76ea"></a>
 ## `XzUnpacker_Code`
@@ -7819,11 +8089,11 @@ archive\lzma_sdk\XzStatInfo_Clear(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CXzUnpacker` | — |
-| `dest` | `@Byte` | — |
-| `destLen` | `@SizeT` | — |
-| `src` | `@const_Byte` | — |
-| `srcLen` | `@SizeT` | — |
+| `p` | `@CXzUnpacker` | Состояние распаковки потока XZ. † |
+| `dest` | `@Byte` | Целевое хранилище результата операции. † |
+| `destLen` | `@SizeT` | Длина или размер данных, на которые ссылается `dest`. † |
+| `src` | `@const_Byte` | Исходные данные операции. † |
+| `srcLen` | `@SizeT` | Длина или размер данных, на которые ссылается `src`. † |
 | `srcFinished` | `int` | — |
 | `finishMode` | `ECoderFinishMode` | Имеет значение только при достижении предела вывода (*destLen). CODER_FINISH_ANY — использовать наименьшее число входных байтов. CODER_FINISH_END — после декодирования прочитать маркер конца потока EndOfStream. |
 | `status` | `@ECoderStatus` | CODER_STATUS_NOT_FINISHED; CODER_STATUS_NEEDS_MORE_INPUT — декодер возвращает это значение в двух случаях: 1) для завершения текущего потока xz нужны дополнительные входные данные; 2) поток xz успешно завершён, но декодер поддерживает несколько последовательно соединённых потоков и ожидает данные следующего. XzUnpacker_IsStreamWasFinished() позволяет проверить успешное завершение последнего потока xz. |
@@ -7861,6 +8131,8 @@ archive\lzma_sdk\XzUnpacker_Code(input_p input_dest input_destLen input_src inpu
 
 Источник: [Xz.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L333) · [Xz.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L365) · [Xz.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L334) · [Xz.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L341)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_9ed6eba5267164cc"></a>
 ## `XzUnpacker_CodeFull`
@@ -7869,11 +8141,11 @@ archive\lzma_sdk\XzUnpacker_Code(input_p input_dest input_destLen input_src inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CXzUnpacker` | — |
-| `dest` | `@Byte` | — |
-| `destLen` | `@SizeT` | — |
-| `src` | `@const_Byte` | — |
-| `srcLen` | `@SizeT` | — |
+| `p` | `@CXzUnpacker` | Состояние распаковки потока XZ. † |
+| `dest` | `@Byte` | Целевое хранилище результата операции. † |
+| `destLen` | `@SizeT` | Длина или размер данных, на которые ссылается `dest`. † |
+| `src` | `@const_Byte` | Исходные данные операции. † |
+| `srcLen` | `@SizeT` | Длина или размер данных, на которые ссылается `src`. † |
 | `finishMode` | `ECoderFinishMode` | — |
 | `status` | `@ECoderStatus` | — |
 
@@ -7895,7 +8167,7 @@ archive\lzma_sdk\XzUnpacker_CodeFull(input_p input_dest input_destLen input_src 
 
 Источник: [Xz.h:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L369)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_adaa4ce9b72ea487"></a>
@@ -7905,7 +8177,7 @@ archive\lzma_sdk\XzUnpacker_CodeFull(input_p input_dest input_destLen input_src 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CXzUnpacker` | — |
+| `p` | `@CXzUnpacker` | Состояние распаковки потока XZ. † |
 | `alloc` | `ISzAllocPtr` | лучше выровнено для распределения строк cache |
 
 ```c
@@ -7924,6 +8196,8 @@ archive\lzma_sdk\XzUnpacker_Construct(input_p input_alloc)
 
 Источник: [Xz.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L281) · [Xz.h:282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L282)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_98d916c80bdb3d6b"></a>
 ## `XzUnpacker_Free`
@@ -7932,7 +8206,7 @@ archive\lzma_sdk\XzUnpacker_Construct(input_p input_alloc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CXzUnpacker` | — |
+| `p` | `@CXzUnpacker` | Состояние распаковки потока XZ. † |
 
 ```c
 void XzUnpacker_Free ( CXzUnpacker * p )
@@ -7950,7 +8224,7 @@ archive\lzma_sdk\XzUnpacker_Free(input_p)
 
 Источник: [Xz.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L285)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_cb841abc19aaeba2"></a>
@@ -7960,7 +8234,7 @@ archive\lzma_sdk\XzUnpacker_Free(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@const_CXzUnpacker` | — |
+| `p` | `@const_CXzUnpacker` | Состояние распаковки потока XZ. † |
 
 **Тип результата LMX:** `UInt64`.
 
@@ -7985,6 +8259,8 @@ archive\lzma_sdk\XzUnpacker_GetExtraSize(input_p)
 
 Источник: [Xz.h:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L380) · [Xz.h:392](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L392)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_6571961d03f23f20"></a>
 ## `XzUnpacker_Init`
@@ -7993,7 +8269,7 @@ archive\lzma_sdk\XzUnpacker_GetExtraSize(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CXzUnpacker` | — |
+| `p` | `@CXzUnpacker` | Состояние распаковки потока XZ. † |
 
 ```c
 void XzUnpacker_Init ( CXzUnpacker * p )
@@ -8011,7 +8287,7 @@ archive\lzma_sdk\XzUnpacker_Init(input_p)
 
 Источник: [Xz.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L283)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_8d2bb4d4b69f56ca"></a>
@@ -8021,7 +8297,7 @@ archive\lzma_sdk\XzUnpacker_Init(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@const_CXzUnpacker` | — |
+| `p` | `@const_CXzUnpacker` | Состояние распаковки потока XZ. † |
 
 **Тип результата LMX:** `BoolInt`.
 
@@ -8041,7 +8317,7 @@ archive\lzma_sdk\XzUnpacker_IsBlockFinished(input_p)
 
 Источник: [Xz.h:408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L408)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_623bf777b5095345"></a>
@@ -8051,7 +8327,7 @@ archive\lzma_sdk\XzUnpacker_IsBlockFinished(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@const_CXzUnpacker` | — |
+| `p` | `@const_CXzUnpacker` | Состояние распаковки потока XZ. † |
 
 **Тип результата LMX:** `BoolInt`.
 
@@ -8073,6 +8349,8 @@ archive\lzma_sdk\XzUnpacker_IsStreamWasFinished(input_p)
 
 Источник: [Xz.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L373) · [Xz.h:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L378)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_d97732b5346d8643"></a>
 ## `XzUnpacker_PrepareToRandomBlockDecoding`
@@ -8081,7 +8359,7 @@ archive\lzma_sdk\XzUnpacker_IsStreamWasFinished(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CXzUnpacker` | — |
+| `p` | `@CXzUnpacker` | Состояние распаковки потока XZ. † |
 
 ```c
 void XzUnpacker_PrepareToRandomBlockDecoding ( CXzUnpacker * p )
@@ -8101,6 +8379,8 @@ archive\lzma_sdk\XzUnpacker_PrepareToRandomBlockDecoding(input_p)
 
 Источник: [Xz.h:395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L395) · [Xz.h:407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L407)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_36030e45b47d0a6a"></a>
 ## `XzUnpacker_SetOutBuf`
@@ -8109,9 +8389,9 @@ archive\lzma_sdk\XzUnpacker_PrepareToRandomBlockDecoding(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@CXzUnpacker` | — |
+| `p` | `@CXzUnpacker` | Состояние распаковки потока XZ. † |
 | `outBuf` | `@Byte` | — |
-| `outBufSize` | `size_t` | — |
+| `outBufSize` | `size_t` | Длина или размер данных, на которые ссылается `outBuf`. † |
 
 ```c
 void XzUnpacker_SetOutBuf ( CXzUnpacker * p , Byte * outBuf , size_t outBufSize )
@@ -8129,7 +8409,7 @@ archive\lzma_sdk\XzUnpacker_SetOutBuf(input_p input_outBuf input_outBufSize)
 
 Источник: [Xz.h:284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L284)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_fcdd9923d1554325"></a>
@@ -8159,6 +8439,8 @@ archive\lzma_sdk\Xz_Construct(input_p)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_31b9667a45821fde"></a>
 ## `Xz_Encode`
@@ -8167,10 +8449,10 @@ archive\lzma_sdk\Xz_Construct(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `outStream` | `ISeqOutStreamPtr` | — |
-| `inStream` | `ISeqInStreamPtr` | — |
+| `outStream` | `ISeqOutStreamPtr` | Интерфейс выходного потока закодированных или декодированных байтов. † |
+| `inStream` | `ISeqInStreamPtr` | Интерфейс входного потока сжатых или несжатых байтов. † |
 | `props` | `@const_CXzProps` | — |
-| `progress` | `ICompressProgressPtr` | — |
+| `progress` | `ICompressProgressPtr` | Интерфейс сообщения о ходе операции сжатия. † |
 
 **Тип результата LMX:** `SRes`.
 
@@ -8190,7 +8472,7 @@ archive\lzma_sdk\Xz_Encode(input_outStream input_inStream input_props input_prog
 
 Источник: [XzEnc.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L55)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_c69014159b831da0"></a>
@@ -8200,7 +8482,7 @@ archive\lzma_sdk\Xz_Encode(input_outStream input_inStream input_props input_prog
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `outStream` | `ISeqOutStreamPtr` | — |
+| `outStream` | `ISeqOutStreamPtr` | Интерфейс выходного потока закодированных или декодированных байтов. † |
 
 **Тип результата LMX:** `SRes`.
 
@@ -8220,7 +8502,7 @@ archive\lzma_sdk\Xz_EncodeEmpty(input_outStream)
 
 Источник: [XzEnc.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L58)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_63e63a3775cbcf5b"></a>
@@ -8231,7 +8513,7 @@ archive\lzma_sdk\Xz_EncodeEmpty(input_outStream)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `p` | `@CXzStream` | — |
-| `alloc` | `ISzAllocPtr` | — |
+| `alloc` | `ISzAllocPtr` | Интерфейс выделения и освобождения памяти библиотеки сжатия. † |
 
 ```c
 void Xz_Free ( CXzStream * p , ISzAllocPtr alloc )
@@ -8249,7 +8531,7 @@ archive\lzma_sdk\Xz_Free(input_p input_alloc)
 
 Источник: [Xz.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L126)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_b39f2d9f97fe21f0"></a>
@@ -8281,6 +8563,8 @@ archive\lzma_sdk\Xz_GetPackSize(input_p)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_9c9a3171f7884100"></a>
 ## `Xz_GetUnpackSize`
@@ -8310,6 +8594,8 @@ archive\lzma_sdk\Xz_GetUnpackSize(input_p)
 Источник: [Xz.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L130)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_204286e8e6b2c457"></a>
@@ -8342,6 +8628,8 @@ archive\lzma_sdk\Xz_ParseHeader(input_p input_buf)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_208413b13a59d0cf"></a>
 ## `Xz_ReadHeader`
@@ -8351,7 +8639,7 @@ archive\lzma_sdk\Xz_ParseHeader(input_p input_buf)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `p` | `@CXzStreamFlags` | — |
-| `inStream` | `ISeqInStreamPtr` | — |
+| `inStream` | `ISeqInStreamPtr` | Интерфейс входного потока сжатых или несжатых байтов. † |
 
 **Тип результата LMX:** `SRes`.
 
@@ -8371,7 +8659,7 @@ archive\lzma_sdk\Xz_ReadHeader(input_p input_inStream)
 
 Источник: [Xz.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L107)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_ee478932fdf30738"></a>
@@ -8405,6 +8693,8 @@ archive\lzma_sdk\Xz_ReadVarInt(input_p input_maxSize input_value)
 
 Источник: [Xz.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L1) · [Xz.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L24)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_fc3533fc3bb7331a"></a>
 ## `Xz_StateCoder_Bc_SetFromMethod_Func`
@@ -8416,7 +8706,7 @@ archive\lzma_sdk\Xz_ReadVarInt(input_p input_maxSize input_value)
 | `p` | `@IStateCoder` | — |
 | `id` | `UInt64` | — |
 | `func` | `Xz_Func_BcFilterStateBase_Filter` | — |
-| `alloc` | `ISzAllocPtr` | — |
+| `alloc` | `ISzAllocPtr` | Интерфейс выделения и освобождения памяти библиотеки сжатия. † |
 
 **Тип результата LMX:** `SRes`.
 
@@ -8436,7 +8726,7 @@ archive\lzma_sdk\Xz_StateCoder_Bc_SetFromMethod_Func(input_p input_id input_func
 
 Источник: [Xz.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L198)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_e35c24a860241f74"></a>
@@ -8469,6 +8759,8 @@ archive\lzma_sdk\Xz_WriteVarInt(input_buf input_v)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_5abc4ae0f7388288"></a>
 ## `Xzs_Construct`
@@ -8497,6 +8789,8 @@ archive\lzma_sdk\Xzs_Construct(input_p)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_1f42c4c91a787cc2"></a>
 ## `Xzs_Free`
@@ -8506,7 +8800,7 @@ archive\lzma_sdk\Xzs_Construct(input_p)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `p` | `@CXzs` | — |
-| `alloc` | `ISzAllocPtr` | — |
+| `alloc` | `ISzAllocPtr` | Интерфейс выделения и освобождения памяти библиотеки сжатия. † |
 
 ```c
 void Xzs_Free ( CXzs * p , ISzAllocPtr alloc )
@@ -8524,7 +8818,7 @@ archive\lzma_sdk\Xzs_Free(input_p input_alloc)
 
 Источник: [Xz.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L142)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_b4022215fd42b336"></a>
@@ -8556,6 +8850,8 @@ archive\lzma_sdk\Xzs_GetNumBlocks(input_p)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_a4f6d97e7e1ed5b9"></a>
 ## `Xzs_GetUnpackSize`
@@ -8586,6 +8882,8 @@ archive\lzma_sdk\Xzs_GetUnpackSize(input_p)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_3d5563a82d6a5a9c"></a>
 ## `Xzs_ReadBackward`
@@ -8595,10 +8893,10 @@ archive\lzma_sdk\Xzs_GetUnpackSize(input_p)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `p` | `@CXzs` | — |
-| `inStream` | `ILookInStreamPtr` | — |
+| `inStream` | `ILookInStreamPtr` | Интерфейс входного потока сжатых или несжатых байтов. † |
 | `startOffset` | `@Int64` | — |
-| `progress` | `ICompressProgressPtr` | — |
-| `alloc` | `ISzAllocPtr` | — |
+| `progress` | `ICompressProgressPtr` | Интерфейс сообщения о ходе операции сжатия. † |
+| `alloc` | `ISzAllocPtr` | Интерфейс выделения и освобождения памяти библиотеки сжатия. † |
 
 **Тип результата LMX:** `SRes`.
 
@@ -8619,6 +8917,8 @@ archive\lzma_sdk\Xzs_ReadBackward(input_p input_inStream input_startOffset input
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [Xz.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L143) · [Xz.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L147)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_f1defc5b6872b893"></a>
@@ -8650,6 +8950,8 @@ archive\lzma_sdk\z7_AlignedAlloc(input_size)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_bbdda0adf6b5f3a9"></a>
 ## `z7_AlignedFree`
@@ -8677,6 +8979,8 @@ archive\lzma_sdk\z7_AlignedFree(input_p)
 Источник: [Alloc.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Alloc.h#L26)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_ff151bc923abdc1f"></a>
@@ -8711,6 +9015,8 @@ archive\lzma_sdk\z7_BranchConvSt_X86_Dec(input_data input_size input_pc input_st
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_b3f194cd65c394fe"></a>
 ## `z7_BranchConvSt_X86_Enc`
@@ -8744,6 +9050,8 @@ archive\lzma_sdk\z7_BranchConvSt_X86_Enc(input_data input_size input_pc input_st
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_0c9ce546919d813e"></a>
 ## `z7_BranchConv_ARM64_Dec`
@@ -8775,6 +9083,8 @@ archive\lzma_sdk\z7_BranchConv_ARM64_Dec(input_data input_size input_pc)
 Источник: [Bra.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L34)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_a2cf273a70493174"></a>
@@ -8808,6 +9118,8 @@ archive\lzma_sdk\z7_BranchConv_ARM64_Enc(input_data input_size input_pc)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_35bfc5d3cd7c5b31"></a>
 ## `z7_BranchConv_ARMT_Dec`
@@ -8839,6 +9151,8 @@ archive\lzma_sdk\z7_BranchConv_ARMT_Dec(input_data input_size input_pc)
 Источник: [Bra.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L36)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_1e5db40db9c4326a"></a>
@@ -8872,6 +9186,8 @@ archive\lzma_sdk\z7_BranchConv_ARMT_Enc(input_data input_size input_pc)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_eef83e40d737c30b"></a>
 ## `z7_BranchConv_ARM_Dec`
@@ -8903,6 +9219,8 @@ archive\lzma_sdk\z7_BranchConv_ARM_Dec(input_data input_size input_pc)
 Источник: [Bra.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L35)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_6af1ada2d827e494"></a>
@@ -8936,6 +9254,8 @@ archive\lzma_sdk\z7_BranchConv_ARM_Enc(input_data input_size input_pc)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_83b03597fad83491"></a>
 ## `z7_BranchConv_IA64_Dec`
@@ -8967,6 +9287,8 @@ archive\lzma_sdk\z7_BranchConv_IA64_Dec(input_data input_size input_pc)
 Источник: [Bra.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L39)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_c5f45196498a6485"></a>
@@ -9000,6 +9322,8 @@ archive\lzma_sdk\z7_BranchConv_IA64_Enc(input_data input_size input_pc)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_18ed28288f3866e2"></a>
 ## `z7_BranchConv_PPC_Dec`
@@ -9031,6 +9355,8 @@ archive\lzma_sdk\z7_BranchConv_PPC_Dec(input_data input_size input_pc)
 Источник: [Bra.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L37)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_28c433a141d7c620"></a>
@@ -9064,6 +9390,8 @@ archive\lzma_sdk\z7_BranchConv_PPC_Enc(input_data input_size input_pc)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_dc33850622dff097"></a>
 ## `z7_BranchConv_RISCV_Dec`
@@ -9095,6 +9423,8 @@ archive\lzma_sdk\z7_BranchConv_RISCV_Dec(input_data input_size input_pc)
 Источник: [Bra.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L40)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_10658db91cc58661"></a>
@@ -9128,6 +9458,8 @@ archive\lzma_sdk\z7_BranchConv_RISCV_Enc(input_data input_size input_pc)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_faec3c867d44ea03"></a>
 ## `z7_BranchConv_SPARC_Dec`
@@ -9159,6 +9491,8 @@ archive\lzma_sdk\z7_BranchConv_SPARC_Dec(input_data input_size input_pc)
 Источник: [Bra.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L38)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_eaa9173fe6d60cde"></a>
@@ -9192,6 +9526,8 @@ archive\lzma_sdk\z7_BranchConv_SPARC_Enc(input_data input_size input_pc)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_a7286ebdd682fea0"></a>
 ## `z7_GetFunc_CrcUpdate`
@@ -9222,6 +9558,8 @@ archive\lzma_sdk\z7_GetFunc_CrcUpdate(input_algo)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Арифметические и битовые операции C: по теме](https://devdocs.io/c/language/operator_arithmetic) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_c062609fa27ee2a7"></a>
 ## `z7_LargePage_Set`
@@ -9251,6 +9589,8 @@ archive\lzma_sdk\z7_LargePage_Set(input_flags input_pageSize input_threshold)
 Источник: [Alloc.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Alloc.h#L51)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_af4a9199a63fb5ff"></a>
@@ -9283,6 +9623,8 @@ archive\lzma_sdk\z7_SwapBytes2(input_data input_numItems)
 
 Источник: [SwapBytes.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/SwapBytes.h#L1) · [SwapBytes.h:11](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/SwapBytes.h#L11)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_5458b0869ad0b376"></a>
 ## `z7_SwapBytes4`
@@ -9312,6 +9654,8 @@ archive\lzma_sdk\z7_SwapBytes4(input_data input_numItems)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_5a9b04cfcbe9285d"></a>
 ## `z7_SwapBytesPrepare`
@@ -9338,6 +9682,8 @@ archive\lzma_sdk\z7_SwapBytesPrepare()
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_19e9ddf857a22d2f"></a>
 ## `z7_sysctlbyname_Get`
@@ -9348,7 +9694,7 @@ archive\lzma_sdk\z7_SwapBytesPrepare()
 |---|---|---|
 | `name` | `const_char_ptr` | — |
 | `buf` | `@` | — |
-| `bufSize` | `@size_t` | — |
+| `bufSize` | `@size_t` | Длина или размер данных, на которые ссылается `buf`. † |
 
 **Тип результата LMX:** `int`.
 
@@ -9369,6 +9715,8 @@ archive\lzma_sdk\z7_sysctlbyname_Get(input_name input_buf input_bufSize)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [CpuArch.c:942](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/CpuArch.c#L942) · [CpuArch.h:713](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/CpuArch.h#L713)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
 
 
 <a id="method-capi_3108367a2ce8d9cc"></a>
@@ -9401,6 +9749,8 @@ archive\lzma_sdk\z7_sysctlbyname_Get_UInt32(input_name input_val)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_63c63ab0931369dd"></a>
 ## `z7_x86_cpuid`
@@ -9432,6 +9782,8 @@ archive\lzma_sdk\z7_x86_cpuid(input_a input_function)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+
 
 <a id="method-capi_ca4d8666c20ba872"></a>
 ## `z7_x86_cpuid_GetMaxFunc`
@@ -9459,3 +9811,5 @@ archive\lzma_sdk\z7_x86_cpuid_GetMaxFunc()
 Источник: [CpuArch.h:672](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/CpuArch.h#L672)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)

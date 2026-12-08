@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_4ef88f9e4de8749e"></a>
 ## `crypto_aead_aegis128l_abytes`
 
@@ -40,6 +42,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_aead_aegis128l.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aegis128l.h#L29)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_bb2f9da6d4c0f428"></a>
@@ -77,6 +81,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_aead_aegis128l.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aegis128l.h#L48) · [aead_aegis128l.c:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/aegis128l/aead_aegis128l.c#L84)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_234561cac11a3d0a"></a>
 ## `crypto_aead_aegis128l_decrypt_detached`
@@ -113,6 +119,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_aead_aegis128l.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aegis128l.h#L73) · [aead_aegis128l.c:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/aegis128l/aead_aegis128l.c#L128)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_6aaebc68b25450fb"></a>
 ## `crypto_aead_aegis128l_encrypt`
@@ -148,6 +156,8 @@ crypto\libsodium\crypto_aead_aegis128l_encrypt(input_c input_clen_p input_m inpu
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_aead_aegis128l.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aegis128l.h#L37) · [aead_aegis128l.c:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/aegis128l/aead_aegis128l.c#L61)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_7255e8edc44b6748"></a>
@@ -186,6 +196,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_aead_aegis128l.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aegis128l.h#L60) · [aead_aegis128l.c:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/aegis128l/aead_aegis128l.c#L107)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_2154608646f83f89"></a>
 ## `crypto_aead_aegis128l_keybytes`
@@ -214,6 +226,8 @@ Source: [crypto_aead_aegis128l.h:17](https://github.com/michael0xf/LMX/blob/4398
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_de6a1d52380ed173"></a>
 ## `crypto_aead_aegis128l_keygen`
@@ -239,6 +253,8 @@ crypto\libsodium\crypto_aead_aegis128l_keygen(input_k)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_aead_aegis128l.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aegis128l.h#L85) · [aead_aegis128l.c:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/aegis128l/aead_aegis128l.c#L54)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_fef71fa88ace208b"></a>
@@ -268,6 +284,8 @@ Source: [crypto_aead_aegis128l.h:34](https://github.com/michael0xf/LMX/blob/4398
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_54ea105d344882e2"></a>
 ## `crypto_aead_aegis128l_npubbytes`
@@ -295,6 +313,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_aead_aegis128l.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aegis128l.h#L25)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_c107613b09acc96d"></a>
@@ -324,6 +344,8 @@ Source: [crypto_aead_aegis128l.h:21](https://github.com/michael0xf/LMX/blob/4398
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_dc13ee77f628a020"></a>
 ## `crypto_aead_aegis256_abytes`
@@ -351,6 +373,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_aead_aegis256.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aegis256.h#L29)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_814b28e26d3a9c7d"></a>
@@ -388,6 +412,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_aead_aegis256.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aegis256.h#L48) · [aead_aegis256.c:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/aegis256/aead_aegis256.c#L84)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_117aacd77d669751"></a>
 ## `crypto_aead_aegis256_decrypt_detached`
@@ -424,6 +450,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_aead_aegis256.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aegis256.h#L73) · [aead_aegis256.c:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/aegis256/aead_aegis256.c#L128)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_08e00cdf68ae9da6"></a>
 ## `crypto_aead_aegis256_encrypt`
@@ -459,6 +487,8 @@ crypto\libsodium\crypto_aead_aegis256_encrypt(input_c input_clen_p input_m input
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_aead_aegis256.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aegis256.h#L37) · [aead_aegis256.c:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/aegis256/aead_aegis256.c#L61)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_020973d48fb59b38"></a>
@@ -497,6 +527,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_aead_aegis256.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aegis256.h#L60) · [aead_aegis256.c:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/aegis256/aead_aegis256.c#L107)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_1c0408165a18996b"></a>
 ## `crypto_aead_aegis256_keybytes`
@@ -525,6 +557,8 @@ Source: [crypto_aead_aegis256.h:17](https://github.com/michael0xf/LMX/blob/43981
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_729726f8cfa5fa76"></a>
 ## `crypto_aead_aegis256_keygen`
@@ -550,6 +584,8 @@ crypto\libsodium\crypto_aead_aegis256_keygen(input_k)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_aead_aegis256.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aegis256.h#L85) · [aead_aegis256.c:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/aegis256/aead_aegis256.c#L54)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_50180cee47645ce1"></a>
@@ -579,6 +615,8 @@ Source: [crypto_aead_aegis256.h:34](https://github.com/michael0xf/LMX/blob/43981
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_51feb6f7f1474102"></a>
 ## `crypto_aead_aegis256_npubbytes`
@@ -606,6 +644,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_aead_aegis256.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aegis256.h#L25)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_9941f525f490b834"></a>
@@ -635,6 +675,8 @@ Source: [crypto_aead_aegis256.h:21](https://github.com/michael0xf/LMX/blob/43981
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_44903bc0a496862b"></a>
 ## `crypto_aead_aes256gcm_abytes`
@@ -663,6 +705,8 @@ Source: [crypto_aead_aes256gcm.h:51](https://github.com/michael0xf/LMX/blob/4398
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Encryption Standard](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_f1a782b1d1592e1a"></a>
 ## `crypto_aead_aes256gcm_beforenm`
@@ -671,8 +715,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx_` | `@crypto_aead_aes256gcm_state` | — |
-| `k` | `const_uchar_ptr` | — |
+| `ctx_` | `@crypto_aead_aes256gcm_state` | Incremental state of the named cryptographic algorithm. † |
+| `k` | `const_uchar_ptr` | Cryptographic key used by the selected algorithm. † |
 
 **LMX result type:** `int`.
 
@@ -693,6 +737,8 @@ crypto\libsodium\crypto_aead_aes256gcm_beforenm(input_ctx_ input_k)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_aead_aes256gcm.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aes256gcm.h#L115) · [crypto_aead_aes256gcm.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aes256gcm.h#L118)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Encryption Standard](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_452a85bc83404297"></a>
@@ -730,6 +776,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_aead_aes256gcm.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aes256gcm.h#L79) · [aead_aes256gcm_aesni.c:989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/aes256gcm/aesni/aead_aes256gcm_aesni.c#L989)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Encryption Standard](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_55449e33353daba1"></a>
 ## `crypto_aead_aes256gcm_decrypt_afternm`
@@ -738,15 +786,15 @@ Source: [crypto_aead_aes256gcm.h:79](https://github.com/michael0xf/LMX/blob/4398
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@uchar` | — |
-| `mlen_p` | `@ulonglong` | — |
-| `nsec` | `@uchar` | — |
-| `c` | `const_uchar_ptr` | — |
-| `clen` | `ulonglong` | — |
-| `ad` | `const_uchar_ptr` | — |
-| `adlen` | `ulonglong` | — |
-| `npub` | `const_uchar_ptr` | — |
-| `ctx_` | `@const_crypto_aead_aes256gcm_state` | — |
+| `m` | `@uchar` | Message data processed by the cryptographic operation. † |
+| `mlen_p` | `@ulonglong` | Location for the resulting message length. † |
+| `nsec` | `@uchar` | Secret-nonce compatibility parameter of this API. † |
+| `c` | `const_uchar_ptr` | Ciphertext data processed by the cryptographic operation. † |
+| `clen` | `ulonglong` | Length or extent of the data referenced by `c`. † |
+| `ad` | `const_uchar_ptr` | Additional data authenticated together with the message. † |
+| `adlen` | `ulonglong` | Length or extent of the data referenced by `ad`. † |
+| `npub` | `const_uchar_ptr` | Public nonce for the authenticated-encryption operation. † |
+| `ctx_` | `@const_crypto_aead_aes256gcm_state` | Incremental state of the named cryptographic algorithm. † |
 
 **LMX result type:** `int`.
 
@@ -766,7 +814,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_aead_aes256gcm.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aes256gcm.h#L135)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Encryption Standard](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_7e54e538c7886dba"></a>
@@ -804,6 +852,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_aead_aes256gcm.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aes256gcm.h#L104) · [aead_aes256gcm_aesni.c:966](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/aes256gcm/aesni/aead_aes256gcm_aesni.c#L966)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Encryption Standard](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_350e1a52217d7469"></a>
 ## `crypto_aead_aes256gcm_decrypt_detached_afternm`
@@ -812,15 +862,15 @@ Source: [crypto_aead_aes256gcm.h:104](https://github.com/michael0xf/LMX/blob/439
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@uchar` | — |
-| `nsec` | `@uchar` | — |
-| `c` | `const_uchar_ptr` | — |
-| `clen` | `ulonglong` | — |
-| `mac` | `const_uchar_ptr` | — |
-| `ad` | `const_uchar_ptr` | — |
-| `adlen` | `ulonglong` | — |
-| `npub` | `const_uchar_ptr` | — |
-| `ctx_` | `@const_crypto_aead_aes256gcm_state` | — |
+| `m` | `@uchar` | Message data processed by the cryptographic operation. † |
+| `nsec` | `@uchar` | Secret-nonce compatibility parameter of this API. † |
+| `c` | `const_uchar_ptr` | Ciphertext data processed by the cryptographic operation. † |
+| `clen` | `ulonglong` | Length or extent of the data referenced by `c`. † |
+| `mac` | `const_uchar_ptr` | Authentication tag associated with the message. † |
+| `ad` | `const_uchar_ptr` | Additional data authenticated together with the message. † |
+| `adlen` | `ulonglong` | Length or extent of the data referenced by `ad`. † |
+| `npub` | `const_uchar_ptr` | Public nonce for the authenticated-encryption operation. † |
+| `ctx_` | `@const_crypto_aead_aes256gcm_state` | Incremental state of the named cryptographic algorithm. † |
 
 **LMX result type:** `int`.
 
@@ -840,7 +890,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_aead_aes256gcm.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aes256gcm.h#L160)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Encryption Standard](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_9d467006fe7aaf24"></a>
@@ -878,6 +928,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_aead_aes256gcm.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aes256gcm.h#L67) · [aead_aes256gcm_aesni.c:779](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/aes256gcm/aesni/aead_aes256gcm_aesni.c#L779)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Encryption Standard](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_2750d89a355efd84"></a>
 ## `crypto_aead_aes256gcm_encrypt_afternm`
@@ -886,15 +938,15 @@ Source: [crypto_aead_aes256gcm.h:67](https://github.com/michael0xf/LMX/blob/4398
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@uchar` | — |
-| `clen_p` | `@ulonglong` | — |
-| `m` | `const_uchar_ptr` | — |
-| `mlen` | `ulonglong` | — |
-| `ad` | `const_uchar_ptr` | — |
-| `adlen` | `ulonglong` | — |
-| `nsec` | `const_uchar_ptr` | — |
-| `npub` | `const_uchar_ptr` | — |
-| `ctx_` | `@const_crypto_aead_aes256gcm_state` | — |
+| `c` | `@uchar` | Ciphertext data processed by the cryptographic operation. † |
+| `clen_p` | `@ulonglong` | Location for the resulting ciphertext length. † |
+| `m` | `const_uchar_ptr` | Message data processed by the cryptographic operation. † |
+| `mlen` | `ulonglong` | Length or extent of the data referenced by `m`. † |
+| `ad` | `const_uchar_ptr` | Additional data authenticated together with the message. † |
+| `adlen` | `ulonglong` | Length or extent of the data referenced by `ad`. † |
+| `nsec` | `const_uchar_ptr` | Secret-nonce compatibility parameter of this API. † |
+| `npub` | `const_uchar_ptr` | Public nonce for the authenticated-encryption operation. † |
+| `ctx_` | `@const_crypto_aead_aes256gcm_state` | Incremental state of the named cryptographic algorithm. † |
 
 **LMX result type:** `int`.
 
@@ -914,7 +966,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_aead_aes256gcm.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aes256gcm.h#L123)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Encryption Standard](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_b464d8ca7acf549c"></a>
@@ -953,6 +1005,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_aead_aes256gcm.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aes256gcm.h#L91) · [aead_aes256gcm_aesni.c:797](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/aes256gcm/aesni/aead_aes256gcm_aesni.c#L797)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Encryption Standard](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_34de0f0bf802107f"></a>
 ## `crypto_aead_aes256gcm_encrypt_detached_afternm`
@@ -961,16 +1015,16 @@ Source: [crypto_aead_aes256gcm.h:91](https://github.com/michael0xf/LMX/blob/4398
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@uchar` | — |
-| `mac` | `@uchar` | — |
+| `c` | `@uchar` | Ciphertext data processed by the cryptographic operation. † |
+| `mac` | `@uchar` | Authentication tag associated with the message. † |
 | `maclen_p` | `@ulonglong` | — |
-| `m` | `const_uchar_ptr` | — |
-| `mlen` | `ulonglong` | — |
-| `ad` | `const_uchar_ptr` | — |
-| `adlen` | `ulonglong` | — |
-| `nsec` | `const_uchar_ptr` | — |
-| `npub` | `const_uchar_ptr` | — |
-| `ctx_` | `@const_crypto_aead_aes256gcm_state` | — |
+| `m` | `const_uchar_ptr` | Message data processed by the cryptographic operation. † |
+| `mlen` | `ulonglong` | Length or extent of the data referenced by `m`. † |
+| `ad` | `const_uchar_ptr` | Additional data authenticated together with the message. † |
+| `adlen` | `ulonglong` | Length or extent of the data referenced by `ad`. † |
+| `nsec` | `const_uchar_ptr` | Secret-nonce compatibility parameter of this API. † |
+| `npub` | `const_uchar_ptr` | Public nonce for the authenticated-encryption operation. † |
+| `ctx_` | `@const_crypto_aead_aes256gcm_state` | Incremental state of the named cryptographic algorithm. † |
 
 **LMX result type:** `int`.
 
@@ -990,7 +1044,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_aead_aes256gcm.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aes256gcm.h#L147)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Encryption Standard](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_d1efa0bec8bfba28"></a>
@@ -1020,6 +1074,8 @@ Source: [crypto_aead_aes256gcm.h:35](https://github.com/michael0xf/LMX/blob/4398
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Encryption Standard](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_a5337de51a218b22"></a>
 ## `crypto_aead_aes256gcm_keybytes`
@@ -1048,6 +1104,8 @@ Source: [crypto_aead_aes256gcm.h:39](https://github.com/michael0xf/LMX/blob/4398
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Encryption Standard](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_5add172d04cf8753"></a>
 ## `crypto_aead_aes256gcm_keygen`
@@ -1073,6 +1131,8 @@ crypto\libsodium\crypto_aead_aes256gcm_keygen(input_k)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_aead_aes256gcm.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aes256gcm.h#L172) · [aead_aes256gcm.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/aes256gcm/aead_aes256gcm.c#L44)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Encryption Standard](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_12161dbaef549de4"></a>
@@ -1102,6 +1162,8 @@ Source: [crypto_aead_aes256gcm.h:57](https://github.com/michael0xf/LMX/blob/4398
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Encryption Standard](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_0b00bbf2c9a875b7"></a>
 ## `crypto_aead_aes256gcm_npubbytes`
@@ -1129,6 +1191,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_aead_aes256gcm.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aes256gcm.h#L47)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Encryption Standard](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_4e5cf7986cad45b5"></a>
@@ -1158,6 +1222,8 @@ Source: [crypto_aead_aes256gcm.h:43](https://github.com/michael0xf/LMX/blob/4398
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Encryption Standard](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_7f87534e6d17b012"></a>
 ## `crypto_aead_aes256gcm_statebytes`
@@ -1186,6 +1252,8 @@ Source: [crypto_aead_aes256gcm.h:64](https://github.com/michael0xf/LMX/blob/4398
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Encryption Standard](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_ec6b500cab4b0b8c"></a>
 ## `crypto_aead_chacha20poly1305_abytes`
@@ -1213,6 +1281,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_aead_chacha20poly1305.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_chacha20poly1305.h#L108)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_4b7373d84e33805e"></a>
@@ -1250,6 +1320,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_aead_chacha20poly1305.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_chacha20poly1305.h#L128) · [aead_chacha20poly1305.c:218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/chacha20poly1305/aead_chacha20poly1305.c#L218)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_00a8cb4abd18f3be"></a>
 ## `crypto_aead_chacha20poly1305_decrypt_detached`
@@ -1286,6 +1358,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_aead_chacha20poly1305.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_chacha20poly1305.h#L153) · [aead_chacha20poly1305.c:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/chacha20poly1305/aead_chacha20poly1305.c#L167)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_ceba091c0f8ab8aa"></a>
 ## `crypto_aead_chacha20poly1305_encrypt`
@@ -1321,6 +1395,8 @@ crypto\libsodium\crypto_aead_chacha20poly1305_encrypt(input_c input_clen_p input
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_aead_chacha20poly1305.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_chacha20poly1305.h#L116) · [aead_chacha20poly1305.c:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/chacha20poly1305/aead_chacha20poly1305.c#L61)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_7ca1f5f2c43f85f2"></a>
@@ -1359,6 +1435,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_aead_chacha20poly1305.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_chacha20poly1305.h#L140) · [aead_chacha20poly1305.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/chacha20poly1305/aead_chacha20poly1305.c#L21)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_6e07036557a8bbd2"></a>
 ## `crypto_aead_chacha20poly1305_ietf_abytes`
@@ -1386,6 +1464,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_aead_chacha20poly1305.h:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_chacha20poly1305.h#L31)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_cd0e8b1931f5a43c"></a>
@@ -1423,6 +1503,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_aead_chacha20poly1305.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_chacha20poly1305.h#L52) · [aead_chacha20poly1305.c:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/chacha20poly1305/aead_chacha20poly1305.c#L303)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_c57a7db260736bf5"></a>
 ## `crypto_aead_chacha20poly1305_ietf_decrypt_detached`
@@ -1459,6 +1541,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_aead_chacha20poly1305.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_chacha20poly1305.h#L77) · [aead_chacha20poly1305.c:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/chacha20poly1305/aead_chacha20poly1305.c#L248)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_0cedb5d10010128c"></a>
 ## `crypto_aead_chacha20poly1305_ietf_encrypt`
@@ -1494,6 +1578,8 @@ crypto\libsodium\crypto_aead_chacha20poly1305_ietf_encrypt(input_c input_clen_p 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_aead_chacha20poly1305.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_chacha20poly1305.h#L40) · [aead_chacha20poly1305.c:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/chacha20poly1305/aead_chacha20poly1305.c#L136)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_3f177981f2947abb"></a>
@@ -1532,6 +1618,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_aead_chacha20poly1305.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_chacha20poly1305.h#L64) · [aead_chacha20poly1305.c:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/chacha20poly1305/aead_chacha20poly1305.c#L92)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_4760d4992a0c11b3"></a>
 ## `crypto_aead_chacha20poly1305_ietf_keybytes`
@@ -1560,6 +1648,8 @@ This operation takes no arguments. Its native build profile and documented prere
 
 Source: [crypto_aead_chacha20poly1305.h:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_chacha20poly1305.h#L14) · [crypto_aead_chacha20poly1305.h:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_chacha20poly1305.h#L18)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_ef5575b85e0ed58f"></a>
 ## `crypto_aead_chacha20poly1305_ietf_keygen`
@@ -1585,6 +1675,8 @@ crypto\libsodium\crypto_aead_chacha20poly1305_ietf_keygen(input_k)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_aead_chacha20poly1305.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_chacha20poly1305.h#L89) · [aead_chacha20poly1305.c:362](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/chacha20poly1305/aead_chacha20poly1305.c#L362)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_0acf9f8bb81a184e"></a>
@@ -1614,6 +1706,8 @@ Source: [crypto_aead_chacha20poly1305.h:37](https://github.com/michael0xf/LMX/bl
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_e5b66c71123bc8d6"></a>
 ## `crypto_aead_chacha20poly1305_ietf_npubbytes`
@@ -1641,6 +1735,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_aead_chacha20poly1305.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_chacha20poly1305.h#L27)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_52eb74c033f5628e"></a>
@@ -1670,6 +1766,8 @@ Source: [crypto_aead_chacha20poly1305.h:22](https://github.com/michael0xf/LMX/bl
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_aba3d3ddede0c026"></a>
 ## `crypto_aead_chacha20poly1305_keybytes`
@@ -1698,6 +1796,8 @@ This operation takes no arguments. Its native build profile and documented prere
 
 Source: [crypto_aead_chacha20poly1305.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_chacha20poly1305.h#L92) · [crypto_aead_chacha20poly1305.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_chacha20poly1305.h#L96)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_8c3d884aa974354e"></a>
 ## `crypto_aead_chacha20poly1305_keygen`
@@ -1723,6 +1823,8 @@ crypto\libsodium\crypto_aead_chacha20poly1305_keygen(input_k)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_aead_chacha20poly1305.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_chacha20poly1305.h#L165) · [aead_chacha20poly1305.c:398](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/chacha20poly1305/aead_chacha20poly1305.c#L398)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_32a4e02e87c4643f"></a>
@@ -1752,6 +1854,8 @@ Source: [crypto_aead_chacha20poly1305.h:113](https://github.com/michael0xf/LMX/b
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_5ebb345bc12dc41d"></a>
 ## `crypto_aead_chacha20poly1305_npubbytes`
@@ -1779,6 +1883,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_aead_chacha20poly1305.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_chacha20poly1305.h#L104)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_5016d86443e6d096"></a>
@@ -1808,6 +1914,8 @@ Source: [crypto_aead_chacha20poly1305.h:100](https://github.com/michael0xf/LMX/b
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_7806ee22f48ef193"></a>
 ## `crypto_aead_xchacha20poly1305_ietf_abytes`
@@ -1835,6 +1943,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_aead_xchacha20poly1305.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_xchacha20poly1305.h#L28)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_e1ebe79f80a49c2d"></a>
@@ -1872,6 +1982,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_aead_xchacha20poly1305.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_xchacha20poly1305.h#L48) · [aead_xchacha20poly1305.c:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/xchacha20poly1305/aead_xchacha20poly1305.c#L200)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_6696d433f10c6184"></a>
 ## `crypto_aead_xchacha20poly1305_ietf_decrypt_detached`
@@ -1908,6 +2020,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_aead_xchacha20poly1305.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_xchacha20poly1305.h#L73) · [aead_xchacha20poly1305.c:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/xchacha20poly1305/aead_xchacha20poly1305.c#L176)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_428380fd298fb245"></a>
 ## `crypto_aead_xchacha20poly1305_ietf_encrypt`
@@ -1943,6 +2057,8 @@ crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_encrypt(input_c input_clen_p
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_aead_xchacha20poly1305.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_xchacha20poly1305.h#L36) · [aead_xchacha20poly1305.c:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/xchacha20poly1305/aead_xchacha20poly1305.c#L148)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_43e86c805b324b8c"></a>
@@ -1981,6 +2097,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_aead_xchacha20poly1305.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_xchacha20poly1305.h#L60) · [aead_xchacha20poly1305.c:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/xchacha20poly1305/aead_xchacha20poly1305.c#L122)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_736ce6f9652cffca"></a>
 ## `crypto_aead_xchacha20poly1305_ietf_keybytes`
@@ -2009,6 +2127,8 @@ Source: [crypto_aead_xchacha20poly1305.h:16](https://github.com/michael0xf/LMX/b
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_163470819bd10f6a"></a>
 ## `crypto_aead_xchacha20poly1305_ietf_keygen`
@@ -2034,6 +2154,8 @@ crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_keygen(input_k)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_aead_xchacha20poly1305.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_xchacha20poly1305.h#L85) · [aead_xchacha20poly1305.c:259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/xchacha20poly1305/aead_xchacha20poly1305.c#L259)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_7476a5909975ffaf"></a>
@@ -2063,6 +2185,8 @@ Source: [crypto_aead_xchacha20poly1305.h:33](https://github.com/michael0xf/LMX/b
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_c997018cc8004543"></a>
 ## `crypto_aead_xchacha20poly1305_ietf_npubbytes`
@@ -2091,6 +2215,8 @@ Source: [crypto_aead_xchacha20poly1305.h:24](https://github.com/michael0xf/LMX/b
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_9e9751b53d527f68"></a>
 ## `crypto_aead_xchacha20poly1305_ietf_nsecbytes`
@@ -2118,6 +2244,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_aead_xchacha20poly1305.h:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_xchacha20poly1305.h#L20)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_c0ba52ce84984f2c"></a>
@@ -2150,6 +2278,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_auth.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth.h#L29) · [crypto_auth.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/crypto_auth.c#L24)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_26e022e0ce201d66"></a>
 ## `crypto_auth_bytes`
@@ -2177,6 +2307,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_auth.h:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth.h#L18)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_15608a5ff450979b"></a>
@@ -2209,6 +2341,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_auth_hmacsha256.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha256.h#L24) · [auth_hmacsha256.c:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/hmacsha256/auth_hmacsha256.c#L101)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_bb479689fe7f751f"></a>
 ## `crypto_auth_hmacsha256_bytes`
@@ -2236,6 +2370,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_auth_hmacsha256.h:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha256.h#L17)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_8eefc3d4e6e8e138"></a>
@@ -2265,6 +2401,8 @@ crypto\libsodium\crypto_auth_hmacsha256_final(input_state input_out)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_auth_hmacsha256.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha256.h#L58) · [auth_hmacsha256.c:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/hmacsha256/auth_hmacsha256.c#L86)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_5c57e05a076ff78e"></a>
@@ -2296,6 +2434,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_auth_hmacsha256.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha256.h#L47) · [auth_hmacsha256.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/hmacsha256/auth_hmacsha256.c#L38)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_0e083b2c7e1c12b4"></a>
 ## `crypto_auth_hmacsha256_keybytes`
@@ -2324,6 +2464,8 @@ Source: [crypto_auth_hmacsha256.h:21](https://github.com/michael0xf/LMX/blob/439
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_af1b42114e9ab769"></a>
 ## `crypto_auth_hmacsha256_keygen`
@@ -2349,6 +2491,8 @@ crypto\libsodium\crypto_auth_hmacsha256_keygen(input_k)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_auth_hmacsha256.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha256.h#L63) · [auth_hmacsha256.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/hmacsha256/auth_hmacsha256.c#L31)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_96b912fbd8710d7d"></a>
@@ -2377,6 +2521,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_auth_hmacsha256.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha256.h#L44)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_af8d29ede30e8ba5"></a>
@@ -2407,6 +2553,8 @@ crypto\libsodium\crypto_auth_hmacsha256_update(input_state input_in input_inlen)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_auth_hmacsha256.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha256.h#L52) · [auth_hmacsha256.c:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/hmacsha256/auth_hmacsha256.c#L77)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_d46596dc5f5c23c9"></a>
@@ -2439,6 +2587,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_auth_hmacsha256.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha256.h#L30) · [auth_hmacsha256.c:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/hmacsha256/auth_hmacsha256.c#L114)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_194eab06bed6c0fb"></a>
 ## `crypto_auth_hmacsha512`
@@ -2469,6 +2619,8 @@ crypto\libsodium\crypto_auth_hmacsha512(input_out input_in input_inlen input_k)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_auth_hmacsha512.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha512.h#L24) · [auth_hmacsha512.c:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/hmacsha512/auth_hmacsha512.c#L101)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_154adb4b3bae77f3"></a>
@@ -2501,6 +2653,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_auth_hmacsha512256.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha512256.h#L24) · [auth_hmacsha512256.c:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/hmacsha512256/auth_hmacsha512256.c#L69)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_91dbbb81c5de9ef4"></a>
 ## `crypto_auth_hmacsha512256_bytes`
@@ -2528,6 +2682,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_auth_hmacsha512256.h:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha512256.h#L17)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_d4274a469239859c"></a>
@@ -2557,6 +2713,8 @@ crypto\libsodium\crypto_auth_hmacsha512256_final(input_state input_out)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_auth_hmacsha512256.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha512256.h#L54) · [auth_hmacsha512256.c:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/hmacsha512256/auth_hmacsha512256.c#L56)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_8eaaff07c0867f23"></a>
@@ -2588,6 +2746,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_auth_hmacsha512256.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha512256.h#L44) · [auth_hmacsha512256.c:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/hmacsha512256/auth_hmacsha512256.c#L39)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_035a9201a5bde98b"></a>
 ## `crypto_auth_hmacsha512256_keybytes`
@@ -2616,6 +2776,8 @@ Source: [crypto_auth_hmacsha512256.h:21](https://github.com/michael0xf/LMX/blob/
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_0b8db7c5fdf895ec"></a>
 ## `crypto_auth_hmacsha512256_keygen`
@@ -2641,6 +2803,8 @@ crypto\libsodium\crypto_auth_hmacsha512256_keygen(input_k)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_auth_hmacsha512256.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha512256.h#L58) · [auth_hmacsha512256.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/hmacsha512256/auth_hmacsha512256.c#L31)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_24b60472dcd94627"></a>
@@ -2669,6 +2833,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_auth_hmacsha512256.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha512256.h#L41)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_6d401919d355cdf1"></a>
@@ -2699,6 +2865,8 @@ crypto\libsodium\crypto_auth_hmacsha512256_update(input_state input_in input_inl
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_auth_hmacsha512256.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha512256.h#L49) · [auth_hmacsha512256.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/hmacsha512256/auth_hmacsha512256.c#L47)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_ec45865cab411620"></a>
@@ -2731,6 +2899,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_auth_hmacsha512256.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha512256.h#L30) · [auth_hmacsha512256.c:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/hmacsha512256/auth_hmacsha512256.c#L83)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_a8f4657e08dbc7f9"></a>
 ## `crypto_auth_hmacsha512_bytes`
@@ -2758,6 +2928,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_auth_hmacsha512.h:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha512.h#L17)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_a896eb390c4b60af"></a>
@@ -2787,6 +2959,8 @@ crypto\libsodium\crypto_auth_hmacsha512_final(input_state input_out)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_auth_hmacsha512.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha512.h#L57) · [auth_hmacsha512.c:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/hmacsha512/auth_hmacsha512.c#L86)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_f4e15ae7dbe53b0c"></a>
@@ -2818,6 +2992,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_auth_hmacsha512.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha512.h#L47) · [auth_hmacsha512.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/hmacsha512/auth_hmacsha512.c#L38)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_710cae41e80c3892"></a>
 ## `crypto_auth_hmacsha512_keybytes`
@@ -2846,6 +3022,8 @@ Source: [crypto_auth_hmacsha512.h:21](https://github.com/michael0xf/LMX/blob/439
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_0cf75ed2c27946a2"></a>
 ## `crypto_auth_hmacsha512_keygen`
@@ -2871,6 +3049,8 @@ crypto\libsodium\crypto_auth_hmacsha512_keygen(input_k)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_auth_hmacsha512.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha512.h#L61) · [auth_hmacsha512.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/hmacsha512/auth_hmacsha512.c#L31)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_f57a9f719c7bf6bb"></a>
@@ -2899,6 +3079,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_auth_hmacsha512.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha512.h#L44)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_ccfb3e0fc234ed0f"></a>
@@ -2929,6 +3111,8 @@ crypto\libsodium\crypto_auth_hmacsha512_update(input_state input_in input_inlen)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_auth_hmacsha512.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha512.h#L52) · [auth_hmacsha512.c:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/hmacsha512/auth_hmacsha512.c#L77)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_5854a33ab64cf428"></a>
@@ -2961,6 +3145,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_auth_hmacsha512.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth_hmacsha512.h#L30) · [auth_hmacsha512.c:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/hmacsha512/auth_hmacsha512.c#L114)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HMAC](https://en.wikipedia.org/wiki/HMAC) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_f957b926af37c02a"></a>
 ## `crypto_auth_keybytes`
@@ -2989,6 +3175,8 @@ Source: [crypto_auth.h:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_e85cab647dfbc680"></a>
 ## `crypto_auth_keygen`
@@ -3014,6 +3202,8 @@ crypto\libsodium\crypto_auth_keygen(input_k)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_auth.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth.h#L39) · [crypto_auth.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/crypto_auth.c#L37)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_4bb59685766adba9"></a>
@@ -3042,6 +3232,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_auth.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth.h#L26)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_7f6a07b9818f271c"></a>
@@ -3073,6 +3265,8 @@ crypto\libsodium\crypto_auth_verify(input_h input_in input_inlen input_k)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_auth.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_auth.h#L34) · [crypto_auth.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_auth/crypto_auth.c#L31)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_f7ea63dae2d65a18"></a>
@@ -3107,6 +3301,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_box.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L151) · [crypto_box.c:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/crypto_box.c#L101)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_25341e770e5b0e77"></a>
 ## `crypto_box_afternm`
@@ -3139,6 +3335,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_box.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L163) · [crypto_box.c:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/crypto_box.c#L85)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_cdf9fa6e3640be40"></a>
 ## `crypto_box_beforenm`
@@ -3169,6 +3367,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_box.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L95) · [crypto_box.c:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/crypto_box.c#L78)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_96a8fd1c9797f2dc"></a>
 ## `crypto_box_beforenmbytes`
@@ -3197,6 +3397,8 @@ This operation takes no arguments. Its native build profile and documented prere
 
 Source: [crypto_box.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L88) · [crypto_box.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L92)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_90a67baf49fb8edb"></a>
 ## `crypto_box_boxzerobytes`
@@ -3224,6 +3426,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_box.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L148)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_41dcaa3eab80c653"></a>
@@ -3257,6 +3461,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_box_curve25519xchacha20poly1305.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L94) · [crypto_box_curve25519xchacha20poly1305.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L97) · [box_curve25519xchacha20poly1305.c:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/curve25519xchacha20poly1305/box_curve25519xchacha20poly1305.c#L41)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_2c67e4ab2f235cfc"></a>
 ## `crypto_box_curve25519xchacha20poly1305_beforenmbytes`
@@ -3284,6 +3490,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_box_curve25519xchacha20poly1305.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L30)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_d45aa3c512685a1d"></a>
@@ -3319,6 +3527,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_box_curve25519xchacha20poly1305.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L75) · [box_curve25519xchacha20poly1305.c:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/curve25519xchacha20poly1305/box_curve25519xchacha20poly1305.c#L66)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_3d799db22ce972c0"></a>
 ## `crypto_box_curve25519xchacha20poly1305_detached_afternm`
@@ -3351,6 +3561,8 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_detached_afternm(input_c
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_box_curve25519xchacha20poly1305.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L119) · [box_curve25519xchacha20poly1305.c:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/curve25519xchacha20poly1305/box_curve25519xchacha20poly1305.c#L58)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_be437771e8fa0d5b"></a>
@@ -3385,6 +3597,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_box_curve25519xchacha20poly1305.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L57) · [box_curve25519xchacha20poly1305.c:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/curve25519xchacha20poly1305/box_curve25519xchacha20poly1305.c#L101)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_63030973f7b3de83"></a>
 ## `crypto_box_curve25519xchacha20poly1305_easy_afternm`
@@ -3417,6 +3631,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_box_curve25519xchacha20poly1305.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L103) · [box_curve25519xchacha20poly1305.c:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/curve25519xchacha20poly1305/box_curve25519xchacha20poly1305.c#L87)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_e226c1c08335c0cc"></a>
 ## `crypto_box_curve25519xchacha20poly1305_keypair`
@@ -3446,6 +3662,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_box_curve25519xchacha20poly1305.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L52) · [box_curve25519xchacha20poly1305.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/curve25519xchacha20poly1305/box_curve25519xchacha20poly1305.c#L32)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_8a7ec65a5ae04e80"></a>
 ## `crypto_box_curve25519xchacha20poly1305_macbytes`
@@ -3473,6 +3691,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_box_curve25519xchacha20poly1305.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L38)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_8ca7ac853c782db8"></a>
@@ -3502,6 +3722,8 @@ Source: [crypto_box_curve25519xchacha20poly1305.h:43](https://github.com/michael
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_aba21e1f9fc78f1e"></a>
 ## `crypto_box_curve25519xchacha20poly1305_noncebytes`
@@ -3529,6 +3751,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_box_curve25519xchacha20poly1305.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L34)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_1e706948ccd5dcc2"></a>
@@ -3564,6 +3788,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_box_curve25519xchacha20poly1305.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L85) · [box_curve25519xchacha20poly1305.c:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/curve25519xchacha20poly1305/box_curve25519xchacha20poly1305.c#L123)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_2ff4f378d382be1a"></a>
 ## `crypto_box_curve25519xchacha20poly1305_open_detached_afternm`
@@ -3596,6 +3822,8 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_open_detached_afternm(in
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_box_curve25519xchacha20poly1305.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L128) · [box_curve25519xchacha20poly1305.c:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/curve25519xchacha20poly1305/box_curve25519xchacha20poly1305.c#L114)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_2c86433b427f9950"></a>
@@ -3630,6 +3858,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_box_curve25519xchacha20poly1305.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L66) · [box_curve25519xchacha20poly1305.c:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/curve25519xchacha20poly1305/box_curve25519xchacha20poly1305.c#L155)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_03dd7d2e601bd5bb"></a>
 ## `crypto_box_curve25519xchacha20poly1305_open_easy_afternm`
@@ -3662,6 +3892,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_box_curve25519xchacha20poly1305.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L111) · [box_curve25519xchacha20poly1305.c:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/curve25519xchacha20poly1305/box_curve25519xchacha20poly1305.c#L142)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_33736fcbab0ae76f"></a>
 ## `crypto_box_curve25519xchacha20poly1305_publickeybytes`
@@ -3690,6 +3922,8 @@ Source: [crypto_box_curve25519xchacha20poly1305.h:22](https://github.com/michael
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_659a4df01dede12b"></a>
 ## `crypto_box_curve25519xchacha20poly1305_seal`
@@ -3698,10 +3932,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@uchar` | — |
-| `m` | `const_uchar_ptr` | — |
-| `mlen` | `ulonglong` | — |
-| `pk` | `const_uchar_ptr` | — |
+| `c` | `@uchar` | Ciphertext data processed by the cryptographic operation. † |
+| `m` | `const_uchar_ptr` | Message data processed by the cryptographic operation. † |
+| `mlen` | `ulonglong` | Length or extent of the data referenced by `m`. † |
+| `pk` | `const_uchar_ptr` | Public key used by the cryptographic operation. † |
 
 **LMX result type:** `int`.
 
@@ -3721,7 +3955,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_box_curve25519xchacha20poly1305.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L146)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_a43699e8e2c3c758"></a>
@@ -3731,11 +3965,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@uchar` | — |
-| `c` | `const_uchar_ptr` | — |
-| `clen` | `ulonglong` | — |
-| `pk` | `const_uchar_ptr` | — |
-| `sk` | `const_uchar_ptr` | — |
+| `m` | `@uchar` | Message data processed by the cryptographic operation. † |
+| `c` | `const_uchar_ptr` | Ciphertext data processed by the cryptographic operation. † |
+| `clen` | `ulonglong` | Length or extent of the data referenced by `c`. † |
+| `pk` | `const_uchar_ptr` | Public key used by the cryptographic operation. † |
+| `sk` | `const_uchar_ptr` | Secret/private key used by the cryptographic operation. † |
 
 **LMX result type:** `int`.
 
@@ -3755,7 +3989,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_box_curve25519xchacha20poly1305.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L153)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_d43b81ae49224387"></a>
@@ -3785,6 +4019,8 @@ Source: [crypto_box_curve25519xchacha20poly1305.h:143](https://github.com/michae
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_7a05c2d4f2428c4d"></a>
 ## `crypto_box_curve25519xchacha20poly1305_secretkeybytes`
@@ -3812,6 +4048,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_box_curve25519xchacha20poly1305.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L26)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_f0918f49e4a3f42c"></a>
@@ -3843,6 +4081,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_box_curve25519xchacha20poly1305.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L46) · [box_curve25519xchacha20poly1305.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/curve25519xchacha20poly1305/box_curve25519xchacha20poly1305.c#L18)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_b9bdc843978416e5"></a>
 ## `crypto_box_curve25519xchacha20poly1305_seedbytes`
@@ -3870,6 +4110,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_box_curve25519xchacha20poly1305.h:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xchacha20poly1305.h#L18)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_80fa07e9c5887cac"></a>
@@ -3904,6 +4146,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_box_curve25519xsalsa20poly1305.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xsalsa20poly1305.h#L75) · [box_curve25519xsalsa20poly1305.c:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/curve25519xsalsa20poly1305/box_curve25519xsalsa20poly1305.c#L72)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_2d54e27c6bb58565"></a>
 ## `crypto_box_curve25519xsalsa20poly1305_afternm`
@@ -3936,6 +4180,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_box_curve25519xsalsa20poly1305.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xsalsa20poly1305.h#L93) · [box_curve25519xsalsa20poly1305.c:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/curve25519xsalsa20poly1305/box_curve25519xsalsa20poly1305.c#L52)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_3366708b2ccf973a"></a>
 ## `crypto_box_curve25519xsalsa20poly1305_beforenm`
@@ -3966,6 +4212,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_box_curve25519xsalsa20poly1305.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xsalsa20poly1305.h#L57) · [box_curve25519xsalsa20poly1305.c:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/curve25519xsalsa20poly1305/box_curve25519xsalsa20poly1305.c#L35)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_40484ea358fb6f45"></a>
 ## `crypto_box_curve25519xsalsa20poly1305_beforenmbytes`
@@ -3994,6 +4242,8 @@ Source: [crypto_box_curve25519xsalsa20poly1305.h:29](https://github.com/michael0
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_d6adce4a84795977"></a>
 ## `crypto_box_curve25519xsalsa20poly1305_boxzerobytes`
@@ -4021,6 +4271,8 @@ crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_boxzerobytes()
 This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 Source: [crypto_box_curve25519xsalsa20poly1305.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xsalsa20poly1305.h#L62) · [crypto_box_curve25519xsalsa20poly1305.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xsalsa20poly1305.h#L66)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_b97195cdce7d0e58"></a>
@@ -4051,6 +4303,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_box_curve25519xsalsa20poly1305.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xsalsa20poly1305.h#L52) · [box_curve25519xsalsa20poly1305.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/curve25519xsalsa20poly1305/box_curve25519xsalsa20poly1305.c#L26)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_28b74d98f44e99ff"></a>
 ## `crypto_box_curve25519xsalsa20poly1305_macbytes`
@@ -4078,6 +4332,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_box_curve25519xsalsa20poly1305.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xsalsa20poly1305.h#L37)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_90af8c1dcbe8bebd"></a>
@@ -4107,6 +4363,8 @@ Source: [crypto_box_curve25519xsalsa20poly1305.h:43](https://github.com/michael0
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_0118b0c7ceb0d399"></a>
 ## `crypto_box_curve25519xsalsa20poly1305_noncebytes`
@@ -4134,6 +4392,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_box_curve25519xsalsa20poly1305.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xsalsa20poly1305.h#L33)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_f5b760a9e7fbb651"></a>
@@ -4168,6 +4428,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_box_curve25519xsalsa20poly1305.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xsalsa20poly1305.h#L84) · [box_curve25519xsalsa20poly1305.c:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/curve25519xsalsa20poly1305/box_curve25519xsalsa20poly1305.c#L91)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_e63569c31022dede"></a>
 ## `crypto_box_curve25519xsalsa20poly1305_open_afternm`
@@ -4200,6 +4462,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_box_curve25519xsalsa20poly1305.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xsalsa20poly1305.h#L101) · [box_curve25519xsalsa20poly1305.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/curve25519xsalsa20poly1305/box_curve25519xsalsa20poly1305.c#L62)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_a24c0e4da2500fc0"></a>
 ## `crypto_box_curve25519xsalsa20poly1305_publickeybytes`
@@ -4228,6 +4492,8 @@ Source: [crypto_box_curve25519xsalsa20poly1305.h:21](https://github.com/michael0
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_ba4499e170d8b35a"></a>
 ## `crypto_box_curve25519xsalsa20poly1305_secretkeybytes`
@@ -4255,6 +4521,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_box_curve25519xsalsa20poly1305.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xsalsa20poly1305.h#L25)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_c231c86d93785601"></a>
@@ -4286,6 +4554,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_box_curve25519xsalsa20poly1305.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xsalsa20poly1305.h#L46) · [box_curve25519xsalsa20poly1305.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/curve25519xsalsa20poly1305/box_curve25519xsalsa20poly1305.c#L12)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_488be996e0cb2de9"></a>
 ## `crypto_box_curve25519xsalsa20poly1305_seedbytes`
@@ -4314,6 +4584,8 @@ Source: [crypto_box_curve25519xsalsa20poly1305.h:17](https://github.com/michael0
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_9da792742a5c7c2c"></a>
 ## `crypto_box_curve25519xsalsa20poly1305_zerobytes`
@@ -4341,6 +4613,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_box_curve25519xsalsa20poly1305.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box_curve25519xsalsa20poly1305.h#L72)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_84443439cbccdad9"></a>
@@ -4376,6 +4650,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_box.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L73) · [crypto_box_easy.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/crypto_box_easy.c#L21)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_ef569d53e6e290da"></a>
 ## `crypto_box_detached_afternm`
@@ -4408,6 +4684,8 @@ crypto\libsodium\crypto_box_detached_afternm(input_c input_mac input_m input_mle
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_box.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L111) · [crypto_box_easy.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/crypto_box_easy.c#L13)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_61dfce327634c93c"></a>
@@ -4442,6 +4720,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_box.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L61) · [crypto_box_easy.c:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/crypto_box_easy.c#L52)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_fb36dd3c87632f7d"></a>
 ## `crypto_box_easy_afternm`
@@ -4474,6 +4754,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_box.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L100) · [crypto_box_easy.c:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/crypto_box_easy.c#L40)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_8880c0e4885b1f72"></a>
 ## `crypto_box_keypair`
@@ -4503,6 +4785,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_box.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L57) · [crypto_box.c:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/crypto_box.c#L72)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_5677616029ea101c"></a>
 ## `crypto_box_macbytes`
@@ -4530,6 +4814,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_box.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L41)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_040b59364b040e34"></a>
@@ -4559,6 +4845,8 @@ Source: [crypto_box.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_680d0db8ab601f4e"></a>
 ## `crypto_box_noncebytes`
@@ -4586,6 +4874,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_box.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L37)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_ede653abf675cd3e"></a>
@@ -4620,6 +4910,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_box.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L157) · [crypto_box.c:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/crypto_box.c#L109)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_e599498ea4abe2aa"></a>
 ## `crypto_box_open_afternm`
@@ -4651,6 +4943,8 @@ crypto\libsodium\crypto_box_open_afternm(input_m input_c input_clen input_n inpu
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_box.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L168) · [crypto_box.c:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/crypto_box.c#L93)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_23c0782bfa09636a"></a>
@@ -4686,6 +4980,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_box.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L80) · [crypto_box_easy.c:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/crypto_box_easy.c#L74)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_d89f88b5f169fb6a"></a>
 ## `crypto_box_open_detached_afternm`
@@ -4718,6 +5014,8 @@ crypto\libsodium\crypto_box_open_detached_afternm(input_m input_c input_mac inpu
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_box.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L117) · [crypto_box_easy.c:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/crypto_box_easy.c#L64)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_1a2749c1c87cd27d"></a>
@@ -4752,6 +5050,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_box.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L67) · [crypto_box_easy.c:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/crypto_box_easy.c#L105)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_e72706bb6d951477"></a>
 ## `crypto_box_open_easy_afternm`
@@ -4784,6 +5084,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_box.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L105) · [crypto_box_easy.c:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/crypto_box_easy.c#L92)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_63329f1af3265a81"></a>
 ## `crypto_box_primitive`
@@ -4811,6 +5113,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_box.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L49)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_96d992bdc4473110"></a>
@@ -4840,6 +5144,8 @@ Source: [crypto_box.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_4f90dc5fe63b38a0"></a>
 ## `crypto_box_seal`
@@ -4848,10 +5154,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@uchar` | — |
-| `m` | `const_uchar_ptr` | — |
-| `mlen` | `ulonglong` | — |
-| `pk` | `const_uchar_ptr` | — |
+| `c` | `@uchar` | Ciphertext data processed by the cryptographic operation. † |
+| `m` | `const_uchar_ptr` | Message data processed by the cryptographic operation. † |
+| `mlen` | `ulonglong` | Length or extent of the data referenced by `m`. † |
+| `pk` | `const_uchar_ptr` | Public key used by the cryptographic operation. † |
 
 **LMX result type:** `int`.
 
@@ -4871,7 +5177,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_box.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L130)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_e770a2403075e51c"></a>
@@ -4881,11 +5187,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@uchar` | — |
-| `c` | `const_uchar_ptr` | — |
-| `clen` | `ulonglong` | — |
-| `pk` | `const_uchar_ptr` | — |
-| `sk` | `const_uchar_ptr` | — |
+| `m` | `@uchar` | Message data processed by the cryptographic operation. † |
+| `c` | `const_uchar_ptr` | Ciphertext data processed by the cryptographic operation. † |
+| `clen` | `ulonglong` | Length or extent of the data referenced by `c`. † |
+| `pk` | `const_uchar_ptr` | Public key used by the cryptographic operation. † |
+| `sk` | `const_uchar_ptr` | Secret/private key used by the cryptographic operation. † |
 
 **LMX result type:** `int`.
 
@@ -4905,7 +5211,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_box.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L135)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_39d9f51ab3f8ce99"></a>
@@ -4935,6 +5241,8 @@ This operation takes no arguments. Its native build profile and documented prere
 
 Source: [crypto_box.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L123) · [crypto_box.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L127)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_d73c82280fd71d0d"></a>
 ## `crypto_box_secretkeybytes`
@@ -4962,6 +5270,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_box.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L33)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_d9e73ef4971ef6e6"></a>
@@ -4993,6 +5303,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_box.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L52) · [crypto_box.c:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/crypto_box.c#L65)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_604567f425eeb66d"></a>
 ## `crypto_box_seedbytes`
@@ -5020,6 +5332,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_box.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L25)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_91a7712d6e64cd44"></a>
@@ -5049,6 +5363,8 @@ This operation takes no arguments. Its native build profile and documented prere
 
 Source: [crypto_box.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L140) · [crypto_box.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L144)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_1edd54cdf12b2223"></a>
 ## `crypto_core_ed25519_add`
@@ -5057,9 +5373,9 @@ Source: [crypto_box.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@uchar` | — |
-| `p` | `const_uchar_ptr` | — |
-| `q` | `const_uchar_ptr` | — |
+| `r` | `@uchar` | Result of the elliptic-curve point or scalar operation. † |
+| `p` | `const_uchar_ptr` | Encoded elliptic-curve point used by the group operation. † |
+| `q` | `const_uchar_ptr` | Encoded elliptic-curve point used by the group operation. † |
 
 **LMX result type:** `int`.
 
@@ -5079,7 +5395,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_core_ed25519.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ed25519.h#L36)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_4e7670a67d0de050"></a>
@@ -5109,6 +5425,8 @@ Source: [crypto_core_ed25519.h:13](https://github.com/michael0xf/LMX/blob/43981f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_6e339f142f3fe12b"></a>
 ## `crypto_core_ed25519_from_hash`
@@ -5117,7 +5435,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@uchar` | — |
+| `p` | `@uchar` | Encoded elliptic-curve point used by the group operation. † |
 | `h` | `const_uchar_ptr` | — |
 
 **LMX result type:** `int`.
@@ -5140,6 +5458,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [core_ed25519.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_core/ed25519/core_ed25519.c#L73) · [crypto_core_ed25519.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ed25519.h#L54)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_9566338db6c46a1d"></a>
 ## `crypto_core_ed25519_from_uniform`
@@ -5148,8 +5468,8 @@ Source: [core_ed25519.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@uchar` | — |
-| `r` | `const_uchar_ptr` | — |
+| `p` | `@uchar` | Encoded elliptic-curve point used by the group operation. † |
+| `r` | `const_uchar_ptr` | Result of the elliptic-curve point or scalar operation. † |
 
 **LMX result type:** `int`.
 
@@ -5170,6 +5490,8 @@ crypto\libsodium\crypto_core_ed25519_from_uniform(input_p input_r)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_core_ed25519.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ed25519.h#L45) · [crypto_core_ed25519.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ed25519.h#L50)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_32908c08ebb373fc"></a>
@@ -5199,6 +5521,8 @@ Source: [crypto_core_ed25519.h:21](https://github.com/michael0xf/LMX/blob/43981f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_28b967732bb4b42f"></a>
 ## `crypto_core_ed25519_is_valid_point`
@@ -5207,7 +5531,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `const_uchar_ptr` | — |
+| `p` | `const_uchar_ptr` | Encoded elliptic-curve point used by the group operation. † |
 
 **LMX result type:** `int`.
 
@@ -5227,7 +5551,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_core_ed25519.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ed25519.h#L32)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_b9cb3e7a9eaa5191"></a>
@@ -5257,6 +5581,8 @@ Source: [crypto_core_ed25519.h:29](https://github.com/michael0xf/LMX/blob/43981f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_8985f5e5fc4263ad"></a>
 ## `crypto_core_ed25519_random`
@@ -5284,6 +5610,8 @@ crypto\libsodium\crypto_core_ed25519_random(input_p)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [core_ed25519.c:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_core/ed25519/core_ed25519.c#L81) · [crypto_core_ed25519.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ed25519.h#L58)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_fa38461222462ad6"></a>
@@ -5315,6 +5643,8 @@ Source: [crypto_core_ed25519.h:78](https://github.com/michael0xf/LMX/blob/43981f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_b4ce162dd678d5ff"></a>
 ## `crypto_core_ed25519_scalar_complement`
@@ -5343,6 +5673,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [crypto_core_ed25519.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ed25519.h#L74)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_76421f214fef5522"></a>
@@ -5375,6 +5707,8 @@ Source: [crypto_core_ed25519.h:66](https://github.com/michael0xf/LMX/blob/43981f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_6cf363b04ce9f88d"></a>
 ## `crypto_core_ed25519_scalar_mul`
@@ -5405,6 +5739,8 @@ Source: [crypto_core_ed25519.h:88](https://github.com/michael0xf/LMX/blob/43981f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_efd1119ea003e1cf"></a>
 ## `crypto_core_ed25519_scalar_negate`
@@ -5434,6 +5770,8 @@ Source: [crypto_core_ed25519.h:70](https://github.com/michael0xf/LMX/blob/43981f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_defca0679ddc5cc2"></a>
 ## `crypto_core_ed25519_scalar_random`
@@ -5442,7 +5780,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@uchar` | — |
+| `r` | `@uchar` | Result of the elliptic-curve point or scalar operation. † |
 
 ```c
 SODIUM_EXPORT void crypto_core_ed25519_scalar_random ( unsigned char * r ) __attribute__ ( ( nonnull ) )
@@ -5460,7 +5798,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_core_ed25519.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ed25519.h#L62)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_00db3485b0d7759e"></a>
@@ -5470,8 +5808,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@uchar` | — |
-| `s` | `const_uchar_ptr` | — |
+| `r` | `@uchar` | Result of the elliptic-curve point or scalar operation. † |
+| `s` | `const_uchar_ptr` | Scalar value reduced into the curve scalar representation. † |
 
 ```c
 SODIUM_EXPORT void crypto_core_ed25519_scalar_reduce ( unsigned char * r , const unsigned char * s ) __attribute__ ( ( nonnull ) )
@@ -5490,6 +5828,8 @@ crypto\libsodium\crypto_core_ed25519_scalar_reduce(input_r input_s)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_core_ed25519.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ed25519.h#L92) · [crypto_core_ed25519.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ed25519.h#L97)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_a67842aa64e5e04b"></a>
@@ -5521,6 +5861,8 @@ Source: [crypto_core_ed25519.h:83](https://github.com/michael0xf/LMX/blob/43981f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_68eab4eb1d113d81"></a>
 ## `crypto_core_ed25519_scalarbytes`
@@ -5549,6 +5891,8 @@ Source: [crypto_core_ed25519.h:25](https://github.com/michael0xf/LMX/blob/43981f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_067129486c90a05a"></a>
 ## `crypto_core_ed25519_sub`
@@ -5557,9 +5901,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@uchar` | — |
-| `p` | `const_uchar_ptr` | — |
-| `q` | `const_uchar_ptr` | — |
+| `r` | `@uchar` | Result of the elliptic-curve point or scalar operation. † |
+| `p` | `const_uchar_ptr` | Encoded elliptic-curve point used by the group operation. † |
+| `q` | `const_uchar_ptr` | Encoded elliptic-curve point used by the group operation. † |
 
 **LMX result type:** `int`.
 
@@ -5579,7 +5923,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_core_ed25519.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ed25519.h#L41)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_373b222e083552bf"></a>
@@ -5609,6 +5953,8 @@ Source: [crypto_core_ed25519.h:17](https://github.com/michael0xf/LMX/blob/43981f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_1f3b1bfa47d9649d"></a>
 ## `crypto_core_hchacha20`
@@ -5618,9 +5964,9 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out` | `@uchar` | — |
-| `in` | `const_uchar_ptr` | — |
-| `k` | `const_uchar_ptr` | — |
-| `c` | `const_uchar_ptr` | — |
+| `in` | `const_uchar_ptr` | Input bytes processed by the cryptographic or encoding operation. † |
+| `k` | `const_uchar_ptr` | Cryptographic key used by the selected algorithm. † |
+| `c` | `const_uchar_ptr` | Constant input block used by the stream-cipher core function. † |
 
 **LMX result type:** `int`.
 
@@ -5640,7 +5986,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_core_hchacha20.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_hchacha20.h#L28)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_206212b173409fff"></a>
@@ -5670,6 +6016,8 @@ Source: [crypto_core_hchacha20.h:25](https://github.com/michael0xf/LMX/blob/4398
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_549267bcd2933f29"></a>
 ## `crypto_core_hchacha20_inputbytes`
@@ -5697,6 +6045,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_core_hchacha20.h:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_hchacha20.h#L17)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_f0894491ba821875"></a>
@@ -5726,6 +6076,8 @@ Source: [crypto_core_hchacha20.h:21](https://github.com/michael0xf/LMX/blob/4398
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_0d99c88e9a18b73a"></a>
 ## `crypto_core_hchacha20_outputbytes`
@@ -5754,6 +6106,8 @@ Source: [crypto_core_hchacha20.h:13](https://github.com/michael0xf/LMX/blob/4398
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_1a9a5444b7022c9a"></a>
 ## `crypto_core_hsalsa20`
@@ -5763,9 +6117,9 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out` | `@uchar` | — |
-| `in` | `const_uchar_ptr` | — |
-| `k` | `const_uchar_ptr` | — |
-| `c` | `const_uchar_ptr` | — |
+| `in` | `const_uchar_ptr` | Input bytes processed by the cryptographic or encoding operation. † |
+| `k` | `const_uchar_ptr` | Cryptographic key used by the selected algorithm. † |
+| `c` | `const_uchar_ptr` | Constant input block used by the stream-cipher core function. † |
 
 **LMX result type:** `int`.
 
@@ -5786,6 +6140,8 @@ crypto\libsodium\crypto_core_hsalsa20(input_out input_in input_k input_c)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [core_hsalsa20_ref2.c:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_core/hsalsa20/ref2/core_hsalsa20_ref2.c#L1) · [crypto_core_hsalsa20.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_hsalsa20.h#L28)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_82855fe6662d504e"></a>
@@ -5815,6 +6171,8 @@ Source: [crypto_core_hsalsa20.h:25](https://github.com/michael0xf/LMX/blob/43981
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_6e4f35127a90479e"></a>
 ## `crypto_core_hsalsa20_inputbytes`
@@ -5842,6 +6200,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_core_hsalsa20.h:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_hsalsa20.h#L17)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_6192808ca2fd20fe"></a>
@@ -5871,6 +6231,8 @@ Source: [crypto_core_hsalsa20.h:21](https://github.com/michael0xf/LMX/blob/43981
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_7ae86fccd823f1a0"></a>
 ## `crypto_core_hsalsa20_outputbytes`
@@ -5899,6 +6261,8 @@ Source: [crypto_core_hsalsa20.h:13](https://github.com/michael0xf/LMX/blob/43981
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_fd746443603983d8"></a>
 ## `crypto_core_keccak1600_extract_bytes`
@@ -5907,7 +6271,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@const_crypto_core_keccak1600_state` | — |
+| `state` | `@const_crypto_core_keccak1600_state` | Incremental state of the named cryptographic algorithm. † |
 | `bytes` | `@uchar` | — |
 | `offset` | `size_t` | — |
 | `length` | `size_t` | — |
@@ -5928,7 +6292,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_core_keccak1600.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_keccak1600.h#L49)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_807fd9887812d7b3"></a>
@@ -5938,7 +6302,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@crypto_core_keccak1600_state` | — |
+| `state` | `@crypto_core_keccak1600_state` | Incremental state of the named cryptographic algorithm. † |
 
 ```c
 SODIUM_EXPORT void crypto_core_keccak1600_init ( crypto_core_keccak1600_state * state ) __attribute__ ( ( nonnull ) )
@@ -5956,7 +6320,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_core_keccak1600.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_keccak1600.h#L39)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_77de5e3beb292894"></a>
@@ -5966,7 +6330,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@crypto_core_keccak1600_state` | — |
+| `state` | `@crypto_core_keccak1600_state` | Incremental state of the named cryptographic algorithm. † |
 
 ```c
 SODIUM_EXPORT void crypto_core_keccak1600_permute_12 ( crypto_core_keccak1600_state * state ) __attribute__ ( ( nonnull ) )
@@ -5984,7 +6348,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_core_keccak1600.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_keccak1600.h#L59)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_d2fba2af27313a62"></a>
@@ -5994,7 +6358,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@crypto_core_keccak1600_state` | — |
+| `state` | `@crypto_core_keccak1600_state` | Incremental state of the named cryptographic algorithm. † |
 
 ```c
 SODIUM_EXPORT void crypto_core_keccak1600_permute_24 ( crypto_core_keccak1600_state * state ) __attribute__ ( ( nonnull ) )
@@ -6012,7 +6376,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_core_keccak1600.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_keccak1600.h#L55)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_6146eb8bcf25c1c2"></a>
@@ -6042,6 +6406,8 @@ Source: [crypto_core_keccak1600.h:36](https://github.com/michael0xf/LMX/blob/439
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_f97ea33bfc7bf0d5"></a>
 ## `crypto_core_keccak1600_xor_bytes`
@@ -6050,7 +6416,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@crypto_core_keccak1600_state` | — |
+| `state` | `@crypto_core_keccak1600_state` | Incremental state of the named cryptographic algorithm. † |
 | `bytes` | `const_uchar_ptr` | — |
 | `offset` | `size_t` | — |
 | `length` | `size_t` | — |
@@ -6071,7 +6437,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_core_keccak1600.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_keccak1600.h#L43)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_fa09f55e4f29a9af"></a>
@@ -6081,9 +6447,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@uchar` | — |
-| `p` | `const_uchar_ptr` | — |
-| `q` | `const_uchar_ptr` | — |
+| `r` | `@uchar` | Result of the elliptic-curve point or scalar operation. † |
+| `p` | `const_uchar_ptr` | Encoded elliptic-curve point used by the group operation. † |
+| `q` | `const_uchar_ptr` | Encoded elliptic-curve point used by the group operation. † |
 
 **LMX result type:** `int`.
 
@@ -6103,7 +6469,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_core_ristretto255.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ristretto255.h#L32)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_8d86b97837ee45d8"></a>
@@ -6133,6 +6499,8 @@ Source: [crypto_core_ristretto255.h:13](https://github.com/michael0xf/LMX/blob/4
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_a4f00f67c2fa2cc5"></a>
 ## `crypto_core_ristretto255_from_hash`
@@ -6141,8 +6509,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@uchar` | — |
-| `r` | `const_uchar_ptr` | — |
+| `p` | `@uchar` | Encoded elliptic-curve point used by the group operation. † |
+| `r` | `const_uchar_ptr` | Result of the elliptic-curve point or scalar operation. † |
 
 **LMX result type:** `int`.
 
@@ -6162,7 +6530,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_core_ristretto255.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ristretto255.h#L42)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_5934a33e30e39748"></a>
@@ -6192,6 +6560,8 @@ Source: [crypto_core_ristretto255.h:17](https://github.com/michael0xf/LMX/blob/4
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_a1428480f3d53039"></a>
 ## `crypto_core_ristretto255_is_valid_point`
@@ -6200,7 +6570,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `const_uchar_ptr` | — |
+| `p` | `const_uchar_ptr` | Encoded elliptic-curve point used by the group operation. † |
 
 **LMX result type:** `int`.
 
@@ -6220,7 +6590,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_core_ristretto255.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ristretto255.h#L28)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_c4c9d6a27845016e"></a>
@@ -6250,6 +6620,8 @@ Source: [crypto_core_ristretto255.h:25](https://github.com/michael0xf/LMX/blob/4
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_e6aa843818e6bbff"></a>
 ## `crypto_core_ristretto255_random`
@@ -6277,6 +6649,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [crypto_core_ristretto255.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ristretto255.h#L47)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographically secure pseudorandom number generator](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_8aefb97de31e4e12"></a>
@@ -6308,6 +6682,8 @@ Source: [crypto_core_ristretto255.h:70](https://github.com/michael0xf/LMX/blob/4
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_34a1560d42fd138d"></a>
 ## `crypto_core_ristretto255_scalar_complement`
@@ -6336,6 +6712,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [crypto_core_ristretto255.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ristretto255.h#L65)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_cb9613ab41f1c34a"></a>
@@ -6368,6 +6746,8 @@ Source: [crypto_core_ristretto255.h:55](https://github.com/michael0xf/LMX/blob/4
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_99289ff30783b5cc"></a>
 ## `crypto_core_ristretto255_scalar_mul`
@@ -6398,6 +6778,8 @@ Source: [crypto_core_ristretto255.h:82](https://github.com/michael0xf/LMX/blob/4
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_6575a66e45724680"></a>
 ## `crypto_core_ristretto255_scalar_negate`
@@ -6427,6 +6809,8 @@ Source: [crypto_core_ristretto255.h:60](https://github.com/michael0xf/LMX/blob/4
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_f18b096d42366ae8"></a>
 ## `crypto_core_ristretto255_scalar_random`
@@ -6435,7 +6819,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@uchar` | — |
+| `r` | `@uchar` | Result of the elliptic-curve point or scalar operation. † |
 
 ```c
 SODIUM_EXPORT void crypto_core_ristretto255_scalar_random ( unsigned char * r ) __attribute__ ( ( nonnull ) )
@@ -6453,7 +6837,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_core_ristretto255.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ristretto255.h#L51)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographically secure pseudorandom number generator](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_9d11dfc02f116f33"></a>
@@ -6463,8 +6847,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@uchar` | — |
-| `s` | `const_uchar_ptr` | — |
+| `r` | `@uchar` | Result of the elliptic-curve point or scalar operation. † |
+| `s` | `const_uchar_ptr` | Scalar value reduced into the curve scalar representation. † |
 
 ```c
 SODIUM_EXPORT void crypto_core_ristretto255_scalar_reduce ( unsigned char * r , const unsigned char * s ) __attribute__ ( ( nonnull ) )
@@ -6483,6 +6867,8 @@ crypto\libsodium\crypto_core_ristretto255_scalar_reduce(input_r input_s)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_core_ristretto255.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ristretto255.h#L87) · [crypto_core_ristretto255.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ristretto255.h#L92)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_35d8a7241f35facd"></a>
@@ -6514,6 +6900,8 @@ Source: [crypto_core_ristretto255.h:76](https://github.com/michael0xf/LMX/blob/4
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_31dd8ac3e730cb23"></a>
 ## `crypto_core_ristretto255_scalarbytes`
@@ -6542,6 +6930,8 @@ Source: [crypto_core_ristretto255.h:21](https://github.com/michael0xf/LMX/blob/4
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_71473e681d50c944"></a>
 ## `crypto_core_ristretto255_sub`
@@ -6550,9 +6940,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@uchar` | — |
-| `p` | `const_uchar_ptr` | — |
-| `q` | `const_uchar_ptr` | — |
+| `r` | `@uchar` | Result of the elliptic-curve point or scalar operation. † |
+| `p` | `const_uchar_ptr` | Encoded elliptic-curve point used by the group operation. † |
+| `q` | `const_uchar_ptr` | Encoded elliptic-curve point used by the group operation. † |
 
 **LMX result type:** `int`.
 
@@ -6572,7 +6962,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_core_ristretto255.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_ristretto255.h#L37)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_18a9331a30457c7f"></a>
@@ -6583,9 +6973,9 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out` | `@uchar` | — |
-| `in` | `const_uchar_ptr` | — |
-| `k` | `const_uchar_ptr` | — |
-| `c` | `const_uchar_ptr` | — |
+| `in` | `const_uchar_ptr` | Input bytes processed by the cryptographic or encoding operation. † |
+| `k` | `const_uchar_ptr` | Cryptographic key used by the selected algorithm. † |
+| `c` | `const_uchar_ptr` | Constant input block used by the stream-cipher core function. † |
 
 **LMX result type:** `int`.
 
@@ -6605,7 +6995,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_core_salsa20.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_salsa20.h#L28)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_9d136b21fcc90c73"></a>
@@ -6616,9 +7006,9 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out` | `@uchar` | — |
-| `in` | `const_uchar_ptr` | — |
-| `k` | `const_uchar_ptr` | — |
-| `c` | `const_uchar_ptr` | — |
+| `in` | `const_uchar_ptr` | Input bytes processed by the cryptographic or encoding operation. † |
+| `k` | `const_uchar_ptr` | Cryptographic key used by the selected algorithm. † |
+| `c` | `const_uchar_ptr` | Constant input block used by the stream-cipher core function. † |
 
 **LMX result type:** `int`.
 
@@ -6639,6 +7029,8 @@ crypto\libsodium\crypto_core_salsa2012(input_out input_in input_k input_c)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [core_salsa_ref.c:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_core/salsa/ref/core_salsa_ref.c#L130) · [crypto_core_salsa2012.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_salsa2012.h#L28)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_cb8cb04330182cfd"></a>
@@ -6668,6 +7060,8 @@ Source: [crypto_core_salsa2012.h:25](https://github.com/michael0xf/LMX/blob/4398
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_5090b3a6f7afc523"></a>
 ## `crypto_core_salsa2012_inputbytes`
@@ -6695,6 +7089,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_core_salsa2012.h:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_salsa2012.h#L17)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_321ccd37d9081077"></a>
@@ -6724,6 +7120,8 @@ Source: [crypto_core_salsa2012.h:21](https://github.com/michael0xf/LMX/blob/4398
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_5c1ea835dfeb86a2"></a>
 ## `crypto_core_salsa2012_outputbytes`
@@ -6752,6 +7150,8 @@ Source: [crypto_core_salsa2012.h:13](https://github.com/michael0xf/LMX/blob/4398
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_0adbd05d22354684"></a>
 ## `crypto_core_salsa208`
@@ -6761,9 +7161,9 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out` | `@uchar` | — |
-| `in` | `const_uchar_ptr` | — |
-| `k` | `const_uchar_ptr` | — |
-| `c` | `const_uchar_ptr` | — |
+| `in` | `const_uchar_ptr` | Input bytes processed by the cryptographic or encoding operation. † |
+| `k` | `const_uchar_ptr` | Cryptographic key used by the selected algorithm. † |
+| `c` | `const_uchar_ptr` | Constant input block used by the stream-cipher core function. † |
 
 **LMX result type:** `int`.
 
@@ -6783,7 +7183,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_core_salsa208.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_salsa208.h#L32)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_857ea85f2da72f06"></a>
@@ -6813,6 +7213,8 @@ Source: [crypto_core_salsa208.h:28](https://github.com/michael0xf/LMX/blob/43981
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_67710e5f31e5a5ab"></a>
 ## `crypto_core_salsa208_inputbytes`
@@ -6840,6 +7242,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_core_salsa208.h:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_salsa208.h#L18)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_6247f1886a2a8bc9"></a>
@@ -6869,6 +7273,8 @@ Source: [crypto_core_salsa208.h:23](https://github.com/michael0xf/LMX/blob/43981
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_0e38b61f242bf06d"></a>
 ## `crypto_core_salsa208_outputbytes`
@@ -6896,6 +7302,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_core_salsa208.h:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_salsa208.h#L13)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_0a3c0be5972a7087"></a>
@@ -6925,6 +7333,8 @@ Source: [crypto_core_salsa20.h:25](https://github.com/michael0xf/LMX/blob/43981f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_4675867fa2bc66b5"></a>
 ## `crypto_core_salsa20_inputbytes`
@@ -6952,6 +7362,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_core_salsa20.h:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_core_salsa20.h#L17)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_b9f86283934f5dd5"></a>
@@ -6981,6 +7393,8 @@ Source: [crypto_core_salsa20.h:21](https://github.com/michael0xf/LMX/blob/43981f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_fd66b557a475f73f"></a>
 ## `crypto_core_salsa20_outputbytes`
@@ -7009,6 +7423,8 @@ Source: [crypto_core_salsa20.h:13](https://github.com/michael0xf/LMX/blob/43981f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_c8a6c632c84db84a"></a>
 ## `crypto_generichash`
@@ -7017,12 +7433,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `@uchar` | — |
-| `outlen` | `size_t` | — |
-| `in` | `const_uchar_ptr` | — |
-| `inlen` | `ulonglong` | — |
-| `key` | `const_uchar_ptr` | — |
-| `keylen` | `size_t` | — |
+| `out` | `@uchar` | Storage for the result produced by the operation. † |
+| `outlen` | `size_t` | Length or extent of the data referenced by `out`. † |
+| `in` | `const_uchar_ptr` | Input bytes processed by the cryptographic or encoding operation. † |
+| `inlen` | `ulonglong` | Length or extent of the data referenced by `in`. † |
+| `key` | `const_uchar_ptr` | Cryptographic key used by the selected algorithm. † |
+| `keylen` | `size_t` | Length or extent of the data referenced by `key`. † |
 
 **LMX result type:** `int`.
 
@@ -7042,7 +7458,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_generichash.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_generichash.h#L54)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_d806aa9ec556a34b"></a>
@@ -7052,12 +7468,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `@uchar` | — |
-| `outlen` | `size_t` | — |
-| `in` | `const_uchar_ptr` | — |
-| `inlen` | `ulonglong` | — |
-| `key` | `const_uchar_ptr` | — |
-| `keylen` | `size_t` | — |
+| `out` | `@uchar` | Storage for the result produced by the operation. † |
+| `outlen` | `size_t` | Length or extent of the data referenced by `out`. † |
+| `in` | `const_uchar_ptr` | Input bytes processed by the cryptographic or encoding operation. † |
+| `inlen` | `ulonglong` | Length or extent of the data referenced by `in`. † |
+| `key` | `const_uchar_ptr` | Cryptographic key used by the selected algorithm. † |
+| `keylen` | `size_t` | Length or extent of the data referenced by `key`. † |
 
 **LMX result type:** `int`.
 
@@ -7077,7 +7493,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_generichash_blake2b.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_generichash_blake2b.h#L73)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_72b3843556087515"></a>
@@ -7107,6 +7523,8 @@ Source: [crypto_generichash_blake2b.h:47](https://github.com/michael0xf/LMX/blob
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_7f9e82d6aa8a7d7f"></a>
 ## `crypto_generichash_blake2b_bytes_max`
@@ -7134,6 +7552,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_generichash_blake2b.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_generichash_blake2b.h#L43)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_e6b416c7ee16636b"></a>
@@ -7163,6 +7583,8 @@ Source: [crypto_generichash_blake2b.h:39](https://github.com/michael0xf/LMX/blob
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_3f4abf1f7e8a0eb3"></a>
 ## `crypto_generichash_blake2b_final`
@@ -7171,9 +7593,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@crypto_generichash_blake2b_state` | — |
-| `out` | `@uchar` | — |
-| `outlen` | `const_size_t` | — |
+| `state` | `@crypto_generichash_blake2b_state` | Incremental state of the named cryptographic algorithm. † |
+| `out` | `@uchar` | Storage for the result produced by the operation. † |
+| `outlen` | `const_size_t` | Length or extent of the data referenced by `out`. † |
 
 **LMX result type:** `int`.
 
@@ -7193,7 +7615,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_generichash_blake2b.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_generichash_blake2b.h#L110)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_48d556df15562733"></a>
@@ -7203,10 +7625,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@crypto_generichash_blake2b_state` | — |
-| `key` | `const_uchar_ptr` | — |
-| `keylen` | `const_size_t` | — |
-| `outlen` | `const_size_t` | — |
+| `state` | `@crypto_generichash_blake2b_state` | Incremental state of the named cryptographic algorithm. † |
+| `key` | `const_uchar_ptr` | Cryptographic key used by the selected algorithm. † |
+| `keylen` | `const_size_t` | Length or extent of the data referenced by `key`. † |
+| `outlen` | `const_size_t` | Requested or available length of the output data. † |
 
 **LMX result type:** `int`.
 
@@ -7226,7 +7648,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_generichash_blake2b.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_generichash_blake2b.h#L90)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_09290d29072afe9d"></a>
@@ -7236,11 +7658,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@crypto_generichash_blake2b_state` | — |
-| `key` | `const_uchar_ptr` | — |
-| `keylen` | `const_size_t` | — |
-| `outlen` | `const_size_t` | — |
-| `salt` | `const_uchar_ptr` | — |
+| `state` | `@crypto_generichash_blake2b_state` | Incremental state of the named cryptographic algorithm. † |
+| `key` | `const_uchar_ptr` | Cryptographic key used by the selected algorithm. † |
+| `keylen` | `const_size_t` | Length or extent of the data referenced by `key`. † |
+| `outlen` | `const_size_t` | Requested or available length of the output data. † |
+| `salt` | `const_uchar_ptr` | Salt used by the password-hashing or key-derivation operation. † |
 | `personal` | `const_uchar_ptr` | — |
 
 **LMX result type:** `int`.
@@ -7261,7 +7683,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_generichash_blake2b.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_generichash_blake2b.h#L96)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_37e756dafb32657b"></a>
@@ -7291,6 +7713,8 @@ Source: [crypto_generichash_blake2b.h:59](https://github.com/michael0xf/LMX/blob
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_9615c21f0ae27bdd"></a>
 ## `crypto_generichash_blake2b_keybytes_max`
@@ -7318,6 +7742,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_generichash_blake2b.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_generichash_blake2b.h#L55)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_5cf782cf8c7c8182"></a>
@@ -7347,6 +7773,8 @@ Source: [crypto_generichash_blake2b.h:51](https://github.com/michael0xf/LMX/blob
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_2df59edb54659bf3"></a>
 ## `crypto_generichash_blake2b_keygen`
@@ -7355,7 +7783,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `k` | `unsigned_char_array_crypto_generichash_blake2b_KEYBYTES` | — |
+| `k` | `unsigned_char_array_crypto_generichash_blake2b_KEYBYTES` | Cryptographic key used by the selected algorithm. † |
 
 ```c
 SODIUM_EXPORT void crypto_generichash_blake2b_keygen ( unsigned char k [ crypto_generichash_blake2b_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -7373,7 +7801,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_generichash_blake2b.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_generichash_blake2b.h#L115)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_bde5f69321a76126"></a>
@@ -7403,6 +7831,8 @@ Source: [crypto_generichash_blake2b.h:67](https://github.com/michael0xf/LMX/blob
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_4063df9357bae65c"></a>
 ## `crypto_generichash_blake2b_salt_personal`
@@ -7411,13 +7841,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `@uchar` | — |
-| `outlen` | `size_t` | — |
-| `in` | `const_uchar_ptr` | — |
-| `inlen` | `ulonglong` | — |
-| `key` | `const_uchar_ptr` | — |
-| `keylen` | `size_t` | — |
-| `salt` | `const_uchar_ptr` | — |
+| `out` | `@uchar` | Storage for the result produced by the operation. † |
+| `outlen` | `size_t` | Length or extent of the data referenced by `out`. † |
+| `in` | `const_uchar_ptr` | Input bytes processed by the cryptographic or encoding operation. † |
+| `inlen` | `ulonglong` | Length or extent of the data referenced by `in`. † |
+| `key` | `const_uchar_ptr` | Cryptographic key used by the selected algorithm. † |
+| `keylen` | `size_t` | Length or extent of the data referenced by `key`. † |
+| `salt` | `const_uchar_ptr` | Salt used by the password-hashing or key-derivation operation. † |
 | `personal` | `const_uchar_ptr` | — |
 
 **LMX result type:** `int`.
@@ -7438,7 +7868,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_generichash_blake2b.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_generichash_blake2b.h#L80)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_cdcf74da9d8e831e"></a>
@@ -7468,6 +7898,8 @@ Source: [crypto_generichash_blake2b.h:63](https://github.com/michael0xf/LMX/blob
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_6e71cf5c8a43e194"></a>
 ## `crypto_generichash_blake2b_statebytes`
@@ -7496,6 +7928,8 @@ Source: [crypto_generichash_blake2b.h:70](https://github.com/michael0xf/LMX/blob
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_54f52e316d308e19"></a>
 ## `crypto_generichash_blake2b_update`
@@ -7504,9 +7938,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@crypto_generichash_blake2b_state` | — |
-| `in` | `const_uchar_ptr` | — |
-| `inlen` | `ulonglong` | — |
+| `state` | `@crypto_generichash_blake2b_state` | Incremental state of the named cryptographic algorithm. † |
+| `in` | `const_uchar_ptr` | Input bytes processed by the cryptographic or encoding operation. † |
+| `inlen` | `ulonglong` | Length or extent of the data referenced by `in`. † |
 
 **LMX result type:** `int`.
 
@@ -7526,7 +7960,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_generichash_blake2b.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_generichash_blake2b.h#L104)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_28e5aa1bee01d7ed"></a>
@@ -7556,6 +7990,8 @@ Source: [crypto_generichash.h:26](https://github.com/michael0xf/LMX/blob/43981fc
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_2a17499bfce61233"></a>
 ## `crypto_generichash_bytes_max`
@@ -7583,6 +8019,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_generichash.h:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_generichash.h#L22)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_63f80d14249275be"></a>
@@ -7612,6 +8050,8 @@ Source: [crypto_generichash.h:18](https://github.com/michael0xf/LMX/blob/43981fc
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_55211ebc650d742e"></a>
 ## `crypto_generichash_final`
@@ -7620,9 +8060,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@crypto_generichash_state` | — |
-| `out` | `@uchar` | — |
-| `outlen` | `const_size_t` | — |
+| `state` | `@crypto_generichash_state` | Incremental state of the named cryptographic algorithm. † |
+| `out` | `@uchar` | Storage for the result produced by the operation. † |
+| `outlen` | `const_size_t` | Length or extent of the data referenced by `out`. † |
 
 **LMX result type:** `int`.
 
@@ -7642,7 +8082,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_generichash.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_generichash.h#L72)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_ae3b449211c373f6"></a>
@@ -7652,10 +8092,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@crypto_generichash_state` | — |
-| `key` | `const_uchar_ptr` | — |
-| `keylen` | `const_size_t` | — |
-| `outlen` | `const_size_t` | — |
+| `state` | `@crypto_generichash_state` | Incremental state of the named cryptographic algorithm. † |
+| `key` | `const_uchar_ptr` | Cryptographic key used by the selected algorithm. † |
+| `keylen` | `const_size_t` | Length or extent of the data referenced by `key`. † |
+| `outlen` | `const_size_t` | Requested or available length of the output data. † |
 
 **LMX result type:** `int`.
 
@@ -7675,7 +8115,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_generichash.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_generichash.h#L60)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_a6440a958585e948"></a>
@@ -7705,6 +8145,8 @@ Source: [crypto_generichash.h:38](https://github.com/michael0xf/LMX/blob/43981fc
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_98b5e18c9b1476f2"></a>
 ## `crypto_generichash_keybytes_max`
@@ -7732,6 +8174,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_generichash.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_generichash.h#L34)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_a5aa1648340c067c"></a>
@@ -7761,6 +8205,8 @@ Source: [crypto_generichash.h:30](https://github.com/michael0xf/LMX/blob/43981fc
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_de3b10edf5ccb5fc"></a>
 ## `crypto_generichash_keygen`
@@ -7769,7 +8215,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `k` | `unsigned_char_array_crypto_generichash_KEYBYTES` | — |
+| `k` | `unsigned_char_array_crypto_generichash_KEYBYTES` | Cryptographic key used by the selected algorithm. † |
 
 ```c
 SODIUM_EXPORT void crypto_generichash_keygen ( unsigned char k [ crypto_generichash_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -7787,7 +8233,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_generichash.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_generichash.h#L77)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_3b43a6c244ba6260"></a>
@@ -7817,6 +8263,8 @@ Source: [crypto_generichash.h:42](https://github.com/michael0xf/LMX/blob/43981fc
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_f36cc9305a2e29d3"></a>
 ## `crypto_generichash_statebytes`
@@ -7845,6 +8293,8 @@ Source: [crypto_generichash.h:51](https://github.com/michael0xf/LMX/blob/43981fc
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_a56ccc7ef5044c09"></a>
 ## `crypto_generichash_update`
@@ -7853,9 +8303,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@crypto_generichash_state` | — |
-| `in` | `const_uchar_ptr` | — |
-| `inlen` | `ulonglong` | — |
+| `state` | `@crypto_generichash_state` | Incremental state of the named cryptographic algorithm. † |
+| `in` | `const_uchar_ptr` | Input bytes processed by the cryptographic or encoding operation. † |
+| `inlen` | `ulonglong` | Length or extent of the data referenced by `in`. † |
 
 **LMX result type:** `int`.
 
@@ -7875,7 +8325,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_generichash.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_generichash.h#L66)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_5d8e52e8566b5e2b"></a>
@@ -7907,6 +8357,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_hash.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash.h#L28) · [crypto_hash.c:11](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_hash/crypto_hash.c#L11)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_00579edfd8132c1d"></a>
 ## `crypto_hash_bytes`
@@ -7935,6 +8387,8 @@ Source: [crypto_hash.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_d349983683efb6ca"></a>
 ## `crypto_hash_primitive`
@@ -7962,6 +8416,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_hash.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash.h#L33)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_95f857204b37b4fc"></a>
@@ -7993,6 +8449,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_hash_sha256.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha256.h#L38) · [hash_sha256_cp.c:246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_hash/sha256/cp/hash_sha256_cp.c#L246)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_b69266aa468fc95e"></a>
 ## `crypto_hash_sha256_bytes`
@@ -8020,6 +8478,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_hash_sha256.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha256.h#L35)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_ea5d2941a3f7f43c"></a>
@@ -8050,6 +8510,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_hash_sha256.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha256.h#L52) · [hash_sha256_cp.c:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_hash/sha256/cp/hash_sha256_cp.c#L233)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_f366ff213529d8d2"></a>
 ## `crypto_hash_sha256_init`
@@ -8078,6 +8540,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_hash_sha256.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha256.h#L42) · [hash_sha256_cp.c:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_hash/sha256/cp/hash_sha256_cp.c#L177)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_0f0c8c4409573354"></a>
 ## `crypto_hash_sha256_statebytes`
@@ -8105,6 +8569,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_hash_sha256.h:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha256.h#L31)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_df6c8df17efedd20"></a>
@@ -8136,6 +8602,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_hash_sha256.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha256.h#L46) · [hash_sha256_cp.c:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_hash/sha256/cp/hash_sha256_cp.c#L191)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_d57bb3043ad5fbe9"></a>
 ## `crypto_hash_sha3256`
@@ -8166,6 +8634,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_hash_sha3.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha3.h#L28) · [hash_sha3.c:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_hash/sha3/hash_sha3.c#L153)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_1170f6d3d2021fea"></a>
 ## `crypto_hash_sha3256_bytes`
@@ -8193,6 +8663,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_hash_sha3.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha3.h#L25)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_89104bc4c8b0a7df"></a>
@@ -8223,6 +8695,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_hash_sha3.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha3.h#L42) · [hash_sha3.c:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_hash/sha3/hash_sha3.c#L147)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_086b121892e32ee7"></a>
 ## `crypto_hash_sha3256_init`
@@ -8251,6 +8725,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_hash_sha3.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha3.h#L32) · [hash_sha3.c:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_hash/sha3/hash_sha3.c#L132)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_a69894b7b3632f56"></a>
 ## `crypto_hash_sha3256_statebytes`
@@ -8278,6 +8754,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_hash_sha3.h:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha3.h#L21)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_30b164620f72ae91"></a>
@@ -8309,6 +8787,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_hash_sha3.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha3.h#L36) · [hash_sha3.c:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_hash/sha3/hash_sha3.c#L140)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_0407636f120105f4"></a>
 ## `crypto_hash_sha3512`
@@ -8339,6 +8819,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_hash_sha3.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha3.h#L58) · [hash_sha3.c:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_hash/sha3/hash_sha3.c#L199)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_22023f12c73f53f4"></a>
 ## `crypto_hash_sha3512_bytes`
@@ -8366,6 +8848,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_hash_sha3.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha3.h#L55)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_5a0870bf61a990a1"></a>
@@ -8396,6 +8880,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_hash_sha3.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha3.h#L72) · [hash_sha3.c:193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_hash/sha3/hash_sha3.c#L193)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_3305ed985fa3d92e"></a>
 ## `crypto_hash_sha3512_init`
@@ -8424,6 +8910,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_hash_sha3.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha3.h#L62) · [hash_sha3.c:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_hash/sha3/hash_sha3.c#L178)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_8061f4dab2a138a5"></a>
 ## `crypto_hash_sha3512_statebytes`
@@ -8451,6 +8939,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_hash_sha3.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha3.h#L51)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_868943eed543030f"></a>
@@ -8482,6 +8972,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_hash_sha3.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha3.h#L66) · [hash_sha3.c:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_hash/sha3/hash_sha3.c#L186)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_e9838d728a64b785"></a>
 ## `crypto_hash_sha512`
@@ -8512,6 +9004,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_hash_sha512.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha512.h#L38) · [hash_sha512_cp.c:274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_hash/sha512/cp/hash_sha512_cp.c#L274)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_7f051f5c2bcd74c8"></a>
 ## `crypto_hash_sha512_bytes`
@@ -8539,6 +9033,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_hash_sha512.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha512.h#L35)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_4e1756a23d8a7cec"></a>
@@ -8569,6 +9065,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_hash_sha512.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha512.h#L52) · [hash_sha512_cp.c:261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_hash/sha512/cp/hash_sha512_cp.c#L261)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_3ef79d7b64756e47"></a>
 ## `crypto_hash_sha512_init`
@@ -8597,6 +9095,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_hash_sha512.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha512.h#L42) · [hash_sha512_cp.c:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_hash/sha512/cp/hash_sha512_cp.c#L196)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_470548968e84e85f"></a>
 ## `crypto_hash_sha512_statebytes`
@@ -8624,6 +9124,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_hash_sha512.h:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha512.h#L31)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_92a09b6955b1f336"></a>
@@ -8655,6 +9157,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_hash_sha512.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_hash_sha512.h#L46) · [hash_sha512_cp.c:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_hash/sha512/cp/hash_sha512_cp.c#L211)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_b591a47b11475341"></a>
 ## `crypto_ipcrypt_bytes`
@@ -8683,6 +9187,8 @@ Source: [crypto_ipcrypt.h:17](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_180b17e032fbbb4d"></a>
 ## `crypto_ipcrypt_decrypt`
@@ -8692,8 +9198,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out` | `unsigned_char_array_crypto_ipcrypt_BYTES` | — |
-| `in` | `const_unsigned_char_array_crypto_ipcrypt_BYTES` | — |
-| `k` | `const_unsigned_char_array_crypto_ipcrypt_KEYBYTES` | — |
+| `in` | `const_unsigned_char_array_crypto_ipcrypt_BYTES` | Input bytes processed by the cryptographic or encoding operation. † |
+| `k` | `const_unsigned_char_array_crypto_ipcrypt_KEYBYTES` | Cryptographic key used by the selected algorithm. † |
 
 ```c
 SODIUM_EXPORT void crypto_ipcrypt_decrypt ( unsigned char out [ crypto_ipcrypt_BYTES ] , const unsigned char in [ crypto_ipcrypt_BYTES ] , const unsigned char k [ crypto_ipcrypt_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -8711,7 +9217,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_ipcrypt.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_ipcrypt.h#L85)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_7725907f9c1986f2"></a>
@@ -8722,8 +9228,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out` | `unsigned_char_array_crypto_ipcrypt_BYTES` | — |
-| `in` | `const_unsigned_char_array_crypto_ipcrypt_BYTES` | — |
-| `k` | `const_unsigned_char_array_crypto_ipcrypt_KEYBYTES` | — |
+| `in` | `const_unsigned_char_array_crypto_ipcrypt_BYTES` | Input bytes processed by the cryptographic or encoding operation. † |
+| `k` | `const_unsigned_char_array_crypto_ipcrypt_KEYBYTES` | Cryptographic key used by the selected algorithm. † |
 
 ```c
 SODIUM_EXPORT void crypto_ipcrypt_encrypt ( unsigned char out [ crypto_ipcrypt_BYTES ] , const unsigned char in [ crypto_ipcrypt_BYTES ] , const unsigned char k [ crypto_ipcrypt_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -8741,7 +9247,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_ipcrypt.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_ipcrypt.h#L79)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_b3397bcf2995b478"></a>
@@ -8771,6 +9277,8 @@ Source: [crypto_ipcrypt.h:21](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_9dbeffaef6d6af8e"></a>
 ## `crypto_ipcrypt_keygen`
@@ -8779,7 +9287,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `k` | `unsigned_char_array_crypto_ipcrypt_KEYBYTES` | — |
+| `k` | `unsigned_char_array_crypto_ipcrypt_KEYBYTES` | Cryptographic key used by the selected algorithm. † |
 
 ```c
 SODIUM_EXPORT void crypto_ipcrypt_keygen ( unsigned char k [ crypto_ipcrypt_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -8797,7 +9305,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_ipcrypt.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_ipcrypt.h#L64)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_908093c40f7c9ee1"></a>
@@ -8808,8 +9316,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out` | `unsigned_char_array_crypto_ipcrypt_ND_INPUTBYTES` | — |
-| `in` | `const_unsigned_char_array_crypto_ipcrypt_ND_OUTPUTBYTES` | — |
-| `k` | `const_unsigned_char_array_crypto_ipcrypt_ND_KEYBYTES` | — |
+| `in` | `const_unsigned_char_array_crypto_ipcrypt_ND_OUTPUTBYTES` | Input bytes processed by the cryptographic or encoding operation. † |
+| `k` | `const_unsigned_char_array_crypto_ipcrypt_ND_KEYBYTES` | Cryptographic key used by the selected algorithm. † |
 
 ```c
 SODIUM_EXPORT void crypto_ipcrypt_nd_decrypt ( unsigned char out [ crypto_ipcrypt_ND_INPUTBYTES ] , const unsigned char in [ crypto_ipcrypt_ND_OUTPUTBYTES ] , const unsigned char k [ crypto_ipcrypt_ND_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -8827,7 +9335,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_ipcrypt.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_ipcrypt.h#L98)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_79ae2369ce33cd86"></a>
@@ -8838,9 +9346,9 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out` | `unsigned_char_array_crypto_ipcrypt_ND_OUTPUTBYTES` | — |
-| `in` | `const_unsigned_char_array_crypto_ipcrypt_ND_INPUTBYTES` | — |
+| `in` | `const_unsigned_char_array_crypto_ipcrypt_ND_INPUTBYTES` | Input bytes processed by the cryptographic or encoding operation. † |
 | `t` | `const_unsigned_char_array_crypto_ipcrypt_ND_TWEAKBYTES` | — |
-| `k` | `const_unsigned_char_array_crypto_ipcrypt_ND_KEYBYTES` | — |
+| `k` | `const_unsigned_char_array_crypto_ipcrypt_ND_KEYBYTES` | Cryptographic key used by the selected algorithm. † |
 
 ```c
 SODIUM_EXPORT void crypto_ipcrypt_nd_encrypt ( unsigned char out [ crypto_ipcrypt_ND_OUTPUTBYTES ] , const unsigned char in [ crypto_ipcrypt_ND_INPUTBYTES ] , const unsigned char t [ crypto_ipcrypt_ND_TWEAKBYTES ] , const unsigned char k [ crypto_ipcrypt_ND_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -8858,7 +9366,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_ipcrypt.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_ipcrypt.h#L91)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_7b6cf59d14627927"></a>
@@ -8888,6 +9396,8 @@ Source: [crypto_ipcrypt.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_48090b2117914d19"></a>
 ## `crypto_ipcrypt_nd_keybytes`
@@ -8916,6 +9426,8 @@ Source: [crypto_ipcrypt.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_f8cbc26f3cf5851d"></a>
 ## `crypto_ipcrypt_nd_keygen`
@@ -8924,7 +9436,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `k` | `unsigned_char_array_crypto_ipcrypt_ND_KEYBYTES` | — |
+| `k` | `unsigned_char_array_crypto_ipcrypt_ND_KEYBYTES` | Cryptographic key used by the selected algorithm. † |
 
 ```c
 SODIUM_EXPORT void crypto_ipcrypt_nd_keygen ( unsigned char k [ crypto_ipcrypt_ND_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -8942,7 +9454,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_ipcrypt.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_ipcrypt.h#L67)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_d306f5ff7a064a4c"></a>
@@ -8972,6 +9484,8 @@ Source: [crypto_ipcrypt.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_1056380849142d95"></a>
 ## `crypto_ipcrypt_nd_tweakbytes`
@@ -9000,6 +9514,8 @@ Source: [crypto_ipcrypt.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_5c078d34cbb36e4b"></a>
 ## `crypto_ipcrypt_ndx_decrypt`
@@ -9009,8 +9525,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out` | `unsigned_char_array_crypto_ipcrypt_NDX_INPUTBYTES` | — |
-| `in` | `const_unsigned_char_array_crypto_ipcrypt_NDX_OUTPUTBYTES` | — |
-| `k` | `const_unsigned_char_array_crypto_ipcrypt_NDX_KEYBYTES` | — |
+| `in` | `const_unsigned_char_array_crypto_ipcrypt_NDX_OUTPUTBYTES` | Input bytes processed by the cryptographic or encoding operation. † |
+| `k` | `const_unsigned_char_array_crypto_ipcrypt_NDX_KEYBYTES` | Cryptographic key used by the selected algorithm. † |
 
 ```c
 SODIUM_EXPORT void crypto_ipcrypt_ndx_decrypt ( unsigned char out [ crypto_ipcrypt_NDX_INPUTBYTES ] , const unsigned char in [ crypto_ipcrypt_NDX_OUTPUTBYTES ] , const unsigned char k [ crypto_ipcrypt_NDX_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -9028,7 +9544,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_ipcrypt.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_ipcrypt.h#L111)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_5848ac0a9e01802c"></a>
@@ -9039,9 +9555,9 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out` | `unsigned_char_array_crypto_ipcrypt_NDX_OUTPUTBYTES` | — |
-| `in` | `const_unsigned_char_array_crypto_ipcrypt_NDX_INPUTBYTES` | — |
+| `in` | `const_unsigned_char_array_crypto_ipcrypt_NDX_INPUTBYTES` | Input bytes processed by the cryptographic or encoding operation. † |
 | `t` | `const_unsigned_char_array_crypto_ipcrypt_NDX_TWEAKBYTES` | — |
-| `k` | `const_unsigned_char_array_crypto_ipcrypt_NDX_KEYBYTES` | — |
+| `k` | `const_unsigned_char_array_crypto_ipcrypt_NDX_KEYBYTES` | Cryptographic key used by the selected algorithm. † |
 
 ```c
 SODIUM_EXPORT void crypto_ipcrypt_ndx_encrypt ( unsigned char out [ crypto_ipcrypt_NDX_OUTPUTBYTES ] , const unsigned char in [ crypto_ipcrypt_NDX_INPUTBYTES ] , const unsigned char t [ crypto_ipcrypt_NDX_TWEAKBYTES ] , const unsigned char k [ crypto_ipcrypt_NDX_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -9059,7 +9575,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_ipcrypt.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_ipcrypt.h#L104)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_531e3c5e9099bd8b"></a>
@@ -9089,6 +9605,8 @@ Source: [crypto_ipcrypt.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_a306db5f91d4c64b"></a>
 ## `crypto_ipcrypt_ndx_keybytes`
@@ -9117,6 +9635,8 @@ Source: [crypto_ipcrypt.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_7816aec9fbf3eee4"></a>
 ## `crypto_ipcrypt_ndx_keygen`
@@ -9125,7 +9645,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `k` | `unsigned_char_array_crypto_ipcrypt_NDX_KEYBYTES` | — |
+| `k` | `unsigned_char_array_crypto_ipcrypt_NDX_KEYBYTES` | Cryptographic key used by the selected algorithm. † |
 
 ```c
 SODIUM_EXPORT void crypto_ipcrypt_ndx_keygen ( unsigned char k [ crypto_ipcrypt_NDX_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -9143,7 +9663,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_ipcrypt.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_ipcrypt.h#L71)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_a77f84785069214a"></a>
@@ -9173,6 +9693,8 @@ Source: [crypto_ipcrypt.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_eff7ca2132b0c1fd"></a>
 ## `crypto_ipcrypt_ndx_tweakbytes`
@@ -9200,6 +9722,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_ipcrypt.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_ipcrypt.h#L45)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_ffb179dc66f4a731"></a>
@@ -9229,6 +9753,8 @@ Source: [crypto_ipcrypt.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_2858feb66334b31d"></a>
 ## `crypto_ipcrypt_pfx_decrypt`
@@ -9238,8 +9764,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out` | `unsigned_char_array_crypto_ipcrypt_PFX_BYTES` | — |
-| `in` | `const_unsigned_char_array_crypto_ipcrypt_PFX_BYTES` | — |
-| `k` | `const_unsigned_char_array_crypto_ipcrypt_PFX_KEYBYTES` | — |
+| `in` | `const_unsigned_char_array_crypto_ipcrypt_PFX_BYTES` | Input bytes processed by the cryptographic or encoding operation. † |
+| `k` | `const_unsigned_char_array_crypto_ipcrypt_PFX_KEYBYTES` | Cryptographic key used by the selected algorithm. † |
 
 ```c
 SODIUM_EXPORT void crypto_ipcrypt_pfx_decrypt ( unsigned char out [ crypto_ipcrypt_PFX_BYTES ] , const unsigned char in [ crypto_ipcrypt_PFX_BYTES ] , const unsigned char k [ crypto_ipcrypt_PFX_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -9257,7 +9783,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_ipcrypt.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_ipcrypt.h#L123)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_836944de67556f55"></a>
@@ -9268,8 +9794,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out` | `unsigned_char_array_crypto_ipcrypt_PFX_BYTES` | — |
-| `in` | `const_unsigned_char_array_crypto_ipcrypt_PFX_BYTES` | — |
-| `k` | `const_unsigned_char_array_crypto_ipcrypt_PFX_KEYBYTES` | — |
+| `in` | `const_unsigned_char_array_crypto_ipcrypt_PFX_BYTES` | Input bytes processed by the cryptographic or encoding operation. † |
+| `k` | `const_unsigned_char_array_crypto_ipcrypt_PFX_KEYBYTES` | Cryptographic key used by the selected algorithm. † |
 
 ```c
 SODIUM_EXPORT void crypto_ipcrypt_pfx_encrypt ( unsigned char out [ crypto_ipcrypt_PFX_BYTES ] , const unsigned char in [ crypto_ipcrypt_PFX_BYTES ] , const unsigned char k [ crypto_ipcrypt_PFX_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -9287,7 +9813,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_ipcrypt.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_ipcrypt.h#L117)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_b78a2e4bbc6334bb"></a>
@@ -9317,6 +9843,8 @@ Source: [crypto_ipcrypt.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_e8b665ff16308ba6"></a>
 ## `crypto_ipcrypt_pfx_keygen`
@@ -9325,7 +9853,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `k` | `unsigned_char_array_crypto_ipcrypt_PFX_KEYBYTES` | — |
+| `k` | `unsigned_char_array_crypto_ipcrypt_PFX_KEYBYTES` | Cryptographic key used by the selected algorithm. † |
 
 ```c
 SODIUM_EXPORT void crypto_ipcrypt_pfx_keygen ( unsigned char k [ crypto_ipcrypt_PFX_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -9343,7 +9871,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_ipcrypt.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_ipcrypt.h#L75)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_1619d7b83e6d8931"></a>
@@ -9373,6 +9901,8 @@ Source: [crypto_kdf_blake2b.h:23](https://github.com/michael0xf/LMX/blob/43981fc
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_d3fd4687f2599436"></a>
 ## `crypto_kdf_blake2b_bytes_min`
@@ -9400,6 +9930,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_kdf_blake2b.h:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kdf_blake2b.h#L19)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_2c071fd297575f50"></a>
@@ -9429,6 +9961,8 @@ Source: [crypto_kdf_blake2b.h:27](https://github.com/michael0xf/LMX/blob/43981fc
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_d7718089b83fb59d"></a>
 ## `crypto_kdf_blake2b_derive_from_key`
@@ -9438,10 +9972,10 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `subkey` | `@uchar` | — |
-| `subkey_len` | `size_t` | — |
+| `subkey_len` | `size_t` | Length or extent of the data referenced by `subkey`. † |
 | `subkey_id` | `uint64_t` | — |
 | `ctx` | `const_char_array_crypto_kdf_blake2b_CONTEXTBYTES` | — |
-| `key` | `const_unsigned_char_array_crypto_kdf_blake2b_KEYBYTES` | — |
+| `key` | `const_unsigned_char_array_crypto_kdf_blake2b_KEYBYTES` | Cryptographic key used by the selected algorithm. † |
 
 **LMX result type:** `int`.
 
@@ -9461,7 +9995,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_kdf_blake2b.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kdf_blake2b.h#L34)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_c029dd1a84038832"></a>
@@ -9491,6 +10025,8 @@ Source: [crypto_kdf_blake2b.h:31](https://github.com/michael0xf/LMX/blob/43981fc
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_c9e7d3cc37df892f"></a>
 ## `crypto_kdf_bytes_max`
@@ -9518,6 +10054,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_kdf.h:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kdf.h#L23)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_b1025be23f553c8a"></a>
@@ -9547,6 +10085,8 @@ Source: [crypto_kdf.h:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_85567a7eda122d4e"></a>
 ## `crypto_kdf_contextbytes`
@@ -9575,6 +10115,8 @@ Source: [crypto_kdf.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_c1263ef774ba3c78"></a>
 ## `crypto_kdf_derive_from_key`
@@ -9584,10 +10126,10 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `subkey` | `@uchar` | — |
-| `subkey_len` | `size_t` | — |
+| `subkey_len` | `size_t` | Length or extent of the data referenced by `subkey`. † |
 | `subkey_id` | `uint64_t` | — |
 | `ctx` | `const_char_array_crypto_kdf_CONTEXTBYTES` | — |
-| `key` | `const_unsigned_char_array_crypto_kdf_KEYBYTES` | — |
+| `key` | `const_unsigned_char_array_crypto_kdf_KEYBYTES` | Cryptographic key used by the selected algorithm. † |
 
 **LMX result type:** `int`.
 
@@ -9607,7 +10149,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_kdf.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kdf.h#L39)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_38d75f164add473a"></a>
@@ -9637,6 +10179,8 @@ Source: [crypto_kdf_hkdf_sha256.h:29](https://github.com/michael0xf/LMX/blob/439
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HKDF](https://en.wikipedia.org/wiki/HKDF) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Wikipedia: Key derivation function](https://en.wikipedia.org/wiki/Key_derivation_function) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_b8397e7828a74e6b"></a>
 ## `crypto_kdf_hkdf_sha256_bytes_min`
@@ -9665,6 +10209,8 @@ Source: [crypto_kdf_hkdf_sha256.h:25](https://github.com/michael0xf/LMX/blob/439
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HKDF](https://en.wikipedia.org/wiki/HKDF) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Wikipedia: Key derivation function](https://en.wikipedia.org/wiki/Key_derivation_function) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_56e834be3ed0327a"></a>
 ## `crypto_kdf_hkdf_sha256_expand`
@@ -9674,9 +10220,9 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out` | `@uchar` | — |
-| `out_len` | `size_t` | — |
+| `out_len` | `size_t` | Length or extent of the data referenced by `out`. † |
 | `ctx` | `const_char_ptr` | — |
-| `ctx_len` | `size_t` | — |
+| `ctx_len` | `size_t` | Length or extent of the data referenced by `ctx`. † |
 | `prk` | `const_unsigned_char_array_crypto_kdf_hkdf_sha256_KEYBYTES` | — |
 
 **LMX result type:** `int`.
@@ -9697,7 +10243,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_kdf_hkdf_sha256.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kdf_hkdf_sha256.h#L41)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HKDF](https://en.wikipedia.org/wiki/HKDF) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Wikipedia: Key derivation function](https://en.wikipedia.org/wiki/Key_derivation_function) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_5b94c12038119255"></a>
@@ -9708,10 +10254,10 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `prk` | `unsigned_char_array_crypto_kdf_hkdf_sha256_KEYBYTES` | — |
-| `salt` | `const_uchar_ptr` | — |
-| `salt_len` | `size_t` | — |
+| `salt` | `const_uchar_ptr` | Salt used by the password-hashing or key-derivation operation. † |
+| `salt_len` | `size_t` | Length or extent of the data referenced by `salt`. † |
 | `ikm` | `const_uchar_ptr` | — |
-| `ikm_len` | `size_t` | — |
+| `ikm_len` | `size_t` | Length or extent of the data referenced by `ikm`. † |
 
 **LMX result type:** `int`.
 
@@ -9731,7 +10277,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_kdf_hkdf_sha256.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kdf_hkdf_sha256.h#L32)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HKDF](https://en.wikipedia.org/wiki/HKDF) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Wikipedia: Key derivation function](https://en.wikipedia.org/wiki/Key_derivation_function) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_7f65557ae95be84a"></a>
@@ -9741,7 +10287,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@crypto_kdf_hkdf_sha256_state` | — |
+| `state` | `@crypto_kdf_hkdf_sha256_state` | Incremental state of the named cryptographic algorithm. † |
 | `prk` | `unsigned_char_array_crypto_kdf_hkdf_sha256_KEYBYTES` | — |
 
 **LMX result type:** `int`.
@@ -9762,7 +10308,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_kdf_hkdf_sha256.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kdf_hkdf_sha256.h#L66)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HKDF](https://en.wikipedia.org/wiki/HKDF) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Wikipedia: Key derivation function](https://en.wikipedia.org/wiki/Key_derivation_function) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_7b0a63c22483cabc"></a>
@@ -9772,9 +10318,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@crypto_kdf_hkdf_sha256_state` | — |
-| `salt` | `const_uchar_ptr` | — |
-| `salt_len` | `size_t` | — |
+| `state` | `@crypto_kdf_hkdf_sha256_state` | Incremental state of the named cryptographic algorithm. † |
+| `salt` | `const_uchar_ptr` | Salt used by the password-hashing or key-derivation operation. † |
+| `salt_len` | `size_t` | Length or extent of the data referenced by `salt`. † |
 
 **LMX result type:** `int`.
 
@@ -9794,7 +10340,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_kdf_hkdf_sha256.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kdf_hkdf_sha256.h#L56)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HKDF](https://en.wikipedia.org/wiki/HKDF) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Wikipedia: Key derivation function](https://en.wikipedia.org/wiki/Key_derivation_function) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_eafab61bc37c5fac"></a>
@@ -9804,9 +10350,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@crypto_kdf_hkdf_sha256_state` | — |
+| `state` | `@crypto_kdf_hkdf_sha256_state` | Incremental state of the named cryptographic algorithm. † |
 | `ikm` | `const_uchar_ptr` | — |
-| `ikm_len` | `size_t` | — |
+| `ikm_len` | `size_t` | Length or extent of the data referenced by `ikm`. † |
 
 **LMX result type:** `int`.
 
@@ -9826,7 +10372,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_kdf_hkdf_sha256.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kdf_hkdf_sha256.h#L61)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HKDF](https://en.wikipedia.org/wiki/HKDF) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Wikipedia: Key derivation function](https://en.wikipedia.org/wiki/Key_derivation_function) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_9a9c67a15c857a86"></a>
@@ -9856,6 +10402,8 @@ Source: [crypto_kdf_hkdf_sha256.h:21](https://github.com/michael0xf/LMX/blob/439
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HKDF](https://en.wikipedia.org/wiki/HKDF) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Wikipedia: Key derivation function](https://en.wikipedia.org/wiki/Key_derivation_function) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_431bfc436726991f"></a>
 ## `crypto_kdf_hkdf_sha256_keygen`
@@ -9883,6 +10431,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [crypto_kdf_hkdf_sha256.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kdf_hkdf_sha256.h#L38)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HKDF](https://en.wikipedia.org/wiki/HKDF) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Wikipedia: Key derivation function](https://en.wikipedia.org/wiki/Key_derivation_function) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_f1ff2d5696381dc2"></a>
@@ -9912,6 +10462,8 @@ Source: [crypto_kdf_hkdf_sha256.h:53](https://github.com/michael0xf/LMX/blob/439
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HKDF](https://en.wikipedia.org/wiki/HKDF) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Wikipedia: Key derivation function](https://en.wikipedia.org/wiki/Key_derivation_function) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_060e4e9b4ef52ee0"></a>
 ## `crypto_kdf_hkdf_sha512_bytes_max`
@@ -9939,6 +10491,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_kdf_hkdf_sha512.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kdf_hkdf_sha512.h#L29)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HKDF](https://en.wikipedia.org/wiki/HKDF) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Wikipedia: Key derivation function](https://en.wikipedia.org/wiki/Key_derivation_function) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_5f1675d3b5b6b682"></a>
@@ -9968,6 +10522,8 @@ Source: [crypto_kdf_hkdf_sha512.h:25](https://github.com/michael0xf/LMX/blob/439
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HKDF](https://en.wikipedia.org/wiki/HKDF) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Wikipedia: Key derivation function](https://en.wikipedia.org/wiki/Key_derivation_function) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_81291d6bfcce8a79"></a>
 ## `crypto_kdf_hkdf_sha512_expand`
@@ -9977,9 +10533,9 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out` | `@uchar` | — |
-| `out_len` | `size_t` | — |
+| `out_len` | `size_t` | Length or extent of the data referenced by `out`. † |
 | `ctx` | `const_char_ptr` | — |
-| `ctx_len` | `size_t` | — |
+| `ctx_len` | `size_t` | Length or extent of the data referenced by `ctx`. † |
 | `prk` | `const_unsigned_char_array_crypto_kdf_hkdf_sha512_KEYBYTES` | — |
 
 **LMX result type:** `int`.
@@ -10000,7 +10556,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_kdf_hkdf_sha512.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kdf_hkdf_sha512.h#L42)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HKDF](https://en.wikipedia.org/wiki/HKDF) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Wikipedia: Key derivation function](https://en.wikipedia.org/wiki/Key_derivation_function) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_f291b5b86eade9f6"></a>
@@ -10011,10 +10567,10 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `prk` | `unsigned_char_array_crypto_kdf_hkdf_sha512_KEYBYTES` | — |
-| `salt` | `const_uchar_ptr` | — |
-| `salt_len` | `size_t` | — |
+| `salt` | `const_uchar_ptr` | Salt used by the password-hashing or key-derivation operation. † |
+| `salt_len` | `size_t` | Length or extent of the data referenced by `salt`. † |
 | `ikm` | `const_uchar_ptr` | — |
-| `ikm_len` | `size_t` | — |
+| `ikm_len` | `size_t` | Length or extent of the data referenced by `ikm`. † |
 
 **LMX result type:** `int`.
 
@@ -10034,7 +10590,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_kdf_hkdf_sha512.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kdf_hkdf_sha512.h#L32)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HKDF](https://en.wikipedia.org/wiki/HKDF) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Wikipedia: Key derivation function](https://en.wikipedia.org/wiki/Key_derivation_function) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_9a1a650d1b46a55c"></a>
@@ -10044,7 +10600,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@crypto_kdf_hkdf_sha512_state` | — |
+| `state` | `@crypto_kdf_hkdf_sha512_state` | Incremental state of the named cryptographic algorithm. † |
 | `prk` | `unsigned_char_array_crypto_kdf_hkdf_sha512_KEYBYTES` | — |
 
 **LMX result type:** `int`.
@@ -10065,7 +10621,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_kdf_hkdf_sha512.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kdf_hkdf_sha512.h#L67)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HKDF](https://en.wikipedia.org/wiki/HKDF) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Wikipedia: Key derivation function](https://en.wikipedia.org/wiki/Key_derivation_function) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_47fa46365d384b3f"></a>
@@ -10075,9 +10631,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@crypto_kdf_hkdf_sha512_state` | — |
-| `salt` | `const_uchar_ptr` | — |
-| `salt_len` | `size_t` | — |
+| `state` | `@crypto_kdf_hkdf_sha512_state` | Incremental state of the named cryptographic algorithm. † |
+| `salt` | `const_uchar_ptr` | Salt used by the password-hashing or key-derivation operation. † |
+| `salt_len` | `size_t` | Length or extent of the data referenced by `salt`. † |
 
 **LMX result type:** `int`.
 
@@ -10097,7 +10653,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_kdf_hkdf_sha512.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kdf_hkdf_sha512.h#L57)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HKDF](https://en.wikipedia.org/wiki/HKDF) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Wikipedia: Key derivation function](https://en.wikipedia.org/wiki/Key_derivation_function) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_1c17e54670902303"></a>
@@ -10107,9 +10663,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@crypto_kdf_hkdf_sha512_state` | — |
+| `state` | `@crypto_kdf_hkdf_sha512_state` | Incremental state of the named cryptographic algorithm. † |
 | `ikm` | `const_uchar_ptr` | — |
-| `ikm_len` | `size_t` | — |
+| `ikm_len` | `size_t` | Length or extent of the data referenced by `ikm`. † |
 
 **LMX result type:** `int`.
 
@@ -10129,7 +10685,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_kdf_hkdf_sha512.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kdf_hkdf_sha512.h#L62)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HKDF](https://en.wikipedia.org/wiki/HKDF) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Wikipedia: Key derivation function](https://en.wikipedia.org/wiki/Key_derivation_function) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_e177a372776592ca"></a>
@@ -10159,6 +10715,8 @@ Source: [crypto_kdf_hkdf_sha512.h:21](https://github.com/michael0xf/LMX/blob/439
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HKDF](https://en.wikipedia.org/wiki/HKDF) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Wikipedia: Key derivation function](https://en.wikipedia.org/wiki/Key_derivation_function) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_d44998fee53d5486"></a>
 ## `crypto_kdf_hkdf_sha512_keygen`
@@ -10186,6 +10744,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [crypto_kdf_hkdf_sha512.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kdf_hkdf_sha512.h#L38)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HKDF](https://en.wikipedia.org/wiki/HKDF) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Wikipedia: Key derivation function](https://en.wikipedia.org/wiki/Key_derivation_function) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_06e37249b61f094d"></a>
@@ -10215,6 +10775,8 @@ Source: [crypto_kdf_hkdf_sha512.h:54](https://github.com/michael0xf/LMX/blob/439
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: HKDF](https://en.wikipedia.org/wiki/HKDF) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Wikipedia: Key derivation function](https://en.wikipedia.org/wiki/Key_derivation_function) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_b66efed617127f94"></a>
 ## `crypto_kdf_keybytes`
@@ -10243,6 +10805,8 @@ Source: [crypto_kdf.h:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_d93ab2862c3b5409"></a>
 ## `crypto_kdf_keygen`
@@ -10251,7 +10815,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `k` | `unsigned_char_array_crypto_kdf_KEYBYTES` | — |
+| `k` | `unsigned_char_array_crypto_kdf_KEYBYTES` | Cryptographic key used by the selected algorithm. † |
 
 ```c
 SODIUM_EXPORT void crypto_kdf_keygen ( unsigned char k [ crypto_kdf_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -10269,7 +10833,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_kdf.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kdf.h#L46)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_bedff9519fb84c08"></a>
@@ -10299,6 +10863,8 @@ Source: [crypto_kdf.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_ed5b587a38202c0c"></a>
 ## `crypto_kem_ciphertextbytes`
@@ -10327,6 +10893,8 @@ Source: [crypto_kem.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_cf7dc0358fbc897f"></a>
 ## `crypto_kem_dec`
@@ -10337,7 +10905,7 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `ss` | `@uchar` | — |
 | `ct` | `const_uchar_ptr` | — |
-| `sk` | `const_uchar_ptr` | — |
+| `sk` | `const_uchar_ptr` | Secret/private key used by the cryptographic operation. † |
 
 **LMX result type:** `int`.
 
@@ -10357,7 +10925,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_kem.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kem.h#L62)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_2ce5feaa4a4b782f"></a>
@@ -10369,7 +10937,7 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `ct` | `@uchar` | — |
 | `ss` | `@uchar` | — |
-| `pk` | `const_uchar_ptr` | — |
+| `pk` | `const_uchar_ptr` | Public key used by the cryptographic operation. † |
 
 **LMX result type:** `int`.
 
@@ -10389,7 +10957,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_kem.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kem.h#L57)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_5de46926a51e1e7f"></a>
@@ -10399,8 +10967,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pk` | `@uchar` | — |
-| `sk` | `@uchar` | — |
+| `pk` | `@uchar` | Public key used by the cryptographic operation. † |
+| `sk` | `@uchar` | Secret/private key used by the cryptographic operation. † |
 
 **LMX result type:** `int`.
 
@@ -10420,7 +10988,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_kem.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kem.h#L53)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_b748aa34f98f4f3d"></a>
@@ -10450,6 +11018,8 @@ Source: [crypto_kem_mlkem768.h:25](https://github.com/michael0xf/LMX/blob/43981f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_7a6c23682ed7acc3"></a>
 ## `crypto_kem_mlkem768_dec`
@@ -10460,7 +11030,7 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `ss` | `unsigned_char_array_crypto_kem_mlkem768_SHAREDSECRETBYTES` | — |
 | `ct` | `const_unsigned_char_array_crypto_kem_mlkem768_CIPHERTEXTBYTES` | — |
-| `sk` | `const_unsigned_char_array_crypto_kem_mlkem768_SECRETKEYBYTES` | — |
+| `sk` | `const_unsigned_char_array_crypto_kem_mlkem768_SECRETKEYBYTES` | Secret/private key used by the cryptographic operation. † |
 
 **LMX result type:** `int`.
 
@@ -10480,7 +11050,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_kem_mlkem768.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kem_mlkem768.h#L61)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_73cc8b943eab5831"></a>
@@ -10492,7 +11062,7 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `ct` | `unsigned_char_array_crypto_kem_mlkem768_CIPHERTEXTBYTES` | — |
 | `ss` | `unsigned_char_array_crypto_kem_mlkem768_SHAREDSECRETBYTES` | — |
-| `pk` | `const_unsigned_char_array_crypto_kem_mlkem768_PUBLICKEYBYTES` | — |
+| `pk` | `const_unsigned_char_array_crypto_kem_mlkem768_PUBLICKEYBYTES` | Public key used by the cryptographic operation. † |
 
 **LMX result type:** `int`.
 
@@ -10512,7 +11082,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_kem_mlkem768.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kem_mlkem768.h#L47)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_103a5f7c66edaf53"></a>
@@ -10524,8 +11094,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `ct` | `unsigned_char_array_crypto_kem_mlkem768_CIPHERTEXTBYTES` | — |
 | `ss` | `unsigned_char_array_crypto_kem_mlkem768_SHAREDSECRETBYTES` | — |
-| `pk` | `const_unsigned_char_array_crypto_kem_mlkem768_PUBLICKEYBYTES` | — |
-| `seed` | `const_uchar_array_32_parameter` | — |
+| `pk` | `const_unsigned_char_array_crypto_kem_mlkem768_PUBLICKEYBYTES` | Public key used by the cryptographic operation. † |
+| `seed` | `const_uchar_array_32_parameter` | Seed material used to generate deterministic cryptographic state or keys. † |
 
 **LMX result type:** `int`.
 
@@ -10545,7 +11115,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_kem_mlkem768.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kem_mlkem768.h#L54)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_0fdce1470adf3ae8"></a>
@@ -10555,8 +11125,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pk` | `unsigned_char_array_crypto_kem_mlkem768_PUBLICKEYBYTES` | — |
-| `sk` | `unsigned_char_array_crypto_kem_mlkem768_SECRETKEYBYTES` | — |
+| `pk` | `unsigned_char_array_crypto_kem_mlkem768_PUBLICKEYBYTES` | Public key used by the cryptographic operation. † |
+| `sk` | `unsigned_char_array_crypto_kem_mlkem768_SECRETKEYBYTES` | Secret/private key used by the cryptographic operation. † |
 
 **LMX result type:** `int`.
 
@@ -10576,7 +11146,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_kem_mlkem768.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kem_mlkem768.h#L42)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_5c8c3cd9a31e69ae"></a>
@@ -10606,6 +11176,8 @@ Source: [crypto_kem_mlkem768.h:17](https://github.com/michael0xf/LMX/blob/43981f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_b8596708f69e6302"></a>
 ## `crypto_kem_mlkem768_secretkeybytes`
@@ -10634,6 +11206,8 @@ Source: [crypto_kem_mlkem768.h:21](https://github.com/michael0xf/LMX/blob/43981f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_f34c612a1c149b22"></a>
 ## `crypto_kem_mlkem768_seed_keypair`
@@ -10642,9 +11216,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pk` | `unsigned_char_array_crypto_kem_mlkem768_PUBLICKEYBYTES` | — |
-| `sk` | `unsigned_char_array_crypto_kem_mlkem768_SECRETKEYBYTES` | — |
-| `seed` | `const_unsigned_char_array_crypto_kem_mlkem768_SEEDBYTES` | — |
+| `pk` | `unsigned_char_array_crypto_kem_mlkem768_PUBLICKEYBYTES` | Public key used by the cryptographic operation. † |
+| `sk` | `unsigned_char_array_crypto_kem_mlkem768_SECRETKEYBYTES` | Secret/private key used by the cryptographic operation. † |
+| `seed` | `const_unsigned_char_array_crypto_kem_mlkem768_SEEDBYTES` | Seed material used to generate deterministic cryptographic state or keys. † |
 
 **LMX result type:** `int`.
 
@@ -10664,7 +11238,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_kem_mlkem768.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kem_mlkem768.h#L36)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_96bec7459757ed16"></a>
@@ -10694,6 +11268,8 @@ Source: [crypto_kem_mlkem768.h:33](https://github.com/michael0xf/LMX/blob/43981f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_b0608a8673f2283a"></a>
 ## `crypto_kem_mlkem768_sharedsecretbytes`
@@ -10721,6 +11297,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_kem_mlkem768.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kem_mlkem768.h#L29)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_60c050c7625725ca"></a>
@@ -10750,6 +11328,8 @@ Source: [crypto_kem.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_26e1642efecc152f"></a>
 ## `crypto_kem_publickeybytes`
@@ -10777,6 +11357,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_kem.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kem.h#L25)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_b4c08504ed965d12"></a>
@@ -10806,6 +11388,8 @@ Source: [crypto_kem.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_4b8e12107d1e6f3b"></a>
 ## `crypto_kem_seed_keypair`
@@ -10814,9 +11398,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pk` | `@uchar` | — |
-| `sk` | `@uchar` | — |
-| `seed` | `const_uchar_ptr` | — |
+| `pk` | `@uchar` | Public key used by the cryptographic operation. † |
+| `sk` | `@uchar` | Secret/private key used by the cryptographic operation. † |
+| `seed` | `const_uchar_ptr` | Seed material used to generate deterministic cryptographic state or keys. † |
 
 **LMX result type:** `int`.
 
@@ -10836,7 +11420,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_kem.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kem.h#L48)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_baa304d239a9b5b6"></a>
@@ -10866,6 +11450,8 @@ Source: [crypto_kem.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_386499b5508372e1"></a>
 ## `crypto_kem_sharedsecretbytes`
@@ -10893,6 +11479,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_kem.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kem.h#L37)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_bf8bf6376330ead4"></a>
@@ -10922,6 +11510,8 @@ Source: [crypto_kem_xwing.h:25](https://github.com/michael0xf/LMX/blob/43981fc23
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_e249b994dbd2e30a"></a>
 ## `crypto_kem_xwing_dec`
@@ -10932,7 +11522,7 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `ss` | `unsigned_char_array_crypto_kem_xwing_SHAREDSECRETBYTES` | — |
 | `ct` | `const_unsigned_char_array_crypto_kem_xwing_CIPHERTEXTBYTES` | — |
-| `sk` | `const_unsigned_char_array_crypto_kem_xwing_SECRETKEYBYTES` | — |
+| `sk` | `const_unsigned_char_array_crypto_kem_xwing_SECRETKEYBYTES` | Secret/private key used by the cryptographic operation. † |
 
 **LMX result type:** `int`.
 
@@ -10952,7 +11542,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_kem_xwing.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kem_xwing.h#L60)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_c14754f4454be148"></a>
@@ -10964,7 +11554,7 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `ct` | `unsigned_char_array_crypto_kem_xwing_CIPHERTEXTBYTES` | — |
 | `ss` | `unsigned_char_array_crypto_kem_xwing_SHAREDSECRETBYTES` | — |
-| `pk` | `const_unsigned_char_array_crypto_kem_xwing_PUBLICKEYBYTES` | — |
+| `pk` | `const_unsigned_char_array_crypto_kem_xwing_PUBLICKEYBYTES` | Public key used by the cryptographic operation. † |
 
 **LMX result type:** `int`.
 
@@ -10984,7 +11574,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_kem_xwing.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kem_xwing.h#L47)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_083a3b5cf25a3772"></a>
@@ -10996,8 +11586,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `ct` | `unsigned_char_array_crypto_kem_xwing_CIPHERTEXTBYTES` | — |
 | `ss` | `unsigned_char_array_crypto_kem_xwing_SHAREDSECRETBYTES` | — |
-| `pk` | `const_unsigned_char_array_crypto_kem_xwing_PUBLICKEYBYTES` | — |
-| `seed` | `const_uchar_array_64_parameter` | — |
+| `pk` | `const_unsigned_char_array_crypto_kem_xwing_PUBLICKEYBYTES` | Public key used by the cryptographic operation. † |
+| `seed` | `const_uchar_array_64_parameter` | Seed material used to generate deterministic cryptographic state or keys. † |
 
 **LMX result type:** `int`.
 
@@ -11017,7 +11607,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_kem_xwing.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kem_xwing.h#L53)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_955b1af980cf9e49"></a>
@@ -11027,8 +11617,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pk` | `unsigned_char_array_crypto_kem_xwing_PUBLICKEYBYTES` | — |
-| `sk` | `unsigned_char_array_crypto_kem_xwing_SECRETKEYBYTES` | — |
+| `pk` | `unsigned_char_array_crypto_kem_xwing_PUBLICKEYBYTES` | Public key used by the cryptographic operation. † |
+| `sk` | `unsigned_char_array_crypto_kem_xwing_SECRETKEYBYTES` | Secret/private key used by the cryptographic operation. † |
 
 **LMX result type:** `int`.
 
@@ -11048,7 +11638,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_kem_xwing.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kem_xwing.h#L42)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_5f5bcde4486fcaab"></a>
@@ -11078,6 +11668,8 @@ Source: [crypto_kem_xwing.h:17](https://github.com/michael0xf/LMX/blob/43981fc23
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_384428c86de8222f"></a>
 ## `crypto_kem_xwing_secretkeybytes`
@@ -11106,6 +11698,8 @@ Source: [crypto_kem_xwing.h:21](https://github.com/michael0xf/LMX/blob/43981fc23
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_c44e11a3866f420b"></a>
 ## `crypto_kem_xwing_seed_keypair`
@@ -11114,9 +11708,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pk` | `unsigned_char_array_crypto_kem_xwing_PUBLICKEYBYTES` | — |
-| `sk` | `unsigned_char_array_crypto_kem_xwing_SECRETKEYBYTES` | — |
-| `seed` | `const_unsigned_char_array_crypto_kem_xwing_SEEDBYTES` | — |
+| `pk` | `unsigned_char_array_crypto_kem_xwing_PUBLICKEYBYTES` | Public key used by the cryptographic operation. † |
+| `sk` | `unsigned_char_array_crypto_kem_xwing_SECRETKEYBYTES` | Secret/private key used by the cryptographic operation. † |
+| `seed` | `const_unsigned_char_array_crypto_kem_xwing_SEEDBYTES` | Seed material used to generate deterministic cryptographic state or keys. † |
 
 **LMX result type:** `int`.
 
@@ -11136,7 +11730,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_kem_xwing.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kem_xwing.h#L36)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_93c3381bc75052d7"></a>
@@ -11166,6 +11760,8 @@ Source: [crypto_kem_xwing.h:33](https://github.com/michael0xf/LMX/blob/43981fc23
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_39ab17741e8e32c1"></a>
 ## `crypto_kem_xwing_sharedsecretbytes`
@@ -11193,6 +11789,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_kem_xwing.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kem_xwing.h#L29)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_71772a08077e8b9b"></a>
@@ -11228,6 +11826,8 @@ Source: [crypto_kx.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_7d50767ae7769312"></a>
 ## `crypto_kx_keypair`
@@ -11236,8 +11836,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pk` | `unsigned_char_array_crypto_kx_PUBLICKEYBYTES` | — |
-| `sk` | `unsigned_char_array_crypto_kx_SECRETKEYBYTES` | — |
+| `pk` | `unsigned_char_array_crypto_kx_PUBLICKEYBYTES` | Public key used by the cryptographic operation. † |
+| `sk` | `unsigned_char_array_crypto_kx_SECRETKEYBYTES` | Secret/private key used by the cryptographic operation. † |
 
 **LMX result type:** `int`.
 
@@ -11257,7 +11857,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_kx.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kx.h#L42)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_151cc178675cf2b8"></a>
@@ -11287,6 +11887,8 @@ Source: [crypto_kx.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_8748a7d48209f00e"></a>
 ## `crypto_kx_publickeybytes`
@@ -11314,6 +11916,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_kx.h:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kx.h#L17)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_0b776d79e737ce07"></a>
@@ -11343,6 +11947,8 @@ Source: [crypto_kx.h:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_ea00f13feea4d622"></a>
 ## `crypto_kx_seed_keypair`
@@ -11351,9 +11957,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pk` | `unsigned_char_array_crypto_kx_PUBLICKEYBYTES` | — |
-| `sk` | `unsigned_char_array_crypto_kx_SECRETKEYBYTES` | — |
-| `seed` | `const_unsigned_char_array_crypto_kx_SEEDBYTES` | — |
+| `pk` | `unsigned_char_array_crypto_kx_PUBLICKEYBYTES` | Public key used by the cryptographic operation. † |
+| `sk` | `unsigned_char_array_crypto_kx_SECRETKEYBYTES` | Secret/private key used by the cryptographic operation. † |
+| `seed` | `const_unsigned_char_array_crypto_kx_SEEDBYTES` | Seed material used to generate deterministic cryptographic state or keys. † |
 
 **LMX result type:** `int`.
 
@@ -11373,7 +11979,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_kx.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kx.h#L36)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_2e9791bb3578b8af"></a>
@@ -11402,6 +12008,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_kx.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kx.h#L25)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_cfdebc6301b469e8"></a>
@@ -11437,6 +12045,8 @@ Source: [crypto_kx.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_36e6b0a8f6c1d4d3"></a>
 ## `crypto_kx_sessionkeybytes`
@@ -11464,6 +12074,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_kx.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_kx.h#L29)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_3e0a08d902c238b9"></a>
@@ -11496,6 +12108,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_onetimeauth.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_onetimeauth.h#L34) · [crypto_onetimeauth.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_onetimeauth/crypto_onetimeauth.c#L24)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_0a742400fb68cc48"></a>
 ## `crypto_onetimeauth_bytes`
@@ -11523,6 +12137,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_onetimeauth.h:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_onetimeauth.h#L23)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_32d7ceed00ce6a7d"></a>
@@ -11553,6 +12169,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_onetimeauth.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_onetimeauth.h#L54) · [crypto_onetimeauth.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_onetimeauth/crypto_onetimeauth.c#L55)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_d6461aa8bc98b8aa"></a>
 ## `crypto_onetimeauth_init`
@@ -11582,6 +12200,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_onetimeauth.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_onetimeauth.h#L44) · [crypto_onetimeauth.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_onetimeauth/crypto_onetimeauth.c#L38)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_31b504a35716f19b"></a>
 ## `crypto_onetimeauth_keybytes`
@@ -11610,6 +12230,8 @@ Source: [crypto_onetimeauth.h:27](https://github.com/michael0xf/LMX/blob/43981fc
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_70e827b411095391"></a>
 ## `crypto_onetimeauth_keygen`
@@ -11635,6 +12257,8 @@ crypto\libsodium\crypto_onetimeauth_keygen(input_k)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_onetimeauth.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_onetimeauth.h#L58) · [crypto_onetimeauth.c:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_onetimeauth/crypto_onetimeauth.c#L68)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_6fba656353272e5c"></a>
@@ -11667,6 +12291,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_onetimeauth_poly1305.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_onetimeauth_poly1305.h#L35) · [onetimeauth_poly1305.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_onetimeauth/poly1305/onetimeauth_poly1305.c#L18)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Poly1305](https://en.wikipedia.org/wiki/Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_3ac714b5a1391fe1"></a>
 ## `crypto_onetimeauth_poly1305_bytes`
@@ -11694,6 +12320,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_onetimeauth_poly1305.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_onetimeauth_poly1305.h#L28)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Poly1305](https://en.wikipedia.org/wiki/Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_5a32bbdb92e5f34a"></a>
@@ -11724,6 +12352,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_onetimeauth_poly1305.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_onetimeauth_poly1305.h#L60) · [onetimeauth_poly1305.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_onetimeauth/poly1305/onetimeauth_poly1305.c#L49)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Poly1305](https://en.wikipedia.org/wiki/Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_33704822936188a7"></a>
 ## `crypto_onetimeauth_poly1305_init`
@@ -11753,6 +12383,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_onetimeauth_poly1305.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_onetimeauth_poly1305.h#L49) · [onetimeauth_poly1305.c:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_onetimeauth/poly1305/onetimeauth_poly1305.c#L34)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Poly1305](https://en.wikipedia.org/wiki/Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_46921b4e2afd74a5"></a>
 ## `crypto_onetimeauth_poly1305_keybytes`
@@ -11781,6 +12413,8 @@ Source: [crypto_onetimeauth_poly1305.h:32](https://github.com/michael0xf/LMX/blo
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Poly1305](https://en.wikipedia.org/wiki/Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_25cf44e617415305"></a>
 ## `crypto_onetimeauth_poly1305_keygen`
@@ -11806,6 +12440,8 @@ crypto\libsodium\crypto_onetimeauth_poly1305_keygen(input_k)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_onetimeauth_poly1305.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_onetimeauth_poly1305.h#L65) · [onetimeauth_poly1305.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_onetimeauth/poly1305/onetimeauth_poly1305.c#L73)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Poly1305](https://en.wikipedia.org/wiki/Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_9a10a8278da76c41"></a>
@@ -11834,6 +12470,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_onetimeauth_poly1305.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_onetimeauth_poly1305.h#L24)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Poly1305](https://en.wikipedia.org/wiki/Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_a68eb2f1f134d535"></a>
@@ -11864,6 +12502,8 @@ crypto\libsodium\crypto_onetimeauth_poly1305_update(input_state input_in input_i
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_onetimeauth_poly1305.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_onetimeauth_poly1305.h#L54) · [onetimeauth_poly1305.c:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_onetimeauth/poly1305/onetimeauth_poly1305.c#L41)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Poly1305](https://en.wikipedia.org/wiki/Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_55b5aa61e2facc05"></a>
@@ -11896,6 +12536,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_onetimeauth_poly1305.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_onetimeauth_poly1305.h#L42) · [onetimeauth_poly1305.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_onetimeauth/poly1305/onetimeauth_poly1305.c#L25)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Poly1305](https://en.wikipedia.org/wiki/Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_96d99ddd863829df"></a>
 ## `crypto_onetimeauth_primitive`
@@ -11924,6 +12566,8 @@ Source: [crypto_onetimeauth.h:31](https://github.com/michael0xf/LMX/blob/43981fc
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_7552414123145dd1"></a>
 ## `crypto_onetimeauth_statebytes`
@@ -11951,6 +12595,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_onetimeauth.h:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_onetimeauth.h#L19)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_19ad26f4909f76bb"></a>
@@ -11981,6 +12627,8 @@ crypto\libsodium\crypto_onetimeauth_update(input_state input_in input_inlen)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_onetimeauth.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_onetimeauth.h#L48) · [crypto_onetimeauth.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_onetimeauth/crypto_onetimeauth.c#L46)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_0d7a4634071b7538"></a>
@@ -12013,6 +12661,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_onetimeauth.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_onetimeauth.h#L39) · [crypto_onetimeauth.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_onetimeauth/crypto_onetimeauth.c#L31)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_3e0d22a24ca60e8b"></a>
 ## `crypto_pwhash`
@@ -12021,13 +12671,13 @@ Source: [crypto_onetimeauth.h:39](https://github.com/michael0xf/LMX/blob/43981fc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `uchar_ptr_const` | — |
-| `outlen` | `ulonglong` | — |
-| `passwd` | `const_char_ptr_const` | — |
-| `passwdlen` | `ulonglong` | — |
-| `salt` | `const_uchar_ptr_const` | — |
-| `opslimit` | `ulonglong` | — |
-| `memlimit` | `size_t` | — |
+| `out` | `uchar_ptr_const` | Storage for the result produced by the operation. † |
+| `outlen` | `ulonglong` | Length or extent of the data referenced by `out`. † |
+| `passwd` | `const_char_ptr_const` | Password data used by the password-hashing operation. † |
+| `passwdlen` | `ulonglong` | Length or extent of the data referenced by `passwd`. † |
+| `salt` | `const_uchar_ptr_const` | Salt used by the password-hashing or key-derivation operation. † |
+| `opslimit` | `ulonglong` | Computational-work limit for the password-hashing operation. † |
+| `memlimit` | `size_t` | Memory-use limit for the password-hashing operation. † |
 | `alg` | `int` | — |
 
 **LMX result type:** `int`.
@@ -12049,6 +12699,8 @@ crypto\libsodium\crypto_pwhash(input_out input_outlen input_passwd input_passwdl
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_pwhash.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash.h#L97) · [crypto_pwhash.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash.h#L104)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_dcc24781dac94f5d"></a>
@@ -12078,6 +12730,8 @@ Source: [crypto_pwhash.h:19](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_c60a76e3863a31bc"></a>
 ## `crypto_pwhash_alg_argon2id13`
@@ -12105,6 +12759,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_pwhash.h:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash.h#L23)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_462ebf0d292edb79"></a>
@@ -12134,6 +12790,8 @@ Source: [crypto_pwhash.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_1b3b04342955c580"></a>
 ## `crypto_pwhash_argon2i`
@@ -12142,13 +12800,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `uchar_ptr_const` | — |
-| `outlen` | `ulonglong` | — |
-| `passwd` | `const_char_ptr_const` | — |
-| `passwdlen` | `ulonglong` | — |
-| `salt` | `const_uchar_ptr_const` | — |
-| `opslimit` | `ulonglong` | — |
-| `memlimit` | `size_t` | — |
+| `out` | `uchar_ptr_const` | Storage for the result produced by the operation. † |
+| `outlen` | `ulonglong` | Length or extent of the data referenced by `out`. † |
+| `passwd` | `const_char_ptr_const` | Password data used by the password-hashing operation. † |
+| `passwdlen` | `ulonglong` | Length or extent of the data referenced by `passwd`. † |
+| `salt` | `const_uchar_ptr_const` | Salt used by the password-hashing or key-derivation operation. † |
+| `opslimit` | `ulonglong` | Computational-work limit for the password-hashing operation. † |
+| `memlimit` | `size_t` | Memory-use limit for the password-hashing operation. † |
 | `alg` | `int` | — |
 
 **LMX result type:** `int`.
@@ -12169,7 +12827,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_pwhash_argon2i.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_argon2i.h#L91)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_395acf7fa0fb036a"></a>
@@ -12199,6 +12857,8 @@ Source: [crypto_pwhash_argon2i.h:19](https://github.com/michael0xf/LMX/blob/4398
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_8598a375b1ee9722"></a>
 ## `crypto_pwhash_argon2i_bytes_max`
@@ -12226,6 +12886,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_pwhash_argon2i.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_argon2i.h#L27)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_7227bc505a5cf7ad"></a>
@@ -12255,6 +12917,8 @@ Source: [crypto_pwhash_argon2i.h:23](https://github.com/michael0xf/LMX/blob/4398
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_583a4c9aae5d55e5"></a>
 ## `crypto_pwhash_argon2i_memlimit_interactive`
@@ -12282,6 +12946,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_pwhash_argon2i.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_argon2i.h#L72)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_07be4f3a23c0f9c4"></a>
@@ -12311,6 +12977,8 @@ Source: [crypto_pwhash_argon2i.h:64](https://github.com/michael0xf/LMX/blob/4398
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_4a746d5b651c5a43"></a>
 ## `crypto_pwhash_argon2i_memlimit_min`
@@ -12338,6 +13006,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_pwhash_argon2i.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_argon2i.h#L59)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_f155883aac27aa83"></a>
@@ -12367,6 +13037,8 @@ Source: [crypto_pwhash_argon2i.h:80](https://github.com/michael0xf/LMX/blob/4398
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_911838eb5a2a225c"></a>
 ## `crypto_pwhash_argon2i_memlimit_sensitive`
@@ -12394,6 +13066,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_pwhash_argon2i.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_argon2i.h#L88)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_3ad31b8bd742c2dd"></a>
@@ -12423,6 +13097,8 @@ Source: [crypto_pwhash_argon2i.h:68](https://github.com/michael0xf/LMX/blob/4398
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_697526603beb562f"></a>
 ## `crypto_pwhash_argon2i_opslimit_max`
@@ -12450,6 +13126,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_pwhash_argon2i.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_argon2i.h#L55)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_3150234ac34f0b9e"></a>
@@ -12479,6 +13157,8 @@ Source: [crypto_pwhash_argon2i.h:51](https://github.com/michael0xf/LMX/blob/4398
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_8745c2ce5ff3be4c"></a>
 ## `crypto_pwhash_argon2i_opslimit_moderate`
@@ -12506,6 +13186,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_pwhash_argon2i.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_argon2i.h#L76)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_da3e16fdd06cc600"></a>
@@ -12535,6 +13217,8 @@ Source: [crypto_pwhash_argon2i.h:84](https://github.com/michael0xf/LMX/blob/4398
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_3253e273c3409d40"></a>
 ## `crypto_pwhash_argon2i_passwd_max`
@@ -12562,6 +13246,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_pwhash_argon2i.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_argon2i.h#L35)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_9defaa42f57fe75b"></a>
@@ -12591,6 +13277,8 @@ Source: [crypto_pwhash_argon2i.h:31](https://github.com/michael0xf/LMX/blob/4398
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_21ea4b56c1dff81d"></a>
 ## `crypto_pwhash_argon2i_saltbytes`
@@ -12619,6 +13307,8 @@ Source: [crypto_pwhash_argon2i.h:39](https://github.com/michael0xf/LMX/blob/4398
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_e45c94511910ca69"></a>
 ## `crypto_pwhash_argon2i_str`
@@ -12628,10 +13318,10 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out` | `char_array_crypto_pwhash_argon2i_STRBYTES` | — |
-| `passwd` | `const_char_ptr_const` | — |
-| `passwdlen` | `ulonglong` | — |
-| `opslimit` | `ulonglong` | — |
-| `memlimit` | `size_t` | — |
+| `passwd` | `const_char_ptr_const` | Password data used by the password-hashing operation. † |
+| `passwdlen` | `ulonglong` | Length or extent of the data referenced by `passwd`. † |
+| `opslimit` | `ulonglong` | Computational-work limit for the password-hashing operation. † |
+| `memlimit` | `size_t` | Memory-use limit for the password-hashing operation. † |
 
 **LMX result type:** `int`.
 
@@ -12651,7 +13341,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_pwhash_argon2i.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_argon2i.h#L101)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_554bb3b02d59ee3e"></a>
@@ -12661,9 +13351,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const_char_ptr` | — |
-| `opslimit` | `ulonglong` | — |
-| `memlimit` | `size_t` | — |
+| `str` | `const_char_ptr` | Character data processed by this text operation. † |
+| `opslimit` | `ulonglong` | Computational-work limit for the password-hashing operation. † |
+| `memlimit` | `size_t` | Memory-use limit for the password-hashing operation. † |
 
 **LMX result type:** `int`.
 
@@ -12683,7 +13373,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_pwhash_argon2i.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_argon2i.h#L114)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_da1133c3298e42ef"></a>
@@ -12693,9 +13383,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const_char_ptr` | — |
-| `passwd` | `const_char_ptr_const` | — |
-| `passwdlen` | `ulonglong` | — |
+| `str` | `const_char_ptr` | Encoded password-hash verifier, including its algorithm parameters. † |
+| `passwd` | `const_char_ptr_const` | Password data used by the password-hashing operation. † |
+| `passwdlen` | `ulonglong` | Length or extent of the data referenced by `passwd`. † |
 
 **LMX result type:** `int`.
 
@@ -12715,7 +13405,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_pwhash_argon2i.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_argon2i.h#L108)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_df799ca12c52ef72"></a>
@@ -12745,6 +13435,8 @@ Source: [crypto_pwhash_argon2i.h:43](https://github.com/michael0xf/LMX/blob/4398
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_9767667f50beb2e5"></a>
 ## `crypto_pwhash_argon2i_strprefix`
@@ -12773,6 +13465,8 @@ Source: [crypto_pwhash_argon2i.h:47](https://github.com/michael0xf/LMX/blob/4398
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_5fee9e0711941ec0"></a>
 ## `crypto_pwhash_argon2id`
@@ -12781,13 +13475,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `uchar_ptr_const` | — |
-| `outlen` | `ulonglong` | — |
-| `passwd` | `const_char_ptr_const` | — |
-| `passwdlen` | `ulonglong` | — |
-| `salt` | `const_uchar_ptr_const` | — |
-| `opslimit` | `ulonglong` | — |
-| `memlimit` | `size_t` | — |
+| `out` | `uchar_ptr_const` | Storage for the result produced by the operation. † |
+| `outlen` | `ulonglong` | Length or extent of the data referenced by `out`. † |
+| `passwd` | `const_char_ptr_const` | Password data used by the password-hashing operation. † |
+| `passwdlen` | `ulonglong` | Length or extent of the data referenced by `passwd`. † |
+| `salt` | `const_uchar_ptr_const` | Salt used by the password-hashing or key-derivation operation. † |
+| `opslimit` | `ulonglong` | Computational-work limit for the password-hashing operation. † |
+| `memlimit` | `size_t` | Memory-use limit for the password-hashing operation. † |
 | `alg` | `int` | — |
 
 **LMX result type:** `int`.
@@ -12808,7 +13502,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_pwhash_argon2id.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_argon2id.h#L91)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_0c22c1891d171433"></a>
@@ -12838,6 +13532,8 @@ Source: [crypto_pwhash_argon2id.h:19](https://github.com/michael0xf/LMX/blob/439
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_13bb9553631dec1c"></a>
 ## `crypto_pwhash_argon2id_bytes_max`
@@ -12865,6 +13561,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_pwhash_argon2id.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_argon2id.h#L27)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_16c40e0591b4c8f0"></a>
@@ -12894,6 +13592,8 @@ Source: [crypto_pwhash_argon2id.h:23](https://github.com/michael0xf/LMX/blob/439
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_8fead4cac59e58d0"></a>
 ## `crypto_pwhash_argon2id_memlimit_interactive`
@@ -12921,6 +13621,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_pwhash_argon2id.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_argon2id.h#L72)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_d4704c7f96beb590"></a>
@@ -12950,6 +13652,8 @@ Source: [crypto_pwhash_argon2id.h:64](https://github.com/michael0xf/LMX/blob/439
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_d973cb2baad79e98"></a>
 ## `crypto_pwhash_argon2id_memlimit_min`
@@ -12977,6 +13681,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_pwhash_argon2id.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_argon2id.h#L59)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_ae8031a172111465"></a>
@@ -13006,6 +13712,8 @@ Source: [crypto_pwhash_argon2id.h:80](https://github.com/michael0xf/LMX/blob/439
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_8de48d923bf20e18"></a>
 ## `crypto_pwhash_argon2id_memlimit_sensitive`
@@ -13033,6 +13741,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_pwhash_argon2id.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_argon2id.h#L88)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_2f87dd5bab364025"></a>
@@ -13062,6 +13772,8 @@ Source: [crypto_pwhash_argon2id.h:68](https://github.com/michael0xf/LMX/blob/439
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_0e338a175c96c300"></a>
 ## `crypto_pwhash_argon2id_opslimit_max`
@@ -13089,6 +13801,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_pwhash_argon2id.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_argon2id.h#L55)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_d57359cd2e9417ec"></a>
@@ -13118,6 +13832,8 @@ Source: [crypto_pwhash_argon2id.h:51](https://github.com/michael0xf/LMX/blob/439
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_803061d855ed43a2"></a>
 ## `crypto_pwhash_argon2id_opslimit_moderate`
@@ -13145,6 +13861,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_pwhash_argon2id.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_argon2id.h#L76)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_5152039162c9f07d"></a>
@@ -13174,6 +13892,8 @@ Source: [crypto_pwhash_argon2id.h:84](https://github.com/michael0xf/LMX/blob/439
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_dce9e92f2fa3e92a"></a>
 ## `crypto_pwhash_argon2id_passwd_max`
@@ -13201,6 +13921,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_pwhash_argon2id.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_argon2id.h#L35)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_dc958171ca833fb1"></a>
@@ -13230,6 +13952,8 @@ Source: [crypto_pwhash_argon2id.h:31](https://github.com/michael0xf/LMX/blob/439
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_01e7a85deb6823f6"></a>
 ## `crypto_pwhash_argon2id_saltbytes`
@@ -13258,6 +13982,8 @@ Source: [crypto_pwhash_argon2id.h:39](https://github.com/michael0xf/LMX/blob/439
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_092e8b9e2219a0a2"></a>
 ## `crypto_pwhash_argon2id_str`
@@ -13267,10 +13993,10 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out` | `char_array_crypto_pwhash_argon2id_STRBYTES` | — |
-| `passwd` | `const_char_ptr_const` | — |
-| `passwdlen` | `ulonglong` | — |
-| `opslimit` | `ulonglong` | — |
-| `memlimit` | `size_t` | — |
+| `passwd` | `const_char_ptr_const` | Password data used by the password-hashing operation. † |
+| `passwdlen` | `ulonglong` | Length or extent of the data referenced by `passwd`. † |
+| `opslimit` | `ulonglong` | Computational-work limit for the password-hashing operation. † |
+| `memlimit` | `size_t` | Memory-use limit for the password-hashing operation. † |
 
 **LMX result type:** `int`.
 
@@ -13290,7 +14016,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_pwhash_argon2id.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_argon2id.h#L101)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_823c81712694244a"></a>
@@ -13300,9 +14026,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const_char_ptr` | — |
-| `opslimit` | `ulonglong` | — |
-| `memlimit` | `size_t` | — |
+| `str` | `const_char_ptr` | Character data processed by this text operation. † |
+| `opslimit` | `ulonglong` | Computational-work limit for the password-hashing operation. † |
+| `memlimit` | `size_t` | Memory-use limit for the password-hashing operation. † |
 
 **LMX result type:** `int`.
 
@@ -13322,7 +14048,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_pwhash_argon2id.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_argon2id.h#L114)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_e429f4ff4397af81"></a>
@@ -13332,9 +14058,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const_char_ptr` | — |
-| `passwd` | `const_char_ptr_const` | — |
-| `passwdlen` | `ulonglong` | — |
+| `str` | `const_char_ptr` | Encoded password-hash verifier, including its algorithm parameters. † |
+| `passwd` | `const_char_ptr_const` | Password data used by the password-hashing operation. † |
+| `passwdlen` | `ulonglong` | Length or extent of the data referenced by `passwd`. † |
 
 **LMX result type:** `int`.
 
@@ -13354,7 +14080,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_pwhash_argon2id.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_argon2id.h#L108)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_38876971f833cb8a"></a>
@@ -13384,6 +14110,8 @@ Source: [crypto_pwhash_argon2id.h:43](https://github.com/michael0xf/LMX/blob/439
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_230ffc520549a12a"></a>
 ## `crypto_pwhash_argon2id_strprefix`
@@ -13411,6 +14139,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_pwhash_argon2id.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_argon2id.h#L47)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_641ab7449bbc48b6"></a>
@@ -13440,6 +14170,8 @@ Source: [crypto_pwhash.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_e47bc0e0fd235559"></a>
 ## `crypto_pwhash_bytes_min`
@@ -13467,6 +14199,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_pwhash.h:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash.h#L31)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_b47549ead5916342"></a>
@@ -13496,6 +14230,8 @@ Source: [crypto_pwhash.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_3edc9818b711d4cb"></a>
 ## `crypto_pwhash_memlimit_max`
@@ -13523,6 +14259,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_pwhash.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash.h#L71)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_6b3683bb6ef66d78"></a>
@@ -13552,6 +14290,8 @@ Source: [crypto_pwhash.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_01ab61afd90aaba5"></a>
 ## `crypto_pwhash_memlimit_moderate`
@@ -13579,6 +14319,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_pwhash.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash.h#L87)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_b8aa12e6db681b50"></a>
@@ -13608,6 +14350,8 @@ Source: [crypto_pwhash.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_488a42e56b223b3c"></a>
 ## `crypto_pwhash_opslimit_interactive`
@@ -13635,6 +14379,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_pwhash.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash.h#L75)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_7fdbd2235227aa1c"></a>
@@ -13664,6 +14410,8 @@ Source: [crypto_pwhash.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_54aad7121a08a62f"></a>
 ## `crypto_pwhash_opslimit_min`
@@ -13691,6 +14439,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_pwhash.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash.h#L59)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_48238ae2fec5fc08"></a>
@@ -13720,6 +14470,8 @@ Source: [crypto_pwhash.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_a71ed2656325badf"></a>
 ## `crypto_pwhash_opslimit_sensitive`
@@ -13747,6 +14499,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_pwhash.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash.h#L91)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_0b7f91844ec94b70"></a>
@@ -13776,6 +14530,8 @@ Source: [crypto_pwhash.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_ed350b5cba3a1a2a"></a>
 ## `crypto_pwhash_passwd_min`
@@ -13803,6 +14559,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_pwhash.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash.h#L39)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_71608ed385645ed9"></a>
@@ -13832,6 +14590,8 @@ Source: [crypto_pwhash.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_3b0f4f2b473dc68f"></a>
 ## `crypto_pwhash_saltbytes`
@@ -13860,6 +14620,8 @@ Source: [crypto_pwhash.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_09add31a8de09e8d"></a>
 ## `crypto_pwhash_scryptsalsa208sha256`
@@ -13868,13 +14630,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `uchar_ptr_const` | — |
-| `outlen` | `ulonglong` | — |
-| `passwd` | `const_char_ptr_const` | — |
-| `passwdlen` | `ulonglong` | — |
-| `salt` | `const_uchar_ptr_const` | — |
-| `opslimit` | `ulonglong` | — |
-| `memlimit` | `size_t` | — |
+| `out` | `uchar_ptr_const` | Storage for the result produced by the operation. † |
+| `outlen` | `ulonglong` | Length or extent of the data referenced by `out`. † |
+| `passwd` | `const_char_ptr_const` | Password data used by the password-hashing operation. † |
+| `passwdlen` | `ulonglong` | Length or extent of the data referenced by `passwd`. † |
+| `salt` | `const_uchar_ptr_const` | Salt used by the password-hashing or key-derivation operation. † |
+| `opslimit` | `ulonglong` | Computational-work limit for the password-hashing operation. † |
+| `memlimit` | `size_t` | Memory-use limit for the password-hashing operation. † |
 
 **LMX result type:** `int`.
 
@@ -13894,7 +14656,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_pwhash_scryptsalsa208sha256.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_scryptsalsa208sha256.h#L80)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_7139a1267eef2e0c"></a>
@@ -13924,6 +14686,8 @@ Source: [crypto_pwhash_scryptsalsa208sha256.h:24](https://github.com/michael0xf/
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_f350bb8da6bfa8c4"></a>
 ## `crypto_pwhash_scryptsalsa208sha256_bytes_min`
@@ -13952,6 +14716,8 @@ Source: [crypto_pwhash_scryptsalsa208sha256.h:19](https://github.com/michael0xf/
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_63fb6d1ef35a9559"></a>
 ## `crypto_pwhash_scryptsalsa208sha256_ll`
@@ -13960,15 +14726,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `passwd` | `const_uint8_t_ptr` | — |
-| `passwdlen` | `size_t` | — |
-| `salt` | `const_uint8_t_ptr` | — |
-| `saltlen` | `size_t` | — |
+| `passwd` | `const_uint8_t_ptr` | Password data used by the password-hashing operation. † |
+| `passwdlen` | `size_t` | Length or extent of the data referenced by `passwd`. † |
+| `salt` | `const_uint8_t_ptr` | Salt used by the password-hashing or key-derivation operation. † |
+| `saltlen` | `size_t` | Length or extent of the data referenced by `salt`. † |
 | `N` | `uint64_t` | — |
 | `r` | `uint32_t` | — |
 | `p` | `uint32_t` | — |
 | `buf` | `@uint8_t` | — |
-| `buflen` | `size_t` | — |
+| `buflen` | `size_t` | Length or extent of the data referenced by `buf`. † |
 
 **LMX result type:** `int`.
 
@@ -13988,7 +14754,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_pwhash_scryptsalsa208sha256.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_scryptsalsa208sha256.h#L104)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_ac61a7386161c6df"></a>
@@ -14018,6 +14784,8 @@ Source: [crypto_pwhash_scryptsalsa208sha256.h:69](https://github.com/michael0xf/
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_c99ca2a6d79b330d"></a>
 ## `crypto_pwhash_scryptsalsa208sha256_memlimit_max`
@@ -14045,6 +14813,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_pwhash_scryptsalsa208sha256.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_scryptsalsa208sha256.h#L61)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_a4343603bd190822"></a>
@@ -14074,6 +14844,8 @@ Source: [crypto_pwhash_scryptsalsa208sha256.h:56](https://github.com/michael0xf/
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_860812f33189d01b"></a>
 ## `crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive`
@@ -14101,6 +14873,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_pwhash_scryptsalsa208sha256.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_scryptsalsa208sha256.h#L77)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_c4c554f10bc4b504"></a>
@@ -14130,6 +14904,8 @@ Source: [crypto_pwhash_scryptsalsa208sha256.h:65](https://github.com/michael0xf/
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_63275bc51d8461e6"></a>
 ## `crypto_pwhash_scryptsalsa208sha256_opslimit_max`
@@ -14157,6 +14933,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_pwhash_scryptsalsa208sha256.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_scryptsalsa208sha256.h#L52)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_7aaf81cc09a39f20"></a>
@@ -14186,6 +14964,8 @@ Source: [crypto_pwhash_scryptsalsa208sha256.h:48](https://github.com/michael0xf/
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_84fa5403bda99924"></a>
 ## `crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive`
@@ -14213,6 +14993,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_pwhash_scryptsalsa208sha256.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_scryptsalsa208sha256.h#L73)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_4faf2549121cccfa"></a>
@@ -14242,6 +15024,8 @@ Source: [crypto_pwhash_scryptsalsa208sha256.h:32](https://github.com/michael0xf/
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_d3c090d0eafce45a"></a>
 ## `crypto_pwhash_scryptsalsa208sha256_passwd_min`
@@ -14269,6 +15053,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_pwhash_scryptsalsa208sha256.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_scryptsalsa208sha256.h#L28)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_f8cdd2e63dbd01d8"></a>
@@ -14298,6 +15084,8 @@ Source: [crypto_pwhash_scryptsalsa208sha256.h:36](https://github.com/michael0xf/
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_59713471c680310c"></a>
 ## `crypto_pwhash_scryptsalsa208sha256_str`
@@ -14307,10 +15095,10 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out` | `char_array_crypto_pwhash_scryptsalsa208sha256_STRBYTES` | — |
-| `passwd` | `const_char_ptr_const` | — |
-| `passwdlen` | `ulonglong` | — |
-| `opslimit` | `ulonglong` | — |
-| `memlimit` | `size_t` | — |
+| `passwd` | `const_char_ptr_const` | Password data used by the password-hashing operation. † |
+| `passwdlen` | `ulonglong` | Length or extent of the data referenced by `passwd`. † |
+| `opslimit` | `ulonglong` | Computational-work limit for the password-hashing operation. † |
+| `memlimit` | `size_t` | Memory-use limit for the password-hashing operation. † |
 
 **LMX result type:** `int`.
 
@@ -14330,7 +15118,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_pwhash_scryptsalsa208sha256.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_scryptsalsa208sha256.h#L90)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_cf0c4b208d0812ef"></a>
@@ -14340,9 +15128,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const_char_ptr` | — |
-| `opslimit` | `ulonglong` | — |
-| `memlimit` | `size_t` | — |
+| `str` | `const_char_ptr` | Character data processed by this text operation. † |
+| `opslimit` | `ulonglong` | Computational-work limit for the password-hashing operation. † |
+| `memlimit` | `size_t` | Memory-use limit for the password-hashing operation. † |
 
 **LMX result type:** `int`.
 
@@ -14362,7 +15150,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_pwhash_scryptsalsa208sha256.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_scryptsalsa208sha256.h#L111)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_5563b58084b3cc2a"></a>
@@ -14372,9 +15160,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const_char_ptr` | — |
-| `passwd` | `const_char_ptr_const` | — |
-| `passwdlen` | `ulonglong` | — |
+| `str` | `const_char_ptr` | Encoded password-hash verifier, including its algorithm parameters. † |
+| `passwd` | `const_char_ptr_const` | Password data used by the password-hashing operation. † |
+| `passwdlen` | `ulonglong` | Length or extent of the data referenced by `passwd`. † |
 
 **LMX result type:** `int`.
 
@@ -14394,7 +15182,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_pwhash_scryptsalsa208sha256.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash_scryptsalsa208sha256.h#L98)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_d24a59b115457b86"></a>
@@ -14424,6 +15212,8 @@ Source: [crypto_pwhash_scryptsalsa208sha256.h:40](https://github.com/michael0xf/
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_877eed32ca1de9ef"></a>
 ## `crypto_pwhash_scryptsalsa208sha256_strprefix`
@@ -14452,6 +15242,8 @@ Source: [crypto_pwhash_scryptsalsa208sha256.h:44](https://github.com/michael0xf/
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_fa4a2d7eb34af807"></a>
 ## `crypto_pwhash_str`
@@ -14461,10 +15253,10 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out` | `char_array_crypto_pwhash_STRBYTES` | — |
-| `passwd` | `const_char_ptr_const` | — |
-| `passwdlen` | `ulonglong` | — |
-| `opslimit` | `ulonglong` | — |
-| `memlimit` | `size_t` | — |
+| `passwd` | `const_char_ptr_const` | Password data used by the password-hashing operation. † |
+| `passwdlen` | `ulonglong` | Length or extent of the data referenced by `passwd`. † |
+| `opslimit` | `ulonglong` | Computational-work limit for the password-hashing operation. † |
+| `memlimit` | `size_t` | Memory-use limit for the password-hashing operation. † |
 
 **LMX result type:** `int`.
 
@@ -14486,6 +15278,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_pwhash.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash.h#L110) · [crypto_pwhash.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash.h#L116)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_c3d97821a6b58b39"></a>
 ## `crypto_pwhash_str_alg`
@@ -14495,10 +15289,10 @@ Source: [crypto_pwhash.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out` | `char_array_crypto_pwhash_STRBYTES` | — |
-| `passwd` | `const_char_ptr_const` | — |
-| `passwdlen` | `ulonglong` | — |
-| `opslimit` | `ulonglong` | — |
-| `memlimit` | `size_t` | — |
+| `passwd` | `const_char_ptr_const` | Password data used by the password-hashing operation. † |
+| `passwdlen` | `ulonglong` | Length or extent of the data referenced by `passwd`. † |
+| `opslimit` | `ulonglong` | Computational-work limit for the password-hashing operation. † |
+| `memlimit` | `size_t` | Memory-use limit for the password-hashing operation. † |
 | `alg` | `int` | — |
 
 **LMX result type:** `int`.
@@ -14519,7 +15313,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_pwhash.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash.h#L122)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_5450c06c674d3172"></a>
@@ -14529,9 +15323,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const_char_ptr` | — |
-| `opslimit` | `ulonglong` | — |
-| `memlimit` | `size_t` | — |
+| `str` | `const_char_ptr` | Character data processed by this text operation. † |
+| `opslimit` | `ulonglong` | Computational-work limit for the password-hashing operation. † |
+| `memlimit` | `size_t` | Memory-use limit for the password-hashing operation. † |
 
 **LMX result type:** `int`.
 
@@ -14551,7 +15345,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_pwhash.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash.h#L134)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_6ecd6e766b26d4b4"></a>
@@ -14561,9 +15355,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const_char_ptr` | — |
-| `passwd` | `const_char_ptr_const` | — |
-| `passwdlen` | `ulonglong` | — |
+| `str` | `const_char_ptr` | Encoded password-hash verifier, including its algorithm parameters. † |
+| `passwd` | `const_char_ptr_const` | Password data used by the password-hashing operation. † |
+| `passwdlen` | `ulonglong` | Length or extent of the data referenced by `passwd`. † |
 
 **LMX result type:** `int`.
 
@@ -14583,7 +15377,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_pwhash.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash.h#L128)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_efefb980a5ccbc1a"></a>
@@ -14613,6 +15407,8 @@ Source: [crypto_pwhash.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_dafc0c6063816ab1"></a>
 ## `crypto_pwhash_strprefix`
@@ -14640,6 +15436,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_pwhash.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_pwhash.h#L55)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_5c4ccb01e98572c3"></a>
@@ -14678,6 +15476,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_scalarmult.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult.h#L29) · [crypto_scalarmult.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult.h#L38)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_4dbe1b778c7fc29e"></a>
 ## `crypto_scalarmult_base`
@@ -14709,6 +15509,8 @@ Source: [crypto_scalarmult.h:26](https://github.com/michael0xf/LMX/blob/43981fc2
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_9e9209d0ac8436cc"></a>
 ## `crypto_scalarmult_bytes`
@@ -14736,6 +15538,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_scalarmult.h:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult.h#L15)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_81ff33abd79bf195"></a>
@@ -14774,6 +15578,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_scalarmult_curve25519.h:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult_curve25519.h#L20) · [crypto_scalarmult_curve25519.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult_curve25519.h#L29)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_906ae1f67710f387"></a>
 ## `crypto_scalarmult_curve25519_base`
@@ -14805,6 +15611,8 @@ Source: [crypto_scalarmult_curve25519.h:34](https://github.com/michael0xf/LMX/bl
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_03d04b6964d23d99"></a>
 ## `crypto_scalarmult_curve25519_bytes`
@@ -14833,6 +15641,8 @@ Source: [crypto_scalarmult_curve25519.h:14](https://github.com/michael0xf/LMX/bl
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_d4107c57c416e135"></a>
 ## `crypto_scalarmult_curve25519_scalarbytes`
@@ -14860,6 +15670,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_scalarmult_curve25519.h:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult_curve25519.h#L18)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_a8be56e6988ce8d9"></a>
@@ -14898,6 +15710,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_scalarmult_ed25519.h:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult_ed25519.h#L21) · [crypto_scalarmult_ed25519.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult_ed25519.h#L30)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_b524a891e1e09077"></a>
 ## `crypto_scalarmult_ed25519_base`
@@ -14928,6 +15742,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [crypto_scalarmult_ed25519.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult_ed25519.h#L40)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_f8893937c329d29f"></a>
@@ -14960,6 +15776,8 @@ Source: [crypto_scalarmult_ed25519.h:44](https://github.com/michael0xf/LMX/blob/
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_775d9a54866f5668"></a>
 ## `crypto_scalarmult_ed25519_bytes`
@@ -14987,6 +15805,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_scalarmult_ed25519.h:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult_ed25519.h#L15)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_173817948c980ff9"></a>
@@ -15020,6 +15840,8 @@ Source: [crypto_scalarmult_ed25519.h:35](https://github.com/michael0xf/LMX/blob/
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_1bb96ad1865c21c7"></a>
 ## `crypto_scalarmult_ed25519_scalarbytes`
@@ -15048,6 +15870,8 @@ Source: [crypto_scalarmult_ed25519.h:19](https://github.com/michael0xf/LMX/blob/
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_260a04dcca335ace"></a>
 ## `crypto_scalarmult_primitive`
@@ -15075,6 +15899,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_scalarmult.h:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult.h#L23)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_eb11abe146ab3a3b"></a>
@@ -15113,6 +15939,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_scalarmult_ristretto255.h:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult_ristretto255.h#L21) · [crypto_scalarmult_ristretto255.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult_ristretto255.h#L30)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_6b794fc5e2f7d5ea"></a>
 ## `crypto_scalarmult_ristretto255_base`
@@ -15144,6 +15972,8 @@ Source: [crypto_scalarmult_ristretto255.h:35](https://github.com/michael0xf/LMX/
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_33e7500d6061f8f0"></a>
 ## `crypto_scalarmult_ristretto255_bytes`
@@ -15171,6 +16001,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_scalarmult_ristretto255.h:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult_ristretto255.h#L15)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_d7da76e9c4f5ec47"></a>
@@ -15200,6 +16032,8 @@ Source: [crypto_scalarmult_ristretto255.h:19](https://github.com/michael0xf/LMX/
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_1ca5b40ff9e44101"></a>
 ## `crypto_scalarmult_scalarbytes`
@@ -15227,6 +16061,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_scalarmult.h:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult.h#L19)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_7f10e1bec0a0c406"></a>
@@ -15260,6 +16096,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_secretbox.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox.h#L79) · [crypto_secretbox.c:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_secretbox/crypto_secretbox.c#L48)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_f1c42a2e6bfe928e"></a>
 ## `crypto_secretbox_boxzerobytes`
@@ -15287,6 +16125,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_secretbox.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox.h#L76)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_f76ba4d2ebabf72a"></a>
@@ -15321,6 +16161,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_secretbox.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox.h#L48) · [crypto_secretbox_easy.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_secretbox/crypto_secretbox_easy.c#L17)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_ec4583545c41e0fe"></a>
 ## `crypto_secretbox_easy`
@@ -15353,6 +16195,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_secretbox.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox.h#L37) · [crypto_secretbox_easy.c:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_secretbox/crypto_secretbox_easy.c#L71)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_4e3c943d64ee5de6"></a>
 ## `crypto_secretbox_keybytes`
@@ -15381,6 +16225,8 @@ Source: [crypto_secretbox.h:18](https://github.com/michael0xf/LMX/blob/43981fc23
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_0e5f28845d38ea58"></a>
 ## `crypto_secretbox_keygen`
@@ -15406,6 +16252,8 @@ crypto\libsodium\crypto_secretbox_keygen(input_k)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_secretbox.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox.h#L65) · [crypto_secretbox.c:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_secretbox/crypto_secretbox.c#L63)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_892145b3988c65f1"></a>
@@ -15435,6 +16283,8 @@ Source: [crypto_secretbox.h:26](https://github.com/michael0xf/LMX/blob/43981fc23
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_adf7766535931a6c"></a>
 ## `crypto_secretbox_messagebytes_max`
@@ -15463,6 +16313,8 @@ Source: [crypto_secretbox.h:34](https://github.com/michael0xf/LMX/blob/43981fc23
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_a932b334201e64dd"></a>
 ## `crypto_secretbox_noncebytes`
@@ -15490,6 +16342,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_secretbox.h:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox.h#L22)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_1889b68b0fbca317"></a>
@@ -15522,6 +16376,8 @@ crypto\libsodium\crypto_secretbox_open(input_m input_c input_clen input_n input_
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_secretbox.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox.h#L84) · [crypto_secretbox.c:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_secretbox/crypto_secretbox.c#L56)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_9f91ce49971552f1"></a>
@@ -15556,6 +16412,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_secretbox.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox.h#L56) · [crypto_secretbox_easy.c:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_secretbox/crypto_secretbox_easy.c#L83)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_ac9f204d57e340d5"></a>
 ## `crypto_secretbox_open_easy`
@@ -15588,6 +16446,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_secretbox.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox.h#L42) · [crypto_secretbox_easy.c:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_secretbox/crypto_secretbox_easy.c#L138)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_443ecbd2bfb9e203"></a>
 ## `crypto_secretbox_primitive`
@@ -15615,6 +16475,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_secretbox.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox.h#L30)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_90adee2b03990c5b"></a>
@@ -15649,6 +16511,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_secretbox_xchacha20poly1305.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox_xchacha20poly1305.h#L49) · [secretbox_xchacha20poly1305.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_secretbox/xchacha20poly1305/secretbox_xchacha20poly1305.c#L19)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_acbaf4d945e6004a"></a>
 ## `crypto_secretbox_xchacha20poly1305_easy`
@@ -15681,6 +16545,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_secretbox_xchacha20poly1305.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox_xchacha20poly1305.h#L33) · [secretbox_xchacha20poly1305.c:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_secretbox/xchacha20poly1305/secretbox_xchacha20poly1305.c#L75)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_ec2818a1186acc56"></a>
 ## `crypto_secretbox_xchacha20poly1305_keybytes`
@@ -15708,6 +16574,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_secretbox_xchacha20poly1305.h:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox_xchacha20poly1305.h#L17)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_6f81f4e6582f5ed2"></a>
@@ -15737,6 +16605,8 @@ Source: [crypto_secretbox_xchacha20poly1305.h:25](https://github.com/michael0xf/
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_05d0d678723038d0"></a>
 ## `crypto_secretbox_xchacha20poly1305_messagebytes_max`
@@ -15765,6 +16635,8 @@ Source: [crypto_secretbox_xchacha20poly1305.h:30](https://github.com/michael0xf/
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_2da6d858905c496d"></a>
 ## `crypto_secretbox_xchacha20poly1305_noncebytes`
@@ -15792,6 +16664,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_secretbox_xchacha20poly1305.h:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox_xchacha20poly1305.h#L21)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_c378a6708ba4044e"></a>
@@ -15826,6 +16700,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_secretbox_xchacha20poly1305.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox_xchacha20poly1305.h#L58) · [secretbox_xchacha20poly1305.c:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_secretbox/xchacha20poly1305/secretbox_xchacha20poly1305.c#L89)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_6b91931ceab6b49a"></a>
 ## `crypto_secretbox_xchacha20poly1305_open_easy`
@@ -15857,6 +16733,8 @@ crypto\libsodium\crypto_secretbox_xchacha20poly1305_open_easy(input_m input_c in
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_secretbox_xchacha20poly1305.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox_xchacha20poly1305.h#L41) · [secretbox_xchacha20poly1305.c:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_secretbox/xchacha20poly1305/secretbox_xchacha20poly1305.c#L144)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_04f9902e451073bc"></a>
@@ -15890,6 +16768,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_secretbox_xsalsa20poly1305.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox_xsalsa20poly1305.h#L34) · [secretbox_xsalsa20poly1305.c:8](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_secretbox/xsalsa20poly1305/secretbox_xsalsa20poly1305.c#L8)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Poly1305](https://en.wikipedia.org/wiki/Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_2a00a65d01672793"></a>
 ## `crypto_secretbox_xsalsa20poly1305_boxzerobytes`
@@ -15917,6 +16797,8 @@ crypto\libsodium\crypto_secretbox_xsalsa20poly1305_boxzerobytes()
 This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 Source: [crypto_secretbox_xsalsa20poly1305.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox_xsalsa20poly1305.h#L53) · [crypto_secretbox_xsalsa20poly1305.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox_xsalsa20poly1305.h#L57)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Poly1305](https://en.wikipedia.org/wiki/Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_30b06352fbb6d978"></a>
@@ -15946,6 +16828,8 @@ Source: [crypto_secretbox_xsalsa20poly1305.h:17](https://github.com/michael0xf/L
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Poly1305](https://en.wikipedia.org/wiki/Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_7d1155d5b06310e4"></a>
 ## `crypto_secretbox_xsalsa20poly1305_keygen`
@@ -15971,6 +16855,8 @@ crypto\libsodium\crypto_secretbox_xsalsa20poly1305_keygen(input_k)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_secretbox_xsalsa20poly1305.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox_xsalsa20poly1305.h#L50) · [secretbox_xsalsa20poly1305.c:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_secretbox/xsalsa20poly1305/secretbox_xsalsa20poly1305.c#L87)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Poly1305](https://en.wikipedia.org/wiki/Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_6290ff64d5d84300"></a>
@@ -16000,6 +16886,8 @@ Source: [crypto_secretbox_xsalsa20poly1305.h:25](https://github.com/michael0xf/L
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Poly1305](https://en.wikipedia.org/wiki/Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_de64e3701bbda3a1"></a>
 ## `crypto_secretbox_xsalsa20poly1305_messagebytes_max`
@@ -16028,6 +16916,8 @@ Source: [crypto_secretbox_xsalsa20poly1305.h:31](https://github.com/michael0xf/L
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Poly1305](https://en.wikipedia.org/wiki/Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_3ffb4bf0d877aebc"></a>
 ## `crypto_secretbox_xsalsa20poly1305_noncebytes`
@@ -16055,6 +16945,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_secretbox_xsalsa20poly1305.h:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox_xsalsa20poly1305.h#L21)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Poly1305](https://en.wikipedia.org/wiki/Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_df53f2eedb95e476"></a>
@@ -16088,6 +16980,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_secretbox_xsalsa20poly1305.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox_xsalsa20poly1305.h#L42) · [secretbox_xsalsa20poly1305.c:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_secretbox/xsalsa20poly1305/secretbox_xsalsa20poly1305.c#L27)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Poly1305](https://en.wikipedia.org/wiki/Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_21db877a58a73f53"></a>
 ## `crypto_secretbox_xsalsa20poly1305_zerobytes`
@@ -16115,6 +17009,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_secretbox_xsalsa20poly1305.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox_xsalsa20poly1305.h#L63)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Poly1305](https://en.wikipedia.org/wiki/Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_dee361a7066b698f"></a>
@@ -16144,6 +17040,8 @@ This operation takes no arguments. Its native build profile and documented prere
 
 Source: [crypto_secretbox.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox.h#L68) · [crypto_secretbox.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox.h#L72)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_129ebac4408885bd"></a>
 ## `crypto_secretstream_xchacha20poly1305_abytes`
@@ -16171,6 +17069,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_secretstream_xchacha20poly1305.h:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretstream_xchacha20poly1305.h#L20)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_2626b7d5dec43b92"></a>
@@ -16200,6 +17100,8 @@ Source: [crypto_secretstream_xchacha20poly1305.h:25](https://github.com/michael0
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_53d0f60891f050ae"></a>
 ## `crypto_secretstream_xchacha20poly1305_init_pull`
@@ -16208,9 +17110,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@crypto_secretstream_xchacha20poly1305_state` | — |
+| `state` | `@crypto_secretstream_xchacha20poly1305_state` | Incremental state of the named cryptographic algorithm. † |
 | `header` | `const_unsigned_char_array_crypto_secretstream_xchacha20poly1305_HEADERBYTES` | — |
-| `k` | `const_unsigned_char_array_crypto_secretstream_xchacha20poly1305_KEYBYTES` | — |
+| `k` | `const_unsigned_char_array_crypto_secretstream_xchacha20poly1305_KEYBYTES` | Cryptographic key used by the selected algorithm. † |
 
 **LMX result type:** `int`.
 
@@ -16230,7 +17132,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_secretstream_xchacha20poly1305.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretstream_xchacha20poly1305.h#L86)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_b64db7543d27a40d"></a>
@@ -16240,9 +17142,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@crypto_secretstream_xchacha20poly1305_state` | — |
+| `state` | `@crypto_secretstream_xchacha20poly1305_state` | Incremental state of the named cryptographic algorithm. † |
 | `header` | `unsigned_char_array_crypto_secretstream_xchacha20poly1305_HEADERBYTES` | — |
-| `k` | `const_unsigned_char_array_crypto_secretstream_xchacha20poly1305_KEYBYTES` | — |
+| `k` | `const_unsigned_char_array_crypto_secretstream_xchacha20poly1305_KEYBYTES` | Cryptographic key used by the selected algorithm. † |
 
 **LMX result type:** `int`.
 
@@ -16262,7 +17164,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_secretstream_xchacha20poly1305.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretstream_xchacha20poly1305.h#L71)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_94231f0d2a95bb91"></a>
@@ -16292,6 +17194,8 @@ Source: [crypto_secretstream_xchacha20poly1305.h:30](https://github.com/michael0
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_e7e41a104bdb9b2b"></a>
 ## `crypto_secretstream_xchacha20poly1305_keygen`
@@ -16300,7 +17204,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `k` | `unsigned_char_array_crypto_secretstream_xchacha20poly1305_KEYBYTES` | — |
+| `k` | `unsigned_char_array_crypto_secretstream_xchacha20poly1305_KEYBYTES` | Cryptographic key used by the selected algorithm. † |
 
 ```c
 SODIUM_EXPORT void crypto_secretstream_xchacha20poly1305_keygen ( unsigned char k [ crypto_secretstream_xchacha20poly1305_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -16318,7 +17222,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_secretstream_xchacha20poly1305.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretstream_xchacha20poly1305.h#L66)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_2a015ac5d27bc007"></a>
@@ -16348,6 +17252,8 @@ Source: [crypto_secretstream_xchacha20poly1305.h:36](https://github.com/michael0
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_152e09fea7aeacef"></a>
 ## `crypto_secretstream_xchacha20poly1305_pull`
@@ -16356,14 +17262,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@crypto_secretstream_xchacha20poly1305_state` | — |
-| `m` | `@uchar` | — |
-| `mlen_p` | `@ulonglong` | — |
+| `state` | `@crypto_secretstream_xchacha20poly1305_state` | Incremental state of the named cryptographic algorithm. † |
+| `m` | `@uchar` | Message data processed by the cryptographic operation. † |
+| `mlen_p` | `@ulonglong` | Location for the resulting message length. † |
 | `tag_p` | `@uchar` | — |
-| `c` | `const_uchar_ptr` | — |
-| `clen` | `ulonglong` | — |
-| `ad` | `const_uchar_ptr` | — |
-| `adlen` | `ulonglong` | — |
+| `c` | `const_uchar_ptr` | Ciphertext data processed by the cryptographic operation. † |
+| `clen` | `ulonglong` | Length or extent of the data referenced by `c`. † |
+| `ad` | `const_uchar_ptr` | Additional data authenticated together with the message. † |
+| `adlen` | `ulonglong` | Length or extent of the data referenced by `ad`. † |
 
 **LMX result type:** `int`.
 
@@ -16383,7 +17289,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_secretstream_xchacha20poly1305.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretstream_xchacha20poly1305.h#L93)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_b24ee97ff44b32cc"></a>
@@ -16393,13 +17299,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@crypto_secretstream_xchacha20poly1305_state` | — |
-| `c` | `@uchar` | — |
-| `clen_p` | `@ulonglong` | — |
-| `m` | `const_uchar_ptr` | — |
-| `mlen` | `ulonglong` | — |
-| `ad` | `const_uchar_ptr` | — |
-| `adlen` | `ulonglong` | — |
+| `state` | `@crypto_secretstream_xchacha20poly1305_state` | Incremental state of the named cryptographic algorithm. † |
+| `c` | `@uchar` | Ciphertext data processed by the cryptographic operation. † |
+| `clen_p` | `@ulonglong` | Location for the resulting ciphertext length. † |
+| `m` | `const_uchar_ptr` | Message data processed by the cryptographic operation. † |
+| `mlen` | `ulonglong` | Length or extent of the data referenced by `m`. † |
+| `ad` | `const_uchar_ptr` | Additional data authenticated together with the message. † |
+| `adlen` | `ulonglong` | Length or extent of the data referenced by `ad`. † |
 | `tag` | `uchar` | — |
 
 **LMX result type:** `int`.
@@ -16420,7 +17326,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_secretstream_xchacha20poly1305.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretstream_xchacha20poly1305.h#L78)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_ca372a9e9888eb6f"></a>
@@ -16430,7 +17336,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@crypto_secretstream_xchacha20poly1305_state` | — |
+| `state` | `@crypto_secretstream_xchacha20poly1305_state` | Incremental state of the named cryptographic algorithm. † |
 
 ```c
 SODIUM_EXPORT void crypto_secretstream_xchacha20poly1305_rekey ( crypto_secretstream_xchacha20poly1305_state * state )
@@ -16448,7 +17354,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_secretstream_xchacha20poly1305.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretstream_xchacha20poly1305.h#L101)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_9803c6142137e14e"></a>
@@ -16478,6 +17384,8 @@ Source: [crypto_secretstream_xchacha20poly1305.h:63](https://github.com/michael0
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_9df39aa25ba84d7d"></a>
 ## `crypto_secretstream_xchacha20poly1305_tag_final`
@@ -16505,6 +17413,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_secretstream_xchacha20poly1305.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretstream_xchacha20poly1305.h#L54)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_922c8d4c5faac1d5"></a>
@@ -16534,6 +17444,8 @@ Source: [crypto_secretstream_xchacha20poly1305.h:40](https://github.com/michael0
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_f8c73247af09ee71"></a>
 ## `crypto_secretstream_xchacha20poly1305_tag_push`
@@ -16561,6 +17473,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_secretstream_xchacha20poly1305.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretstream_xchacha20poly1305.h#L44)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_ac611aa1cc7f12b6"></a>
@@ -16590,6 +17504,8 @@ Source: [crypto_secretstream_xchacha20poly1305.h:48](https://github.com/michael0
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_1382e5ff597851f8"></a>
 ## `crypto_shorthash`
@@ -16598,10 +17514,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `@uchar` | — |
-| `in` | `const_uchar_ptr` | — |
-| `inlen` | `ulonglong` | — |
-| `k` | `const_uchar_ptr` | — |
+| `out` | `@uchar` | Storage for the result produced by the operation. † |
+| `in` | `const_uchar_ptr` | Input bytes processed by the cryptographic or encoding operation. † |
+| `inlen` | `ulonglong` | Length or extent of the data referenced by `in`. † |
+| `k` | `const_uchar_ptr` | Cryptographic key used by the selected algorithm. † |
 
 **LMX result type:** `int`.
 
@@ -16621,7 +17537,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_shorthash.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_shorthash.h#L29)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_adbf3548fef99c63"></a>
@@ -16651,6 +17567,8 @@ Source: [crypto_shorthash.h:18](https://github.com/michael0xf/LMX/blob/43981fc23
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_401e4b237c1345b7"></a>
 ## `crypto_shorthash_keybytes`
@@ -16679,6 +17597,8 @@ Source: [crypto_shorthash.h:22](https://github.com/michael0xf/LMX/blob/43981fc23
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_94ae35f17f5baa62"></a>
 ## `crypto_shorthash_keygen`
@@ -16687,7 +17607,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `k` | `unsigned_char_array_crypto_shorthash_KEYBYTES` | — |
+| `k` | `unsigned_char_array_crypto_shorthash_KEYBYTES` | Cryptographic key used by the selected algorithm. † |
 
 ```c
 SODIUM_EXPORT void crypto_shorthash_keygen ( unsigned char k [ crypto_shorthash_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
@@ -16705,7 +17625,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_shorthash.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_shorthash.h#L34)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_183f7e2526bf8917"></a>
@@ -16735,6 +17655,8 @@ Source: [crypto_shorthash.h:26](https://github.com/michael0xf/LMX/blob/43981fc23
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_4bb7ee347a69aeee"></a>
 ## `crypto_shorthash_siphash24`
@@ -16743,10 +17665,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `@uchar` | — |
-| `in` | `const_uchar_ptr` | — |
-| `inlen` | `ulonglong` | — |
-| `k` | `const_uchar_ptr` | — |
+| `out` | `@uchar` | Storage for the result produced by the operation. † |
+| `in` | `const_uchar_ptr` | Input bytes processed by the cryptographic or encoding operation. † |
+| `inlen` | `ulonglong` | Length or extent of the data referenced by `in`. † |
+| `k` | `const_uchar_ptr` | Cryptographic key used by the selected algorithm. † |
 
 **LMX result type:** `int`.
 
@@ -16766,7 +17688,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_shorthash_siphash24.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_shorthash_siphash24.h#L25)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_22acf1124dc20a15"></a>
@@ -16796,6 +17718,8 @@ This operation takes no arguments. Its native build profile and documented prere
 
 Source: [crypto_shorthash_siphash24.h:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_shorthash_siphash24.h#L14) · [crypto_shorthash_siphash24.h:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_shorthash_siphash24.h#L18)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_ed5a34d677bc745e"></a>
 ## `crypto_shorthash_siphash24_keybytes`
@@ -16824,6 +17748,8 @@ Source: [crypto_shorthash_siphash24.h:22](https://github.com/michael0xf/LMX/blob
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_b01501328ec63eb3"></a>
 ## `crypto_shorthash_siphashx24`
@@ -16832,10 +17758,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `@uchar` | — |
-| `in` | `const_uchar_ptr` | — |
-| `inlen` | `ulonglong` | — |
-| `k` | `const_uchar_ptr` | — |
+| `out` | `@uchar` | Storage for the result produced by the operation. † |
+| `in` | `const_uchar_ptr` | Input bytes processed by the cryptographic or encoding operation. † |
+| `inlen` | `ulonglong` | Length or extent of the data referenced by `in`. † |
+| `k` | `const_uchar_ptr` | Cryptographic key used by the selected algorithm. † |
 
 **LMX result type:** `int`.
 
@@ -16855,7 +17781,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_shorthash_siphash24.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_shorthash_siphash24.h#L41)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_61db3ef0fcc848b9"></a>
@@ -16885,6 +17811,8 @@ This operation takes no arguments. Its native build profile and documented prere
 
 Source: [crypto_shorthash_siphash24.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_shorthash_siphash24.h#L30) · [crypto_shorthash_siphash24.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_shorthash_siphash24.h#L34)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_ab59f782e415a476"></a>
 ## `crypto_shorthash_siphashx24_keybytes`
@@ -16913,6 +17841,8 @@ Source: [crypto_shorthash_siphash24.h:38](https://github.com/michael0xf/LMX/blob
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_cf6466e23bdff68b"></a>
 ## `crypto_sign`
@@ -16923,9 +17853,9 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `sm` | `@uchar` | — |
 | `smlen_p` | `@ulonglong` | — |
-| `m` | `const_uchar_ptr` | — |
-| `mlen` | `ulonglong` | — |
-| `sk` | `const_uchar_ptr` | — |
+| `m` | `const_uchar_ptr` | Message data processed by the cryptographic operation. † |
+| `mlen` | `ulonglong` | Length or extent of the data referenced by `m`. † |
+| `sk` | `const_uchar_ptr` | Secret/private key used by the cryptographic operation. † |
 
 **LMX result type:** `int`.
 
@@ -16945,7 +17875,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_sign.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign.h#L62)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_8a501c1cdc87c9eb"></a>
@@ -16975,6 +17905,8 @@ Source: [crypto_sign.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_62635e0dd688d303"></a>
 ## `crypto_sign_detached`
@@ -16983,11 +17915,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sig` | `@uchar` | — |
-| `siglen_p` | `@ulonglong` | — |
-| `m` | `const_uchar_ptr` | — |
-| `mlen` | `ulonglong` | — |
-| `sk` | `const_uchar_ptr` | — |
+| `sig` | `@uchar` | Digital signature associated with the message. † |
+| `siglen_p` | `@ulonglong` | Location for the length of the produced signature. † |
+| `m` | `const_uchar_ptr` | Message data processed by the cryptographic operation. † |
+| `mlen` | `ulonglong` | Length or extent of the data referenced by `m`. † |
+| `sk` | `const_uchar_ptr` | Secret/private key used by the cryptographic operation. † |
 
 **LMX result type:** `int`.
 
@@ -17007,7 +17939,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_sign.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign.h#L73)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_afb45f8c4158ed9d"></a>
@@ -17017,11 +17949,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sm` | `@uchar` | — |
+| `sm` | `@uchar` | Signed-message representation processed by verification/opening. † |
 | `smlen_p` | `@ulonglong` | — |
-| `m` | `const_uchar_ptr` | — |
-| `mlen` | `ulonglong` | — |
-| `sk` | `const_uchar_ptr` | — |
+| `m` | `const_uchar_ptr` | Message data processed by the cryptographic operation. † |
+| `mlen` | `ulonglong` | Length or extent of the data referenced by `m`. † |
+| `sk` | `const_uchar_ptr` | Secret/private key used by the cryptographic operation. † |
 
 **LMX result type:** `int`.
 
@@ -17041,7 +17973,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_sign_ed25519.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign_ed25519.h#L43)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_794507d2d698b7fa"></a>
@@ -17071,6 +18003,8 @@ Source: [crypto_sign_ed25519.h:24](https://github.com/michael0xf/LMX/blob/43981f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_c4242ee3164ed2ec"></a>
 ## `crypto_sign_ed25519_detached`
@@ -17079,11 +18013,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sig` | `@uchar` | — |
-| `siglen_p` | `@ulonglong` | — |
-| `m` | `const_uchar_ptr` | — |
-| `mlen` | `ulonglong` | — |
-| `sk` | `const_uchar_ptr` | — |
+| `sig` | `@uchar` | Digital signature associated with the message. † |
+| `siglen_p` | `@ulonglong` | Location for the length of the produced signature. † |
+| `m` | `const_uchar_ptr` | Message data processed by the cryptographic operation. † |
+| `mlen` | `ulonglong` | Length or extent of the data referenced by `m`. † |
+| `sk` | `const_uchar_ptr` | Secret/private key used by the cryptographic operation. † |
 
 **LMX result type:** `int`.
 
@@ -17103,7 +18037,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_sign_ed25519.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign_ed25519.h#L55)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_453ab15a2dc30db0"></a>
@@ -17113,8 +18047,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pk` | `@uchar` | — |
-| `sk` | `@uchar` | — |
+| `pk` | `@uchar` | Public key used by the cryptographic operation. † |
+| `sk` | `@uchar` | Secret/private key used by the cryptographic operation. † |
 
 **LMX result type:** `int`.
 
@@ -17134,7 +18068,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_sign_ed25519.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign_ed25519.h#L70)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_b60dd59bd05c47fc"></a>
@@ -17164,6 +18098,8 @@ Source: [crypto_sign_ed25519.h:40](https://github.com/michael0xf/LMX/blob/43981f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_98819c66a57a5d7d"></a>
 ## `crypto_sign_ed25519_open`
@@ -17172,11 +18108,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@uchar` | — |
-| `mlen_p` | `@ulonglong` | — |
-| `sm` | `const_uchar_ptr` | — |
-| `smlen` | `ulonglong` | — |
-| `pk` | `const_uchar_ptr` | — |
+| `m` | `@uchar` | Message data processed by the cryptographic operation. † |
+| `mlen_p` | `@ulonglong` | Location for the resulting message length. † |
+| `sm` | `const_uchar_ptr` | Signed-message representation processed by verification/opening. † |
+| `smlen` | `ulonglong` | Length or extent of the data referenced by `sm`. † |
+| `pk` | `const_uchar_ptr` | Public key used by the cryptographic operation. † |
 
 **LMX result type:** `int`.
 
@@ -17196,7 +18132,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_sign_ed25519.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign_ed25519.h#L49)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_67897461798d4aa7"></a>
@@ -17229,6 +18165,8 @@ Source: [crypto_sign_ed25519.h:79](https://github.com/michael0xf/LMX/blob/43981f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_f65d935006711180"></a>
 ## `crypto_sign_ed25519_publickeybytes`
@@ -17256,6 +18194,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_sign_ed25519.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign_ed25519.h#L32)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_ff03864e6c86360f"></a>
@@ -17285,6 +18225,8 @@ Source: [crypto_sign_ed25519.h:36](https://github.com/michael0xf/LMX/blob/43981f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_8a66c83e5362cc0e"></a>
 ## `crypto_sign_ed25519_seed_keypair`
@@ -17293,9 +18235,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pk` | `@uchar` | — |
-| `sk` | `@uchar` | — |
-| `seed` | `const_uchar_ptr` | — |
+| `pk` | `@uchar` | Public key used by the cryptographic operation. † |
+| `sk` | `@uchar` | Secret/private key used by the cryptographic operation. † |
+| `seed` | `const_uchar_ptr` | Seed material used to generate deterministic cryptographic state or keys. † |
 
 **LMX result type:** `int`.
 
@@ -17315,7 +18257,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_sign_ed25519.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign_ed25519.h#L74)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_d2a5d48b54ba8861"></a>
@@ -17344,6 +18286,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_sign_ed25519.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign_ed25519.h#L28)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_56d8d936ef8e13f7"></a>
@@ -17376,6 +18320,8 @@ Source: [crypto_sign_ed25519.h:84](https://github.com/michael0xf/LMX/blob/43981f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_d0425c29ebd86f96"></a>
 ## `crypto_sign_ed25519_sk_to_pk`
@@ -17384,8 +18330,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pk` | `@uchar` | — |
-| `sk` | `const_uchar_ptr` | — |
+| `pk` | `@uchar` | Public key used by the cryptographic operation. † |
+| `sk` | `const_uchar_ptr` | Secret/private key used by the cryptographic operation. † |
 
 **LMX result type:** `int`.
 
@@ -17405,7 +18351,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_sign_ed25519.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign_ed25519.h#L94)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_18ded24660b15fb5"></a>
@@ -17415,8 +18361,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `seed` | `@uchar` | — |
-| `sk` | `const_uchar_ptr` | — |
+| `seed` | `@uchar` | Seed material used to generate deterministic cryptographic state or keys. † |
+| `sk` | `const_uchar_ptr` | Secret/private key used by the cryptographic operation. † |
 
 **LMX result type:** `int`.
 
@@ -17436,7 +18382,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_sign_ed25519.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign_ed25519.h#L89)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_f0787149371a62cf"></a>
@@ -17446,10 +18392,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sig` | `const_uchar_ptr` | — |
-| `m` | `const_uchar_ptr` | — |
-| `mlen` | `ulonglong` | — |
-| `pk` | `const_uchar_ptr` | — |
+| `sig` | `const_uchar_ptr` | Digital signature associated with the message. † |
+| `m` | `const_uchar_ptr` | Message data processed by the cryptographic operation. † |
+| `mlen` | `ulonglong` | Length or extent of the data referenced by `m`. † |
+| `pk` | `const_uchar_ptr` | Public key used by the cryptographic operation. † |
 
 **LMX result type:** `int`.
 
@@ -17469,7 +18415,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_sign_ed25519.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign_ed25519.h#L63)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_e28b01c0acb6ee09"></a>
@@ -17479,10 +18425,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@crypto_sign_ed25519ph_state` | — |
-| `sig` | `@uchar` | — |
-| `siglen_p` | `@ulonglong` | — |
-| `sk` | `const_uchar_ptr` | — |
+| `state` | `@crypto_sign_ed25519ph_state` | Incremental state of the named cryptographic algorithm. † |
+| `sig` | `@uchar` | Digital signature associated with the message. † |
+| `siglen_p` | `@ulonglong` | Location for the length of the produced signature. † |
+| `sk` | `const_uchar_ptr` | Secret/private key used by the cryptographic operation. † |
 
 **LMX result type:** `int`.
 
@@ -17502,7 +18448,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_sign_ed25519.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign_ed25519.h#L108)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_30034df8d6261474"></a>
@@ -17512,9 +18458,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@crypto_sign_ed25519ph_state` | — |
-| `sig` | `const_uchar_ptr` | — |
-| `pk` | `const_uchar_ptr` | — |
+| `state` | `@crypto_sign_ed25519ph_state` | Incremental state of the named cryptographic algorithm. † |
+| `sig` | `const_uchar_ptr` | Digital signature associated with the message. † |
+| `pk` | `const_uchar_ptr` | Public key used by the cryptographic operation. † |
 
 **LMX result type:** `int`.
 
@@ -17534,7 +18480,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_sign_ed25519.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign_ed25519.h#L115)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_5a7161a5250e1262"></a>
@@ -17544,7 +18490,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@crypto_sign_ed25519ph_state` | — |
+| `state` | `@crypto_sign_ed25519ph_state` | Incremental state of the named cryptographic algorithm. † |
 
 **LMX result type:** `int`.
 
@@ -17564,7 +18510,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_sign_ed25519.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign_ed25519.h#L98)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_55c5e740b23b148d"></a>
@@ -17594,6 +18540,8 @@ Source: [crypto_sign_ed25519.h:20](https://github.com/michael0xf/LMX/blob/43981f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_dbde8dc087dfe443"></a>
 ## `crypto_sign_ed25519ph_update`
@@ -17602,9 +18550,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@crypto_sign_ed25519ph_state` | — |
-| `m` | `const_uchar_ptr` | — |
-| `mlen` | `ulonglong` | — |
+| `state` | `@crypto_sign_ed25519ph_state` | Incremental state of the named cryptographic algorithm. † |
+| `m` | `const_uchar_ptr` | Message data processed by the cryptographic operation. † |
+| `mlen` | `ulonglong` | Length or extent of the data referenced by `m`. † |
 
 **LMX result type:** `int`.
 
@@ -17624,7 +18572,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_sign_ed25519.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign_ed25519.h#L102)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_bd9152bd04129abf"></a>
@@ -17634,11 +18582,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sm` | `@uchar` | — |
+| `sm` | `@uchar` | Signed-message representation processed by verification/opening. † |
 | `smlen_p` | `@ulonglong` | — |
-| `m` | `const_uchar_ptr` | — |
-| `mlen` | `ulonglong` | — |
-| `sk` | `const_uchar_ptr` | — |
+| `m` | `const_uchar_ptr` | Message data processed by the cryptographic operation. † |
+| `mlen` | `ulonglong` | Length or extent of the data referenced by `m`. † |
+| `sk` | `const_uchar_ptr` | Secret/private key used by the cryptographic operation. † |
 
 **LMX result type:** `int`.
 
@@ -17658,7 +18606,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_sign_edwards25519sha512batch.h:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign_edwards25519sha512batch.h#L31)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_809d4cb687597562"></a>
@@ -17668,8 +18616,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pk` | `@uchar` | — |
-| `sk` | `@uchar` | — |
+| `pk` | `@uchar` | Public key used by the cryptographic operation. † |
+| `sk` | `@uchar` | Secret/private key used by the cryptographic operation. † |
 
 **LMX result type:** `int`.
 
@@ -17691,6 +18639,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [obsolete.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_sign/ed25519/ref10/obsolete.c#L13) · [crypto_sign_edwards25519sha512batch.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign_edwards25519sha512batch.h#L47)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_067601e59ab7bcf8"></a>
 ## `crypto_sign_edwards25519sha512batch_open`
@@ -17699,11 +18649,11 @@ Source: [obsolete.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@uchar` | — |
-| `mlen_p` | `@ulonglong` | — |
-| `sm` | `const_uchar_ptr` | — |
-| `smlen` | `ulonglong` | — |
-| `pk` | `const_uchar_ptr` | — |
+| `m` | `@uchar` | Message data processed by the cryptographic operation. † |
+| `mlen_p` | `@ulonglong` | Location for the resulting message length. † |
+| `sm` | `const_uchar_ptr` | Signed-message representation processed by verification/opening. † |
+| `smlen` | `ulonglong` | Length or extent of the data referenced by `sm`. † |
+| `pk` | `const_uchar_ptr` | Public key used by the cryptographic operation. † |
 
 **LMX result type:** `int`.
 
@@ -17723,7 +18673,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_sign_edwards25519sha512batch.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign_edwards25519sha512batch.h#L39)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: SHA-2](https://en.wikipedia.org/wiki/SHA-2) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_c811036db2bdf5d0"></a>
@@ -17733,10 +18683,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@crypto_sign_state` | — |
-| `sig` | `@uchar` | — |
-| `siglen_p` | `@ulonglong` | — |
-| `sk` | `const_uchar_ptr` | — |
+| `state` | `@crypto_sign_state` | Incremental state of the named cryptographic algorithm. † |
+| `sig` | `@uchar` | Digital signature associated with the message. † |
+| `siglen_p` | `@ulonglong` | Location for the length of the produced signature. † |
+| `sk` | `const_uchar_ptr` | Secret/private key used by the cryptographic operation. † |
 
 **LMX result type:** `int`.
 
@@ -17756,7 +18706,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_sign.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign.h#L93)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_acab75be5cc25759"></a>
@@ -17766,9 +18716,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@crypto_sign_state` | — |
-| `sig` | `const_uchar_ptr` | — |
-| `pk` | `const_uchar_ptr` | — |
+| `state` | `@crypto_sign_state` | Incremental state of the named cryptographic algorithm. † |
+| `sig` | `const_uchar_ptr` | Digital signature associated with the message. † |
+| `pk` | `const_uchar_ptr` | Public key used by the cryptographic operation. † |
 
 **LMX result type:** `int`.
 
@@ -17788,7 +18738,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_sign.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign.h#L99)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_d47244f4a9a9459c"></a>
@@ -17798,7 +18748,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@crypto_sign_state` | — |
+| `state` | `@crypto_sign_state` | Incremental state of the named cryptographic algorithm. † |
 
 **LMX result type:** `int`.
 
@@ -17818,7 +18768,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_sign.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign.h#L85)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_ec4aa024b096adb7"></a>
@@ -17828,8 +18778,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pk` | `@uchar` | — |
-| `sk` | `@uchar` | — |
+| `pk` | `@uchar` | Public key used by the cryptographic operation. † |
+| `sk` | `@uchar` | Secret/private key used by the cryptographic operation. † |
 
 **LMX result type:** `int`.
 
@@ -17849,7 +18799,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_sign.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign.h#L58)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_353e847bfb09d589"></a>
@@ -17879,6 +18829,8 @@ Source: [crypto_sign.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_2f2eec9bf3d88508"></a>
 ## `crypto_sign_open`
@@ -17887,11 +18839,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@uchar` | — |
-| `mlen_p` | `@ulonglong` | — |
-| `sm` | `const_uchar_ptr` | — |
-| `smlen` | `ulonglong` | — |
-| `pk` | `const_uchar_ptr` | — |
+| `m` | `@uchar` | Message data processed by the cryptographic operation. † |
+| `mlen_p` | `@ulonglong` | Location for the resulting message length. † |
+| `sm` | `const_uchar_ptr` | Signed-message representation processed by verification/opening. † |
+| `smlen` | `ulonglong` | Length or extent of the data referenced by `sm`. † |
+| `pk` | `const_uchar_ptr` | Public key used by the cryptographic operation. † |
 
 **LMX result type:** `int`.
 
@@ -17911,7 +18863,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_sign.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign.h#L67)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_75239c7e6dfd8d2b"></a>
@@ -17941,6 +18893,8 @@ Source: [crypto_sign.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_c9d638df1f19722b"></a>
 ## `crypto_sign_publickeybytes`
@@ -17968,6 +18922,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_sign.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign.h#L38)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_93cae8478e61b619"></a>
@@ -17997,6 +18953,8 @@ Source: [crypto_sign.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_8e08f7d33e339091"></a>
 ## `crypto_sign_seed_keypair`
@@ -18005,9 +18963,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pk` | `@uchar` | — |
-| `sk` | `@uchar` | — |
-| `seed` | `const_uchar_ptr` | — |
+| `pk` | `@uchar` | Public key used by the cryptographic operation. † |
+| `sk` | `@uchar` | Secret/private key used by the cryptographic operation. † |
+| `seed` | `const_uchar_ptr` | Seed material used to generate deterministic cryptographic state or keys. † |
 
 **LMX result type:** `int`.
 
@@ -18027,7 +18985,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_sign.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign.h#L53)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_8e0dbffbcb135965"></a>
@@ -18057,6 +19015,8 @@ Source: [crypto_sign.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_534ff95bdb5404a6"></a>
 ## `crypto_sign_statebytes`
@@ -18085,6 +19045,8 @@ Source: [crypto_sign.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_0baf56c99e9c5675"></a>
 ## `crypto_sign_update`
@@ -18093,9 +19055,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@crypto_sign_state` | — |
-| `m` | `const_uchar_ptr` | — |
-| `mlen` | `ulonglong` | — |
+| `state` | `@crypto_sign_state` | Incremental state of the named cryptographic algorithm. † |
+| `m` | `const_uchar_ptr` | Message data processed by the cryptographic operation. † |
+| `mlen` | `ulonglong` | Length or extent of the data referenced by `m`. † |
 
 **LMX result type:** `int`.
 
@@ -18115,7 +19077,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_sign.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign.h#L88)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_070adc1cf1742d75"></a>
@@ -18125,10 +19087,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sig` | `const_uchar_ptr` | — |
-| `m` | `const_uchar_ptr` | — |
-| `mlen` | `ulonglong` | — |
-| `pk` | `const_uchar_ptr` | — |
+| `sig` | `const_uchar_ptr` | Digital signature associated with the message. † |
+| `m` | `const_uchar_ptr` | Message data processed by the cryptographic operation. † |
+| `mlen` | `ulonglong` | Length or extent of the data referenced by `m`. † |
+| `pk` | `const_uchar_ptr` | Public key used by the cryptographic operation. † |
 
 **LMX result type:** `int`.
 
@@ -18148,7 +19110,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_sign.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_sign.h#L78)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_e96bfbf04d6e3d84"></a>
@@ -18180,6 +19142,8 @@ crypto\libsodium\crypto_stream(input_c input_clen input_n input_k)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_stream.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream.h#L41) · [crypto_stream.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/crypto_stream.c#L30)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_bc64b56d7f4d306c"></a>
@@ -18214,6 +19178,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_stream_chacha20.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_chacha20.h#L35) · [crypto_stream_chacha20.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_chacha20.h#L38) · [stream_chacha20.c:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/chacha20/stream_chacha20.c#L60)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_d7242f529a0e2c55"></a>
 ## `crypto_stream_chacha20_ietf`
@@ -18245,6 +19211,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_stream_chacha20.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_chacha20.h#L75) · [stream_chacha20.c:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/chacha20/stream_chacha20.c#L126)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_04fb3d65982a0ea6"></a>
 ## `crypto_stream_chacha20_ietf_keybytes`
@@ -18273,6 +19241,8 @@ This operation takes no arguments. Its native build profile and documented prere
 
 Source: [crypto_stream_chacha20.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_chacha20.h#L59) · [crypto_stream_chacha20.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_chacha20.h#L63)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_f2bc6d32c93487a0"></a>
 ## `crypto_stream_chacha20_ietf_keygen`
@@ -18298,6 +19268,8 @@ crypto\libsodium\crypto_stream_chacha20_ietf_keygen(input_k)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_stream_chacha20.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_chacha20.h#L93) · [stream_chacha20.c:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/chacha20/stream_chacha20.c#L159)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_c9e237a2e9300137"></a>
@@ -18327,6 +19299,8 @@ Source: [crypto_stream_chacha20.h:72](https://github.com/michael0xf/LMX/blob/439
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_012e45976910afea"></a>
 ## `crypto_stream_chacha20_ietf_noncebytes`
@@ -18354,6 +19328,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_stream_chacha20.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_chacha20.h#L67)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_7f2c83ecd18380a7"></a>
@@ -18386,6 +19362,8 @@ crypto\libsodium\crypto_stream_chacha20_ietf_xor(input_c input_m input_mlen inpu
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_stream_chacha20.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_chacha20.h#L80) · [stream_chacha20.c:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/chacha20/stream_chacha20.c#L149)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_6855d3d0f9239fd2"></a>
@@ -18420,6 +19398,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_stream_chacha20.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_chacha20.h#L86) · [stream_chacha20.c:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/chacha20/stream_chacha20.c#L136)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_bdc39adb65838817"></a>
 ## `crypto_stream_chacha20_keybytes`
@@ -18448,6 +19428,8 @@ Source: [crypto_stream_chacha20.h:25](https://github.com/michael0xf/LMX/blob/439
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_1c603cdfcc8b93a8"></a>
 ## `crypto_stream_chacha20_keygen`
@@ -18473,6 +19455,8 @@ crypto\libsodium\crypto_stream_chacha20_keygen(input_k)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_stream_chacha20.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_chacha20.h#L56) · [stream_chacha20.c:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/chacha20/stream_chacha20.c#L165)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_2f98c8ae0ce2057c"></a>
@@ -18502,6 +19486,8 @@ Source: [crypto_stream_chacha20.h:33](https://github.com/michael0xf/LMX/blob/439
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_3e56f4f2b10b0379"></a>
 ## `crypto_stream_chacha20_noncebytes`
@@ -18529,6 +19515,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_stream_chacha20.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_chacha20.h#L29)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_9a6dce278186bbe7"></a>
@@ -18561,6 +19549,8 @@ crypto\libsodium\crypto_stream_chacha20_xor(input_c input_m input_mlen input_n i
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_stream_chacha20.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_chacha20.h#L43) · [stream_chacha20.c:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/chacha20/stream_chacha20.c#L82)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_08cd364944ae1414"></a>
@@ -18595,6 +19585,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_stream_chacha20.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_chacha20.h#L49) · [stream_chacha20.c:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/chacha20/stream_chacha20.c#L70)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_f293857cdcc5cce1"></a>
 ## `crypto_stream_keybytes`
@@ -18623,6 +19615,8 @@ Source: [crypto_stream.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_56570987913717a4"></a>
 ## `crypto_stream_keygen`
@@ -18648,6 +19642,8 @@ crypto\libsodium\crypto_stream_keygen(input_k)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_stream.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream.h#L52) · [crypto_stream.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/crypto_stream.c#L45)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_d05b46461c71c201"></a>
@@ -18677,6 +19673,8 @@ Source: [crypto_stream.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_03fe4c3df302fa53"></a>
 ## `crypto_stream_noncebytes`
@@ -18705,6 +19703,8 @@ Source: [crypto_stream.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_758f32917bb28931"></a>
 ## `crypto_stream_primitive`
@@ -18732,6 +19732,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_stream.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream.h#L38)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_6c2e3e83075b992a"></a>
@@ -18763,6 +19765,8 @@ crypto\libsodium\crypto_stream_salsa20(input_c input_clen input_n input_k)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_stream_salsa20.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_salsa20.h#L36) · [stream_salsa20.c:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/salsa20/stream_salsa20.c#L53)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_72b7f4ea5564347c"></a>
@@ -18797,6 +19801,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stream_salsa2012_ref.c:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/salsa2012/ref/stream_salsa2012_ref.c#L1) · [crypto_stream_salsa2012.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_salsa2012.h#L35) · [stream_salsa2012_ref.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/salsa2012/ref/stream_salsa2012_ref.c#L14)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_e9ce3af841caef74"></a>
 ## `crypto_stream_salsa2012_keybytes`
@@ -18825,6 +19831,8 @@ Source: [crypto_stream_salsa2012.h:24](https://github.com/michael0xf/LMX/blob/43
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_b261ded5f138e606"></a>
 ## `crypto_stream_salsa2012_keygen`
@@ -18850,6 +19858,8 @@ crypto\libsodium\crypto_stream_salsa2012_keygen(input_k)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_stream_salsa2012.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_salsa2012.h#L46) · [stream_salsa2012.c:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/salsa2012/stream_salsa2012.c#L22)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_8e12a0172e22f536"></a>
@@ -18879,6 +19889,8 @@ Source: [crypto_stream_salsa2012.h:32](https://github.com/michael0xf/LMX/blob/43
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_eecabb60d1829637"></a>
 ## `crypto_stream_salsa2012_noncebytes`
@@ -18906,6 +19918,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_stream_salsa2012.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_salsa2012.h#L28)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_b157686558d233bc"></a>
@@ -18938,6 +19952,8 @@ crypto\libsodium\crypto_stream_salsa2012_xor(input_c input_m input_mlen input_n 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_stream_salsa2012.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_salsa2012.h#L40) · [stream_salsa2012_ref.c:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/salsa2012/ref/stream_salsa2012_ref.c#L59)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_7906d9610e000348"></a>
@@ -18972,6 +19988,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stream_salsa208_ref.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/salsa208/ref/stream_salsa208_ref.c#L13) · [crypto_stream_salsa208.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_salsa208.h#L38) · [stream_salsa208_ref.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/salsa208/ref/stream_salsa208_ref.c#L16)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_47edd2f31d67d4c3"></a>
 ## `crypto_stream_salsa208_keybytes`
@@ -19000,6 +20018,8 @@ This operation takes no arguments. Its native build profile and documented prere
 
 Source: [stream_salsa208.c:4](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/salsa208/stream_salsa208.c#L4) · [crypto_stream_salsa208.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_salsa208.h#L24)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_4df8cba490295d0d"></a>
 ## `crypto_stream_salsa208_keygen`
@@ -19025,6 +20045,8 @@ crypto\libsodium\crypto_stream_salsa208_keygen(input_k)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_stream_salsa208.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_salsa208.h#L49) · [stream_salsa208.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/salsa208/stream_salsa208.c#L24)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_a155bdcc4d6a7146"></a>
@@ -19054,6 +20076,8 @@ Source: [crypto_stream_salsa208.h:34](https://github.com/michael0xf/LMX/blob/439
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_92d2beb187843869"></a>
 ## `crypto_stream_salsa208_noncebytes`
@@ -19081,6 +20105,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_stream_salsa208.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_salsa208.h#L29)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_99a03131d0fc3b0d"></a>
@@ -19114,6 +20140,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_stream_salsa208.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_salsa208.h#L43) · [stream_salsa208_ref.c:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/salsa208/ref/stream_salsa208_ref.c#L61)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_61814b008aef9b96"></a>
 ## `crypto_stream_salsa20_keybytes`
@@ -19142,6 +20170,8 @@ Source: [crypto_stream_salsa20.h:25](https://github.com/michael0xf/LMX/blob/4398
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_fb35c69ad7695ce3"></a>
 ## `crypto_stream_salsa20_keygen`
@@ -19167,6 +20197,8 @@ crypto\libsodium\crypto_stream_salsa20_keygen(input_k)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_stream_salsa20.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_salsa20.h#L54) · [stream_salsa20.c:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/salsa20/stream_salsa20.c#L76)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_98d478dfe647e7f0"></a>
@@ -19196,6 +20228,8 @@ Source: [crypto_stream_salsa20.h:33](https://github.com/michael0xf/LMX/blob/4398
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_4bc12eb32e1860a7"></a>
 ## `crypto_stream_salsa20_noncebytes`
@@ -19223,6 +20257,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_stream_salsa20.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_salsa20.h#L29)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_a258c60c035ea761"></a>
@@ -19255,6 +20291,8 @@ crypto\libsodium\crypto_stream_salsa20_xor(input_c input_m input_mlen input_n in
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_stream_salsa20.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_salsa20.h#L41) · [stream_salsa20.c:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/salsa20/stream_salsa20.c#L69)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_aaf1bc3caad986ce"></a>
@@ -19289,6 +20327,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_stream_salsa20.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_salsa20.h#L47) · [stream_salsa20.c:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/salsa20/stream_salsa20.c#L60)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_8ebc10ecdff6a2d8"></a>
 ## `crypto_stream_xchacha20`
@@ -19320,6 +20360,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_stream_xchacha20.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_xchacha20.h#L36) · [stream_xchacha20.c:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/xchacha20/stream_xchacha20.c#L29)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_f7b7e64153d553da"></a>
 ## `crypto_stream_xchacha20_keybytes`
@@ -19348,6 +20390,8 @@ Source: [crypto_stream_xchacha20.h:25](https://github.com/michael0xf/LMX/blob/43
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_ceb4864399c58710"></a>
 ## `crypto_stream_xchacha20_keygen`
@@ -19373,6 +20417,8 @@ crypto\libsodium\crypto_stream_xchacha20_keygen(input_k)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_stream_xchacha20.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_xchacha20.h#L54) · [stream_xchacha20.c:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/xchacha20/stream_xchacha20.c#L64)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_aea88c8a30be51ca"></a>
@@ -19402,6 +20448,8 @@ Source: [crypto_stream_xchacha20.h:33](https://github.com/michael0xf/LMX/blob/43
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_9b679bdc788a652f"></a>
 ## `crypto_stream_xchacha20_noncebytes`
@@ -19429,6 +20477,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_stream_xchacha20.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_xchacha20.h#L29)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_819352fda1fcf165"></a>
@@ -19461,6 +20511,8 @@ crypto\libsodium\crypto_stream_xchacha20_xor(input_c input_m input_mlen input_n 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_stream_xchacha20.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_xchacha20.h#L41) · [stream_xchacha20.c:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/xchacha20/stream_xchacha20.c#L57)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_20679c5c83c220a6"></a>
@@ -19495,6 +20547,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_stream_xchacha20.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_xchacha20.h#L47) · [stream_xchacha20.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/xchacha20/stream_xchacha20.c#L45)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_a6d2bf04cf9b6cf2"></a>
 ## `crypto_stream_xor`
@@ -19527,6 +20581,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_stream.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream.h#L46) · [crypto_stream.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/crypto_stream.c#L38)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_f66d96d5d562ffe9"></a>
 ## `crypto_stream_xsalsa20`
@@ -19558,6 +20614,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_stream_xsalsa20.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_xsalsa20.h#L36) · [stream_xsalsa20.c:8](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/xsalsa20/stream_xsalsa20.c#L8)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_e7e30a3b856fe0ed"></a>
 ## `crypto_stream_xsalsa20_keybytes`
@@ -19586,6 +20644,8 @@ Source: [crypto_stream_xsalsa20.h:25](https://github.com/michael0xf/LMX/blob/439
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_847fef1b6787e704"></a>
 ## `crypto_stream_xsalsa20_keygen`
@@ -19611,6 +20671,8 @@ crypto\libsodium\crypto_stream_xsalsa20_keygen(input_k)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_stream_xsalsa20.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_xsalsa20.h#L54) · [stream_xsalsa20.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/xsalsa20/stream_xsalsa20.c#L62)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_e2c8a55e1e4e2557"></a>
@@ -19640,6 +20702,8 @@ Source: [crypto_stream_xsalsa20.h:33](https://github.com/michael0xf/LMX/blob/439
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_d9a5557eb144c791"></a>
 ## `crypto_stream_xsalsa20_noncebytes`
@@ -19667,6 +20731,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_stream_xsalsa20.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_xsalsa20.h#L29)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_4a347cd530edef59"></a>
@@ -19699,6 +20765,8 @@ crypto\libsodium\crypto_stream_xsalsa20_xor(input_c input_m input_mlen input_n i
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_stream_xsalsa20.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_xsalsa20.h#L41) · [stream_xsalsa20.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/xsalsa20/stream_xsalsa20.c#L37)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_0dbc69dc8e510604"></a>
@@ -19733,6 +20801,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_stream_xsalsa20.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_stream_xsalsa20.h#L47) · [stream_xsalsa20.c:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/xsalsa20/stream_xsalsa20.c#L22)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_b6c75ca8553a4d67"></a>
 ## `crypto_verify_16`
@@ -19764,6 +20834,8 @@ Source: [crypto_verify_16.h:16](https://github.com/michael0xf/LMX/blob/43981fc23
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_ea70b7ae1d6ad8db"></a>
 ## `crypto_verify_16_bytes`
@@ -19791,6 +20863,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_verify_16.h:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_verify_16.h#L13)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_38bdeb86fed346cb"></a>
@@ -19823,6 +20897,8 @@ Source: [crypto_verify_32.h:16](https://github.com/michael0xf/LMX/blob/43981fc23
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_b4888334451b8e5b"></a>
 ## `crypto_verify_32_bytes`
@@ -19850,6 +20926,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [crypto_verify_32.h:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_verify_32.h#L13)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_d563051360da473e"></a>
@@ -19882,6 +20960,8 @@ Source: [crypto_verify_64.h:16](https://github.com/michael0xf/LMX/blob/43981fc23
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_86e069041f382bba"></a>
 ## `crypto_verify_64_bytes`
@@ -19910,6 +20990,8 @@ Source: [crypto_verify_64.h:13](https://github.com/michael0xf/LMX/blob/43981fc23
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_93a836c5988702f1"></a>
 ## `crypto_xof_shake128`
@@ -19919,9 +21001,9 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out` | `@uchar` | — |
-| `outlen` | `size_t` | — |
-| `in` | `const_uchar_ptr` | — |
-| `inlen` | `ulonglong` | — |
+| `outlen` | `size_t` | Length or extent of the data referenced by `out`. † |
+| `in` | `const_uchar_ptr` | Input bytes processed by the cryptographic or encoding operation. † |
+| `inlen` | `ulonglong` | Length or extent of the data referenced by `in`. † |
 
 **LMX result type:** `int`.
 
@@ -19941,7 +21023,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_xof_shake128.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_xof_shake128.h#L32)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_e644f993f2530e0d"></a>
@@ -19971,6 +21053,8 @@ Source: [crypto_xof_shake128.h:17](https://github.com/michael0xf/LMX/blob/43981f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_79ea91219824f03f"></a>
 ## `crypto_xof_shake128_domain_standard`
@@ -19999,6 +21083,8 @@ Source: [crypto_xof_shake128.h:25](https://github.com/michael0xf/LMX/blob/43981f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_fa465ecf37413e94"></a>
 ## `crypto_xof_shake128_init`
@@ -20007,7 +21093,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@crypto_xof_shake128_state` | — |
+| `state` | `@crypto_xof_shake128_state` | Incremental state of the named cryptographic algorithm. † |
 
 **LMX result type:** `int`.
 
@@ -20027,7 +21113,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_xof_shake128.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_xof_shake128.h#L36)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_57982193ec5716dd"></a>
@@ -20037,7 +21123,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@crypto_xof_shake128_state` | — |
+| `state` | `@crypto_xof_shake128_state` | Incremental state of the named cryptographic algorithm. † |
 | `domain` | `uchar` | — |
 
 **LMX result type:** `int`.
@@ -20058,7 +21144,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_xof_shake128.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_xof_shake128.h#L39)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_5ff996e491230b8c"></a>
@@ -20068,9 +21154,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@crypto_xof_shake128_state` | — |
+| `state` | `@crypto_xof_shake128_state` | Incremental state of the named cryptographic algorithm. † |
 | `out` | `@uchar` | — |
-| `outlen` | `size_t` | — |
+| `outlen` | `size_t` | Length or extent of the data referenced by `out`. † |
 
 **LMX result type:** `int`.
 
@@ -20090,7 +21176,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_xof_shake128.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_xof_shake128.h#L48)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_56c9e7bf4e8f431d"></a>
@@ -20120,6 +21206,8 @@ Source: [crypto_xof_shake128.h:21](https://github.com/michael0xf/LMX/blob/43981f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_6b66edf1330c0f2f"></a>
 ## `crypto_xof_shake128_update`
@@ -20128,9 +21216,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@crypto_xof_shake128_state` | — |
-| `in` | `const_uchar_ptr` | — |
-| `inlen` | `ulonglong` | — |
+| `state` | `@crypto_xof_shake128_state` | Incremental state of the named cryptographic algorithm. † |
+| `in` | `const_uchar_ptr` | Input bytes processed by the cryptographic or encoding operation. † |
+| `inlen` | `ulonglong` | Length or extent of the data referenced by `in`. † |
 
 **LMX result type:** `int`.
 
@@ -20150,7 +21238,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_xof_shake128.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_xof_shake128.h#L43)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_3783f8d2f82e4bd6"></a>
@@ -20161,9 +21249,9 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out` | `@uchar` | — |
-| `outlen` | `size_t` | — |
-| `in` | `const_uchar_ptr` | — |
-| `inlen` | `ulonglong` | — |
+| `outlen` | `size_t` | Length or extent of the data referenced by `out`. † |
+| `in` | `const_uchar_ptr` | Input bytes processed by the cryptographic or encoding operation. † |
+| `inlen` | `ulonglong` | Length or extent of the data referenced by `in`. † |
 
 **LMX result type:** `int`.
 
@@ -20184,6 +21272,8 @@ crypto\libsodium\crypto_xof_shake256(input_out input_outlen input_in input_inlen
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_xof_shake256.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_xof_shake256.h#L27) · [crypto_xof_shake256.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_xof_shake256.h#L29)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_2e97c50700611d79"></a>
@@ -20213,6 +21303,8 @@ Source: [crypto_xof_shake256.h:13](https://github.com/michael0xf/LMX/blob/43981f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_9a259f870aec4a94"></a>
 ## `crypto_xof_shake256_domain_standard`
@@ -20241,6 +21333,8 @@ Source: [crypto_xof_shake256.h:21](https://github.com/michael0xf/LMX/blob/43981f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_8264828249d86d9f"></a>
 ## `crypto_xof_shake256_init`
@@ -20249,7 +21343,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@crypto_xof_shake256_state` | — |
+| `state` | `@crypto_xof_shake256_state` | Incremental state of the named cryptographic algorithm. † |
 
 **LMX result type:** `int`.
 
@@ -20271,6 +21365,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_xof_shake256.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_xof_shake256.h#L32) · [crypto_xof_shake256.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_xof_shake256.h#L34)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_a5d959876c1caa51"></a>
 ## `crypto_xof_shake256_init_with_domain`
@@ -20279,7 +21375,7 @@ Source: [crypto_xof_shake256.h:32](https://github.com/michael0xf/LMX/blob/43981f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@crypto_xof_shake256_state` | — |
+| `state` | `@crypto_xof_shake256_state` | Incremental state of the named cryptographic algorithm. † |
 | `domain` | `uchar` | — |
 
 **LMX result type:** `int`.
@@ -20302,6 +21398,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_xof_shake256.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_xof_shake256.h#L36) · [crypto_xof_shake256.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_xof_shake256.h#L38)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_30de41b83d1de438"></a>
 ## `crypto_xof_shake256_squeeze`
@@ -20310,9 +21408,9 @@ Source: [crypto_xof_shake256.h:36](https://github.com/michael0xf/LMX/blob/43981f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@crypto_xof_shake256_state` | — |
+| `state` | `@crypto_xof_shake256_state` | Incremental state of the named cryptographic algorithm. † |
 | `out` | `@uchar` | — |
-| `outlen` | `size_t` | — |
+| `outlen` | `size_t` | Length or extent of the data referenced by `out`. † |
 
 **LMX result type:** `int`.
 
@@ -20332,7 +21430,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_xof_shake256.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_xof_shake256.h#L47)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_6ecc471b820c0130"></a>
@@ -20362,6 +21460,8 @@ Source: [crypto_xof_shake256.h:17](https://github.com/michael0xf/LMX/blob/43981f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_21a66c96a811a4b6"></a>
 ## `crypto_xof_shake256_update`
@@ -20370,9 +21470,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@crypto_xof_shake256_state` | — |
-| `in` | `const_uchar_ptr` | — |
-| `inlen` | `ulonglong` | — |
+| `state` | `@crypto_xof_shake256_state` | Incremental state of the named cryptographic algorithm. † |
+| `in` | `const_uchar_ptr` | Input bytes processed by the cryptographic or encoding operation. † |
+| `inlen` | `ulonglong` | Length or extent of the data referenced by `in`. † |
 
 **LMX result type:** `int`.
 
@@ -20392,7 +21492,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_xof_shake256.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_xof_shake256.h#L42)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_e908d5477c3661cf"></a>
@@ -20403,9 +21503,9 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out` | `@uchar` | — |
-| `outlen` | `size_t` | — |
-| `in` | `const_uchar_ptr` | — |
-| `inlen` | `ulonglong` | — |
+| `outlen` | `size_t` | Length or extent of the data referenced by `out`. † |
+| `in` | `const_uchar_ptr` | Input bytes processed by the cryptographic or encoding operation. † |
+| `inlen` | `ulonglong` | Length or extent of the data referenced by `in`. † |
 
 **LMX result type:** `int`.
 
@@ -20426,6 +21526,8 @@ crypto\libsodium\crypto_xof_turboshake128(input_out input_outlen input_in input_
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_xof_turboshake128.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_xof_turboshake128.h#L27) · [crypto_xof_turboshake128.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_xof_turboshake128.h#L29)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_f41998f4f8ab1c89"></a>
@@ -20455,6 +21557,8 @@ Source: [crypto_xof_turboshake128.h:13](https://github.com/michael0xf/LMX/blob/4
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_4f3184d46e464c7f"></a>
 ## `crypto_xof_turboshake128_domain_standard`
@@ -20483,6 +21587,8 @@ Source: [crypto_xof_turboshake128.h:21](https://github.com/michael0xf/LMX/blob/4
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_326fdb0e88f76312"></a>
 ## `crypto_xof_turboshake128_init`
@@ -20491,7 +21597,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@crypto_xof_turboshake128_state` | — |
+| `state` | `@crypto_xof_turboshake128_state` | Incremental state of the named cryptographic algorithm. † |
 
 **LMX result type:** `int`.
 
@@ -20513,6 +21619,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_xof_turboshake128.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_xof_turboshake128.h#L32) · [crypto_xof_turboshake128.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_xof_turboshake128.h#L34)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_8d21f64eb02fb234"></a>
 ## `crypto_xof_turboshake128_init_with_domain`
@@ -20521,7 +21629,7 @@ Source: [crypto_xof_turboshake128.h:32](https://github.com/michael0xf/LMX/blob/4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@crypto_xof_turboshake128_state` | — |
+| `state` | `@crypto_xof_turboshake128_state` | Incremental state of the named cryptographic algorithm. † |
 | `domain` | `uchar` | — |
 
 **LMX result type:** `int`.
@@ -20544,6 +21652,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_xof_turboshake128.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_xof_turboshake128.h#L36) · [crypto_xof_turboshake128.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_xof_turboshake128.h#L38)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_d273fac014618487"></a>
 ## `crypto_xof_turboshake128_squeeze`
@@ -20552,9 +21662,9 @@ Source: [crypto_xof_turboshake128.h:36](https://github.com/michael0xf/LMX/blob/4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@crypto_xof_turboshake128_state` | — |
+| `state` | `@crypto_xof_turboshake128_state` | Incremental state of the named cryptographic algorithm. † |
 | `out` | `@uchar` | — |
-| `outlen` | `size_t` | — |
+| `outlen` | `size_t` | Length or extent of the data referenced by `out`. † |
 
 **LMX result type:** `int`.
 
@@ -20574,7 +21684,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_xof_turboshake128.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_xof_turboshake128.h#L47)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_a60dc5e9a26c7a50"></a>
@@ -20604,6 +21714,8 @@ Source: [crypto_xof_turboshake128.h:17](https://github.com/michael0xf/LMX/blob/4
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_7507491dfbbd387e"></a>
 ## `crypto_xof_turboshake128_update`
@@ -20612,9 +21724,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@crypto_xof_turboshake128_state` | — |
-| `in` | `const_uchar_ptr` | — |
-| `inlen` | `ulonglong` | — |
+| `state` | `@crypto_xof_turboshake128_state` | Incremental state of the named cryptographic algorithm. † |
+| `in` | `const_uchar_ptr` | Input bytes processed by the cryptographic or encoding operation. † |
+| `inlen` | `ulonglong` | Length or extent of the data referenced by `in`. † |
 
 **LMX result type:** `int`.
 
@@ -20634,7 +21746,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_xof_turboshake128.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_xof_turboshake128.h#L42)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_38fe4972efe96d07"></a>
@@ -20645,9 +21757,9 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out` | `@uchar` | — |
-| `outlen` | `size_t` | — |
-| `in` | `const_uchar_ptr` | — |
-| `inlen` | `ulonglong` | — |
+| `outlen` | `size_t` | Length or extent of the data referenced by `out`. † |
+| `in` | `const_uchar_ptr` | Input bytes processed by the cryptographic or encoding operation. † |
+| `inlen` | `ulonglong` | Length or extent of the data referenced by `in`. † |
 
 **LMX result type:** `int`.
 
@@ -20668,6 +21780,8 @@ crypto\libsodium\crypto_xof_turboshake256(input_out input_outlen input_in input_
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [crypto_xof_turboshake256.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_xof_turboshake256.h#L27) · [crypto_xof_turboshake256.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_xof_turboshake256.h#L29)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_b0ddad6d96311bc2"></a>
@@ -20697,6 +21811,8 @@ Source: [crypto_xof_turboshake256.h:13](https://github.com/michael0xf/LMX/blob/4
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_bd0eb82f2ac1d396"></a>
 ## `crypto_xof_turboshake256_domain_standard`
@@ -20725,6 +21841,8 @@ Source: [crypto_xof_turboshake256.h:21](https://github.com/michael0xf/LMX/blob/4
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_6fcaf065b23f19f7"></a>
 ## `crypto_xof_turboshake256_init`
@@ -20733,7 +21851,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@crypto_xof_turboshake256_state` | — |
+| `state` | `@crypto_xof_turboshake256_state` | Incremental state of the named cryptographic algorithm. † |
 
 **LMX result type:** `int`.
 
@@ -20755,6 +21873,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_xof_turboshake256.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_xof_turboshake256.h#L32) · [crypto_xof_turboshake256.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_xof_turboshake256.h#L34)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_51dde345cd220eb3"></a>
 ## `crypto_xof_turboshake256_init_with_domain`
@@ -20763,7 +21883,7 @@ Source: [crypto_xof_turboshake256.h:32](https://github.com/michael0xf/LMX/blob/4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@crypto_xof_turboshake256_state` | — |
+| `state` | `@crypto_xof_turboshake256_state` | Incremental state of the named cryptographic algorithm. † |
 | `domain` | `uchar` | — |
 
 **LMX result type:** `int`.
@@ -20786,6 +21906,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_xof_turboshake256.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_xof_turboshake256.h#L36) · [crypto_xof_turboshake256.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_xof_turboshake256.h#L38)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_848f1f02a905bfeb"></a>
 ## `crypto_xof_turboshake256_squeeze`
@@ -20794,9 +21916,9 @@ Source: [crypto_xof_turboshake256.h:36](https://github.com/michael0xf/LMX/blob/4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@crypto_xof_turboshake256_state` | — |
+| `state` | `@crypto_xof_turboshake256_state` | Incremental state of the named cryptographic algorithm. † |
 | `out` | `@uchar` | — |
-| `outlen` | `size_t` | — |
+| `outlen` | `size_t` | Length or extent of the data referenced by `out`. † |
 
 **LMX result type:** `int`.
 
@@ -20816,7 +21938,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_xof_turboshake256.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_xof_turboshake256.h#L47)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_507d295a6f5a4429"></a>
@@ -20846,6 +21968,8 @@ Source: [crypto_xof_turboshake256.h:17](https://github.com/michael0xf/LMX/blob/4
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_91153fc25fc102bc"></a>
 ## `crypto_xof_turboshake256_update`
@@ -20854,9 +21978,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `@crypto_xof_turboshake256_state` | — |
-| `in` | `const_uchar_ptr` | — |
-| `inlen` | `ulonglong` | — |
+| `state` | `@crypto_xof_turboshake256_state` | Incremental state of the named cryptographic algorithm. † |
+| `in` | `const_uchar_ptr` | Input bytes processed by the cryptographic or encoding operation. † |
+| `inlen` | `ulonglong` | Length or extent of the data referenced by `in`. † |
 
 **LMX result type:** `int`.
 
@@ -20876,7 +22000,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [crypto_xof_turboshake256.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_xof_turboshake256.h#L42)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_7b510d3d3aada5a0"></a>
@@ -20887,7 +22011,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `buf` | `uchar_ptr_const` | — |
-| `buf_len` | `const_ulonglong` | — |
+| `buf_len` | `const_ulonglong` | Length or extent of the data referenced by `buf`. † |
 
 ```c
 SODIUM_EXPORT void randombytes ( unsigned char * const buf , const unsigned long long buf_len ) __attribute__ ( ( nonnull ) )
@@ -20906,6 +22030,8 @@ random\libsodium\randombytes(input_buf input_buf_len)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [randombytes.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/randombytes.h#L62) · [randombytes.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/randombytes.h#L65)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographically secure pseudorandom number generator](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_74b85365313baa3d"></a>
@@ -20935,6 +22061,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [randombytes.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/randombytes.h#L35)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographically secure pseudorandom number generator](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_fc17fa4684b3cc68"></a>
@@ -20966,6 +22094,8 @@ Source: [randombytes.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographically secure pseudorandom number generator](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_b7ffeccd4b7a8b99"></a>
 ## `randombytes_close`
@@ -20993,6 +22123,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [randombytes.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/randombytes.h#L53)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographically secure pseudorandom number generator](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_cb11e2acdde2aa59"></a>
@@ -21022,6 +22154,8 @@ Source: [randombytes.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographically secure pseudorandom number generator](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_7bc7907883e6a844"></a>
 ## `randombytes_random`
@@ -21050,6 +22184,8 @@ Source: [randombytes.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographically secure pseudorandom number generator](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_f32bb24173b1fc87"></a>
 ## `randombytes_seedbytes`
@@ -21077,6 +22213,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [randombytes.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/randombytes.h#L32)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographically secure pseudorandom number generator](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_f6d31744785b325a"></a>
@@ -21108,6 +22246,8 @@ Source: [randombytes.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographically secure pseudorandom number generator](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_48a83c6137a1c246"></a>
 ## `randombytes_stir`
@@ -21133,6 +22273,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [randombytes.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/randombytes.h#L50)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographically secure pseudorandom number generator](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_3e4b0ab1000ae1ad"></a>
@@ -21164,6 +22306,8 @@ Source: [randombytes.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographically secure pseudorandom number generator](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_b343b2679054f5b6"></a>
 ## `sodium_add`
@@ -21193,6 +22337,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [utils.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L56)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_0bdc4cae31a5f6ab"></a>
@@ -21225,6 +22371,8 @@ Source: [utils.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_c6f8421c3e9b7cc4"></a>
 ## `sodium_base642bin`
@@ -21236,9 +22384,9 @@ The retained source has no individual prose comment for this declaration. The si
 | `bin` | `uchar_ptr_const` | — |
 | `bin_maxlen` | `const_size_t` | — |
 | `b64` | `const_char_ptr_const` | — |
-| `b64_len` | `const_size_t` | — |
+| `b64_len` | `const_size_t` | Length or extent of the data referenced by `b64`. † |
 | `ignore` | `const_char_ptr_const` | — |
-| `bin_len` | `size_t_ptr_const` | — |
+| `bin_len` | `size_t_ptr_const` | Length or extent of the data referenced by `bin`. † |
 | `b64_end` | `const_char_ptr_ptr_const` | — |
 | `variant` | `const_int` | — |
 
@@ -21260,7 +22408,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [utils.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L98)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Base64](https://en.wikipedia.org/wiki/Base64) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_877015e106ee25e7"></a>
@@ -21293,6 +22441,8 @@ Source: [utils.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Base64](https://en.wikipedia.org/wiki/Base64) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_81e4990d27c77c73"></a>
 ## `sodium_bin2base64`
@@ -21304,7 +22454,7 @@ The retained source has no individual prose comment for this declaration. The si
 | `b64` | `char_ptr_const` | — |
 | `b64_maxlen` | `const_size_t` | — |
 | `bin` | `const_uchar_ptr_const` | — |
-| `bin_len` | `const_size_t` | — |
+| `bin_len` | `const_size_t` | Length or extent of the data referenced by `bin`. † |
 | `variant` | `const_int` | — |
 
 **LMX result type:** `@char`.
@@ -21325,7 +22475,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [utils.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L94)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Base64](https://en.wikipedia.org/wiki/Base64) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_7ee23b0a0163d6d9"></a>
@@ -21338,7 +22488,7 @@ The retained source has no individual prose comment for this declaration. The si
 | `hex` | `char_ptr_const` | — |
 | `hex_maxlen` | `const_size_t` | — |
 | `bin` | `const_uchar_ptr_const` | — |
-| `bin_len` | `const_size_t` | — |
+| `bin_len` | `const_size_t` | Length or extent of the data referenced by `bin`. † |
 
 **LMX result type:** `@char`.
 
@@ -21360,6 +22510,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [codecs.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/sodium/codecs.c#L13) · [utils.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L62)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_67d48b9107110418"></a>
 ## `sodium_bin2ip`
@@ -21368,7 +22520,7 @@ Source: [codecs.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ip` | `@char` | — |
+| `ip` | `@char` | Host name or network address of the peer. † |
 | `ip_maxlen` | `size_t` | — |
 | `bin` | `const_uchar_array_16_parameter` | — |
 
@@ -21390,7 +22542,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [utils.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L107)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_e3048d654678ee29"></a>
@@ -21424,6 +22576,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [utils.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L39) · [utils.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L46)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_9324cacd5eb5c486"></a>
 ## `sodium_free`
@@ -21452,6 +22606,8 @@ Source: [utils.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_c902136004ea86d1"></a>
 ## `sodium_hex2bin`
@@ -21463,9 +22619,9 @@ The retained source has no individual prose comment for this declaration. The si
 | `bin` | `uchar_ptr_const` | — |
 | `bin_maxlen` | `const_size_t` | — |
 | `hex` | `const_char_ptr_const` | — |
-| `hex_len` | `const_size_t` | — |
+| `hex_len` | `const_size_t` | Length or extent of the data referenced by `hex`. † |
 | `ignore` | `const_char_ptr_const` | — |
-| `bin_len` | `size_t_ptr_const` | — |
+| `bin_len` | `size_t_ptr_const` | Length or extent of the data referenced by `bin`. † |
 | `hex_end` | `const_char_ptr_ptr_const` | — |
 
 **LMX result type:** `int`.
@@ -21486,7 +22642,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [utils.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L66)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_e95343e13602e7d8"></a>
@@ -21497,7 +22653,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `@uchar` | — |
-| `nlen` | `const_size_t` | — |
+| `nlen` | `const_size_t` | Length or extent of the data referenced by `n`. † |
 
 ```c
 SODIUM_EXPORT void sodium_increment ( unsigned char * n , const size_t nlen )
@@ -21515,7 +22671,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [utils.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L53)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_868b576cb986a044"></a>
@@ -21545,6 +22701,8 @@ Source: [core.h:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_2d54bcb671634013"></a>
 ## `sodium_ip2bin`
@@ -21554,8 +22712,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `bin` | `uchar_array_16_parameter` | — |
-| `ip` | `const_char_ptr` | — |
-| `ip_len_` | `size_t` | — |
+| `ip` | `const_char_ptr` | Host name or network address of the peer. † |
+| `ip_len_` | `size_t` | Length or extent of the data referenced by `ip`. † |
 
 **LMX result type:** `int`.
 
@@ -21575,7 +22733,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [utils.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L103)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_3b7fa8c38651c23e"></a>
@@ -21586,7 +22744,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `const_uchar_ptr` | — |
-| `nlen` | `const_size_t` | — |
+| `nlen` | `const_size_t` | Length or extent of the data referenced by `n`. † |
 
 **LMX result type:** `int`.
 
@@ -21606,7 +22764,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [utils.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L50)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_b457e144ef0bce0e"></a>
@@ -21668,6 +22826,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [utils.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L116) · [utils.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L151)
 
+**Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_e4ae2c1100fa775e"></a>
 ## `sodium_memcmp`
@@ -21700,6 +22860,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [utils.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L29) · [utils.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L36)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_389c19e5a11ae6ca"></a>
 ## `sodium_memzero`
@@ -21729,6 +22891,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [utils.c:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/sodium/utils.c#L120) · [utils.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L24)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_b6e9e06b2fbae2d6"></a>
 ## `sodium_misuse`
@@ -21755,6 +22919,8 @@ Source: [core.h:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_03697c8e597209c5"></a>
 ## `sodium_mlock`
@@ -21763,8 +22929,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `addr` | `void_ptr_const` | — |
-| `len` | `const_size_t` | — |
+| `addr` | `void_ptr_const` | Memory region whose locking state is changed. † |
+| `len` | `const_size_t` | Length of the memory region whose locking state is changed. † |
 
 **LMX result type:** `int`.
 
@@ -21784,7 +22950,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [utils.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L111)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_69ee2d858cbb870a"></a>
@@ -21816,6 +22982,8 @@ Source: [utils.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_73035ab3af21ae9d"></a>
 ## `sodium_mprotect_readonly`
@@ -21845,6 +23013,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [utils.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L163)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_d0bbf7e9dc7fcec4"></a>
@@ -21876,6 +23046,8 @@ Source: [utils.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_014c5d752a960059"></a>
 ## `sodium_munlock`
@@ -21884,8 +23056,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `addr` | `void_ptr_const` | — |
-| `len` | `const_size_t` | — |
+| `addr` | `void_ptr_const` | Memory region whose locking state is changed. † |
+| `len` | `const_size_t` | Length of the memory region whose locking state is changed. † |
 
 **LMX result type:** `int`.
 
@@ -21905,7 +23077,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [utils.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L114)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_a453fb7e01628caa"></a>
@@ -21941,6 +23113,8 @@ Source: [utils.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_d3989f537c8a1c9a"></a>
 ## `sodium_runtime_has_aesni`
@@ -21968,6 +23142,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [runtime.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/runtime.h#L42)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Encryption Standard](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_b86173be463e3863"></a>
@@ -21997,6 +23173,8 @@ Source: [runtime.h:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_0acb62567b9b5e24"></a>
 ## `sodium_runtime_has_avx`
@@ -22024,6 +23202,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [runtime.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/runtime.h#L30)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_3319ddff1a1b6cd7"></a>
@@ -22053,6 +23233,8 @@ Source: [runtime.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_23f4c5c1d34583dc"></a>
 ## `sodium_runtime_has_avx512f`
@@ -22080,6 +23262,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [runtime.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/runtime.h#L36)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_2d11267ce918bf82"></a>
@@ -22109,6 +23293,8 @@ Source: [runtime.h:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_4270b6461070611c"></a>
 ## `sodium_runtime_has_pclmul`
@@ -22136,6 +23322,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [runtime.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/runtime.h#L39)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_2df2816a3a1b38a0"></a>
@@ -22165,6 +23353,8 @@ Source: [runtime.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_8a1c33c4928cdcb4"></a>
 ## `sodium_runtime_has_sse2`
@@ -22192,6 +23382,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [runtime.h:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/runtime.h#L18)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_ad4b527602306498"></a>
@@ -22221,6 +23413,8 @@ Source: [runtime.h:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_4dbae95d4824451f"></a>
 ## `sodium_runtime_has_sse41`
@@ -22249,6 +23443,8 @@ Source: [runtime.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_cf18d33646c49e2c"></a>
 ## `sodium_runtime_has_ssse3`
@@ -22276,6 +23472,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [runtime.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/runtime.h#L24)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_39977212e73887f4"></a>
@@ -22307,6 +23505,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [core.c:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/sodium/core.c#L206) · [core.h:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/core.h#L18)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+
 
 <a id="method-capi_9d01efda56ef8ca4"></a>
 ## `sodium_stackzero`
@@ -22334,6 +23534,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [utils.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L27)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_8b308f12298b51f7"></a>
@@ -22364,6 +23566,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [utils.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L59)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
 
 <a id="method-capi_a251d085ed9225b6"></a>
@@ -22397,3 +23601,5 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [utils.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/utils.h#L173)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)

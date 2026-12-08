@@ -6,6 +6,8 @@
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
+† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+
 <a id="method-capi_78e4e0e0ed659329"></a>
 ## `mp3dec_decode_frame`
 
@@ -39,6 +41,8 @@ audio\minimp3\mp3dec_decode_frame(input_dec input_mp3 input_mp3_bytes input_pcm 
 
 Источник: [minimp3.h:1791](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3.h#L1791) · [minimp3.h:36](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3.h#L36)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: minimp3: mp3dec_decode_frame](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3.h#L36)
+
 
 <a id="method-capi_b313b25441d4e1f5"></a>
 ## `mp3dec_detect`
@@ -47,7 +51,7 @@ audio\minimp3\mp3dec_decode_frame(input_dec input_mp3 input_mp3_bytes input_pcm 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file_name` | `const_char_ptr` | — |
+| `file_name` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 
 **Тип результата LMX:** `int`.
 
@@ -69,6 +73,8 @@ audio\minimp3\mp3dec_detect(input_file_name)
 
 Источник: [minimp3_ex.h:128](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L128) · [minimp3_ex.h:129](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L129)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: minimp3: mp3dec_detect](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L129)
+
 
 <a id="method-capi_7e39e65659d399ff"></a>
 ## `mp3dec_detect_buf`
@@ -78,7 +84,7 @@ audio\minimp3\mp3dec_detect(input_file_name)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `buf` | `const_uint8_t_ptr` | — |
-| `buf_size` | `size_t` | — |
+| `buf_size` | `size_t` | Длина или размер данных, на которые ссылается `buf`. † |
 
 **Тип результата LMX:** `int`.
 
@@ -100,6 +106,8 @@ audio\minimp3\mp3dec_detect_buf(input_buf input_buf_size)
 
 Источник: [minimp3_ex.h:111](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L111) · [minimp3_ex.h:112](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L112)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: minimp3: mp3dec_detect_buf](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L112)
+
 
 <a id="method-capi_b5821f136a1da6ac"></a>
 ## `mp3dec_detect_cb`
@@ -110,7 +118,7 @@ audio\minimp3\mp3dec_detect_buf(input_buf input_buf_size)
 |---|---|---|
 | `io` | `@mp3dec_io_t` | — |
 | `buf` | `@uint8_t` | — |
-| `buf_size` | `size_t` | — |
+| `buf_size` | `size_t` | Длина или размер данных, на которые ссылается `buf`. † |
 
 **Тип результата LMX:** `int`.
 
@@ -130,7 +138,7 @@ audio\minimp3\mp3dec_detect_cb(input_io input_buf input_buf_size)
 
 Источник: [minimp3_ex.h:113](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L113)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: minimp3: mp3dec_detect_cb](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L113)
 
 
 <a id="method-capi_4dc354e12a705be6"></a>
@@ -162,6 +170,8 @@ audio\minimp3\mp3dec_detect_w(input_file_name)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: minimp3: mp3dec_detect_w](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L134)
+
 
 <a id="method-capi_e09c6536df236407"></a>
 ## `mp3dec_ex_close`
@@ -190,6 +200,8 @@ audio\minimp3\mp3dec_ex_close(input_dec)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: minimp3: mp3dec_ex_close](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L123)
+
 
 <a id="method-capi_52d2135103a491db"></a>
 ## `mp3dec_ex_open`
@@ -199,7 +211,7 @@ audio\minimp3\mp3dec_ex_close(input_dec)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dec` | `@mp3dec_ex_t` | — |
-| `file_name` | `const_char_ptr` | — |
+| `file_name` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 | `flags` | `int` | — |
 
 **Тип результата LMX:** `int`.
@@ -220,7 +232,7 @@ audio\minimp3\mp3dec_ex_open(input_dec input_file_name input_flags)
 
 Источник: [minimp3_ex.h:132](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L132)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: minimp3: mp3dec_ex_open](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L132)
 
 
 <a id="method-capi_bbb82ed76de042e8"></a>
@@ -232,7 +244,7 @@ audio\minimp3\mp3dec_ex_open(input_dec input_file_name input_flags)
 |---|---|---|
 | `dec` | `@mp3dec_ex_t` | — |
 | `buf` | `const_uint8_t_ptr` | — |
-| `buf_size` | `size_t` | — |
+| `buf_size` | `size_t` | Длина или размер данных, на которые ссылается `buf`. † |
 | `flags` | `int` | — |
 
 **Тип результата LMX:** `int`.
@@ -254,6 +266,8 @@ audio\minimp3\mp3dec_ex_open_buf(input_dec input_buf input_buf_size input_flags)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [minimp3_ex.h:120](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L120) · [minimp3_ex.h:121](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L121)
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: minimp3: mp3dec_ex_open_buf](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L121)
 
 
 <a id="method-capi_56c1d346c362e5a7"></a>
@@ -287,6 +301,8 @@ audio\minimp3\mp3dec_ex_open_cb(input_dec input_io input_flags)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: minimp3: mp3dec_ex_open_cb](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L122)
+
 
 <a id="method-capi_9bc6cfce8e6365db"></a>
 ## `mp3dec_ex_open_w`
@@ -319,6 +335,8 @@ audio\minimp3\mp3dec_ex_open_w(input_dec input_file_name input_flags)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: minimp3: mp3dec_ex_open_w](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L137)
+
 
 <a id="method-capi_d90207d202d0351e"></a>
 ## `mp3dec_ex_read`
@@ -350,6 +368,8 @@ audio\minimp3\mp3dec_ex_read(input_dec input_buf input_samples)
 Источник: [minimp3_ex.h:126](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L126)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: minimp3: mp3dec_ex_read](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L126)
 
 
 <a id="method-capi_b27b07194f0c01b3"></a>
@@ -384,6 +404,8 @@ audio\minimp3\mp3dec_ex_read_frame(input_dec input_buf input_frame_info input_ma
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: minimp3: mp3dec_ex_read_frame](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L125)
+
 
 <a id="method-capi_006e1e36ac88decf"></a>
 ## `mp3dec_ex_seek`
@@ -415,6 +437,8 @@ audio\minimp3\mp3dec_ex_seek(input_dec input_position)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: minimp3: mp3dec_ex_seek](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L124)
+
 
 <a id="method-capi_688dd86b048a6b71"></a>
 ## `mp3dec_f32_to_s16`
@@ -445,6 +469,8 @@ audio\minimp3\mp3dec_f32_to_s16(input_in input_out input_num_samples)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: minimp3: mp3dec_f32_to_s16](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3.h#L34)
+
 
 <a id="method-capi_826d8c880af3e96c"></a>
 ## `mp3dec_init`
@@ -473,6 +499,8 @@ audio\minimp3\mp3dec_init(input_dec)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: minimp3: mp3dec_init](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3.h#L29)
+
 
 <a id="method-capi_48960870eab676e3"></a>
 ## `mp3dec_iterate`
@@ -481,9 +509,9 @@ audio\minimp3\mp3dec_init(input_dec)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file_name` | `const_char_ptr` | — |
+| `file_name` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 | `callback` | `MP3D_ITERATE_CB` | — |
-| `user_data` | `@` | — |
+| `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 **Тип результата LMX:** `int`.
 
@@ -503,7 +531,7 @@ audio\minimp3\mp3dec_iterate(input_file_name input_callback input_user_data)
 
 Источник: [minimp3_ex.h:131](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L131)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: minimp3: mp3dec_iterate](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L131)
 
 
 <a id="method-capi_5c23372f0261e08c"></a>
@@ -514,9 +542,9 @@ audio\minimp3\mp3dec_iterate(input_file_name input_callback input_user_data)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `buf` | `const_uint8_t_ptr` | — |
-| `buf_size` | `size_t` | — |
+| `buf_size` | `size_t` | Длина или размер данных, на которые ссылается `buf`. † |
 | `callback` | `MP3D_ITERATE_CB` | — |
-| `user_data` | `@` | — |
+| `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 **Тип результата LMX:** `int`.
 
@@ -538,6 +566,8 @@ audio\minimp3\mp3dec_iterate_buf(input_buf input_buf_size input_callback input_u
 
 Источник: [minimp3_ex.h:117](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L117) · [minimp3_ex.h:118](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L118)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: minimp3: mp3dec_iterate_buf](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L118)
+
 
 <a id="method-capi_e2a7abe504114a0c"></a>
 ## `mp3dec_iterate_cb`
@@ -548,9 +578,9 @@ audio\minimp3\mp3dec_iterate_buf(input_buf input_buf_size input_callback input_u
 |---|---|---|
 | `io` | `@mp3dec_io_t` | — |
 | `buf` | `@uint8_t` | — |
-| `buf_size` | `size_t` | — |
+| `buf_size` | `size_t` | Длина или размер данных, на которые ссылается `buf`. † |
 | `callback` | `MP3D_ITERATE_CB` | — |
-| `user_data` | `@` | — |
+| `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 **Тип результата LMX:** `int`.
 
@@ -570,7 +600,7 @@ audio\minimp3\mp3dec_iterate_cb(input_io input_buf input_buf_size input_callback
 
 Источник: [minimp3_ex.h:119](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L119)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: minimp3: mp3dec_iterate_cb](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L119)
 
 
 <a id="method-capi_49daa7512a1cc6a1"></a>
@@ -582,7 +612,7 @@ audio\minimp3\mp3dec_iterate_cb(input_io input_buf input_buf_size input_callback
 |---|---|---|
 | `file_name` | `const_wchar_t_ptr` | — |
 | `callback` | `MP3D_ITERATE_CB` | — |
-| `user_data` | `@` | — |
+| `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 **Тип результата LMX:** `int`.
 
@@ -602,7 +632,7 @@ audio\minimp3\mp3dec_iterate_w(input_file_name input_callback input_user_data)
 
 Источник: [minimp3_ex.h:136](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L136)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: minimp3: mp3dec_iterate_w](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L136)
 
 
 <a id="method-capi_412788c6a4131acd"></a>
@@ -613,10 +643,10 @@ audio\minimp3\mp3dec_iterate_w(input_file_name input_callback input_user_data)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dec` | `@mp3dec_t` | — |
-| `file_name` | `const_char_ptr` | — |
+| `file_name` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 | `info` | `@mp3dec_file_info_t` | — |
 | `progress_cb` | `MP3D_PROGRESS_CB` | — |
-| `user_data` | `@` | — |
+| `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 **Тип результата LMX:** `int`.
 
@@ -636,7 +666,7 @@ audio\minimp3\mp3dec_load(input_dec input_file_name input_info input_progress_cb
 
 Источник: [minimp3_ex.h:130](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L130)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: minimp3: mp3dec_load](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L130)
 
 
 <a id="method-capi_d1c3fc89c8031670"></a>
@@ -648,10 +678,10 @@ audio\minimp3\mp3dec_load(input_dec input_file_name input_info input_progress_cb
 |---|---|---|
 | `dec` | `@mp3dec_t` | — |
 | `buf` | `const_uint8_t_ptr` | — |
-| `buf_size` | `size_t` | — |
+| `buf_size` | `size_t` | Длина или размер данных, на которые ссылается `buf`. † |
 | `info` | `@mp3dec_file_info_t` | — |
 | `progress_cb` | `MP3D_PROGRESS_CB` | — |
-| `user_data` | `@` | — |
+| `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 **Тип результата LMX:** `int`.
 
@@ -673,6 +703,8 @@ audio\minimp3\mp3dec_load_buf(input_dec input_buf input_buf_size input_info inpu
 
 Источник: [minimp3_ex.h:114](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L114) · [minimp3_ex.h:115](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L115)
 
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: minimp3: mp3dec_load_buf](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L115)
+
 
 <a id="method-capi_b387f78a758f511f"></a>
 ## `mp3dec_load_cb`
@@ -684,10 +716,10 @@ audio\minimp3\mp3dec_load_buf(input_dec input_buf input_buf_size input_info inpu
 | `dec` | `@mp3dec_t` | — |
 | `io` | `@mp3dec_io_t` | — |
 | `buf` | `@uint8_t` | — |
-| `buf_size` | `size_t` | — |
+| `buf_size` | `size_t` | Длина или размер данных, на которые ссылается `buf`. † |
 | `info` | `@mp3dec_file_info_t` | — |
 | `progress_cb` | `MP3D_PROGRESS_CB` | — |
-| `user_data` | `@` | — |
+| `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 **Тип результата LMX:** `int`.
 
@@ -707,7 +739,7 @@ audio\minimp3\mp3dec_load_cb(input_dec input_io input_buf input_buf_size input_i
 
 Источник: [minimp3_ex.h:116](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L116)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: minimp3: mp3dec_load_cb](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L116)
 
 
 <a id="method-capi_09ef368158620a73"></a>
@@ -721,7 +753,7 @@ audio\minimp3\mp3dec_load_cb(input_dec input_io input_buf input_buf_size input_i
 | `file_name` | `const_wchar_t_ptr` | — |
 | `info` | `@mp3dec_file_info_t` | — |
 | `progress_cb` | `MP3D_PROGRESS_CB` | — |
-| `user_data` | `@` | — |
+| `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 **Тип результата LMX:** `int`.
 
@@ -741,4 +773,4 @@ audio\minimp3\mp3dec_load_w(input_dec input_file_name input_info input_progress_
 
 Источник: [minimp3_ex.h:135](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L135)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Репозиторий: minimp3: mp3dec_load_w](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99446b34614e1e7f17f09dc2e82/minimp3_ex.h#L135)

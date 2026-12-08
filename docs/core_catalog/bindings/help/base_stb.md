@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_9ffe55bb7492a493"></a>
 ## `hexwave_change`
 
@@ -44,6 +46,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_hexwave.h:242](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_hexwave.h#L242) · [stb_hexwave.h:249](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_hexwave.h#L249)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_612c5e95808b5b36"></a>
 ## `hexwave_create`
@@ -78,6 +82,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_hexwave.h:239](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_hexwave.h#L239) · [stb_hexwave.h:241](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_hexwave.h#L241)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_16f4cf6b52e69e2f"></a>
 ## `hexwave_generate_samples`
@@ -86,7 +92,7 @@ Source: [stb_hexwave.h:239](https://github.com/nothings/stb/blob/6b5799bae8a1fe3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `output` | `@float` | — |
+| `output` | `@float` | Storage for the result produced by the operation. † |
 | `num_samples` | `int` | — |
 | `hex` | `@HexWave` | — |
 | `freq` | `float` | — |
@@ -110,6 +116,8 @@ image\stb\hexwave_generate_samples(input_output input_num_samples input_hex inpu
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [stb_hexwave.h:250](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_hexwave.h#L250) · [stb_hexwave.h:252](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_hexwave.h#L252)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_bb1dbabe2b2e2978"></a>
@@ -143,6 +151,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_hexwave.h:556](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_hexwave.h#L556) · [stb_hexwave.h:228](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_hexwave.h#L228)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_91d4e43789850ccd"></a>
 ## `hexwave_shutdown`
@@ -175,6 +185,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_hexwave.h:229](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_hexwave.h#L229) · [stb_hexwave.h:238](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_hexwave.h#L238)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_4b76c15cc15e2fe9"></a>
 ## `stb_c_lexer_get_location`
@@ -204,6 +216,8 @@ image\stb\stb_c_lexer_get_location(input_lexer input_where input_loc)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [stb_c_lexer.h:164](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_c_lexer.h#L164) · [stb_c_lexer.h:172](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_c_lexer.h#L172)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_1afa0594bb19df85"></a>
@@ -240,6 +254,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_c_lexer.h:151](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_c_lexer.h#L151) · [stb_c_lexer.h:163](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_c_lexer.h#L163)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_66dcdec71640afa6"></a>
 ## `stb_c_lexer_init`
@@ -272,6 +288,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_c_lexer.h:297](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_c_lexer.h#L297) · [stb_c_lexer.h:150](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_c_lexer.h#L150)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_53676c15ead4d085"></a>
 ## `stb_compress_bc4_block`
@@ -280,7 +298,7 @@ Source: [stb_c_lexer.h:297](https://github.com/nothings/stb/blob/6b5799bae8a1fe3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@uchar` | — |
+| `dest` | `@uchar` | Destination storage for the operation result. † |
 | `src_r_one_byte_per_pixel` | `const_uchar_ptr` | — |
 
 **LMX result type:** `STBDDEF_void`.
@@ -301,7 +319,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_dxt.h:60](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_dxt.h#L60)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_8e54211c2571b933"></a>
@@ -311,7 +329,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@uchar` | — |
+| `dest` | `@uchar` | Destination storage for the operation result. † |
 | `src_rg_two_byte_per_pixel` | `const_uchar_ptr` | — |
 
 **LMX result type:** `STBDDEF_void`.
@@ -332,7 +350,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_dxt.h:61](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_dxt.h#L61)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_a195492b4a42878c"></a>
@@ -342,7 +360,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@uchar` | — |
+| `dest` | `@uchar` | Destination storage for the operation result. † |
 | `src_rgba_four_bytes_per_pixel` | `const_uchar_ptr` | — |
 | `alpha` | `int` | — |
 | `mode` | `int` | — |
@@ -365,7 +383,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_dxt.h:59](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_dxt.h#L59)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_6da1feb467611d74"></a>
@@ -375,8 +393,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value_to_be_divided` | `int` | — |
-| `value_to_divide_by` | `int` | — |
+| `value_to_be_divided` | `int` | Dividend of the integer division operation. † |
+| `value_to_divide_by` | `int` | Divisor of the integer division operation. † |
 
 **LMX result type:** `int`.
 
@@ -396,7 +414,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_divide.h:83](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_divide.h#L83)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_39ab95dbb7d5c659"></a>
@@ -406,8 +424,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value_to_be_divided` | `int` | — |
-| `value_to_divide_by` | `int` | — |
+| `value_to_be_divided` | `int` | Dividend of the integer division operation. † |
+| `value_to_divide_by` | `int` | Divisor of the integer division operation. † |
 
 **LMX result type:** `int`.
 
@@ -427,7 +445,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_divide.h:82](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_divide.h#L82)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_39e65f8f6d8fb969"></a>
@@ -437,8 +455,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value_to_be_divided` | `int` | — |
-| `value_to_divide_by` | `int` | — |
+| `value_to_be_divided` | `int` | Dividend of the integer division operation. † |
+| `value_to_divide_by` | `int` | Divisor of the integer division operation. † |
 
 **LMX result type:** `int`.
 
@@ -458,7 +476,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_divide.h:81](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_divide.h#L81)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_10bb9e9335d8c255"></a>
@@ -468,7 +486,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const_char_ptr` | — |
+| `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 | `inject` | `const_char_ptr` | — |
 | `path_to_includes` | `const_char_ptr` | — |
 | `error` | `char_array_256_parameter` | — |
@@ -492,6 +510,8 @@ image\stb\stb_include_file(input_filename input_inject input_path_to_includes in
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [stb_include.h:76](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_include.h#L76) · [stb_include.h:78](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_include.h#L78)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_2fc037672ca2e91b"></a>
@@ -521,6 +541,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_include.h:80](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_include.h#L80) · [stb_include.h:81](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_include.h#L81)
 
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_c5643ba4d958ca38"></a>
 ## `stb_include_string`
@@ -529,7 +551,7 @@ Source: [stb_include.h:80](https://github.com/nothings/stb/blob/6b5799bae8a1fe37
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const_char_ptr` | — |
+| `str` | `const_char_ptr` | Character data processed by this text operation. † |
 | `inject` | `const_char_ptr` | — |
 | `path_to_includes` | `const_char_ptr` | — |
 | `filename_for_line_directive` | `const_char_ptr` | — |
@@ -554,6 +576,8 @@ image\stb\stb_include_string(input_str input_inject input_path_to_includes input
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [stb_include.h:70](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_include.h#L70) · [stb_include.h:71](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_include.h#L71)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_8d28245e2bee953e"></a>
@@ -590,6 +614,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_include.h:73](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_include.h#L73) · [stb_include.h:74](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_include.h#L74)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_a84a54298b712ddd"></a>
 ## `stb_leakcheck_calloc`
@@ -623,6 +649,8 @@ Source: [stb_leakcheck.h:158](https://github.com/nothings/stb/blob/6b5799bae8a1f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: calloc (related C operation)](https://devdocs.io/c/memory/calloc) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_3cbc31fd45903c4e"></a>
 ## `stb_leakcheck_dumpmem`
@@ -648,6 +676,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [stb_leakcheck.h:161](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_leakcheck.h#L161)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_c2ebc08b984b8042"></a>
@@ -676,6 +706,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [stb_leakcheck.h:160](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_leakcheck.h#L160)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_07a8956af23d230e"></a>
@@ -708,6 +740,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [stb_leakcheck.h:157](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_leakcheck.h#L157)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_fe7effb7d0d8e951"></a>
@@ -742,6 +776,8 @@ Source: [stb_leakcheck.h:159](https://github.com/nothings/stb/blob/6b5799bae8a1f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: realloc (related C operation)](https://devdocs.io/c/memory/realloc) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_fb06337e95c622d7"></a>
 ## `stb_mod_eucl`
@@ -750,8 +786,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value_to_be_divided` | `int` | — |
-| `value_to_divide_by` | `int` | — |
+| `value_to_be_divided` | `int` | Dividend of the integer division operation. † |
+| `value_to_divide_by` | `int` | Divisor of the integer division operation. † |
 
 **LMX result type:** `int`.
 
@@ -771,7 +807,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_divide.h:86](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_divide.h#L86)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_cf6cf2931639ebc3"></a>
@@ -781,8 +817,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value_to_be_divided` | `int` | — |
-| `value_to_divide_by` | `int` | — |
+| `value_to_be_divided` | `int` | Dividend of the integer division operation. † |
+| `value_to_divide_by` | `int` | Divisor of the integer division operation. † |
 
 **LMX result type:** `int`.
 
@@ -802,7 +838,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_divide.h:85](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_divide.h#L85)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_5b1fcd9f44886e77"></a>
@@ -812,8 +848,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value_to_be_divided` | `int` | — |
-| `value_to_divide_by` | `int` | — |
+| `value_to_be_divided` | `int` | Dividend of the integer division operation. † |
+| `value_to_divide_by` | `int` | Divisor of the integer division operation. † |
 
 **LMX result type:** `int`.
 
@@ -833,7 +869,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_divide.h:84](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_divide.h#L84)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_f1c35c9c4e3f33b4"></a>
@@ -870,6 +906,8 @@ Source: [stb_perlin.h:121](https://github.com/nothings/stb/blob/6b5799bae8a1fe37
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Perlin noise](https://en.wikipedia.org/wiki/Perlin_noise) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_43db81fc6c524cbf"></a>
 ## `stb_perlin_noise3`
@@ -905,6 +943,8 @@ Source: [stb_perlin.h:111](https://github.com/nothings/stb/blob/6b5799bae8a1fe37
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Perlin noise](https://en.wikipedia.org/wiki/Perlin_noise) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_31e77bc04acc5963"></a>
 ## `stb_perlin_noise3_derivatives`
@@ -919,7 +959,7 @@ The retained source has no individual prose comment for this declaration. The si
 | `x_wrap` | `int` | — |
 | `y_wrap` | `int` | — |
 | `z_wrap` | `int` | — |
-| `seed` | `int` | — |
+| `seed` | `int` | Seed selecting the deterministic noise variation. † |
 | `dx` | `@float` | — |
 | `dy` | `@float` | — |
 | `dz` | `@float` | — |
@@ -942,7 +982,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_perlin.h:119](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_perlin.h#L119)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Perlin noise](https://en.wikipedia.org/wiki/Perlin_noise) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_1ce1760ce1111811"></a>
@@ -958,7 +998,7 @@ The retained source has no individual prose comment for this declaration. The si
 | `x_wrap` | `int` | — |
 | `y_wrap` | `int` | — |
 | `z_wrap` | `int` | — |
-| `seed` | `int` | — |
+| `seed` | `int` | Seed selecting the deterministic noise variation. † |
 
 **LMX result type:** `float`.
 
@@ -978,7 +1018,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_perlin.h:117](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_perlin.h#L117)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Perlin noise](https://en.wikipedia.org/wiki/Perlin_noise) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_83d6ee6775c718ed"></a>
@@ -994,7 +1034,7 @@ The retained source has no individual prose comment for this declaration. The si
 | `x_wrap` | `int` | — |
 | `y_wrap` | `int` | — |
 | `z_wrap` | `int` | — |
-| `seed` | `uchar` | — |
+| `seed` | `uchar` | Seed selecting the deterministic noise variation. † |
 
 **LMX result type:** `float`.
 
@@ -1014,7 +1054,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_perlin.h:118](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_perlin.h#L118)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Perlin noise](https://en.wikipedia.org/wiki/Perlin_noise) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_6193233e15f55521"></a>
@@ -1052,6 +1092,8 @@ Source: [stb_perlin.h:120](https://github.com/nothings/stb/blob/6b5799bae8a1fe37
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Perlin noise](https://en.wikipedia.org/wiki/Perlin_noise) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_8740dbae905613df"></a>
 ## `stb_perlin_turbulence_noise3`
@@ -1087,6 +1129,8 @@ Source: [stb_perlin.h:122](https://github.com/nothings/stb/blob/6b5799bae8a1fe37
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Perlin noise](https://en.wikipedia.org/wiki/Perlin_noise) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_9c40e5826bd2e1d6"></a>
 ## `stbcc_get_unique_id`
@@ -1118,6 +1162,8 @@ image\stb\stbcc_get_unique_id(input_g input_x input_y)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [stb_connected_components.h:133](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L133) · [stb_connected_components.h:135](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L135)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_f4f68748e9e2c5b4"></a>
@@ -1151,6 +1197,8 @@ This operation takes no arguments. Its native build profile and documented prere
 
 Source: [stb_connected_components.h:95](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L95) · [stb_connected_components.h:101](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L101)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_467a2d02c0bdd49f"></a>
 ## `stbcc_init_grid`
@@ -1181,6 +1229,8 @@ image\stb\stbcc_init_grid(input_g input_map input_w input_h)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [stb_connected_components.h:103](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L103) · [stb_connected_components.h:104](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L104)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_10bfab31d13a94a6"></a>
@@ -1216,6 +1266,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_connected_components.h:116](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L116) · [stb_connected_components.h:117](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L117)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_f782f266dbbe23e2"></a>
 ## `stbcc_query_grid_open`
@@ -1247,6 +1299,8 @@ image\stb\stbcc_query_grid_open(input_g input_x input_y)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [stb_connected_components.h:130](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L130) · [stb_connected_components.h:131](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L131)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_487151b028e10e0b"></a>
@@ -1281,6 +1335,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_connected_components.h:120](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L120) · [stb_connected_components.h:127](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L127)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_bec6d8d551a229a3"></a>
 ## `stbcc_update_batch_end`
@@ -1308,6 +1364,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [stb_connected_components.h:128](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L128)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_becf28a738447ad2"></a>
@@ -1345,6 +1403,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_connected_components.h:107](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L107) · [stb_connected_components.h:114](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L114)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_5af6aae7126dd558"></a>
 ## `stbds_arrfreef`
@@ -1372,6 +1432,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [stb_ds.h:535](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L535)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_1c35c966fdd19f62"></a>
@@ -1409,6 +1471,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_ds.h:812](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L812) · [stb_ds.h:534](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L534)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_6211526ca91c9657"></a>
 ## `stbds_hash_bytes`
@@ -1419,7 +1483,7 @@ Source: [stb_ds.h:812](https://github.com/nothings/stb/blob/6b5799bae8a1fe379269
 |---|---|---|
 | `p` | `@` | — |
 | `len` | `size_t` | — |
-| `seed` | `size_t` | — |
+| `seed` | `size_t` | Seed mixed into the hash calculation. † |
 
 **LMX result type:** `size_t`.
 
@@ -1441,6 +1505,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_ds.h:517](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L517) · [stb_ds.h:518](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L518)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_bcca1658f75dc7f9"></a>
 ## `stbds_hash_string`
@@ -1449,8 +1515,8 @@ Source: [stb_ds.h:517](https://github.com/nothings/stb/blob/6b5799bae8a1fe379269
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `@char` | — |
-| `seed` | `size_t` | — |
+| `str` | `@char` | Character data processed by this text operation. † |
+| `seed` | `size_t` | Seed mixed into the hash calculation. † |
 
 **LMX result type:** `size_t`.
 
@@ -1470,7 +1536,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_ds.h:519](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L519)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_54e384ec538dab20"></a>
@@ -1483,7 +1549,7 @@ The retained source has no individual prose comment for this declaration. The si
 | `a` | `@` | — |
 | `elemsize` | `size_t` | — |
 | `key` | `const_void_ptr` | — |
-| `keysize` | `size_t` | — |
+| `keysize` | `size_t` | Length or extent of the data referenced by `key`. † |
 | `keyoffset` | `size_t` | — |
 | `mode` | `int` | — |
 
@@ -1505,7 +1571,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_ds.h:541](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L541)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_e05defe3141c41e9"></a>
@@ -1536,6 +1602,8 @@ Source: [stb_ds.h:536](https://github.com/nothings/stb/blob/6b5799bae8a1fe379269
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_f794267d886a135f"></a>
 ## `stbds_hmget_key`
@@ -1547,7 +1615,7 @@ The retained source has no individual prose comment for this declaration. The si
 | `a` | `@` | — |
 | `elemsize` | `size_t` | — |
 | `key` | `const_void_ptr` | — |
-| `keysize` | `size_t` | — |
+| `keysize` | `size_t` | Length or extent of the data referenced by `key`. † |
 | `mode` | `int` | — |
 
 **LMX result type:** `@`.
@@ -1568,7 +1636,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_ds.h:537](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L537)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_5ddb6bd12218d75c"></a>
@@ -1581,7 +1649,7 @@ The retained source has no individual prose comment for this declaration. The si
 | `a` | `@` | — |
 | `elemsize` | `size_t` | — |
 | `key` | `const_void_ptr` | — |
-| `keysize` | `size_t` | — |
+| `keysize` | `size_t` | Length or extent of the data referenced by `key`. † |
 | `temp` | `@ptrdiff_t` | — |
 | `mode` | `int` | — |
 
@@ -1603,7 +1671,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_ds.h:538](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L538)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_9d091ee7573457a6"></a>
@@ -1636,6 +1704,8 @@ Source: [stb_ds.h:543](https://github.com/nothings/stb/blob/6b5799bae8a1fe379269
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_1f2a5c9bca062d35"></a>
 ## `stbds_hmput_default`
@@ -1667,6 +1737,8 @@ Source: [stb_ds.h:539](https://github.com/nothings/stb/blob/6b5799bae8a1fe379269
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_657ae7af41d95dd2"></a>
 ## `stbds_hmput_key`
@@ -1678,7 +1750,7 @@ The retained source has no individual prose comment for this declaration. The si
 | `a` | `@` | — |
 | `elemsize` | `size_t` | — |
 | `key` | `const_void_ptr` | — |
-| `keysize` | `size_t` | — |
+| `keysize` | `size_t` | Length or extent of the data referenced by `key`. † |
 | `mode` | `int` | — |
 
 **LMX result type:** `@`.
@@ -1699,7 +1771,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_ds.h:540](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L540)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_5bd3b03bb8fc2135"></a>
@@ -1709,7 +1781,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `seed` | `size_t` | — |
+| `seed` | `size_t` | Seed mixed into the hash calculation. † |
 
 ```c
 extern void stbds_rand_seed ( size_t seed )
@@ -1728,6 +1800,8 @@ seq\stb\stbds_rand_seed(input_seed)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [stb_ds.h:514](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L514) · [stb_ds.h:515](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L515)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_1c0923d7e39681fe"></a>
@@ -1760,6 +1834,8 @@ Source: [stb_ds.h:542](https://github.com/nothings/stb/blob/6b5799bae8a1fe379269
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_c0df1e39f82fde06"></a>
 ## `stbds_stralloc`
@@ -1769,7 +1845,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `a` | `@stbds_string_arena` | — |
-| `str` | `@char` | — |
+| `str` | `@char` | Character data processed by this text operation. † |
 
 **LMX result type:** `@char`.
 
@@ -1789,7 +1865,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_ds.h:523](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L523)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_893096e1f030d522"></a>
@@ -1819,6 +1895,8 @@ Source: [stb_ds.h:524](https://github.com/nothings/stb/blob/6b5799bae8a1fe379269
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_361fda3e73429a48"></a>
 ## `stbds_unit_tests`
@@ -1844,6 +1922,8 @@ seq\stb\stbds_unit_tests()
 This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 Source: [stb_ds.h:526](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L526) · [stb_ds.h:527](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L527)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_1a428404bb9918e3"></a>
@@ -1879,6 +1959,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_herringbone_wang_tile.h:179](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_herringbone_wang_tile.h#L179) · [stb_herringbone_wang_tile.h:183](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_herringbone_wang_tile.h#L183)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_88cde5c564e536f0"></a>
 ## `stbhw_free_tileset`
@@ -1906,6 +1988,8 @@ image\stb\stbhw_free_tileset(input_ts)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [stb_herringbone_wang_tile.h:186](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_herringbone_wang_tile.h#L186) · [stb_herringbone_wang_tile.h:187](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_herringbone_wang_tile.h#L187)
+
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_8db19f06df79f425"></a>
@@ -1942,6 +2026,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_herringbone_wang_tile.h:189](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_herringbone_wang_tile.h#L189) · [stb_herringbone_wang_tile.h:193](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_herringbone_wang_tile.h#L193)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_cacd7946fdd106cd"></a>
 ## `stbhw_get_last_error`
@@ -1969,6 +2055,8 @@ image\stb\stbhw_get_last_error()
 This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 Source: [stb_herringbone_wang_tile.h:176](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_herringbone_wang_tile.h#L176) · [stb_herringbone_wang_tile.h:177](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_herringbone_wang_tile.h#L177)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_0853a51ca9ccf512"></a>
@@ -1999,6 +2087,8 @@ image\stb\stbhw_get_template_size(input_c input_w input_h)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [stb_herringbone_wang_tile.h:247](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_herringbone_wang_tile.h#L247) · [stb_herringbone_wang_tile.h:248](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_herringbone_wang_tile.h#L248)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_d6e525df10f9f125"></a>
@@ -2034,6 +2124,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_herringbone_wang_tile.h:250](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_herringbone_wang_tile.h#L250) · [stb_herringbone_wang_tile.h:251](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_herringbone_wang_tile.h#L251)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_0648a58f911d6bc7"></a>
 ## `stbi_convert_iphone_png_to_rgb`
@@ -2061,6 +2153,8 @@ image\stb\stbi_convert_iphone_png_to_rgb(input_flag_true_if_should_convert)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [stb_image.h:577](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L577) · [stb_image.h:579](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L579)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_convert_iphone_png_to_rgb](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L579)
 
 
 <a id="method-capi_69a41aa08169ad1b"></a>
@@ -2090,6 +2184,8 @@ Source: [stb_image.h:588](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_convert_iphone_png_to_rgb_thread](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L588)
+
 
 <a id="method-capi_da7cb34b0f3634d0"></a>
 ## `stbi_convert_wchar_to_utf8`
@@ -2099,8 +2195,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `buffer` | `@char` | — |
-| `bufferlen` | `size_t` | — |
-| `input` | `const_wchar_t_ptr` | — |
+| `bufferlen` | `size_t` | Length or extent of the data referenced by `buffer`. † |
+| `input` | `const_wchar_t_ptr` | Input data consumed by the operation. † |
 
 **LMX result type:** `int`.
 
@@ -2120,7 +2216,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image.h:479](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L479)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_convert_wchar_to_utf8](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L479)
 
 
 <a id="method-capi_9faf0fed717456d1"></a>
@@ -2150,6 +2246,8 @@ Source: [stb_image.h:530](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_failure_reason](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L530)
+
 
 <a id="method-capi_07b5de06ebbabf2a"></a>
 ## `stbi_flip_vertically_on_write`
@@ -2178,6 +2276,8 @@ Source: [stb_image_write.h:227](https://github.com/nothings/stb/blob/6b5799bae8a
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_b1abc6016d0def3c"></a>
 ## `stbi_hdr_to_ldr_gamma`
@@ -2186,7 +2286,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `gamma` | `float` | — |
+| `gamma` | `float` | Gamma setting for HDR/LDR value conversion. † |
 
 ```c
 STBIDEF void stbi_hdr_to_ldr_gamma ( float gamma )
@@ -2204,7 +2304,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image.h:510](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L510)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_hdr_to_ldr_gamma](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L510)
 
 
 <a id="method-capi_0017123b4dd58aa7"></a>
@@ -2214,7 +2314,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `scale` | `float` | — |
+| `scale` | `float` | Scaling factor for HDR/LDR value conversion. † |
 
 ```c
 STBIDEF void stbi_hdr_to_ldr_scale ( float scale )
@@ -2232,7 +2332,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image.h:511](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L511)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_hdr_to_ldr_scale](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L511)
 
 
 <a id="method-capi_9f0f827715e7044d"></a>
@@ -2262,6 +2362,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image.h:532](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L532) · [stb_image.h:533](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L533)
 
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_image_free](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L533)
+
 
 <a id="method-capi_924ba7fe92dcc409"></a>
 ## `stbi_info`
@@ -2270,10 +2372,10 @@ Source: [stb_image.h:532](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const_char_ptr` | — |
-| `x` | `@int` | — |
-| `y` | `@int` | — |
-| `comp` | `@int` | — |
+| `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
+| `x` | `@int` | Storage for the decoded image width. † |
+| `y` | `@int` | Storage for the decoded image height. † |
+| `comp` | `@int` | Number of components/channels reported or used for the image. † |
 
 **LMX result type:** `int`.
 
@@ -2293,7 +2395,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image.h:564](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L564)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_info](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L564)
 
 
 <a id="method-capi_8ffb8d0cef572122"></a>
@@ -2303,7 +2405,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const_char_ptr` | — |
+| `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 
 **LMX result type:** `stbi_info_res`.
 
@@ -2323,7 +2425,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image.h:553](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L553)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_info2](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L553)
 
 
 <a id="method-capi_ed6f87da2f145640"></a>
@@ -2333,8 +2435,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `clbk` | `@stbi_io_callbacks_const` | — |
-| `user` | `@` | — |
+| `clbk` | `@stbi_io_callbacks_const` | Callbacks that supply input data to the image decoder. † |
+| `user` | `@` | Application context passed to the image-decoding callbacks. † |
 
 **LMX result type:** `stbi_info_res`.
 
@@ -2354,7 +2456,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image.h:550](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L550)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_info2_from_callbacks](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L550)
 
 
 <a id="method-capi_0965de590fb48fb2"></a>
@@ -2364,7 +2466,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@FILE` | — |
+| `f` | `@FILE` | C file stream used by the operation. † |
 
 **LMX result type:** `stbi_info_res`.
 
@@ -2384,7 +2486,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image.h:554](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L554)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_info2_from_file](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L554)
 
 
 <a id="method-capi_208e4a6c1cac3d19"></a>
@@ -2417,6 +2519,8 @@ Source: [stb_image.h:549](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_info2_from_memory](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L549)
+
 
 <a id="method-capi_9c7079c3f82437d7"></a>
 ## `stbi_info_from_callbacks`
@@ -2425,11 +2529,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `clbk` | `@stbi_io_callbacks_const` | — |
-| `user` | `@` | — |
-| `x` | `@int` | — |
-| `y` | `@int` | — |
-| `comp` | `@int` | — |
+| `clbk` | `@stbi_io_callbacks_const` | Callbacks that supply input data to the image decoder. † |
+| `user` | `@` | Application context passed to the image-decoding callbacks. † |
+| `x` | `@int` | Storage for the decoded image width. † |
+| `y` | `@int` | Storage for the decoded image height. † |
+| `comp` | `@int` | Number of components/channels reported or used for the image. † |
 
 **LMX result type:** `int`.
 
@@ -2449,7 +2553,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image.h:559](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L559)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_info_from_callbacks](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L559)
 
 
 <a id="method-capi_70315afc7cd80d80"></a>
@@ -2459,10 +2563,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@FILE` | — |
-| `x` | `@int` | — |
-| `y` | `@int` | — |
-| `comp` | `@int` | — |
+| `f` | `@FILE` | C file stream used by the operation. † |
+| `x` | `@int` | Storage for the decoded image width. † |
+| `y` | `@int` | Storage for the decoded image height. † |
+| `comp` | `@int` | Number of components/channels reported or used for the image. † |
 
 **LMX result type:** `int`.
 
@@ -2482,7 +2586,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image.h:565](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L565)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_info_from_file](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L565)
 
 
 <a id="method-capi_12797a4bed6a8c3c"></a>
@@ -2494,9 +2598,9 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `buffer` | `@stbi_uc_const` | — |
 | `len` | `int` | — |
-| `x` | `@int` | — |
-| `y` | `@int` | — |
-| `comp` | `@int` | — |
+| `x` | `@int` | Storage for the decoded image width. † |
+| `y` | `@int` | Storage for the decoded image height. † |
+| `comp` | `@int` | Number of components/channels reported or used for the image. † |
 
 **LMX result type:** `int`.
 
@@ -2518,6 +2622,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image.h:557](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L557) · [stb_image.h:558](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L558)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_info_from_memory](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L558)
+
 
 <a id="method-capi_3889ece2565c1dea"></a>
 ## `stbi_is_16_bit`
@@ -2526,7 +2632,7 @@ Source: [stb_image.h:557](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const_char_ptr` | — |
+| `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 
 **LMX result type:** `int`.
 
@@ -2546,7 +2652,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image.h:566](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L566)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_is_16_bit](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L566)
 
 
 <a id="method-capi_d373e22fe50229ee"></a>
@@ -2556,8 +2662,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `clbk` | `@stbi_io_callbacks_const` | — |
-| `user` | `@` | — |
+| `clbk` | `@stbi_io_callbacks_const` | Callbacks that supply input data to the image decoder. † |
+| `user` | `@` | Application context passed to the image-decoding callbacks. † |
 
 **LMX result type:** `int`.
 
@@ -2577,7 +2683,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image.h:561](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L561)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_is_16_bit_from_callbacks](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L561)
 
 
 <a id="method-capi_6360e5466c592f45"></a>
@@ -2587,7 +2693,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@FILE` | — |
+| `f` | `@FILE` | C file stream used by the operation. † |
 
 **LMX result type:** `int`.
 
@@ -2607,7 +2713,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image.h:567](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L567)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_is_16_bit_from_file](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L567)
 
 
 <a id="method-capi_8bff1819179428f3"></a>
@@ -2640,6 +2746,8 @@ Source: [stb_image.h:560](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_is_16_bit_from_memory](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L560)
+
 
 <a id="method-capi_5957a98128561320"></a>
 ## `stbi_is_hdr`
@@ -2648,7 +2756,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const_char_ptr` | — |
+| `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 
 **LMX result type:** `int`.
 
@@ -2668,7 +2776,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image.h:523](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L523)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_is_hdr](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L523)
 
 
 <a id="method-capi_8b9b91bed27dff0c"></a>
@@ -2678,8 +2786,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `clbk` | `@stbi_io_callbacks_const` | — |
-| `user` | `@` | — |
+| `clbk` | `@stbi_io_callbacks_const` | Callbacks that supply input data to the image decoder. † |
+| `user` | `@` | Application context passed to the image-decoding callbacks. † |
 
 **LMX result type:** `int`.
 
@@ -2699,7 +2807,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image.h:520](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L520)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_is_hdr_from_callbacks](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L520)
 
 
 <a id="method-capi_aab5484293591037"></a>
@@ -2709,7 +2817,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@FILE` | — |
+| `f` | `@FILE` | C file stream used by the operation. † |
 
 **LMX result type:** `int`.
 
@@ -2729,7 +2837,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image.h:524](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L524)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_is_hdr_from_file](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L524)
 
 
 <a id="method-capi_8b38869fa315f23e"></a>
@@ -2762,6 +2870,8 @@ Source: [stb_image.h:521](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_is_hdr_from_memory](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L521)
+
 
 <a id="method-capi_e788f47e5c5540ce"></a>
 ## `stbi_ldr_to_hdr_gamma`
@@ -2770,7 +2880,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `gamma` | `float` | — |
+| `gamma` | `float` | Gamma setting for HDR/LDR value conversion. † |
 
 ```c
 STBIDEF void stbi_ldr_to_hdr_gamma ( float gamma )
@@ -2788,7 +2898,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image.h:515](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L515)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_ldr_to_hdr_gamma](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L515)
 
 
 <a id="method-capi_73d10a9ddf44a605"></a>
@@ -2798,7 +2908,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `scale` | `float` | — |
+| `scale` | `float` | Scaling factor for HDR/LDR value conversion. † |
 
 ```c
 STBIDEF void stbi_ldr_to_hdr_scale ( float scale )
@@ -2816,7 +2926,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image.h:516](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L516)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_ldr_to_hdr_scale](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L516)
 
 
 <a id="method-capi_ef4d228ee73a8300"></a>
@@ -2826,11 +2936,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const_char_ptr` | — |
-| `x` | `@int` | — |
-| `y` | `@int` | — |
-| `channels_in_file` | `@int` | — |
-| `desired_channels` | `int` | — |
+| `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
+| `x` | `@int` | Storage for the decoded image width. † |
+| `y` | `@int` | Storage for the decoded image height. † |
+| `channels_in_file` | `@int` | Number of components/channels reported or used for the image. † |
+| `desired_channels` | `int` | Requested number of channels in the decoded image. † |
 
 **LMX result type:** `@stbi_uc`.
 
@@ -2850,7 +2960,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image.h:469](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L469)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_load](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L469)
 
 
 <a id="method-capi_f3d1c88d30a1d8ac"></a>
@@ -2860,11 +2970,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const_char_ptr` | — |
-| `x` | `@int` | — |
-| `y` | `@int` | — |
-| `channels_in_file` | `@int` | — |
-| `desired_channels` | `int` | — |
+| `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
+| `x` | `@int` | Storage for the decoded image width. † |
+| `y` | `@int` | Storage for the decoded image height. † |
+| `channels_in_file` | `@int` | Number of components/channels reported or used for the image. † |
+| `desired_channels` | `int` | Requested number of channels in the decoded image. † |
 
 **LMX result type:** `@stbi_us`.
 
@@ -2884,7 +2994,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image.h:491](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L491)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_load_16](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L491)
 
 
 <a id="method-capi_52b404e7dfec095c"></a>
@@ -2894,12 +3004,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `clbk` | `@stbi_io_callbacks_const` | — |
-| `user` | `@` | — |
-| `x` | `@int` | — |
-| `y` | `@int` | — |
-| `channels_in_file` | `@int` | — |
-| `desired_channels` | `int` | — |
+| `clbk` | `@stbi_io_callbacks_const` | Callbacks that supply input data to the image decoder. † |
+| `user` | `@` | Application context passed to the image-decoding callbacks. † |
+| `x` | `@int` | Storage for the decoded image width. † |
+| `y` | `@int` | Storage for the decoded image height. † |
+| `channels_in_file` | `@int` | Number of components/channels reported or used for the image. † |
+| `desired_channels` | `int` | Requested number of channels in the decoded image. † |
 
 **LMX result type:** `@stbi_us`.
 
@@ -2919,7 +3029,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image.h:488](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L488)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_load_16_from_callbacks](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L488)
 
 
 <a id="method-capi_1a22a48a124f22b0"></a>
@@ -2931,10 +3041,10 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `buffer` | `@stbi_uc_const` | — |
 | `len` | `int` | — |
-| `x` | `@int` | — |
-| `y` | `@int` | — |
-| `channels_in_file` | `@int` | — |
-| `desired_channels` | `int` | — |
+| `x` | `@int` | Storage for the decoded image width. † |
+| `y` | `@int` | Storage for the decoded image height. † |
+| `channels_in_file` | `@int` | Number of components/channels reported or used for the image. † |
+| `desired_channels` | `int` | Requested number of channels in the decoded image. † |
 
 **LMX result type:** `@stbi_us`.
 
@@ -2958,6 +3068,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image.h:482](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L482) · [stb_image.h:487](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L487)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_load_16_from_memory](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L487)
+
 
 <a id="method-capi_63f4398042afd023"></a>
 ## `stbi_load_from_callbacks`
@@ -2966,12 +3078,12 @@ Source: [stb_image.h:482](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `clbk` | `@stbi_io_callbacks_const` | — |
-| `user` | `@` | — |
-| `x` | `@int` | — |
-| `y` | `@int` | — |
-| `channels_in_file` | `@int` | — |
-| `desired_channels` | `int` | — |
+| `clbk` | `@stbi_io_callbacks_const` | Callbacks that supply input data to the image decoder. † |
+| `user` | `@` | Application context passed to the image-decoding callbacks. † |
+| `x` | `@int` | Storage for the decoded image width. † |
+| `y` | `@int` | Storage for the decoded image height. † |
+| `channels_in_file` | `@int` | Number of components/channels reported or used for the image. † |
+| `desired_channels` | `int` | Requested number of channels in the decoded image. † |
 
 **LMX result type:** `@stbi_uc`.
 
@@ -2991,7 +3103,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image.h:466](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L466)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_load_from_callbacks](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L466)
 
 
 <a id="method-capi_89715e7a5d12f9cc"></a>
@@ -3001,11 +3113,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@FILE` | — |
-| `x` | `@int` | — |
-| `y` | `@int` | — |
-| `channels_in_file` | `@int` | — |
-| `desired_channels` | `int` | — |
+| `f` | `@FILE` | C file stream used by the operation. † |
+| `x` | `@int` | Storage for the decoded image width. † |
+| `y` | `@int` | Storage for the decoded image height. † |
+| `channels_in_file` | `@int` | Number of components/channels reported or used for the image. † |
+| `desired_channels` | `int` | Requested number of channels in the decoded image. † |
 
 **LMX result type:** `@stbi_uc`.
 
@@ -3025,7 +3137,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image.h:470](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L470)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_load_from_file](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L470)
 
 
 <a id="method-capi_93e91ba8166864dd"></a>
@@ -3035,11 +3147,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@FILE` | — |
-| `x` | `@int` | — |
-| `y` | `@int` | — |
-| `channels_in_file` | `@int` | — |
-| `desired_channels` | `int` | — |
+| `f` | `@FILE` | C file stream used by the operation. † |
+| `x` | `@int` | Storage for the decoded image width. † |
+| `y` | `@int` | Storage for the decoded image height. † |
+| `channels_in_file` | `@int` | Number of components/channels reported or used for the image. † |
+| `desired_channels` | `int` | Requested number of channels in the decoded image. † |
 
 **LMX result type:** `@stbi_us`.
 
@@ -3059,7 +3171,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image.h:492](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L492)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_load_from_file_16](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L492)
 
 
 <a id="method-capi_063ce5573bf961ee"></a>
@@ -3071,10 +3183,10 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `buffer` | `@stbi_uc_const` | — |
 | `len` | `int` | — |
-| `x` | `@int` | — |
-| `y` | `@int` | — |
-| `channels_in_file` | `@int` | — |
-| `desired_channels` | `int` | — |
+| `x` | `@int` | Storage for the decoded image width. † |
+| `y` | `@int` | Storage for the decoded image height. † |
+| `channels_in_file` | `@int` | Number of components/channels reported or used for the image. † |
+| `desired_channels` | `int` | Requested number of channels in the decoded image. † |
 
 **LMX result type:** `@stbi_uc`.
 
@@ -3098,6 +3210,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image.h:460](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L460) · [stb_image.h:465](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L465)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_load_from_memory](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L465)
+
 
 <a id="method-capi_b5b10c442ca2b571"></a>
 ## `stbi_load_gif_from_memory`
@@ -3109,10 +3223,10 @@ Source: [stb_image.h:460](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 | `buffer` | `@stbi_uc_const` | — |
 | `len` | `int` | — |
 | `delays` | `@@int` | — |
-| `x` | `@int` | — |
-| `y` | `@int` | — |
+| `x` | `@int` | Storage for the decoded image width. † |
+| `y` | `@int` | Storage for the decoded image height. † |
 | `z` | `@int` | — |
-| `comp` | `@int` | — |
+| `comp` | `@int` | Number of components/channels reported or used for the image. † |
 | `req_comp` | `int` | — |
 
 **LMX result type:** `@stbi_uc`.
@@ -3135,6 +3249,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image.h:471](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L471) · [stb_image.h:475](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L475)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_load_gif_from_memory](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L475)
+
 
 <a id="method-capi_e47d197b591ac2dc"></a>
 ## `stbi_loadf`
@@ -3143,11 +3259,11 @@ Source: [stb_image.h:471](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const_char_ptr` | — |
-| `x` | `@int` | — |
-| `y` | `@int` | — |
-| `channels_in_file` | `@int` | — |
-| `desired_channels` | `int` | — |
+| `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
+| `x` | `@int` | Storage for the decoded image width. † |
+| `y` | `@int` | Storage for the decoded image height. † |
+| `channels_in_file` | `@int` | Number of components/channels reported or used for the image. † |
+| `desired_channels` | `int` | Requested number of channels in the decoded image. † |
 
 **LMX result type:** `@float`.
 
@@ -3167,7 +3283,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image.h:504](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L504)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_loadf](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L504)
 
 
 <a id="method-capi_16e530e2fafb691d"></a>
@@ -3177,12 +3293,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `clbk` | `@stbi_io_callbacks_const` | — |
-| `user` | `@` | — |
-| `x` | `@int` | — |
-| `y` | `@int` | — |
-| `channels_in_file` | `@int` | — |
-| `desired_channels` | `int` | — |
+| `clbk` | `@stbi_io_callbacks_const` | Callbacks that supply input data to the image decoder. † |
+| `user` | `@` | Application context passed to the image-decoding callbacks. † |
+| `x` | `@int` | Storage for the decoded image width. † |
+| `y` | `@int` | Storage for the decoded image height. † |
+| `channels_in_file` | `@int` | Number of components/channels reported or used for the image. † |
+| `desired_channels` | `int` | Requested number of channels in the decoded image. † |
 
 **LMX result type:** `@float`.
 
@@ -3202,7 +3318,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image.h:501](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L501)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_loadf_from_callbacks](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L501)
 
 
 <a id="method-capi_8e39fc20fea207ce"></a>
@@ -3212,11 +3328,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@FILE` | — |
-| `x` | `@int` | — |
-| `y` | `@int` | — |
-| `channels_in_file` | `@int` | — |
-| `desired_channels` | `int` | — |
+| `f` | `@FILE` | C file stream used by the operation. † |
+| `x` | `@int` | Storage for the decoded image width. † |
+| `y` | `@int` | Storage for the decoded image height. † |
+| `channels_in_file` | `@int` | Number of components/channels reported or used for the image. † |
+| `desired_channels` | `int` | Requested number of channels in the decoded image. † |
 
 **LMX result type:** `@float`.
 
@@ -3236,7 +3352,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image.h:505](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L505)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_loadf_from_file](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L505)
 
 
 <a id="method-capi_2ecb151984dd9342"></a>
@@ -3248,10 +3364,10 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `buffer` | `@stbi_uc_const` | — |
 | `len` | `int` | — |
-| `x` | `@int` | — |
-| `y` | `@int` | — |
-| `channels_in_file` | `@int` | — |
-| `desired_channels` | `int` | — |
+| `x` | `@int` | Storage for the decoded image width. † |
+| `y` | `@int` | Storage for the decoded image height. † |
+| `channels_in_file` | `@int` | Number of components/channels reported or used for the image. † |
+| `desired_channels` | `int` | Requested number of channels in the decoded image. † |
 
 **LMX result type:** `@float`.
 
@@ -3274,6 +3390,8 @@ image\stb\stbi_loadf_from_memory(input_buffer input_len input_x input_y input_ch
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [stb_image.h:495](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L495) · [stb_image.h:500](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L500)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_loadf_from_memory](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L500)
 
 
 <a id="method-capi_f6a8bf57c199493f"></a>
@@ -3303,6 +3421,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image.h:581](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L581) · [stb_image.h:582](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L582)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_set_flip_vertically_on_load](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L582)
+
 
 <a id="method-capi_8aaf4d9f0d959019"></a>
 ## `stbi_set_flip_vertically_on_load_thread`
@@ -3330,6 +3450,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [stb_image.h:589](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L589)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_set_flip_vertically_on_load_thread](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L589)
 
 
 <a id="method-capi_fe812cfdf83974c7"></a>
@@ -3359,6 +3481,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image.h:572](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L572) · [stb_image.h:575](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L575)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_set_unpremultiply_on_load](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L575)
+
 
 <a id="method-capi_ef438d1748b09964"></a>
 ## `stbi_set_unpremultiply_on_load_thread`
@@ -3387,6 +3511,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image.h:584](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L584) · [stb_image.h:587](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L587)
 
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_set_unpremultiply_on_load_thread](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L587)
+
 
 <a id="method-capi_e7dac00cd0de75cd"></a>
 ## `stbi_write_bmp`
@@ -3395,11 +3521,11 @@ Source: [stb_image.h:584](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const_char_ptr` | — |
-| `w` | `int` | — |
-| `h` | `int` | — |
-| `comp` | `int` | — |
-| `data` | `const_void_ptr` | — |
+| `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
+| `w` | `int` | Width of the image processed by this operation. † |
+| `h` | `int` | Height of the image processed by this operation. † |
+| `comp` | `int` | Number of components/channels reported or used for the image. † |
+| `data` | `const_void_ptr` | Image pixels supplied to the image writer. † |
 
 **LMX result type:** `int`.
 
@@ -3419,7 +3545,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image_write.h:199](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_write.h#L199)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image compression](https://en.wikipedia.org/wiki/Image_compression) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_fe87935f800455ea"></a>
@@ -3429,12 +3555,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const_char_ptr` | — |
-| `w` | `int` | — |
-| `h` | `int` | — |
-| `comp` | `int` | — |
-| `data` | `const_void_ptr` | — |
-| `stride_in_bytes` | `ptrdiff_t` | — |
+| `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
+| `w` | `int` | Width of the image processed by this operation. † |
+| `h` | `int` | Height of the image processed by this operation. † |
+| `comp` | `int` | Number of components/channels reported or used for the image. † |
+| `data` | `const_void_ptr` | Image pixels supplied to the image writer. † |
+| `stride_in_bytes` | `ptrdiff_t` | Distance in bytes between adjacent image rows. † |
 
 **LMX result type:** `int`.
 
@@ -3454,7 +3580,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image_write.h:204](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_write.h#L204)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image compression](https://en.wikipedia.org/wiki/Image_compression) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_196ddfa85b99d7ce"></a>
@@ -3464,13 +3590,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `@stbi_write_func` | — |
-| `context` | `@` | — |
-| `w` | `int` | — |
-| `h` | `int` | — |
-| `comp` | `int` | — |
-| `data` | `const_void_ptr` | — |
-| `stride_in_bytes` | `ptrdiff_t` | — |
+| `func` | `@stbi_write_func` | Callback receiving the encoded image output. † |
+| `context` | `@` | Application context passed to the image-writing callback. † |
+| `w` | `int` | Width of the image processed by this operation. † |
+| `h` | `int` | Height of the image processed by this operation. † |
+| `comp` | `int` | Number of components/channels reported or used for the image. † |
+| `data` | `const_void_ptr` | Image pixels supplied to the image writer. † |
+| `stride_in_bytes` | `ptrdiff_t` | Distance in bytes between adjacent image rows. † |
 
 **LMX result type:** `int`.
 
@@ -3490,7 +3616,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image_write.h:222](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_write.h#L222)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image compression](https://en.wikipedia.org/wiki/Image_compression) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_135b6d9467943518"></a>
@@ -3500,12 +3626,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `@stbi_write_func` | — |
-| `context` | `@` | — |
-| `w` | `int` | — |
-| `h` | `int` | — |
-| `comp` | `int` | — |
-| `data` | `const_void_ptr` | — |
+| `func` | `@stbi_write_func` | Callback receiving the encoded image output. † |
+| `context` | `@` | Application context passed to the image-writing callback. † |
+| `w` | `int` | Width of the image processed by this operation. † |
+| `h` | `int` | Height of the image processed by this operation. † |
+| `comp` | `int` | Number of components/channels reported or used for the image. † |
+| `data` | `const_void_ptr` | Image pixels supplied to the image writer. † |
 
 **LMX result type:** `int`.
 
@@ -3525,7 +3651,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image_write.h:217](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_write.h#L217)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image compression](https://en.wikipedia.org/wiki/Image_compression) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_3abea94ea4efe8b4"></a>
@@ -3535,11 +3661,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const_char_ptr` | — |
-| `w` | `int` | — |
-| `h` | `int` | — |
-| `comp` | `int` | — |
-| `data` | `const_float_ptr` | — |
+| `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
+| `w` | `int` | Width of the image processed by this operation. † |
+| `h` | `int` | Height of the image processed by this operation. † |
+| `comp` | `int` | Number of components/channels reported or used for the image. † |
+| `data` | `const_float_ptr` | Image pixels supplied to the image writer. † |
 
 **LMX result type:** `int`.
 
@@ -3559,7 +3685,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image_write.h:201](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_write.h#L201)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image compression](https://en.wikipedia.org/wiki/Image_compression) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_2150fc436d2c35e5"></a>
@@ -3569,12 +3695,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const_char_ptr` | — |
-| `w` | `int` | — |
-| `h` | `int` | — |
-| `comp` | `int` | — |
-| `data` | `const_float_ptr` | — |
-| `stride_in_bytes` | `ptrdiff_t` | — |
+| `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
+| `w` | `int` | Width of the image processed by this operation. † |
+| `h` | `int` | Height of the image processed by this operation. † |
+| `comp` | `int` | Number of components/channels reported or used for the image. † |
+| `data` | `const_float_ptr` | Image pixels supplied to the image writer. † |
+| `stride_in_bytes` | `ptrdiff_t` | Distance in bytes between adjacent image rows. † |
 
 **LMX result type:** `int`.
 
@@ -3594,7 +3720,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image_write.h:206](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_write.h#L206)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image compression](https://en.wikipedia.org/wiki/Image_compression) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_168e7d846adbfff3"></a>
@@ -3604,13 +3730,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `@stbi_write_func` | — |
-| `context` | `@` | — |
-| `w` | `int` | — |
-| `h` | `int` | — |
-| `comp` | `int` | — |
-| `data` | `const_float_ptr` | — |
-| `stride_in_bytes` | `ptrdiff_t` | — |
+| `func` | `@stbi_write_func` | Callback receiving the encoded image output. † |
+| `context` | `@` | Application context passed to the image-writing callback. † |
+| `w` | `int` | Width of the image processed by this operation. † |
+| `h` | `int` | Height of the image processed by this operation. † |
+| `comp` | `int` | Number of components/channels reported or used for the image. † |
+| `data` | `const_float_ptr` | Image pixels supplied to the image writer. † |
+| `stride_in_bytes` | `ptrdiff_t` | Distance in bytes between adjacent image rows. † |
 
 **LMX result type:** `int`.
 
@@ -3630,7 +3756,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image_write.h:224](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_write.h#L224)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image compression](https://en.wikipedia.org/wiki/Image_compression) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_10df3bd1855df4b9"></a>
@@ -3640,12 +3766,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `@stbi_write_func` | — |
-| `context` | `@` | — |
-| `w` | `int` | — |
-| `h` | `int` | — |
-| `comp` | `int` | — |
-| `data` | `const_float_ptr` | — |
+| `func` | `@stbi_write_func` | Callback receiving the encoded image output. † |
+| `context` | `@` | Application context passed to the image-writing callback. † |
+| `w` | `int` | Width of the image processed by this operation. † |
+| `h` | `int` | Height of the image processed by this operation. † |
+| `comp` | `int` | Number of components/channels reported or used for the image. † |
+| `data` | `const_float_ptr` | Image pixels supplied to the image writer. † |
 
 **LMX result type:** `int`.
 
@@ -3665,7 +3791,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image_write.h:219](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_write.h#L219)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image compression](https://en.wikipedia.org/wiki/Image_compression) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_4ce20466e35d80b5"></a>
@@ -3675,11 +3801,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const_char_ptr` | — |
+| `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 | `x` | `int` | — |
 | `y` | `int` | — |
-| `comp` | `int` | — |
-| `data` | `const_void_ptr` | — |
+| `comp` | `int` | Number of components/channels reported or used for the image. † |
+| `data` | `const_void_ptr` | Image pixels supplied to the image writer. † |
 | `quality` | `int` | — |
 
 **LMX result type:** `int`.
@@ -3700,7 +3826,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image_write.h:202](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_write.h#L202)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image compression](https://en.wikipedia.org/wiki/Image_compression) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_51941b5f51f8bb98"></a>
@@ -3710,12 +3836,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const_char_ptr` | — |
+| `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 | `x` | `int` | — |
 | `y` | `int` | — |
-| `comp` | `int` | — |
-| `data` | `const_void_ptr` | — |
-| `stride_in_bytes` | `ptrdiff_t` | — |
+| `comp` | `int` | Number of components/channels reported or used for the image. † |
+| `data` | `const_void_ptr` | Image pixels supplied to the image writer. † |
+| `stride_in_bytes` | `ptrdiff_t` | Distance in bytes between adjacent image rows. † |
 | `quality` | `int` | — |
 
 **LMX result type:** `int`.
@@ -3736,7 +3862,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image_write.h:207](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_write.h#L207)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image compression](https://en.wikipedia.org/wiki/Image_compression) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_a74df54f1ea5e88f"></a>
@@ -3746,13 +3872,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `@stbi_write_func` | — |
-| `context` | `@` | — |
+| `func` | `@stbi_write_func` | Callback receiving the encoded image output. † |
+| `context` | `@` | Application context passed to the image-writing callback. † |
 | `x` | `int` | — |
 | `y` | `int` | — |
-| `comp` | `int` | — |
-| `data` | `const_void_ptr` | — |
-| `stride_in_bytes` | `ptrdiff_t` | — |
+| `comp` | `int` | Number of components/channels reported or used for the image. † |
+| `data` | `const_void_ptr` | Image pixels supplied to the image writer. † |
+| `stride_in_bytes` | `ptrdiff_t` | Distance in bytes between adjacent image rows. † |
 | `quality` | `int` | — |
 
 **LMX result type:** `int`.
@@ -3773,7 +3899,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image_write.h:225](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_write.h#L225)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image compression](https://en.wikipedia.org/wiki/Image_compression) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_0882fbcc24af6f94"></a>
@@ -3783,12 +3909,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `@stbi_write_func` | — |
-| `context` | `@` | — |
+| `func` | `@stbi_write_func` | Callback receiving the encoded image output. † |
+| `context` | `@` | Application context passed to the image-writing callback. † |
 | `x` | `int` | — |
 | `y` | `int` | — |
-| `comp` | `int` | — |
-| `data` | `const_void_ptr` | — |
+| `comp` | `int` | Number of components/channels reported or used for the image. † |
+| `data` | `const_void_ptr` | Image pixels supplied to the image writer. † |
 | `quality` | `int` | — |
 
 **LMX result type:** `int`.
@@ -3809,7 +3935,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image_write.h:220](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_write.h#L220)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image compression](https://en.wikipedia.org/wiki/Image_compression) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_76cc157f49b4c6ed"></a>
@@ -3819,12 +3945,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const_char_ptr` | — |
-| `w` | `int` | — |
-| `h` | `int` | — |
-| `comp` | `int` | — |
-| `data` | `const_void_ptr` | — |
-| `stride_in_bytes` | `ptrdiff_t` | — |
+| `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
+| `w` | `int` | Width of the image processed by this operation. † |
+| `h` | `int` | Height of the image processed by this operation. † |
+| `comp` | `int` | Number of components/channels reported or used for the image. † |
+| `data` | `const_void_ptr` | Image pixels supplied to the image writer. † |
+| `stride_in_bytes` | `ptrdiff_t` | Distance in bytes between adjacent image rows. † |
 
 **LMX result type:** `int`.
 
@@ -3844,7 +3970,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image_write.h:198](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_write.h#L198)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image compression](https://en.wikipedia.org/wiki/Image_compression) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_cd058da881dd03c8"></a>
@@ -3854,13 +3980,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `@stbi_write_func` | — |
-| `context` | `@` | — |
-| `w` | `int` | — |
-| `h` | `int` | — |
-| `comp` | `int` | — |
-| `data` | `const_void_ptr` | — |
-| `stride_in_bytes` | `ptrdiff_t` | — |
+| `func` | `@stbi_write_func` | Callback receiving the encoded image output. † |
+| `context` | `@` | Application context passed to the image-writing callback. † |
+| `w` | `int` | Width of the image processed by this operation. † |
+| `h` | `int` | Height of the image processed by this operation. † |
+| `comp` | `int` | Number of components/channels reported or used for the image. † |
+| `data` | `const_void_ptr` | Image pixels supplied to the image writer. † |
+| `stride_in_bytes` | `ptrdiff_t` | Distance in bytes between adjacent image rows. † |
 
 **LMX result type:** `int`.
 
@@ -3880,7 +4006,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image_write.h:216](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_write.h#L216)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image compression](https://en.wikipedia.org/wiki/Image_compression) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_0148f501eb511ee9"></a>
@@ -3890,11 +4016,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const_char_ptr` | — |
-| `w` | `int` | — |
-| `h` | `int` | — |
-| `comp` | `int` | — |
-| `data` | `const_void_ptr` | — |
+| `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
+| `w` | `int` | Width of the image processed by this operation. † |
+| `h` | `int` | Height of the image processed by this operation. † |
+| `comp` | `int` | Number of components/channels reported or used for the image. † |
+| `data` | `const_void_ptr` | Image pixels supplied to the image writer. † |
 
 **LMX result type:** `int`.
 
@@ -3914,7 +4040,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image_write.h:200](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_write.h#L200)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image compression](https://en.wikipedia.org/wiki/Image_compression) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_2f0fb5a827958057"></a>
@@ -3924,12 +4050,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const_char_ptr` | — |
-| `w` | `int` | — |
-| `h` | `int` | — |
-| `comp` | `int` | — |
-| `data` | `const_void_ptr` | — |
-| `stride_in_bytes` | `ptrdiff_t` | — |
+| `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
+| `w` | `int` | Width of the image processed by this operation. † |
+| `h` | `int` | Height of the image processed by this operation. † |
+| `comp` | `int` | Number of components/channels reported or used for the image. † |
+| `data` | `const_void_ptr` | Image pixels supplied to the image writer. † |
+| `stride_in_bytes` | `ptrdiff_t` | Distance in bytes between adjacent image rows. † |
 
 **LMX result type:** `int`.
 
@@ -3949,7 +4075,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image_write.h:205](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_write.h#L205)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image compression](https://en.wikipedia.org/wiki/Image_compression) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_4ab832acd61d92df"></a>
@@ -3959,13 +4085,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `@stbi_write_func` | — |
-| `context` | `@` | — |
-| `w` | `int` | — |
-| `h` | `int` | — |
-| `comp` | `int` | — |
-| `data` | `const_void_ptr` | — |
-| `stride_in_bytes` | `ptrdiff_t` | — |
+| `func` | `@stbi_write_func` | Callback receiving the encoded image output. † |
+| `context` | `@` | Application context passed to the image-writing callback. † |
+| `w` | `int` | Width of the image processed by this operation. † |
+| `h` | `int` | Height of the image processed by this operation. † |
+| `comp` | `int` | Number of components/channels reported or used for the image. † |
+| `data` | `const_void_ptr` | Image pixels supplied to the image writer. † |
+| `stride_in_bytes` | `ptrdiff_t` | Distance in bytes between adjacent image rows. † |
 
 **LMX result type:** `int`.
 
@@ -3985,7 +4111,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image_write.h:223](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_write.h#L223)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image compression](https://en.wikipedia.org/wiki/Image_compression) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_d19eab730276fe09"></a>
@@ -3995,12 +4121,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `@stbi_write_func` | — |
-| `context` | `@` | — |
-| `w` | `int` | — |
-| `h` | `int` | — |
-| `comp` | `int` | — |
-| `data` | `const_void_ptr` | — |
+| `func` | `@stbi_write_func` | Callback receiving the encoded image output. † |
+| `context` | `@` | Application context passed to the image-writing callback. † |
+| `w` | `int` | Width of the image processed by this operation. † |
+| `h` | `int` | Height of the image processed by this operation. † |
+| `comp` | `int` | Number of components/channels reported or used for the image. † |
+| `data` | `const_void_ptr` | Image pixels supplied to the image writer. † |
 
 **LMX result type:** `int`.
 
@@ -4020,7 +4146,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image_write.h:218](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_write.h#L218)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image compression](https://en.wikipedia.org/wiki/Image_compression) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_a9e633ae3dc3039a"></a>
@@ -4055,6 +4181,8 @@ Source: [stb_image.h:596](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_zlib_decode_buffer](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L596)
+
 
 <a id="method-capi_6769853cc17a587f"></a>
 ## `stbi_zlib_decode_malloc`
@@ -4086,6 +4214,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [stb_image.h:595](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L595)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_zlib_decode_malloc](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L595)
 
 
 <a id="method-capi_ea955e0063a4c42e"></a>
@@ -4119,6 +4249,8 @@ image\stb\stbi_zlib_decode_malloc_guesssize(input_buffer input_len input_initial
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [stb_image.h:591](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L591) · [stb_image.h:593](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L593)
+
+**Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_zlib_decode_malloc_guesssize](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L593)
 
 
 <a id="method-capi_c66a0c5218e9642b"></a>
@@ -4154,6 +4286,8 @@ Source: [stb_image.h:594](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_zlib_decode_malloc_guesssize_headerflag](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L594)
+
 
 <a id="method-capi_8762bef6a229dccd"></a>
 ## `stbi_zlib_decode_noheader_buffer`
@@ -4187,6 +4321,8 @@ Source: [stb_image.h:599](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_zlib_decode_noheader_buffer](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L599)
+
 
 <a id="method-capi_c9689ef6f7256d9e"></a>
 ## `stbi_zlib_decode_noheader_malloc`
@@ -4219,6 +4355,8 @@ Source: [stb_image.h:598](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbi_zlib_decode_noheader_malloc](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L598)
+
 
 <a id="method-capi_3af6b0963c29cc16"></a>
 ## `stbir_build_samplers`
@@ -4227,7 +4365,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `@STBIR_RESIZE` | — |
+| `resize` | `@STBIR_RESIZE` | Image-resizing operation descriptor and its settings. † |
 
 **LMX result type:** `int`.
 
@@ -4258,6 +4396,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image_resize2.h:746](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L746) · [stb_image_resize2.h:757](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L757)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_0153428a8ff2c4e0"></a>
 ## `stbir_build_samplers_with_splits`
@@ -4266,7 +4406,7 @@ Source: [stb_image_resize2.h:746](https://github.com/nothings/stb/blob/6b5799bae
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `@STBIR_RESIZE` | — |
+| `resize` | `@STBIR_RESIZE` | Image-resizing operation descriptor and its settings. † |
 | `try_splits` | `int` | — |
 
 **LMX result type:** `int`.
@@ -4295,6 +4435,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image_resize2.h:768](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L768) · [stb_image_resize2.h:781](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L781)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_4aef9a118ed58a70"></a>
 ## `stbir_free_samplers`
@@ -4303,7 +4445,7 @@ Source: [stb_image_resize2.h:768](https://github.com/nothings/stb/blob/6b5799bae
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `@STBIR_RESIZE` | — |
+| `resize` | `@STBIR_RESIZE` | Image-resizing operation descriptor and its settings. † |
 
 ```c
 STBIRDEF void stbir_free_samplers ( STBIR_RESIZE * resize )
@@ -4323,6 +4465,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image_resize2.h:759](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L759) · [stb_image_resize2.h:760](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L760)
 
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_b014bfb1105a2983"></a>
 ## `stbir_resize`
@@ -4331,14 +4475,14 @@ Source: [stb_image_resize2.h:759](https://github.com/nothings/stb/blob/6b5799bae
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input_pixels` | `const_void_ptr` | — |
-| `input_w` | `int` | — |
-| `input_h` | `int` | — |
-| `input_stride_in_bytes` | `stbir_int64` | — |
-| `output_pixels` | `@` | — |
-| `output_w` | `int` | — |
-| `output_h` | `int` | — |
-| `output_stride_in_bytes` | `stbir_int64` | — |
+| `input_pixels` | `const_void_ptr` | Pixel data of the image being processed. † |
+| `input_w` | `int` | Width of the image processed by this operation. † |
+| `input_h` | `int` | Height of the image processed by this operation. † |
+| `input_stride_in_bytes` | `stbir_int64` | Distance in bytes between adjacent image rows. † |
+| `output_pixels` | `@` | Pixel data of the image being processed. † |
+| `output_w` | `int` | Width of the image processed by this operation. † |
+| `output_h` | `int` | Height of the image processed by this operation. † |
+| `output_stride_in_bytes` | `stbir_int64` | Distance in bytes between adjacent image rows. † |
 | `pixel_layout` | `stbir_pixel_layout` | — |
 | `data_type` | `stbir_datatype` | — |
 | `edge` | `stbir_edge` | — |
@@ -4364,6 +4508,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image_resize2.h:601](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L601) · [stb_image_resize2.h:602](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L602)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_1188ed2139a37eec"></a>
 ## `stbir_resize_build_profile_info`
@@ -4373,7 +4519,7 @@ Source: [stb_image_resize2.h:601](https://github.com/nothings/stb/blob/6b5799bae
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out_info` | `@STBIR_PROFILE_INFO` | — |
-| `resize` | `@STBIR_RESIZE_const` | — |
+| `resize` | `@STBIR_RESIZE_const` | Image-resizing operation descriptor and its settings. † |
 
 ```c
 STBIRDEF void stbir_resize_build_profile_info ( STBIR_PROFILE_INFO * out_info , STBIR_RESIZE const * resize )
@@ -4393,6 +4539,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image_resize2.h:875](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L875) · [stb_image_resize2.h:876](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L876)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_e256e4651278c9a2"></a>
 ## `stbir_resize_extended`
@@ -4401,7 +4549,7 @@ Source: [stb_image_resize2.h:875](https://github.com/nothings/stb/blob/6b5799bae
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `@STBIR_RESIZE` | — |
+| `resize` | `@STBIR_RESIZE` | Image-resizing operation descriptor and its settings. † |
 
 **LMX result type:** `int`.
 
@@ -4421,7 +4569,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image_resize2.h:765](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L765)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_815bd6999038b718"></a>
@@ -4432,7 +4580,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out_info` | `@STBIR_PROFILE_INFO` | — |
-| `resize` | `@STBIR_RESIZE_const` | — |
+| `resize` | `@STBIR_RESIZE_const` | Image-resizing operation descriptor and its settings. † |
 
 ```c
 STBIRDEF void stbir_resize_extended_profile_info ( STBIR_PROFILE_INFO * out_info , STBIR_RESIZE const * resize )
@@ -4452,6 +4600,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image_resize2.h:878](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L878) · [stb_image_resize2.h:879](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L879)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_03897341e6f0702f"></a>
 ## `stbir_resize_extended_split`
@@ -4460,7 +4610,7 @@ Source: [stb_image_resize2.h:878](https://github.com/nothings/stb/blob/6b5799bae
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `@STBIR_RESIZE` | — |
+| `resize` | `@STBIR_RESIZE` | Image-resizing operation descriptor and its settings. † |
 | `split_start` | `int` | — |
 | `split_count` | `int` | — |
 
@@ -4492,6 +4642,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image_resize2.h:783](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L783) · [stb_image_resize2.h:794](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L794)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_ff6fed144300de9e"></a>
 ## `stbir_resize_float_linear`
@@ -4500,14 +4652,14 @@ Source: [stb_image_resize2.h:783](https://github.com/nothings/stb/blob/6b5799bae
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input_pixels` | `const_float_ptr` | — |
-| `input_w` | `int` | — |
-| `input_h` | `int` | — |
-| `input_stride_in_bytes` | `stbir_int64` | — |
-| `output_pixels` | `@float` | — |
-| `output_w` | `int` | — |
-| `output_h` | `int` | — |
-| `output_stride_in_bytes` | `stbir_int64` | — |
+| `input_pixels` | `const_float_ptr` | Pixel data of the image being processed. † |
+| `input_w` | `int` | Width of the image processed by this operation. † |
+| `input_h` | `int` | Height of the image processed by this operation. † |
+| `input_stride_in_bytes` | `stbir_int64` | Distance in bytes between adjacent image rows. † |
+| `output_pixels` | `@float` | Pixel data of the image being processed. † |
+| `output_w` | `int` | Width of the image processed by this operation. † |
+| `output_h` | `int` | Height of the image processed by this operation. † |
+| `output_stride_in_bytes` | `stbir_int64` | Distance in bytes between adjacent image rows. † |
 | `pixel_type` | `stbir_pixel_layout` | — |
 
 **LMX result type:** `@float`.
@@ -4528,7 +4680,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image_resize2.h:549](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L549)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_1fe61da615a9aed5"></a>
@@ -4538,14 +4690,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `@STBIR_RESIZE` | — |
-| `input_pixels` | `const_void_ptr` | — |
-| `input_w` | `int` | — |
-| `input_h` | `int` | — |
+| `resize` | `@STBIR_RESIZE` | Image-resizing operation descriptor and its settings. † |
+| `input_pixels` | `const_void_ptr` | Pixel data of the image being processed. † |
+| `input_w` | `int` | Width of the image processed by this operation. † |
+| `input_h` | `int` | Height of the image processed by this operation. † |
 | `input_stride_in_bytes` | `stbir_int64` | stride can be zero |
-| `output_pixels` | `@` | — |
-| `output_w` | `int` | — |
-| `output_h` | `int` | — |
+| `output_pixels` | `@` | Pixel data of the image being processed. † |
+| `output_w` | `int` | Width of the image processed by this operation. † |
+| `output_h` | `int` | Height of the image processed by this operation. † |
 | `output_stride_in_bytes` | `stbir_int64` | stride can be zero |
 | `pixel_layout` | `stbir_pixel_layout` | — |
 | `data_type` | `stbir_datatype` | — |
@@ -4570,6 +4722,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image_resize2.h:684](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L684) · [stb_image_resize2.h:688](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L688) · [stb_image_resize2.h:689](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image_resize2.h#L689) · [stb_image_resize2.h:690](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image_resize2.h#L690)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_8fb79974020cb91d"></a>
 ## `stbir_resize_split_profile_info`
@@ -4579,7 +4733,7 @@ Source: [stb_image_resize2.h:684](https://github.com/nothings/stb/blob/6b5799bae
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out_info` | `@STBIR_PROFILE_INFO` | — |
-| `resize` | `@STBIR_RESIZE_const` | — |
+| `resize` | `@STBIR_RESIZE_const` | Image-resizing operation descriptor and its settings. † |
 | `split_start` | `int` | — |
 | `split_num` | `int` | — |
 
@@ -4601,6 +4755,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image_resize2.h:881](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L881) · [stb_image_resize2.h:882](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L882)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_1819c98f201f7a77"></a>
 ## `stbir_resize_uint8_linear`
@@ -4609,14 +4765,14 @@ Source: [stb_image_resize2.h:881](https://github.com/nothings/stb/blob/6b5799bae
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input_pixels` | `const_uchar_ptr` | — |
-| `input_w` | `int` | — |
-| `input_h` | `int` | — |
-| `input_stride_in_bytes` | `stbir_int64` | — |
-| `output_pixels` | `@uchar` | — |
-| `output_w` | `int` | — |
-| `output_h` | `int` | — |
-| `output_stride_in_bytes` | `stbir_int64` | — |
+| `input_pixels` | `const_uchar_ptr` | Pixel data of the image being processed. † |
+| `input_w` | `int` | Width of the image processed by this operation. † |
+| `input_h` | `int` | Height of the image processed by this operation. † |
+| `input_stride_in_bytes` | `stbir_int64` | Distance in bytes between adjacent image rows. † |
+| `output_pixels` | `@uchar` | Pixel data of the image being processed. † |
+| `output_w` | `int` | Width of the image processed by this operation. † |
+| `output_h` | `int` | Height of the image processed by this operation. † |
+| `output_stride_in_bytes` | `stbir_int64` | Distance in bytes between adjacent image rows. † |
 | `pixel_type` | `stbir_pixel_layout` | — |
 
 **LMX result type:** `@uchar`.
@@ -4637,7 +4793,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image_resize2.h:545](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L545)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_3d54da49d518a8c2"></a>
@@ -4647,14 +4803,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input_pixels` | `const_uchar_ptr` | — |
-| `input_w` | `int` | — |
-| `input_h` | `int` | — |
-| `input_stride_in_bytes` | `stbir_int64` | — |
-| `output_pixels` | `@uchar` | — |
-| `output_w` | `int` | — |
-| `output_h` | `int` | — |
-| `output_stride_in_bytes` | `stbir_int64` | — |
+| `input_pixels` | `const_uchar_ptr` | Pixel data of the image being processed. † |
+| `input_w` | `int` | Width of the image processed by this operation. † |
+| `input_h` | `int` | Height of the image processed by this operation. † |
+| `input_stride_in_bytes` | `stbir_int64` | Distance in bytes between adjacent image rows. † |
+| `output_pixels` | `@uchar` | Pixel data of the image being processed. † |
+| `output_w` | `int` | Width of the image processed by this operation. † |
+| `output_h` | `int` | Height of the image processed by this operation. † |
+| `output_stride_in_bytes` | `stbir_int64` | Distance in bytes between adjacent image rows. † |
 | `pixel_type` | `stbir_pixel_layout` | — |
 
 **LMX result type:** `@uchar`.
@@ -4680,6 +4836,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image_resize2.h:535](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L535) · [stb_image_resize2.h:541](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L541)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_08200c0bdf2b84ca"></a>
 ## `stbir_set_buffer_ptrs`
@@ -4688,11 +4846,11 @@ Source: [stb_image_resize2.h:535](https://github.com/nothings/stb/blob/6b5799bae
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `@STBIR_RESIZE` | — |
-| `input_pixels` | `const_void_ptr` | — |
-| `input_stride_in_bytes` | `stbir_int64` | — |
-| `output_pixels` | `@` | — |
-| `output_stride_in_bytes` | `stbir_int64` | — |
+| `resize` | `@STBIR_RESIZE` | Image-resizing operation descriptor and its settings. † |
+| `input_pixels` | `const_void_ptr` | Pixel data of the image being processed. † |
+| `input_stride_in_bytes` | `stbir_int64` | Distance in bytes between adjacent image rows. † |
+| `output_pixels` | `@` | Pixel data of the image being processed. † |
+| `output_stride_in_bytes` | `stbir_int64` | Distance in bytes between adjacent image rows. † |
 
 ```c
 STBIRDEF void stbir_set_buffer_ptrs ( STBIR_RESIZE * resize , const void * input_pixels , stbir_int64 input_stride_in_bytes , void * output_pixels , stbir_int64 output_stride_in_bytes )
@@ -4710,7 +4868,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image_resize2.h:700](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L700)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_a51dff097f65b289"></a>
@@ -4720,7 +4878,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `@STBIR_RESIZE` | — |
+| `resize` | `@STBIR_RESIZE` | Image-resizing operation descriptor and its settings. † |
 | `input_type` | `stbir_datatype` | — |
 | `output_type` | `stbir_datatype` | — |
 
@@ -4740,7 +4898,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image_resize2.h:697](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L697)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_a507970306830b55"></a>
@@ -4750,7 +4908,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `@STBIR_RESIZE` | — |
+| `resize` | `@STBIR_RESIZE` | Image-resizing operation descriptor and its settings. † |
 | `horizontal_edge` | `stbir_edge` | — |
 | `vertical_edge` | `stbir_edge` | — |
 
@@ -4772,7 +4930,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image_resize2.h:710](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L710)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_807d4f994d675e39"></a>
@@ -4782,7 +4940,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `@STBIR_RESIZE` | — |
+| `resize` | `@STBIR_RESIZE` | Image-resizing operation descriptor and its settings. † |
 | `horizontal_filter` | `@stbir__kernel_callback` | — |
 | `horizontal_support` | `@stbir__support_callback` | — |
 | `vertical_filter` | `@stbir__kernel_callback` | — |
@@ -4808,6 +4966,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image_resize2.h:734](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L734) · [stb_image_resize2.h:735](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L735)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_dcf819341bbba78a"></a>
 ## `stbir_set_filter_callbacks_new`
@@ -4816,7 +4976,7 @@ Source: [stb_image_resize2.h:734](https://github.com/nothings/stb/blob/6b5799bae
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `@STBIR_RESIZE` | — |
+| `resize` | `@STBIR_RESIZE` | Image-resizing operation descriptor and its settings. † |
 | `horizontal_filter` | `@stbir__kernel_callback_new` | — |
 | `horizontal_support` | `@stbir__support_callback_new` | — |
 | `horizontal_radius` | `@stbir__radius_callback_new` | — |
@@ -4842,7 +5002,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image_resize2.h:732](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L732)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_d5f73500c85f6c54"></a>
@@ -4852,7 +5012,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `@STBIR_RESIZE` | — |
+| `resize` | `@STBIR_RESIZE` | Image-resizing operation descriptor and its settings. † |
 | `horizontal_filter` | `stbir_filter` | — |
 | `vertical_filter` | `stbir_filter` | — |
 
@@ -4874,7 +5034,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image_resize2.h:712](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L712)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_a8fd8a9c6520e220"></a>
@@ -4884,7 +5044,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `@STBIR_RESIZE` | — |
+| `resize` | `@STBIR_RESIZE` | Image-resizing operation descriptor and its settings. † |
 | `s0` | `stbir_real` | — |
 | `t0` | `stbir_real` | — |
 | `s1` | `stbir_real` | — |
@@ -4908,7 +5068,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image_resize2.h:738](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L738)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_763d5770bb2dd361"></a>
@@ -4918,7 +5078,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `@STBIR_RESIZE` | — |
+| `resize` | `@STBIR_RESIZE` | Image-resizing operation descriptor and its settings. † |
 | `non_pma_alpha_speed_over_quality` | `int` | — |
 
 **LMX result type:** `int`.
@@ -4939,7 +5099,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image_resize2.h:745](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L745)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_4aeb4be2ab780d7c"></a>
@@ -4949,7 +5109,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `@STBIR_RESIZE` | — |
+| `resize` | `@STBIR_RESIZE` | Image-resizing operation descriptor and its settings. † |
 | `subx` | `int` | — |
 | `suby` | `int` | — |
 | `subw` | `int` | — |
@@ -4973,7 +5133,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image_resize2.h:739](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L739)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_9be0ea0f30ac903e"></a>
@@ -4983,7 +5143,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `@STBIR_RESIZE` | — |
+| `resize` | `@STBIR_RESIZE` | Image-resizing operation descriptor and its settings. † |
 | `input_cb` | `@stbir_input_callback` | — |
 | `output_cb` | `@stbir_output_callback` | — |
 
@@ -5003,7 +5163,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image_resize2.h:698](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L698)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_f73351b628826de0"></a>
@@ -5013,7 +5173,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `@STBIR_RESIZE` | — |
+| `resize` | `@STBIR_RESIZE` | Image-resizing operation descriptor and its settings. † |
 | `input_pixel_layout` | `stbir_pixel_layout` | — |
 | `output_pixel_layout` | `stbir_pixel_layout` | — |
 
@@ -5035,7 +5195,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image_resize2.h:709](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L709)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_99465efdbabc57e8"></a>
@@ -5045,7 +5205,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `@STBIR_RESIZE` | — |
+| `resize` | `@STBIR_RESIZE` | Image-resizing operation descriptor and its settings. † |
 | `subx` | `int` | — |
 | `suby` | `int` | — |
 | `subw` | `int` | — |
@@ -5069,7 +5229,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image_resize2.h:737](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L737)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_cd86b3d562392281"></a>
@@ -5079,8 +5239,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `@STBIR_RESIZE` | — |
-| `user_data` | `@` | — |
+| `resize` | `@STBIR_RESIZE` | Image-resizing operation descriptor and its settings. † |
+| `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 STBIRDEF void stbir_set_user_data ( STBIR_RESIZE * resize , void * user_data )
@@ -5098,7 +5258,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image_resize2.h:699](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L699)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_75c40c0af4d9dd45"></a>
@@ -5109,8 +5269,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `buffer` | `@char` | — |
-| `bufferlen` | `size_t` | — |
-| `input` | `const_wchar_t_ptr` | — |
+| `bufferlen` | `size_t` | Length or extent of the data referenced by `buffer`. † |
+| `input` | `const_wchar_t_ptr` | Input data consumed by the operation. † |
 
 **LMX result type:** `int`.
 
@@ -5130,7 +5290,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_image_write.h:210](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_write.h#L210)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image compression](https://en.wikipedia.org/wiki/Image_compression) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_8ef482fd5e940770"></a>
@@ -5140,11 +5300,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `@stbrp_context` | — |
+| `context` | `@stbrp_context` | Rectangle-packing context used to place rectangles in a target area. † |
 | `width` | `int` | — |
 | `height` | `int` | — |
 | `nodes` | `@stbrp_node` | — |
-| `num_nodes` | `int` | — |
+| `num_nodes` | `int` | Number of entries in `nodes`. † |
 
 ```c
 STBRP_DEF void stbrp_init_target ( stbrp_context * context , int width , int height , stbrp_node * nodes , int num_nodes )
@@ -5162,7 +5322,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_rect_pack.h:131](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_rect_pack.h#L131)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_7089a08a9068cff7"></a>
@@ -5172,9 +5332,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `@stbrp_context` | — |
+| `context` | `@stbrp_context` | Rectangle-packing context used to place rectangles in a target area. † |
 | `rects` | `@stbrp_rect` | — |
-| `num_rects` | `int` | — |
+| `num_rects` | `int` | Number of entries in `rects`. † |
 
 **LMX result type:** `int`.
 
@@ -5196,6 +5356,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_rect_pack.h:89](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_rect_pack.h#L89) · [stb_rect_pack.h:91](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_rect_pack.h#L91)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_cc91fb9034ef88a5"></a>
 ## `stbrp_setup_allow_out_of_mem`
@@ -5204,7 +5366,7 @@ Source: [stb_rect_pack.h:89](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `@stbrp_context` | — |
+| `context` | `@stbrp_context` | Rectangle-packing context used to place rectangles in a target area. † |
 | `allow_out_of_mem` | `int` | — |
 
 ```c
@@ -5241,6 +5403,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_rect_pack.h:132](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_rect_pack.h#L132) · [stb_rect_pack.h:152](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_rect_pack.h#L152)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_00aefcbf38860088"></a>
 ## `stbrp_setup_heuristic`
@@ -5249,7 +5413,7 @@ Source: [stb_rect_pack.h:132](https://github.com/nothings/stb/blob/6b5799bae8a1f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `@stbrp_context` | — |
+| `context` | `@stbrp_context` | Rectangle-packing context used to place rectangles in a target area. † |
 | `heuristic` | `int` | — |
 
 ```c
@@ -5269,6 +5433,8 @@ image\stb\stbrp_setup_heuristic(input_context input_heuristic)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [stb_rect_pack.h:153](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_rect_pack.h#L153) · [stb_rect_pack.h:158](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_rect_pack.h#L158)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_c2548970fa8dcf88"></a>
@@ -5299,6 +5465,8 @@ Source: [stb_sprintf.h:214](https://github.com/nothings/stb/blob/6b5799bae8a1fe3
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_756a3c9aeecce38b"></a>
 ## `stbsp_snprintf`
@@ -5309,8 +5477,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `buf` | `@char` | — |
 | `count` | `int` | — |
-| `fmt` | `const_char_ptr` | — |
-| `varargs` | `[]lmx` | — |
+| `fmt` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
+| `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
@@ -5326,7 +5494,7 @@ extern int stbsp_snprintf ( char * buf , int count , char const * fmt , ... ) __
 
 Source: [stb_sprintf.h:211](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_sprintf.h#L211)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_92920780d2264111"></a>
@@ -5337,8 +5505,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `buf` | `@char` | — |
-| `fmt` | `const_char_ptr` | — |
-| `varargs` | `[]lmx` | — |
+| `fmt` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
+| `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
@@ -5354,7 +5522,7 @@ extern int stbsp_sprintf ( char * buf , char const * fmt , ... ) __attribute__ (
 
 Source: [stb_sprintf.h:210](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_sprintf.h#L210)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_4f546e3a07ae66df"></a>
@@ -5366,8 +5534,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `buf` | `@char` | — |
 | `count` | `int` | — |
-| `fmt` | `const_char_ptr` | — |
-| `va` | `va_list` | — |
+| `fmt` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
+| `va` | `va_list` | Native variable-argument list used by this operation. † |
 
 **LMX result type:** `int`.
 
@@ -5387,7 +5555,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_sprintf.h:209](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_sprintf.h#L209)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_559c22560b0d2966"></a>
@@ -5398,8 +5566,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `buf` | `@char` | — |
-| `fmt` | `const_char_ptr` | — |
-| `va` | `va_list` | — |
+| `fmt` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
+| `va` | `va_list` | Native variable-argument list used by this operation. † |
 
 **LMX result type:** `int`.
 
@@ -5419,7 +5587,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_sprintf.h:208](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_sprintf.h#L208)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_c77a61bc6bff860e"></a>
@@ -5432,8 +5600,8 @@ The retained source has no individual prose comment for this declaration. The si
 | `callback` | `@STBSP_SPRINTFCB` | — |
 | `user` | `@` | — |
 | `buf` | `@char` | — |
-| `fmt` | `const_char_ptr` | — |
-| `va` | `va_list` | — |
+| `fmt` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
+| `va` | `va_list` | Native variable-argument list used by this operation. † |
 
 **LMX result type:** `int`.
 
@@ -5453,7 +5621,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_sprintf.h:213](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_sprintf.h#L213)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_715d3351c35f2904"></a>
@@ -5463,7 +5631,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `@stbte_tilemap` | — |
+| `tm` | `@stbte_tilemap` | Tile-map editor state containing the editable tile grid and UI state. † |
 | `act` | `enum_stbte_action` | — |
 
 ```c
@@ -5482,7 +5650,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_tilemap_editor.h:438](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L438)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_dabac9fe3dccbdce"></a>
@@ -5492,7 +5660,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `@stbte_tilemap` | — |
+| `tm` | `@stbte_tilemap` | Tile-map editor state containing the editable tile grid and UI state. † |
 
 ```c
 extern void stbte_clear_map ( stbte_tilemap * tm )
@@ -5511,6 +5679,8 @@ image\stb\stbte_clear_map(input_tm)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [stb_tilemap_editor.h:467](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L467) · [stb_tilemap_editor.h:470](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L470)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_511292a4e83e5d18"></a>
@@ -5549,6 +5719,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_tilemap_editor.h:362](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L362) · [stb_tilemap_editor.h:367](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L367)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_4fb3a4259d2c5406"></a>
 ## `stbte_define_tile`
@@ -5557,7 +5729,7 @@ Source: [stb_tilemap_editor.h:362](https://github.com/nothings/stb/blob/6b5799ba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `@stbte_tilemap` | — |
+| `tm` | `@stbte_tilemap` | Tile-map editor state containing the editable tile grid and UI state. † |
 | `id` | `ushort` | — |
 | `layermask` | `uint` | — |
 | `category` | `const_char_ptr` | — |
@@ -5582,6 +5754,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_tilemap_editor.h:368](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L368) · [stb_tilemap_editor.h:378](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L378)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_806236b1268dae8d"></a>
 ## `stbte_draw`
@@ -5590,7 +5764,7 @@ Source: [stb_tilemap_editor.h:368](https://github.com/nothings/stb/blob/6b5799ba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `@stbte_tilemap` | — |
+| `tm` | `@stbte_tilemap` | Tile-map editor state containing the editable tile grid and UI state. † |
 
 ```c
 extern void stbte_draw ( stbte_tilemap * tm )
@@ -5614,6 +5788,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_tilemap_editor.h:388](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L388) · [stb_tilemap_editor.h:396](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L396)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_a7605ed409c7cf0d"></a>
 ## `stbte_get_dimensions`
@@ -5622,7 +5798,7 @@ Source: [stb_tilemap_editor.h:388](https://github.com/nothings/stb/blob/6b5799ba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `@stbte_tilemap` | — |
+| `tm` | `@stbte_tilemap` | Tile-map editor state containing the editable tile grid and UI state. † |
 | `max_x` | `@int` | — |
 | `max_y` | `@int` | — |
 
@@ -5651,6 +5827,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_tilemap_editor.h:440](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L440) · [stb_tilemap_editor.h:451](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L451)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_af3317934b98a7f6"></a>
 ## `stbte_get_link`
@@ -5659,7 +5837,7 @@ Source: [stb_tilemap_editor.h:440](https://github.com/nothings/stb/blob/6b5799ba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `@stbte_tilemap` | — |
+| `tm` | `@stbte_tilemap` | Tile-map editor state containing the editable tile grid and UI state. † |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `destx` | `@int` | — |
@@ -5683,6 +5861,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_tilemap_editor.h:459](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L459) · [stb_tilemap_editor.h:463](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L463)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_4a0d48d8520c0ff9"></a>
 ## `stbte_get_properties`
@@ -5691,7 +5871,7 @@ Source: [stb_tilemap_editor.h:459](https://github.com/nothings/stb/blob/6b5799ba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `@stbte_tilemap` | — |
+| `tm` | `@stbte_tilemap` | Tile-map editor state containing the editable tile grid and UI state. † |
 | `x` | `int` | — |
 | `y` | `int` | — |
 
@@ -5715,6 +5895,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_tilemap_editor.h:455](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L455) · [stb_tilemap_editor.h:458](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L458)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_2c4cadb7c10b5f9c"></a>
 ## `stbte_get_tile`
@@ -5723,7 +5905,7 @@ Source: [stb_tilemap_editor.h:455](https://github.com/nothings/stb/blob/6b5799ba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `@stbte_tilemap` | — |
+| `tm` | `@stbte_tilemap` | Tile-map editor state containing the editable tile grid and UI state. † |
 | `x` | `int` | — |
 | `y` | `int` | — |
 
@@ -5747,6 +5929,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_tilemap_editor.h:452](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L452) · [stb_tilemap_editor.h:454](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L454)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_5fc3b37f804d5b6f"></a>
 ## `stbte_mouse_button`
@@ -5755,7 +5939,7 @@ Source: [stb_tilemap_editor.h:452](https://github.com/nothings/stb/blob/6b5799ba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `@stbte_tilemap` | — |
+| `tm` | `@stbte_tilemap` | Tile-map editor state containing the editable tile grid and UI state. † |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `right` | `int` | — |
@@ -5779,7 +5963,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_tilemap_editor.h:411](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L411)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_4d8c6aeb7b46cccf"></a>
@@ -5789,7 +5973,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `@stbte_tilemap` | — |
+| `tm` | `@stbte_tilemap` | Tile-map editor state containing the editable tile grid and UI state. † |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `shifted` | `int` | — |
@@ -5813,6 +5997,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_tilemap_editor.h:409](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L409) · [stb_tilemap_editor.h:410](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L410)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_f6f9ee0790aaa186"></a>
 ## `stbte_mouse_sdl`
@@ -5821,7 +6007,7 @@ Source: [stb_tilemap_editor.h:409](https://github.com/nothings/stb/blob/6b5799ba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `@stbte_tilemap` | — |
+| `tm` | `@stbte_tilemap` | Tile-map editor state containing the editable tile grid and UI state. † |
 | `sdl_event` | `const_void_ptr` | — |
 | `xscale` | `float` | — |
 | `yscale` | `float` | — |
@@ -5851,6 +6037,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_tilemap_editor.h:400](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L400) · [stb_tilemap_editor.h:407](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L407)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_6d06964fb6fff5d4"></a>
 ## `stbte_mouse_wheel`
@@ -5859,7 +6047,7 @@ Source: [stb_tilemap_editor.h:400](https://github.com/nothings/stb/blob/6b5799ba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `@stbte_tilemap` | — |
+| `tm` | `@stbte_tilemap` | Tile-map editor state containing the editable tile grid and UI state. † |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `vscroll` | `int` | — |
@@ -5880,7 +6068,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_tilemap_editor.h:412](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L412)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_9588c99fd0c14ae8"></a>
@@ -5890,7 +6078,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `@stbte_tilemap` | — |
+| `tm` | `@stbte_tilemap` | Tile-map editor state containing the editable tile grid and UI state. † |
 | `id` | `short` | — |
 
 ```c
@@ -5915,6 +6103,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_tilemap_editor.h:481](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L481) · [stb_tilemap_editor.h:489](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L489)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_ec07c5eec417aa7c"></a>
 ## `stbte_set_dimensions`
@@ -5923,7 +6113,7 @@ Source: [stb_tilemap_editor.h:481](https://github.com/nothings/stb/blob/6b5799ba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `@stbte_tilemap` | — |
+| `tm` | `@stbte_tilemap` | Tile-map editor state containing the editable tile grid and UI state. † |
 | `max_x` | `int` | — |
 | `max_y` | `int` | — |
 
@@ -5944,6 +6134,8 @@ image\stb\stbte_set_dimensions(input_tm input_max_x input_max_y)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [stb_tilemap_editor.h:1200](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L1200) · [stb_tilemap_editor.h:466](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L466)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_4df59943f9f126f7"></a>
@@ -5976,6 +6168,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_tilemap_editor.h:379](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L379) · [stb_tilemap_editor.h:387](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L387)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_d7c89bc5cab91b33"></a>
 ## `stbte_set_layername`
@@ -5984,7 +6178,7 @@ Source: [stb_tilemap_editor.h:379](https://github.com/nothings/stb/blob/6b5799ba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `@stbte_tilemap` | — |
+| `tm` | `@stbte_tilemap` | Tile-map editor state containing the editable tile grid and UI state. † |
 | `layer` | `int` | — |
 | `layername` | `const_char_ptr` | — |
 
@@ -6006,6 +6200,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_tilemap_editor.h:498](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L498) · [stb_tilemap_editor.h:501](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L501)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_1191b307ec9adde5"></a>
 ## `stbte_set_link`
@@ -6014,7 +6210,7 @@ Source: [stb_tilemap_editor.h:498](https://github.com/nothings/stb/blob/6b5799ba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `@stbte_tilemap` | — |
+| `tm` | `@stbte_tilemap` | Tile-map editor state containing the editable tile grid and UI state. † |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `destx` | `int` | — |
@@ -6038,6 +6234,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_tilemap_editor.h:478](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L478) · [stb_tilemap_editor.h:480](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L480)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_e09398c2769cea36"></a>
 ## `stbte_set_property`
@@ -6046,7 +6244,7 @@ Source: [stb_tilemap_editor.h:478](https://github.com/nothings/stb/blob/6b5799ba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `@stbte_tilemap` | — |
+| `tm` | `@stbte_tilemap` | Tile-map editor state containing the editable tile grid and UI state. † |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `n` | `int` | — |
@@ -6069,6 +6267,8 @@ image\stb\stbte_set_property(input_tm input_x input_y input_n input_val)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [stb_tilemap_editor.h:475](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L475) · [stb_tilemap_editor.h:477](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L477)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_eeac7db476c9d225"></a>
@@ -6099,6 +6299,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_tilemap_editor.h:490](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L490) · [stb_tilemap_editor.h:493](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L493)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_05f69fb1070ac321"></a>
 ## `stbte_set_spacing`
@@ -6107,7 +6309,7 @@ Source: [stb_tilemap_editor.h:490](https://github.com/nothings/stb/blob/6b5799ba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `@stbte_tilemap` | — |
+| `tm` | `@stbte_tilemap` | Tile-map editor state containing the editable tile grid and UI state. † |
 | `spacing_x` | `int` | — |
 | `spacing_y` | `int` | — |
 | `palette_spacing_x` | `int` | — |
@@ -6131,6 +6333,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_tilemap_editor.h:494](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L494) · [stb_tilemap_editor.h:497](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L497)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_8b7857ec52df51c1"></a>
 ## `stbte_set_tile`
@@ -6139,7 +6343,7 @@ Source: [stb_tilemap_editor.h:494](https://github.com/nothings/stb/blob/6b5799ba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `@stbte_tilemap` | — |
+| `tm` | `@stbte_tilemap` | Tile-map editor state containing the editable tile grid and UI state. † |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `layer` | `int` | — |
@@ -6163,6 +6367,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_tilemap_editor.h:471](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L471) · [stb_tilemap_editor.h:474](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L474)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_a6f92922be9c6daf"></a>
 ## `stbte_tick`
@@ -6171,7 +6377,7 @@ Source: [stb_tilemap_editor.h:471](https://github.com/nothings/stb/blob/6b5799ba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `@stbte_tilemap` | — |
+| `tm` | `@stbte_tilemap` | Tile-map editor state containing the editable tile grid and UI state. † |
 | `time_in_seconds_since_last_frame` | `float` | — |
 
 ```c
@@ -6190,7 +6396,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_tilemap_editor.h:398](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L398)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_31c1b15144c8f4fd"></a>
@@ -6228,6 +6434,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:537](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L537) · [stb_truetype.h:540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L540) · [stb_truetype.h:537](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L537) · [stb_truetype.h:539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L539) · [stb_truetype.h:538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L538)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_BakeFontBitmap](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L537)
+
 
 <a id="method-capi_ba1ec8be22fdecc7"></a>
 ## `stbtt_CompareUTF8toUTF16_bigendian`
@@ -6261,6 +6469,8 @@ Source: [stb_truetype.h:1049](https://github.com/nothings/stb/blob/6b5799bae8a1f
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_CompareUTF8toUTF16_bigendian](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L1049)
+
 
 <a id="method-capi_7ce163514c6fa80a"></a>
 ## `stbtt_FindGlyphIndex`
@@ -6269,8 +6479,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@const_stbtt_fontinfo` | — |
-| `unicode_codepoint` | `int` | — |
+| `info` | `@const_stbtt_fontinfo` | TrueType/OpenType font descriptor used to access glyphs and font metrics. † |
+| `unicode_codepoint` | `int` | Unicode code point whose glyph is accessed. † |
 
 **LMX result type:** `int`.
 
@@ -6295,6 +6505,8 @@ text\font\stb\stbtt_FindGlyphIndex(input_info input_unicode_codepoint)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [stb_truetype.h:738](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L738) · [stb_truetype.h:749](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L749)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_FindGlyphIndex](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L749)
 
 
 <a id="method-capi_1d388d4ec20cd9ff"></a>
@@ -6381,6 +6593,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:967](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L967) · [stb_truetype.h:1038](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L1038)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_FindMatchingFont](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L1038)
+
 
 <a id="method-capi_34837e5b78113425"></a>
 ## `stbtt_FindSVGDoc`
@@ -6389,7 +6603,7 @@ Source: [stb_truetype.h:967](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@const_stbtt_fontinfo` | — |
+| `info` | `@const_stbtt_fontinfo` | TrueType/OpenType font descriptor used to access glyphs and font metrics. † |
 | `gl` | `int` | — |
 
 **LMX result type:** `@uchar`.
@@ -6412,6 +6626,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:875](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L875) · [stb_truetype.h:877](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L877)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_FindSVGDoc](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L877)
+
 
 <a id="method-capi_54f6f7d976b3da29"></a>
 ## `stbtt_FreeBitmap`
@@ -6421,7 +6637,7 @@ Source: [stb_truetype.h:875](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 | Name | LMX type | Meaning |
 |---|---|---|
 | `bitmap` | `@uchar` | — |
-| `userdata` | `@` | — |
+| `userdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 STBTT_DEF void stbtt_FreeBitmap ( unsigned char * bitmap , void * userdata )
@@ -6445,6 +6661,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:880](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L880) · [stb_truetype.h:888](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L888)
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_FreeBitmap](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L888)
+
 
 <a id="method-capi_b83cb527a23b4f75"></a>
 ## `stbtt_FreeSDF`
@@ -6454,7 +6672,7 @@ Source: [stb_truetype.h:880](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 | Name | LMX type | Meaning |
 |---|---|---|
 | `bitmap` | `@uchar` | — |
-| `userdata` | `@` | — |
+| `userdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 STBTT_DEF void stbtt_FreeSDF ( unsigned char * bitmap , void * userdata )
@@ -6472,7 +6690,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:962](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L962)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_FreeSDF](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L962)
 
 
 <a id="method-capi_a1664a7c19edeba7"></a>
@@ -6482,7 +6700,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@const_stbtt_fontinfo` | — |
+| `info` | `@const_stbtt_fontinfo` | TrueType/OpenType font descriptor used to access glyphs and font metrics. † |
 | `vertices` | `@stbtt_vertex` | — |
 
 ```c
@@ -6509,6 +6727,8 @@ text\font\stb\stbtt_FreeShape(input_info input_vertices)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [stb_truetype.h:864](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L864) · [stb_truetype.h:874](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L874)
+
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_FreeShape](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L874)
 
 
 <a id="method-capi_76c8c0417902bfe2"></a>
@@ -6543,6 +6763,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:553](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L553) · [stb_truetype.h:554](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L554) · [stb_truetype.h:553](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L553) · [stb_truetype.h:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L556) · [stb_truetype.h:555](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L555)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_GetBakedQuad](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L553)
+
 
 <a id="method-capi_b2fcb8f5df8f3f61"></a>
 ## `stbtt_GetCodepointBitmap`
@@ -6551,14 +6773,14 @@ Source: [stb_truetype.h:553](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@const_stbtt_fontinfo` | — |
-| `scale_x` | `float` | — |
-| `scale_y` | `float` | — |
-| `codepoint` | `int` | — |
+| `info` | `@const_stbtt_fontinfo` | TrueType/OpenType font descriptor used to access glyphs and font metrics. † |
+| `scale_x` | `float` | Horizontal scale applied to the glyph geometry. † |
+| `scale_y` | `float` | Vertical scale applied to the glyph geometry. † |
+| `codepoint` | `int` | Unicode code point whose glyph is accessed. † |
 | `width` | `@int` | — |
 | `height` | `@int` | — |
-| `xoff` | `@int` | — |
-| `yoff` | `@int` | — |
+| `xoff` | `@int` | Horizontal offset of the glyph or bitmap. † |
+| `yoff` | `@int` | Vertical offset of the glyph or bitmap. † |
 
 **LMX result type:** `@uchar`.
 
@@ -6580,6 +6802,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:889](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L889) · [stb_truetype.h:891](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L891)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_GetCodepointBitmap](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L891)
+
 
 <a id="method-capi_0fa04ae3cf9e49ac"></a>
 ## `stbtt_GetCodepointBitmapBox`
@@ -6588,10 +6812,10 @@ Source: [stb_truetype.h:889](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `@const_stbtt_fontinfo` | — |
-| `codepoint` | `int` | — |
-| `scale_x` | `float` | — |
-| `scale_y` | `float` | — |
+| `font` | `@const_stbtt_fontinfo` | TrueType/OpenType font descriptor used to access glyphs and font metrics. † |
+| `codepoint` | `int` | Unicode code point whose glyph is accessed. † |
+| `scale_x` | `float` | Horizontal scale applied to the glyph geometry. † |
+| `scale_y` | `float` | Vertical scale applied to the glyph geometry. † |
 | `ix0` | `@int` | — |
 | `iy0` | `@int` | — |
 | `ix1` | `@int` | — |
@@ -6615,6 +6839,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:915](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L915) · [stb_truetype.h:918](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L918)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_GetCodepointBitmapBox](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L918)
+
 
 <a id="method-capi_abc6931c06e702cc"></a>
 ## `stbtt_GetCodepointBitmapBoxSubpixel`
@@ -6623,12 +6849,12 @@ Source: [stb_truetype.h:915](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `@const_stbtt_fontinfo` | — |
-| `codepoint` | `int` | — |
-| `scale_x` | `float` | — |
-| `scale_y` | `float` | — |
-| `shift_x` | `float` | — |
-| `shift_y` | `float` | — |
+| `font` | `@const_stbtt_fontinfo` | TrueType/OpenType font descriptor used to access glyphs and font metrics. † |
+| `codepoint` | `int` | Unicode code point whose glyph is accessed. † |
+| `scale_x` | `float` | Horizontal scale applied to the glyph geometry. † |
+| `scale_y` | `float` | Vertical scale applied to the glyph geometry. † |
+| `shift_x` | `float` | Horizontal offset of the glyph or bitmap. † |
+| `shift_y` | `float` | Vertical offset of the glyph or bitmap. † |
 | `ix0` | `@int` | — |
 | `iy0` | `@int` | — |
 | `ix1` | `@int` | — |
@@ -6652,6 +6878,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:919](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L919) · [stb_truetype.h:925](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L925)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_GetCodepointBitmapBoxSubpixel](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L925)
+
 
 <a id="method-capi_45c81b55e7b4835b"></a>
 ## `stbtt_GetCodepointBitmapSubpixel`
@@ -6660,16 +6888,16 @@ Source: [stb_truetype.h:919](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@const_stbtt_fontinfo` | — |
-| `scale_x` | `float` | — |
-| `scale_y` | `float` | — |
-| `shift_x` | `float` | — |
-| `shift_y` | `float` | — |
-| `codepoint` | `int` | — |
+| `info` | `@const_stbtt_fontinfo` | TrueType/OpenType font descriptor used to access glyphs and font metrics. † |
+| `scale_x` | `float` | Horizontal scale applied to the glyph geometry. † |
+| `scale_y` | `float` | Vertical scale applied to the glyph geometry. † |
+| `shift_x` | `float` | Horizontal offset of the glyph or bitmap. † |
+| `shift_y` | `float` | Vertical offset of the glyph or bitmap. † |
+| `codepoint` | `int` | Unicode code point whose glyph is accessed. † |
 | `width` | `@int` | — |
 | `height` | `@int` | — |
-| `xoff` | `@int` | — |
-| `yoff` | `@int` | — |
+| `xoff` | `@int` | Horizontal offset of the glyph or bitmap. † |
+| `yoff` | `@int` | Vertical offset of the glyph or bitmap. † |
 
 **LMX result type:** `@uchar`.
 
@@ -6693,6 +6921,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:892](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L892) · [stb_truetype.h:900](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L900)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_GetCodepointBitmapSubpixel](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L900)
+
 
 <a id="method-capi_9aac3fcb8f60a71b"></a>
 ## `stbtt_GetCodepointBox`
@@ -6701,8 +6931,8 @@ Source: [stb_truetype.h:892](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@const_stbtt_fontinfo` | — |
-| `codepoint` | `int` | — |
+| `info` | `@const_stbtt_fontinfo` | TrueType/OpenType font descriptor used to access glyphs and font metrics. † |
+| `codepoint` | `int` | Unicode code point whose glyph is accessed. † |
 | `x0` | `@int` | — |
 | `y0` | `@int` | — |
 | `x1` | `@int` | — |
@@ -6728,6 +6958,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:810](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L810) · [stb_truetype.h:812](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L812)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_GetCodepointBox](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L812)
+
 
 <a id="method-capi_a9204f079e2ed5f9"></a>
 ## `stbtt_GetCodepointHMetrics`
@@ -6736,10 +6968,10 @@ Source: [stb_truetype.h:810](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@const_stbtt_fontinfo` | — |
-| `codepoint` | `int` | — |
-| `advanceWidth` | `@int` | — |
-| `leftSideBearing` | `@int` | — |
+| `info` | `@const_stbtt_fontinfo` | TrueType/OpenType font descriptor used to access glyphs and font metrics. † |
+| `codepoint` | `int` | Unicode code point whose glyph is accessed. † |
+| `advanceWidth` | `@int` | Horizontal advance of the glyph. † |
+| `leftSideBearing` | `@int` | Distance from the glyph origin to its left outline boundary. † |
 
 ```c
 STBTT_DEF void stbtt_GetCodepointHMetrics ( const stbtt_fontinfo * info , int codepoint , int * advanceWidth , int * leftSideBearing )
@@ -6761,6 +6993,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:800](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L800) · [stb_truetype.h:804](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L804)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_GetCodepointHMetrics](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L804)
+
 
 <a id="method-capi_113d407437c1314f"></a>
 ## `stbtt_GetCodepointKernAdvance`
@@ -6769,7 +7003,7 @@ Source: [stb_truetype.h:800](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@const_stbtt_fontinfo` | — |
+| `info` | `@const_stbtt_fontinfo` | TrueType/OpenType font descriptor used to access glyphs and font metrics. † |
 | `ch1` | `int` | — |
 | `ch2` | `int` | — |
 
@@ -6793,6 +7027,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:805](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L805) · [stb_truetype.h:809](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L809)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_GetCodepointKernAdvance](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L809)
+
 
 <a id="method-capi_c81c40eb31d4d962"></a>
 ## `stbtt_GetCodepointSDF`
@@ -6801,16 +7037,16 @@ Source: [stb_truetype.h:805](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@const_stbtt_fontinfo` | — |
+| `info` | `@const_stbtt_fontinfo` | TrueType/OpenType font descriptor used to access glyphs and font metrics. † |
 | `scale` | `float` | — |
-| `codepoint` | `int` | — |
+| `codepoint` | `int` | Unicode code point whose glyph is accessed. † |
 | `padding` | `int` | — |
 | `onedge_value` | `uchar` | — |
 | `pixel_dist_scale` | `float` | — |
 | `width` | `@int` | — |
 | `height` | `@int` | — |
-| `xoff` | `@int` | — |
-| `yoff` | `@int` | — |
+| `xoff` | `@int` | Horizontal offset of the glyph or bitmap. † |
+| `yoff` | `@int` | Vertical offset of the glyph or bitmap. † |
 
 **LMX result type:** `@uchar`.
 
@@ -6830,7 +7066,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:966](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L966)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_GetCodepointSDF](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L966)
 
 
 <a id="method-capi_3307e57ef7bbf927"></a>
@@ -6840,8 +7076,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@const_stbtt_fontinfo` | — |
-| `unicode_codepoint` | `int` | — |
+| `info` | `@const_stbtt_fontinfo` | TrueType/OpenType font descriptor used to access glyphs and font metrics. † |
+| `unicode_codepoint` | `int` | Unicode code point whose glyph is accessed. † |
 | `svg` | `const_char_ptr_ptr` | — |
 
 **LMX result type:** `int`.
@@ -6862,7 +7098,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:878](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L878)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_GetCodepointSVG](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L878)
 
 
 <a id="method-capi_9a6724ce88b93923"></a>
@@ -6872,8 +7108,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@const_stbtt_fontinfo` | — |
-| `unicode_codepoint` | `int` | — |
+| `info` | `@const_stbtt_fontinfo` | TrueType/OpenType font descriptor used to access glyphs and font metrics. † |
+| `unicode_codepoint` | `int` | Unicode code point whose glyph is accessed. † |
 | `vertices` | `@@stbtt_vertex` | — |
 
 **LMX result type:** `int`.
@@ -6896,6 +7132,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:860](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L860) · [stb_truetype.h:862](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L862)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_GetCodepointShape](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L862)
+
 
 <a id="method-capi_0f3421ec8b0096aa"></a>
 ## `stbtt_GetFontBoundingBox`
@@ -6904,7 +7142,7 @@ Source: [stb_truetype.h:860](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@const_stbtt_fontinfo` | — |
+| `info` | `@const_stbtt_fontinfo` | TrueType/OpenType font descriptor used to access glyphs and font metrics. † |
 | `x0` | `@int` | — |
 | `y0` | `@int` | — |
 | `x1` | `@int` | — |
@@ -6930,6 +7168,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:791](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L791) · [stb_truetype.h:796](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L796)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_GetFontBoundingBox](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L796)
+
 
 <a id="method-capi_3e5fd449fa1ed91d"></a>
 ## `stbtt_GetFontHMetrics`
@@ -6938,7 +7178,7 @@ Source: [stb_truetype.h:791](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@const_stbtt_fontinfo` | — |
+| `info` | `@const_stbtt_fontinfo` | TrueType/OpenType font descriptor used to access glyphs and font metrics. † |
 | `vertTypoAscender` | `@int` | — |
 | `vertTypoDescender` | `@int` | — |
 | `vertTypoLineGap` | `@int` | — |
@@ -6961,6 +7201,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:780](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L780) · [stb_truetype.h:787](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L787)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_GetFontHMetrics](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L787)
+
 
 <a id="method-capi_b7d3d3b0e0ccc2fa"></a>
 ## `stbtt_GetFontNameDefault`
@@ -6969,9 +7211,9 @@ Source: [stb_truetype.h:780](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `@const_stbtt_fontinfo` | — |
+| `font` | `@const_stbtt_fontinfo` | TrueType/OpenType font descriptor used to access glyphs and font metrics. † |
 | `output_buffer` | `@char` | — |
-| `output_buffer_len` | `size_t` | — |
+| `output_buffer_len` | `size_t` | Length or extent of the data referenced by `output_buffer`. † |
 
 **LMX result type:** `int`.
 
@@ -6997,6 +7239,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:1054](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L1054) · [stb_truetype.h:1061](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L1061)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_GetFontNameDefault](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L1061)
+
 
 <a id="method-capi_a7978dd191a94fd7"></a>
 ## `stbtt_GetFontNameString`
@@ -7005,7 +7249,7 @@ Source: [stb_truetype.h:1054](https://github.com/nothings/stb/blob/6b5799bae8a1f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `@const_stbtt_fontinfo` | — |
+| `font` | `@const_stbtt_fontinfo` | TrueType/OpenType font descriptor used to access glyphs and font metrics. † |
 | `length` | `@int` | — |
 | `platformID` | `int` | — |
 | `encodingID` | `int` | — |
@@ -7031,6 +7275,8 @@ text\font\stb\stbtt_GetFontNameString(input_font input_length input_platformID i
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [stb_truetype.h:1050](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L1050) · [stb_truetype.h:1053](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L1053)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_GetFontNameString](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L1053)
 
 
 <a id="method-capi_a63cb12e8e481b00"></a>
@@ -7063,6 +7309,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:702](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L702) · [stb_truetype.h:708](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L708)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_GetFontOffsetForIndex](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L708)
+
 
 <a id="method-capi_a8c582c985c251ae"></a>
 ## `stbtt_GetFontUnderlineMetrics`
@@ -7071,7 +7319,7 @@ Source: [stb_truetype.h:702](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@const_stbtt_fontinfo` | — |
+| `info` | `@const_stbtt_fontinfo` | TrueType/OpenType font descriptor used to access glyphs and font metrics. † |
 | `position` | `@int` | — |
 | `thickness` | `@int` | — |
 
@@ -7095,6 +7343,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:797](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L797) · [stb_truetype.h:799](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L799)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_GetFontUnderlineMetrics](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L799)
+
 
 <a id="method-capi_b0a4056c7052fe65"></a>
 ## `stbtt_GetFontVMetrics`
@@ -7103,10 +7353,10 @@ Source: [stb_truetype.h:797](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@const_stbtt_fontinfo` | — |
-| `ascent` | `@int` | — |
-| `descent` | `@int` | — |
-| `lineGap` | `@int` | — |
+| `info` | `@const_stbtt_fontinfo` | TrueType/OpenType font descriptor used to access glyphs and font metrics. † |
+| `ascent` | `@int` | Font ascent metric. † |
+| `descent` | `@int` | Font descent metric. † |
+| `lineGap` | `@int` | Additional line-spacing metric of the font. † |
 
 ```c
 STBTT_DEF void stbtt_GetFontVMetrics ( const stbtt_fontinfo * info , int * ascent , int * descent , int * lineGap )
@@ -7126,6 +7376,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:775](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L775) · [stb_truetype.h:779](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L779)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_GetFontVMetrics](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L779)
+
 
 <a id="method-capi_013af1b2b2453109"></a>
 ## `stbtt_GetFontVMetricsOS2`
@@ -7134,10 +7386,10 @@ Source: [stb_truetype.h:775](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@const_stbtt_fontinfo` | — |
-| `typoAscent` | `@int` | — |
-| `typoDescent` | `@int` | — |
-| `typoLineGap` | `@int` | — |
+| `info` | `@const_stbtt_fontinfo` | TrueType/OpenType font descriptor used to access glyphs and font metrics. † |
+| `typoAscent` | `@int` | Font ascent metric. † |
+| `typoDescent` | `@int` | Font descent metric. † |
+| `typoLineGap` | `@int` | Additional line-spacing metric of the font. † |
 
 **LMX result type:** `int`.
 
@@ -7157,7 +7409,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:790](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L790)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_GetFontVMetricsOS2](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L790)
 
 
 <a id="method-capi_fa89d79d6f8641eb"></a>
@@ -7167,14 +7419,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@const_stbtt_fontinfo` | — |
-| `scale_x` | `float` | — |
-| `scale_y` | `float` | — |
-| `glyph` | `int` | — |
+| `info` | `@const_stbtt_fontinfo` | TrueType/OpenType font descriptor used to access glyphs and font metrics. † |
+| `scale_x` | `float` | Horizontal scale applied to the glyph geometry. † |
+| `scale_y` | `float` | Vertical scale applied to the glyph geometry. † |
+| `glyph` | `int` | Index of the glyph within the font. † |
 | `width` | `@int` | — |
 | `height` | `@int` | — |
-| `xoff` | `@int` | — |
-| `yoff` | `@int` | — |
+| `xoff` | `@int` | Horizontal offset of the glyph or bitmap. † |
+| `yoff` | `@int` | Vertical offset of the glyph or bitmap. † |
 
 **LMX result type:** `@uchar`.
 
@@ -7199,6 +7451,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:926](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L926) · [stb_truetype.h:931](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L931)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_GetGlyphBitmap](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L931)
+
 
 <a id="method-capi_83c3387019b897ff"></a>
 ## `stbtt_GetGlyphBitmapBox`
@@ -7207,10 +7461,10 @@ Source: [stb_truetype.h:926](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `@const_stbtt_fontinfo` | — |
-| `glyph` | `int` | — |
-| `scale_x` | `float` | — |
-| `scale_y` | `float` | — |
+| `font` | `@const_stbtt_fontinfo` | TrueType/OpenType font descriptor used to access glyphs and font metrics. † |
+| `glyph` | `int` | Index of the glyph within the font. † |
+| `scale_x` | `float` | Horizontal scale applied to the glyph geometry. † |
+| `scale_y` | `float` | Vertical scale applied to the glyph geometry. † |
 | `ix0` | `@int` | — |
 | `iy0` | `@int` | — |
 | `ix1` | `@int` | — |
@@ -7232,7 +7486,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:936](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L936)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_GetGlyphBitmapBox](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L936)
 
 
 <a id="method-capi_0b33d68b6dea4f41"></a>
@@ -7242,12 +7496,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `@const_stbtt_fontinfo` | — |
-| `glyph` | `int` | — |
-| `scale_x` | `float` | — |
-| `scale_y` | `float` | — |
-| `shift_x` | `float` | — |
-| `shift_y` | `float` | — |
+| `font` | `@const_stbtt_fontinfo` | TrueType/OpenType font descriptor used to access glyphs and font metrics. † |
+| `glyph` | `int` | Index of the glyph within the font. † |
+| `scale_x` | `float` | Horizontal scale applied to the glyph geometry. † |
+| `scale_y` | `float` | Vertical scale applied to the glyph geometry. † |
+| `shift_x` | `float` | Horizontal offset of the glyph or bitmap. † |
+| `shift_y` | `float` | Vertical offset of the glyph or bitmap. † |
 | `ix0` | `@int` | — |
 | `iy0` | `@int` | — |
 | `ix1` | `@int` | — |
@@ -7269,7 +7523,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:937](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L937)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_GetGlyphBitmapBoxSubpixel](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L937)
 
 
 <a id="method-capi_0e477a172496d271"></a>
@@ -7279,16 +7533,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@const_stbtt_fontinfo` | — |
-| `scale_x` | `float` | — |
-| `scale_y` | `float` | — |
-| `shift_x` | `float` | — |
-| `shift_y` | `float` | — |
-| `glyph` | `int` | — |
+| `info` | `@const_stbtt_fontinfo` | TrueType/OpenType font descriptor used to access glyphs and font metrics. † |
+| `scale_x` | `float` | Horizontal scale applied to the glyph geometry. † |
+| `scale_y` | `float` | Vertical scale applied to the glyph geometry. † |
+| `shift_x` | `float` | Horizontal offset of the glyph or bitmap. † |
+| `shift_y` | `float` | Vertical offset of the glyph or bitmap. † |
+| `glyph` | `int` | Index of the glyph within the font. † |
 | `width` | `@int` | — |
 | `height` | `@int` | — |
-| `xoff` | `@int` | — |
-| `yoff` | `@int` | — |
+| `xoff` | `@int` | Horizontal offset of the glyph or bitmap. † |
+| `yoff` | `@int` | Vertical offset of the glyph or bitmap. † |
 
 **LMX result type:** `@uchar`.
 
@@ -7308,7 +7562,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:932](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L932)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_GetGlyphBitmapSubpixel](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L932)
 
 
 <a id="method-capi_92af9fea25f18ebb"></a>
@@ -7318,8 +7572,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@const_stbtt_fontinfo` | — |
-| `glyph_index` | `int` | — |
+| `info` | `@const_stbtt_fontinfo` | TrueType/OpenType font descriptor used to access glyphs and font metrics. † |
+| `glyph_index` | `int` | Index of the glyph within the font. † |
 | `x0` | `@int` | — |
 | `y0` | `@int` | — |
 | `x1` | `@int` | — |
@@ -7343,7 +7597,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:818](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L818)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_GetGlyphBox](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L818)
 
 
 <a id="method-capi_489d9036355a66ef"></a>
@@ -7353,10 +7607,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@const_stbtt_fontinfo` | — |
-| `glyph_index` | `int` | — |
-| `advanceWidth` | `@int` | — |
-| `leftSideBearing` | `@int` | — |
+| `info` | `@const_stbtt_fontinfo` | TrueType/OpenType font descriptor used to access glyphs and font metrics. † |
+| `glyph_index` | `int` | Index of the glyph within the font. † |
+| `advanceWidth` | `@int` | Horizontal advance of the glyph. † |
+| `leftSideBearing` | `@int` | Distance from the glyph origin to its left outline boundary. † |
 
 ```c
 STBTT_DEF void stbtt_GetGlyphHMetrics ( const stbtt_fontinfo * info , int glyph_index , int * advanceWidth , int * leftSideBearing )
@@ -7376,6 +7630,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:813](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L813) · [stb_truetype.h:815](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L815)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_GetGlyphHMetrics](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L815)
+
 
 <a id="method-capi_c72f68e197285ca7"></a>
 ## `stbtt_GetGlyphKernAdvance`
@@ -7384,7 +7640,7 @@ Source: [stb_truetype.h:813](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@const_stbtt_fontinfo` | — |
+| `info` | `@const_stbtt_fontinfo` | TrueType/OpenType font descriptor used to access glyphs and font metrics. † |
 | `glyph1` | `int` | — |
 | `glyph2` | `int` | — |
 
@@ -7406,7 +7662,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:817](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L817)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_GetGlyphKernAdvance](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L817)
 
 
 <a id="method-capi_46c1e3194b691975"></a>
@@ -7416,16 +7672,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@const_stbtt_fontinfo` | — |
+| `info` | `@const_stbtt_fontinfo` | TrueType/OpenType font descriptor used to access glyphs and font metrics. † |
 | `scale` | `float` | — |
-| `glyph` | `int` | — |
+| `glyph` | `int` | Index of the glyph within the font. † |
 | `padding` | `int` | — |
 | `onedge_value` | `uchar` | — |
 | `pixel_dist_scale` | `float` | — |
 | `width` | `@int` | — |
 | `height` | `@int` | — |
-| `xoff` | `@int` | — |
-| `yoff` | `@int` | — |
+| `xoff` | `@int` | Horizontal offset of the glyph or bitmap. † |
+| `yoff` | `@int` | Vertical offset of the glyph or bitmap. † |
 
 **LMX result type:** `@uchar`.
 
@@ -7447,6 +7703,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:963](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L963) · [stb_truetype.h:965](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L965)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_GetGlyphSDF](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L965)
+
 
 <a id="method-capi_796693376c813002"></a>
 ## `stbtt_GetGlyphSVG`
@@ -7455,7 +7713,7 @@ Source: [stb_truetype.h:963](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@const_stbtt_fontinfo` | — |
+| `info` | `@const_stbtt_fontinfo` | TrueType/OpenType font descriptor used to access glyphs and font metrics. † |
 | `gl` | `int` | — |
 | `svg` | `const_char_ptr_ptr` | — |
 
@@ -7477,7 +7735,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:879](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L879)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_GetGlyphSVG](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L879)
 
 
 <a id="method-capi_9a81821d53cfb931"></a>
@@ -7487,8 +7745,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@const_stbtt_fontinfo` | — |
-| `glyph_index` | `int` | — |
+| `info` | `@const_stbtt_fontinfo` | TrueType/OpenType font descriptor used to access glyphs and font metrics. † |
+| `glyph_index` | `int` | Index of the glyph within the font. † |
 | `vertices` | `@@stbtt_vertex` | — |
 
 **LMX result type:** `int`.
@@ -7509,7 +7767,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:863](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L863)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_GetGlyphShape](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L863)
 
 
 <a id="method-capi_461d6ab56b748f98"></a>
@@ -7519,8 +7777,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@const_stbtt_fontinfo` | — |
-| `glyph_index` | `int` | — |
+| `info` | `@const_stbtt_fontinfo` | TrueType/OpenType font descriptor used to access glyphs and font metrics. † |
+| `glyph_index` | `int` | Index of the glyph within the font. † |
 | `advanceHeight` | `@int` | — |
 | `topSideBearing` | `@int` | — |
 
@@ -7540,7 +7798,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:816](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L816)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_GetGlyphVMetrics](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L816)
 
 
 <a id="method-capi_005b33f77b8b2ad4"></a>
@@ -7550,9 +7808,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@const_stbtt_fontinfo` | — |
+| `info` | `@const_stbtt_fontinfo` | TrueType/OpenType font descriptor used to access glyphs and font metrics. † |
 | `table` | `@stbtt_kerningentry` | — |
-| `table_length` | `int` | — |
+| `table_length` | `int` | Length or extent of the data referenced by `table`. † |
 
 **LMX result type:** `int`.
 
@@ -7572,7 +7830,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:829](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L829)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_GetKerningTable](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L829)
 
 
 <a id="method-capi_188da48024c3241a"></a>
@@ -7582,7 +7840,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@const_stbtt_fontinfo` | — |
+| `info` | `@const_stbtt_fontinfo` | TrueType/OpenType font descriptor used to access glyphs and font metrics. † |
 
 **LMX result type:** `int`.
 
@@ -7602,7 +7860,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:828](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L828)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_GetKerningTableLength](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L828)
 
 
 <a id="method-capi_2b0769f198608214"></a>
@@ -7635,6 +7893,8 @@ text\font\stb\stbtt_GetNumberOfFonts(input_data)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [stb_truetype.h:695](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L695) · [stb_truetype.h:701](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L701)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_GetNumberOfFonts](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L701)
 
 
 <a id="method-capi_08a4515e10f25499"></a>
@@ -7671,6 +7931,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:656](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L656) · [stb_truetype.h:661](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L661) · [stb_truetype.h:662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L662) · [stb_truetype.h:661](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L661) · [stb_truetype.h:664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L664) · [stb_truetype.h:663](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L663)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_GetPackedQuad](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L661)
+
 
 <a id="method-capi_e8233bff2977512d"></a>
 ## `stbtt_GetScaledFontVMetrics`
@@ -7682,9 +7944,9 @@ Source: [stb_truetype.h:656](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 | `fontdata` | `const_uchar_ptr` | — |
 | `index` | `int` | — |
 | `size` | `float` | — |
-| `ascent` | `@float` | — |
-| `descent` | `@float` | — |
-| `lineGap` | `@float` | — |
+| `ascent` | `@float` | Font ascent metric. † |
+| `descent` | `@float` | Font descent metric. † |
+| `lineGap` | `@float` | Additional line-spacing metric of the font. † |
 
 ```c
 STBTT_DEF void stbtt_GetScaledFontVMetrics ( const unsigned char * fontdata , int index , float size , float * ascent , float * descent , float * lineGap )
@@ -7702,7 +7964,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:568](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L568)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_GetScaledFontVMetrics](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L568)
 
 
 <a id="method-capi_064eb1312e950004"></a>
@@ -7712,7 +7974,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@stbtt_fontinfo` | — |
+| `info` | `@stbtt_fontinfo` | TrueType/OpenType font descriptor used to access glyphs and font metrics. † |
 | `data` | `const_uchar_ptr` | — |
 | `offset` | `int` | — |
 
@@ -7734,7 +7996,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:737](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L737)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_InitFont](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L737)
 
 
 <a id="method-capi_734526c0ee35157a"></a>
@@ -7744,8 +8006,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@const_stbtt_fontinfo` | — |
-| `glyph_index` | `int` | — |
+| `info` | `@const_stbtt_fontinfo` | TrueType/OpenType font descriptor used to access glyphs and font metrics. † |
+| `glyph_index` | `int` | Index of the glyph within the font. † |
 
 **LMX result type:** `int`.
 
@@ -7765,7 +8027,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:859](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L859)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_IsGlyphEmpty](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L859)
 
 
 <a id="method-capi_63faa20bd83e533c"></a>
@@ -7775,14 +8037,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@const_stbtt_fontinfo` | — |
+| `info` | `@const_stbtt_fontinfo` | TrueType/OpenType font descriptor used to access glyphs and font metrics. † |
 | `output` | `@uchar` | — |
 | `out_w` | `int` | — |
 | `out_h` | `int` | — |
 | `out_stride` | `int` | — |
-| `scale_x` | `float` | — |
-| `scale_y` | `float` | — |
-| `codepoint` | `int` | — |
+| `scale_x` | `float` | Horizontal scale applied to the glyph geometry. † |
+| `scale_y` | `float` | Vertical scale applied to the glyph geometry. † |
+| `codepoint` | `int` | Unicode code point whose glyph is accessed. † |
 
 ```c
 STBTT_DEF void stbtt_MakeCodepointBitmap ( const stbtt_fontinfo * info , unsigned char * output , int out_w , int out_h , int out_stride , float scale_x , float scale_y , int codepoint )
@@ -7802,6 +8064,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:901](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L901) · [stb_truetype.h:904](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L904)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_MakeCodepointBitmap](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L904)
+
 
 <a id="method-capi_680ed38b98edbeed"></a>
 ## `stbtt_MakeCodepointBitmapSubpixel`
@@ -7810,16 +8074,16 @@ Source: [stb_truetype.h:901](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@const_stbtt_fontinfo` | — |
-| `output` | `@uchar` | — |
+| `info` | `@const_stbtt_fontinfo` | TrueType/OpenType font descriptor used to access glyphs and font metrics. † |
+| `output` | `@uchar` | Storage for the result produced by the operation. † |
 | `out_w` | `int` | — |
 | `out_h` | `int` | — |
 | `out_stride` | `int` | — |
-| `scale_x` | `float` | — |
-| `scale_y` | `float` | — |
-| `shift_x` | `float` | — |
-| `shift_y` | `float` | — |
-| `codepoint` | `int` | — |
+| `scale_x` | `float` | Horizontal scale applied to the glyph geometry. † |
+| `scale_y` | `float` | Vertical scale applied to the glyph geometry. † |
+| `shift_x` | `float` | Horizontal offset of the glyph or bitmap. † |
+| `shift_y` | `float` | Vertical offset of the glyph or bitmap. † |
+| `codepoint` | `int` | Unicode code point whose glyph is accessed. † |
 
 ```c
 STBTT_DEF void stbtt_MakeCodepointBitmapSubpixel ( const stbtt_fontinfo * info , unsigned char * output , int out_w , int out_h , int out_stride , float scale_x , float scale_y , float shift_x , float shift_y , int codepoint )
@@ -7839,6 +8103,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:905](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L905) · [stb_truetype.h:910](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L910)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_MakeCodepointBitmapSubpixel](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L910)
+
 
 <a id="method-capi_a0a81f19afa31936"></a>
 ## `stbtt_MakeCodepointBitmapSubpixelPrefilter`
@@ -7847,20 +8113,20 @@ Source: [stb_truetype.h:905](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@const_stbtt_fontinfo` | — |
-| `output` | `@uchar` | — |
+| `info` | `@const_stbtt_fontinfo` | TrueType/OpenType font descriptor used to access glyphs and font metrics. † |
+| `output` | `@uchar` | Storage for the result produced by the operation. † |
 | `out_w` | `int` | — |
 | `out_h` | `int` | — |
 | `out_stride` | `int` | — |
-| `scale_x` | `float` | — |
-| `scale_y` | `float` | — |
-| `shift_x` | `float` | — |
-| `shift_y` | `float` | — |
+| `scale_x` | `float` | Horizontal scale applied to the glyph geometry. † |
+| `scale_y` | `float` | Vertical scale applied to the glyph geometry. † |
+| `shift_x` | `float` | Horizontal offset of the glyph or bitmap. † |
+| `shift_y` | `float` | Vertical offset of the glyph or bitmap. † |
 | `oversample_x` | `int` | — |
 | `oversample_y` | `int` | — |
 | `sub_x` | `@float` | — |
 | `sub_y` | `@float` | — |
-| `codepoint` | `int` | — |
+| `codepoint` | `int` | Unicode code point whose glyph is accessed. † |
 
 ```c
 STBTT_DEF void stbtt_MakeCodepointBitmapSubpixelPrefilter ( const stbtt_fontinfo * info , unsigned char * output , int out_w , int out_h , int out_stride , float scale_x , float scale_y , float shift_x , float shift_y , int oversample_x , int oversample_y , float * sub_x , float * sub_y , int codepoint )
@@ -7880,6 +8146,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:911](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L911) · [stb_truetype.h:914](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L914)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_MakeCodepointBitmapSubpixelPrefilter](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L914)
+
 
 <a id="method-capi_031a6f26cb84b557"></a>
 ## `stbtt_MakeGlyphBitmap`
@@ -7888,14 +8156,14 @@ Source: [stb_truetype.h:911](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@const_stbtt_fontinfo` | — |
+| `info` | `@const_stbtt_fontinfo` | TrueType/OpenType font descriptor used to access glyphs and font metrics. † |
 | `output` | `@uchar` | — |
 | `out_w` | `int` | — |
 | `out_h` | `int` | — |
 | `out_stride` | `int` | — |
-| `scale_x` | `float` | — |
-| `scale_y` | `float` | — |
-| `glyph` | `int` | — |
+| `scale_x` | `float` | Horizontal scale applied to the glyph geometry. † |
+| `scale_y` | `float` | Vertical scale applied to the glyph geometry. † |
+| `glyph` | `int` | Index of the glyph within the font. † |
 
 ```c
 STBTT_DEF void stbtt_MakeGlyphBitmap ( const stbtt_fontinfo * info , unsigned char * output , int out_w , int out_h , int out_stride , float scale_x , float scale_y , int glyph )
@@ -7913,7 +8181,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:933](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L933)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_MakeGlyphBitmap](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L933)
 
 
 <a id="method-capi_a52be9f9ed95f5f4"></a>
@@ -7923,16 +8191,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@const_stbtt_fontinfo` | — |
-| `output` | `@uchar` | — |
+| `info` | `@const_stbtt_fontinfo` | TrueType/OpenType font descriptor used to access glyphs and font metrics. † |
+| `output` | `@uchar` | Storage for the result produced by the operation. † |
 | `out_w` | `int` | — |
 | `out_h` | `int` | — |
 | `out_stride` | `int` | — |
-| `scale_x` | `float` | — |
-| `scale_y` | `float` | — |
-| `shift_x` | `float` | — |
-| `shift_y` | `float` | — |
-| `glyph` | `int` | — |
+| `scale_x` | `float` | Horizontal scale applied to the glyph geometry. † |
+| `scale_y` | `float` | Vertical scale applied to the glyph geometry. † |
+| `shift_x` | `float` | Horizontal offset of the glyph or bitmap. † |
+| `shift_y` | `float` | Vertical offset of the glyph or bitmap. † |
+| `glyph` | `int` | Index of the glyph within the font. † |
 
 ```c
 STBTT_DEF void stbtt_MakeGlyphBitmapSubpixel ( const stbtt_fontinfo * info , unsigned char * output , int out_w , int out_h , int out_stride , float scale_x , float scale_y , float shift_x , float shift_y , int glyph )
@@ -7950,7 +8218,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:934](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L934)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_MakeGlyphBitmapSubpixel](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L934)
 
 
 <a id="method-capi_c082555542385f1f"></a>
@@ -7960,20 +8228,20 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@const_stbtt_fontinfo` | — |
-| `output` | `@uchar` | — |
+| `info` | `@const_stbtt_fontinfo` | TrueType/OpenType font descriptor used to access glyphs and font metrics. † |
+| `output` | `@uchar` | Storage for the result produced by the operation. † |
 | `out_w` | `int` | — |
 | `out_h` | `int` | — |
 | `out_stride` | `int` | — |
-| `scale_x` | `float` | — |
-| `scale_y` | `float` | — |
-| `shift_x` | `float` | — |
-| `shift_y` | `float` | — |
+| `scale_x` | `float` | Horizontal scale applied to the glyph geometry. † |
+| `scale_y` | `float` | Vertical scale applied to the glyph geometry. † |
+| `shift_x` | `float` | Horizontal offset of the glyph or bitmap. † |
+| `shift_y` | `float` | Vertical offset of the glyph or bitmap. † |
 | `oversample_x` | `int` | — |
 | `oversample_y` | `int` | — |
 | `sub_x` | `@float` | — |
 | `sub_y` | `@float` | — |
-| `glyph` | `int` | — |
+| `glyph` | `int` | Index of the glyph within the font. † |
 
 ```c
 STBTT_DEF void stbtt_MakeGlyphBitmapSubpixelPrefilter ( const stbtt_fontinfo * info , unsigned char * output , int out_w , int out_h , int out_stride , float scale_x , float scale_y , float shift_x , float shift_y , int oversample_x , int oversample_y , float * sub_x , float * sub_y , int glyph )
@@ -7991,7 +8259,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:935](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L935)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_MakeGlyphBitmapSubpixelPrefilter](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L935)
 
 
 <a id="method-capi_fe01a7618666fb74"></a>
@@ -8001,7 +8269,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spc` | `@stbtt_pack_context` | — |
+| `spc` | `@stbtt_pack_context` | Glyph-atlas packing context. † |
 | `pixels` | `@uchar` | — |
 | `width` | `int` | — |
 | `height` | `int` | — |
@@ -8027,7 +8295,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:592](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L592)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_PackBegin](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L592)
 
 
 <a id="method-capi_f5a045ed7289a027"></a>
@@ -8037,7 +8305,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spc` | `@stbtt_pack_context` | — |
+| `spc` | `@stbtt_pack_context` | Glyph-atlas packing context. † |
 
 ```c
 STBTT_DEF void stbtt_PackEnd ( stbtt_pack_context * spc )
@@ -8059,6 +8327,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:593](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L593) · [stb_truetype.h:603](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L603)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_PackEnd](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L603)
+
 
 <a id="method-capi_c040ced8deb7e132"></a>
 ## `stbtt_PackFontRange`
@@ -8067,7 +8337,7 @@ Source: [stb_truetype.h:593](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spc` | `@stbtt_pack_context` | — |
+| `spc` | `@stbtt_pack_context` | Glyph-atlas packing context. † |
 | `fontdata` | `const_uchar_ptr` | — |
 | `font_index` | `int` | — |
 | `font_size` | `float` | — |
@@ -8095,6 +8365,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:604](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L604) · [stb_truetype.h:608](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L608)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_PackFontRange](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L608)
+
 
 <a id="method-capi_953f8a6f064acbd9"></a>
 ## `stbtt_PackFontRanges`
@@ -8103,11 +8375,11 @@ Source: [stb_truetype.h:604](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spc` | `@stbtt_pack_context` | — |
+| `spc` | `@stbtt_pack_context` | Glyph-atlas packing context. † |
 | `fontdata` | `const_uchar_ptr` | — |
 | `font_index` | `int` | — |
 | `ranges` | `@stbtt_pack_range` | — |
-| `num_ranges` | `int` | — |
+| `num_ranges` | `int` | Number of entries in `ranges`. † |
 
 **LMX result type:** `int`.
 
@@ -8127,7 +8399,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:633](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L633)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_PackFontRanges](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L633)
 
 
 <a id="method-capi_f1aabfbcccd96c88"></a>
@@ -8137,10 +8409,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spc` | `@stbtt_pack_context` | — |
-| `info` | `@const_stbtt_fontinfo` | — |
+| `spc` | `@stbtt_pack_context` | Glyph-atlas packing context. † |
+| `info` | `@const_stbtt_fontinfo` | TrueType/OpenType font descriptor used to access glyphs and font metrics. † |
 | `ranges` | `@stbtt_pack_range` | — |
-| `num_ranges` | `int` | — |
+| `num_ranges` | `int` | Number of entries in `ranges`. † |
 | `rects` | `@stbrp_rect` | — |
 
 **LMX result type:** `int`.
@@ -8161,7 +8433,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:667](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L667)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_PackFontRangesGatherRects](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L667)
 
 
 <a id="method-capi_8280e185506b6a15"></a>
@@ -8171,9 +8443,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spc` | `@stbtt_pack_context` | — |
+| `spc` | `@stbtt_pack_context` | Glyph-atlas packing context. † |
 | `rects` | `@stbrp_rect` | — |
-| `num_rects` | `int` | — |
+| `num_rects` | `int` | Number of entries in `rects`. † |
 
 ```c
 STBTT_DEF void stbtt_PackFontRangesPackRects ( stbtt_pack_context * spc , stbrp_rect * rects , int num_rects )
@@ -8191,7 +8463,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:668](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L668)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_PackFontRangesPackRects](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L668)
 
 
 <a id="method-capi_e594ce634eeed8a3"></a>
@@ -8201,10 +8473,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spc` | `@stbtt_pack_context` | — |
-| `info` | `@const_stbtt_fontinfo` | — |
+| `spc` | `@stbtt_pack_context` | Glyph-atlas packing context. † |
+| `info` | `@const_stbtt_fontinfo` | TrueType/OpenType font descriptor used to access glyphs and font metrics. † |
 | `ranges` | `@stbtt_pack_range` | — |
-| `num_ranges` | `int` | — |
+| `num_ranges` | `int` | Number of entries in `ranges`. † |
 | `rects` | `@stbrp_rect` | — |
 
 **LMX result type:** `int`.
@@ -8225,7 +8497,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:669](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L669)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_PackFontRangesRenderIntoRects](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L669)
 
 
 <a id="method-capi_cf3483946d7657a4"></a>
@@ -8235,7 +8507,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spc` | `@stbtt_pack_context` | — |
+| `spc` | `@stbtt_pack_context` | Glyph-atlas packing context. † |
 | `h_oversample` | `uint` | — |
 | `v_oversample` | `uint` | — |
 
@@ -8257,6 +8529,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:634](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L634) · [stb_truetype.h:639](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L639)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_PackSetOversampling](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L639)
+
 
 <a id="method-capi_ee76426260126798"></a>
 ## `stbtt_PackSetSkipMissingCodepoints`
@@ -8265,7 +8539,7 @@ Source: [stb_truetype.h:634](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spc` | `@stbtt_pack_context` | — |
+| `spc` | `@stbtt_pack_context` | Glyph-atlas packing context. † |
 | `skip` | `int` | — |
 
 ```c
@@ -8298,6 +8572,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:640](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L640) · [stb_truetype.h:655](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L655)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_PackSetSkipMissingCodepoints](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L655)
+
 
 <a id="method-capi_fb7dd1bb3b3e8b53"></a>
 ## `stbtt_Rasterize`
@@ -8310,14 +8586,14 @@ Source: [stb_truetype.h:640](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 | `flatness_in_pixels` | `float` | allowable error of curve in pixels |
 | `vertices` | `@stbtt_vertex` | array of vertices defining shape |
 | `num_verts` | `int` | number of vertices in above array |
-| `scale_x` | `float` | — |
+| `scale_x` | `float` | Horizontal scale applied to the glyph geometry. † |
 | `scale_y` | `float` | scale applied to input vertices |
-| `shift_x` | `float` | — |
+| `shift_x` | `float` | Horizontal offset of the glyph or bitmap. † |
 | `shift_y` | `float` | translation applied to input vertices |
 | `x_off` | `int` | — |
 | `y_off` | `int` | another translation applied to input |
 | `invert` | `int` | if non-zero, vertically flip shape |
-| `userdata` | `@` | — |
+| `userdata` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
 STBTT_DEF void stbtt_Rasterize ( stbtt__bitmap * result , float flatness_in_pixels , stbtt_vertex * vertices , int num_verts , float scale_x , float scale_y , float shift_x , float shift_y , int x_off , int y_off , int invert , void * userdata )
@@ -8337,6 +8613,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:947](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L947) · [stb_truetype.h:948](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L948) · [stb_truetype.h:949](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L949) · [stb_truetype.h:955](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L955) · [stb_truetype.h:951](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L951) · [stb_truetype.h:948](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L948) · [stb_truetype.h:952](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L952) · [stb_truetype.h:953](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L953) · [stb_truetype.h:950](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L950) · [stb_truetype.h:954](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L954)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_Rasterize](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L948)
+
 
 <a id="method-capi_24bd89dac92d4325"></a>
 ## `stbtt_ScaleForMappingEmToPixels`
@@ -8345,7 +8623,7 @@ Source: [stb_truetype.h:947](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@const_stbtt_fontinfo` | — |
+| `info` | `@const_stbtt_fontinfo` | TrueType/OpenType font descriptor used to access glyphs and font metrics. † |
 | `pixels` | `float` | — |
 
 **LMX result type:** `float`.
@@ -8368,6 +8646,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:771](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L771) · [stb_truetype.h:774](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L774)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_ScaleForMappingEmToPixels](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L774)
+
 
 <a id="method-capi_949ec7b55761d7bc"></a>
 ## `stbtt_ScaleForPixelHeight`
@@ -8376,7 +8656,7 @@ Source: [stb_truetype.h:771](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@const_stbtt_fontinfo` | — |
+| `info` | `@const_stbtt_fontinfo` | TrueType/OpenType font descriptor used to access glyphs and font metrics. † |
 | `pixels` | `float` | — |
 
 **LMX result type:** `float`.
@@ -8403,6 +8683,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:750](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L750) · [stb_truetype.h:762](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L762)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_ScaleForPixelHeight](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L762)
+
 
 <a id="method-capi_424663d9156b1df2"></a>
 ## `stbtt_ScaleForPixelWidth`
@@ -8411,7 +8693,7 @@ Source: [stb_truetype.h:750](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@const_stbtt_fontinfo` | — |
+| `info` | `@const_stbtt_fontinfo` | TrueType/OpenType font descriptor used to access glyphs and font metrics. † |
 | `pixels` | `float` | — |
 
 **LMX result type:** `float`.
@@ -8434,6 +8716,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_truetype.h:763](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L763) · [stb_truetype.h:770](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L770)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: TrueType](https://en.wikipedia.org/wiki/TrueType) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb: stbtt_ScaleForPixelWidth](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L770)
+
 
 <a id="method-capi_cb83e165e06122e7"></a>
 ## `stbvox_get_bounds`
@@ -8442,7 +8726,7 @@ Source: [stb_truetype.h:763](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mm` | `@stbvox_mesh_maker` | — |
+| `mm` | `@stbvox_mesh_maker` | Voxel-mesh generation context. † |
 | `bounds` | `float_array_2_by_3_parameter` | — |
 
 **LMX result type:** `STBVXDEC_void`.
@@ -8465,6 +8749,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_voxel_render.h:481](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L481) · [stb_voxel_render.h:484](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L484)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_c23a3aa620f90f15"></a>
 ## `stbvox_get_buffer_count`
@@ -8473,7 +8759,7 @@ Source: [stb_voxel_render.h:481](https://github.com/nothings/stb/blob/6b5799bae8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mm` | `@stbvox_mesh_maker` | — |
+| `mm` | `@stbvox_mesh_maker` | Voxel-mesh generation context. † |
 
 **LMX result type:** `STBVXDEC_int`.
 
@@ -8514,6 +8800,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_voxel_render.h:364](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L364) · [stb_voxel_render.h:388](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L388)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_cad5b81aac518059"></a>
 ## `stbvox_get_buffer_size_per_quad`
@@ -8522,7 +8810,7 @@ Source: [stb_voxel_render.h:364](https://github.com/nothings/stb/blob/6b5799bae8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mm` | `@stbvox_mesh_maker` | — |
+| `mm` | `@stbvox_mesh_maker` | Voxel-mesh generation context. † |
 | `slot` | `int` | — |
 
 **LMX result type:** `STBVXDEC_int`.
@@ -8544,6 +8832,8 @@ image\stb\stbvox_get_buffer_size_per_quad(input_mm input_slot)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [stb_voxel_render.h:389](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L389) · [stb_voxel_render.h:391](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L391)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_9323da8a4d91dc5f"></a>
@@ -8573,6 +8863,8 @@ This operation takes no arguments. Its native build profile and documented prere
 
 Source: [stb_voxel_render.h:517](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L517) · [stb_voxel_render.h:519](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L519)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_6e1739c7604a1c10"></a>
 ## `stbvox_get_fragment_shader_alpha_only`
@@ -8601,6 +8893,8 @@ This operation takes no arguments. Its native build profile and documented prere
 
 Source: [stb_voxel_render.h:520](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L520) · [stb_voxel_render.h:525](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L525)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_47a5add2bf4f4318"></a>
 ## `stbvox_get_input_description`
@@ -8609,7 +8903,7 @@ Source: [stb_voxel_render.h:520](https://github.com/nothings/stb/blob/6b5799bae8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mm` | `@stbvox_mesh_maker` | — |
+| `mm` | `@stbvox_mesh_maker` | Voxel-mesh generation context. † |
 
 **LMX result type:** `@STBVXDEC_stbvox_input_description`.
 
@@ -8631,6 +8925,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_voxel_render.h:398](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L398) · [stb_voxel_render.h:402](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L402)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_894c56fd76f583d9"></a>
 ## `stbvox_get_quad_count`
@@ -8639,7 +8935,7 @@ Source: [stb_voxel_render.h:398](https://github.com/nothings/stb/blob/6b5799bae8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mm` | `@stbvox_mesh_maker` | — |
+| `mm` | `@stbvox_mesh_maker` | Voxel-mesh generation context. † |
 | `mesh` | `int` | — |
 
 **LMX result type:** `STBVXDEC_int`.
@@ -8671,6 +8967,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_voxel_render.h:447](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L447) · [stb_voxel_render.h:464](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L464)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_33173954bd4faaad"></a>
 ## `stbvox_get_transform`
@@ -8679,7 +8977,7 @@ Source: [stb_voxel_render.h:447](https://github.com/nothings/stb/blob/6b5799bae8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mm` | `@stbvox_mesh_maker` | — |
+| `mm` | `@stbvox_mesh_maker` | Voxel-mesh generation context. † |
 | `transform` | `float_array_3_by_3_parameter` | — |
 
 **LMX result type:** `STBVXDEC_void`.
@@ -8701,6 +8999,8 @@ image\stb\stbvox_get_transform(input_mm input_transform)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [stb_voxel_render.h:485](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L485) · [stb_voxel_render.h:492](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L492)
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_4e6ed1e86da81520"></a>
@@ -8732,6 +9032,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [stb_voxel_render.h:532](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L532)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 
 <a id="method-capi_f74867018c1588ee"></a>
@@ -8765,6 +9067,8 @@ This operation takes no arguments. Its native build profile and documented prere
 
 Source: [stb_voxel_render.h:506](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L506) · [stb_voxel_render.h:516](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L516)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_96928e739589ca31"></a>
 ## `stbvox_init_mesh_maker`
@@ -8773,7 +9077,7 @@ Source: [stb_voxel_render.h:506](https://github.com/nothings/stb/blob/6b5799bae8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mm` | `@stbvox_mesh_maker` | — |
+| `mm` | `@stbvox_mesh_maker` | Voxel-mesh generation context. † |
 
 **LMX result type:** `STBVXDEC_void`.
 
@@ -8902,6 +9206,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_voxel_render.h:247](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L247) · [stb_voxel_render.h:358](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L358)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_48c07bffc0480c33"></a>
 ## `stbvox_make_mesh`
@@ -8910,7 +9216,7 @@ Source: [stb_voxel_render.h:247](https://github.com/nothings/stb/blob/6b5799bae8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mm` | `@stbvox_mesh_maker` | — |
+| `mm` | `@stbvox_mesh_maker` | Voxel-mesh generation context. † |
 
 **LMX result type:** `STBVXDEC_int`.
 
@@ -8957,6 +9263,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_voxel_render.h:416](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L416) · [stb_voxel_render.h:446](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L446)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_352cb68408eab05c"></a>
 ## `stbvox_reset_buffers`
@@ -8965,7 +9273,7 @@ Source: [stb_voxel_render.h:416](https://github.com/nothings/stb/blob/6b5799bae8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mm` | `@stbvox_mesh_maker` | — |
+| `mm` | `@stbvox_mesh_maker` | Voxel-mesh generation context. † |
 
 **LMX result type:** `STBVXDEC_void`.
 
@@ -8987,6 +9295,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_voxel_render.h:493](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L493) · [stb_voxel_render.h:505](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L505)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_1ff5891f545ded51"></a>
 ## `stbvox_set_buffer`
@@ -8995,7 +9305,7 @@ Source: [stb_voxel_render.h:493](https://github.com/nothings/stb/blob/6b5799bae8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mm` | `@stbvox_mesh_maker` | — |
+| `mm` | `@stbvox_mesh_maker` | Voxel-mesh generation context. † |
 | `mesh` | `int` | — |
 | `slot` | `int` | — |
 | `buffer` | `@` | — |
@@ -9021,6 +9331,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_voxel_render.h:359](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L359) · [stb_voxel_render.h:363](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L363)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_e807f3f0c7e7629b"></a>
 ## `stbvox_set_default_mesh`
@@ -9029,7 +9341,7 @@ Source: [stb_voxel_render.h:359](https://github.com/nothings/stb/blob/6b5799bae8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mm` | `@stbvox_mesh_maker` | — |
+| `mm` | `@stbvox_mesh_maker` | Voxel-mesh generation context. † |
 | `mesh` | `int` | — |
 
 **LMX result type:** `STBVXDEC_void`.
@@ -9052,6 +9364,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_voxel_render.h:392](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L392) · [stb_voxel_render.h:397](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L397)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_8bb6498540afc200"></a>
 ## `stbvox_set_input_range`
@@ -9060,7 +9374,7 @@ Source: [stb_voxel_render.h:392](https://github.com/nothings/stb/blob/6b5799bae8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mm` | `@stbvox_mesh_maker` | — |
+| `mm` | `@stbvox_mesh_maker` | Voxel-mesh generation context. † |
 | `x0` | `int` | — |
 | `y0` | `int` | — |
 | `z0` | `int` | — |
@@ -9088,6 +9402,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_voxel_render.h:411](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L411) · [stb_voxel_render.h:415](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L415)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_5f1ff31e3abe52cd"></a>
 ## `stbvox_set_input_stride`
@@ -9096,7 +9412,7 @@ Source: [stb_voxel_render.h:411](https://github.com/nothings/stb/blob/6b5799bae8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mm` | `@stbvox_mesh_maker` | — |
+| `mm` | `@stbvox_mesh_maker` | Voxel-mesh generation context. † |
 | `x_stride_in_elements` | `int` | — |
 | `y_stride_in_elements` | `int` | — |
 
@@ -9122,6 +9438,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_voxel_render.h:403](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L403) · [stb_voxel_render.h:410](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L410)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_7a680001d3816fa5"></a>
 ## `stbvox_set_mesh_coordinates`
@@ -9130,7 +9448,7 @@ Source: [stb_voxel_render.h:403](https://github.com/nothings/stb/blob/6b5799bae8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mm` | `@stbvox_mesh_maker` | — |
+| `mm` | `@stbvox_mesh_maker` | Voxel-mesh generation context. † |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `z` | `int` | — |
@@ -9165,6 +9483,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [stb_voxel_render.h:465](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L465) · [stb_voxel_render.h:480](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L480)
 
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 
 <a id="method-capi_106a58ff7d7712fd"></a>
 ## `strkey`
@@ -9194,3 +9514,5 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [stb_ds.h:1672](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L1672)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)

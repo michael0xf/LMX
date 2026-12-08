@@ -50,6 +50,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_52c8bc95baeec7cc).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_hid_get_input_report](https://wiki.libsdl.org/SDL3/SDL_hid_get_input_report) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\device\hid_get_report_descriptor`](../../docs/core_catalog/bindings/io.lm2#L129)
 
   Получите descriptor отчета с устройства HID.
@@ -67,6 +69,8 @@
   Источник: [SDL_hidapi.h:540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L540) · [SDL_hidapi.h:554](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L554)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_02e93c1250e57912).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_hid_get_report_descriptor](https://wiki.libsdl.org/SDL3/SDL_hid_get_report_descriptor) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\device\hid_read`](../../docs/core_catalog/bindings/io.lm2#L172)
 
@@ -86,6 +90,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f0c71d80cac7b5db).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_hid_read](https://wiki.libsdl.org/SDL3/SDL_hid_read) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\device\hid_read_timeout`](../../docs/core_catalog/bindings/io.lm2#L192)
 
   Прочтите отчет о вводе с устройства HID с timeout.
@@ -103,6 +109,8 @@
   Источник: [SDL_hidapi.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L332) · [SDL_hidapi.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L351)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1ba930e6a7821a3a).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_hid_read_timeout](https://wiki.libsdl.org/SDL3/SDL_hid_read_timeout) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
 <a id="purpose-writing"></a>
 ## Запись
@@ -132,6 +140,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_03559425693b43f5).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_hid_send_feature_report](https://wiki.libsdl.org/SDL3/SDL_hid_send_feature_report) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\device\hid_write`](../../docs/core_catalog/bindings/io.lm2#L81)
 
   Напишите отчет о выводе на устройство HID.
@@ -149,6 +159,8 @@
   Источник: [SDL_hidapi.h:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L305) · [SDL_hidapi.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L330)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8fbd36be6838c0d6).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_hid_write](https://wiki.libsdl.org/SDL3/SDL_hid_write) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
 <a id="purpose-devices"></a>
 ## Открытие, устройства и параметры
@@ -182,6 +194,8 @@ Init/exit управляют подсистемой HID без аргумент�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fb18ed571759d8b6).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_hid_ble_scan](https://wiki.libsdl.org/SDL3/SDL_hid_ble_scan) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\device\hid_close`](../../docs/core_catalog/bindings/io.lm2#L305)
 
   Закройте устройство HID.
@@ -199,6 +213,8 @@ Init/exit управляют подсистемой HID без аргумент�
   Источник: [SDL_hidapi.h:464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L464) · [SDL_hidapi.h:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L473)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b4d54f4f91eefd37).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_hid_close](https://wiki.libsdl.org/SDL3/SDL_hid_close) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\device\hid_device_change_count`](../../docs/core_catalog/bindings/io.lm2#L265)
 
@@ -218,6 +234,8 @@ Init/exit управляют подсистемой HID без аргумент�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7dc3ac42d9858536).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_hid_device_change_count](https://wiki.libsdl.org/SDL3/SDL_hid_device_change_count) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\device\hid_enumerate`](../../docs/core_catalog/bindings/io.lm2#L343)
 
   Перечислите устройства HID.
@@ -235,6 +253,8 @@ Init/exit управляют подсистемой HID без аргумент�
   Источник: [SDL_hidapi.h:215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L215) · [SDL_hidapi.h:241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L241)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1951b67f3cebbbd8).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_hid_enumerate](https://wiki.libsdl.org/SDL3/SDL_hid_enumerate) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\device\hid_exit`](../../docs/core_catalog/bindings/io.lm2#L275)
 
@@ -254,6 +274,8 @@ Init/exit управляют подсистемой HID без аргумент�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3946230861bc0584).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_hid_exit](https://wiki.libsdl.org/SDL3/SDL_hid_exit) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\device\hid_free_enumeration`](../../docs/core_catalog/bindings/io.lm2#L327)
 
   Освободите связанный список перечисления.
@@ -269,6 +291,8 @@ Init/exit управляют подсистемой HID без аргумент�
   Источник: [SDL_hidapi.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L243) · [SDL_hidapi.h:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L253)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5bf5a74159897a17).
+
+  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_hid_free_enumeration](https://wiki.libsdl.org/SDL3/SDL_hid_free_enumeration) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\device\hid_get_device_info`](../../docs/core_catalog/bindings/io.lm2#L317)
 
@@ -288,6 +312,8 @@ Init/exit управляют подсистемой HID без аргумент�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c51ea612764c4e66).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_hid_get_device_info](https://wiki.libsdl.org/SDL3/SDL_hid_get_device_info) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\device\hid_get_feature_report`](../../docs/core_catalog/bindings/io.lm2#L148)
 
   Получите отчет о функциях устройства HID.
@@ -305,6 +331,8 @@ Init/exit управляют подсистемой HID без аргумент�
   Источник: [SDL_hidapi.h:418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L418) · [SDL_hidapi.h:439](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L439)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_efc010c3e4ba20dc).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_hid_get_feature_report](https://wiki.libsdl.org/SDL3/SDL_hid_get_feature_report) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\device\hid_get_indexed_string`](../../docs/core_catalog/bindings/io.lm2#L113)
 
@@ -324,6 +352,8 @@ Init/exit управляют подсистемой HID без аргумент�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_97adcbe6ce69b39b).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_hid_get_indexed_string](https://wiki.libsdl.org/SDL3/SDL_hid_get_indexed_string) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\device\hid_get_manufacturer_string`](../../docs/core_catalog/bindings/io.lm2#L208)
 
   Получите string производителя с устройства HID.
@@ -341,6 +371,8 @@ Init/exit управляют подсистемой HID без аргумент�
   Источник: [SDL_hidapi.h:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L475) · [SDL_hidapi.h:486](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L486)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9b67b2a31ff5a56a).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_hid_get_manufacturer_string](https://wiki.libsdl.org/SDL3/SDL_hid_get_manufacturer_string) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\device\hid_get_product_string`](../../docs/core_catalog/bindings/io.lm2#L217)
 
@@ -360,6 +392,8 @@ Init/exit управляют подсистемой HID без аргумент�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_57f8d82559a34ec9).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_hid_get_product_string](https://wiki.libsdl.org/SDL3/SDL_hid_get_product_string) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\device\hid_get_properties`](../../docs/core_catalog/bindings/io.lm2#L294)
 
   Получите свойства, связанные с SDL_hid_device.
@@ -377,6 +411,8 @@ Init/exit управляют подсистемой HID без аргумент�
   Источник: [SDL_hidapi.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L287) · [SDL_hidapi.h:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L301)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_290fb28b0b8e66cf).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_hid_get_properties](https://wiki.libsdl.org/SDL3/SDL_hid_get_properties) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\device\hid_get_serial_number_string`](../../docs/core_catalog/bindings/io.lm2#L226)
 
@@ -396,6 +432,8 @@ Init/exit управляют подсистемой HID без аргумент�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2a2aded1b6ed32a8).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_hid_get_serial_number_string](https://wiki.libsdl.org/SDL3/SDL_hid_get_serial_number_string) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\device\hid_init`](../../docs/core_catalog/bindings/io.lm2#L282)
 
   Инициализируйте библиотеку HIDAPI.
@@ -413,6 +451,8 @@ Init/exit управляют подсистемой HID без аргумент�
   Источник: [SDL_hidapi.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L159) · [SDL_hidapi.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L177)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_58d415123058211b).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_hid_init](https://wiki.libsdl.org/SDL3/SDL_hid_init) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
 - [`io\device\hid_open`](../../docs/core_catalog/bindings/io.lm2#L243)
 
@@ -432,6 +472,8 @@ Init/exit управляют подсистемой HID без аргумент�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_66a104d18d2902a3).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_hid_open](https://wiki.libsdl.org/SDL3/SDL_hid_open) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\device\hid_open_path`](../../docs/core_catalog/bindings/io.lm2#L56)
 
   Откройте устройство HID по его пути.
@@ -450,6 +492,8 @@ Init/exit управляют подсистемой HID без аргумент�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_08eac81d3fb4233d).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_hid_open_path](https://wiki.libsdl.org/SDL3/SDL_hid_open_path) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+
 - [`io\device\hid_set_nonblocking`](../../docs/core_catalog/bindings/io.lm2#L95)
 
   Установите неблокирующий handle устройства.
@@ -467,5 +511,7 @@ Init/exit управляют подсистемой HID без аргумент�
   Источник: [SDL_hidapi.h:374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L374) · [SDL_hidapi.h:391](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L391)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_eed71aaba108679e).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_hid_set_nonblocking](https://wiki.libsdl.org/SDL3/SDL_hid_set_nonblocking) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
 [Все группы операторов](../operators.ru.md)

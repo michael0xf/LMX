@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_7b935e9c40a7af12"></a>
 ## `c99_quad_dqagi`
 
@@ -13,14 +15,14 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c99_quad_1d_func` | — |
+| `func` | `c99_quad_1d_func` | Integrand callback evaluated by the quadrature routine. † |
 | `bound` | `double` | — |
 | `inf` | `int` | — |
-| `epsabs` | `double` | — |
-| `epsrel` | `double` | — |
-| `abserr` | `@double` | — |
-| `neval` | `@int` | — |
-| `ier` | `@int` | — |
+| `epsabs` | `double` | Requested absolute-error tolerance of the integral estimate. † |
+| `epsrel` | `double` | Requested relative-error tolerance of the integral estimate. † |
+| `abserr` | `@double` | Estimated absolute error of the numerical integral. † |
+| `neval` | `@int` | Number of integrand evaluations performed. † |
+| `ier` | `@int` | Status code reporting convergence or an integration problem. † |
 
 **LMX result type:** `double`.
 
@@ -42,6 +44,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [c99_quad.h:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/c99_quad.h#L22) · [c99_quad.h:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/c99_quad.h#L23)
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
+
 
 <a id="method-capi_38c8a21c4af2c115"></a>
 ## `c99_quad_dqags`
@@ -50,14 +54,14 @@ Source: [c99_quad.h:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c99_quad_1d_func` | — |
-| `a` | `double` | — |
-| `b` | `double` | — |
-| `epsabs` | `double` | — |
-| `epsrel` | `double` | — |
-| `abserr` | `@double` | — |
-| `neval` | `@int` | — |
-| `ier` | `@int` | — |
+| `func` | `c99_quad_1d_func` | Integrand callback evaluated by the quadrature routine. † |
+| `a` | `double` | First endpoint of the integration interval. † |
+| `b` | `double` | Second endpoint of the integration interval. † |
+| `epsabs` | `double` | Requested absolute-error tolerance of the integral estimate. † |
+| `epsrel` | `double` | Requested relative-error tolerance of the integral estimate. † |
+| `abserr` | `@double` | Estimated absolute error of the numerical integral. † |
+| `neval` | `@int` | Number of integrand evaluations performed. † |
+| `ier` | `@int` | Status code reporting convergence or an integration problem. † |
 
 **LMX result type:** `double`.
 
@@ -79,6 +83,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [c99_quad.h:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/c99_quad.h#L17) · [c99_quad.h:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/c99_quad.h#L20)
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
+
 
 <a id="method-capi_54d41e5bca757aee"></a>
 ## `c99_quad_dqk21`
@@ -87,12 +93,12 @@ Source: [c99_quad.h:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c99_quad_1d_func` | — |
-| `a` | `double` | — |
-| `b` | `double` | — |
-| `abserr` | `@double` | — |
-| `resabs` | `@double` | — |
-| `resasc` | `@double` | — |
+| `func` | `c99_quad_1d_func` | Integrand callback evaluated by the quadrature routine. † |
+| `a` | `double` | First endpoint of the integration interval. † |
+| `b` | `double` | Second endpoint of the integration interval. † |
+| `abserr` | `@double` | Estimated absolute error of the numerical integral. † |
+| `resabs` | `@double` | Quadrature estimate of the integral of the absolute integrand. † |
+| `resasc` | `@double` | Quadrature estimate of the absolute deviation from the interval mean. † |
 
 **LMX result type:** `double`.
 
@@ -114,6 +120,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [c99_quad.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/c99_quad.h#L25) · [c99_quad.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/c99_quad.h#L26)
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
+
 
 <a id="method-capi_bfe184924f58ef50"></a>
 ## `c99_quad_qmc_sobol`
@@ -122,10 +130,10 @@ Source: [c99_quad.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c99_quad_nd_func` | — |
+| `func` | `c99_quad_nd_func` | Integrand callback evaluated by the quadrature routine. † |
 | `dim` | `int` | — |
 | `num_samples` | `int` | — |
-| `userdata` | `@` | — |
+| `userdata` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `double`.
 
@@ -147,6 +155,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [c99_quad.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/c99_quad.h#L29) · [c99_quad.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/c99_quad.h#L34)
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
+
 
 <a id="method-capi_503910d32201e417"></a>
 ## `lmx_quadpack_G_K15`
@@ -155,13 +165,13 @@ Source: [c99_quad.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | — |
-| `a` | `double` | — |
-| `b` | `double` | — |
-| `abserr` | `@double` | — |
-| `resabs` | `@double` | — |
-| `resasc` | `@double` | — |
-| `user_data` | `@` | — |
+| `f` | `lmx_quadpack_dq_function_type` | Integrand callback evaluated by the quadrature routine. † |
+| `a` | `double` | First endpoint of the integration interval. † |
+| `b` | `double` | Second endpoint of the integration interval. † |
+| `abserr` | `@double` | Estimated absolute error of the numerical integral. † |
+| `resabs` | `@double` | Quadrature estimate of the integral of the absolute integrand. † |
+| `resasc` | `@double` | Quadrature estimate of the absolute deviation from the interval mean. † |
+| `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `double`.
 
@@ -183,6 +193,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_quadpack.h:11](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L11) · [lmx_quadpack.h:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L12)
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
+
 
 <a id="method-capi_4ad1d122c9cf0e29"></a>
 ## `lmx_quadpack_G_K15I`
@@ -191,15 +203,15 @@ Source: [lmx_quadpack.h:11](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | — |
+| `f` | `lmx_quadpack_dq_function_type` | Integrand callback evaluated by the quadrature routine. † |
 | `boun` | `double` | — |
 | `inf` | `int` | — |
-| `a` | `double` | — |
-| `b` | `double` | — |
-| `abserr` | `@double` | — |
-| `resabs` | `@double` | — |
-| `resasc` | `@double` | — |
-| `user_data` | `@` | — |
+| `a` | `double` | First endpoint of the integration interval. † |
+| `b` | `double` | Second endpoint of the integration interval. † |
+| `abserr` | `@double` | Estimated absolute error of the numerical integral. † |
+| `resabs` | `@double` | Quadrature estimate of the integral of the absolute integrand. † |
+| `resasc` | `@double` | Quadrature estimate of the absolute deviation from the interval mean. † |
+| `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `double`.
 
@@ -221,6 +233,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_quadpack.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L25) · [lmx_quadpack.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L26)
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
+
 
 <a id="method-capi_e8c5411c6cf317f1"></a>
 ## `lmx_quadpack_G_K15W`
@@ -229,19 +243,19 @@ Source: [lmx_quadpack.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | — |
+| `f` | `lmx_quadpack_dq_function_type` | Integrand callback evaluated by the quadrature routine. † |
 | `w` | `lmx_quadpack_G_K15W_w_callback` | — |
 | `p1` | `double` | — |
 | `p2` | `double` | — |
 | `p3` | `double` | — |
 | `p4` | `double` | — |
 | `kp` | `int` | — |
-| `a` | `double` | — |
-| `b` | `double` | — |
-| `abserr` | `@double` | — |
-| `resabs` | `@double` | — |
-| `resasc` | `@double` | — |
-| `user_data` | `@` | — |
+| `a` | `double` | First endpoint of the integration interval. † |
+| `b` | `double` | Second endpoint of the integration interval. † |
+| `abserr` | `@double` | Estimated absolute error of the numerical integral. † |
+| `resabs` | `@double` | Quadrature estimate of the integral of the absolute integrand. † |
+| `resasc` | `@double` | Quadrature estimate of the absolute deviation from the interval mean. † |
+| `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `double`.
 
@@ -263,6 +277,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_quadpack.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L29) · [lmx_quadpack.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L30)
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
+
 
 <a id="method-capi_2e6d36976c9173b7"></a>
 ## `lmx_quadpack_G_K21`
@@ -271,13 +287,13 @@ Source: [lmx_quadpack.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | — |
-| `a` | `double` | — |
-| `b` | `double` | — |
-| `abserr` | `@double` | — |
-| `resabs` | `@double` | — |
-| `resasc` | `@double` | — |
-| `user_data` | `@` | — |
+| `f` | `lmx_quadpack_dq_function_type` | Integrand callback evaluated by the quadrature routine. † |
+| `a` | `double` | First endpoint of the integration interval. † |
+| `b` | `double` | Second endpoint of the integration interval. † |
+| `abserr` | `@double` | Estimated absolute error of the numerical integral. † |
+| `resabs` | `@double` | Quadrature estimate of the integral of the absolute integrand. † |
+| `resasc` | `@double` | Quadrature estimate of the absolute deviation from the interval mean. † |
+| `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `double`.
 
@@ -297,7 +313,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_quadpack.h:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L14)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
 
 
 <a id="method-capi_eec263c026e1be57"></a>
@@ -307,13 +323,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | — |
-| `a` | `double` | — |
-| `b` | `double` | — |
-| `abserr` | `@double` | — |
-| `resabs` | `@double` | — |
-| `resasc` | `@double` | — |
-| `user_data` | `@` | — |
+| `f` | `lmx_quadpack_dq_function_type` | Integrand callback evaluated by the quadrature routine. † |
+| `a` | `double` | First endpoint of the integration interval. † |
+| `b` | `double` | Second endpoint of the integration interval. † |
+| `abserr` | `@double` | Estimated absolute error of the numerical integral. † |
+| `resabs` | `@double` | Quadrature estimate of the integral of the absolute integrand. † |
+| `resasc` | `@double` | Quadrature estimate of the absolute deviation from the interval mean. † |
+| `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `double`.
 
@@ -333,7 +349,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_quadpack.h:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L16)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
 
 
 <a id="method-capi_64922beb7488b62e"></a>
@@ -343,13 +359,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | — |
-| `a` | `double` | — |
-| `b` | `double` | — |
-| `abserr` | `@double` | — |
-| `resabs` | `@double` | — |
-| `resasc` | `@double` | — |
-| `user_data` | `@` | — |
+| `f` | `lmx_quadpack_dq_function_type` | Integrand callback evaluated by the quadrature routine. † |
+| `a` | `double` | First endpoint of the integration interval. † |
+| `b` | `double` | Second endpoint of the integration interval. † |
+| `abserr` | `@double` | Estimated absolute error of the numerical integral. † |
+| `resabs` | `@double` | Quadrature estimate of the integral of the absolute integrand. † |
+| `resasc` | `@double` | Quadrature estimate of the absolute deviation from the interval mean. † |
+| `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `double`.
 
@@ -369,7 +385,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_quadpack.h:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L18)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
 
 
 <a id="method-capi_dba2592ecfa43e3e"></a>
@@ -379,13 +395,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | — |
-| `a` | `double` | — |
-| `b` | `double` | — |
-| `abserr` | `@double` | — |
-| `resabs` | `@double` | — |
-| `resasc` | `@double` | — |
-| `user_data` | `@` | — |
+| `f` | `lmx_quadpack_dq_function_type` | Integrand callback evaluated by the quadrature routine. † |
+| `a` | `double` | First endpoint of the integration interval. † |
+| `b` | `double` | Second endpoint of the integration interval. † |
+| `abserr` | `@double` | Estimated absolute error of the numerical integral. † |
+| `resabs` | `@double` | Quadrature estimate of the integral of the absolute integrand. † |
+| `resasc` | `@double` | Quadrature estimate of the absolute deviation from the interval mean. † |
+| `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `double`.
 
@@ -405,7 +421,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_quadpack.h:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L20)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
 
 
 <a id="method-capi_eb980b36bb702032"></a>
@@ -415,13 +431,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | — |
-| `a` | `double` | — |
-| `b` | `double` | — |
-| `abserr` | `@double` | — |
-| `resabs` | `@double` | — |
-| `resasc` | `@double` | — |
-| `user_data` | `@` | — |
+| `f` | `lmx_quadpack_dq_function_type` | Integrand callback evaluated by the quadrature routine. † |
+| `a` | `double` | First endpoint of the integration interval. † |
+| `b` | `double` | Second endpoint of the integration interval. † |
+| `abserr` | `@double` | Estimated absolute error of the numerical integral. † |
+| `resabs` | `@double` | Quadrature estimate of the integral of the absolute integrand. † |
+| `resasc` | `@double` | Quadrature estimate of the absolute deviation from the interval mean. † |
+| `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `double`.
 
@@ -441,7 +457,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_quadpack.h:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L22)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
 
 
 <a id="method-capi_a382b3fa4037ba3e"></a>
@@ -451,16 +467,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | — |
-| `a` | `double` | — |
-| `b` | `double` | — |
-| `epsabs` | `double` | — |
-| `epsrel` | `double` | — |
+| `f` | `lmx_quadpack_dq_function_type` | Integrand callback evaluated by the quadrature routine. † |
+| `a` | `double` | First endpoint of the integration interval. † |
+| `b` | `double` | Second endpoint of the integration interval. † |
+| `epsabs` | `double` | Requested absolute-error tolerance of the integral estimate. † |
+| `epsrel` | `double` | Requested relative-error tolerance of the integral estimate. † |
 | `irule` | `int` | — |
-| `abserr` | `@double` | — |
-| `neval` | `@int` | — |
-| `ier` | `@int` | — |
-| `user_data` | `@` | — |
+| `abserr` | `@double` | Estimated absolute error of the numerical integral. † |
+| `neval` | `@int` | Number of integrand evaluations performed. † |
+| `ier` | `@int` | Status code reporting convergence or an integration problem. † |
+| `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `double`.
 
@@ -480,7 +496,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_quadpack.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L45)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
 
 
 <a id="method-capi_219e355f12062827"></a>
@@ -490,17 +506,17 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | — |
-| `a` | `double` | — |
-| `b` | `double` | — |
-| `epsabs` | `double` | — |
-| `epsrel` | `double` | — |
+| `f` | `lmx_quadpack_dq_function_type` | Integrand callback evaluated by the quadrature routine. † |
+| `a` | `double` | First endpoint of the integration interval. † |
+| `b` | `double` | Second endpoint of the integration interval. † |
+| `epsabs` | `double` | Requested absolute-error tolerance of the integral estimate. † |
+| `epsrel` | `double` | Requested relative-error tolerance of the integral estimate. † |
 | `irule` | `int` | — |
-| `abserr` | `@double` | — |
-| `neval` | `@int` | — |
-| `ier` | `@int` | — |
-| `last` | `@int` | — |
-| `user_data` | `@` | — |
+| `abserr` | `@double` | Estimated absolute error of the numerical integral. † |
+| `neval` | `@int` | Number of integrand evaluations performed. † |
+| `ier` | `@int` | Status code reporting convergence or an integration problem. † |
+| `last` | `@int` | Number of subintervals produced by the adaptive integration. † |
+| `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `double`.
 
@@ -520,7 +536,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_quadpack.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L47)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
 
 
 <a id="method-capi_9389898cca6fcde1"></a>
@@ -530,15 +546,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | — |
+| `f` | `lmx_quadpack_dq_function_type` | Integrand callback evaluated by the quadrature routine. † |
 | `bound` | `double` | — |
 | `inf` | `int` | — |
-| `epsabs` | `double` | — |
-| `epsrel` | `double` | — |
-| `abserr` | `@double` | — |
-| `neval` | `@int` | — |
-| `ier` | `@int` | — |
-| `user_data` | `@` | — |
+| `epsabs` | `double` | Requested absolute-error tolerance of the integral estimate. † |
+| `epsrel` | `double` | Requested relative-error tolerance of the integral estimate. † |
+| `abserr` | `@double` | Estimated absolute error of the numerical integral. † |
+| `neval` | `@int` | Number of integrand evaluations performed. † |
+| `ier` | `@int` | Status code reporting convergence or an integration problem. † |
+| `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `double`.
 
@@ -558,7 +574,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_quadpack.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L37)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
 
 
 <a id="method-capi_72153020ea6b03ef"></a>
@@ -568,17 +584,17 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | — |
-| `a` | `double` | — |
-| `b` | `double` | — |
+| `f` | `lmx_quadpack_dq_function_type` | Integrand callback evaluated by the quadrature routine. † |
+| `a` | `double` | First endpoint of the integration interval. † |
+| `b` | `double` | Second endpoint of the integration interval. † |
 | `npts2` | `int` | — |
 | `points` | `@double` | — |
-| `epsabs` | `double` | — |
-| `epsrel` | `double` | — |
-| `abserr` | `@double` | — |
-| `neval` | `@int` | — |
-| `ier` | `@int` | — |
-| `user_data` | `@` | — |
+| `epsabs` | `double` | Requested absolute-error tolerance of the integral estimate. † |
+| `epsrel` | `double` | Requested relative-error tolerance of the integral estimate. † |
+| `abserr` | `@double` | Estimated absolute error of the numerical integral. † |
+| `neval` | `@int` | Number of integrand evaluations performed. † |
+| `ier` | `@int` | Status code reporting convergence or an integration problem. † |
+| `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `double`.
 
@@ -598,7 +614,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_quadpack.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L41)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
 
 
 <a id="method-capi_81215fa712490452"></a>
@@ -608,15 +624,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | — |
-| `a` | `double` | — |
-| `b` | `double` | — |
-| `epsabs` | `double` | — |
-| `epsrel` | `double` | — |
-| `abserr` | `@double` | — |
-| `neval` | `@int` | — |
-| `ier` | `@int` | — |
-| `user_data` | `@` | — |
+| `f` | `lmx_quadpack_dq_function_type` | Integrand callback evaluated by the quadrature routine. † |
+| `a` | `double` | First endpoint of the integration interval. † |
+| `b` | `double` | Second endpoint of the integration interval. † |
+| `epsabs` | `double` | Requested absolute-error tolerance of the integral estimate. † |
+| `epsrel` | `double` | Requested relative-error tolerance of the integral estimate. † |
+| `abserr` | `@double` | Estimated absolute error of the numerical integral. † |
+| `neval` | `@int` | Number of integrand evaluations performed. † |
+| `ier` | `@int` | Status code reporting convergence or an integration problem. † |
+| `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `double`.
 
@@ -636,7 +652,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_quadpack.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L39)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
 
 
 <a id="method-capi_440b608fb8f9d7e0"></a>
@@ -646,16 +662,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | — |
-| `a` | `double` | — |
-| `b` | `double` | — |
+| `f` | `lmx_quadpack_dq_function_type` | Integrand callback evaluated by the quadrature routine. † |
+| `a` | `double` | First endpoint of the integration interval. † |
+| `b` | `double` | Second endpoint of the integration interval. † |
 | `c` | `double` | — |
-| `epsabs` | `double` | — |
-| `epsrel` | `double` | — |
-| `abserr` | `@double` | — |
-| `neval` | `@int` | — |
-| `ier` | `@int` | — |
-| `user_data` | `@` | — |
+| `epsabs` | `double` | Requested absolute-error tolerance of the integral estimate. † |
+| `epsrel` | `double` | Requested relative-error tolerance of the integral estimate. † |
+| `abserr` | `@double` | Estimated absolute error of the numerical integral. † |
+| `neval` | `@int` | Number of integrand evaluations performed. † |
+| `ier` | `@int` | Status code reporting convergence or an integration problem. † |
+| `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `double`.
 
@@ -675,7 +691,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_quadpack.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L82)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
 
 
 <a id="method-capi_0f4ff5e7194ca835"></a>
@@ -685,16 +701,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | — |
-| `a` | `double` | — |
-| `b` | `double` | — |
+| `f` | `lmx_quadpack_dq_function_type` | Integrand callback evaluated by the quadrature routine. † |
+| `a` | `double` | First endpoint of the integration interval. † |
+| `b` | `double` | Second endpoint of the integration interval. † |
 | `c` | `double` | — |
-| `epsabs` | `double` | — |
-| `epsrel` | `double` | — |
-| `abserr` | `@double` | — |
-| `neval` | `@int` | — |
-| `ier` | `@int` | — |
-| `user_data` | `@` | — |
+| `epsabs` | `double` | Requested absolute-error tolerance of the integral estimate. † |
+| `epsrel` | `double` | Requested relative-error tolerance of the integral estimate. † |
+| `abserr` | `@double` | Estimated absolute error of the numerical integral. † |
+| `neval` | `@int` | Number of integrand evaluations performed. † |
+| `ier` | `@int` | Status code reporting convergence or an integration problem. † |
+| `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `double`.
 
@@ -714,7 +730,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_quadpack.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L84)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
 
 
 <a id="method-capi_1fbd99f93a607102"></a>
@@ -724,15 +740,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | — |
-| `a` | `double` | — |
-| `omega` | `double` | — |
+| `f` | `lmx_quadpack_dq_function_type` | Integrand callback evaluated by the quadrature routine. † |
+| `a` | `double` | First endpoint of the integration interval. † |
+| `omega` | `double` | Frequency parameter of the oscillatory integration weight. † |
 | `integr` | `int` | — |
-| `epsabs` | `double` | — |
-| `abserr` | `@double` | — |
-| `neval` | `@int` | — |
-| `ier` | `@int` | — |
-| `user_data` | `@` | — |
+| `epsabs` | `double` | Requested absolute-error tolerance of the integral estimate. † |
+| `abserr` | `@double` | Estimated absolute error of the numerical integral. † |
+| `neval` | `@int` | Number of integrand evaluations performed. † |
+| `ier` | `@int` | Status code reporting convergence or an integration problem. † |
+| `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `double`.
 
@@ -752,7 +768,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_quadpack.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L66)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
 
 
 <a id="method-capi_aafa8fef1ef45378"></a>
@@ -762,21 +778,21 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | — |
-| `a` | `double` | — |
-| `omega` | `double` | — |
+| `f` | `lmx_quadpack_dq_function_type` | Integrand callback evaluated by the quadrature routine. † |
+| `a` | `double` | First endpoint of the integration interval. † |
+| `omega` | `double` | Frequency parameter of the oscillatory integration weight. † |
 | `integr` | `int` | — |
-| `epsabs` | `double` | — |
+| `epsabs` | `double` | Requested absolute-error tolerance of the integral estimate. † |
 | `limlst` | `int` | — |
 | `maxp1` | `int` | — |
-| `abserr` | `@double` | — |
-| `neval` | `@int` | — |
-| `ier` | `@int` | — |
+| `abserr` | `@double` | Estimated absolute error of the numerical integral. † |
+| `neval` | `@int` | Number of integrand evaluations performed. † |
+| `ier` | `@int` | Status code reporting convergence or an integration problem. † |
 | `rslst` | `@double` | — |
 | `erlist` | `@double` | — |
 | `ierlst` | `@int` | — |
 | `chebmo` | `@@double` | — |
-| `user_data` | `@` | — |
+| `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `double`.
 
@@ -796,7 +812,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_quadpack.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L63)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
 
 
 <a id="method-capi_e6e672d3c4396ba9"></a>
@@ -806,17 +822,17 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | — |
-| `a` | `double` | — |
-| `b` | `double` | — |
-| `omega` | `double` | — |
+| `f` | `lmx_quadpack_dq_function_type` | Integrand callback evaluated by the quadrature routine. † |
+| `a` | `double` | First endpoint of the integration interval. † |
+| `b` | `double` | Second endpoint of the integration interval. † |
+| `omega` | `double` | Frequency parameter of the oscillatory integration weight. † |
 | `integr` | `int` | — |
-| `epsabs` | `double` | — |
-| `epsrel` | `double` | — |
-| `abserr` | `@double` | — |
-| `neval` | `@int` | — |
-| `ier` | `@int` | — |
-| `user_data` | `@` | — |
+| `epsabs` | `double` | Requested absolute-error tolerance of the integral estimate. † |
+| `epsrel` | `double` | Requested relative-error tolerance of the integral estimate. † |
+| `abserr` | `@double` | Estimated absolute error of the numerical integral. † |
+| `neval` | `@int` | Number of integrand evaluations performed. † |
+| `ier` | `@int` | Status code reporting convergence or an integration problem. † |
+| `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `double`.
 
@@ -836,7 +852,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_quadpack.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L68)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
 
 
 <a id="method-capi_a4952e18580db977"></a>
@@ -846,18 +862,18 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | — |
-| `a` | `double` | — |
-| `b` | `double` | — |
+| `f` | `lmx_quadpack_dq_function_type` | Integrand callback evaluated by the quadrature routine. † |
+| `a` | `double` | First endpoint of the integration interval. † |
+| `b` | `double` | Second endpoint of the integration interval. † |
 | `alfa` | `double` | — |
 | `beta` | `double` | — |
 | `wgtfunc` | `int` | — |
-| `epsabs` | `double` | — |
-| `epsrel` | `double` | — |
-| `abserr` | `@double` | — |
-| `neval` | `@int` | — |
-| `ier` | `@int` | — |
-| `user_data` | `@` | — |
+| `epsabs` | `double` | Requested absolute-error tolerance of the integral estimate. † |
+| `epsrel` | `double` | Requested relative-error tolerance of the integral estimate. † |
+| `abserr` | `@double` | Estimated absolute error of the numerical integral. † |
+| `neval` | `@int` | Number of integrand evaluations performed. † |
+| `ier` | `@int` | Status code reporting convergence or an integration problem. † |
+| `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `double`.
 
@@ -877,7 +893,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_quadpack.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L70)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
 
 
 <a id="method-capi_b02dabc0d587e44b"></a>
@@ -887,18 +903,18 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | — |
-| `a` | `double` | — |
-| `b` | `double` | — |
+| `f` | `lmx_quadpack_dq_function_type` | Integrand callback evaluated by the quadrature routine. † |
+| `a` | `double` | First endpoint of the integration interval. † |
+| `b` | `double` | Second endpoint of the integration interval. † |
 | `alfa` | `double` | — |
 | `beta` | `double` | — |
 | `wgtfunc` | `int` | — |
-| `epsabs` | `double` | — |
-| `epsrel` | `double` | — |
-| `abserr` | `@double` | — |
-| `neval` | `@int` | — |
-| `ier` | `@int` | — |
-| `user_data` | `@` | — |
+| `epsabs` | `double` | Requested absolute-error tolerance of the integral estimate. † |
+| `epsrel` | `double` | Requested relative-error tolerance of the integral estimate. † |
+| `abserr` | `@double` | Estimated absolute error of the numerical integral. † |
+| `neval` | `@int` | Number of integrand evaluations performed. † |
+| `ier` | `@int` | Status code reporting convergence or an integration problem. † |
+| `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `double`.
 
@@ -918,7 +934,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_quadpack.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L72)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
 
 
 <a id="method-capi_cd789348e974e9da"></a>
@@ -928,14 +944,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | — |
-| `a` | `double` | — |
-| `b` | `double` | — |
+| `f` | `lmx_quadpack_dq_function_type` | Integrand callback evaluated by the quadrature routine. † |
+| `a` | `double` | First endpoint of the integration interval. † |
+| `b` | `double` | Second endpoint of the integration interval. † |
 | `c` | `double` | — |
-| `abserr` | `@double` | — |
+| `abserr` | `@double` | Estimated absolute error of the numerical integral. † |
 | `krul` | `@int` | — |
-| `neval` | `@int` | — |
-| `user_data` | `@` | — |
+| `neval` | `@int` | Number of integrand evaluations performed. † |
+| `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `double`.
 
@@ -955,7 +971,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_quadpack.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L80)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
 
 
 <a id="method-capi_7aa5e37a0eea92f0"></a>
@@ -965,21 +981,21 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | — |
-| `a` | `double` | — |
-| `b` | `double` | — |
-| `omega` | `double` | — |
+| `f` | `lmx_quadpack_dq_function_type` | Integrand callback evaluated by the quadrature routine. † |
+| `a` | `double` | First endpoint of the integration interval. † |
+| `b` | `double` | Second endpoint of the integration interval. † |
+| `omega` | `double` | Frequency parameter of the oscillatory integration weight. † |
 | `integr` | `int` | — |
 | `nrmom` | `int` | — |
 | `maxp1` | `int` | — |
 | `ksave` | `int` | — |
-| `abserr` | `@double` | — |
-| `neval` | `@int` | — |
-| `resabs` | `@double` | — |
-| `resasc` | `@double` | — |
+| `abserr` | `@double` | Estimated absolute error of the numerical integral. † |
+| `neval` | `@int` | Number of integrand evaluations performed. † |
+| `resabs` | `@double` | Quadrature estimate of the integral of the absolute integrand. † |
+| `resasc` | `@double` | Quadrature estimate of the absolute deviation from the interval mean. † |
 | `momcom` | `@int` | — |
 | `chebmo` | `@@double` | — |
-| `user_data` | `@` | — |
+| `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `double`.
 
@@ -999,7 +1015,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_quadpack.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L56)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
 
 
 <a id="method-capi_ac5d8c554e2f2dc9"></a>
@@ -1009,9 +1025,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | — |
-| `a` | `double` | — |
-| `b` | `double` | — |
+| `f` | `lmx_quadpack_dq_function_type` | Integrand callback evaluated by the quadrature routine. † |
+| `a` | `double` | First endpoint of the integration interval. † |
+| `b` | `double` | Second endpoint of the integration interval. † |
 | `bl` | `double` | — |
 | `br` | `double` | — |
 | `alfa` | `double` | — |
@@ -1020,11 +1036,11 @@ The retained source has no individual prose comment for this declaration. The si
 | `rj` | `double_array_parameter` | — |
 | `rg` | `double_array_parameter` | — |
 | `rh` | `double_array_parameter` | — |
-| `abserr` | `@double` | — |
-| `resasc` | `@double` | — |
+| `abserr` | `@double` | Estimated absolute error of the numerical integral. † |
+| `resasc` | `@double` | Quadrature estimate of the absolute deviation from the interval mean. † |
 | `wgtfunc` | `int` | — |
 | `nev` | `@int` | — |
-| `user_data` | `@` | — |
+| `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `double`.
 
@@ -1044,7 +1060,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_quadpack.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L77)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
 
 
 <a id="method-capi_cc67f6ee532b4a27"></a>
@@ -1077,6 +1093,8 @@ Source: [lmx_quadpack.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
+
 
 <a id="method-capi_77bfb95c3e90f9c8"></a>
 ## `lmx_quadpack_dqext`
@@ -1087,7 +1105,7 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `n` | `@int` | — |
 | `epstab` | `double_array_parameter` | — |
-| `abserr` | `@double` | — |
+| `abserr` | `@double` | Estimated absolute error of the numerical integral. † |
 | `res3la` | `double_array_parameter` | — |
 | `nres` | `@int` | — |
 
@@ -1109,7 +1127,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_quadpack.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L33)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
 
 
 <a id="method-capi_09e8995e5e6c6360"></a>
@@ -1119,21 +1137,21 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | — |
-| `a` | `double` | — |
-| `b` | `double` | — |
-| `omega` | `double` | — |
+| `f` | `lmx_quadpack_dq_function_type` | Integrand callback evaluated by the quadrature routine. † |
+| `a` | `double` | First endpoint of the integration interval. † |
+| `b` | `double` | Second endpoint of the integration interval. † |
+| `omega` | `double` | Frequency parameter of the oscillatory integration weight. † |
 | `integr` | `int` | — |
-| `epsabs` | `double` | — |
-| `epsrel` | `double` | — |
+| `epsabs` | `double` | Requested absolute-error tolerance of the integral estimate. † |
+| `epsrel` | `double` | Requested relative-error tolerance of the integral estimate. † |
 | `icall` | `int` | — |
 | `maxp1` | `int` | — |
-| `abserr` | `@double` | — |
-| `neval` | `@int` | — |
-| `ier` | `@int` | — |
+| `abserr` | `@double` | Estimated absolute error of the numerical integral. † |
+| `neval` | `@int` | Number of integrand evaluations performed. † |
+| `ier` | `@int` | Status code reporting convergence or an integration problem. † |
 | `momcom` | `@int` | — |
 | `chebmo` | `@@double` | — |
-| `user_data` | `@` | — |
+| `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `double`.
 
@@ -1153,7 +1171,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_quadpack.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L59)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
 
 
 <a id="method-capi_02c064fd694cb0a5"></a>
@@ -1189,6 +1207,8 @@ Source: [lmx_quadpack.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
+
 
 <a id="method-capi_aae7fd6985114d60"></a>
 ## `lmx_quadpack_dqng`
@@ -1197,15 +1217,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | — |
-| `a` | `double` | — |
-| `b` | `double` | — |
-| `epsabs` | `double` | — |
-| `epsrel` | `double` | — |
-| `abserr` | `@double` | — |
-| `neval` | `@int` | — |
-| `ier` | `@int` | — |
-| `user_data` | `@` | — |
+| `f` | `lmx_quadpack_dq_function_type` | Integrand callback evaluated by the quadrature routine. † |
+| `a` | `double` | First endpoint of the integration interval. † |
+| `b` | `double` | Second endpoint of the integration interval. † |
+| `epsabs` | `double` | Requested absolute-error tolerance of the integral estimate. † |
+| `epsrel` | `double` | Requested relative-error tolerance of the integral estimate. † |
+| `abserr` | `@double` | Estimated absolute error of the numerical integral. † |
+| `neval` | `@int` | Number of integrand evaluations performed. † |
+| `ier` | `@int` | Status code reporting convergence or an integration problem. † |
+| `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `double`.
 
@@ -1225,7 +1245,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_quadpack.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L43)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
 
 
 <a id="method-capi_60c93f9fa0e1d57b"></a>
@@ -1236,7 +1256,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `limit` | `int` | — |
-| `last` | `int` | — |
+| `last` | `int` | Number of subintervals produced by the adaptive integration. † |
 | `maxerr` | `@int` | — |
 | `ermax` | `@double` | — |
 | `elist` | `double_array_parameter` | — |
@@ -1259,7 +1279,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_quadpack.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L35)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
 
 
 <a id="method-capi_1ac1cfcc2ebda39f"></a>
@@ -1304,6 +1324,8 @@ Source: [lmx_quadpack.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
+
 
 <a id="method-capi_fd00fcd6e99cabca"></a>
 ## `lmx_quadpack_dqwgto`
@@ -1313,7 +1335,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `x` | `double` | — |
-| `omega` | `double` | — |
+| `omega` | `double` | Frequency parameter of the oscillatory integration weight. † |
 | `p2` | `double` | — |
 | `p3` | `double` | — |
 | `p4` | `double` | — |
@@ -1337,7 +1359,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_quadpack.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L51)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
 
 
 <a id="method-capi_33fa07ad58d3ad1a"></a>
@@ -1348,8 +1370,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `x` | `double` | — |
-| `a` | `double` | — |
-| `b` | `double` | — |
+| `a` | `double` | First endpoint of the integration interval. † |
+| `b` | `double` | Second endpoint of the integration interval. † |
 | `alpha` | `double` | — |
 | `beta` | `double` | — |
 | `integr` | `int` | — |
@@ -1372,4 +1394,4 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lmx_quadpack.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_quadpack.h#L53)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)

@@ -6,6 +6,8 @@
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
+† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+
 <a id="method-capi_68f759436cc20ed5"></a>
 ## `QCBORDecode_EndCheck`
 
@@ -38,6 +40,8 @@ document\binary\qcbor\QCBORDecode_EndCheck(input_pCtx)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [qcbor_decode.c:3214](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L3214) · [qcbor_decode.h:1113](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1113) · [qcbor_decode.h:1126](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1126)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor](https://github.com/laurencelundblade/QCBOR)
 
 
 <a id="method-capi_a6c23271a94b39e4"></a>
@@ -93,6 +97,8 @@ document\binary\qcbor\QCBORDecode_EnterArray(input_pCtx input_pItem)
 
 Источник: [qcbor_spiffy_decode.h:650](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L650) · [qcbor_spiffy_decode.h:705](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L705)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_EnterArray](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L705)
+
 
 <a id="method-capi_84785822a1b275a1"></a>
 ## `QCBORDecode_EnterArrayFromMapN`
@@ -101,7 +107,7 @@ document\binary\qcbor\QCBORDecode_EnterArray(input_pCtx input_pItem)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMe` | `@QCBORDecodeContext` | — |
+| `pMe` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
 | `uLabel` | `int64_t` | — |
 
 ```c
@@ -122,6 +128,8 @@ document\binary\qcbor\QCBORDecode_EnterArrayFromMapN(input_pMe input_uLabel)
 
 Источник: [qcbor_decode.c:4112](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L4112) · [qcbor_spiffy_decode.h:708](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L708)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_EnterArrayFromMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L708)
+
 
 <a id="method-capi_72788ab6dad08ce3"></a>
 ## `QCBORDecode_EnterArrayFromMapSZ`
@@ -130,8 +138,8 @@ document\binary\qcbor\QCBORDecode_EnterArrayFromMapN(input_pMe input_uLabel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMe` | `@QCBORDecodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
+| `pMe` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
 
 ```c
 void QCBORDecode_EnterArrayFromMapSZ ( QCBORDecodeContext * pMe , const char * szLabel )
@@ -150,6 +158,8 @@ document\binary\qcbor\QCBORDecode_EnterArrayFromMapSZ(input_pMe input_szLabel)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [qcbor_decode.c:4127](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L4127) · [qcbor_spiffy_decode.h:711](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L711)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_EnterArrayFromMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L711)
 
 
 <a id="method-capi_2928f73f1a1cb071"></a>
@@ -181,6 +191,8 @@ document\binary\qcbor\QCBORDecode_EnterBstrWrapped(input_pCtx input_uTagRequirem
 
 Источник: [qcbor_spiffy_decode.h:1950](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1950) · [qcbor_spiffy_decode.h:2002](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2002)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_EnterBstrWrapped](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2002)
+
 
 <a id="method-capi_01f4e009dbd3f7e3"></a>
 ## `QCBORDecode_EnterBstrWrappedFromMapN`
@@ -189,10 +201,10 @@ document\binary\qcbor\QCBORDecode_EnterBstrWrapped(input_pCtx input_uTagRequirem
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `pBstr` | `@UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `pBstr` | `@UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 void QCBORDecode_EnterBstrWrappedFromMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , UsefulBufC * pBstr )
@@ -210,7 +222,7 @@ document\binary\qcbor\QCBORDecode_EnterBstrWrappedFromMapN(input_pCtx input_nLab
 
 Источник: [qcbor_spiffy_decode.h:2007](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2007)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_EnterBstrWrappedFromMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2007)
 
 
 <a id="method-capi_b37ed48811b60e79"></a>
@@ -220,10 +232,10 @@ document\binary\qcbor\QCBORDecode_EnterBstrWrappedFromMapN(input_pCtx input_nLab
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `pBstr` | `@UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `pBstr` | `@UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 void QCBORDecode_EnterBstrWrappedFromMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , UsefulBufC * pBstr )
@@ -241,7 +253,7 @@ document\binary\qcbor\QCBORDecode_EnterBstrWrappedFromMapSZ(input_pCtx input_szL
 
 Источник: [qcbor_spiffy_decode.h:2013](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2013)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_EnterBstrWrappedFromMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2013)
 
 
 <a id="method-capi_68d6dd2a23e4c6ca"></a>
@@ -272,6 +284,8 @@ document\binary\qcbor\QCBORDecode_EnterMap(input_pCtx input_pItem)
 
 Источник: [qcbor_spiffy_decode.h:796](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L796) · [qcbor_spiffy_decode.h:851](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L851)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_EnterMap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L851)
+
 
 <a id="method-capi_aac9a0f6db3def5a"></a>
 ## `QCBORDecode_EnterMapFromMapN`
@@ -280,8 +294,8 @@ document\binary\qcbor\QCBORDecode_EnterMap(input_pCtx input_pItem)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `nLabel` | `int64_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
 
 ```c
 void QCBORDecode_EnterMapFromMapN ( QCBORDecodeContext * pCtx , int64_t nLabel )
@@ -301,6 +315,8 @@ document\binary\qcbor\QCBORDecode_EnterMapFromMapN(input_pCtx input_nLabel)
 
 Источник: [qcbor_decode.c:4075](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L4075) · [qcbor_spiffy_decode.h:854](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L854)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_EnterMapFromMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L854)
+
 
 <a id="method-capi_6879d6e6fc80f44e"></a>
 ## `QCBORDecode_EnterMapFromMapSZ`
@@ -309,8 +325,8 @@ document\binary\qcbor\QCBORDecode_EnterMapFromMapN(input_pCtx input_nLabel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
 
 ```c
 void QCBORDecode_EnterMapFromMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel )
@@ -329,6 +345,8 @@ document\binary\qcbor\QCBORDecode_EnterMapFromMapSZ(input_pCtx input_szLabel)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [qcbor_decode.c:4092](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L4092) · [qcbor_spiffy_decode.h:857](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L857)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_EnterMapFromMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L857)
 
 
 <a id="method-capi_0aca1ce275336039"></a>
@@ -357,6 +375,8 @@ document\binary\qcbor\QCBORDecode_ExitArray(input_pCtx)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [qcbor_spiffy_decode.h:714](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L714) · [qcbor_spiffy_decode.h:732](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L732)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_ExitArray](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L732)
 
 
 <a id="method-capi_e5e2233ceb82b1b7"></a>
@@ -388,6 +408,8 @@ document\binary\qcbor\QCBORDecode_ExitBstrWrapped(input_pCtx)
 
 Источник: [qcbor_decode.c:4495](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L4495) · [qcbor_spiffy_decode.h:2019](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2019) · [qcbor_spiffy_decode.h:2033](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2033)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_ExitBstrWrapped](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2033)
+
 
 <a id="method-capi_1d9b3ce434185c7f"></a>
 ## `QCBORDecode_ExitMap`
@@ -415,6 +437,8 @@ document\binary\qcbor\QCBORDecode_ExitMap(input_pCtx)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [qcbor_spiffy_decode.h:860](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L860) · [qcbor_spiffy_decode.h:878](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L878)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_ExitMap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L878)
 
 
 <a id="method-capi_c46dc32f0a97fc64"></a>
@@ -463,6 +487,8 @@ document\binary\qcbor\QCBORDecode_Finish(input_pCtx)
 
 Источник: [qcbor_decode.c:2881](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L2881) · [qcbor_decode.h:1189](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1189) · [qcbor_decode.h:1228](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1228)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor](https://github.com/laurencelundblade/QCBOR)
+
 
 <a id="method-capi_437e63fdca1688e8"></a>
 ## `QCBORDecode_GetAndResetError`
@@ -494,6 +520,8 @@ document\binary\qcbor\QCBORDecode_GetAndResetError(input_pCtx)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [qcbor_decode.h:1304](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1304) · [qcbor_decode.h:1314](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1314)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor](https://github.com/laurencelundblade/QCBOR)
 
 
 <a id="method-capi_9fd894c50f7b67a4"></a>
@@ -544,6 +572,8 @@ document\binary\qcbor\QCBORDecode_GetArray(input_pCtx input_pItem input_pEncoded
 
 Источник: [qcbor_spiffy_decode.h:736](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L736) · [qcbor_spiffy_decode.h:779](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L779)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetArray](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L779)
+
 
 <a id="method-capi_dfccf4ca4e04e607"></a>
 ## `QCBORDecode_GetArrayFromMapN`
@@ -552,10 +582,10 @@ document\binary\qcbor\QCBORDecode_GetArray(input_pCtx input_pItem input_pEncoded
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `pItem` | `@QCBORItem` | — |
-| `pEncodedCBOR` | `@UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `pItem` | `@QCBORItem` | Декодированный элемент CBOR с типом, меткой и значением. † |
+| `pEncodedCBOR` | `@UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBORDecode_GetArrayFromMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , QCBORItem * pItem , UsefulBufC * pEncodedCBOR )
@@ -573,7 +603,7 @@ document\binary\qcbor\QCBORDecode_GetArrayFromMapN(input_pCtx input_nLabel input
 
 Источник: [qcbor_spiffy_decode.h:784](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L784)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetArrayFromMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L784)
 
 
 <a id="method-capi_106eec530b745175"></a>
@@ -583,10 +613,10 @@ document\binary\qcbor\QCBORDecode_GetArrayFromMapN(input_pCtx input_nLabel input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `pItem` | `@QCBORItem` | — |
-| `pEncodedCBOR` | `@UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `pItem` | `@QCBORItem` | Декодированный элемент CBOR с типом, меткой и значением. † |
+| `pEncodedCBOR` | `@UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBORDecode_GetArrayFromMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , QCBORItem * pItem , UsefulBufC * pEncodedCBOR )
@@ -604,7 +634,7 @@ document\binary\qcbor\QCBORDecode_GetArrayFromMapSZ(input_pCtx input_szLabel inp
 
 Источник: [qcbor_spiffy_decode.h:790](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L790)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetArrayFromMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L790)
 
 
 <a id="method-capi_48275e1d7760fb04"></a>
@@ -638,6 +668,8 @@ document\binary\qcbor\QCBORDecode_GetB64(input_pCtx input_uTagRequirement input_
 
 Источник: [qcbor_spiffy_decode.h:1751](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1751) · [qcbor_spiffy_decode.h:1772](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1772)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetB64](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1772)
+
 
 <a id="method-capi_ef0e3b8ac8d35bdb"></a>
 ## `QCBORDecode_GetB64InMapN`
@@ -646,10 +678,10 @@ document\binary\qcbor\QCBORDecode_GetB64(input_pCtx input_uTagRequirement input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `pB64Text` | `@UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `pB64Text` | `@UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBORDecode_GetB64InMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , UsefulBufC * pB64Text )
@@ -667,7 +699,7 @@ document\binary\qcbor\QCBORDecode_GetB64InMapN(input_pCtx input_nLabel input_uTa
 
 Источник: [qcbor_spiffy_decode.h:1777](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1777)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetB64InMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1777)
 
 
 <a id="method-capi_b341e277a9e0c08c"></a>
@@ -677,10 +709,10 @@ document\binary\qcbor\QCBORDecode_GetB64InMapN(input_pCtx input_nLabel input_uTa
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `pB64Text` | `@UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `pB64Text` | `@UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBORDecode_GetB64InMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , UsefulBufC * pB64Text )
@@ -698,7 +730,7 @@ document\binary\qcbor\QCBORDecode_GetB64InMapSZ(input_pCtx input_szLabel input_u
 
 Источник: [qcbor_spiffy_decode.h:1783](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1783)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetB64InMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1783)
 
 
 <a id="method-capi_8ec51c10b8f23db6"></a>
@@ -732,6 +764,8 @@ document\binary\qcbor\QCBORDecode_GetB64URL(input_pCtx input_uTagRequirement inp
 
 Источник: [qcbor_spiffy_decode.h:1788](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1788) · [qcbor_spiffy_decode.h:1809](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1809)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetB64URL](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1809)
+
 
 <a id="method-capi_63a3d6d4803e202d"></a>
 ## `QCBORDecode_GetB64URLInMapN`
@@ -740,10 +774,10 @@ document\binary\qcbor\QCBORDecode_GetB64URL(input_pCtx input_uTagRequirement inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `pB64Text` | `@UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `pB64Text` | `@UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBORDecode_GetB64URLInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , UsefulBufC * pB64Text )
@@ -761,7 +795,7 @@ document\binary\qcbor\QCBORDecode_GetB64URLInMapN(input_pCtx input_nLabel input_
 
 Источник: [qcbor_spiffy_decode.h:1814](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1814)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetB64URLInMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1814)
 
 
 <a id="method-capi_b53fb4b2bbd70442"></a>
@@ -771,10 +805,10 @@ document\binary\qcbor\QCBORDecode_GetB64URLInMapN(input_pCtx input_nLabel input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `pB64Text` | `@UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `pB64Text` | `@UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBORDecode_GetB64URLInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , UsefulBufC * pB64Text )
@@ -792,7 +826,7 @@ document\binary\qcbor\QCBORDecode_GetB64URLInMapSZ(input_pCtx input_szLabel inpu
 
 Источник: [qcbor_spiffy_decode.h:1820](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1820)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetB64URLInMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1820)
 
 
 <a id="method-capi_c235b44fb7f0aa02"></a>
@@ -824,6 +858,8 @@ document\binary\qcbor\QCBORDecode_GetBigFloat(input_pCtx input_uTagRequirement i
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [qcbor_spiffy_decode.h:1612](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1612) · [qcbor_spiffy_decode.h:1640](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1640)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetBigFloat](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1640)
 
 
 <a id="method-capi_649f8d0f0917d253"></a>
@@ -860,6 +896,8 @@ document\binary\qcbor\QCBORDecode_GetBigFloatBig(input_pCtx input_uTagRequiremen
 
 Источник: [qcbor_spiffy_decode.h:1660](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1660) · [qcbor_spiffy_decode.h:1686](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1686)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetBigFloatBig](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1686)
+
 
 <a id="method-capi_911b17b72d9bfc62"></a>
 ## `QCBORDecode_GetBigFloatBigInMapN`
@@ -868,11 +906,11 @@ document\binary\qcbor\QCBORDecode_GetBigFloatBig(input_pCtx input_uTagRequiremen
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `MantissaBuffer` | `UsefulBuf` | — |
-| `pMantissa` | `@UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `MantissaBuffer` | `UsefulBuf` | Представление буфера: адрес данных и их длина. † |
+| `pMantissa` | `@UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 | `pbMantissaIsNegative` | `@native_bool` | — |
 | `pnExponent` | `@int64_t` | — |
 
@@ -892,7 +930,7 @@ document\binary\qcbor\QCBORDecode_GetBigFloatBigInMapN(input_pCtx input_nLabel i
 
 Источник: [qcbor_spiffy_decode.h:1694](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1694)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetBigFloatBigInMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1694)
 
 
 <a id="method-capi_a74b2b12c64faf8e"></a>
@@ -902,11 +940,11 @@ document\binary\qcbor\QCBORDecode_GetBigFloatBigInMapN(input_pCtx input_nLabel i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `MantissaBuffer` | `UsefulBuf` | — |
-| `pMantissa` | `@UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `MantissaBuffer` | `UsefulBuf` | Представление буфера: адрес данных и их длина. † |
+| `pMantissa` | `@UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 | `pbMantissaIsNegative` | `@native_bool` | — |
 | `pnExponent` | `@int64_t` | — |
 
@@ -926,7 +964,7 @@ document\binary\qcbor\QCBORDecode_GetBigFloatBigInMapSZ(input_pCtx input_szLabel
 
 Источник: [qcbor_spiffy_decode.h:1703](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1703)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetBigFloatBigInMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1703)
 
 
 <a id="method-capi_2188b27a74c9fdc2"></a>
@@ -936,10 +974,10 @@ document\binary\qcbor\QCBORDecode_GetBigFloatBigInMapSZ(input_pCtx input_szLabel
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `pnMantissa` | `@int64_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `pnMantissa` | `@int64_t` | Мантисса десятичной дроби или числа big-float в CBOR. † |
 | `pnExponent` | `@int64_t` | — |
 
 ```c
@@ -958,7 +996,7 @@ document\binary\qcbor\QCBORDecode_GetBigFloatInMapN(input_pCtx input_nLabel inpu
 
 Источник: [qcbor_spiffy_decode.h:1646](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1646)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetBigFloatInMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1646)
 
 
 <a id="method-capi_2a9603369b985c79"></a>
@@ -968,10 +1006,10 @@ document\binary\qcbor\QCBORDecode_GetBigFloatInMapN(input_pCtx input_nLabel inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `pnMantissa` | `@int64_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `pnMantissa` | `@int64_t` | Мантисса десятичной дроби или числа big-float в CBOR. † |
 | `pnExponent` | `@int64_t` | — |
 
 ```c
@@ -990,7 +1028,7 @@ document\binary\qcbor\QCBORDecode_GetBigFloatInMapSZ(input_pCtx input_szLabel in
 
 Источник: [qcbor_spiffy_decode.h:1653](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1653)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetBigFloatInMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1653)
 
 
 <a id="method-capi_3aed8a430d485ca3"></a>
@@ -1046,6 +1084,8 @@ document\binary\qcbor\QCBORDecode_GetBignum(input_pCtx input_uTagRequirement inp
 
 Источник: [qcbor_spiffy_decode.h:1402](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1402) · [qcbor_spiffy_decode.h:1451](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1451)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetBignum](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1451)
+
 
 <a id="method-capi_08e421a21f242338"></a>
 ## `QCBORDecode_GetBignumInMapN`
@@ -1054,10 +1094,10 @@ document\binary\qcbor\QCBORDecode_GetBignum(input_pCtx input_uTagRequirement inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `pValue` | `@UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `pValue` | `@UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 | `pbIsNegative` | `@native_bool` | — |
 
 ```c
@@ -1076,7 +1116,7 @@ document\binary\qcbor\QCBORDecode_GetBignumInMapN(input_pCtx input_nLabel input_
 
 Источник: [qcbor_spiffy_decode.h:1457](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1457)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetBignumInMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1457)
 
 
 <a id="method-capi_d7edbfc5536ee5b3"></a>
@@ -1086,10 +1126,10 @@ document\binary\qcbor\QCBORDecode_GetBignumInMapN(input_pCtx input_nLabel input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `pValue` | `@UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `pValue` | `@UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 | `pbIsNegative` | `@native_bool` | — |
 
 ```c
@@ -1108,7 +1148,7 @@ document\binary\qcbor\QCBORDecode_GetBignumInMapSZ(input_pCtx input_szLabel inpu
 
 Источник: [qcbor_spiffy_decode.h:1464](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1464)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetBignumInMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1464)
 
 
 <a id="method-capi_87927bc4249dc322"></a>
@@ -1142,6 +1182,8 @@ document\binary\qcbor\QCBORDecode_GetBinaryUUID(input_pCtx input_uTagRequirement
 
 Источник: [qcbor_spiffy_decode.h:1913](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1913) · [qcbor_spiffy_decode.h:1932](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1932)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetBinaryUUID](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1932)
+
 
 <a id="method-capi_c36eb74f122f813a"></a>
 ## `QCBORDecode_GetBinaryUUIDInMapN`
@@ -1150,10 +1192,10 @@ document\binary\qcbor\QCBORDecode_GetBinaryUUID(input_pCtx input_uTagRequirement
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `pUUID` | `@UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `pUUID` | `@UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBORDecode_GetBinaryUUIDInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , UsefulBufC * pUUID )
@@ -1171,7 +1213,7 @@ document\binary\qcbor\QCBORDecode_GetBinaryUUIDInMapN(input_pCtx input_nLabel in
 
 Источник: [qcbor_spiffy_decode.h:1937](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1937)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetBinaryUUIDInMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1937)
 
 
 <a id="method-capi_5cdc575c2bfcd25f"></a>
@@ -1181,10 +1223,10 @@ document\binary\qcbor\QCBORDecode_GetBinaryUUIDInMapN(input_pCtx input_nLabel in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `pUUID` | `@UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `pUUID` | `@UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBORDecode_GetBinaryUUIDInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , UsefulBufC * pUUID )
@@ -1202,7 +1244,7 @@ document\binary\qcbor\QCBORDecode_GetBinaryUUIDInMapSZ(input_pCtx input_szLabel 
 
 Источник: [qcbor_spiffy_decode.h:1943](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1943)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetBinaryUUIDInMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1943)
 
 
 <a id="method-capi_27686f8d5cf74f40"></a>
@@ -1235,6 +1277,8 @@ document\binary\qcbor\QCBORDecode_GetBool(input_pCtx input_pbBool)
 
 Источник: [qcbor_decode.c:4563](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L4563) · [qcbor_spiffy_decode.h:1127](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1127) · [qcbor_spiffy_decode.h:1141](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1141)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetBool](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1141)
+
 
 <a id="method-capi_834b21dd3cd1a045"></a>
 ## `QCBORDecode_GetBoolInMapN`
@@ -1243,8 +1287,8 @@ document\binary\qcbor\QCBORDecode_GetBool(input_pCtx input_pbBool)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `nLabel` | `int64_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
 | `pbBool` | `@native_bool` | — |
 
 ```c
@@ -1263,7 +1307,7 @@ document\binary\qcbor\QCBORDecode_GetBoolInMapN(input_pCtx input_nLabel input_pb
 
 Источник: [qcbor_spiffy_decode.h:1144](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1144)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetBoolInMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1144)
 
 
 <a id="method-capi_a7f35d7f0e950820"></a>
@@ -1273,8 +1317,8 @@ document\binary\qcbor\QCBORDecode_GetBoolInMapN(input_pCtx input_nLabel input_pb
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
 | `pbBool` | `@native_bool` | — |
 
 ```c
@@ -1294,6 +1338,8 @@ document\binary\qcbor\QCBORDecode_GetBoolInMapSZ(input_pCtx input_szLabel input_
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [qcbor_decode.c:4589](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L4589) · [qcbor_spiffy_decode.h:1149](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1149)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetBoolInMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1149)
 
 
 <a id="method-capi_cef7cbad33ab23d6"></a>
@@ -1326,6 +1372,8 @@ document\binary\qcbor\QCBORDecode_GetByteString(input_pCtx input_pBytes)
 
 Источник: [qcbor_spiffy_decode.h:460](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L460) · [qcbor_spiffy_decode.h:474](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L474)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetByteString](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L474)
+
 
 <a id="method-capi_3c090c61e6666667"></a>
 ## `QCBORDecode_GetByteStringInMapN`
@@ -1334,9 +1382,9 @@ document\binary\qcbor\QCBORDecode_GetByteString(input_pCtx input_pBytes)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `pBytes` | `@UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `pBytes` | `@UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBORDecode_GetByteStringInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , UsefulBufC * pBytes )
@@ -1354,7 +1402,7 @@ document\binary\qcbor\QCBORDecode_GetByteStringInMapN(input_pCtx input_nLabel in
 
 Источник: [qcbor_spiffy_decode.h:478](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L478)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetByteStringInMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L478)
 
 
 <a id="method-capi_e2b4c2e5e0bbe7f0"></a>
@@ -1364,9 +1412,9 @@ document\binary\qcbor\QCBORDecode_GetByteStringInMapN(input_pCtx input_nLabel in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `pBytes` | `@UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `pBytes` | `@UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBORDecode_GetByteStringInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , UsefulBufC * pBytes )
@@ -1384,7 +1432,7 @@ document\binary\qcbor\QCBORDecode_GetByteStringInMapSZ(input_pCtx input_szLabel 
 
 Источник: [qcbor_spiffy_decode.h:483](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L483)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetByteStringInMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L483)
 
 
 <a id="method-capi_112f698b009792ed"></a>
@@ -1418,6 +1466,8 @@ document\binary\qcbor\QCBORDecode_GetDateString(input_pCtx input_uTagRequirement
 
 Источник: [qcbor_spiffy_decode.h:1230](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1230) · [qcbor_spiffy_decode.h:1249](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1249)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetDateString](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1249)
+
 
 <a id="method-capi_7bb249e46163df25"></a>
 ## `QCBORDecode_GetDateStringInMapN`
@@ -1426,10 +1476,10 @@ document\binary\qcbor\QCBORDecode_GetDateString(input_pCtx input_uTagRequirement
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `pDateString` | `@UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `pDateString` | `@UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBORDecode_GetDateStringInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , UsefulBufC * pDateString )
@@ -1447,7 +1497,7 @@ document\binary\qcbor\QCBORDecode_GetDateStringInMapN(input_pCtx input_nLabel in
 
 Источник: [qcbor_spiffy_decode.h:1254](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1254)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetDateStringInMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1254)
 
 
 <a id="method-capi_c867b9752a83652e"></a>
@@ -1457,10 +1507,10 @@ document\binary\qcbor\QCBORDecode_GetDateStringInMapN(input_pCtx input_nLabel in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `pDateString` | `@UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `pDateString` | `@UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBORDecode_GetDateStringInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , UsefulBufC * pDateString )
@@ -1478,7 +1528,7 @@ document\binary\qcbor\QCBORDecode_GetDateStringInMapSZ(input_pCtx input_szLabel 
 
 Источник: [qcbor_spiffy_decode.h:1260](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1260)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetDateStringInMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1260)
 
 
 <a id="method-capi_1844462dfbdf800a"></a>
@@ -1512,6 +1562,8 @@ document\binary\qcbor\QCBORDecode_GetDaysString(input_pCtx input_uTagRequirement
 
 Источник: [qcbor_spiffy_decode.h:1266](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1266) · [qcbor_spiffy_decode.h:1285](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1285)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetDaysString](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1285)
+
 
 <a id="method-capi_a465f4c36b50bb92"></a>
 ## `QCBORDecode_GetDaysStringInMapN`
@@ -1520,10 +1572,10 @@ document\binary\qcbor\QCBORDecode_GetDaysString(input_pCtx input_uTagRequirement
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `pDateString` | `@UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `pDateString` | `@UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBORDecode_GetDaysStringInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , UsefulBufC * pDateString )
@@ -1541,7 +1593,7 @@ document\binary\qcbor\QCBORDecode_GetDaysStringInMapN(input_pCtx input_nLabel in
 
 Источник: [qcbor_spiffy_decode.h:1290](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1290)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetDaysStringInMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1290)
 
 
 <a id="method-capi_6b38df4a184f64e1"></a>
@@ -1551,10 +1603,10 @@ document\binary\qcbor\QCBORDecode_GetDaysStringInMapN(input_pCtx input_nLabel in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `pDateString` | `@UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `pDateString` | `@UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBORDecode_GetDaysStringInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , UsefulBufC * pDateString )
@@ -1572,7 +1624,7 @@ document\binary\qcbor\QCBORDecode_GetDaysStringInMapSZ(input_pCtx input_szLabel 
 
 Источник: [qcbor_spiffy_decode.h:1296](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1296)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetDaysStringInMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1296)
 
 
 <a id="method-capi_1cd7f8e99f6b4afb"></a>
@@ -1620,6 +1672,8 @@ document\binary\qcbor\QCBORDecode_GetDecimalFraction(input_pCtx input_uTagRequir
 
 Источник: [qcbor_spiffy_decode.h:1474](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1474) · [qcbor_spiffy_decode.h:1521](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1521)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetDecimalFraction](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1521)
+
 
 <a id="method-capi_674286e72af02209"></a>
 ## `QCBORDecode_GetDecimalFractionBig`
@@ -1653,6 +1707,8 @@ document\binary\qcbor\QCBORDecode_GetDecimalFractionBig(input_pCtx input_uTagReq
 
 Источник: [qcbor_spiffy_decode.h:1541](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1541) · [qcbor_spiffy_decode.h:1586](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1586)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetDecimalFractionBig](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1586)
+
 
 <a id="method-capi_ba9538e5e36ec1a0"></a>
 ## `QCBORDecode_GetDecimalFractionBigInMapN`
@@ -1661,11 +1717,11 @@ document\binary\qcbor\QCBORDecode_GetDecimalFractionBig(input_pCtx input_uTagReq
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `MantissaBuffer` | `UsefulBuf` | — |
-| `pbMantissaIsNegative` | `@UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `MantissaBuffer` | `UsefulBuf` | Представление буфера: адрес данных и их длина. † |
+| `pbMantissaIsNegative` | `@UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 | `pbIsNegative` | `@native_bool` | — |
 | `pnExponent` | `@int64_t` | — |
 
@@ -1685,7 +1741,7 @@ document\binary\qcbor\QCBORDecode_GetDecimalFractionBigInMapN(input_pCtx input_n
 
 Источник: [qcbor_spiffy_decode.h:1594](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1594)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetDecimalFractionBigInMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1594)
 
 
 <a id="method-capi_99f1713232cc2a93"></a>
@@ -1695,11 +1751,11 @@ document\binary\qcbor\QCBORDecode_GetDecimalFractionBigInMapN(input_pCtx input_n
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `MantissaBuffer` | `UsefulBuf` | — |
-| `pMantissa` | `@UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `MantissaBuffer` | `UsefulBuf` | Представление буфера: адрес данных и их длина. † |
+| `pMantissa` | `@UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 | `pbMantissaIsNegative` | `@native_bool` | — |
 | `pnExponent` | `@int64_t` | — |
 
@@ -1719,7 +1775,7 @@ document\binary\qcbor\QCBORDecode_GetDecimalFractionBigInMapSZ(input_pCtx input_
 
 Источник: [qcbor_spiffy_decode.h:1603](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1603)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetDecimalFractionBigInMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1603)
 
 
 <a id="method-capi_b5bb981e04cc1f85"></a>
@@ -1729,10 +1785,10 @@ document\binary\qcbor\QCBORDecode_GetDecimalFractionBigInMapSZ(input_pCtx input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `pnMantissa` | `@int64_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `pnMantissa` | `@int64_t` | Мантисса десятичной дроби или числа big-float в CBOR. † |
 | `pnExponent` | `@int64_t` | — |
 
 ```c
@@ -1751,7 +1807,7 @@ document\binary\qcbor\QCBORDecode_GetDecimalFractionInMapN(input_pCtx input_nLab
 
 Источник: [qcbor_spiffy_decode.h:1527](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1527)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetDecimalFractionInMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1527)
 
 
 <a id="method-capi_48aee0961251bbd0"></a>
@@ -1761,10 +1817,10 @@ document\binary\qcbor\QCBORDecode_GetDecimalFractionInMapN(input_pCtx input_nLab
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMe` | `@QCBORDecodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `pnMantissa` | `@int64_t` | — |
+| `pMe` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `pnMantissa` | `@int64_t` | Мантисса десятичной дроби или числа big-float в CBOR. † |
 | `pnExponent` | `@int64_t` | — |
 
 ```c
@@ -1783,7 +1839,7 @@ document\binary\qcbor\QCBORDecode_GetDecimalFractionInMapSZ(input_pMe input_szLa
 
 Источник: [qcbor_spiffy_decode.h:1534](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1534)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetDecimalFractionInMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1534)
 
 
 <a id="method-capi_e27c798bae766011"></a>
@@ -1821,6 +1877,8 @@ document\binary\qcbor\QCBORDecode_GetDouble(input_pCtx input_pValue)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [qcbor_spiffy_decode.h:521](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L521) · [qcbor_spiffy_decode.h:543](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L543)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetDouble](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L543)
 
 
 <a id="method-capi_2722a07809cd7d6a"></a>
@@ -1864,6 +1922,8 @@ document\binary\qcbor\QCBORDecode_GetDoubleConvert(input_pCtx input_uConvertType
 
 Источник: [qcbor_spiffy_decode.h:557](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L557) · [qcbor_spiffy_decode.h:589](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L589)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetDoubleConvert](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L589)
+
 
 <a id="method-capi_fbc597a058dd8249"></a>
 ## `QCBORDecode_GetDoubleConvertAll`
@@ -1903,6 +1963,8 @@ document\binary\qcbor\QCBORDecode_GetDoubleConvertAll(input_pCtx input_uConvertT
 
 Источник: [qcbor_spiffy_decode.h:606](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L606) · [qcbor_spiffy_decode.h:630](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L630)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetDoubleConvertAll](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L630)
+
 
 <a id="method-capi_4a600a216af48471"></a>
 ## `QCBORDecode_GetDoubleConvertAllInMapN`
@@ -1911,9 +1973,9 @@ document\binary\qcbor\QCBORDecode_GetDoubleConvertAll(input_pCtx input_uConvertT
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `uConvertTypes` | `uint32_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `uConvertTypes` | `uint32_t` | Флаги разрешённых преобразований числовых типов. † |
 | `pdValue` | `@double` | — |
 
 ```c
@@ -1932,7 +1994,7 @@ document\binary\qcbor\QCBORDecode_GetDoubleConvertAllInMapN(input_pCtx input_nLa
 
 Источник: [qcbor_spiffy_decode.h:635](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L635)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetDoubleConvertAllInMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L635)
 
 
 <a id="method-capi_811c49839eea803e"></a>
@@ -1942,9 +2004,9 @@ document\binary\qcbor\QCBORDecode_GetDoubleConvertAllInMapN(input_pCtx input_nLa
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `uConvertTypes` | `uint32_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `uConvertTypes` | `uint32_t` | Флаги разрешённых преобразований числовых типов. † |
 | `pdValue` | `@double` | — |
 
 ```c
@@ -1963,7 +2025,7 @@ document\binary\qcbor\QCBORDecode_GetDoubleConvertAllInMapSZ(input_pCtx input_sz
 
 Источник: [qcbor_spiffy_decode.h:641](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L641)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetDoubleConvertAllInMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L641)
 
 
 <a id="method-capi_0552689181f9a7f1"></a>
@@ -1973,9 +2035,9 @@ document\binary\qcbor\QCBORDecode_GetDoubleConvertAllInMapSZ(input_pCtx input_sz
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `uConvertTypes` | `uint32_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `uConvertTypes` | `uint32_t` | Флаги разрешённых преобразований числовых типов. † |
 | `pdValue` | `@double` | — |
 
 ```c
@@ -1994,7 +2056,7 @@ document\binary\qcbor\QCBORDecode_GetDoubleConvertInMapN(input_pCtx input_nLabel
 
 Источник: [qcbor_spiffy_decode.h:594](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L594)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetDoubleConvertInMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L594)
 
 
 <a id="method-capi_db27994ce0e48d67"></a>
@@ -2004,9 +2066,9 @@ document\binary\qcbor\QCBORDecode_GetDoubleConvertInMapN(input_pCtx input_nLabel
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `uConvertTypes` | `uint32_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `uConvertTypes` | `uint32_t` | Флаги разрешённых преобразований числовых типов. † |
 | `pdValue` | `@double` | — |
 
 ```c
@@ -2025,7 +2087,7 @@ document\binary\qcbor\QCBORDecode_GetDoubleConvertInMapSZ(input_pCtx input_szLab
 
 Источник: [qcbor_spiffy_decode.h:600](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L600)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetDoubleConvertInMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L600)
 
 
 <a id="method-capi_c2df94aaed52fd87"></a>
@@ -2035,8 +2097,8 @@ document\binary\qcbor\QCBORDecode_GetDoubleConvertInMapSZ(input_pCtx input_szLab
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `nLabel` | `int64_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
 | `pdValue` | `@double` | — |
 
 ```c
@@ -2055,7 +2117,7 @@ document\binary\qcbor\QCBORDecode_GetDoubleInMapN(input_pCtx input_nLabel input_
 
 Источник: [qcbor_spiffy_decode.h:547](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L547)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetDoubleInMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L547)
 
 
 <a id="method-capi_3b67c2aa9cc2be09"></a>
@@ -2065,8 +2127,8 @@ document\binary\qcbor\QCBORDecode_GetDoubleInMapN(input_pCtx input_nLabel input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
 | `pdValue` | `@double` | — |
 
 ```c
@@ -2085,7 +2147,7 @@ document\binary\qcbor\QCBORDecode_GetDoubleInMapSZ(input_pCtx input_szLabel inpu
 
 Источник: [qcbor_spiffy_decode.h:552](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L552)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetDoubleInMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L552)
 
 
 <a id="method-capi_40416f53ff21db76"></a>
@@ -2129,6 +2191,8 @@ document\binary\qcbor\QCBORDecode_GetEpochDate(input_pCtx input_uTagRequirement 
 
 Источник: [qcbor_decode.c:4743](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L4743) · [qcbor_spiffy_decode.h:1302](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1302) · [qcbor_spiffy_decode.h:1346](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1346)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetEpochDate](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1346)
+
 
 <a id="method-capi_02a1ddd2f526091c"></a>
 ## `QCBORDecode_GetEpochDateInMapN`
@@ -2137,9 +2201,9 @@ document\binary\qcbor\QCBORDecode_GetEpochDate(input_pCtx input_uTagRequirement 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `uTagRequirement` | `uint8_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
 | `pnTime` | `@int64_t` | — |
 
 ```c
@@ -2160,6 +2224,8 @@ document\binary\qcbor\QCBORDecode_GetEpochDateInMapN(input_pCtx input_nLabel inp
 
 Источник: [qcbor_decode.c:4757](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L4757) · [qcbor_spiffy_decode.h:1351](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1351)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetEpochDateInMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1351)
+
 
 <a id="method-capi_0fa4bd328b692ff6"></a>
 ## `QCBORDecode_GetEpochDateInMapSZ`
@@ -2168,9 +2234,9 @@ document\binary\qcbor\QCBORDecode_GetEpochDateInMapN(input_pCtx input_nLabel inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `uTagRequirement` | `uint8_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
 | `pnTime` | `@int64_t` | — |
 
 ```c
@@ -2190,6 +2256,8 @@ document\binary\qcbor\QCBORDecode_GetEpochDateInMapSZ(input_pCtx input_szLabel i
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [qcbor_decode.c:4772](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L4772) · [qcbor_spiffy_decode.h:1357](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1357)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetEpochDateInMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1357)
 
 
 <a id="method-capi_5fc43eeaea282276"></a>
@@ -2225,6 +2293,8 @@ document\binary\qcbor\QCBORDecode_GetEpochDays(input_pCtx input_uTagRequirement 
 
 Источник: [qcbor_decode.c:4839](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L4839) · [qcbor_spiffy_decode.h:1363](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1363) · [qcbor_spiffy_decode.h:1383](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1383)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetEpochDays](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1383)
+
 
 <a id="method-capi_db441bd5632fbb0b"></a>
 ## `QCBORDecode_GetEpochDaysInMapN`
@@ -2233,9 +2303,9 @@ document\binary\qcbor\QCBORDecode_GetEpochDays(input_pCtx input_uTagRequirement 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `uTagRequirement` | `uint8_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
 | `pnDays` | `@int64_t` | — |
 
 ```c
@@ -2256,6 +2326,8 @@ document\binary\qcbor\QCBORDecode_GetEpochDaysInMapN(input_pCtx input_nLabel inp
 
 Источник: [qcbor_decode.c:4853](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L4853) · [qcbor_spiffy_decode.h:1388](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1388)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetEpochDaysInMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1388)
+
 
 <a id="method-capi_f5f5771a986bcb2d"></a>
 ## `QCBORDecode_GetEpochDaysInMapSZ`
@@ -2264,9 +2336,9 @@ document\binary\qcbor\QCBORDecode_GetEpochDaysInMapN(input_pCtx input_nLabel inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `uTagRequirement` | `uint8_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
 | `pnDays` | `@int64_t` | — |
 
 ```c
@@ -2286,6 +2358,8 @@ document\binary\qcbor\QCBORDecode_GetEpochDaysInMapSZ(input_pCtx input_szLabel i
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [qcbor_decode.c:4868](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L4868) · [qcbor_spiffy_decode.h:1394](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1394)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetEpochDaysInMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1394)
 
 
 <a id="method-capi_d98dfc818f786412"></a>
@@ -2327,6 +2401,8 @@ document\binary\qcbor\QCBORDecode_GetError(input_pCtx)
 
 Источник: [qcbor_decode.h:1273](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1273) · [qcbor_decode.h:1301](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1301)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor](https://github.com/laurencelundblade/QCBOR)
+
 
 <a id="method-capi_9d8eceb67b66215c"></a>
 ## `QCBORDecode_GetInt64`
@@ -2362,6 +2438,8 @@ document\binary\qcbor\QCBORDecode_GetInt64(input_pCtx input_pnValue)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [qcbor_spiffy_decode.h:209](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L209) · [qcbor_spiffy_decode.h:231](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L231)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetInt64](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L231)
 
 
 <a id="method-capi_970e70b4591166b4"></a>
@@ -2408,6 +2486,8 @@ document\binary\qcbor\QCBORDecode_GetInt64Convert(input_pCtx input_uConvertTypes
 
 Источник: [qcbor_spiffy_decode.h:245](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L245) · [qcbor_spiffy_decode.h:283](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L283)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetInt64Convert](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L283)
+
 
 <a id="method-capi_ff1b8edb11b428be"></a>
 ## `QCBORDecode_GetInt64ConvertAll`
@@ -2452,6 +2532,8 @@ document\binary\qcbor\QCBORDecode_GetInt64ConvertAll(input_pCtx input_uConvertTy
 
 Источник: [qcbor_spiffy_decode.h:300](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L300) · [qcbor_spiffy_decode.h:338](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L338)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetInt64ConvertAll](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L338)
+
 
 <a id="method-capi_1adb48ac336f51ca"></a>
 ## `QCBORDecode_GetInt64ConvertAllInMapN`
@@ -2460,9 +2542,9 @@ document\binary\qcbor\QCBORDecode_GetInt64ConvertAll(input_pCtx input_uConvertTy
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `uConvertTypes` | `uint32_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `uConvertTypes` | `uint32_t` | Флаги разрешённых преобразований числовых типов. † |
 | `pnValue` | `@int64_t` | — |
 
 ```c
@@ -2481,7 +2563,7 @@ document\binary\qcbor\QCBORDecode_GetInt64ConvertAllInMapN(input_pCtx input_nLab
 
 Источник: [qcbor_spiffy_decode.h:343](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L343)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetInt64ConvertAllInMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L343)
 
 
 <a id="method-capi_ec5424325926d34e"></a>
@@ -2491,9 +2573,9 @@ document\binary\qcbor\QCBORDecode_GetInt64ConvertAllInMapN(input_pCtx input_nLab
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `uConvertTypes` | `uint32_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `uConvertTypes` | `uint32_t` | Флаги разрешённых преобразований числовых типов. † |
 | `pnValue` | `@int64_t` | — |
 
 ```c
@@ -2512,7 +2594,7 @@ document\binary\qcbor\QCBORDecode_GetInt64ConvertAllInMapSZ(input_pCtx input_szL
 
 Источник: [qcbor_spiffy_decode.h:349](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L349)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetInt64ConvertAllInMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L349)
 
 
 <a id="method-capi_3d48bfc090753083"></a>
@@ -2522,9 +2604,9 @@ document\binary\qcbor\QCBORDecode_GetInt64ConvertAllInMapSZ(input_pCtx input_szL
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `uConvertTypes` | `uint32_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `uConvertTypes` | `uint32_t` | Флаги разрешённых преобразований числовых типов. † |
 | `pnValue` | `@int64_t` | — |
 
 ```c
@@ -2543,7 +2625,7 @@ document\binary\qcbor\QCBORDecode_GetInt64ConvertInMapN(input_pCtx input_nLabel 
 
 Источник: [qcbor_spiffy_decode.h:288](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L288)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetInt64ConvertInMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L288)
 
 
 <a id="method-capi_fadd33cdeb17846d"></a>
@@ -2553,9 +2635,9 @@ document\binary\qcbor\QCBORDecode_GetInt64ConvertInMapN(input_pCtx input_nLabel 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `uConvertTypes` | `uint32_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `uConvertTypes` | `uint32_t` | Флаги разрешённых преобразований числовых типов. † |
 | `pnValue` | `@int64_t` | — |
 
 ```c
@@ -2574,7 +2656,7 @@ document\binary\qcbor\QCBORDecode_GetInt64ConvertInMapSZ(input_pCtx input_szLabe
 
 Источник: [qcbor_spiffy_decode.h:294](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L294)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetInt64ConvertInMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L294)
 
 
 <a id="method-capi_ee64f8dd8efc3884"></a>
@@ -2584,8 +2666,8 @@ document\binary\qcbor\QCBORDecode_GetInt64ConvertInMapSZ(input_pCtx input_szLabe
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `nLabel` | `int64_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
 | `pnValue` | `@int64_t` | — |
 
 ```c
@@ -2604,7 +2686,7 @@ document\binary\qcbor\QCBORDecode_GetInt64InMapN(input_pCtx input_nLabel input_p
 
 Источник: [qcbor_spiffy_decode.h:235](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L235)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetInt64InMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L235)
 
 
 <a id="method-capi_cd03128b56f6de1f"></a>
@@ -2614,8 +2696,8 @@ document\binary\qcbor\QCBORDecode_GetInt64InMapN(input_pCtx input_nLabel input_p
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
 | `pnValue` | `@int64_t` | — |
 
 ```c
@@ -2634,7 +2716,7 @@ document\binary\qcbor\QCBORDecode_GetInt64InMapSZ(input_pCtx input_szLabel input
 
 Источник: [qcbor_spiffy_decode.h:240](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L240)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetInt64InMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L240)
 
 
 <a id="method-capi_01056ac818259299"></a>
@@ -2686,6 +2768,8 @@ document\binary\qcbor\QCBORDecode_GetItemInMapN(input_pCtx input_nLabel input_uQ
 
 Источник: [qcbor_decode.c:3531](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L3531) · [qcbor_spiffy_decode.h:966](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L966) · [qcbor_spiffy_decode.h:1001](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1001)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetItemInMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1001)
+
 
 <a id="method-capi_b66ba4262de31122"></a>
 ## `QCBORDecode_GetItemInMapSZ`
@@ -2694,10 +2778,10 @@ document\binary\qcbor\QCBORDecode_GetItemInMapN(input_pCtx input_nLabel input_uQ
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
 | `uQcborType` | `uint8_t` | — |
-| `pItem` | `@QCBORItem` | — |
+| `pItem` | `@QCBORItem` | Декодированный элемент CBOR с типом, меткой и значением. † |
 
 ```c
 void QCBORDecode_GetItemInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint8_t uQcborType , QCBORItem * pItem )
@@ -2716,6 +2800,8 @@ document\binary\qcbor\QCBORDecode_GetItemInMapSZ(input_pCtx input_szLabel input_
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [qcbor_decode.c:3570](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L3570) · [qcbor_spiffy_decode.h:1007](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1007)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetItemInMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1007)
 
 
 <a id="method-capi_a9f0d8abb54d91b2"></a>
@@ -2784,6 +2870,8 @@ document\binary\qcbor\QCBORDecode_GetItemsInMap(input_pCtx input_pItemList)
 
 Источник: [qcbor_decode.c:3982](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L3982) · [qcbor_spiffy_decode.h:1013](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1013) · [qcbor_spiffy_decode.h:1072](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1072)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetItemsInMap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1072)
+
 
 <a id="method-capi_3b10f3f342b58df9"></a>
 ## `QCBORDecode_GetItemsInMapWithCallback`
@@ -2825,6 +2913,8 @@ document\binary\qcbor\QCBORDecode_GetItemsInMapWithCallback(input_pCtx input_pIt
 
 Источник: [qcbor_decode.c:3992](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L3992) · [qcbor_spiffy_decode.h:1094](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1094) · [qcbor_spiffy_decode.h:1119](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1119)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetItemsInMapWithCallback](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1119)
+
 
 <a id="method-capi_4b045a9ddc743e7a"></a>
 ## `QCBORDecode_GetMIMEMessage`
@@ -2864,6 +2954,8 @@ document\binary\qcbor\QCBORDecode_GetMIMEMessage(input_pCtx input_uTagRequiremen
 
 Источник: [qcbor_spiffy_decode.h:1861](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1861) · [qcbor_spiffy_decode.h:1893](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1893)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetMIMEMessage](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1893)
+
 
 <a id="method-capi_ea5e1eb3196af387"></a>
 ## `QCBORDecode_GetMIMEMessageInMapN`
@@ -2872,10 +2964,10 @@ document\binary\qcbor\QCBORDecode_GetMIMEMessage(input_pCtx input_uTagRequiremen
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `pMessage` | `@UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `pMessage` | `@UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 | `pbIsTag257` | `@native_bool` | — |
 
 ```c
@@ -2894,7 +2986,7 @@ document\binary\qcbor\QCBORDecode_GetMIMEMessageInMapN(input_pCtx input_nLabel i
 
 Источник: [qcbor_spiffy_decode.h:1899](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1899)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetMIMEMessageInMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1899)
 
 
 <a id="method-capi_89e0775921dbb7e4"></a>
@@ -2904,10 +2996,10 @@ document\binary\qcbor\QCBORDecode_GetMIMEMessageInMapN(input_pCtx input_nLabel i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `pMessage` | `@UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `pMessage` | `@UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 | `pbIsTag257` | `@native_bool` | — |
 
 ```c
@@ -2926,7 +3018,7 @@ document\binary\qcbor\QCBORDecode_GetMIMEMessageInMapSZ(input_pCtx input_szLabel
 
 Источник: [qcbor_spiffy_decode.h:1907](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1907)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetMIMEMessageInMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1907)
 
 
 <a id="method-capi_3033a66d80253bbf"></a>
@@ -2977,6 +3069,8 @@ document\binary\qcbor\QCBORDecode_GetMap(input_pCtx input_pItem input_pEncodedCB
 
 Источник: [qcbor_spiffy_decode.h:881](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L881) · [qcbor_spiffy_decode.h:925](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L925)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetMap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L925)
+
 
 <a id="method-capi_fd9c983236d57170"></a>
 ## `QCBORDecode_GetMapFromMapN`
@@ -2985,10 +3079,10 @@ document\binary\qcbor\QCBORDecode_GetMap(input_pCtx input_pItem input_pEncodedCB
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `pItem` | `@QCBORItem` | — |
-| `pEncodedCBOR` | `@UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `pItem` | `@QCBORItem` | Декодированный элемент CBOR с типом, меткой и значением. † |
+| `pEncodedCBOR` | `@UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBORDecode_GetMapFromMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , QCBORItem * pItem , UsefulBufC * pEncodedCBOR )
@@ -3006,7 +3100,7 @@ document\binary\qcbor\QCBORDecode_GetMapFromMapN(input_pCtx input_nLabel input_p
 
 Источник: [qcbor_spiffy_decode.h:930](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L930)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetMapFromMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L930)
 
 
 <a id="method-capi_d5e71383d045ac66"></a>
@@ -3016,10 +3110,10 @@ document\binary\qcbor\QCBORDecode_GetMapFromMapN(input_pCtx input_nLabel input_p
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `pItem` | `@QCBORItem` | — |
-| `pEncodedCBOR` | `@UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `pItem` | `@QCBORItem` | Декодированный элемент CBOR с типом, меткой и значением. † |
+| `pEncodedCBOR` | `@UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBORDecode_GetMapFromMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , QCBORItem * pItem , UsefulBufC * pEncodedCBOR )
@@ -3037,7 +3131,7 @@ document\binary\qcbor\QCBORDecode_GetMapFromMapSZ(input_pCtx input_szLabel input
 
 Источник: [qcbor_spiffy_decode.h:936](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L936)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetMapFromMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L936)
 
 
 <a id="method-capi_b0a224d1ec3e7b28"></a>
@@ -3073,6 +3167,8 @@ document\binary\qcbor\QCBORDecode_GetNext(input_pCtx input_pDecodedItem)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [qcbor_decode.c:2701](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L2701) · [qcbor_decode.h:982](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L982) · [qcbor_decode.h:996](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L996)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor](https://github.com/laurencelundblade/QCBOR)
 
 
 <a id="method-capi_cb8e2c52bfe288b2"></a>
@@ -3122,6 +3218,8 @@ document\binary\qcbor\QCBORDecode_GetNextWithTags(input_pCtx input_pDecodedItem 
 
 Источник: [qcbor_decode.c:2779](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L2779) · [qcbor_decode.h:1587](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1587) · [qcbor_decode.h:1622](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1622)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor](https://github.com/laurencelundblade/QCBOR)
+
 
 <a id="method-capi_d5ae757195ca7bc1"></a>
 ## `QCBORDecode_GetNthTag`
@@ -3170,6 +3268,8 @@ document\binary\qcbor\QCBORDecode_GetNthTag(input_pCtx input_pItem input_uIndex)
 
 Источник: [qcbor_decode.c:2898](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L2898) · [qcbor_decode.h:1129](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1129) · [qcbor_decode.h:1163](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1163)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor](https://github.com/laurencelundblade/QCBOR)
+
 
 <a id="method-capi_cc95a573f602c605"></a>
 ## `QCBORDecode_GetNthTagOfLast`
@@ -3212,6 +3312,8 @@ document\binary\qcbor\QCBORDecode_GetNthTagOfLast(input_pCtx input_uIndex)
 
 Источник: [qcbor_decode.c:2925](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L2925) · [qcbor_decode.h:1166](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1166) · [qcbor_decode.h:1186](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1186)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor](https://github.com/laurencelundblade/QCBOR)
+
 
 <a id="method-capi_db2cb44ee7e57ee0"></a>
 ## `QCBORDecode_GetNull`
@@ -3242,6 +3344,8 @@ document\binary\qcbor\QCBORDecode_GetNull(input_pCtx)
 
 Источник: [qcbor_spiffy_decode.h:1154](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1154) · [qcbor_spiffy_decode.h:1165](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1165)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetNull](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1165)
+
 
 <a id="method-capi_695e6a75d6ff24cd"></a>
 ## `QCBORDecode_GetNullInMapN`
@@ -3250,8 +3354,8 @@ document\binary\qcbor\QCBORDecode_GetNull(input_pCtx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `nLabel` | `int64_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
 
 ```c
 static void QCBORDecode_GetNullInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel )
@@ -3269,7 +3373,7 @@ document\binary\qcbor\QCBORDecode_GetNullInMapN(input_pCtx input_nLabel)
 
 Источник: [qcbor_spiffy_decode.h:1168](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1168)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetNullInMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1168)
 
 
 <a id="method-capi_f5bd69e163543174"></a>
@@ -3279,8 +3383,8 @@ document\binary\qcbor\QCBORDecode_GetNullInMapN(input_pCtx input_nLabel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
 
 ```c
 static void QCBORDecode_GetNullInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel )
@@ -3298,7 +3402,7 @@ document\binary\qcbor\QCBORDecode_GetNullInMapSZ(input_pCtx input_szLabel)
 
 Источник: [qcbor_spiffy_decode.h:1172](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1172)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetNullInMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1172)
 
 
 <a id="method-capi_9032818cd0eabe55"></a>
@@ -3332,6 +3436,8 @@ document\binary\qcbor\QCBORDecode_GetRegex(input_pCtx input_uTagRequirement inpu
 
 Источник: [qcbor_spiffy_decode.h:1825](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1825) · [qcbor_spiffy_decode.h:1844](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1844)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetRegex](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1844)
+
 
 <a id="method-capi_c7bc51f1783517d2"></a>
 ## `QCBORDecode_GetRegexInMapN`
@@ -3340,10 +3446,10 @@ document\binary\qcbor\QCBORDecode_GetRegex(input_pCtx input_uTagRequirement inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `pRegex` | `@UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `pRegex` | `@UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBORDecode_GetRegexInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , UsefulBufC * pRegex )
@@ -3361,7 +3467,7 @@ document\binary\qcbor\QCBORDecode_GetRegexInMapN(input_pCtx input_nLabel input_u
 
 Источник: [qcbor_spiffy_decode.h:1849](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1849)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetRegexInMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1849)
 
 
 <a id="method-capi_a140aa3aab0ab591"></a>
@@ -3371,10 +3477,10 @@ document\binary\qcbor\QCBORDecode_GetRegexInMapN(input_pCtx input_nLabel input_u
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `pRegex` | `@UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `pRegex` | `@UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBORDecode_GetRegexInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , UsefulBufC * pRegex )
@@ -3392,7 +3498,7 @@ document\binary\qcbor\QCBORDecode_GetRegexInMapSZ(input_pCtx input_szLabel input
 
 Источник: [qcbor_spiffy_decode.h:1855](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1855)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetRegexInMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1855)
 
 
 <a id="method-capi_9fda14ebdc9eacf6"></a>
@@ -3425,6 +3531,8 @@ document\binary\qcbor\QCBORDecode_GetSimple(input_pCtx input_puSimpleValue)
 
 Источник: [qcbor_decode.c:4653](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L4653) · [qcbor_spiffy_decode.h:1199](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1199) · [qcbor_spiffy_decode.h:1215](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1215)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetSimple](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1215)
+
 
 <a id="method-capi_04e2d4372bf0581d"></a>
 ## `QCBORDecode_GetSimpleInMapN`
@@ -3433,8 +3541,8 @@ document\binary\qcbor\QCBORDecode_GetSimple(input_pCtx input_puSimpleValue)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `nLabel` | `int64_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
 | `puSimpleValue` | `@uint8_t` | — |
 
 ```c
@@ -3455,6 +3563,8 @@ document\binary\qcbor\QCBORDecode_GetSimpleInMapN(input_pCtx input_nLabel input_
 
 Источник: [qcbor_decode.c:4664](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L4664) · [qcbor_spiffy_decode.h:1218](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1218)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetSimpleInMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1218)
+
 
 <a id="method-capi_7b6bcef90ca90c5c"></a>
 ## `QCBORDecode_GetSimpleInMapSZ`
@@ -3463,8 +3573,8 @@ document\binary\qcbor\QCBORDecode_GetSimpleInMapN(input_pCtx input_nLabel input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
 | `puSimpleValue` | `@uint8_t` | — |
 
 ```c
@@ -3484,6 +3594,8 @@ document\binary\qcbor\QCBORDecode_GetSimpleInMapSZ(input_pCtx input_szLabel inpu
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [qcbor_decode.c:4677](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L4677) · [qcbor_spiffy_decode.h:1223](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1223)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetSimpleInMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1223)
 
 
 <a id="method-capi_c752c68d97cb1a7c"></a>
@@ -3518,6 +3630,8 @@ document\binary\qcbor\QCBORDecode_GetTextString(input_pCtx input_pText)
 
 Источник: [qcbor_spiffy_decode.h:488](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L488) · [qcbor_spiffy_decode.h:504](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L504)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetTextString](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L504)
+
 
 <a id="method-capi_b6d5d2cfd99dec7a"></a>
 ## `QCBORDecode_GetTextStringInMapN`
@@ -3526,9 +3640,9 @@ document\binary\qcbor\QCBORDecode_GetTextString(input_pCtx input_pText)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `pText` | `@UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `pText` | `@UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBORDecode_GetTextStringInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , UsefulBufC * pText )
@@ -3546,7 +3660,7 @@ document\binary\qcbor\QCBORDecode_GetTextStringInMapN(input_pCtx input_nLabel in
 
 Источник: [qcbor_spiffy_decode.h:508](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L508)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetTextStringInMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L508)
 
 
 <a id="method-capi_2560018ff2cb1db7"></a>
@@ -3556,9 +3670,9 @@ document\binary\qcbor\QCBORDecode_GetTextStringInMapN(input_pCtx input_nLabel in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `pText` | `@UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `pText` | `@UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBORDecode_GetTextStringInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , UsefulBufC * pText )
@@ -3576,7 +3690,7 @@ document\binary\qcbor\QCBORDecode_GetTextStringInMapSZ(input_pCtx input_szLabel 
 
 Источник: [qcbor_spiffy_decode.h:513](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L513)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetTextStringInMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L513)
 
 
 <a id="method-capi_51538dae0c49d0db"></a>
@@ -3612,6 +3726,8 @@ document\binary\qcbor\QCBORDecode_GetUInt64(input_pCtx input_puValue)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [qcbor_spiffy_decode.h:355](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L355) · [qcbor_spiffy_decode.h:371](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L371)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetUInt64](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L371)
 
 
 <a id="method-capi_801c46144f508163"></a>
@@ -3649,6 +3765,8 @@ document\binary\qcbor\QCBORDecode_GetUInt64Convert(input_pCtx input_uConvertType
 
 Источник: [qcbor_spiffy_decode.h:385](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L385) · [qcbor_spiffy_decode.h:410](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L410)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetUInt64Convert](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L410)
+
 
 <a id="method-capi_ec2820adcacffe4e"></a>
 ## `QCBORDecode_GetUInt64ConvertAll`
@@ -3679,6 +3797,8 @@ document\binary\qcbor\QCBORDecode_GetUInt64ConvertAll(input_pCtx input_uConvertT
 
 Источник: [qcbor_spiffy_decode.h:427](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L427) · [qcbor_spiffy_decode.h:441](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L441)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetUInt64ConvertAll](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L441)
+
 
 <a id="method-capi_310a2dfb181804d0"></a>
 ## `QCBORDecode_GetUInt64ConvertAllInMapN`
@@ -3687,9 +3807,9 @@ document\binary\qcbor\QCBORDecode_GetUInt64ConvertAll(input_pCtx input_uConvertT
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `uConvertTypes` | `uint32_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `uConvertTypes` | `uint32_t` | Флаги разрешённых преобразований числовых типов. † |
 | `puValue` | `@uint64_t` | — |
 
 ```c
@@ -3708,7 +3828,7 @@ document\binary\qcbor\QCBORDecode_GetUInt64ConvertAllInMapN(input_pCtx input_nLa
 
 Источник: [qcbor_spiffy_decode.h:446](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L446)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetUInt64ConvertAllInMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L446)
 
 
 <a id="method-capi_9ad6ff6216da4f4d"></a>
@@ -3718,9 +3838,9 @@ document\binary\qcbor\QCBORDecode_GetUInt64ConvertAllInMapN(input_pCtx input_nLa
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `uConvertTypes` | `uint32_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `uConvertTypes` | `uint32_t` | Флаги разрешённых преобразований числовых типов. † |
 | `puValue` | `@uint64_t` | — |
 
 ```c
@@ -3739,7 +3859,7 @@ document\binary\qcbor\QCBORDecode_GetUInt64ConvertAllInMapSZ(input_pCtx input_sz
 
 Источник: [qcbor_spiffy_decode.h:452](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L452)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetUInt64ConvertAllInMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L452)
 
 
 <a id="method-capi_8ca8f441ec027697"></a>
@@ -3749,9 +3869,9 @@ document\binary\qcbor\QCBORDecode_GetUInt64ConvertAllInMapSZ(input_pCtx input_sz
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `uConvertTypes` | `uint32_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `uConvertTypes` | `uint32_t` | Флаги разрешённых преобразований числовых типов. † |
 | `puValue` | `@uint64_t` | — |
 
 ```c
@@ -3770,7 +3890,7 @@ document\binary\qcbor\QCBORDecode_GetUInt64ConvertInMapN(input_pCtx input_nLabel
 
 Источник: [qcbor_spiffy_decode.h:415](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L415)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetUInt64ConvertInMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L415)
 
 
 <a id="method-capi_da46b3f11f7aa5ed"></a>
@@ -3780,9 +3900,9 @@ document\binary\qcbor\QCBORDecode_GetUInt64ConvertInMapN(input_pCtx input_nLabel
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `uConvertTypes` | `uint32_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `uConvertTypes` | `uint32_t` | Флаги разрешённых преобразований числовых типов. † |
 | `puValue` | `@uint64_t` | — |
 
 ```c
@@ -3801,7 +3921,7 @@ document\binary\qcbor\QCBORDecode_GetUInt64ConvertInMapSZ(input_pCtx input_szLab
 
 Источник: [qcbor_spiffy_decode.h:421](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L421)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetUInt64ConvertInMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L421)
 
 
 <a id="method-capi_2fb9c759a0a3e8e9"></a>
@@ -3811,8 +3931,8 @@ document\binary\qcbor\QCBORDecode_GetUInt64ConvertInMapSZ(input_pCtx input_szLab
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `nLabel` | `int64_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
 | `puValue` | `@uint64_t` | — |
 
 ```c
@@ -3831,7 +3951,7 @@ document\binary\qcbor\QCBORDecode_GetUInt64InMapN(input_pCtx input_nLabel input_
 
 Источник: [qcbor_spiffy_decode.h:375](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L375)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetUInt64InMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L375)
 
 
 <a id="method-capi_563fe7284d056dfe"></a>
@@ -3841,8 +3961,8 @@ document\binary\qcbor\QCBORDecode_GetUInt64InMapN(input_pCtx input_nLabel input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
 | `puValue` | `@uint64_t` | — |
 
 ```c
@@ -3861,7 +3981,7 @@ document\binary\qcbor\QCBORDecode_GetUInt64InMapSZ(input_pCtx input_szLabel inpu
 
 Источник: [qcbor_spiffy_decode.h:380](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L380)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetUInt64InMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L380)
 
 
 <a id="method-capi_c29ae75e9a8d8d5a"></a>
@@ -3895,6 +4015,8 @@ document\binary\qcbor\QCBORDecode_GetURI(input_pCtx input_uTagRequirement input_
 
 Источник: [qcbor_spiffy_decode.h:1715](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1715) · [qcbor_spiffy_decode.h:1734](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1734)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetURI](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1734)
+
 
 <a id="method-capi_6ccdaf0d4de17daa"></a>
 ## `QCBORDecode_GetURIInMapN`
@@ -3903,10 +4025,10 @@ document\binary\qcbor\QCBORDecode_GetURI(input_pCtx input_uTagRequirement input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `pURI` | `@UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `pURI` | `@UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBORDecode_GetURIInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , UsefulBufC * pURI )
@@ -3924,7 +4046,7 @@ document\binary\qcbor\QCBORDecode_GetURIInMapN(input_pCtx input_nLabel input_uTa
 
 Источник: [qcbor_spiffy_decode.h:1739](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1739)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetURIInMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1739)
 
 
 <a id="method-capi_fb62d6ebba42dfff"></a>
@@ -3934,10 +4056,10 @@ document\binary\qcbor\QCBORDecode_GetURIInMapN(input_pCtx input_nLabel input_uTa
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `pURI` | `@UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `pURI` | `@UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBORDecode_GetURIInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , UsefulBufC * pURI )
@@ -3955,7 +4077,7 @@ document\binary\qcbor\QCBORDecode_GetURIInMapSZ(input_pCtx input_szLabel input_u
 
 Источник: [qcbor_spiffy_decode.h:1745](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1745)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetURIInMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1745)
 
 
 <a id="method-capi_7d2eb9efd5c3f890"></a>
@@ -3987,6 +4109,8 @@ document\binary\qcbor\QCBORDecode_GetUndefined(input_pCtx)
 
 Источник: [qcbor_spiffy_decode.h:1176](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1176) · [qcbor_spiffy_decode.h:1188](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1188)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetUndefined](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1188)
+
 
 <a id="method-capi_90bbd4741ef9d6a1"></a>
 ## `QCBORDecode_GetUndefinedInMapN`
@@ -3995,8 +4119,8 @@ document\binary\qcbor\QCBORDecode_GetUndefined(input_pCtx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `nLabel` | `int64_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
 
 ```c
 static void QCBORDecode_GetUndefinedInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel )
@@ -4014,7 +4138,7 @@ document\binary\qcbor\QCBORDecode_GetUndefinedInMapN(input_pCtx input_nLabel)
 
 Источник: [qcbor_spiffy_decode.h:1191](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1191)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetUndefinedInMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1191)
 
 
 <a id="method-capi_26f242b70a10b3c6"></a>
@@ -4024,8 +4148,8 @@ document\binary\qcbor\QCBORDecode_GetUndefinedInMapN(input_pCtx input_nLabel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
 
 ```c
 static void QCBORDecode_GetUndefinedInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel )
@@ -4043,7 +4167,7 @@ document\binary\qcbor\QCBORDecode_GetUndefinedInMapSZ(input_pCtx input_szLabel)
 
 Источник: [qcbor_spiffy_decode.h:1195](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1195)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_GetUndefinedInMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1195)
 
 
 <a id="method-capi_65483e9b2ce7864a"></a>
@@ -4077,6 +4201,8 @@ document\binary\qcbor\QCBORDecode_Init(input_pCtx input_EncodedCBOR input_nMode)
 
 Источник: [qcbor_decode.c:652](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L652) · [qcbor_decode.h:666](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L666) · [qcbor_decode.h:704](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L704)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor](https://github.com/laurencelundblade/QCBOR)
+
 
 <a id="method-capi_f90a71f4dabd3f9b"></a>
 ## `QCBORDecode_IsNotWellFormedError`
@@ -4106,6 +4232,8 @@ document\binary\qcbor\QCBORDecode_IsNotWellFormedError(input_uErr)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [qcbor_decode.h:1317](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1317) · [qcbor_decode.h:1324](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1324)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor](https://github.com/laurencelundblade/QCBOR)
 
 
 <a id="method-capi_571879618416c0c7"></a>
@@ -4147,6 +4275,8 @@ document\binary\qcbor\QCBORDecode_IsTagged(input_pCtx input_pItem input_uTag)
 
 Источник: [qcbor_decode.c:2822](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L2822) · [qcbor_decode.h:1556](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1556) · [qcbor_decode.h:1582](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1582)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor](https://github.com/laurencelundblade/QCBOR)
+
 
 <a id="method-capi_7a39bb14e002db6a"></a>
 ## `QCBORDecode_IsUnrecoverableError`
@@ -4183,6 +4313,8 @@ document\binary\qcbor\QCBORDecode_IsUnrecoverableError(input_uErr)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [qcbor_decode.h:1327](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1327) · [qcbor_decode.h:1347](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1347)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor](https://github.com/laurencelundblade/QCBOR)
 
 
 <a id="method-capi_d951d800ddd3c79e"></a>
@@ -4225,6 +4357,8 @@ document\binary\qcbor\QCBORDecode_PartialFinish(input_pCtx input_puConsumed)
 
 Источник: [qcbor_decode.c:2849](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L2849) · [qcbor_decode.h:1231](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1231) · [qcbor_decode.h:1257](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1257)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor](https://github.com/laurencelundblade/QCBOR)
+
 
 <a id="method-capi_f87265f93f97a317"></a>
 ## `QCBORDecode_PeekNext`
@@ -4258,6 +4392,8 @@ document\binary\qcbor\QCBORDecode_PeekNext(input_pCtx input_pDecodedItem)
 
 Источник: [qcbor_decode.c:2717](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L2717) · [qcbor_decode.h:1052](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1052) · [qcbor_decode.h:1064](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1064)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor](https://github.com/laurencelundblade/QCBOR)
+
 
 <a id="method-capi_5b008b01cfe3c1ed"></a>
 ## `QCBORDecode_Private_EnterBoundedMapOrArray`
@@ -4266,9 +4402,9 @@ document\binary\qcbor\QCBORDecode_PeekNext(input_pCtx input_pDecodedItem)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
 | `uType` | `uint8_t` | — |
-| `pItem` | `@QCBORItem` | — |
+| `pItem` | `@QCBORItem` | Декодированный элемент CBOR с типом, меткой и значением. † |
 
 ```c
 void QCBORDecode_Private_EnterBoundedMapOrArray ( QCBORDecodeContext * pCtx , uint8_t uType , QCBORItem * pItem )
@@ -4288,6 +4424,8 @@ document\binary\qcbor\QCBORDecode_Private_EnterBoundedMapOrArray(input_pCtx inpu
 
 Источник: [qcbor_spiffy_decode.h:2068](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2068) · [qcbor_spiffy_decode.h:2070](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2070)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_Private_EnterBoundedMapOrArray](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2070)
+
 
 <a id="method-capi_7a15f3ff18fbde70"></a>
 ## `QCBORDecode_Private_ExitBoundedMapOrArray`
@@ -4296,7 +4434,7 @@ document\binary\qcbor\QCBORDecode_Private_EnterBoundedMapOrArray(input_pCtx inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
 | `uType` | `uint8_t` | — |
 
 ```c
@@ -4317,6 +4455,8 @@ document\binary\qcbor\QCBORDecode_Private_ExitBoundedMapOrArray(input_pCtx input
 
 Источник: [qcbor_spiffy_decode.h:2074](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2074) · [qcbor_spiffy_decode.h:2076](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2076)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_Private_ExitBoundedMapOrArray](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2076)
+
 
 <a id="method-capi_56d2907f64f7d6f7"></a>
 ## `QCBORDecode_Private_GetArrayOrMap`
@@ -4325,10 +4465,10 @@ document\binary\qcbor\QCBORDecode_Private_ExitBoundedMapOrArray(input_pCtx input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
 | `uType` | `uint8_t` | — |
-| `pItem` | `@QCBORItem` | — |
-| `pEncodedCBOR` | `@UsefulBufC` | — |
+| `pItem` | `@QCBORItem` | Декодированный элемент CBOR с типом, меткой и значением. † |
+| `pEncodedCBOR` | `@UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 void QCBORDecode_Private_GetArrayOrMap ( QCBORDecodeContext * pCtx , uint8_t uType , QCBORItem * pItem , UsefulBufC * pEncodedCBOR )
@@ -4348,6 +4488,8 @@ document\binary\qcbor\QCBORDecode_Private_GetArrayOrMap(input_pCtx input_uType i
 
 Источник: [qcbor_spiffy_decode.h:2274](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2274) · [qcbor_spiffy_decode.h:2276](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2276)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_Private_GetArrayOrMap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2276)
+
 
 <a id="method-capi_5664cafa407a243a"></a>
 ## `QCBORDecode_Private_GetDoubleConvert`
@@ -4356,10 +4498,10 @@ document\binary\qcbor\QCBORDecode_Private_GetArrayOrMap(input_pCtx input_uType i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `uConvertTypes` | `uint32_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `uConvertTypes` | `uint32_t` | Флаги разрешённых преобразований числовых типов. † |
 | `pValue` | `@double` | — |
-| `pItem` | `@QCBORItem` | — |
+| `pItem` | `@QCBORItem` | Декодированный элемент CBOR с типом, меткой и значением. † |
 
 ```c
 void QCBORDecode_Private_GetDoubleConvert ( QCBORDecodeContext * pCtx , uint32_t uConvertTypes , double * pValue , QCBORItem * pItem )
@@ -4379,6 +4521,8 @@ document\binary\qcbor\QCBORDecode_Private_GetDoubleConvert(input_pCtx input_uCon
 
 Источник: [qcbor_spiffy_decode.h:2105](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2105) · [qcbor_spiffy_decode.h:2107](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2107)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_Private_GetDoubleConvert](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2107)
+
 
 <a id="method-capi_f7b3fd051f9181b8"></a>
 ## `QCBORDecode_Private_GetDoubleConvertInMapN`
@@ -4387,11 +4531,11 @@ document\binary\qcbor\QCBORDecode_Private_GetDoubleConvert(input_pCtx input_uCon
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `uConvertTypes` | `uint32_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `uConvertTypes` | `uint32_t` | Флаги разрешённых преобразований числовых типов. † |
 | `pdValue` | `@double` | — |
-| `pItem` | `@QCBORItem` | — |
+| `pItem` | `@QCBORItem` | Декодированный элемент CBOR с типом, меткой и значением. † |
 
 ```c
 void QCBORDecode_Private_GetDoubleConvertInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint32_t uConvertTypes , double * pdValue , QCBORItem * pItem )
@@ -4411,6 +4555,8 @@ document\binary\qcbor\QCBORDecode_Private_GetDoubleConvertInMapN(input_pCtx inpu
 
 Источник: [qcbor_spiffy_decode.h:2112](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2112) · [qcbor_spiffy_decode.h:2114](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2114)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_Private_GetDoubleConvertInMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2114)
+
 
 <a id="method-capi_eebb4071c7a5f6cc"></a>
 ## `QCBORDecode_Private_GetDoubleConvertInMapSZ`
@@ -4419,11 +4565,11 @@ document\binary\qcbor\QCBORDecode_Private_GetDoubleConvertInMapN(input_pCtx inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `uConvertTypes` | `uint32_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `uConvertTypes` | `uint32_t` | Флаги разрешённых преобразований числовых типов. † |
 | `pdValue` | `@double` | — |
-| `pItem` | `@QCBORItem` | — |
+| `pItem` | `@QCBORItem` | Декодированный элемент CBOR с типом, меткой и значением. † |
 
 ```c
 void QCBORDecode_Private_GetDoubleConvertInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint32_t uConvertTypes , double * pdValue , QCBORItem * pItem )
@@ -4442,6 +4588,8 @@ document\binary\qcbor\QCBORDecode_Private_GetDoubleConvertInMapSZ(input_pCtx inp
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [qcbor_spiffy_decode.h:2120](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2120) · [qcbor_spiffy_decode.h:2122](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2122)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_Private_GetDoubleConvertInMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2122)
 
 
 <a id="method-capi_0522e8e7ca85bde7"></a>
@@ -4475,6 +4623,8 @@ document\binary\qcbor\QCBORDecode_Private_GetInt64Convert(input_pCtx input_uConv
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [qcbor_decode.c:5579](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L5579) · [qcbor_spiffy_decode.h:2080](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2080) · [qcbor_spiffy_decode.h:2082](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2082)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_Private_GetInt64Convert](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2082)
 
 
 <a id="method-capi_1d18962b5ec167d0"></a>
@@ -4510,6 +4660,8 @@ document\binary\qcbor\QCBORDecode_Private_GetInt64ConvertInMapN(input_pCtx input
 
 Источник: [qcbor_decode.c:5605](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L5605) · [qcbor_spiffy_decode.h:2087](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2087) · [qcbor_spiffy_decode.h:2089](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2089)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_Private_GetInt64ConvertInMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2089)
+
 
 <a id="method-capi_f6d5c30954f1a357"></a>
 ## `QCBORDecode_Private_GetInt64ConvertInMapSZ`
@@ -4544,6 +4696,8 @@ document\binary\qcbor\QCBORDecode_Private_GetInt64ConvertInMapSZ(input_pCtx inpu
 
 Источник: [qcbor_decode.c:5633](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L5633) · [qcbor_spiffy_decode.h:2095](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2095) · [qcbor_spiffy_decode.h:2097](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2097)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_Private_GetInt64ConvertInMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2097)
+
 
 <a id="method-capi_302e9db6f3f24ce6"></a>
 ## `QCBORDecode_Private_GetMIME`
@@ -4552,9 +4706,9 @@ document\binary\qcbor\QCBORDecode_Private_GetInt64ConvertInMapSZ(input_pCtx inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uTagRequirement` | `uint8_t` | — |
-| `pItem` | `@const_QCBORItem` | — |
-| `pMessage` | `@UsefulBufC` | — |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `pItem` | `@const_QCBORItem` | Декодированный элемент CBOR с типом, меткой и значением. † |
+| `pMessage` | `@UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 | `pbIsTag257` | `@native_bool` | — |
 
 **Тип результата LMX:** `QCBORError`.
@@ -4577,6 +4731,8 @@ document\binary\qcbor\QCBORDecode_Private_GetMIME(input_uTagRequirement input_pI
 
 Источник: [qcbor_spiffy_decode.h:2173](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2173) · [qcbor_spiffy_decode.h:2175](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2175)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_Private_GetMIME](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2175)
+
 
 <a id="method-capi_f0cecab83943d12d"></a>
 ## `QCBORDecode_Private_GetTaggedString`
@@ -4585,9 +4741,9 @@ document\binary\qcbor\QCBORDecode_Private_GetMIME(input_uTagRequirement input_pI
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
 | `TagSpec` | `QCBOR_Private_TagSpec` | — |
-| `pBstr` | `@UsefulBufC` | — |
+| `pBstr` | `@UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 void QCBORDecode_Private_GetTaggedString ( QCBORDecodeContext * pCtx , QCBOR_Private_TagSpec TagSpec , UsefulBufC * pBstr )
@@ -4607,6 +4763,8 @@ document\binary\qcbor\QCBORDecode_Private_GetTaggedString(input_pCtx input_TagSp
 
 Источник: [qcbor_spiffy_decode.h:2151](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2151) · [qcbor_spiffy_decode.h:2153](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2153)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_Private_GetTaggedString](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2153)
+
 
 <a id="method-capi_c80661fbe60b893c"></a>
 ## `QCBORDecode_Private_GetTaggedStringInMapN`
@@ -4615,10 +4773,10 @@ document\binary\qcbor\QCBORDecode_Private_GetTaggedString(input_pCtx input_TagSp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `nLabel` | `int64_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
 | `TagSpec` | `QCBOR_Private_TagSpec` | — |
-| `pString` | `@UsefulBufC` | — |
+| `pString` | `@UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 void QCBORDecode_Private_GetTaggedStringInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , QCBOR_Private_TagSpec TagSpec , UsefulBufC * pString )
@@ -4638,6 +4796,8 @@ document\binary\qcbor\QCBORDecode_Private_GetTaggedStringInMapN(input_pCtx input
 
 Источник: [qcbor_spiffy_decode.h:2158](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2158) · [qcbor_spiffy_decode.h:2160](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2160)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_Private_GetTaggedStringInMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2160)
+
 
 <a id="method-capi_2428de3807fdc886"></a>
 ## `QCBORDecode_Private_GetTaggedStringInMapSZ`
@@ -4646,10 +4806,10 @@ document\binary\qcbor\QCBORDecode_Private_GetTaggedStringInMapN(input_pCtx input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
 | `TagSpec` | `QCBOR_Private_TagSpec` | — |
-| `pString` | `@UsefulBufC` | — |
+| `pString` | `@UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 void QCBORDecode_Private_GetTaggedStringInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , QCBOR_Private_TagSpec TagSpec , UsefulBufC * pString )
@@ -4669,6 +4829,8 @@ document\binary\qcbor\QCBORDecode_Private_GetTaggedStringInMapSZ(input_pCtx inpu
 
 Источник: [qcbor_spiffy_decode.h:2165](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2165) · [qcbor_spiffy_decode.h:2167](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2167)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_Private_GetTaggedStringInMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2167)
+
 
 <a id="method-capi_ae754ec887b38f9d"></a>
 ## `QCBORDecode_Private_GetUInt64Convert`
@@ -4677,10 +4839,10 @@ document\binary\qcbor\QCBORDecode_Private_GetTaggedStringInMapSZ(input_pCtx inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `uConvertTypes` | `uint32_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `uConvertTypes` | `uint32_t` | Флаги разрешённых преобразований числовых типов. † |
 | `puValue` | `@uint64_t` | — |
-| `pItem` | `@QCBORItem` | — |
+| `pItem` | `@QCBORItem` | Декодированный элемент CBOR с типом, меткой и значением. † |
 
 ```c
 void QCBORDecode_Private_GetUInt64Convert ( QCBORDecodeContext * pCtx , uint32_t uConvertTypes , uint64_t * puValue , QCBORItem * pItem )
@@ -4700,6 +4862,8 @@ document\binary\qcbor\QCBORDecode_Private_GetUInt64Convert(input_pCtx input_uCon
 
 Источник: [qcbor_spiffy_decode.h:2043](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2043) · [qcbor_spiffy_decode.h:2045](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2045)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_Private_GetUInt64Convert](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2045)
+
 
 <a id="method-capi_b2b95ee9d6aa6758"></a>
 ## `QCBORDecode_Private_GetUInt64ConvertInMapN`
@@ -4708,11 +4872,11 @@ document\binary\qcbor\QCBORDecode_Private_GetUInt64Convert(input_pCtx input_uCon
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `uConvertTypes` | `uint32_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `uConvertTypes` | `uint32_t` | Флаги разрешённых преобразований числовых типов. † |
 | `puValue` | `@uint64_t` | — |
-| `pItem` | `@QCBORItem` | — |
+| `pItem` | `@QCBORItem` | Декодированный элемент CBOR с типом, меткой и значением. † |
 
 ```c
 void QCBORDecode_Private_GetUInt64ConvertInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint32_t uConvertTypes , uint64_t * puValue , QCBORItem * pItem )
@@ -4732,6 +4896,8 @@ document\binary\qcbor\QCBORDecode_Private_GetUInt64ConvertInMapN(input_pCtx inpu
 
 Источник: [qcbor_spiffy_decode.h:2051](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2051) · [qcbor_spiffy_decode.h:2053](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2053)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_Private_GetUInt64ConvertInMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2053)
+
 
 <a id="method-capi_3a96df8b7b7e60e0"></a>
 ## `QCBORDecode_Private_GetUInt64ConvertInMapSZ`
@@ -4740,11 +4906,11 @@ document\binary\qcbor\QCBORDecode_Private_GetUInt64ConvertInMapN(input_pCtx inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBORDecodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `uConvertTypes` | `uint32_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | Контекст декодера CBOR: закодированные входные данные и текущая позиция разбора. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `uConvertTypes` | `uint32_t` | Флаги разрешённых преобразований числовых типов. † |
 | `puValue` | `@uint64_t` | — |
-| `pItem` | `@QCBORItem` | — |
+| `pItem` | `@QCBORItem` | Декодированный элемент CBOR с типом, меткой и значением. † |
 
 ```c
 void QCBORDecode_Private_GetUInt64ConvertInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint32_t uConvertTypes , uint64_t * puValue , QCBORItem * pItem )
@@ -4763,6 +4929,8 @@ document\binary\qcbor\QCBORDecode_Private_GetUInt64ConvertInMapSZ(input_pCtx inp
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [qcbor_spiffy_decode.h:2060](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2060) · [qcbor_spiffy_decode.h:2062](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2062)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_Private_GetUInt64ConvertInMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2062)
 
 
 <a id="method-capi_8203417f995bc9ca"></a>
@@ -4797,6 +4965,8 @@ document\binary\qcbor\QCBORDecode_Private_SearchAndGetArrayOrMap(input_pCtx inpu
 
 Источник: [qcbor_decode.c:3725](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L3725) · [qcbor_spiffy_decode.h:2282](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2282) · [qcbor_spiffy_decode.h:2284](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2284)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_Private_SearchAndGetArrayOrMap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2284)
+
 
 <a id="method-capi_76ff5b7be265bff9"></a>
 ## `QCBORDecode_RetrieveUndecodedInput`
@@ -4829,6 +4999,8 @@ document\binary\qcbor\QCBORDecode_RetrieveUndecodedInput(input_pCtx)
 
 Источник: [qcbor_decode.h:1260](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1260) · [qcbor_decode.h:1270](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1270)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor](https://github.com/laurencelundblade/QCBOR)
+
 
 <a id="method-capi_ccbcbd1666b2789f"></a>
 ## `QCBORDecode_Rewind`
@@ -4858,6 +5030,8 @@ document\binary\qcbor\QCBORDecode_Rewind(input_pCtx)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [qcbor_decode.c:3259](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L3259) · [qcbor_spiffy_decode.h:942](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L942) · [qcbor_spiffy_decode.h:959](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L959)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBORDecode_Rewind](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L959)
 
 
 <a id="method-capi_0167fbf710a5c6d6"></a>
@@ -4890,6 +5064,8 @@ document\binary\qcbor\QCBORDecode_SetCallerConfiguredTagList(input_pCtx input_pT
 
 Источник: [qcbor_decode.c:694](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L694) · [qcbor_decode.h:1542](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1542) · [qcbor_decode.h:1552](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1552)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor](https://github.com/laurencelundblade/QCBOR)
+
 
 <a id="method-capi_d11ccf369440d35e"></a>
 ## `QCBORDecode_SetError`
@@ -4920,6 +5096,8 @@ document\binary\qcbor\QCBORDecode_SetError(input_pCtx input_uError)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [qcbor_decode.h:1350](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1350) · [qcbor_decode.h:1371](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1371)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor](https://github.com/laurencelundblade/QCBOR)
 
 
 <a id="method-capi_d264ed79f438c7c1"></a>
@@ -4970,6 +5148,8 @@ document\binary\qcbor\QCBORDecode_SetMemPool(input_pCtx input_MemPool input_bAll
 
 Источник: [qcbor_decode.c:3101](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L3101) · [qcbor_decode.h:707](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L707) · [qcbor_decode.h:754](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L754)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor](https://github.com/laurencelundblade/QCBOR)
+
 
 <a id="method-capi_825025ca7b5c0f11"></a>
 ## `QCBORDecode_SetUpAllocator`
@@ -5004,6 +5184,8 @@ document\binary\qcbor\QCBORDecode_SetUpAllocator(input_pCtx input_pfAllocateFunc
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [qcbor_decode.c:676](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L676) · [qcbor_decode.h:759](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L759) · [qcbor_decode.h:793](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L793)
+
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor](https://github.com/laurencelundblade/QCBOR)
 
 
 <a id="method-capi_41e3bf8a693424ba"></a>
@@ -5052,6 +5234,8 @@ document\binary\qcbor\QCBORDecode_Tell(input_pCtx)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [qcbor_decode.h:1067](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1067) · [qcbor_decode.h:1110](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1110)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor](https://github.com/laurencelundblade/QCBOR)
 
 
 <a id="method-capi_0abfc7e49af93ae4"></a>
@@ -5192,6 +5376,8 @@ document\binary\qcbor\QCBORDecode_VGetNext(input_pCtx input_pDecodedItem)
 
 Источник: [qcbor_decode.c:2762](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L2762) · [qcbor_decode.h:799](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L799) · [qcbor_decode.h:979](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L979)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor](https://github.com/laurencelundblade/QCBOR)
+
 
 <a id="method-capi_d45699224b6002f6"></a>
 ## `QCBORDecode_VGetNextConsume`
@@ -5231,6 +5417,8 @@ document\binary\qcbor\QCBORDecode_VGetNextConsume(input_pCtx input_pDecodedItem)
 
 Источник: [qcbor_decode.c:3199](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L3199) · [qcbor_decode.h:999](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L999) · [qcbor_decode.h:1022](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1022)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor](https://github.com/laurencelundblade/QCBOR)
+
 
 <a id="method-capi_a3fcb4a007d8fc69"></a>
 ## `QCBORDecode_VPeekNext`
@@ -5264,6 +5452,8 @@ document\binary\qcbor\QCBORDecode_VPeekNext(input_pCtx input_pDecodedItem)
 
 Источник: [qcbor_decode.c:2735](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L2735) · [qcbor_decode.h:1025](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1025) · [qcbor_decode.h:1049](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1049)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor](https://github.com/laurencelundblade/QCBOR)
+
 
 <a id="method-capi_a616d2201b55f6ca"></a>
 ## `QCBOREncode_AddB64Text`
@@ -5272,8 +5462,8 @@ document\binary\qcbor\QCBORDecode_VPeekNext(input_pCtx input_pDecodedItem)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `B64Text` | `UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `B64Text` | `UsefulBufC` | Текст Base64 в строке CBOR с семантическим тегом. † |
 
 ```c
 static void QCBOREncode_AddB64Text ( QCBOREncodeContext * pCtx , UsefulBufC B64Text )
@@ -5293,6 +5483,8 @@ document\binary\qcbor\QCBOREncode_AddB64Text(input_pCtx input_B64Text)
 
 Источник: [qcbor_encode.h:2422](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2422) · [qcbor_encode.h:2424](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2424)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddB64Text](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2424)
+
 
 <a id="method-capi_7ba1112261d1cc6d"></a>
 ## `QCBOREncode_AddB64TextToMap`
@@ -5301,9 +5493,9 @@ document\binary\qcbor\QCBOREncode_AddB64Text(input_pCtx input_B64Text)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `B64Text` | `UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `B64Text` | `UsefulBufC` | Текст Base64 в строке CBOR с семантическим тегом. † |
 
 ```c
 static void QCBOREncode_AddB64TextToMap ( QCBOREncodeContext * pCtx , const char * szLabel , UsefulBufC B64Text )
@@ -5323,6 +5515,8 @@ document\binary\qcbor\QCBOREncode_AddB64TextToMap(input_pCtx input_szLabel input
 
 Источник: [qcbor_encode.h:2426](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2426) · [qcbor_encode.h:2428](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2428)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddB64TextToMap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2428)
+
 
 <a id="method-capi_3b823661a0dadfe3"></a>
 ## `QCBOREncode_AddB64TextToMapN`
@@ -5331,9 +5525,9 @@ document\binary\qcbor\QCBOREncode_AddB64TextToMap(input_pCtx input_szLabel input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `B64Text` | `UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `B64Text` | `UsefulBufC` | Текст Base64 в строке CBOR с семантическим тегом. † |
 
 ```c
 static void QCBOREncode_AddB64TextToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , UsefulBufC B64Text )
@@ -5353,6 +5547,8 @@ document\binary\qcbor\QCBOREncode_AddB64TextToMapN(input_pCtx input_nLabel input
 
 Источник: [qcbor_encode.h:2430](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2430) · [qcbor_encode.h:2432](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2432)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddB64TextToMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2432)
+
 
 <a id="method-capi_64240c88dd3bdd07"></a>
 ## `QCBOREncode_AddB64URLText`
@@ -5361,8 +5557,8 @@ document\binary\qcbor\QCBOREncode_AddB64TextToMapN(input_pCtx input_nLabel input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `B64Text` | `UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `B64Text` | `UsefulBufC` | Текст Base64 в строке CBOR с семантическим тегом. † |
 
 ```c
 static void QCBOREncode_AddB64URLText ( QCBOREncodeContext * pCtx , UsefulBufC B64Text )
@@ -5382,6 +5578,8 @@ document\binary\qcbor\QCBOREncode_AddB64URLText(input_pCtx input_B64Text)
 
 Источник: [qcbor_encode.h:2434](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2434) · [qcbor_encode.h:2436](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2436)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddB64URLText](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2436)
+
 
 <a id="method-capi_121a34921b0888d9"></a>
 ## `QCBOREncode_AddB64URLTextToMap`
@@ -5390,9 +5588,9 @@ document\binary\qcbor\QCBOREncode_AddB64URLText(input_pCtx input_B64Text)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `B64Text` | `UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `B64Text` | `UsefulBufC` | Текст Base64 в строке CBOR с семантическим тегом. † |
 
 ```c
 static void QCBOREncode_AddB64URLTextToMap ( QCBOREncodeContext * pCtx , const char * szLabel , UsefulBufC B64Text )
@@ -5412,6 +5610,8 @@ document\binary\qcbor\QCBOREncode_AddB64URLTextToMap(input_pCtx input_szLabel in
 
 Источник: [qcbor_encode.h:2438](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2438) · [qcbor_encode.h:2440](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2440)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddB64URLTextToMap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2440)
+
 
 <a id="method-capi_1c1b9df43a2c9bf8"></a>
 ## `QCBOREncode_AddB64URLTextToMapN`
@@ -5420,9 +5620,9 @@ document\binary\qcbor\QCBOREncode_AddB64URLTextToMap(input_pCtx input_szLabel in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `B64Text` | `UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `B64Text` | `UsefulBufC` | Текст Base64 в строке CBOR с семантическим тегом. † |
 
 ```c
 static void QCBOREncode_AddB64URLTextToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , UsefulBufC B64Text )
@@ -5442,6 +5642,8 @@ document\binary\qcbor\QCBOREncode_AddB64URLTextToMapN(input_pCtx input_nLabel in
 
 Источник: [qcbor_encode.h:2444](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2444) · [qcbor_encode.h:2446](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2446)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddB64URLTextToMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2446)
+
 
 <a id="method-capi_8c3310b3d1c98fb6"></a>
 ## `QCBOREncode_AddBigFloat`
@@ -5450,9 +5652,9 @@ document\binary\qcbor\QCBOREncode_AddB64URLTextToMapN(input_pCtx input_nLabel in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nMantissa` | `int64_t` | — |
-| `nBase2Exponent` | `int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nMantissa` | `int64_t` | Мантисса десятичной дроби или числа big-float в CBOR. † |
+| `nBase2Exponent` | `int64_t` | Двоичный показатель степени значения big-float в CBOR. † |
 
 ```c
 static void QCBOREncode_AddBigFloat ( QCBOREncodeContext * pCtx , int64_t nMantissa , int64_t nBase2Exponent )
@@ -5472,6 +5674,8 @@ document\binary\qcbor\QCBOREncode_AddBigFloat(input_pCtx input_nMantissa input_n
 
 Источник: [qcbor_encode.h:2366](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2366) · [qcbor_encode.h:2368](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2368)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddBigFloat](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2368)
+
 
 <a id="method-capi_8db36298ed9b31f1"></a>
 ## `QCBOREncode_AddBigFloatBigNum`
@@ -5480,10 +5684,10 @@ document\binary\qcbor\QCBOREncode_AddBigFloat(input_pCtx input_nMantissa input_n
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `Mantissa` | `UsefulBufC` | — |
-| `bIsNegative` | `native_bool` | — |
-| `nBase2Exponent` | `int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `Mantissa` | `UsefulBufC` | Мантисса десятичной дроби или числа big-float в CBOR. † |
+| `bIsNegative` | `native_bool` | Знак кодируемого или декодируемого большого числового значения. † |
+| `nBase2Exponent` | `int64_t` | Двоичный показатель степени значения big-float в CBOR. † |
 
 ```c
 static void QCBOREncode_AddBigFloatBigNum ( QCBOREncodeContext * pCtx , UsefulBufC Mantissa , bool bIsNegative , int64_t nBase2Exponent )
@@ -5503,6 +5707,8 @@ document\binary\qcbor\QCBOREncode_AddBigFloatBigNum(input_pCtx input_Mantissa in
 
 Источник: [qcbor_encode.h:2386](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2386) · [qcbor_encode.h:2388](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2388)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddBigFloatBigNum](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2388)
+
 
 <a id="method-capi_37ca9dadc56ab263"></a>
 ## `QCBOREncode_AddBigFloatBigNumToMap`
@@ -5511,11 +5717,11 @@ document\binary\qcbor\QCBOREncode_AddBigFloatBigNum(input_pCtx input_Mantissa in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `Mantissa` | `UsefulBufC` | — |
-| `bIsNegative` | `native_bool` | — |
-| `nBase2Exponent` | `int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `Mantissa` | `UsefulBufC` | Мантисса десятичной дроби или числа big-float в CBOR. † |
+| `bIsNegative` | `native_bool` | Знак кодируемого или декодируемого большого числового значения. † |
+| `nBase2Exponent` | `int64_t` | Двоичный показатель степени значения big-float в CBOR. † |
 
 ```c
 static void QCBOREncode_AddBigFloatBigNumToMap ( QCBOREncodeContext * pCtx , const char * szLabel , UsefulBufC Mantissa , bool bIsNegative , int64_t nBase2Exponent )
@@ -5535,6 +5741,8 @@ document\binary\qcbor\QCBOREncode_AddBigFloatBigNumToMap(input_pCtx input_szLabe
 
 Источник: [qcbor_encode.h:2393](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2393) · [qcbor_encode.h:2395](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2395)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddBigFloatBigNumToMap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2395)
+
 
 <a id="method-capi_8cc94a0cb03f6ac6"></a>
 ## `QCBOREncode_AddBigFloatBigNumToMapN`
@@ -5543,11 +5751,11 @@ document\binary\qcbor\QCBOREncode_AddBigFloatBigNumToMap(input_pCtx input_szLabe
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `Mantissa` | `UsefulBufC` | — |
-| `bIsNegative` | `native_bool` | — |
-| `nBase2Exponent` | `int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `Mantissa` | `UsefulBufC` | Мантисса десятичной дроби или числа big-float в CBOR. † |
+| `bIsNegative` | `native_bool` | Знак кодируемого или декодируемого большого числового значения. † |
+| `nBase2Exponent` | `int64_t` | Двоичный показатель степени значения big-float в CBOR. † |
 
 ```c
 static void QCBOREncode_AddBigFloatBigNumToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , UsefulBufC Mantissa , bool bIsNegative , int64_t nBase2Exponent )
@@ -5567,6 +5775,8 @@ document\binary\qcbor\QCBOREncode_AddBigFloatBigNumToMapN(input_pCtx input_nLabe
 
 Источник: [qcbor_encode.h:2401](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2401) · [qcbor_encode.h:2403](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2403)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddBigFloatBigNumToMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2403)
+
 
 <a id="method-capi_27d3ed680c38701d"></a>
 ## `QCBOREncode_AddBigFloatToMap`
@@ -5575,10 +5785,10 @@ document\binary\qcbor\QCBOREncode_AddBigFloatBigNumToMapN(input_pCtx input_nLabe
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `nMantissa` | `int64_t` | — |
-| `nBase2Exponent` | `int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `nMantissa` | `int64_t` | Мантисса десятичной дроби или числа big-float в CBOR. † |
+| `nBase2Exponent` | `int64_t` | Двоичный показатель степени значения big-float в CBOR. † |
 
 ```c
 static void QCBOREncode_AddBigFloatToMap ( QCBOREncodeContext * pCtx , const char * szLabel , int64_t nMantissa , int64_t nBase2Exponent )
@@ -5598,6 +5808,8 @@ document\binary\qcbor\QCBOREncode_AddBigFloatToMap(input_pCtx input_szLabel inpu
 
 Источник: [qcbor_encode.h:2372](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2372) · [qcbor_encode.h:2374](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2374)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddBigFloatToMap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2374)
+
 
 <a id="method-capi_2ddc351002304c94"></a>
 ## `QCBOREncode_AddBigFloatToMapN`
@@ -5606,10 +5818,10 @@ document\binary\qcbor\QCBOREncode_AddBigFloatToMap(input_pCtx input_szLabel inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `nMantissa` | `int64_t` | — |
-| `nBase2Exponent` | `int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `nMantissa` | `int64_t` | Мантисса десятичной дроби или числа big-float в CBOR. † |
+| `nBase2Exponent` | `int64_t` | Двоичный показатель степени значения big-float в CBOR. † |
 
 ```c
 static void QCBOREncode_AddBigFloatToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , int64_t nMantissa , int64_t nBase2Exponent )
@@ -5629,6 +5841,8 @@ document\binary\qcbor\QCBOREncode_AddBigFloatToMapN(input_pCtx input_nLabel inpu
 
 Источник: [qcbor_encode.h:2379](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2379) · [qcbor_encode.h:2381](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2381)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddBigFloatToMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2381)
+
 
 <a id="method-capi_b3c4a47ced47db59"></a>
 ## `QCBOREncode_AddBinaryUUID`
@@ -5637,8 +5851,8 @@ document\binary\qcbor\QCBOREncode_AddBigFloatToMapN(input_pCtx input_nLabel inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `Bytes` | `UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `Bytes` | `UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBOREncode_AddBinaryUUID ( QCBOREncodeContext * pCtx , UsefulBufC Bytes )
@@ -5658,6 +5872,8 @@ document\binary\qcbor\QCBOREncode_AddBinaryUUID(input_pCtx input_Bytes)
 
 Источник: [qcbor_encode.h:2280](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2280) · [qcbor_encode.h:2282](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2282)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddBinaryUUID](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2282)
+
 
 <a id="method-capi_f96b159b6b25f8b2"></a>
 ## `QCBOREncode_AddBinaryUUIDToMap`
@@ -5666,9 +5882,9 @@ document\binary\qcbor\QCBOREncode_AddBinaryUUID(input_pCtx input_Bytes)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `Bytes` | `UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `Bytes` | `UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBOREncode_AddBinaryUUIDToMap ( QCBOREncodeContext * pCtx , const char * szLabel , UsefulBufC Bytes )
@@ -5688,6 +5904,8 @@ document\binary\qcbor\QCBOREncode_AddBinaryUUIDToMap(input_pCtx input_szLabel in
 
 Источник: [qcbor_encode.h:2284](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2284) · [qcbor_encode.h:2286](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2286)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddBinaryUUIDToMap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2286)
+
 
 <a id="method-capi_fdfa761053be03b3"></a>
 ## `QCBOREncode_AddBinaryUUIDToMapN`
@@ -5696,9 +5914,9 @@ document\binary\qcbor\QCBOREncode_AddBinaryUUIDToMap(input_pCtx input_szLabel in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `Bytes` | `UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `Bytes` | `UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBOREncode_AddBinaryUUIDToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , UsefulBufC Bytes )
@@ -5717,6 +5935,8 @@ document\binary\qcbor\QCBOREncode_AddBinaryUUIDToMapN(input_pCtx input_nLabel in
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [qcbor_encode.h:2288](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2288) · [qcbor_encode.h:2290](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2290)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddBinaryUUIDToMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2290)
 
 
 <a id="method-capi_8163573b9a7410f4"></a>
@@ -5747,6 +5967,8 @@ document\binary\qcbor\QCBOREncode_AddBool(input_pCtx input_b)
 
 Источник: [qcbor_encode.h:1540](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1540) · [qcbor_encode.h:1551](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1551)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddBool](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1551)
+
 
 <a id="method-capi_0ed7036221e72333"></a>
 ## `QCBOREncode_AddBoolToMap`
@@ -5755,9 +5977,9 @@ document\binary\qcbor\QCBOREncode_AddBool(input_pCtx input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `b` | `native_bool` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `b` | `native_bool` | Логическое значение, добавляемое в кодирование CBOR. † |
 
 ```c
 static void QCBOREncode_AddBoolToMap ( QCBOREncodeContext * pCtx , const char * szLabel , bool b )
@@ -5777,6 +5999,8 @@ document\binary\qcbor\QCBOREncode_AddBoolToMap(input_pCtx input_szLabel input_b)
 
 Источник: [qcbor_encode.h:2498](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2498) · [qcbor_encode.h:2500](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2500)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddBoolToMap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2500)
+
 
 <a id="method-capi_5a9877ad6416b160"></a>
 ## `QCBOREncode_AddBoolToMapN`
@@ -5785,9 +6009,9 @@ document\binary\qcbor\QCBOREncode_AddBoolToMap(input_pCtx input_szLabel input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `b` | `native_bool` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `b` | `native_bool` | Логическое значение, добавляемое в кодирование CBOR. † |
 
 ```c
 static void QCBOREncode_AddBoolToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , bool b )
@@ -5805,7 +6029,7 @@ document\binary\qcbor\QCBOREncode_AddBoolToMapN(input_pCtx input_nLabel input_b)
 
 Источник: [qcbor_encode.h:1557](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1557)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddBoolToMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1557)
 
 
 <a id="method-capi_0053932039d23dda"></a>
@@ -5815,9 +6039,9 @@ document\binary\qcbor\QCBOREncode_AddBoolToMapN(input_pCtx input_nLabel input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `b` | `native_bool` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `b` | `native_bool` | Логическое значение, добавляемое в кодирование CBOR. † |
 
 ```c
 static void QCBOREncode_AddBoolToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , bool b )
@@ -5835,7 +6059,7 @@ document\binary\qcbor\QCBOREncode_AddBoolToMapSZ(input_pCtx input_szLabel input_
 
 Источник: [qcbor_encode.h:1554](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1554)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddBoolToMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1554)
 
 
 <a id="method-capi_123eb2a2fe9749e8"></a>
@@ -5866,6 +6090,8 @@ document\binary\qcbor\QCBOREncode_AddBytes(input_pCtx input_Bytes)
 
 Источник: [qcbor_encode.h:868](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L868) · [qcbor_encode.h:882](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L882)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddBytes](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L882)
+
 
 <a id="method-capi_da18987150e50bfc"></a>
 ## `QCBOREncode_AddBytesLenOnly`
@@ -5895,6 +6121,8 @@ document\binary\qcbor\QCBOREncode_AddBytesLenOnly(input_pCtx input_Bytes)
 
 Источник: [qcbor_encode.h:2637](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2637) · [qcbor_encode.h:2662](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2662)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddBytesLenOnly](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2662)
+
 
 <a id="method-capi_8da220cfb562480a"></a>
 ## `QCBOREncode_AddBytesLenOnlyToMap`
@@ -5903,9 +6131,9 @@ document\binary\qcbor\QCBOREncode_AddBytesLenOnly(input_pCtx input_Bytes)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `Bytes` | `UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `Bytes` | `UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBOREncode_AddBytesLenOnlyToMap ( QCBOREncodeContext * pCtx , const char * szLabel , UsefulBufC Bytes )
@@ -5923,7 +6151,7 @@ document\binary\qcbor\QCBOREncode_AddBytesLenOnlyToMap(input_pCtx input_szLabel 
 
 Источник: [qcbor_encode.h:2666](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2666)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddBytesLenOnlyToMap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2666)
 
 
 <a id="method-capi_b2b48ccfc2b1282e"></a>
@@ -5933,9 +6161,9 @@ document\binary\qcbor\QCBOREncode_AddBytesLenOnlyToMap(input_pCtx input_szLabel 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `Bytes` | `UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `Bytes` | `UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBOREncode_AddBytesLenOnlyToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , UsefulBufC Bytes )
@@ -5953,7 +6181,7 @@ document\binary\qcbor\QCBOREncode_AddBytesLenOnlyToMapN(input_pCtx input_nLabel 
 
 Источник: [qcbor_encode.h:2671](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2671)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddBytesLenOnlyToMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2671)
 
 
 <a id="method-capi_b183e9e1084f0b3a"></a>
@@ -5963,9 +6191,9 @@ document\binary\qcbor\QCBOREncode_AddBytesLenOnlyToMapN(input_pCtx input_nLabel 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `Bytes` | `UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `Bytes` | `UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBOREncode_AddBytesToMap ( QCBOREncodeContext * pCtx , const char * szLabel , UsefulBufC Bytes )
@@ -5985,6 +6213,8 @@ document\binary\qcbor\QCBOREncode_AddBytesToMap(input_pCtx input_szLabel input_B
 
 Источник: [qcbor_encode.h:2276](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2276) · [qcbor_encode.h:2278](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2278)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddBytesToMap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2278)
+
 
 <a id="method-capi_719be8c075a64963"></a>
 ## `QCBOREncode_AddBytesToMapN`
@@ -5993,9 +6223,9 @@ document\binary\qcbor\QCBOREncode_AddBytesToMap(input_pCtx input_szLabel input_B
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `Bytes` | `UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `Bytes` | `UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBOREncode_AddBytesToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , UsefulBufC Bytes )
@@ -6013,7 +6243,7 @@ document\binary\qcbor\QCBOREncode_AddBytesToMapN(input_pCtx input_nLabel input_B
 
 Источник: [qcbor_encode.h:888](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L888)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddBytesToMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L888)
 
 
 <a id="method-capi_f436095f1c2aca57"></a>
@@ -6023,9 +6253,9 @@ document\binary\qcbor\QCBOREncode_AddBytesToMapN(input_pCtx input_nLabel input_B
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `Bytes` | `UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `Bytes` | `UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBOREncode_AddBytesToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , UsefulBufC Bytes )
@@ -6043,7 +6273,7 @@ document\binary\qcbor\QCBOREncode_AddBytesToMapSZ(input_pCtx input_szLabel input
 
 Источник: [qcbor_encode.h:885](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L885)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddBytesToMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L885)
 
 
 <a id="method-capi_e7c7fa8af9fc6ed3"></a>
@@ -6053,7 +6283,7 @@ document\binary\qcbor\QCBOREncode_AddBytesToMapSZ(input_pCtx input_szLabel input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
 | `nDate` | `int64_t` | — |
 
 ```c
@@ -6074,6 +6304,8 @@ document\binary\qcbor\QCBOREncode_AddDateEpoch(input_pCtx input_nDate)
 
 Источник: [qcbor_encode.h:2264](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2264) · [qcbor_encode.h:2266](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2266)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddDateEpoch](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2266)
+
 
 <a id="method-capi_16382eae73da181b"></a>
 ## `QCBOREncode_AddDateEpochToMap`
@@ -6082,8 +6314,8 @@ document\binary\qcbor\QCBOREncode_AddDateEpoch(input_pCtx input_nDate)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
 | `nDate` | `int64_t` | — |
 
 ```c
@@ -6104,6 +6336,8 @@ document\binary\qcbor\QCBOREncode_AddDateEpochToMap(input_pCtx input_szLabel inp
 
 Источник: [qcbor_encode.h:2268](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2268) · [qcbor_encode.h:2270](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2270)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddDateEpochToMap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2270)
+
 
 <a id="method-capi_035901e701535699"></a>
 ## `QCBOREncode_AddDateEpochToMapN`
@@ -6112,8 +6346,8 @@ document\binary\qcbor\QCBOREncode_AddDateEpochToMap(input_pCtx input_szLabel inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nLabel` | `int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
 | `nDate` | `int64_t` | — |
 
 ```c
@@ -6134,6 +6368,8 @@ document\binary\qcbor\QCBOREncode_AddDateEpochToMapN(input_pCtx input_nLabel inp
 
 Источник: [qcbor_encode.h:2272](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2272) · [qcbor_encode.h:2274](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2274)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddDateEpochToMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2274)
+
 
 <a id="method-capi_552b731ae8681f2c"></a>
 ## `QCBOREncode_AddDateString`
@@ -6142,8 +6378,8 @@ document\binary\qcbor\QCBOREncode_AddDateEpochToMapN(input_pCtx input_nLabel inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szDate` | `const_char_ptr` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szDate` | `const_char_ptr` | Текст даты и времени для строки даты CBOR. † |
 
 ```c
 static void QCBOREncode_AddDateString ( QCBOREncodeContext * pCtx , const char * szDate )
@@ -6163,6 +6399,8 @@ document\binary\qcbor\QCBOREncode_AddDateString(input_pCtx input_szDate)
 
 Источник: [qcbor_encode.h:2482](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2482) · [qcbor_encode.h:2484](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2484)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddDateString](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2484)
+
 
 <a id="method-capi_3fc331892ef1abe2"></a>
 ## `QCBOREncode_AddDateStringToMap`
@@ -6171,9 +6409,9 @@ document\binary\qcbor\QCBOREncode_AddDateString(input_pCtx input_szDate)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `szDate` | `const_char_ptr` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `szDate` | `const_char_ptr` | Текст даты и времени для строки даты CBOR. † |
 
 ```c
 static void QCBOREncode_AddDateStringToMap ( QCBOREncodeContext * pCtx , const char * szLabel , const char * szDate )
@@ -6193,6 +6431,8 @@ document\binary\qcbor\QCBOREncode_AddDateStringToMap(input_pCtx input_szLabel in
 
 Источник: [qcbor_encode.h:2486](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2486) · [qcbor_encode.h:2488](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2488)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddDateStringToMap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2488)
+
 
 <a id="method-capi_0344642129de2da8"></a>
 ## `QCBOREncode_AddDateStringToMapN`
@@ -6201,9 +6441,9 @@ document\binary\qcbor\QCBOREncode_AddDateStringToMap(input_pCtx input_szLabel in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `szDate` | `const_char_ptr` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `szDate` | `const_char_ptr` | Текст даты и времени для строки даты CBOR. † |
 
 ```c
 static void QCBOREncode_AddDateStringToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , const char * szDate )
@@ -6223,6 +6463,8 @@ document\binary\qcbor\QCBOREncode_AddDateStringToMapN(input_pCtx input_nLabel in
 
 Источник: [qcbor_encode.h:2492](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2492) · [qcbor_encode.h:2494](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2494)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddDateStringToMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2494)
+
 
 <a id="method-capi_de03b68b2e90f32d"></a>
 ## `QCBOREncode_AddDecimalFraction`
@@ -6231,9 +6473,9 @@ document\binary\qcbor\QCBOREncode_AddDateStringToMapN(input_pCtx input_nLabel in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nMantissa` | `int64_t` | — |
-| `nBase10Exponent` | `int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nMantissa` | `int64_t` | Мантисса десятичной дроби или числа big-float в CBOR. † |
+| `nBase10Exponent` | `int64_t` | Десятичный показатель степени дробного значения CBOR. † |
 
 ```c
 static void QCBOREncode_AddDecimalFraction ( QCBOREncodeContext * pCtx , int64_t nMantissa , int64_t nBase10Exponent )
@@ -6253,6 +6495,8 @@ document\binary\qcbor\QCBOREncode_AddDecimalFraction(input_pCtx input_nMantissa 
 
 Источник: [qcbor_encode.h:2323](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2323) · [qcbor_encode.h:2325](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2325)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddDecimalFraction](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2325)
+
 
 <a id="method-capi_67abd936248ab31a"></a>
 ## `QCBOREncode_AddDecimalFractionBigNum`
@@ -6261,10 +6505,10 @@ document\binary\qcbor\QCBOREncode_AddDecimalFraction(input_pCtx input_nMantissa 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `Mantissa` | `UsefulBufC` | — |
-| `bIsNegative` | `native_bool` | — |
-| `nBase10Exponent` | `int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `Mantissa` | `UsefulBufC` | Мантисса десятичной дроби или числа big-float в CBOR. † |
+| `bIsNegative` | `native_bool` | Знак кодируемого или декодируемого большого числового значения. † |
+| `nBase10Exponent` | `int64_t` | Десятичный показатель степени дробного значения CBOR. † |
 
 ```c
 static void QCBOREncode_AddDecimalFractionBigNum ( QCBOREncodeContext * pCtx , UsefulBufC Mantissa , bool bIsNegative , int64_t nBase10Exponent )
@@ -6284,6 +6528,8 @@ document\binary\qcbor\QCBOREncode_AddDecimalFractionBigNum(input_pCtx input_Mant
 
 Источник: [qcbor_encode.h:2343](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2343) · [qcbor_encode.h:2345](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2345)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddDecimalFractionBigNum](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2345)
+
 
 <a id="method-capi_3ce5209b9d31312a"></a>
 ## `QCBOREncode_AddDecimalFractionBigNumToMapN`
@@ -6292,11 +6538,11 @@ document\binary\qcbor\QCBOREncode_AddDecimalFractionBigNum(input_pCtx input_Mant
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `Mantissa` | `UsefulBufC` | — |
-| `bIsNegative` | `native_bool` | — |
-| `nBase10Exponent` | `int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `Mantissa` | `UsefulBufC` | Мантисса десятичной дроби или числа big-float в CBOR. † |
+| `bIsNegative` | `native_bool` | Знак кодируемого или декодируемого большого числового значения. † |
+| `nBase10Exponent` | `int64_t` | Десятичный показатель степени дробного значения CBOR. † |
 
 ```c
 static void QCBOREncode_AddDecimalFractionBigNumToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , UsefulBufC Mantissa , bool bIsNegative , int64_t nBase10Exponent )
@@ -6316,6 +6562,8 @@ document\binary\qcbor\QCBOREncode_AddDecimalFractionBigNumToMapN(input_pCtx inpu
 
 Источник: [qcbor_encode.h:2358](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2358) · [qcbor_encode.h:2360](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2360)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddDecimalFractionBigNumToMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2360)
+
 
 <a id="method-capi_44f8bfbd2287a318"></a>
 ## `QCBOREncode_AddDecimalFractionBigNumToMapSZ`
@@ -6324,11 +6572,11 @@ document\binary\qcbor\QCBOREncode_AddDecimalFractionBigNumToMapN(input_pCtx inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `Mantissa` | `UsefulBufC` | — |
-| `bIsNegative` | `native_bool` | — |
-| `nBase10Exponent` | `int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `Mantissa` | `UsefulBufC` | Мантисса десятичной дроби или числа big-float в CBOR. † |
+| `bIsNegative` | `native_bool` | Знак кодируемого или декодируемого большого числового значения. † |
+| `nBase10Exponent` | `int64_t` | Десятичный показатель степени дробного значения CBOR. † |
 
 ```c
 static void QCBOREncode_AddDecimalFractionBigNumToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , UsefulBufC Mantissa , bool bIsNegative , int64_t nBase10Exponent )
@@ -6348,6 +6596,8 @@ document\binary\qcbor\QCBOREncode_AddDecimalFractionBigNumToMapSZ(input_pCtx inp
 
 Источник: [qcbor_encode.h:2350](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2350) · [qcbor_encode.h:2352](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2352)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddDecimalFractionBigNumToMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2352)
+
 
 <a id="method-capi_7a7cb70cfd82e704"></a>
 ## `QCBOREncode_AddDecimalFractionToMap`
@@ -6356,10 +6606,10 @@ document\binary\qcbor\QCBOREncode_AddDecimalFractionBigNumToMapSZ(input_pCtx inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `nMantissa` | `int64_t` | — |
-| `nBase10Exponent` | `int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `nMantissa` | `int64_t` | Мантисса десятичной дроби или числа big-float в CBOR. † |
+| `nBase10Exponent` | `int64_t` | Десятичный показатель степени дробного значения CBOR. † |
 
 ```c
 static void QCBOREncode_AddDecimalFractionToMap ( QCBOREncodeContext * pCtx , const char * szLabel , int64_t nMantissa , int64_t nBase10Exponent )
@@ -6379,6 +6629,8 @@ document\binary\qcbor\QCBOREncode_AddDecimalFractionToMap(input_pCtx input_szLab
 
 Источник: [qcbor_encode.h:2329](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2329) · [qcbor_encode.h:2331](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2331)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddDecimalFractionToMap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2331)
+
 
 <a id="method-capi_b0ed83355d8a7fbf"></a>
 ## `QCBOREncode_AddDecimalFractionToMapN`
@@ -6387,10 +6639,10 @@ document\binary\qcbor\QCBOREncode_AddDecimalFractionToMap(input_pCtx input_szLab
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `nMantissa` | `int64_t` | — |
-| `nBase10Exponent` | `int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `nMantissa` | `int64_t` | Мантисса десятичной дроби или числа big-float в CBOR. † |
+| `nBase10Exponent` | `int64_t` | Десятичный показатель степени дробного значения CBOR. † |
 
 ```c
 static void QCBOREncode_AddDecimalFractionToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , int64_t nMantissa , int64_t nBase10Exponent )
@@ -6409,6 +6661,8 @@ document\binary\qcbor\QCBOREncode_AddDecimalFractionToMapN(input_pCtx input_nLab
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [qcbor_encode.h:2336](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2336) · [qcbor_encode.h:2338](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2338)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddDecimalFractionToMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2338)
 
 
 <a id="method-capi_22e9f0f1c56f8760"></a>
@@ -6439,6 +6693,8 @@ document\binary\qcbor\QCBOREncode_AddDouble(input_pCtx input_dNum)
 
 Источник: [qcbor_encode.h:630](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L630) · [qcbor_encode.h:667](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L667)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddDouble](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L667)
+
 
 <a id="method-capi_44f541a9cdb257ab"></a>
 ## `QCBOREncode_AddDoubleNoPreferred`
@@ -6468,6 +6724,8 @@ document\binary\qcbor\QCBOREncode_AddDoubleNoPreferred(input_pCtx input_dNum)
 
 Источник: [qcbor_encode.h:699](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L699) · [qcbor_encode.h:714](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L714)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddDoubleNoPreferred](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L714)
+
 
 <a id="method-capi_a50fb9c72b6b14b7"></a>
 ## `QCBOREncode_AddDoubleNoPreferredToMap`
@@ -6476,8 +6734,8 @@ document\binary\qcbor\QCBOREncode_AddDoubleNoPreferred(input_pCtx input_dNum)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
 | `dNum` | `double` | — |
 
 ```c
@@ -6498,6 +6756,8 @@ document\binary\qcbor\QCBOREncode_AddDoubleNoPreferredToMap(input_pCtx input_szL
 
 Источник: [qcbor_encode.h:2255](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2255) · [qcbor_encode.h:2257](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2257)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddDoubleNoPreferredToMap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2257)
+
 
 <a id="method-capi_e7c6824ddc443109"></a>
 ## `QCBOREncode_AddDoubleNoPreferredToMapN`
@@ -6506,8 +6766,8 @@ document\binary\qcbor\QCBOREncode_AddDoubleNoPreferredToMap(input_pCtx input_szL
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nLabel` | `int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
 | `dNum` | `double` | — |
 
 ```c
@@ -6526,7 +6786,7 @@ document\binary\qcbor\QCBOREncode_AddDoubleNoPreferredToMapN(input_pCtx input_nL
 
 Источник: [qcbor_encode.h:720](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L720)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddDoubleNoPreferredToMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L720)
 
 
 <a id="method-capi_01747b87feefaf81"></a>
@@ -6536,8 +6796,8 @@ document\binary\qcbor\QCBOREncode_AddDoubleNoPreferredToMapN(input_pCtx input_nL
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
 | `dNum` | `double` | — |
 
 ```c
@@ -6556,7 +6816,7 @@ document\binary\qcbor\QCBOREncode_AddDoubleNoPreferredToMapSZ(input_pCtx input_s
 
 Источник: [qcbor_encode.h:717](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L717)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddDoubleNoPreferredToMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L717)
 
 
 <a id="method-capi_ad97eb14f1dd8dfc"></a>
@@ -6566,8 +6826,8 @@ document\binary\qcbor\QCBOREncode_AddDoubleNoPreferredToMapSZ(input_pCtx input_s
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
 | `dNum` | `double` | — |
 
 ```c
@@ -6588,6 +6848,8 @@ document\binary\qcbor\QCBOREncode_AddDoubleToMap(input_pCtx input_szLabel input_
 
 Источник: [qcbor_encode.h:2247](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2247) · [qcbor_encode.h:2249](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2249)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddDoubleToMap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2249)
+
 
 <a id="method-capi_df866b18f70bbfd8"></a>
 ## `QCBOREncode_AddDoubleToMapN`
@@ -6596,8 +6858,8 @@ document\binary\qcbor\QCBOREncode_AddDoubleToMap(input_pCtx input_szLabel input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nLabel` | `int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
 | `dNum` | `double` | — |
 
 ```c
@@ -6616,7 +6878,7 @@ document\binary\qcbor\QCBOREncode_AddDoubleToMapN(input_pCtx input_nLabel input_
 
 Источник: [qcbor_encode.h:673](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L673)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddDoubleToMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L673)
 
 
 <a id="method-capi_de62b74a3fea9251"></a>
@@ -6626,8 +6888,8 @@ document\binary\qcbor\QCBOREncode_AddDoubleToMapN(input_pCtx input_nLabel input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
 | `dNum` | `double` | — |
 
 ```c
@@ -6646,7 +6908,7 @@ document\binary\qcbor\QCBOREncode_AddDoubleToMapSZ(input_pCtx input_szLabel inpu
 
 Источник: [qcbor_encode.h:670](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L670)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddDoubleToMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L670)
 
 
 <a id="method-capi_975fb575b95f18af"></a>
@@ -6677,6 +6939,8 @@ document\binary\qcbor\QCBOREncode_AddEncoded(input_pCtx input_Encoded)
 
 Источник: [qcbor_encode.h:1948](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1948) · [qcbor_encode.h:1967](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1967)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddEncoded](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1967)
+
 
 <a id="method-capi_2a8f5b6a50d16cbb"></a>
 ## `QCBOREncode_AddEncodedToMap`
@@ -6685,9 +6949,9 @@ document\binary\qcbor\QCBOREncode_AddEncoded(input_pCtx input_Encoded)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `Encoded` | `UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `Encoded` | `UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBOREncode_AddEncodedToMap ( QCBOREncodeContext * pCtx , const char * szLabel , UsefulBufC Encoded )
@@ -6707,6 +6971,8 @@ document\binary\qcbor\QCBOREncode_AddEncodedToMap(input_pCtx input_szLabel input
 
 Источник: [qcbor_encode.h:2538](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2538) · [qcbor_encode.h:2540](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2540)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddEncodedToMap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2540)
+
 
 <a id="method-capi_90cfce567cc18a69"></a>
 ## `QCBOREncode_AddEncodedToMapN`
@@ -6715,9 +6981,9 @@ document\binary\qcbor\QCBOREncode_AddEncodedToMap(input_pCtx input_szLabel input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `Encoded` | `UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `Encoded` | `UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBOREncode_AddEncodedToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , UsefulBufC Encoded )
@@ -6735,7 +7001,7 @@ document\binary\qcbor\QCBOREncode_AddEncodedToMapN(input_pCtx input_nLabel input
 
 Источник: [qcbor_encode.h:1973](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1973)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddEncodedToMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1973)
 
 
 <a id="method-capi_164ad9d8effa5cb0"></a>
@@ -6745,9 +7011,9 @@ document\binary\qcbor\QCBOREncode_AddEncodedToMapN(input_pCtx input_nLabel input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `Encoded` | `UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `Encoded` | `UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBOREncode_AddEncodedToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , UsefulBufC Encoded )
@@ -6765,7 +7031,7 @@ document\binary\qcbor\QCBOREncode_AddEncodedToMapSZ(input_pCtx input_szLabel inp
 
 Источник: [qcbor_encode.h:1970](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1970)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddEncodedToMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1970)
 
 
 <a id="method-capi_599b14a0d22fed9c"></a>
@@ -6796,6 +7062,8 @@ document\binary\qcbor\QCBOREncode_AddFloat(input_pCtx input_fNum)
 
 Источник: [qcbor_encode.h:676](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L676) · [qcbor_encode.h:690](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L690)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddFloat](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L690)
+
 
 <a id="method-capi_f8379f8076741be0"></a>
 ## `QCBOREncode_AddFloatNoPreferred`
@@ -6825,6 +7093,8 @@ document\binary\qcbor\QCBOREncode_AddFloatNoPreferred(input_pCtx input_fNum)
 
 Источник: [qcbor_encode.h:723](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L723) · [qcbor_encode.h:738](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L738)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddFloatNoPreferred](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L738)
+
 
 <a id="method-capi_93aa7cc12143f2de"></a>
 ## `QCBOREncode_AddFloatNoPreferredToMap`
@@ -6833,8 +7103,8 @@ document\binary\qcbor\QCBOREncode_AddFloatNoPreferred(input_pCtx input_fNum)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
 | `fNum` | `float` | — |
 
 ```c
@@ -6855,6 +7125,8 @@ document\binary\qcbor\QCBOREncode_AddFloatNoPreferredToMap(input_pCtx input_szLa
 
 Источник: [qcbor_encode.h:2259](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2259) · [qcbor_encode.h:2261](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2261)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddFloatNoPreferredToMap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2261)
+
 
 <a id="method-capi_51e6c154aa3ab369"></a>
 ## `QCBOREncode_AddFloatNoPreferredToMapN`
@@ -6863,8 +7135,8 @@ document\binary\qcbor\QCBOREncode_AddFloatNoPreferredToMap(input_pCtx input_szLa
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nLabel` | `int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
 | `fNum` | `float` | — |
 
 ```c
@@ -6883,7 +7155,7 @@ document\binary\qcbor\QCBOREncode_AddFloatNoPreferredToMapN(input_pCtx input_nLa
 
 Источник: [qcbor_encode.h:744](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L744)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddFloatNoPreferredToMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L744)
 
 
 <a id="method-capi_a95d01768ccc2e78"></a>
@@ -6893,8 +7165,8 @@ document\binary\qcbor\QCBOREncode_AddFloatNoPreferredToMapN(input_pCtx input_nLa
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
 | `fNum` | `float` | — |
 
 ```c
@@ -6913,7 +7185,7 @@ document\binary\qcbor\QCBOREncode_AddFloatNoPreferredToMapSZ(input_pCtx input_sz
 
 Источник: [qcbor_encode.h:741](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L741)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddFloatNoPreferredToMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L741)
 
 
 <a id="method-capi_19607bfd5af0e6f4"></a>
@@ -6923,8 +7195,8 @@ document\binary\qcbor\QCBOREncode_AddFloatNoPreferredToMapSZ(input_pCtx input_sz
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
 | `fNum` | `float` | — |
 
 ```c
@@ -6945,6 +7217,8 @@ document\binary\qcbor\QCBOREncode_AddFloatToMap(input_pCtx input_szLabel input_f
 
 Источник: [qcbor_encode.h:2251](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2251) · [qcbor_encode.h:2253](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2253)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddFloatToMap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2253)
+
 
 <a id="method-capi_3502ecff52828ed9"></a>
 ## `QCBOREncode_AddFloatToMapN`
@@ -6953,8 +7227,8 @@ document\binary\qcbor\QCBOREncode_AddFloatToMap(input_pCtx input_szLabel input_f
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nLabel` | `int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
 | `dNum` | `float` | — |
 
 ```c
@@ -6973,7 +7247,7 @@ document\binary\qcbor\QCBOREncode_AddFloatToMapN(input_pCtx input_nLabel input_d
 
 Источник: [qcbor_encode.h:696](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L696)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddFloatToMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L696)
 
 
 <a id="method-capi_344730ac5fbda747"></a>
@@ -6983,8 +7257,8 @@ document\binary\qcbor\QCBOREncode_AddFloatToMapN(input_pCtx input_nLabel input_d
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
 | `fNum` | `float` | — |
 
 ```c
@@ -7003,7 +7277,7 @@ document\binary\qcbor\QCBOREncode_AddFloatToMapSZ(input_pCtx input_szLabel input
 
 Источник: [qcbor_encode.h:693](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L693)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddFloatToMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L693)
 
 
 <a id="method-capi_7d4a38de93f55aba"></a>
@@ -7034,6 +7308,8 @@ document\binary\qcbor\QCBOREncode_AddInt64(input_pCtx input_nNum)
 
 Источник: [qcbor_encode.h:489](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L489) · [qcbor_encode.h:530](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L530)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddInt64](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L530)
+
 
 <a id="method-capi_780cfb63070e7bf0"></a>
 ## `QCBOREncode_AddInt64ToMap`
@@ -7042,8 +7318,8 @@ document\binary\qcbor\QCBOREncode_AddInt64(input_pCtx input_nNum)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
 | `nNum` | `int64_t` | — |
 
 ```c
@@ -7064,6 +7340,8 @@ document\binary\qcbor\QCBOREncode_AddInt64ToMap(input_pCtx input_szLabel input_n
 
 Источник: [qcbor_encode.h:2230](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2230) · [qcbor_encode.h:2232](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2232)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddInt64ToMap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2232)
+
 
 <a id="method-capi_13ef46b2b70f4cf4"></a>
 ## `QCBOREncode_AddInt64ToMapN`
@@ -7072,8 +7350,8 @@ document\binary\qcbor\QCBOREncode_AddInt64ToMap(input_pCtx input_szLabel input_n
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nLabel` | `int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
 | `nNum` | `int64_t` | — |
 
 ```c
@@ -7092,7 +7370,7 @@ document\binary\qcbor\QCBOREncode_AddInt64ToMapN(input_pCtx input_nLabel input_n
 
 Источник: [qcbor_encode.h:536](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L536)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddInt64ToMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L536)
 
 
 <a id="method-capi_1557746cbd4a3ba4"></a>
@@ -7102,8 +7380,8 @@ document\binary\qcbor\QCBOREncode_AddInt64ToMapN(input_pCtx input_nLabel input_n
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
 | `nNum` | `int64_t` | — |
 
 ```c
@@ -7122,7 +7400,7 @@ document\binary\qcbor\QCBOREncode_AddInt64ToMapSZ(input_pCtx input_szLabel input
 
 Источник: [qcbor_encode.h:533](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L533)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddInt64ToMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L533)
 
 
 <a id="method-capi_2825120695121111"></a>
@@ -7132,8 +7410,8 @@ document\binary\qcbor\QCBOREncode_AddInt64ToMapSZ(input_pCtx input_szLabel input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `MIMEData` | `UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `MIMEData` | `UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBOREncode_AddMIMEData ( QCBOREncodeContext * pCtx , UsefulBufC MIMEData )
@@ -7153,6 +7431,8 @@ document\binary\qcbor\QCBOREncode_AddMIMEData(input_pCtx input_MIMEData)
 
 Источник: [qcbor_encode.h:2466](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2466) · [qcbor_encode.h:2468](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2468)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddMIMEData](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2468)
+
 
 <a id="method-capi_6f8cc28fcd3defb0"></a>
 ## `QCBOREncode_AddMIMEDataToMap`
@@ -7161,9 +7441,9 @@ document\binary\qcbor\QCBOREncode_AddMIMEData(input_pCtx input_MIMEData)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `MIMEData` | `UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `MIMEData` | `UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBOREncode_AddMIMEDataToMap ( QCBOREncodeContext * pCtx , const char * szLabel , UsefulBufC MIMEData )
@@ -7183,6 +7463,8 @@ document\binary\qcbor\QCBOREncode_AddMIMEDataToMap(input_pCtx input_szLabel inpu
 
 Источник: [qcbor_encode.h:2470](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2470) · [qcbor_encode.h:2472](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2472)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddMIMEDataToMap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2472)
+
 
 <a id="method-capi_fb5a5f99edd33a09"></a>
 ## `QCBOREncode_AddMIMEDataToMapN`
@@ -7191,9 +7473,9 @@ document\binary\qcbor\QCBOREncode_AddMIMEDataToMap(input_pCtx input_szLabel inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `MIMEData` | `UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `MIMEData` | `UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBOREncode_AddMIMEDataToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , UsefulBufC MIMEData )
@@ -7212,6 +7494,8 @@ document\binary\qcbor\QCBOREncode_AddMIMEDataToMapN(input_pCtx input_nLabel inpu
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [qcbor_encode.h:2476](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2476) · [qcbor_encode.h:2478](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2478)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddMIMEDataToMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2478)
 
 
 <a id="method-capi_50773885ba193c4d"></a>
@@ -7241,6 +7525,8 @@ document\binary\qcbor\QCBOREncode_AddNULL(input_pCtx)
 
 Источник: [qcbor_encode.h:1560](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1560) · [qcbor_encode.h:1573](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1573)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddNULL](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1573)
+
 
 <a id="method-capi_7b0023d2366f2dfa"></a>
 ## `QCBOREncode_AddNULLToMap`
@@ -7249,8 +7535,8 @@ document\binary\qcbor\QCBOREncode_AddNULL(input_pCtx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
 
 ```c
 static void QCBOREncode_AddNULLToMap ( QCBOREncodeContext * pCtx , const char * szLabel )
@@ -7270,6 +7556,8 @@ document\binary\qcbor\QCBOREncode_AddNULLToMap(input_pCtx input_szLabel)
 
 Источник: [qcbor_encode.h:2502](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2502) · [qcbor_encode.h:2504](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2504)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddNULLToMap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2504)
+
 
 <a id="method-capi_c981bce2b549e8e1"></a>
 ## `QCBOREncode_AddNULLToMapN`
@@ -7278,8 +7566,8 @@ document\binary\qcbor\QCBOREncode_AddNULLToMap(input_pCtx input_szLabel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nLabel` | `int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
 
 ```c
 static void QCBOREncode_AddNULLToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel )
@@ -7297,7 +7585,7 @@ document\binary\qcbor\QCBOREncode_AddNULLToMapN(input_pCtx input_nLabel)
 
 Источник: [qcbor_encode.h:1579](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1579)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddNULLToMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1579)
 
 
 <a id="method-capi_2899ce3d63222ee0"></a>
@@ -7307,8 +7595,8 @@ document\binary\qcbor\QCBOREncode_AddNULLToMapN(input_pCtx input_nLabel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
 
 ```c
 static void QCBOREncode_AddNULLToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel )
@@ -7326,7 +7614,7 @@ document\binary\qcbor\QCBOREncode_AddNULLToMapSZ(input_pCtx input_szLabel)
 
 Источник: [qcbor_encode.h:1576](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1576)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddNULLToMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1576)
 
 
 <a id="method-capi_3ae51b14838e83af"></a>
@@ -7336,8 +7624,8 @@ document\binary\qcbor\QCBOREncode_AddNULLToMapSZ(input_pCtx input_szLabel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `BigNumber` | `UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `BigNumber` | `UsefulBufC` | Байты абсолютного значения большого целого числа CBOR. † |
 
 ```c
 static void QCBOREncode_AddNegativeBignum ( QCBOREncodeContext * pCtx , UsefulBufC BigNumber )
@@ -7357,6 +7645,8 @@ document\binary\qcbor\QCBOREncode_AddNegativeBignum(input_pCtx input_BigNumber)
 
 Источник: [qcbor_encode.h:2308](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2308) · [qcbor_encode.h:2310](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2310)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddNegativeBignum](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2310)
+
 
 <a id="method-capi_4b2b1b01655d335a"></a>
 ## `QCBOREncode_AddNegativeBignumToMap`
@@ -7365,9 +7655,9 @@ document\binary\qcbor\QCBOREncode_AddNegativeBignum(input_pCtx input_BigNumber)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `BigNumber` | `UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `BigNumber` | `UsefulBufC` | Байты абсолютного значения большого целого числа CBOR. † |
 
 ```c
 static void QCBOREncode_AddNegativeBignumToMap ( QCBOREncodeContext * pCtx , const char * szLabel , UsefulBufC BigNumber )
@@ -7387,6 +7677,8 @@ document\binary\qcbor\QCBOREncode_AddNegativeBignumToMap(input_pCtx input_szLabe
 
 Источник: [qcbor_encode.h:2312](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2312) · [qcbor_encode.h:2314](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2314)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddNegativeBignumToMap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2314)
+
 
 <a id="method-capi_e11bb083eaaca0cf"></a>
 ## `QCBOREncode_AddNegativeBignumToMapN`
@@ -7395,9 +7687,9 @@ document\binary\qcbor\QCBOREncode_AddNegativeBignumToMap(input_pCtx input_szLabe
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `BigNumber` | `UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `BigNumber` | `UsefulBufC` | Байты абсолютного значения большого целого числа CBOR. † |
 
 ```c
 static void QCBOREncode_AddNegativeBignumToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , UsefulBufC BigNumber )
@@ -7417,6 +7709,8 @@ document\binary\qcbor\QCBOREncode_AddNegativeBignumToMapN(input_pCtx input_nLabe
 
 Источник: [qcbor_encode.h:2316](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2316) · [qcbor_encode.h:2318](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2318)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddNegativeBignumToMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2318)
+
 
 <a id="method-capi_e9d11a8d13690ba7"></a>
 ## `QCBOREncode_AddPositiveBignum`
@@ -7425,8 +7719,8 @@ document\binary\qcbor\QCBOREncode_AddNegativeBignumToMapN(input_pCtx input_nLabe
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `BigNumber` | `UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `BigNumber` | `UsefulBufC` | Байты абсолютного значения большого целого числа CBOR. † |
 
 ```c
 static void QCBOREncode_AddPositiveBignum ( QCBOREncodeContext * pCtx , UsefulBufC BigNumber )
@@ -7446,6 +7740,8 @@ document\binary\qcbor\QCBOREncode_AddPositiveBignum(input_pCtx input_BigNumber)
 
 Источник: [qcbor_encode.h:2292](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2292) · [qcbor_encode.h:2294](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2294)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddPositiveBignum](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2294)
+
 
 <a id="method-capi_56f5c3d79d6014ae"></a>
 ## `QCBOREncode_AddPositiveBignumToMap`
@@ -7454,9 +7750,9 @@ document\binary\qcbor\QCBOREncode_AddPositiveBignum(input_pCtx input_BigNumber)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `BigNumber` | `UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `BigNumber` | `UsefulBufC` | Байты абсолютного значения большого целого числа CBOR. † |
 
 ```c
 static void QCBOREncode_AddPositiveBignumToMap ( QCBOREncodeContext * pCtx , const char * szLabel , UsefulBufC BigNumber )
@@ -7476,6 +7772,8 @@ document\binary\qcbor\QCBOREncode_AddPositiveBignumToMap(input_pCtx input_szLabe
 
 Источник: [qcbor_encode.h:2296](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2296) · [qcbor_encode.h:2298](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2298)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddPositiveBignumToMap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2298)
+
 
 <a id="method-capi_ec2badffec5df847"></a>
 ## `QCBOREncode_AddPositiveBignumToMapN`
@@ -7484,9 +7782,9 @@ document\binary\qcbor\QCBOREncode_AddPositiveBignumToMap(input_pCtx input_szLabe
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `BigNumber` | `UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `BigNumber` | `UsefulBufC` | Байты абсолютного значения большого целого числа CBOR. † |
 
 ```c
 static void QCBOREncode_AddPositiveBignumToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , UsefulBufC BigNumber )
@@ -7506,6 +7804,8 @@ document\binary\qcbor\QCBOREncode_AddPositiveBignumToMapN(input_pCtx input_nLabe
 
 Источник: [qcbor_encode.h:2302](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2302) · [qcbor_encode.h:2304](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2304)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddPositiveBignumToMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2304)
+
 
 <a id="method-capi_2f82fea169b5d45a"></a>
 ## `QCBOREncode_AddRegex`
@@ -7514,8 +7814,8 @@ document\binary\qcbor\QCBOREncode_AddPositiveBignumToMapN(input_pCtx input_nLabe
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `Regex` | `UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `Regex` | `UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBOREncode_AddRegex ( QCBOREncodeContext * pCtx , UsefulBufC Regex )
@@ -7535,6 +7835,8 @@ document\binary\qcbor\QCBOREncode_AddRegex(input_pCtx input_Regex)
 
 Источник: [qcbor_encode.h:2450](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2450) · [qcbor_encode.h:2452](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2452)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddRegex](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2452)
+
 
 <a id="method-capi_327e3989f317dfc0"></a>
 ## `QCBOREncode_AddRegexToMap`
@@ -7543,9 +7845,9 @@ document\binary\qcbor\QCBOREncode_AddRegex(input_pCtx input_Regex)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `Regex` | `UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `Regex` | `UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBOREncode_AddRegexToMap ( QCBOREncodeContext * pCtx , const char * szLabel , UsefulBufC Regex )
@@ -7565,6 +7867,8 @@ document\binary\qcbor\QCBOREncode_AddRegexToMap(input_pCtx input_szLabel input_R
 
 Источник: [qcbor_encode.h:2454](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2454) · [qcbor_encode.h:2456](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2456)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddRegexToMap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2456)
+
 
 <a id="method-capi_a71ba1905f96956f"></a>
 ## `QCBOREncode_AddRegexToMapN`
@@ -7573,9 +7877,9 @@ document\binary\qcbor\QCBOREncode_AddRegexToMap(input_pCtx input_szLabel input_R
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `Regex` | `UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `Regex` | `UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBOREncode_AddRegexToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , UsefulBufC Regex )
@@ -7594,6 +7898,8 @@ document\binary\qcbor\QCBOREncode_AddRegexToMapN(input_pCtx input_nLabel input_R
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [qcbor_encode.h:2460](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2460) · [qcbor_encode.h:2462](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2462)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddRegexToMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2462)
 
 
 <a id="method-capi_ae049ff88c80597f"></a>
@@ -7624,6 +7930,8 @@ document\binary\qcbor\QCBOREncode_AddSZString(input_pCtx input_szString)
 
 Источник: [qcbor_encode.h:611](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L611) · [qcbor_encode.h:620](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L620)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddSZString](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L620)
+
 
 <a id="method-capi_054857e7d082c95e"></a>
 ## `QCBOREncode_AddSZStringToMap`
@@ -7632,8 +7940,8 @@ document\binary\qcbor\QCBOREncode_AddSZString(input_pCtx input_szString)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
 | `szString` | `const_char_ptr` | — |
 
 ```c
@@ -7654,6 +7962,8 @@ document\binary\qcbor\QCBOREncode_AddSZStringToMap(input_pCtx input_szLabel inpu
 
 Источник: [qcbor_encode.h:2242](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2242) · [qcbor_encode.h:2244](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2244)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddSZStringToMap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2244)
+
 
 <a id="method-capi_2e8210011507e0c3"></a>
 ## `QCBOREncode_AddSZStringToMapN`
@@ -7662,8 +7972,8 @@ document\binary\qcbor\QCBOREncode_AddSZStringToMap(input_pCtx input_szLabel inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nLabel` | `int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
 | `szString` | `const_char_ptr` | — |
 
 ```c
@@ -7682,7 +7992,7 @@ document\binary\qcbor\QCBOREncode_AddSZStringToMapN(input_pCtx input_nLabel inpu
 
 Источник: [qcbor_encode.h:626](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L626)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddSZStringToMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L626)
 
 
 <a id="method-capi_65fc61bb01abb08c"></a>
@@ -7692,8 +8002,8 @@ document\binary\qcbor\QCBOREncode_AddSZStringToMapN(input_pCtx input_nLabel inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
 | `szString` | `const_char_ptr` | — |
 
 ```c
@@ -7712,7 +8022,7 @@ document\binary\qcbor\QCBOREncode_AddSZStringToMapSZ(input_pCtx input_szLabel in
 
 Источник: [qcbor_encode.h:623](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L623)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddSZStringToMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L623)
 
 
 <a id="method-capi_11786bd6aa0f684a"></a>
@@ -7743,6 +8053,8 @@ document\binary\qcbor\QCBOREncode_AddSimple(input_pCtx input_uNum)
 
 Источник: [qcbor_encode.h:1606](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1606) · [qcbor_encode.h:1625](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1625)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddSimple](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1625)
+
 
 <a id="method-capi_32bcf6e5b214ea13"></a>
 ## `QCBOREncode_AddSimpleToMap`
@@ -7751,8 +8063,8 @@ document\binary\qcbor\QCBOREncode_AddSimple(input_pCtx input_uNum)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
 | `uSimple` | `const_uint8_t` | — |
 
 ```c
@@ -7773,6 +8085,8 @@ document\binary\qcbor\QCBOREncode_AddSimpleToMap(input_pCtx input_szLabel input_
 
 Источник: [qcbor_encode.h:2510](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2510) · [qcbor_encode.h:2512](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2512)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddSimpleToMap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2512)
+
 
 <a id="method-capi_bc99b056ae0b42f2"></a>
 ## `QCBOREncode_AddSimpleToMapN`
@@ -7781,8 +8095,8 @@ document\binary\qcbor\QCBOREncode_AddSimpleToMap(input_pCtx input_szLabel input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nLabel` | `const_int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nLabel` | `const_int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
 | `uSimple` | `const_uint8_t` | — |
 
 ```c
@@ -7801,7 +8115,7 @@ document\binary\qcbor\QCBOREncode_AddSimpleToMapN(input_pCtx input_nLabel input_
 
 Источник: [qcbor_encode.h:1633](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1633)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddSimpleToMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1633)
 
 
 <a id="method-capi_251619d97d4d44b1"></a>
@@ -7811,8 +8125,8 @@ document\binary\qcbor\QCBOREncode_AddSimpleToMapN(input_pCtx input_nLabel input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
 | `uSimple` | `const_uint8_t` | — |
 
 ```c
@@ -7831,7 +8145,7 @@ document\binary\qcbor\QCBOREncode_AddSimpleToMapSZ(input_pCtx input_szLabel inpu
 
 Источник: [qcbor_encode.h:1628](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1628)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddSimpleToMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1628)
 
 
 <a id="method-capi_9c53e670c0032226"></a>
@@ -7865,6 +8179,8 @@ document\binary\qcbor\QCBOREncode_AddTB64Text(input_pCtx input_uTagRequirement i
 
 Источник: [qcbor_encode.h:1313](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1313) · [qcbor_encode.h:1328](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1328)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddTB64Text](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1328)
+
 
 <a id="method-capi_12c5ac79b6ced970"></a>
 ## `QCBOREncode_AddTB64TextToMapN`
@@ -7873,10 +8189,10 @@ document\binary\qcbor\QCBOREncode_AddTB64Text(input_pCtx input_uTagRequirement i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `B64Text` | `UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `B64Text` | `UsefulBufC` | Текст Base64 в строке CBOR с семантическим тегом. † |
 
 ```c
 static void QCBOREncode_AddTB64TextToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , UsefulBufC B64Text )
@@ -7894,7 +8210,7 @@ document\binary\qcbor\QCBOREncode_AddTB64TextToMapN(input_pCtx input_nLabel inpu
 
 Источник: [qcbor_encode.h:1339](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1339)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddTB64TextToMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1339)
 
 
 <a id="method-capi_04a385c5d41c0474"></a>
@@ -7904,10 +8220,10 @@ document\binary\qcbor\QCBOREncode_AddTB64TextToMapN(input_pCtx input_nLabel inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `B64Text` | `UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `B64Text` | `UsefulBufC` | Текст Base64 в строке CBOR с семантическим тегом. † |
 
 ```c
 static void QCBOREncode_AddTB64TextToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , UsefulBufC B64Text )
@@ -7925,7 +8241,7 @@ document\binary\qcbor\QCBOREncode_AddTB64TextToMapSZ(input_pCtx input_szLabel in
 
 Источник: [qcbor_encode.h:1333](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1333)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddTB64TextToMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1333)
 
 
 <a id="method-capi_b4d69e1d64986e22"></a>
@@ -7960,6 +8276,8 @@ document\binary\qcbor\QCBOREncode_AddTB64URLText(input_pCtx input_uTagRequiremen
 
 Источник: [qcbor_encode.h:1345](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1345) · [qcbor_encode.h:1361](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1361)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddTB64URLText](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1361)
+
 
 <a id="method-capi_f688b0cdb69025f0"></a>
 ## `QCBOREncode_AddTB64URLTextToMapN`
@@ -7968,10 +8286,10 @@ document\binary\qcbor\QCBOREncode_AddTB64URLText(input_pCtx input_uTagRequiremen
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `B64Text` | `UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `B64Text` | `UsefulBufC` | Текст Base64 в строке CBOR с семантическим тегом. † |
 
 ```c
 static void QCBOREncode_AddTB64URLTextToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , UsefulBufC B64Text )
@@ -7989,7 +8307,7 @@ document\binary\qcbor\QCBOREncode_AddTB64URLTextToMapN(input_pCtx input_nLabel i
 
 Источник: [qcbor_encode.h:1372](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1372)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddTB64URLTextToMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1372)
 
 
 <a id="method-capi_4a268222c72eb58e"></a>
@@ -7999,10 +8317,10 @@ document\binary\qcbor\QCBOREncode_AddTB64URLTextToMapN(input_pCtx input_nLabel i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `B64Text` | `UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `B64Text` | `UsefulBufC` | Текст Base64 в строке CBOR с семантическим тегом. † |
 
 ```c
 static void QCBOREncode_AddTB64URLTextToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , UsefulBufC B64Text )
@@ -8020,7 +8338,7 @@ document\binary\qcbor\QCBOREncode_AddTB64URLTextToMapSZ(input_pCtx input_szLabel
 
 Источник: [qcbor_encode.h:1366](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1366)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddTB64URLTextToMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1366)
 
 
 <a id="method-capi_b7ba66835d6933f7"></a>
@@ -8063,6 +8381,8 @@ document\binary\qcbor\QCBOREncode_AddTBigFloat(input_pCtx input_uTagRequirement 
 
 Источник: [qcbor_encode.h:1171](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1171) · [qcbor_encode.h:1209](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1209)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddTBigFloat](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1209)
+
 
 <a id="method-capi_6ed93b9ce87ba9bb"></a>
 ## `QCBOREncode_AddTBigFloatBigNum`
@@ -8097,6 +8417,8 @@ document\binary\qcbor\QCBOREncode_AddTBigFloatBigNum(input_pCtx input_uTagRequir
 
 Источник: [qcbor_encode.h:1229](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1229) · [qcbor_encode.h:1251](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1251)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddTBigFloatBigNum](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1251)
+
 
 <a id="method-capi_9a72ba79a2b5f37e"></a>
 ## `QCBOREncode_AddTBigFloatBigNumToMapN`
@@ -8105,12 +8427,12 @@ document\binary\qcbor\QCBOREncode_AddTBigFloatBigNum(input_pCtx input_uTagRequir
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `Mantissa` | `UsefulBufC` | — |
-| `bIsNegative` | `native_bool` | — |
-| `nBase2Exponent` | `int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `Mantissa` | `UsefulBufC` | Мантисса десятичной дроби или числа big-float в CBOR. † |
+| `bIsNegative` | `native_bool` | Знак кодируемого или декодируемого большого числового значения. † |
+| `nBase2Exponent` | `int64_t` | Двоичный показатель степени значения big-float в CBOR. † |
 
 ```c
 static void QCBOREncode_AddTBigFloatBigNumToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , UsefulBufC Mantissa , bool bIsNegative , int64_t nBase2Exponent )
@@ -8128,7 +8450,7 @@ document\binary\qcbor\QCBOREncode_AddTBigFloatBigNumToMapN(input_pCtx input_nLab
 
 Источник: [qcbor_encode.h:1266](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1266)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddTBigFloatBigNumToMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1266)
 
 
 <a id="method-capi_eb006b3997d8ea59"></a>
@@ -8138,12 +8460,12 @@ document\binary\qcbor\QCBOREncode_AddTBigFloatBigNumToMapN(input_pCtx input_nLab
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `Mantissa` | `UsefulBufC` | — |
-| `bIsNegative` | `native_bool` | — |
-| `nBase2Exponent` | `int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `Mantissa` | `UsefulBufC` | Мантисса десятичной дроби или числа big-float в CBOR. † |
+| `bIsNegative` | `native_bool` | Знак кодируемого или декодируемого большого числового значения. † |
+| `nBase2Exponent` | `int64_t` | Двоичный показатель степени значения big-float в CBOR. † |
 
 ```c
 static void QCBOREncode_AddTBigFloatBigNumToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , UsefulBufC Mantissa , bool bIsNegative , int64_t nBase2Exponent )
@@ -8161,7 +8483,7 @@ document\binary\qcbor\QCBOREncode_AddTBigFloatBigNumToMapSZ(input_pCtx input_szL
 
 Источник: [qcbor_encode.h:1258](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1258)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddTBigFloatBigNumToMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1258)
 
 
 <a id="method-capi_5e8829f96465394a"></a>
@@ -8171,11 +8493,11 @@ document\binary\qcbor\QCBOREncode_AddTBigFloatBigNumToMapSZ(input_pCtx input_szL
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `nMantissa` | `int64_t` | — |
-| `nBase2Exponent` | `int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `nMantissa` | `int64_t` | Мантисса десятичной дроби или числа big-float в CBOR. † |
+| `nBase2Exponent` | `int64_t` | Двоичный показатель степени значения big-float в CBOR. † |
 
 ```c
 static void QCBOREncode_AddTBigFloatToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , int64_t nMantissa , int64_t nBase2Exponent )
@@ -8193,7 +8515,7 @@ document\binary\qcbor\QCBOREncode_AddTBigFloatToMapN(input_pCtx input_nLabel inp
 
 Источник: [qcbor_encode.h:1222](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1222)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddTBigFloatToMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1222)
 
 
 <a id="method-capi_631048c2ebae9c9b"></a>
@@ -8203,11 +8525,11 @@ document\binary\qcbor\QCBOREncode_AddTBigFloatToMapN(input_pCtx input_nLabel inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `nMantissa` | `int64_t` | — |
-| `nBase2Exponent` | `int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `nMantissa` | `int64_t` | Мантисса десятичной дроби или числа big-float в CBOR. † |
+| `nBase2Exponent` | `int64_t` | Двоичный показатель степени значения big-float в CBOR. † |
 
 ```c
 static void QCBOREncode_AddTBigFloatToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , int64_t nMantissa , int64_t nBase2Exponent )
@@ -8225,7 +8547,7 @@ document\binary\qcbor\QCBOREncode_AddTBigFloatToMapSZ(input_pCtx input_szLabel i
 
 Источник: [qcbor_encode.h:1215](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1215)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddTBigFloatToMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1215)
 
 
 <a id="method-capi_3553f495834444ec"></a>
@@ -8259,6 +8581,8 @@ document\binary\qcbor\QCBOREncode_AddTBinaryUUID(input_pCtx input_uTagRequiremen
 
 Источник: [qcbor_encode.h:954](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L954) · [qcbor_encode.h:970](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L970)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddTBinaryUUID](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L970)
+
 
 <a id="method-capi_aa0be28e832b35a3"></a>
 ## `QCBOREncode_AddTBinaryUUIDToMapN`
@@ -8267,10 +8591,10 @@ document\binary\qcbor\QCBOREncode_AddTBinaryUUID(input_pCtx input_uTagRequiremen
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `Bytes` | `UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `Bytes` | `UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBOREncode_AddTBinaryUUIDToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , UsefulBufC Bytes )
@@ -8288,7 +8612,7 @@ document\binary\qcbor\QCBOREncode_AddTBinaryUUIDToMapN(input_pCtx input_nLabel i
 
 Источник: [qcbor_encode.h:981](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L981)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddTBinaryUUIDToMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L981)
 
 
 <a id="method-capi_0fd299e8e665ce3e"></a>
@@ -8298,10 +8622,10 @@ document\binary\qcbor\QCBOREncode_AddTBinaryUUIDToMapN(input_pCtx input_nLabel i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `Bytes` | `UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `Bytes` | `UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBOREncode_AddTBinaryUUIDToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , UsefulBufC Bytes )
@@ -8319,7 +8643,7 @@ document\binary\qcbor\QCBOREncode_AddTBinaryUUIDToMapSZ(input_pCtx input_szLabel
 
 Источник: [qcbor_encode.h:975](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L975)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddTBinaryUUIDToMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L975)
 
 
 <a id="method-capi_65e617a5631f727e"></a>
@@ -8353,6 +8677,8 @@ document\binary\qcbor\QCBOREncode_AddTDateEpoch(input_pCtx input_uTagRequirement
 
 Источник: [qcbor_encode.h:775](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L775) · [qcbor_encode.h:810](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L810)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddTDateEpoch](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L810)
+
 
 <a id="method-capi_fc5cf2b1b9973869"></a>
 ## `QCBOREncode_AddTDateEpochToMapN`
@@ -8361,9 +8687,9 @@ document\binary\qcbor\QCBOREncode_AddTDateEpoch(input_pCtx input_uTagRequirement
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `uTagRequirement` | `uint8_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
 | `nDate` | `int64_t` | — |
 
 ```c
@@ -8382,7 +8708,7 @@ document\binary\qcbor\QCBOREncode_AddTDateEpochToMapN(input_pCtx input_nLabel in
 
 Источник: [qcbor_encode.h:821](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L821)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddTDateEpochToMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L821)
 
 
 <a id="method-capi_8e2d4a933906cc86"></a>
@@ -8392,9 +8718,9 @@ document\binary\qcbor\QCBOREncode_AddTDateEpochToMapN(input_pCtx input_nLabel in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `uTagRequirement` | `uint8_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
 | `nDate` | `int64_t` | — |
 
 ```c
@@ -8413,7 +8739,7 @@ document\binary\qcbor\QCBOREncode_AddTDateEpochToMapSZ(input_pCtx input_szLabel 
 
 Источник: [qcbor_encode.h:815](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L815)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddTDateEpochToMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L815)
 
 
 <a id="method-capi_ee6cb086fff05157"></a>
@@ -8447,6 +8773,8 @@ document\binary\qcbor\QCBOREncode_AddTDateString(input_pCtx input_uTagRequiremen
 
 Источник: [qcbor_encode.h:1456](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1456) · [qcbor_encode.h:1480](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1480)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddTDateString](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1480)
+
 
 <a id="method-capi_53f42ccb6e963166"></a>
 ## `QCBOREncode_AddTDateStringToMapN`
@@ -8455,10 +8783,10 @@ document\binary\qcbor\QCBOREncode_AddTDateString(input_pCtx input_uTagRequiremen
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `szDate` | `const_char_ptr` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `szDate` | `const_char_ptr` | Текст даты и времени для строки даты CBOR. † |
 
 ```c
 static void QCBOREncode_AddTDateStringToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , const char * szDate )
@@ -8476,7 +8804,7 @@ document\binary\qcbor\QCBOREncode_AddTDateStringToMapN(input_pCtx input_nLabel i
 
 Источник: [qcbor_encode.h:1491](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1491)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddTDateStringToMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1491)
 
 
 <a id="method-capi_6f25c1a7900b4275"></a>
@@ -8486,10 +8814,10 @@ document\binary\qcbor\QCBOREncode_AddTDateStringToMapN(input_pCtx input_nLabel i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `szDate` | `const_char_ptr` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `szDate` | `const_char_ptr` | Текст даты и времени для строки даты CBOR. † |
 
 ```c
 static void QCBOREncode_AddTDateStringToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , const char * szDate )
@@ -8507,7 +8835,7 @@ document\binary\qcbor\QCBOREncode_AddTDateStringToMapSZ(input_pCtx input_szLabel
 
 Источник: [qcbor_encode.h:1485](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1485)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddTDateStringToMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1485)
 
 
 <a id="method-capi_ebd59f7fcb0761ea"></a>
@@ -8541,6 +8869,8 @@ document\binary\qcbor\QCBOREncode_AddTDaysEpoch(input_pCtx input_uTagRequirement
 
 Источник: [qcbor_encode.h:830](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L830) · [qcbor_encode.h:849](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L849)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddTDaysEpoch](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L849)
+
 
 <a id="method-capi_ba5fa92b55736a95"></a>
 ## `QCBOREncode_AddTDaysEpochToMapN`
@@ -8549,9 +8879,9 @@ document\binary\qcbor\QCBOREncode_AddTDaysEpoch(input_pCtx input_uTagRequirement
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `uTagRequirement` | `uint8_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
 | `nDays` | `int64_t` | — |
 
 ```c
@@ -8570,7 +8900,7 @@ document\binary\qcbor\QCBOREncode_AddTDaysEpochToMapN(input_pCtx input_nLabel in
 
 Источник: [qcbor_encode.h:860](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L860)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddTDaysEpochToMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L860)
 
 
 <a id="method-capi_9e8a656d658d3f65"></a>
@@ -8580,9 +8910,9 @@ document\binary\qcbor\QCBOREncode_AddTDaysEpochToMapN(input_pCtx input_nLabel in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `uTagRequirement` | `uint8_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
 | `nDays` | `int64_t` | — |
 
 ```c
@@ -8601,7 +8931,7 @@ document\binary\qcbor\QCBOREncode_AddTDaysEpochToMapSZ(input_pCtx input_szLabel 
 
 Источник: [qcbor_encode.h:854](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L854)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddTDaysEpochToMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L854)
 
 
 <a id="method-capi_f0a3b53923ac2f85"></a>
@@ -8635,6 +8965,8 @@ document\binary\qcbor\QCBOREncode_AddTDaysString(input_pCtx input_uTagRequiremen
 
 Источник: [qcbor_encode.h:1497](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1497) · [qcbor_encode.h:1523](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1523)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddTDaysString](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1523)
+
 
 <a id="method-capi_2c5c1eb91c14e6ba"></a>
 ## `QCBOREncode_AddTDaysStringToMapN`
@@ -8643,10 +8975,10 @@ document\binary\qcbor\QCBOREncode_AddTDaysString(input_pCtx input_uTagRequiremen
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `szDate` | `const_char_ptr` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `szDate` | `const_char_ptr` | Текст даты и времени для строки даты CBOR. † |
 
 ```c
 static void QCBOREncode_AddTDaysStringToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , const char * szDate )
@@ -8664,7 +8996,7 @@ document\binary\qcbor\QCBOREncode_AddTDaysStringToMapN(input_pCtx input_nLabel i
 
 Источник: [qcbor_encode.h:1534](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1534)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddTDaysStringToMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1534)
 
 
 <a id="method-capi_0544e969399f74e6"></a>
@@ -8674,10 +9006,10 @@ document\binary\qcbor\QCBOREncode_AddTDaysStringToMapN(input_pCtx input_nLabel i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `szDate` | `const_char_ptr` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `szDate` | `const_char_ptr` | Текст даты и времени для строки даты CBOR. † |
 
 ```c
 static void QCBOREncode_AddTDaysStringToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , const char * szDate )
@@ -8695,7 +9027,7 @@ document\binary\qcbor\QCBOREncode_AddTDaysStringToMapSZ(input_pCtx input_szLabel
 
 Источник: [qcbor_encode.h:1528](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1528)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddTDaysStringToMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1528)
 
 
 <a id="method-capi_5541db1b82b5e91a"></a>
@@ -8740,6 +9072,8 @@ document\binary\qcbor\QCBOREncode_AddTDecimalFraction(input_pCtx input_uTagRequi
 
 Источник: [qcbor_encode.h:1067](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1067) · [qcbor_encode.h:1108](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1108)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddTDecimalFraction](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1108)
+
 
 <a id="method-capi_36cba87e48d12ce3"></a>
 ## `QCBOREncode_AddTDecimalFractionBigNum`
@@ -8774,6 +9108,8 @@ document\binary\qcbor\QCBOREncode_AddTDecimalFractionBigNum(input_pCtx input_uTa
 
 Источник: [qcbor_encode.h:1128](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1128) · [qcbor_encode.h:1149](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1149)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddTDecimalFractionBigNum](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1149)
+
 
 <a id="method-capi_0932281b956ed610"></a>
 ## `QCBOREncode_AddTDecimalFractionBigNumToMapN`
@@ -8782,12 +9118,12 @@ document\binary\qcbor\QCBOREncode_AddTDecimalFractionBigNum(input_pCtx input_uTa
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `Mantissa` | `UsefulBufC` | — |
-| `bIsNegative` | `native_bool` | — |
-| `nBase10Exponent` | `int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `Mantissa` | `UsefulBufC` | Мантисса десятичной дроби или числа big-float в CBOR. † |
+| `bIsNegative` | `native_bool` | Знак кодируемого или декодируемого большого числового значения. † |
+| `nBase10Exponent` | `int64_t` | Десятичный показатель степени дробного значения CBOR. † |
 
 ```c
 static void QCBOREncode_AddTDecimalFractionBigNumToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , UsefulBufC Mantissa , bool bIsNegative , int64_t nBase10Exponent )
@@ -8805,7 +9141,7 @@ document\binary\qcbor\QCBOREncode_AddTDecimalFractionBigNumToMapN(input_pCtx inp
 
 Источник: [qcbor_encode.h:1164](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1164)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddTDecimalFractionBigNumToMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1164)
 
 
 <a id="method-capi_d48f6656486f4ed6"></a>
@@ -8815,12 +9151,12 @@ document\binary\qcbor\QCBOREncode_AddTDecimalFractionBigNumToMapN(input_pCtx inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `Mantissa` | `UsefulBufC` | — |
-| `bIsNegative` | `native_bool` | — |
-| `nBase10Exponent` | `int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `Mantissa` | `UsefulBufC` | Мантисса десятичной дроби или числа big-float в CBOR. † |
+| `bIsNegative` | `native_bool` | Знак кодируемого или декодируемого большого числового значения. † |
+| `nBase10Exponent` | `int64_t` | Десятичный показатель степени дробного значения CBOR. † |
 
 ```c
 static void QCBOREncode_AddTDecimalFractionBigNumToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , UsefulBufC Mantissa , bool bIsNegative , int64_t nBase10Exponent )
@@ -8838,7 +9174,7 @@ document\binary\qcbor\QCBOREncode_AddTDecimalFractionBigNumToMapSZ(input_pCtx in
 
 Источник: [qcbor_encode.h:1156](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1156)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddTDecimalFractionBigNumToMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1156)
 
 
 <a id="method-capi_bd3164b3a6d4b966"></a>
@@ -8848,11 +9184,11 @@ document\binary\qcbor\QCBOREncode_AddTDecimalFractionBigNumToMapSZ(input_pCtx in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `nMantissa` | `int64_t` | — |
-| `nBase10Exponent` | `int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `nMantissa` | `int64_t` | Мантисса десятичной дроби или числа big-float в CBOR. † |
+| `nBase10Exponent` | `int64_t` | Десятичный показатель степени дробного значения CBOR. † |
 
 ```c
 static void QCBOREncode_AddTDecimalFractionToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , int64_t nMantissa , int64_t nBase10Exponent )
@@ -8870,7 +9206,7 @@ document\binary\qcbor\QCBOREncode_AddTDecimalFractionToMapN(input_pCtx input_nLa
 
 Источник: [qcbor_encode.h:1121](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1121)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddTDecimalFractionToMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1121)
 
 
 <a id="method-capi_00bb7e43f37c89d1"></a>
@@ -8880,11 +9216,11 @@ document\binary\qcbor\QCBOREncode_AddTDecimalFractionToMapN(input_pCtx input_nLa
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `nMantissa` | `int64_t` | — |
-| `nBase10Exponent` | `int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `nMantissa` | `int64_t` | Мантисса десятичной дроби или числа big-float в CBOR. † |
+| `nBase10Exponent` | `int64_t` | Десятичный показатель степени дробного значения CBOR. † |
 
 ```c
 static void QCBOREncode_AddTDecimalFractionToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , int64_t nMantissa , int64_t nBase10Exponent )
@@ -8902,7 +9238,7 @@ document\binary\qcbor\QCBOREncode_AddTDecimalFractionToMapSZ(input_pCtx input_sz
 
 Источник: [qcbor_encode.h:1114](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1114)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddTDecimalFractionToMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1114)
 
 
 <a id="method-capi_f776ee8e2d65153d"></a>
@@ -8943,6 +9279,8 @@ document\binary\qcbor\QCBOREncode_AddTMIMEData(input_pCtx input_uTagRequirement 
 
 Источник: [qcbor_encode.h:1410](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1410) · [qcbor_encode.h:1439](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1439)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddTMIMEData](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1439)
+
 
 <a id="method-capi_b9eb0d9d2734316d"></a>
 ## `QCBOREncode_AddTMIMEDataToMapN`
@@ -8951,10 +9289,10 @@ document\binary\qcbor\QCBOREncode_AddTMIMEData(input_pCtx input_uTagRequirement 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `MIMEData` | `UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `MIMEData` | `UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBOREncode_AddTMIMEDataToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , UsefulBufC MIMEData )
@@ -8972,7 +9310,7 @@ document\binary\qcbor\QCBOREncode_AddTMIMEDataToMapN(input_pCtx input_nLabel inp
 
 Источник: [qcbor_encode.h:1450](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1450)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddTMIMEDataToMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1450)
 
 
 <a id="method-capi_cc7195ca69a186e1"></a>
@@ -8982,10 +9320,10 @@ document\binary\qcbor\QCBOREncode_AddTMIMEDataToMapN(input_pCtx input_nLabel inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `MIMEData` | `UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `MIMEData` | `UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBOREncode_AddTMIMEDataToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , UsefulBufC MIMEData )
@@ -9003,7 +9341,7 @@ document\binary\qcbor\QCBOREncode_AddTMIMEDataToMapSZ(input_pCtx input_szLabel i
 
 Источник: [qcbor_encode.h:1444](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1444)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddTMIMEDataToMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1444)
 
 
 <a id="method-capi_469a5eb2fc0558ed"></a>
@@ -9044,6 +9382,8 @@ document\binary\qcbor\QCBOREncode_AddTNegativeBignum(input_pCtx input_uTagRequir
 
 Источник: [qcbor_encode.h:1026](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1026) · [qcbor_encode.h:1049](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1049)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddTNegativeBignum](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1049)
+
 
 <a id="method-capi_830f5bc244fe9a88"></a>
 ## `QCBOREncode_AddTNegativeBignumToMapN`
@@ -9052,10 +9392,10 @@ document\binary\qcbor\QCBOREncode_AddTNegativeBignum(input_pCtx input_uTagRequir
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `BigNumber` | `UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `BigNumber` | `UsefulBufC` | Байты абсолютного значения большого целого числа CBOR. † |
 
 ```c
 static void QCBOREncode_AddTNegativeBignumToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , UsefulBufC BigNumber )
@@ -9073,7 +9413,7 @@ document\binary\qcbor\QCBOREncode_AddTNegativeBignumToMapN(input_pCtx input_nLab
 
 Источник: [qcbor_encode.h:1060](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1060)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddTNegativeBignumToMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1060)
 
 
 <a id="method-capi_ea6b018e598b18a9"></a>
@@ -9083,10 +9423,10 @@ document\binary\qcbor\QCBOREncode_AddTNegativeBignumToMapN(input_pCtx input_nLab
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `BigNumber` | `UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `BigNumber` | `UsefulBufC` | Байты абсолютного значения большого целого числа CBOR. † |
 
 ```c
 static void QCBOREncode_AddTNegativeBignumToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , UsefulBufC BigNumber )
@@ -9104,7 +9444,7 @@ document\binary\qcbor\QCBOREncode_AddTNegativeBignumToMapSZ(input_pCtx input_szL
 
 Источник: [qcbor_encode.h:1054](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1054)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddTNegativeBignumToMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1054)
 
 
 <a id="method-capi_5c76516daae9f2c8"></a>
@@ -9144,6 +9484,8 @@ document\binary\qcbor\QCBOREncode_AddTPositiveBignum(input_pCtx input_uTagRequir
 
 Источник: [qcbor_encode.h:987](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L987) · [qcbor_encode.h:1009](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1009)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddTPositiveBignum](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1009)
+
 
 <a id="method-capi_9798afdfb6834e41"></a>
 ## `QCBOREncode_AddTPositiveBignumToMapN`
@@ -9152,10 +9494,10 @@ document\binary\qcbor\QCBOREncode_AddTPositiveBignum(input_pCtx input_uTagRequir
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `BigNumber` | `UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `BigNumber` | `UsefulBufC` | Байты абсолютного значения большого целого числа CBOR. † |
 
 ```c
 static void QCBOREncode_AddTPositiveBignumToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , UsefulBufC BigNumber )
@@ -9173,7 +9515,7 @@ document\binary\qcbor\QCBOREncode_AddTPositiveBignumToMapN(input_pCtx input_nLab
 
 Источник: [qcbor_encode.h:1020](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1020)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddTPositiveBignumToMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1020)
 
 
 <a id="method-capi_acf9068428c074a6"></a>
@@ -9183,10 +9525,10 @@ document\binary\qcbor\QCBOREncode_AddTPositiveBignumToMapN(input_pCtx input_nLab
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `BigNumber` | `UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `BigNumber` | `UsefulBufC` | Байты абсолютного значения большого целого числа CBOR. † |
 
 ```c
 static void QCBOREncode_AddTPositiveBignumToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , UsefulBufC BigNumber )
@@ -9204,7 +9546,7 @@ document\binary\qcbor\QCBOREncode_AddTPositiveBignumToMapSZ(input_pCtx input_szL
 
 Источник: [qcbor_encode.h:1014](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1014)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddTPositiveBignumToMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1014)
 
 
 <a id="method-capi_aaa8ed91f7428828"></a>
@@ -9238,6 +9580,8 @@ document\binary\qcbor\QCBOREncode_AddTRegex(input_pCtx input_uTagRequirement inp
 
 Источник: [qcbor_encode.h:1378](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1378) · [qcbor_encode.h:1393](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1393)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddTRegex](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1393)
+
 
 <a id="method-capi_61a5a3fc23665851"></a>
 ## `QCBOREncode_AddTRegexToMapN`
@@ -9246,10 +9590,10 @@ document\binary\qcbor\QCBOREncode_AddTRegex(input_pCtx input_uTagRequirement inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `Regex` | `UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `Regex` | `UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBOREncode_AddTRegexToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , UsefulBufC Regex )
@@ -9267,7 +9611,7 @@ document\binary\qcbor\QCBOREncode_AddTRegexToMapN(input_pCtx input_nLabel input_
 
 Источник: [qcbor_encode.h:1404](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1404)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddTRegexToMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1404)
 
 
 <a id="method-capi_5460369e61ce1a73"></a>
@@ -9277,10 +9621,10 @@ document\binary\qcbor\QCBOREncode_AddTRegexToMapN(input_pCtx input_nLabel input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `Regex` | `UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `Regex` | `UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBOREncode_AddTRegexToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , UsefulBufC Regex )
@@ -9298,7 +9642,7 @@ document\binary\qcbor\QCBOREncode_AddTRegexToMapSZ(input_pCtx input_szLabel inpu
 
 Источник: [qcbor_encode.h:1398](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1398)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddTRegexToMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1398)
 
 
 <a id="method-capi_cdd691ed25ea22df"></a>
@@ -9332,6 +9676,8 @@ document\binary\qcbor\QCBOREncode_AddTURI(input_pCtx input_uTagRequirement input
 
 Источник: [qcbor_encode.h:1276](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1276) · [qcbor_encode.h:1296](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1296)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddTURI](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1296)
+
 
 <a id="method-capi_cf888e74f3f54918"></a>
 ## `QCBOREncode_AddTURIToMapN`
@@ -9340,10 +9686,10 @@ document\binary\qcbor\QCBOREncode_AddTURI(input_pCtx input_uTagRequirement input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `URI` | `UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `URI` | `UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBOREncode_AddTURIToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , UsefulBufC URI )
@@ -9361,7 +9707,7 @@ document\binary\qcbor\QCBOREncode_AddTURIToMapN(input_pCtx input_nLabel input_uT
 
 Источник: [qcbor_encode.h:1307](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1307)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddTURIToMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1307)
 
 
 <a id="method-capi_d9d8366878588873"></a>
@@ -9371,10 +9717,10 @@ document\binary\qcbor\QCBOREncode_AddTURIToMapN(input_pCtx input_nLabel input_uT
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `uTagRequirement` | `uint8_t` | — |
-| `URI` | `UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `uTagRequirement` | `uint8_t` | Правило обязательности, допустимости или запрета семантического тега CBOR. † |
+| `URI` | `UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBOREncode_AddTURIToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , UsefulBufC URI )
@@ -9392,7 +9738,7 @@ document\binary\qcbor\QCBOREncode_AddTURIToMapSZ(input_pCtx input_szLabel input_
 
 Источник: [qcbor_encode.h:1301](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1301)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddTURIToMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1301)
 
 
 <a id="method-capi_9c30bd0346293e21"></a>
@@ -9423,6 +9769,8 @@ document\binary\qcbor\QCBOREncode_AddTag(input_pCtx input_uTag)
 
 Источник: [qcbor_encode.h:748](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L748) · [qcbor_encode.h:772](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L772)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddTag](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L772)
+
 
 <a id="method-capi_03cbea4c681446d9"></a>
 ## `QCBOREncode_AddText`
@@ -9452,6 +9800,8 @@ document\binary\qcbor\QCBOREncode_AddText(input_pCtx input_Text)
 
 Источник: [qcbor_encode.h:563](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L563) · [qcbor_encode.h:602](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L602)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddText](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L602)
+
 
 <a id="method-capi_c0e5a0811fc63ad3"></a>
 ## `QCBOREncode_AddTextToMap`
@@ -9460,9 +9810,9 @@ document\binary\qcbor\QCBOREncode_AddText(input_pCtx input_Text)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `Text` | `UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `Text` | `UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBOREncode_AddTextToMap ( QCBOREncodeContext * pCtx , const char * szLabel , UsefulBufC Text )
@@ -9482,6 +9832,8 @@ document\binary\qcbor\QCBOREncode_AddTextToMap(input_pCtx input_szLabel input_Te
 
 Источник: [qcbor_encode.h:2238](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2238) · [qcbor_encode.h:2240](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2240)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddTextToMap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2240)
+
 
 <a id="method-capi_e0d69865a7ced0e8"></a>
 ## `QCBOREncode_AddTextToMapN`
@@ -9490,9 +9842,9 @@ document\binary\qcbor\QCBOREncode_AddTextToMap(input_pCtx input_szLabel input_Te
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `Text` | `UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `Text` | `UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBOREncode_AddTextToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , UsefulBufC Text )
@@ -9510,7 +9862,7 @@ document\binary\qcbor\QCBOREncode_AddTextToMapN(input_pCtx input_nLabel input_Te
 
 Источник: [qcbor_encode.h:608](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L608)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddTextToMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L608)
 
 
 <a id="method-capi_4e8ea98c25ae7037"></a>
@@ -9520,9 +9872,9 @@ document\binary\qcbor\QCBOREncode_AddTextToMapN(input_pCtx input_nLabel input_Te
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `Text` | `UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `Text` | `UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBOREncode_AddTextToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , UsefulBufC Text )
@@ -9540,7 +9892,7 @@ document\binary\qcbor\QCBOREncode_AddTextToMapSZ(input_pCtx input_szLabel input_
 
 Источник: [qcbor_encode.h:605](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L605)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddTextToMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L605)
 
 
 <a id="method-capi_bfb5b767ddb4cd21"></a>
@@ -9575,6 +9927,8 @@ document\binary\qcbor\QCBOREncode_AddUInt64(input_pCtx input_uNum)
 
 Источник: [qcbor_encode.h:539](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L539) · [qcbor_encode.h:554](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L554)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddUInt64](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L554)
+
 
 <a id="method-capi_2a7477cfbf939be3"></a>
 ## `QCBOREncode_AddUInt64ToMap`
@@ -9583,8 +9937,8 @@ document\binary\qcbor\QCBOREncode_AddUInt64(input_pCtx input_uNum)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
 | `uNum` | `uint64_t` | — |
 
 ```c
@@ -9605,6 +9959,8 @@ document\binary\qcbor\QCBOREncode_AddUInt64ToMap(input_pCtx input_szLabel input_
 
 Источник: [qcbor_encode.h:2234](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2234) · [qcbor_encode.h:2236](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2236)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddUInt64ToMap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2236)
+
 
 <a id="method-capi_c53bdad16b9fc2a7"></a>
 ## `QCBOREncode_AddUInt64ToMapN`
@@ -9613,8 +9969,8 @@ document\binary\qcbor\QCBOREncode_AddUInt64ToMap(input_pCtx input_szLabel input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nLabel` | `int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
 | `uNum` | `uint64_t` | — |
 
 ```c
@@ -9633,7 +9989,7 @@ document\binary\qcbor\QCBOREncode_AddUInt64ToMapN(input_pCtx input_nLabel input_
 
 Источник: [qcbor_encode.h:560](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L560)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddUInt64ToMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L560)
 
 
 <a id="method-capi_b096d533959ae064"></a>
@@ -9643,8 +9999,8 @@ document\binary\qcbor\QCBOREncode_AddUInt64ToMapN(input_pCtx input_nLabel input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
 | `uNum` | `uint64_t` | — |
 
 ```c
@@ -9663,7 +10019,7 @@ document\binary\qcbor\QCBOREncode_AddUInt64ToMapSZ(input_pCtx input_szLabel inpu
 
 Источник: [qcbor_encode.h:557](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L557)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddUInt64ToMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L557)
 
 
 <a id="method-capi_6c9e7ce7c1aacb3c"></a>
@@ -9673,8 +10029,8 @@ document\binary\qcbor\QCBOREncode_AddUInt64ToMapSZ(input_pCtx input_szLabel inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `URI` | `UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `URI` | `UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBOREncode_AddURI ( QCBOREncodeContext * pCtx , UsefulBufC URI )
@@ -9694,6 +10050,8 @@ document\binary\qcbor\QCBOREncode_AddURI(input_pCtx input_URI)
 
 Источник: [qcbor_encode.h:2410](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2410) · [qcbor_encode.h:2412](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2412)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddURI](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2412)
+
 
 <a id="method-capi_12547a8e4ecf438f"></a>
 ## `QCBOREncode_AddURIToMap`
@@ -9702,9 +10060,9 @@ document\binary\qcbor\QCBOREncode_AddURI(input_pCtx input_URI)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `URI` | `UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `URI` | `UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBOREncode_AddURIToMap ( QCBOREncodeContext * pCtx , const char * szLabel , UsefulBufC URI )
@@ -9724,6 +10082,8 @@ document\binary\qcbor\QCBOREncode_AddURIToMap(input_pCtx input_szLabel input_URI
 
 Источник: [qcbor_encode.h:2414](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2414) · [qcbor_encode.h:2416](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2416)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddURIToMap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2416)
+
 
 <a id="method-capi_dd9b9a85a45f2216"></a>
 ## `QCBOREncode_AddURIToMapN`
@@ -9732,9 +10092,9 @@ document\binary\qcbor\QCBOREncode_AddURIToMap(input_pCtx input_szLabel input_URI
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `URI` | `UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `URI` | `UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBOREncode_AddURIToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , UsefulBufC URI )
@@ -9753,6 +10113,8 @@ document\binary\qcbor\QCBOREncode_AddURIToMapN(input_pCtx input_nLabel input_URI
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [qcbor_encode.h:2418](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2418) · [qcbor_encode.h:2420](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2420)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddURIToMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2420)
 
 
 <a id="method-capi_8cb5ac618d0d2da8"></a>
@@ -9782,6 +10144,8 @@ document\binary\qcbor\QCBOREncode_AddUndef(input_pCtx)
 
 Источник: [qcbor_encode.h:1582](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1582) · [qcbor_encode.h:1597](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1597)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddUndef](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1597)
+
 
 <a id="method-capi_85a1eb30673ab3bf"></a>
 ## `QCBOREncode_AddUndefToMap`
@@ -9790,8 +10154,8 @@ document\binary\qcbor\QCBOREncode_AddUndef(input_pCtx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
 
 ```c
 static void QCBOREncode_AddUndefToMap ( QCBOREncodeContext * pCtx , const char * szLabel )
@@ -9811,6 +10175,8 @@ document\binary\qcbor\QCBOREncode_AddUndefToMap(input_pCtx input_szLabel)
 
 Источник: [qcbor_encode.h:2506](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2506) · [qcbor_encode.h:2508](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2508)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddUndefToMap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2508)
+
 
 <a id="method-capi_ac918d3a4ad4e8a8"></a>
 ## `QCBOREncode_AddUndefToMapN`
@@ -9819,8 +10185,8 @@ document\binary\qcbor\QCBOREncode_AddUndefToMap(input_pCtx input_szLabel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nLabel` | `int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
 
 ```c
 static void QCBOREncode_AddUndefToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel )
@@ -9838,7 +10204,7 @@ document\binary\qcbor\QCBOREncode_AddUndefToMapN(input_pCtx input_nLabel)
 
 Источник: [qcbor_encode.h:1603](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1603)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddUndefToMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1603)
 
 
 <a id="method-capi_084b8200a1c96fcd"></a>
@@ -9848,8 +10214,8 @@ document\binary\qcbor\QCBOREncode_AddUndefToMapN(input_pCtx input_nLabel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
 
 ```c
 static void QCBOREncode_AddUndefToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel )
@@ -9867,7 +10233,7 @@ document\binary\qcbor\QCBOREncode_AddUndefToMapSZ(input_pCtx input_szLabel)
 
 Источник: [qcbor_encode.h:1600](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1600)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_AddUndefToMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1600)
 
 
 <a id="method-capi_7c62738cdbecb7e2"></a>
@@ -9897,6 +10263,8 @@ document\binary\qcbor\QCBOREncode_BstrWrap(input_pCtx)
 
 Источник: [qcbor_encode.h:1845](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1845) · [qcbor_encode.h:1877](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1877)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_BstrWrap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1877)
+
 
 <a id="method-capi_900b5474c33caa54"></a>
 ## `QCBOREncode_BstrWrapInMap`
@@ -9905,8 +10273,8 @@ document\binary\qcbor\QCBOREncode_BstrWrap(input_pCtx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
 
 ```c
 static void QCBOREncode_BstrWrapInMap ( QCBOREncodeContext * pCtx , const char * szLabel )
@@ -9926,6 +10294,8 @@ document\binary\qcbor\QCBOREncode_BstrWrapInMap(input_pCtx input_szLabel)
 
 Источник: [qcbor_encode.h:2534](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2534) · [qcbor_encode.h:2536](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2536)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_BstrWrapInMap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2536)
+
 
 <a id="method-capi_f4d41619faf0b2ed"></a>
 ## `QCBOREncode_BstrWrapInMapN`
@@ -9934,8 +10304,8 @@ document\binary\qcbor\QCBOREncode_BstrWrapInMap(input_pCtx input_szLabel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nLabel` | `int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
 
 ```c
 static void QCBOREncode_BstrWrapInMapN ( QCBOREncodeContext * pCtx , int64_t nLabel )
@@ -9953,7 +10323,7 @@ document\binary\qcbor\QCBOREncode_BstrWrapInMapN(input_pCtx input_nLabel)
 
 Источник: [qcbor_encode.h:1883](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1883)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_BstrWrapInMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1883)
 
 
 <a id="method-capi_256893b4f4da49a1"></a>
@@ -9963,8 +10333,8 @@ document\binary\qcbor\QCBOREncode_BstrWrapInMapN(input_pCtx input_nLabel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
 
 ```c
 static void QCBOREncode_BstrWrapInMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel )
@@ -9982,7 +10352,7 @@ document\binary\qcbor\QCBOREncode_BstrWrapInMapSZ(input_pCtx input_szLabel)
 
 Источник: [qcbor_encode.h:1880](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1880)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_BstrWrapInMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1880)
 
 
 <a id="method-capi_1ac16fb0aea0aec7"></a>
@@ -10016,6 +10386,8 @@ document\binary\qcbor\QCBOREncode_CancelBstrWrap(input_pCtx)
 
 Источник: [qcbor_encode.c:963](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_encode.c#L963) · [qcbor_encode.h:1928](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1928) · [qcbor_encode.h:1945](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1945)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_CancelBstrWrap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1945)
+
 
 <a id="method-capi_d33c3a9638e20e49"></a>
 ## `QCBOREncode_CloseArray`
@@ -10048,6 +10420,8 @@ document\binary\qcbor\QCBOREncode_CloseArray(input_pCtx)
 
 Источник: [qcbor_encode.h:1681](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1681) · [qcbor_encode.h:1703](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1703)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_CloseArray](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1703)
+
 
 <a id="method-capi_7211e07611f448e8"></a>
 ## `QCBOREncode_CloseArrayIndefiniteLength`
@@ -10076,6 +10450,8 @@ document\binary\qcbor\QCBOREncode_CloseArrayIndefiniteLength(input_pCtx)
 
 Источник: [qcbor_encode.h:1795](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1795) · [qcbor_encode.h:1804](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1804)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_CloseArrayIndefiniteLength](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1804)
+
 
 <a id="method-capi_c615c401475ca0bd"></a>
 ## `QCBOREncode_CloseBstrWrap`
@@ -10084,8 +10460,8 @@ document\binary\qcbor\QCBOREncode_CloseArrayIndefiniteLength(input_pCtx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `pWrappedCBOR` | `@UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `pWrappedCBOR` | `@UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBOREncode_CloseBstrWrap ( QCBOREncodeContext * pCtx , UsefulBufC * pWrappedCBOR )
@@ -10103,7 +10479,7 @@ document\binary\qcbor\QCBOREncode_CloseBstrWrap(input_pCtx input_pWrappedCBOR)
 
 Источник: [qcbor_encode.h:1925](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1925)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_CloseBstrWrap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1925)
 
 
 <a id="method-capi_0ae4a9b3b9e4e298"></a>
@@ -10135,6 +10511,8 @@ document\binary\qcbor\QCBOREncode_CloseBstrWrap2(input_pCtx input_bIncludeCBORHe
 
 Источник: [qcbor_encode.h:1886](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1886) · [qcbor_encode.h:1922](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1922)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_CloseBstrWrap2](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1922)
+
 
 <a id="method-capi_260e624667ba42cc"></a>
 ## `QCBOREncode_CloseBytes`
@@ -10163,6 +10541,8 @@ document\binary\qcbor\QCBOREncode_CloseBytes(input_pCtx input_uAmount)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [qcbor_encode.h:936](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L936) · [qcbor_encode.h:951](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L951)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_CloseBytes](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L951)
 
 
 <a id="method-capi_87056016a159aa6f"></a>
@@ -10196,6 +10576,8 @@ document\binary\qcbor\QCBOREncode_CloseMap(input_pCtx)
 
 Источник: [qcbor_encode.h:1749](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1749) · [qcbor_encode.h:1770](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1770)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_CloseMap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1770)
+
 
 <a id="method-capi_f75c89fbe4b39e21"></a>
 ## `QCBOREncode_CloseMapIndefiniteLength`
@@ -10223,6 +10605,8 @@ document\binary\qcbor\QCBOREncode_CloseMapIndefiniteLength(input_pCtx)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [qcbor_encode.h:1831](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1831) · [qcbor_encode.h:1840](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1840)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_CloseMapIndefiniteLength](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1840)
 
 
 <a id="method-capi_ef6f1f9a89cb86b4"></a>
@@ -10269,6 +10653,8 @@ document\binary\qcbor\QCBOREncode_EncodeHead(input_Buffer input_uMajorType input
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [qcbor_encode.c:265](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_encode.c#L265) · [qcbor_encode.h:2178](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2178) · [qcbor_encode.h:2215](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2215)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_EncodeHead](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2215)
 
 
 <a id="method-capi_e6647c020fd84248"></a>
@@ -10339,6 +10725,8 @@ document\binary\qcbor\QCBOREncode_Finish(input_pCtx input_pEncodedCBOR)
 
 Источник: [qcbor_encode.c:1056](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_encode.c#L1056) · [qcbor_encode.h:1976](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1976) · [qcbor_encode.h:2047](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2047)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_Finish](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2047)
+
 
 <a id="method-capi_a540d99b5d4e2cfc"></a>
 ## `QCBOREncode_FinishGetSize`
@@ -10374,6 +10762,8 @@ document\binary\qcbor\QCBOREncode_FinishGetSize(input_pCtx input_uEncodedLen)
 
 Источник: [qcbor_encode.c:1080](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_encode.c#L1080) · [qcbor_encode.h:2050](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2050) · [qcbor_encode.h:2063](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2063)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_FinishGetSize](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2063)
+
 
 <a id="method-capi_70693b5c57065d9c"></a>
 ## `QCBOREncode_GetErrorState`
@@ -10405,6 +10795,8 @@ document\binary\qcbor\QCBOREncode_GetErrorState(input_pCtx)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [qcbor_encode.h:2095](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2095) · [qcbor_encode.h:2109](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2109)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_GetErrorState](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2109)
 
 
 <a id="method-capi_408f897c03725f99"></a>
@@ -10441,6 +10833,8 @@ document\binary\qcbor\QCBOREncode_Init(input_pCtx input_Storage)
 
 Источник: [qcbor_encode.c:253](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_encode.c#L253) · [qcbor_encode.h:430](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L430) · [qcbor_encode.h:486](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L486)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_Init](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L486)
+
 
 <a id="method-capi_c6a797e5dae0ace3"></a>
 ## `QCBOREncode_IsBufferNULL`
@@ -10472,6 +10866,8 @@ document\binary\qcbor\QCBOREncode_IsBufferNULL(input_pCtx)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [qcbor_encode.h:2066](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2066) · [qcbor_encode.h:2077](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2077)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_IsBufferNULL](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2077)
 
 
 <a id="method-capi_b0e45de2f7f5a22f"></a>
@@ -10512,6 +10908,8 @@ document\binary\qcbor\QCBOREncode_OpenArray(input_pCtx)
 
 Источник: [qcbor_encode.h:1638](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1638) · [qcbor_encode.h:1672](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1672)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_OpenArray](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1672)
+
 
 <a id="method-capi_2e086e284890ef6d"></a>
 ## `QCBOREncode_OpenArrayInMap`
@@ -10520,8 +10918,8 @@ document\binary\qcbor\QCBOREncode_OpenArray(input_pCtx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
 
 ```c
 static void QCBOREncode_OpenArrayInMap ( QCBOREncodeContext * pCtx , const char * szLabel )
@@ -10541,6 +10939,8 @@ document\binary\qcbor\QCBOREncode_OpenArrayInMap(input_pCtx input_szLabel)
 
 Источник: [qcbor_encode.h:2516](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2516) · [qcbor_encode.h:2518](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2518)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_OpenArrayInMap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2518)
+
 
 <a id="method-capi_23e24a24707fa930"></a>
 ## `QCBOREncode_OpenArrayInMapN`
@@ -10549,8 +10949,8 @@ document\binary\qcbor\QCBOREncode_OpenArrayInMap(input_pCtx input_szLabel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nLabel` | `int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
 
 ```c
 static void QCBOREncode_OpenArrayInMapN ( QCBOREncodeContext * pCtx , int64_t nLabel )
@@ -10568,7 +10968,7 @@ document\binary\qcbor\QCBOREncode_OpenArrayInMapN(input_pCtx input_nLabel)
 
 Источник: [qcbor_encode.h:1678](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1678)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_OpenArrayInMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1678)
 
 
 <a id="method-capi_228fb5fe1e89db6e"></a>
@@ -10578,8 +10978,8 @@ document\binary\qcbor\QCBOREncode_OpenArrayInMapN(input_pCtx input_nLabel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
 
 ```c
 static void QCBOREncode_OpenArrayInMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel )
@@ -10597,7 +10997,7 @@ document\binary\qcbor\QCBOREncode_OpenArrayInMapSZ(input_pCtx input_szLabel)
 
 Источник: [qcbor_encode.h:1675](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1675)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_OpenArrayInMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1675)
 
 
 <a id="method-capi_0c95333196e102bb"></a>
@@ -10627,6 +11027,8 @@ document\binary\qcbor\QCBOREncode_OpenArrayIndefiniteLength(input_pCtx)
 
 Источник: [qcbor_encode.h:1773](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1773) · [qcbor_encode.h:1784](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1784)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_OpenArrayIndefiniteLength](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1784)
+
 
 <a id="method-capi_15d20460473dbe26"></a>
 ## `QCBOREncode_OpenArrayIndefiniteLengthInMap`
@@ -10635,8 +11037,8 @@ document\binary\qcbor\QCBOREncode_OpenArrayIndefiniteLength(input_pCtx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
 
 ```c
 static void QCBOREncode_OpenArrayIndefiniteLengthInMap ( QCBOREncodeContext * pCtx , const char * szLabel )
@@ -10656,6 +11058,8 @@ document\binary\qcbor\QCBOREncode_OpenArrayIndefiniteLengthInMap(input_pCtx inpu
 
 Источник: [qcbor_encode.h:2524](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2524) · [qcbor_encode.h:2526](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2526)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_OpenArrayIndefiniteLengthInMap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2526)
+
 
 <a id="method-capi_608b0c7f1bef3437"></a>
 ## `QCBOREncode_OpenArrayIndefiniteLengthInMapN`
@@ -10664,8 +11068,8 @@ document\binary\qcbor\QCBOREncode_OpenArrayIndefiniteLengthInMap(input_pCtx inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nLabel` | `int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
 
 ```c
 static void QCBOREncode_OpenArrayIndefiniteLengthInMapN ( QCBOREncodeContext * pCtx , int64_t nLabel )
@@ -10683,7 +11087,7 @@ document\binary\qcbor\QCBOREncode_OpenArrayIndefiniteLengthInMapN(input_pCtx inp
 
 Источник: [qcbor_encode.h:1791](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1791)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_OpenArrayIndefiniteLengthInMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1791)
 
 
 <a id="method-capi_1f07b21e5bb87a3a"></a>
@@ -10693,8 +11097,8 @@ document\binary\qcbor\QCBOREncode_OpenArrayIndefiniteLengthInMapN(input_pCtx inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
 
 ```c
 static void QCBOREncode_OpenArrayIndefiniteLengthInMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel )
@@ -10712,7 +11116,7 @@ document\binary\qcbor\QCBOREncode_OpenArrayIndefiniteLengthInMapSZ(input_pCtx in
 
 Источник: [qcbor_encode.h:1787](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1787)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_OpenArrayIndefiniteLengthInMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1787)
 
 
 <a id="method-capi_0b32c8334303ff3f"></a>
@@ -10745,6 +11149,8 @@ document\binary\qcbor\QCBOREncode_OpenBytes(input_pCtx input_pPlace)
 
 Источник: [qcbor_encode.c:994](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_encode.c#L994) · [qcbor_encode.h:891](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L891) · [qcbor_encode.h:923](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L923)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_OpenBytes](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L923)
+
 
 <a id="method-capi_d3d3fc87c4e65db8"></a>
 ## `QCBOREncode_OpenBytesInMapN`
@@ -10753,9 +11159,9 @@ document\binary\qcbor\QCBOREncode_OpenBytes(input_pCtx input_pPlace)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nLabel` | `int64_t` | — |
-| `pPlace` | `@UsefulBuf` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
+| `pPlace` | `@UsefulBuf` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBOREncode_OpenBytesInMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , UsefulBuf * pPlace )
@@ -10773,7 +11179,7 @@ document\binary\qcbor\QCBOREncode_OpenBytesInMapN(input_pCtx input_nLabel input_
 
 Источник: [qcbor_encode.h:931](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L931)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_OpenBytesInMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L931)
 
 
 <a id="method-capi_8a360af2297c9be3"></a>
@@ -10783,9 +11189,9 @@ document\binary\qcbor\QCBOREncode_OpenBytesInMapN(input_pCtx input_nLabel input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
-| `pPlace` | `@UsefulBuf` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
+| `pPlace` | `@UsefulBuf` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 static void QCBOREncode_OpenBytesInMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , UsefulBuf * pPlace )
@@ -10803,7 +11209,7 @@ document\binary\qcbor\QCBOREncode_OpenBytesInMapSZ(input_pCtx input_szLabel inpu
 
 Источник: [qcbor_encode.h:926](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L926)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_OpenBytesInMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L926)
 
 
 <a id="method-capi_51161fbcc30cd078"></a>
@@ -10842,6 +11248,8 @@ document\binary\qcbor\QCBOREncode_OpenMap(input_pCtx)
 
 Источник: [qcbor_encode.h:1708](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1708) · [qcbor_encode.h:1740](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1740)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_OpenMap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1740)
+
 
 <a id="method-capi_869021cfab6248c7"></a>
 ## `QCBOREncode_OpenMapInMap`
@@ -10850,8 +11258,8 @@ document\binary\qcbor\QCBOREncode_OpenMap(input_pCtx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
 
 ```c
 static void QCBOREncode_OpenMapInMap ( QCBOREncodeContext * pCtx , const char * szLabel )
@@ -10871,6 +11279,8 @@ document\binary\qcbor\QCBOREncode_OpenMapInMap(input_pCtx input_szLabel)
 
 Источник: [qcbor_encode.h:2520](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2520) · [qcbor_encode.h:2522](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2522)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_OpenMapInMap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2522)
+
 
 <a id="method-capi_57fefece97acf1b9"></a>
 ## `QCBOREncode_OpenMapInMapN`
@@ -10879,8 +11289,8 @@ document\binary\qcbor\QCBOREncode_OpenMapInMap(input_pCtx input_szLabel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nLabel` | `int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
 
 ```c
 static void QCBOREncode_OpenMapInMapN ( QCBOREncodeContext * pCtx , int64_t nLabel )
@@ -10898,7 +11308,7 @@ document\binary\qcbor\QCBOREncode_OpenMapInMapN(input_pCtx input_nLabel)
 
 Источник: [qcbor_encode.h:1746](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1746)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_OpenMapInMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1746)
 
 
 <a id="method-capi_fca7b389d6e51444"></a>
@@ -10908,8 +11318,8 @@ document\binary\qcbor\QCBOREncode_OpenMapInMapN(input_pCtx input_nLabel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
 
 ```c
 static void QCBOREncode_OpenMapInMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel )
@@ -10927,7 +11337,7 @@ document\binary\qcbor\QCBOREncode_OpenMapInMapSZ(input_pCtx input_szLabel)
 
 Источник: [qcbor_encode.h:1743](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1743)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_OpenMapInMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1743)
 
 
 <a id="method-capi_f5c16c4e87434922"></a>
@@ -10957,6 +11367,8 @@ document\binary\qcbor\QCBOREncode_OpenMapIndefiniteLength(input_pCtx)
 
 Источник: [qcbor_encode.h:1807](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1807) · [qcbor_encode.h:1818](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1818)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_OpenMapIndefiniteLength](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1818)
+
 
 <a id="method-capi_85f142e38ab6e7cc"></a>
 ## `QCBOREncode_OpenMapIndefiniteLengthInMap`
@@ -10965,8 +11377,8 @@ document\binary\qcbor\QCBOREncode_OpenMapIndefiniteLength(input_pCtx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
 
 ```c
 static void QCBOREncode_OpenMapIndefiniteLengthInMap ( QCBOREncodeContext * pCtx , const char * szLabel )
@@ -10986,6 +11398,8 @@ document\binary\qcbor\QCBOREncode_OpenMapIndefiniteLengthInMap(input_pCtx input_
 
 Источник: [qcbor_encode.h:2529](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2529) · [qcbor_encode.h:2531](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2531)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_OpenMapIndefiniteLengthInMap](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2531)
+
 
 <a id="method-capi_6e90be68541a1f51"></a>
 ## `QCBOREncode_OpenMapIndefiniteLengthInMapN`
@@ -10994,8 +11408,8 @@ document\binary\qcbor\QCBOREncode_OpenMapIndefiniteLengthInMap(input_pCtx input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `nLabel` | `int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `nLabel` | `int64_t` | Целочисленная метка, выбирающая элемент отображения CBOR. † |
 
 ```c
 static void QCBOREncode_OpenMapIndefiniteLengthInMapN ( QCBOREncodeContext * pCtx , int64_t nLabel )
@@ -11013,7 +11427,7 @@ document\binary\qcbor\QCBOREncode_OpenMapIndefiniteLengthInMapN(input_pCtx input
 
 Источник: [qcbor_encode.h:1825](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1825)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_OpenMapIndefiniteLengthInMapN](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1825)
 
 
 <a id="method-capi_aaadf5865a951636"></a>
@@ -11023,8 +11437,8 @@ document\binary\qcbor\QCBOREncode_OpenMapIndefiniteLengthInMapN(input_pCtx input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
-| `szLabel` | `const_char_ptr` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
+| `szLabel` | `const_char_ptr` | Текстовая метка, выбирающая элемент отображения CBOR. † |
 
 ```c
 static void QCBOREncode_OpenMapIndefiniteLengthInMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel )
@@ -11042,7 +11456,7 @@ document\binary\qcbor\QCBOREncode_OpenMapIndefiniteLengthInMapSZ(input_pCtx inpu
 
 Источник: [qcbor_encode.h:1821](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1821)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_OpenMapIndefiniteLengthInMapSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1821)
 
 
 <a id="method-capi_af3d981c95ba879b"></a>
@@ -11052,9 +11466,9 @@ document\binary\qcbor\QCBOREncode_OpenMapIndefiniteLengthInMapSZ(input_pCtx inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
 | `uMajorType` | `uint8_t` | — |
-| `Bytes` | `UsefulBufC` | — |
+| `Bytes` | `UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 ```c
 void QCBOREncode_Private_AddBuffer ( QCBOREncodeContext * pCtx , uint8_t uMajorType , UsefulBufC Bytes )
@@ -11074,6 +11488,8 @@ document\binary\qcbor\QCBOREncode_Private_AddBuffer(input_pCtx input_uMajorType 
 
 Источник: [qcbor_encode.h:2562](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2562) · [qcbor_encode.h:2564](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2564)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_Private_AddBuffer](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2564)
+
 
 <a id="method-capi_c5414ce7ed5ad81c"></a>
 ## `QCBOREncode_Private_AddExpMantissa`
@@ -11082,11 +11498,11 @@ document\binary\qcbor\QCBOREncode_Private_AddBuffer(input_pCtx input_uMajorType 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
 | `uTag` | `uint64_t` | — |
-| `BigNumMantissa` | `UsefulBufC` | — |
+| `BigNumMantissa` | `UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 | `bBigNumIsNegative` | `native_bool` | — |
-| `nMantissa` | `int64_t` | — |
+| `nMantissa` | `int64_t` | Мантисса десятичной дроби или числа big-float в CBOR. † |
 | `nExponent` | `int64_t` | — |
 
 ```c
@@ -11106,6 +11522,8 @@ document\binary\qcbor\QCBOREncode_Private_AddExpMantissa(input_pCtx input_uTag i
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [qcbor_encode.h:2603](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2603) · [qcbor_encode.h:2605](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2605)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_Private_AddExpMantissa](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2605)
 
 
 <a id="method-capi_a8b3ab26eaa1c3a4"></a>
@@ -11138,6 +11556,8 @@ document\binary\qcbor\QCBOREncode_Private_AddPreferredDouble(input_pMe input_dNu
 
 Источник: [qcbor_encode.c:643](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_encode.c#L643) · [qcbor_encode.h:2569](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2569) · [qcbor_encode.h:2571](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2571)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_Private_AddPreferredDouble](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2571)
+
 
 <a id="method-capi_26edc01e051e9057"></a>
 ## `QCBOREncode_Private_AddPreferredFloat`
@@ -11169,6 +11589,8 @@ document\binary\qcbor\QCBOREncode_Private_AddPreferredFloat(input_pMe input_fNum
 
 Источник: [qcbor_encode.c:660](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_encode.c#L660) · [qcbor_encode.h:2574](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2574) · [qcbor_encode.h:2576](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2576)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_Private_AddPreferredFloat](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2576)
+
 
 <a id="method-capi_1f0027d9b27dfd0a"></a>
 ## `QCBOREncode_Private_AddType7`
@@ -11198,6 +11620,8 @@ document\binary\qcbor\QCBOREncode_Private_AddType7(input_pMe input_uMinLen input
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [qcbor_encode.h:2613](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2613) · [qcbor_encode.h:2629](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2629)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_Private_AddType7](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2629)
 
 
 <a id="method-capi_ba0daeeb620d8333"></a>
@@ -11232,6 +11656,8 @@ document\binary\qcbor\QCBOREncode_Private_AppendCBORHead(input_pMe input_uMajorT
 
 Источник: [qcbor_encode.c:535](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_encode.c#L535) · [qcbor_encode.h:2555](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2555) · [qcbor_encode.h:2556](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2556)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_Private_AppendCBORHead](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2556)
+
 
 <a id="method-capi_6f3c03d3c34312da"></a>
 ## `QCBOREncode_Private_CloseMapOrArray`
@@ -11240,7 +11666,7 @@ document\binary\qcbor\QCBOREncode_Private_AppendCBORHead(input_pMe input_uMajorT
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
 | `uMajorType` | `uint8_t` | — |
 
 ```c
@@ -11261,6 +11687,8 @@ document\binary\qcbor\QCBOREncode_Private_CloseMapOrArray(input_pCtx input_uMajo
 
 Источник: [qcbor_encode.h:2591](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2591) · [qcbor_encode.h:2593](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2593)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_Private_CloseMapOrArray](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2593)
+
 
 <a id="method-capi_406f978d99005a8f"></a>
 ## `QCBOREncode_Private_CloseMapOrArrayIndefiniteLength`
@@ -11269,7 +11697,7 @@ document\binary\qcbor\QCBOREncode_Private_CloseMapOrArray(input_pCtx input_uMajo
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
 | `uMajorType` | `uint8_t` | — |
 
 ```c
@@ -11290,6 +11718,8 @@ document\binary\qcbor\QCBOREncode_Private_CloseMapOrArrayIndefiniteLength(input_
 
 Источник: [qcbor_encode.h:2597](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2597) · [qcbor_encode.h:2599](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2599)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_Private_CloseMapOrArrayIndefiniteLength](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2599)
+
 
 <a id="method-capi_fd49c6f2eb2ab14c"></a>
 ## `QCBOREncode_Private_OpenMapOrArray`
@@ -11298,7 +11728,7 @@ document\binary\qcbor\QCBOREncode_Private_CloseMapOrArrayIndefiniteLength(input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
 | `uMajorType` | `uint8_t` | — |
 
 ```c
@@ -11319,6 +11749,8 @@ document\binary\qcbor\QCBOREncode_Private_OpenMapOrArray(input_pCtx input_uMajor
 
 Источник: [qcbor_encode.h:2579](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2579) · [qcbor_encode.h:2581](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2581)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_Private_OpenMapOrArray](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2581)
+
 
 <a id="method-capi_44627be16f57cc3d"></a>
 ## `QCBOREncode_Private_OpenMapOrArrayIndefiniteLength`
@@ -11327,7 +11759,7 @@ document\binary\qcbor\QCBOREncode_Private_OpenMapOrArray(input_pCtx input_uMajor
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@QCBOREncodeContext` | — |
+| `pCtx` | `@QCBOREncodeContext` | Контекст кодера CBOR, учитывающий выходные данные и вложенные контейнеры. † |
 | `uMajorType` | `uint8_t` | — |
 
 ```c
@@ -11347,6 +11779,8 @@ document\binary\qcbor\QCBOREncode_Private_OpenMapOrArrayIndefiniteLength(input_p
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [qcbor_encode.h:2585](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2585) · [qcbor_encode.h:2587](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2587)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_Private_OpenMapOrArrayIndefiniteLength](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2587)
 
 
 <a id="method-capi_0c14e08a600a8956"></a>
@@ -11379,6 +11813,8 @@ document\binary\qcbor\QCBOREncode_RetrieveOutputStorage(input_pCtx)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [qcbor_encode.h:2080](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2080) · [qcbor_encode.h:2092](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2092)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_RetrieveOutputStorage](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2092)
 
 
 <a id="method-capi_5b5ac1f25193aeb2"></a>
@@ -11424,6 +11860,8 @@ document\binary\qcbor\QCBOREncode_SubString(input_pCtx input_uStart)
 
 Источник: [qcbor_encode.c:1098](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_encode.c#L1098) · [qcbor_encode.h:2148](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2148) · [qcbor_encode.h:2175](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2175)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_SubString](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2175)
+
 
 <a id="method-capi_2df2ef5f2c86a43a"></a>
 ## `QCBOREncode_Tell`
@@ -11465,6 +11903,8 @@ document\binary\qcbor\QCBOREncode_Tell(input_pCtx)
 
 Источник: [qcbor_encode.h:2112](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2112) · [qcbor_encode.h:2145](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2145)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: QCBOREncode_Tell](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2145)
+
 
 <a id="method-capi_184149f1790c3fd9"></a>
 ## `QCBOR_Int64ToInt16`
@@ -11495,6 +11935,8 @@ document\binary\qcbor\QCBOR_Int64ToInt16(input_src input_dest)
 Источник: [qcbor_decode.h:1431](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1431)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor](https://github.com/laurencelundblade/QCBOR)
 
 
 <a id="method-capi_546e7d5689646c22"></a>
@@ -11541,6 +11983,8 @@ document\binary\qcbor\QCBOR_Int64ToInt32(input_src input_dest)
 
 Источник: [qcbor_decode.h:1376](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1376) · [qcbor_decode.h:1420](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1420)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor](https://github.com/laurencelundblade/QCBOR)
+
 
 <a id="method-capi_845ac6e0e0f25127"></a>
 ## `QCBOR_Int64ToInt8`
@@ -11571,6 +12015,8 @@ document\binary\qcbor\QCBOR_Int64ToInt8(input_src input_dest)
 Источник: [qcbor_decode.h:1442](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1442)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor](https://github.com/laurencelundblade/QCBOR)
 
 
 <a id="method-capi_234fe67188b9f63a"></a>
@@ -11603,6 +12049,8 @@ document\binary\qcbor\QCBOR_Int64ToUInt16(input_src input_dest)
 
 Источник: [qcbor_decode.h:1463](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1463) · [qcbor_decode.h:1470](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1470)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor](https://github.com/laurencelundblade/QCBOR)
+
 
 <a id="method-capi_52eb45f95e93d967"></a>
 ## `QCBOR_Int64ToUInt32`
@@ -11633,6 +12081,8 @@ document\binary\qcbor\QCBOR_Int64ToUInt32(input_src input_dest)
 Источник: [qcbor_decode.h:1453](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1453)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor](https://github.com/laurencelundblade/QCBOR)
 
 
 <a id="method-capi_ba828d1b854b3473"></a>
@@ -11665,6 +12115,8 @@ document\binary\qcbor\QCBOR_Int64ToUInt64(input_src input_dest)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor](https://github.com/laurencelundblade/QCBOR)
+
 
 <a id="method-capi_1fc93f5293e1d3a1"></a>
 ## `QCBOR_Int64ToUInt8`
@@ -11696,6 +12148,8 @@ document\binary\qcbor\QCBOR_Int64ToUInt8(input_src input_dest)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor](https://github.com/laurencelundblade/QCBOR)
+
 
 <a id="method-capi_dfdf32dc9e30824c"></a>
 ## `UsefulBufC_Unconst`
@@ -11704,7 +12158,7 @@ document\binary\qcbor\QCBOR_Int64ToUInt8(input_src input_dest)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `UBC` | `const_UsefulBufC` | — |
+| `UBC` | `const_UsefulBufC` | Представление буфера: адрес данных и их длина. † |
 
 **Тип результата LMX:** `UsefulBuf`.
 
@@ -11725,6 +12179,8 @@ document\binary\qcbor\UsefulBufC_Unconst(input_UBC)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [UsefulBuf.h:696](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L696) · [UsefulBuf.h:697](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L697)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulBufC_Unconst](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L697)
 
 
 <a id="method-capi_4b715c57f13a7bf5"></a>
@@ -11758,6 +12214,8 @@ document\binary\qcbor\UsefulBufUtil_CopyDoubleToUint64(input_d)
 
 Источник: [UsefulBuf.h:728](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L728) · [UsefulBuf.h:739](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L739)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulBufUtil_CopyDoubleToUint64](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L739)
+
 
 <a id="method-capi_e16f6e2fe5fb164a"></a>
 ## `UsefulBufUtil_CopyFloatToUint32`
@@ -11789,6 +12247,8 @@ document\binary\qcbor\UsefulBufUtil_CopyFloatToUint32(input_f)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [UsefulBuf.h:714](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L714) · [UsefulBuf.h:725](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L725)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulBufUtil_CopyFloatToUint32](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L725)
 
 
 <a id="method-capi_ea9a170f317f4156"></a>
@@ -11822,6 +12282,8 @@ document\binary\qcbor\UsefulBufUtil_CopyUint32ToFloat(input_u32)
 
 Источник: [UsefulBuf.h:742](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L742) · [UsefulBuf.h:753](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L753)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulBufUtil_CopyUint32ToFloat](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L753)
+
 
 <a id="method-capi_bd6d3460d6c03efb"></a>
 ## `UsefulBufUtil_CopyUint64ToDouble`
@@ -11853,6 +12315,8 @@ document\binary\qcbor\UsefulBufUtil_CopyUint64ToDouble(input_u64)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [UsefulBuf.h:756](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L756) · [UsefulBuf.h:767](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L767)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulBufUtil_CopyUint64ToDouble](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L767)
 
 
 <a id="method-capi_c2ae643063f79042"></a>
@@ -11895,6 +12359,8 @@ document\binary\qcbor\UsefulBuf_Compare(input_UB1 input_UB2)
 
 Источник: [UsefulBuf.c:92](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/UsefulBuf.c#L92) · [UsefulBuf.h:606](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L606) · [UsefulBuf.h:626](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L626)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulBuf_Compare](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L626)
+
 
 <a id="method-capi_9bccb28bb47a3268"></a>
 ## `UsefulBuf_Const`
@@ -11924,6 +12390,8 @@ document\binary\qcbor\UsefulBuf_Const(input_UB)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [UsefulBuf.h:405](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L405) · [UsefulBuf.h:412](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L412)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulBuf_Const](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L412)
 
 
 <a id="method-capi_c8e093749f219639"></a>
@@ -11961,6 +12429,8 @@ document\binary\qcbor\UsefulBuf_Copy(input_Dest input_Src)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [UsefulBuf.h:526](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L526) · [UsefulBuf.h:543](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L543)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulBuf_Copy](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L543)
 
 
 <a id="method-capi_3352a2a4d7e95321"></a>
@@ -12004,6 +12474,8 @@ document\binary\qcbor\UsefulBuf_CopyOffset(input_Dest input_uOffset input_Src)
 
 Источник: [UsefulBuf.c:73](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/UsefulBuf.c#L73) · [UsefulBuf.h:502](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L502) · [UsefulBuf.h:523](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L523)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulBuf_CopyOffset](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L523)
+
 
 <a id="method-capi_1f9d7b8469ffcbd8"></a>
 ## `UsefulBuf_CopyPtr`
@@ -12040,6 +12512,8 @@ document\binary\qcbor\UsefulBuf_CopyPtr(input_Dest input_ptr input_uLen)
 
 Источник: [UsefulBuf.h:558](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L558) · [UsefulBuf.h:574](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L574)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulBuf_CopyPtr](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L574)
+
 
 <a id="method-capi_23e430ef57d7f276"></a>
 ## `UsefulBuf_FindBytes`
@@ -12072,6 +12546,8 @@ document\binary\qcbor\UsefulBuf_FindBytes(input_BytesToSearch input_BytesToFind)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [UsefulBuf.c:134](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/UsefulBuf.c#L134) · [UsefulBuf.h:650](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L650) · [UsefulBuf.h:658](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L658)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulBuf_FindBytes](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L658)
 
 
 <a id="method-capi_b643648dbec04c9d"></a>
@@ -12107,6 +12583,8 @@ document\binary\qcbor\UsefulBuf_FromSZ(input_szString)
 
 Источник: [UsefulBuf.h:487](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L487) · [UsefulBuf.h:499](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L499)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulBuf_FromSZ](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L499)
+
 
 <a id="method-capi_92847b32252a79db"></a>
 ## `UsefulBuf_Head`
@@ -12137,6 +12615,8 @@ document\binary\qcbor\UsefulBuf_Head(input_UB input_uAmount)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [UsefulBuf.h:579](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L579) · [UsefulBuf.h:587](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L587)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulBuf_Head](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L587)
 
 
 <a id="method-capi_240580e68d9c26ab"></a>
@@ -12174,6 +12654,8 @@ document\binary\qcbor\UsefulBuf_IsEmpty(input_UB)
 
 Источник: [UsefulBuf.h:355](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L355) · [UsefulBuf.h:372](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L372)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulBuf_IsEmpty](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L372)
+
 
 <a id="method-capi_e14c215edcdfe043"></a>
 ## `UsefulBuf_IsEmptyC`
@@ -12203,6 +12685,8 @@ document\binary\qcbor\UsefulBuf_IsEmptyC(input_UB)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [UsefulBuf.h:375](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L375) · [UsefulBuf.h:382](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L382)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulBuf_IsEmptyC](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L382)
 
 
 <a id="method-capi_ff1bab28f9e7be11"></a>
@@ -12234,6 +12718,8 @@ document\binary\qcbor\UsefulBuf_IsNULL(input_UB)
 
 Источник: [UsefulBuf.h:335](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L335) · [UsefulBuf.h:342](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L342)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulBuf_IsNULL](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L342)
+
 
 <a id="method-capi_c1c0284a609bdf33"></a>
 ## `UsefulBuf_IsNULLC`
@@ -12263,6 +12749,8 @@ document\binary\qcbor\UsefulBuf_IsNULLC(input_UB)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [UsefulBuf.h:345](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L345) · [UsefulBuf.h:352](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L352)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulBuf_IsNULLC](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L352)
 
 
 <a id="method-capi_d8e717f5f0a78fda"></a>
@@ -12294,6 +12782,8 @@ document\binary\qcbor\UsefulBuf_IsNULLOrEmpty(input_UB)
 
 Источник: [UsefulBuf.h:385](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L385) · [UsefulBuf.h:392](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L392)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulBuf_IsNULLOrEmpty](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L392)
+
 
 <a id="method-capi_4958fcbcba68b184"></a>
 ## `UsefulBuf_IsNULLOrEmptyC`
@@ -12323,6 +12813,8 @@ document\binary\qcbor\UsefulBuf_IsNULLOrEmptyC(input_UB)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [UsefulBuf.h:395](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L395) · [UsefulBuf.h:402](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L402)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulBuf_IsNULLOrEmptyC](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L402)
 
 
 <a id="method-capi_740c9239e8013182"></a>
@@ -12365,6 +12857,8 @@ document\binary\qcbor\UsefulBuf_IsValue(input_UB input_uValue)
 
 Источник: [UsefulBuf.c:110](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/UsefulBuf.c#L110) · [UsefulBuf.h:629](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L629) · [UsefulBuf.h:647](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L647)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulBuf_IsValue](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L647)
+
 
 <a id="method-capi_76db48a509829d46"></a>
 ## `UsefulBuf_OffsetToPointer`
@@ -12395,6 +12889,8 @@ document\binary\qcbor\UsefulBuf_OffsetToPointer(input_UB input_uOffset)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [UsefulBuf.h:672](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L672) · [UsefulBuf.h:680](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L680)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulBuf_OffsetToPointer](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L680)
 
 
 <a id="method-capi_725fdb1a84fd8a09"></a>
@@ -12427,6 +12923,8 @@ document\binary\qcbor\UsefulBuf_PointerToOffset(input_UB input_p)
 
 Источник: [UsefulBuf.h:661](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L661) · [UsefulBuf.h:669](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L669)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulBuf_PointerToOffset](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L669)
+
 
 <a id="method-capi_4e760c14a9b7c179"></a>
 ## `UsefulBuf_Set`
@@ -12457,6 +12955,8 @@ document\binary\qcbor\UsefulBuf_Set(input_pDest input_value)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [UsefulBuf.h:546](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L546) · [UsefulBuf.h:555](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L555)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulBuf_Set](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L555)
 
 
 <a id="method-capi_bd2e1d39eaa3fdf9"></a>
@@ -12490,6 +12990,8 @@ document\binary\qcbor\UsefulBuf_Tail(input_UB input_uAmount)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [UsefulBuf.h:590](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L590) · [UsefulBuf.h:603](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L603)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulBuf_Tail](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L603)
 
 
 <a id="method-capi_69cbcf69bbae1829"></a>
@@ -12525,6 +13027,8 @@ document\binary\qcbor\UsefulBuf_Unconst(input_UBC)
 
 Источник: [UsefulBuf.h:415](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L415) · [UsefulBuf.h:432](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L432)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulBuf_Unconst](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L432)
+
 
 <a id="method-capi_8aa3c2ed845bd439"></a>
 ## `UsefulInputBuf_BytesAvailable`
@@ -12555,6 +13059,8 @@ document\binary\qcbor\UsefulInputBuf_BytesAvailable(input_pUInBuf input_uLen)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [UsefulBuf.h:1527](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1527) · [UsefulBuf.h:1535](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1535)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulInputBuf_BytesAvailable](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1535)
 
 
 <a id="method-capi_1ff3f3cbafe681ee"></a>
@@ -12590,6 +13096,8 @@ document\binary\qcbor\UsefulInputBuf_BytesUnconsumed(input_pUInBuf)
 
 Источник: [UsefulBuf.h:1513](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1513) · [UsefulBuf.h:1524](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1524)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulInputBuf_BytesUnconsumed](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1524)
+
 
 <a id="method-capi_1c6121a2b0dd5203"></a>
 ## `UsefulInputBuf_GetBufferLength`
@@ -12621,6 +13129,8 @@ document\binary\qcbor\UsefulInputBuf_GetBufferLength(input_pUInBuf)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [UsefulBuf.h:1729](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1729) · [UsefulBuf.h:1739](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1739)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulInputBuf_GetBufferLength](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1739)
 
 
 <a id="method-capi_b5256344326e9b1d"></a>
@@ -12655,6 +13165,8 @@ document\binary\qcbor\UsefulInputBuf_GetByte(input_pUInBuf)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [UsefulBuf.h:1598](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1598) · [UsefulBuf.h:1617](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1617)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulInputBuf_GetByte](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1617)
 
 
 <a id="method-capi_2af1126e5036cbb9"></a>
@@ -12699,6 +13211,8 @@ document\binary\qcbor\UsefulInputBuf_GetBytes(input_pUInBuf input_uNum)
 
 Источник: [UsefulBuf.c:448](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/UsefulBuf.c#L448) · [UsefulBuf.h:1560](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1560) · [UsefulBuf.h:1576](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1576)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulInputBuf_GetBytes](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1576)
+
 
 <a id="method-capi_504386a0c9c591cd"></a>
 ## `UsefulInputBuf_GetDouble`
@@ -12732,6 +13246,8 @@ document\binary\qcbor\UsefulInputBuf_GetDouble(input_pUInBuf)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [UsefulBuf.h:1681](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1681) · [UsefulBuf.h:1693](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1693)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulInputBuf_GetDouble](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1693)
 
 
 <a id="method-capi_2d0dbd661db758ed"></a>
@@ -12778,6 +13294,8 @@ document\binary\qcbor\UsefulInputBuf_GetError(input_pUInBuf)
 
 Источник: [UsefulBuf.h:1697](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1697) · [UsefulBuf.h:1726](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1726)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulInputBuf_GetError](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1726)
+
 
 <a id="method-capi_1317c3095427c1ab"></a>
 ## `UsefulInputBuf_GetFloat`
@@ -12811,6 +13329,8 @@ document\binary\qcbor\UsefulInputBuf_GetFloat(input_pUInBuf)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [UsefulBuf.h:1666](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1666) · [UsefulBuf.h:1678](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1678)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulInputBuf_GetFloat](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1678)
 
 
 <a id="method-capi_eb0e3dc508d72e21"></a>
@@ -12846,6 +13366,8 @@ document\binary\qcbor\UsefulInputBuf_GetUint16(input_pUInBuf)
 
 Источник: [UsefulBuf.h:1620](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1620) · [UsefulBuf.h:1632](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1632)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulInputBuf_GetUint16](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1632)
+
 
 <a id="method-capi_d9ba3a0ce6356a5c"></a>
 ## `UsefulInputBuf_GetUint32`
@@ -12880,6 +13402,8 @@ document\binary\qcbor\UsefulInputBuf_GetUint32(input_pUInBuf)
 
 Источник: [UsefulBuf.h:1635](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1635) · [UsefulBuf.h:1647](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1647)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulInputBuf_GetUint32](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1647)
+
 
 <a id="method-capi_2df488b78cacc601"></a>
 ## `UsefulInputBuf_GetUint64`
@@ -12913,6 +13437,8 @@ document\binary\qcbor\UsefulInputBuf_GetUint64(input_pUInBuf)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [UsefulBuf.h:1650](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1650) · [UsefulBuf.h:1662](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1662)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulInputBuf_GetUint64](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1662)
 
 
 <a id="method-capi_6e946bb768439007"></a>
@@ -12951,6 +13477,8 @@ document\binary\qcbor\UsefulInputBuf_GetUsefulBuf(input_pUInBuf input_uNum)
 
 Источник: [UsefulBuf.h:1579](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1579) · [UsefulBuf.h:1595](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1595)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulInputBuf_GetUsefulBuf](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1595)
+
 
 <a id="method-capi_090b7ece90da8e86"></a>
 ## `UsefulInputBuf_Init`
@@ -12979,6 +13507,8 @@ document\binary\qcbor\UsefulInputBuf_Init(input_pUInBuf input_UB)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [UsefulBuf.h:1477](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1477) · [UsefulBuf.h:1483](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1483)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulInputBuf_Init](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1483)
 
 
 <a id="method-capi_295e955ec2ea11c5"></a>
@@ -13011,6 +13541,8 @@ document\binary\qcbor\UsefulInputBuf_OffsetToPointer(input_pUInBuf input_uOffset
 
 Источник: [UsefulBuf.h:1549](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1549) · [UsefulBuf.h:1557](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1557)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulInputBuf_OffsetToPointer](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1557)
+
 
 <a id="method-capi_f66f3cde0c13c06d"></a>
 ## `UsefulInputBuf_PointerToOffset`
@@ -13041,6 +13573,8 @@ document\binary\qcbor\UsefulInputBuf_PointerToOffset(input_pUInBuf input_p)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [UsefulBuf.h:1538](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1538) · [UsefulBuf.h:1546](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1546)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulInputBuf_PointerToOffset](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1546)
 
 
 <a id="method-capi_eaf8b62e34182793"></a>
@@ -13074,6 +13608,8 @@ document\binary\qcbor\UsefulInputBuf_RetrieveUndecodedInput(input_pUInBuf)
 
 Источник: [UsefulBuf.h:1767](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1767) · [UsefulBuf.h:1776](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1776)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulInputBuf_RetrieveUndecodedInput](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1776)
+
 
 <a id="method-capi_7c0917e9544d7865"></a>
 ## `UsefulInputBuf_Seek`
@@ -13102,6 +13638,8 @@ document\binary\qcbor\UsefulInputBuf_Seek(input_pUInBuf input_uPos)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [UsefulBuf.h:1498](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1498) · [UsefulBuf.h:1510](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1510)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulInputBuf_Seek](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1510)
 
 
 <a id="method-capi_95c7ba6872b8f74d"></a>
@@ -13133,6 +13671,8 @@ document\binary\qcbor\UsefulInputBuf_SetBufferLength(input_pUInBuf input_uNewLen
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [UsefulBuf.h:1742](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1742) · [UsefulBuf.h:1764](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1764)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulInputBuf_SetBufferLength](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1764)
 
 
 <a id="method-capi_417b88f3c419c22d"></a>
@@ -13166,6 +13706,8 @@ document\binary\qcbor\UsefulInputBuf_Tell(input_pUInBuf)
 
 Источник: [UsefulBuf.h:1486](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1486) · [UsefulBuf.h:1495](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1495)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulInputBuf_Tell](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1495)
+
 
 <a id="method-capi_158568affc2b0550"></a>
 ## `UsefulOutBuf_Advance`
@@ -13197,6 +13739,8 @@ document\binary\qcbor\UsefulOutBuf_Advance(input_pUOutBuf input_uAmount)
 
 Источник: [UsefulBuf.c:326](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/UsefulBuf.c#L326) · [UsefulBuf.h:1343](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1343) · [UsefulBuf.h:1358](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1358)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulOutBuf_Advance](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1358)
+
 
 <a id="method-capi_3547bba9b6f8d936"></a>
 ## `UsefulOutBuf_AppendByte`
@@ -13225,6 +13769,8 @@ document\binary\qcbor\UsefulOutBuf_AppendByte(input_pUOutBuf input_byte)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [UsefulBuf.h:1161](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1161) · [UsefulBuf.h:1170](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1170)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulOutBuf_AppendByte](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1170)
 
 
 <a id="method-capi_628d1844a1850c99"></a>
@@ -13256,6 +13802,8 @@ document\binary\qcbor\UsefulOutBuf_AppendData(input_pUOutBuf input_pBytes input_
 
 Источник: [UsefulBuf.h:1136](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1136) · [UsefulBuf.h:1146](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1146)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulOutBuf_AppendData](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1146)
+
 
 <a id="method-capi_43b50ed29bf0b49d"></a>
 ## `UsefulOutBuf_AppendDouble`
@@ -13284,6 +13832,8 @@ document\binary\qcbor\UsefulOutBuf_AppendDouble(input_pUOutBuf input_d)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [UsefulBuf.h:1235](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1235) · [UsefulBuf.h:1246](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1246)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulOutBuf_AppendDouble](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1246)
 
 
 <a id="method-capi_92ff907c5b7ee3e9"></a>
@@ -13314,6 +13864,8 @@ document\binary\qcbor\UsefulOutBuf_AppendFloat(input_pUOutBuf input_f)
 
 Источник: [UsefulBuf.h:1220](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1220) · [UsefulBuf.h:1231](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1231)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulOutBuf_AppendFloat](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1231)
+
 
 <a id="method-capi_135389ac075ec40d"></a>
 ## `UsefulOutBuf_AppendString`
@@ -13342,6 +13894,8 @@ document\binary\qcbor\UsefulOutBuf_AppendString(input_pUOutBuf input_szString)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [UsefulBuf.h:1151](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1151) · [UsefulBuf.h:1157](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1157)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulOutBuf_AppendString](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1157)
 
 
 <a id="method-capi_020a5200f25c469d"></a>
@@ -13372,6 +13926,8 @@ document\binary\qcbor\UsefulOutBuf_AppendUint16(input_pUOutBuf input_uInteger16)
 
 Источник: [UsefulBuf.h:1174](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1174) · [UsefulBuf.h:1185](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1185)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulOutBuf_AppendUint16](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1185)
+
 
 <a id="method-capi_a5e96707dee58d99"></a>
 ## `UsefulOutBuf_AppendUint32`
@@ -13400,6 +13956,8 @@ document\binary\qcbor\UsefulOutBuf_AppendUint32(input_pUOutBuf input_uInteger32)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [UsefulBuf.h:1189](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1189) · [UsefulBuf.h:1200](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1200)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulOutBuf_AppendUint32](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1200)
 
 
 <a id="method-capi_43f3c6950eea39d3"></a>
@@ -13430,6 +13988,8 @@ document\binary\qcbor\UsefulOutBuf_AppendUint64(input_pUOutBuf input_uInteger64)
 
 Источник: [UsefulBuf.h:1204](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1204) · [UsefulBuf.h:1215](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1215)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulOutBuf_AppendUint64](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1215)
+
 
 <a id="method-capi_878181554c338cce"></a>
 ## `UsefulOutBuf_AppendUsefulBuf`
@@ -13458,6 +14018,8 @@ document\binary\qcbor\UsefulOutBuf_AppendUsefulBuf(input_pUOutBuf input_NewData)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [UsefulBuf.h:1123](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1123) · [UsefulBuf.h:1132](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1132)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulOutBuf_AppendUsefulBuf](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1132)
 
 
 <a id="method-capi_d9044b9d41ffac7d"></a>
@@ -13488,6 +14050,8 @@ document\binary\qcbor\UsefulOutBuf_AtStart(input_pUOutBuf)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [UsefulBuf.h:942](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L942) · [UsefulBuf.h:949](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L949)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulOutBuf_AtStart](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L949)
 
 
 <a id="method-capi_d9d6ac398d215cb9"></a>
@@ -13526,6 +14090,8 @@ document\binary\qcbor\UsefulOutBuf_CopyOut(input_pUOutBuf input_Dest)
 
 Источник: [UsefulBuf.c:402](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/UsefulBuf.c#L402) · [UsefulBuf.h:1379](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1379) · [UsefulBuf.h:1392](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1392)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulOutBuf_CopyOut](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1392)
+
 
 <a id="method-capi_3013db0c49bfb591"></a>
 ## `UsefulOutBuf_GetEndPosition`
@@ -13559,6 +14125,8 @@ document\binary\qcbor\UsefulOutBuf_GetEndPosition(input_pUOutBuf)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [UsefulBuf.h:925](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L925) · [UsefulBuf.h:939](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L939)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulOutBuf_GetEndPosition](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L939)
 
 
 <a id="method-capi_3e8da9021385465d"></a>
@@ -13598,6 +14166,8 @@ document\binary\qcbor\UsefulOutBuf_GetError(input_pUOutBuf)
 
 Источник: [UsefulBuf.h:1251](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1251) · [UsefulBuf.h:1269](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1269)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulOutBuf_GetError](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1269)
+
 
 <a id="method-capi_10d674f84e16eeaa"></a>
 ## `UsefulOutBuf_GetOutPlace`
@@ -13636,6 +14206,8 @@ document\binary\qcbor\UsefulOutBuf_GetOutPlace(input_pUOutBuf)
 
 Источник: [UsefulBuf.h:1314](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1314) · [UsefulBuf.h:1340](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1340)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulOutBuf_GetOutPlace](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1340)
+
 
 <a id="method-capi_06369861423ea7f4"></a>
 ## `UsefulOutBuf_Init`
@@ -13669,6 +14241,8 @@ document\binary\qcbor\UsefulOutBuf_Init(input_pUOutBuf input_Storage)
 
 Источник: [UsefulBuf.c:157](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/UsefulBuf.c#L157) · [UsefulBuf.h:879](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L879) · [UsefulBuf.h:895](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L895)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulOutBuf_Init](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L895)
+
 
 <a id="method-capi_f169a66743292d86"></a>
 ## `UsefulOutBuf_InsertByte`
@@ -13698,6 +14272,8 @@ document\binary\qcbor\UsefulOutBuf_InsertByte(input_pUOutBuf input_byte input_uP
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [UsefulBuf.h:1021](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1021) · [UsefulBuf.h:1031](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1031)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulOutBuf_InsertByte](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1031)
 
 
 <a id="method-capi_aac6a6d14cfea7cc"></a>
@@ -13732,6 +14308,8 @@ document\binary\qcbor\UsefulOutBuf_InsertData(input_pUOutBuf input_pBytes input_
 
 Источник: [UsefulBuf.h:991](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L991) · [UsefulBuf.h:1003](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1003)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulOutBuf_InsertData](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1003)
+
 
 <a id="method-capi_a9bb2aaad58365c0"></a>
 ## `UsefulOutBuf_InsertDouble`
@@ -13761,6 +14339,8 @@ document\binary\qcbor\UsefulOutBuf_InsertDouble(input_pUOutBuf input_d input_uPo
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [UsefulBuf.h:1105](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1105) · [UsefulBuf.h:1117](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1117)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulOutBuf_InsertDouble](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1117)
 
 
 <a id="method-capi_6c88abef91a03ab9"></a>
@@ -13792,6 +14372,8 @@ document\binary\qcbor\UsefulOutBuf_InsertFloat(input_pUOutBuf input_f input_uPos
 
 Источник: [UsefulBuf.h:1088](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1088) · [UsefulBuf.h:1100](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1100)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulOutBuf_InsertFloat](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1100)
+
 
 <a id="method-capi_2aaf62a764bd359c"></a>
 ## `UsefulOutBuf_InsertString`
@@ -13821,6 +14403,8 @@ document\binary\qcbor\UsefulOutBuf_InsertString(input_pUOutBuf input_szString in
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [UsefulBuf.h:1009](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1009) · [UsefulBuf.h:1016](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1016)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulOutBuf_InsertString](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1016)
 
 
 <a id="method-capi_623b83dc39a1f833"></a>
@@ -13852,6 +14436,8 @@ document\binary\qcbor\UsefulOutBuf_InsertUint16(input_pUOutBuf input_uInteger16 
 
 Источник: [UsefulBuf.h:1036](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1036) · [UsefulBuf.h:1048](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1048)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulOutBuf_InsertUint16](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1048)
+
 
 <a id="method-capi_b33894a3c4c3c0b3"></a>
 ## `UsefulOutBuf_InsertUint32`
@@ -13882,6 +14468,8 @@ document\binary\qcbor\UsefulOutBuf_InsertUint32(input_pUOutBuf input_uInteger32 
 
 Источник: [UsefulBuf.h:1053](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1053) · [UsefulBuf.h:1065](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1065)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulOutBuf_InsertUint32](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1065)
+
 
 <a id="method-capi_931f2cbf7894f92a"></a>
 ## `UsefulOutBuf_InsertUint64`
@@ -13911,6 +14499,8 @@ document\binary\qcbor\UsefulOutBuf_InsertUint64(input_pUOutBuf input_uInteger64 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [UsefulBuf.h:1070](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1070) · [UsefulBuf.h:1082](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1082)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulOutBuf_InsertUint64](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1082)
 
 
 <a id="method-capi_a6ae11544afc013f"></a>
@@ -13989,6 +14579,8 @@ document\binary\qcbor\UsefulOutBuf_InsertUsefulBuf(input_pUOutBuf input_NewData 
 
 Источник: [UsefulBuf.c:187](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/UsefulBuf.c#L187) · [UsefulBuf.h:952](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L952) · [UsefulBuf.h:986](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L986)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulOutBuf_InsertUsefulBuf](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L986)
+
 
 <a id="method-capi_18ecc524cbac5131"></a>
 ## `UsefulOutBuf_IsBufferNULL`
@@ -14020,6 +14612,8 @@ document\binary\qcbor\UsefulOutBuf_IsBufferNULL(input_pUOutBuf)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [UsefulBuf.h:1301](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1301) · [UsefulBuf.h:1311](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1311)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulOutBuf_IsBufferNULL](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1311)
 
 
 <a id="method-capi_810db30a2202313c"></a>
@@ -14059,6 +14653,8 @@ document\binary\qcbor\UsefulOutBuf_OutUBuf(input_pUOutBuf)
 
 Источник: [UsefulBuf.c:384](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/UsefulBuf.c#L384) · [UsefulBuf.h:1361](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1361) · [UsefulBuf.h:1376](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1376)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulOutBuf_OutUBuf](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1376)
+
 
 <a id="method-capi_cd1f87281ac2aeb8"></a>
 ## `UsefulOutBuf_Reset`
@@ -14086,6 +14682,8 @@ document\binary\qcbor\UsefulOutBuf_Reset(input_pUOutBuf)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [UsefulBuf.h:909](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L909) · [UsefulBuf.h:922](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L922)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulOutBuf_Reset](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L922)
 
 
 <a id="method-capi_7a331a9f0c70b06c"></a>
@@ -14119,6 +14717,8 @@ document\binary\qcbor\UsefulOutBuf_RetrieveOutputStorage(input_pUOutBuf)
 
 Источник: [UsefulBuf.h:1411](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1411) · [UsefulBuf.h:1422](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1422)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulOutBuf_RetrieveOutputStorage](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1422)
+
 
 <a id="method-capi_6c47d7af4008f724"></a>
 ## `UsefulOutBuf_RoomLeft`
@@ -14150,6 +14750,8 @@ document\binary\qcbor\UsefulOutBuf_RoomLeft(input_pUOutBuf)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [UsefulBuf.h:1272](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1272) · [UsefulBuf.h:1283](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1283)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulOutBuf_RoomLeft](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1283)
 
 
 <a id="method-capi_51f10a6b22e2793d"></a>
@@ -14187,6 +14789,8 @@ document\binary\qcbor\UsefulOutBuf_SubString(input_pUOutBuf input_uStart input_u
 
 Источник: [UsefulBuf.c:417](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/UsefulBuf.c#L417) · [UsefulBuf.h:1395](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1395) · [UsefulBuf.h:1406](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1406)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulOutBuf_SubString](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1406)
+
 
 <a id="method-capi_03a3139762255a69"></a>
 ## `UsefulOutBuf_WillItFit`
@@ -14220,6 +14824,8 @@ document\binary\qcbor\UsefulOutBuf_WillItFit(input_pUOutBuf input_uLen)
 
 Источник: [UsefulBuf.h:1286](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1286) · [UsefulBuf.h:1298](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1298)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor: UsefulOutBuf_WillItFit](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1298)
+
 
 <a id="method-capi_613a46034d7a217c"></a>
 ## `qcbor_err_to_str`
@@ -14251,3 +14857,5 @@ document\binary\qcbor\qcbor_err_to_str(input_uErr)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [qcbor_common.h:570](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_common.h#L570) · [qcbor_common.h:583](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_common.h#L583)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: CBOR (англ.)](https://en.wikipedia.org/wiki/CBOR) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: qcbor](https://github.com/laurencelundblade/QCBOR)

@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_ceb94e7caef29233"></a>
 ## `MP_ALLOC`
 
@@ -13,7 +15,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Z` | `mp_int` | — |
+| `Z` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `mp_size`.
 
@@ -31,9 +33,9 @@ number\bigint\imath\MP_ALLOC(input_Z)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:67](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L67)
+Source: [imath.h:67](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L67) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: MP_ALLOC](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L67)
 
 
 <a id="method-capi_6c029f92d5d97c0f"></a>
@@ -43,7 +45,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Q` | `mp_rat` | — |
+| `Q` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
 
 **LMX result type:** `mp_int`.
 
@@ -63,7 +65,9 @@ number\bigint\imath\MP_DENOM_P(input_Q)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imrat.h:46](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L46) · [imrat.h:47](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L47)
+Source: [imrat.h:46](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L46) · [imrat.h:47](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L47) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: MP_DENOM_P](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L47)
 
 
 <a id="method-capi_cf43fab1583f7689"></a>
@@ -73,7 +77,7 @@ Source: [imrat.h:46](https://github.com/creachadair/imath/blob/b7271d04621449a07
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Z` | `mp_int` | — |
+| `Z` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `@mp_digit`.
 
@@ -91,9 +95,9 @@ number\bigint\imath\MP_DIGITS(input_Z)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:66](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L66)
+Source: [imath.h:66](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L66) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: MP_DIGITS](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L66)
 
 
 <a id="method-capi_2066ad8a01c5a038"></a>
@@ -103,7 +107,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Q` | `mp_rat` | — |
+| `Q` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
 
 **LMX result type:** `mp_int`.
 
@@ -123,7 +127,9 @@ number\bigint\imath\MP_NUMER_P(input_Q)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imrat.h:43](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L43) · [imrat.h:44](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L44)
+Source: [imrat.h:43](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L43) · [imrat.h:44](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L44) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: MP_NUMER_P](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L44)
 
 
 <a id="method-capi_0241d12befccdc4d"></a>
@@ -133,7 +139,7 @@ Source: [imrat.h:43](https://github.com/creachadair/imath/blob/b7271d04621449a07
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Z` | `mp_int` | — |
+| `Z` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `mp_sign`.
 
@@ -151,9 +157,9 @@ number\bigint\imath\MP_SIGN(input_Z)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:69](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L69)
+Source: [imath.h:69](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L69) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: MP_SIGN](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L69)
 
 
 <a id="method-capi_8259ec6d432ff155"></a>
@@ -163,7 +169,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Z` | `mp_int` | — |
+| `Z` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `mp_size`.
 
@@ -181,9 +187,9 @@ number\bigint\imath\MP_USED(input_Z)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:68](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L68)
+Source: [imath.h:68](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L68) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: MP_USED](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L68)
 
 
 <a id="method-capi_61613ec43d1f13c1"></a>
@@ -215,6 +221,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [imath.h:414](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L414) · [imath.h:417](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L417)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_error_string](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L417)
+
 
 <a id="method-capi_31a805f6f25f2a2e"></a>
 ## `mp_int_abs`
@@ -223,8 +231,8 @@ Source: [imath.h:414](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | — |
-| `c` | `mp_int` | — |
+| `a` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `c` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `mp_result`.
 
@@ -244,7 +252,9 @@ number\bigint\imath\mp_int_abs(input_a input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:159](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L159) · [imath.h:160](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L160)
+Source: [imath.h:159](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L159) · [imath.h:160](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L160) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_abs](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L160)
 
 
 <a id="method-capi_8c73713c543b2e41"></a>
@@ -254,9 +264,9 @@ Source: [imath.h:159](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | — |
-| `b` | `mp_int` | — |
-| `c` | `mp_int` | — |
+| `a` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `b` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `c` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `mp_result`.
 
@@ -276,7 +286,9 @@ number\bigint\imath\mp_int_add(input_a input_b input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:165](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L165) · [imath.h:166](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L166)
+Source: [imath.h:165](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L165) · [imath.h:166](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L166) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_add](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L166)
 
 
 <a id="method-capi_6c32e66a4cd2e18c"></a>
@@ -286,9 +298,9 @@ Source: [imath.h:165](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | — |
+| `a` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 | `value` | `mp_small` | — |
-| `c` | `mp_int` | — |
+| `c` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `mp_result`.
 
@@ -308,7 +320,9 @@ number\bigint\imath\mp_int_add_value(input_a input_value input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:168](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L168) · [imath.h:169](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L169)
+Source: [imath.h:168](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L168) · [imath.h:169](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L169) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_add_value](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L169)
 
 
 <a id="method-capi_5d2ffadd6783e2b3"></a>
@@ -338,6 +352,8 @@ This operation takes no arguments. Its native build profile and documented prere
 
 Source: [imath.h:117](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L117) · [imath.h:119](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L119)
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_alloc](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L119)
+
 
 <a id="method-capi_4d775b35e5bd191f"></a>
 ## `mp_int_binary_len`
@@ -346,7 +362,7 @@ Source: [imath.h:117](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | — |
+| `z` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `mp_size`.
 
@@ -366,7 +382,9 @@ number\bigint\imath\mp_int_binary_len(input_z)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:391](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L391) · [imath.h:392](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L392)
+Source: [imath.h:391](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L391) · [imath.h:392](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L392) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_binary_len](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L392)
 
 
 <a id="method-capi_f6555e5f00705415"></a>
@@ -376,7 +394,7 @@ Source: [imath.h:391](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | — |
+| `z` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 ```c
 void mp_int_clear ( mp_int z )
@@ -394,7 +412,9 @@ number\bigint\imath\mp_int_clear(input_z)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:142](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L142) · [imath.h:143](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L143)
+Source: [imath.h:142](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L142) · [imath.h:143](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L143) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_clear](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L143)
 
 
 <a id="method-capi_28ef9e3874b200d0"></a>
@@ -404,8 +424,8 @@ Source: [imath.h:142](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | — |
-| `b` | `mp_int` | — |
+| `a` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `b` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `int`.
 
@@ -425,7 +445,9 @@ number\bigint\imath\mp_int_compare(input_a input_b)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:232](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L232) · [imath.h:233](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L233)
+Source: [imath.h:232](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L232) · [imath.h:233](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L233) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_compare](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L233)
 
 
 <a id="method-capi_58741ae668a8c73a"></a>
@@ -435,8 +457,8 @@ Source: [imath.h:232](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | — |
-| `b` | `mp_int` | — |
+| `a` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `b` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `int`.
 
@@ -456,7 +478,9 @@ number\bigint\imath\mp_int_compare_unsigned(input_a input_b)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:235](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L235) · [imath.h:237](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L237)
+Source: [imath.h:235](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L235) · [imath.h:237](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L237) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_compare_unsigned](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L237)
 
 
 <a id="method-capi_ed591dcb02fc1dd1"></a>
@@ -466,7 +490,7 @@ Source: [imath.h:235](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | — |
+| `z` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 | `uv` | `mp_usmall` | — |
 
 **LMX result type:** `int`.
@@ -487,7 +511,9 @@ number\bigint\imath\mp_int_compare_uvalue(input_z input_uv)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:245](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L245) · [imath.h:246](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L246)
+Source: [imath.h:245](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L245) · [imath.h:246](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L246) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_compare_uvalue](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L246)
 
 
 <a id="method-capi_49f432690079a7f5"></a>
@@ -497,7 +523,7 @@ Source: [imath.h:245](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | — |
+| `z` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 | `v` | `mp_small` | — |
 
 **LMX result type:** `int`.
@@ -518,7 +544,9 @@ number\bigint\imath\mp_int_compare_value(input_z input_v)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:242](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L242) · [imath.h:243](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L243)
+Source: [imath.h:242](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L242) · [imath.h:243](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L243) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_compare_value](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L243)
 
 
 <a id="method-capi_c005a5e48cc4df6e"></a>
@@ -528,7 +556,7 @@ Source: [imath.h:242](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | — |
+| `z` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `int`.
 
@@ -548,7 +576,9 @@ number\bigint\imath\mp_int_compare_zero(input_z)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:239](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L239) · [imath.h:240](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L240)
+Source: [imath.h:239](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L239) · [imath.h:240](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L240) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_compare_zero](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L240)
 
 
 <a id="method-capi_d243b2a5a275e3e0"></a>
@@ -558,8 +588,8 @@ Source: [imath.h:239](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | — |
-| `c` | `mp_int` | — |
+| `a` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `c` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `mp_result`.
 
@@ -579,7 +609,9 @@ number\bigint\imath\mp_int_copy(input_a input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:149](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L149) · [imath.h:151](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L151)
+Source: [imath.h:149](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L149) · [imath.h:151](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L151) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_copy](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L151)
 
 
 <a id="method-capi_4035b2b0b90684c3"></a>
@@ -589,7 +621,7 @@ Source: [imath.h:149](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | — |
+| `z` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `mp_size`.
 
@@ -609,7 +641,9 @@ number\bigint\imath\mp_int_count_bits(input_z)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:368](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L368) · [imath.h:369](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L369)
+Source: [imath.h:368](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L368) · [imath.h:369](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L369) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_count_bits](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L369)
 
 
 <a id="method-capi_c4a5d88c5d657b33"></a>
@@ -639,6 +673,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [imath.h:90](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L90) · [imath.h:94](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L94)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_default_precision](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L94)
+
 
 <a id="method-capi_31417285b56fcab7"></a>
 ## `mp_int_div`
@@ -647,10 +683,10 @@ Source: [imath.h:90](https://github.com/creachadair/imath/blob/b7271d04621449a07
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | — |
-| `b` | `mp_int` | — |
-| `q` | `mp_int` | — |
-| `r` | `mp_int` | — |
+| `a` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `b` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `q` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `r` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `mp_result`.
 
@@ -673,7 +709,9 @@ number\bigint\imath\mp_int_div(input_a input_b input_q input_r)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:189](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L189) · [imath.h:195](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L195)
+Source: [imath.h:189](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L189) · [imath.h:195](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L195) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_div](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L195)
 
 
 <a id="method-capi_3f3907bcb31b2ee0"></a>
@@ -683,10 +721,10 @@ Source: [imath.h:189](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | — |
+| `a` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 | `p2` | `mp_small` | — |
-| `q` | `mp_int` | — |
-| `r` | `mp_int` | — |
+| `q` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `r` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `mp_result`.
 
@@ -706,7 +744,9 @@ number\bigint\imath\mp_int_div_pow2(input_a input_p2 input_q input_r)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:202](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L202) · [imath.h:206](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L206)
+Source: [imath.h:202](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L202) · [imath.h:206](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L206) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponentiation](https://en.wikipedia.org/wiki/Exponentiation) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_div_pow2](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L206)
 
 
 <a id="method-capi_226aaceb3fbbdfe0"></a>
@@ -716,9 +756,9 @@ Source: [imath.h:202](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | — |
+| `a` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 | `value` | `mp_small` | — |
-| `q` | `mp_int` | — |
+| `q` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 | `r` | `@mp_small` | — |
 
 **LMX result type:** `mp_result`.
@@ -739,7 +779,9 @@ number\bigint\imath\mp_int_div_value(input_a input_value input_q input_r)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:197](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L197) · [imath.h:200](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L200)
+Source: [imath.h:197](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L197) · [imath.h:200](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L200) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_div_value](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L200)
 
 
 <a id="method-capi_931e35ff38e82c55"></a>
@@ -749,7 +791,7 @@ Source: [imath.h:197](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | — |
+| `a` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 | `v` | `mp_small` | — |
 
 **LMX result type:** `native_bool`.
@@ -770,7 +812,9 @@ number\bigint\imath\mp_int_divisible_value(input_a input_v)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:248](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L248) · [imath.h:249](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L249)
+Source: [imath.h:248](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L248) · [imath.h:249](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L249) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_divisible_value](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L249)
 
 
 <a id="method-capi_0cd46d6c9fb571c6"></a>
@@ -780,11 +824,11 @@ Source: [imath.h:248](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | — |
-| `b` | `mp_int` | — |
-| `c` | `mp_int` | — |
-| `x` | `mp_int` | — |
-| `y` | `mp_int` | — |
+| `a` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `b` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `c` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `x` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `y` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `mp_result`.
 
@@ -811,7 +855,9 @@ number\bigint\imath\mp_int_egcd(input_a input_b input_c input_x input_y)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.c:1171](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.c#L1171) · [imath.h:291](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L291) · [imath.h:296](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L296)
+Source: [imath.c:1171](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.c#L1171) · [imath.h:291](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L291) · [imath.h:296](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L296) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Greatest common divisor](https://en.wikipedia.org/wiki/Greatest_common_divisor) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_egcd](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L296)
 
 
 <a id="method-capi_f662a9524940e68c"></a>
@@ -821,9 +867,9 @@ Source: [imath.c:1171](https://github.com/creachadair/imath/blob/b7271d04621449a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | — |
+| `a` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 | `b` | `mp_small` | — |
-| `c` | `mp_int` | — |
+| `c` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `mp_result`.
 
@@ -843,7 +889,9 @@ number\bigint\imath\mp_int_expt(input_a input_b input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:213](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L213) · [imath.h:215](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L215)
+Source: [imath.h:213](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L213) · [imath.h:215](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L215) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_expt](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L215)
 
 
 <a id="method-capi_c1beb035c3b8a404"></a>
@@ -853,9 +901,9 @@ Source: [imath.h:213](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | — |
-| `b` | `mp_int` | — |
-| `c` | `mp_int` | — |
+| `a` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `b` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `c` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `mp_result`.
 
@@ -875,7 +923,9 @@ number\bigint\imath\mp_int_expt_full(input_a input_b input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:221](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L221) · [imath.h:223](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L223)
+Source: [imath.h:221](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L221) · [imath.h:223](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L223) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_expt_full](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L223)
 
 
 <a id="method-capi_3797a1aa9e1d36b9"></a>
@@ -887,7 +937,7 @@ Source: [imath.h:221](https://github.com/creachadair/imath/blob/b7271d04621449a0
 |---|---|---|
 | `a` | `mp_small` | — |
 | `b` | `mp_small` | — |
-| `c` | `mp_int` | — |
+| `c` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `mp_result`.
 
@@ -907,7 +957,9 @@ number\bigint\imath\mp_int_expt_value(input_a input_b input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:217](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L217) · [imath.h:219](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L219)
+Source: [imath.h:217](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L217) · [imath.h:219](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L219) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_expt_value](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L219)
 
 
 <a id="method-capi_e364ac30c62b8c42"></a>
@@ -917,10 +969,10 @@ Source: [imath.h:217](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | — |
-| `b` | `mp_int` | — |
-| `m` | `mp_int` | — |
-| `c` | `mp_int` | — |
+| `a` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `b` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `m` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `c` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `mp_result`.
 
@@ -940,7 +992,9 @@ number\bigint\imath\mp_int_exptmod(input_a input_b input_m input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:255](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L255) · [imath.h:257](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L257)
+Source: [imath.h:255](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L255) · [imath.h:257](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L257) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Modular arithmetic](https://en.wikipedia.org/wiki/Modular_arithmetic) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_exptmod](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L257)
 
 
 <a id="method-capi_b2ba632e27016e7a"></a>
@@ -951,9 +1005,9 @@ Source: [imath.h:255](https://github.com/creachadair/imath/blob/b7271d04621449a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `value` | `mp_small` | — |
-| `b` | `mp_int` | — |
-| `m` | `mp_int` | — |
-| `c` | `mp_int` | — |
+| `b` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `m` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `c` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `mp_result`.
 
@@ -973,7 +1027,9 @@ number\bigint\imath\mp_int_exptmod_bvalue(input_value input_b input_m input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:263](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L263) · [imath.h:265](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L265)
+Source: [imath.h:263](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L263) · [imath.h:265](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L265) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Modular arithmetic](https://en.wikipedia.org/wiki/Modular_arithmetic) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_exptmod_bvalue](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L265)
 
 
 <a id="method-capi_1310bc4b8815a33e"></a>
@@ -983,10 +1039,10 @@ Source: [imath.h:263](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | — |
+| `a` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 | `value` | `mp_small` | — |
-| `m` | `mp_int` | — |
-| `c` | `mp_int` | — |
+| `m` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `c` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `mp_result`.
 
@@ -1006,7 +1062,9 @@ number\bigint\imath\mp_int_exptmod_evalue(input_a input_value input_m input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:259](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L259) · [imath.h:261](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L261)
+Source: [imath.h:259](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L259) · [imath.h:261](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L261) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Modular arithmetic](https://en.wikipedia.org/wiki/Modular_arithmetic) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_exptmod_evalue](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L261)
 
 
 <a id="method-capi_fea09f096e2b1d49"></a>
@@ -1016,11 +1074,11 @@ Source: [imath.h:259](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | — |
-| `b` | `mp_int` | — |
-| `m` | `mp_int` | — |
-| `mu` | `mp_int` | — |
-| `c` | `mp_int` | — |
+| `a` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `b` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `m` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `mu` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `c` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `mp_result`.
 
@@ -1042,7 +1100,9 @@ number\bigint\imath\mp_int_exptmod_known(input_a input_b input_m input_mu input_
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:267](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L267) · [imath.h:272](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L272)
+Source: [imath.h:267](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L267) · [imath.h:272](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L272) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Modular arithmetic](https://en.wikipedia.org/wiki/Modular_arithmetic) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_exptmod_known](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L272)
 
 
 <a id="method-capi_1c6d156e5ad62687"></a>
@@ -1052,7 +1112,7 @@ Source: [imath.h:267](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | — |
+| `z` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 ```c
 void mp_int_free ( mp_int z )
@@ -1070,7 +1130,9 @@ number\bigint\imath\mp_int_free(input_z)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:145](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L145) · [imath.h:147](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L147)
+Source: [imath.h:145](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L145) · [imath.h:147](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L147) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_free](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L147)
 
 
 <a id="method-capi_f23ac49ce2bca728"></a>
@@ -1080,9 +1142,9 @@ Source: [imath.h:145](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | — |
-| `b` | `mp_int` | — |
-| `c` | `mp_int` | — |
+| `a` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `b` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `c` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `mp_result`.
 
@@ -1107,7 +1169,9 @@ number\bigint\imath\mp_int_gcd(input_a input_b input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.c:1113](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.c#L1113) · [imath.h:285](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L285) · [imath.h:289](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L289)
+Source: [imath.c:1113](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.c#L1113) · [imath.h:285](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L285) · [imath.h:289](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L289) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Greatest common divisor](https://en.wikipedia.org/wiki/Greatest_common_divisor) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_gcd](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L289)
 
 
 <a id="method-capi_9cd02ab70e1ad721"></a>
@@ -1117,7 +1181,7 @@ Source: [imath.c:1113](https://github.com/creachadair/imath/blob/b7271d04621449a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | — |
+| `z` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `mp_result`.
 
@@ -1137,7 +1201,9 @@ number\bigint\imath\mp_int_init(input_z)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:113](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L113) · [imath.h:115](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L115)
+Source: [imath.h:113](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L113) · [imath.h:115](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L115) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_init](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L115)
 
 
 <a id="method-capi_70ec603aec211b81"></a>
@@ -1147,8 +1213,8 @@ Source: [imath.h:113](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | — |
-| `old` | `mp_int` | — |
+| `z` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `old` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `mp_result`.
 
@@ -1168,7 +1234,9 @@ number\bigint\imath\mp_int_init_copy(input_z input_old)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:126](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L126) · [imath.h:128](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L128)
+Source: [imath.h:126](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L126) · [imath.h:128](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L128) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_init_copy](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L128)
 
 
 <a id="method-capi_59bd4bcdd34f3bda"></a>
@@ -1178,8 +1246,8 @@ Source: [imath.h:126](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | — |
-| `prec` | `mp_size` | — |
+| `z` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `prec` | `mp_size` | Requested arithmetic precision for the operation. † |
 
 **LMX result type:** `mp_result`.
 
@@ -1199,7 +1267,9 @@ number\bigint\imath\mp_int_init_size(input_z input_prec)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:121](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L121) · [imath.h:124](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L124)
+Source: [imath.h:121](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L121) · [imath.h:124](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L124) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_init_size](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L124)
 
 
 <a id="method-capi_5508fc498619a890"></a>
@@ -1209,7 +1279,7 @@ Source: [imath.h:121](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | — |
+| `z` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 | `uvalue` | `mp_usmall` | — |
 
 **LMX result type:** `mp_result`.
@@ -1230,7 +1300,9 @@ number\bigint\imath\mp_int_init_uvalue(input_z input_uvalue)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:133](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L133) · [imath.h:134](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L134)
+Source: [imath.h:133](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L133) · [imath.h:134](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L134) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_init_uvalue](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L134)
 
 
 <a id="method-capi_b56e9ea04452b660"></a>
@@ -1240,7 +1312,7 @@ Source: [imath.h:133](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | — |
+| `z` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 | `value` | `mp_small` | — |
 
 **LMX result type:** `mp_result`.
@@ -1261,7 +1333,9 @@ number\bigint\imath\mp_int_init_value(input_z input_value)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:130](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L130) · [imath.h:131](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L131)
+Source: [imath.h:130](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L130) · [imath.h:131](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L131) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_init_value](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L131)
 
 
 <a id="method-capi_bfef9b59978f030f"></a>
@@ -1271,9 +1345,9 @@ Source: [imath.h:130](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | — |
-| `m` | `mp_int` | — |
-| `c` | `mp_int` | — |
+| `a` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `m` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `c` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `mp_result`.
 
@@ -1296,7 +1370,9 @@ number\bigint\imath\mp_int_invmod(input_a input_m input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:278](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L278) · [imath.h:283](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L283)
+Source: [imath.h:278](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L278) · [imath.h:283](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L283) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Modular multiplicative inverse](https://en.wikipedia.org/wiki/Modular_multiplicative_inverse) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_invmod](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L283)
 
 
 <a id="method-capi_c2a6fddac5e7cdd7"></a>
@@ -1306,7 +1382,7 @@ Source: [imath.h:278](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | — |
+| `z` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1326,7 +1402,9 @@ number\bigint\imath\mp_int_is_even(input_z)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:110](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L110) · [imath.h:111](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L111)
+Source: [imath.h:110](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L110) · [imath.h:111](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L111) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_is_even](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L111)
 
 
 <a id="method-capi_dfac7ebaa3ab30bf"></a>
@@ -1336,7 +1414,7 @@ Source: [imath.h:110](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | — |
+| `z` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1356,7 +1434,9 @@ number\bigint\imath\mp_int_is_odd(input_z)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:107](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L107) · [imath.h:108](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L108)
+Source: [imath.h:107](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L107) · [imath.h:108](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L108) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_is_odd](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L108)
 
 
 <a id="method-capi_c6478bccac6c5fc4"></a>
@@ -1366,7 +1446,7 @@ Source: [imath.h:107](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | — |
+| `z` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `int`.
 
@@ -1386,7 +1466,9 @@ number\bigint\imath\mp_int_is_pow2(input_z)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:251](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L251) · [imath.h:253](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L253)
+Source: [imath.h:251](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L251) · [imath.h:253](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L253) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponentiation](https://en.wikipedia.org/wiki/Exponentiation) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_is_pow2](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L253)
 
 
 <a id="method-capi_24fc9dc031de6058"></a>
@@ -1396,9 +1478,9 @@ Source: [imath.h:251](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | — |
-| `b` | `mp_int` | — |
-| `c` | `mp_int` | — |
+| `a` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `b` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `c` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `mp_result`.
 
@@ -1421,7 +1503,9 @@ number\bigint\imath\mp_int_lcm(input_a input_b input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:298](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L298) · [imath.h:302](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L302)
+Source: [imath.h:298](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L298) · [imath.h:302](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L302) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Least common multiple](https://en.wikipedia.org/wiki/Least_common_multiple) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_lcm](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L302)
 
 
 <a id="method-capi_f872e5d5283e216b"></a>
@@ -1431,9 +1515,9 @@ Source: [imath.h:298](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | — |
-| `m` | `mp_int` | — |
-| `c` | `mp_int` | — |
+| `a` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `m` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `c` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `mp_result`.
 
@@ -1453,7 +1537,9 @@ number\bigint\imath\mp_int_mod(input_a input_m input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:208](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L208) · [imath.h:211](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L211)
+Source: [imath.h:208](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L208) · [imath.h:211](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L211) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Modular arithmetic](https://en.wikipedia.org/wiki/Modular_arithmetic) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_mod](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L211)
 
 
 <a id="method-capi_17ed5bf29462926b"></a>
@@ -1463,7 +1549,7 @@ Source: [imath.h:208](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | — |
+| `a` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 | `value` | `mp_small` | — |
 | `r` | `@mp_small` | — |
 
@@ -1485,7 +1571,9 @@ number\bigint\imath\mp_int_mod_value(input_a input_value input_r)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:225](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L225) · [imath.h:228](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L228)
+Source: [imath.h:225](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L225) · [imath.h:228](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L228) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Modular arithmetic](https://en.wikipedia.org/wiki/Modular_arithmetic) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_mod_value](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L228)
 
 
 <a id="method-capi_d66396d4601772dd"></a>
@@ -1495,9 +1583,9 @@ Source: [imath.h:225](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | — |
-| `b` | `mp_int` | — |
-| `c` | `mp_int` | — |
+| `a` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `b` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `c` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `mp_result`.
 
@@ -1517,7 +1605,9 @@ number\bigint\imath\mp_int_mul(input_a input_b input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:177](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L177) · [imath.h:178](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L178)
+Source: [imath.h:177](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L177) · [imath.h:178](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L178) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_mul](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L178)
 
 
 <a id="method-capi_e60f0ab22992d195"></a>
@@ -1527,9 +1617,9 @@ Source: [imath.h:177](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | — |
+| `a` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 | `p2` | `mp_small` | — |
-| `c` | `mp_int` | — |
+| `c` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `mp_result`.
 
@@ -1549,7 +1639,9 @@ number\bigint\imath\mp_int_mul_pow2(input_a input_p2 input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:183](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L183) · [imath.h:184](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L184)
+Source: [imath.h:183](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L183) · [imath.h:184](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L184) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponentiation](https://en.wikipedia.org/wiki/Exponentiation) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_mul_pow2](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L184)
 
 
 <a id="method-capi_8d09e862e98daecd"></a>
@@ -1559,9 +1651,9 @@ Source: [imath.h:183](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | — |
+| `a` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 | `value` | `mp_small` | — |
-| `c` | `mp_int` | — |
+| `c` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `mp_result`.
 
@@ -1581,7 +1673,9 @@ number\bigint\imath\mp_int_mul_value(input_a input_value input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:180](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L180) · [imath.h:181](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L181)
+Source: [imath.h:180](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L180) · [imath.h:181](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L181) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_mul_value](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L181)
 
 
 <a id="method-capi_b52ac918d1653fb7"></a>
@@ -1611,6 +1705,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [imath.h:96](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L96) · [imath.h:99](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L99)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_multiply_threshold](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L99)
+
 
 <a id="method-capi_ba2bc2199161c812"></a>
 ## `mp_int_neg`
@@ -1619,8 +1715,8 @@ Source: [imath.h:96](https://github.com/creachadair/imath/blob/b7271d04621449a07
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | — |
-| `c` | `mp_int` | — |
+| `a` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `c` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `mp_result`.
 
@@ -1640,7 +1736,9 @@ number\bigint\imath\mp_int_neg(input_a input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:162](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L162) · [imath.h:163](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L163)
+Source: [imath.h:162](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L162) · [imath.h:163](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L163) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_neg](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L163)
 
 
 <a id="method-capi_d847595ac8c9ac00"></a>
@@ -1650,7 +1748,7 @@ Source: [imath.h:162](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | — |
+| `z` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 | `buf` | `@uchar` | — |
 | `len` | `int` | — |
 
@@ -1672,7 +1770,9 @@ number\bigint\imath\mp_int_read_binary(input_z input_buf input_len)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:386](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L386) · [imath.h:389](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L389)
+Source: [imath.h:386](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L386) · [imath.h:389](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L389) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_read_binary](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L389)
 
 
 <a id="method-capi_d6d75c8af1de6e1a"></a>
@@ -1682,9 +1782,9 @@ Source: [imath.h:386](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | — |
-| `radix` | `mp_size` | — |
-| `str` | `const_char_ptr` | — |
+| `z` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `radix` | `mp_size` | Numeral-system base used for numeric conversion. † |
+| `str` | `const_char_ptr` | Character data processed by this text operation. † |
 | `end` | `@@char` | — |
 
 **LMX result type:** `mp_result`.
@@ -1717,7 +1817,9 @@ number\bigint\imath\mp_int_read_cstring(input_z input_radix input_str input_end)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:350](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L350) · [imath.h:366](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L366)
+Source: [imath.h:350](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L350) · [imath.h:366](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L366) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_read_cstring](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L366)
 
 
 <a id="method-capi_84623b25606c0555"></a>
@@ -1727,9 +1829,9 @@ Source: [imath.h:350](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | — |
-| `radix` | `mp_size` | — |
-| `str` | `const_char_ptr` | — |
+| `z` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `radix` | `mp_size` | Numeral-system base used for numeric conversion. † |
+| `str` | `const_char_ptr` | Character data processed by this text operation. † |
 
 **LMX result type:** `mp_result`.
 
@@ -1760,7 +1862,9 @@ number\bigint\imath\mp_int_read_string(input_z input_radix input_str)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.c:1466](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.c#L1466) · [imath.h:335](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L335) · [imath.h:348](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L348)
+Source: [imath.c:1466](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.c#L1466) · [imath.h:335](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L335) · [imath.h:348](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L348) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_read_string](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L348)
 
 
 <a id="method-capi_0ed53a411b8f7a17"></a>
@@ -1770,7 +1874,7 @@ Source: [imath.c:1466](https://github.com/creachadair/imath/blob/b7271d04621449a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | — |
+| `z` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 | `buf` | `@uchar` | — |
 | `len` | `int` | — |
 
@@ -1792,7 +1896,9 @@ number\bigint\imath\mp_int_read_unsigned(input_z input_buf input_len)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:405](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L405) · [imath.h:408](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L408)
+Source: [imath.h:405](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L405) · [imath.h:408](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L408) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_read_unsigned](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L408)
 
 
 <a id="method-capi_9bfc475f99818b9b"></a>
@@ -1802,8 +1908,8 @@ Source: [imath.h:405](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `mp_int` | — |
-| `c` | `mp_int` | — |
+| `m` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `c` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `mp_result`.
 
@@ -1823,7 +1929,9 @@ number\bigint\imath\mp_int_redux_const(input_m input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:274](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L274) · [imath.h:276](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L276)
+Source: [imath.h:274](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L274) · [imath.h:276](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L276) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_redux_const](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L276)
 
 
 <a id="method-capi_d4756115fe9df6f5"></a>
@@ -1833,9 +1941,9 @@ Source: [imath.h:274](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | — |
+| `a` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 | `b` | `mp_small` | — |
-| `c` | `mp_int` | — |
+| `c` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `mp_result`.
 
@@ -1859,7 +1967,9 @@ number\bigint\imath\mp_int_root(input_a input_b input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.c:1306](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.c#L1306) · [imath.h:304](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L304) · [imath.h:307](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L307)
+Source: [imath.c:1306](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.c#L1306) · [imath.h:304](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L304) · [imath.h:307](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L307) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_root](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L307)
 
 
 <a id="method-capi_f9108b91d68b06c1"></a>
@@ -1869,7 +1979,7 @@ Source: [imath.c:1306](https://github.com/creachadair/imath/blob/b7271d04621449a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | — |
+| `z` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 | `uvalue` | `mp_usmall` | — |
 
 **LMX result type:** `mp_result`.
@@ -1890,7 +2000,9 @@ number\bigint\imath\mp_int_set_uvalue(input_z input_uvalue)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:139](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L139) · [imath.h:140](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L140)
+Source: [imath.h:139](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L139) · [imath.h:140](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L140) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_set_uvalue](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L140)
 
 
 <a id="method-capi_2717fa8493ff6241"></a>
@@ -1900,7 +2012,7 @@ Source: [imath.h:139](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | — |
+| `z` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 | `value` | `mp_small` | — |
 
 **LMX result type:** `mp_result`.
@@ -1921,7 +2033,9 @@ number\bigint\imath\mp_int_set_value(input_z input_value)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:136](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L136) · [imath.h:137](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L137)
+Source: [imath.h:136](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L136) · [imath.h:137](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L137) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_set_value](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L137)
 
 
 <a id="method-capi_b82de3fe9268837b"></a>
@@ -1931,8 +2045,8 @@ Source: [imath.h:136](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | — |
-| `c` | `mp_int` | — |
+| `a` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `c` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `mp_result`.
 
@@ -1952,7 +2066,9 @@ number\bigint\imath\mp_int_sqr(input_a input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:186](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L186) · [imath.h:187](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L187)
+Source: [imath.h:186](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L186) · [imath.h:187](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L187) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_sqr](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L187)
 
 
 <a id="method-capi_329d8178587c8d73"></a>
@@ -1962,8 +2078,8 @@ Source: [imath.h:186](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | — |
-| `c` | `mp_int` | — |
+| `a` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `c` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `mp_result`.
 
@@ -1983,7 +2099,9 @@ number\bigint\imath\mp_int_sqrt(input_a input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:309](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L309) · [imath.h:312](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L312)
+Source: [imath.h:309](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L309) · [imath.h:312](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L312) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: sqrt (related C operation)](https://devdocs.io/c/numeric/math/sqrt) · [Wikipedia: Nth root](https://en.wikipedia.org/wiki/Nth_root) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_sqrt](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L312)
 
 
 <a id="method-capi_b80bee1c7d2efbfd"></a>
@@ -1993,8 +2111,8 @@ Source: [imath.h:309](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | — |
-| `radix` | `mp_size` | — |
+| `z` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `radix` | `mp_size` | Numeral-system base used for numeric conversion. † |
 
 **LMX result type:** `mp_size`.
 
@@ -2014,7 +2132,9 @@ number\bigint\imath\mp_int_string_len(input_z input_radix)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:330](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L330) · [imath.h:333](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L333)
+Source: [imath.h:330](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L330) · [imath.h:333](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L333) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_string_len](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L333)
 
 
 <a id="method-capi_e6f519e77770ae96"></a>
@@ -2024,9 +2144,9 @@ Source: [imath.h:330](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | — |
-| `b` | `mp_int` | — |
-| `c` | `mp_int` | — |
+| `a` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `b` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `c` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `mp_result`.
 
@@ -2046,7 +2166,9 @@ number\bigint\imath\mp_int_sub(input_a input_b input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:171](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L171) · [imath.h:172](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L172)
+Source: [imath.h:171](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L171) · [imath.h:172](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L172) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_sub](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L172)
 
 
 <a id="method-capi_d3be7e16a782a2e5"></a>
@@ -2056,9 +2178,9 @@ Source: [imath.h:171](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | — |
+| `a` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 | `value` | `mp_small` | — |
-| `c` | `mp_int` | — |
+| `c` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `mp_result`.
 
@@ -2078,7 +2200,9 @@ number\bigint\imath\mp_int_sub_value(input_a input_value input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:174](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L174) · [imath.h:175](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L175)
+Source: [imath.h:174](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L174) · [imath.h:175](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L175) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_sub_value](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L175)
 
 
 <a id="method-capi_eb88df08dc4c6244"></a>
@@ -2088,8 +2212,8 @@ Source: [imath.h:174](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_int` | — |
-| `c` | `mp_int` | — |
+| `a` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `c` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 ```c
 void mp_int_swap ( mp_int a , mp_int c )
@@ -2107,7 +2231,9 @@ number\bigint\imath\mp_int_swap(input_a input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:153](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L153) · [imath.h:154](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L154)
+Source: [imath.h:153](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L153) · [imath.h:154](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L154) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_swap](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L154)
 
 
 <a id="method-capi_286a280fb38ca646"></a>
@@ -2117,7 +2243,7 @@ Source: [imath.h:153](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | — |
+| `z` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 | `buf` | `@uchar` | — |
 | `limit` | `int` | — |
 
@@ -2148,7 +2274,9 @@ number\bigint\imath\mp_int_to_binary(input_z input_buf input_limit)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:371](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L371) · [imath.h:384](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L384)
+Source: [imath.h:371](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L371) · [imath.h:384](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L384) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_to_binary](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L384)
 
 
 <a id="method-capi_473f2adc8e8f2f24"></a>
@@ -2158,7 +2286,7 @@ Source: [imath.h:371](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | — |
+| `z` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 | `out` | `@mp_small` | — |
 
 **LMX result type:** `mp_result`.
@@ -2179,7 +2307,9 @@ number\bigint\imath\mp_int_to_int(input_z input_out)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:314](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L314) · [imath.h:316](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L316)
+Source: [imath.h:314](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L314) · [imath.h:316](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L316) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Numeric conversions (related C reference)](https://devdocs.io/c/language/conversion) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_to_int](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L316)
 
 
 <a id="method-capi_68fcae8ec425509c"></a>
@@ -2189,9 +2319,9 @@ Source: [imath.h:314](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | — |
-| `radix` | `mp_size` | — |
-| `str` | `@char` | — |
+| `z` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `radix` | `mp_size` | Numeral-system base used for numeric conversion. † |
+| `str` | `@char` | Character data processed by this text operation. † |
 | `limit` | `int` | — |
 
 **LMX result type:** `mp_result`.
@@ -2215,7 +2345,9 @@ number\bigint\imath\mp_int_to_string(input_z input_radix input_str input_limit)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:322](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L322) · [imath.h:328](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L328)
+Source: [imath.h:322](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L322) · [imath.h:328](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L328) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_to_string](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L328)
 
 
 <a id="method-capi_369b5a6d6e82f4f4"></a>
@@ -2225,7 +2357,7 @@ Source: [imath.h:322](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | — |
+| `z` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 | `out` | `@mp_usmall` | — |
 
 **LMX result type:** `mp_result`.
@@ -2246,7 +2378,9 @@ number\bigint\imath\mp_int_to_uint(input_z input_out)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:318](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L318) · [imath.h:320](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L320)
+Source: [imath.h:318](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L318) · [imath.h:320](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L320) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_to_uint](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L320)
 
 
 <a id="method-capi_46528c690621ca17"></a>
@@ -2256,7 +2390,7 @@ Source: [imath.h:318](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | — |
+| `z` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 | `buf` | `@uchar` | — |
 | `limit` | `int` | — |
 
@@ -2281,7 +2415,9 @@ number\bigint\imath\mp_int_to_unsigned(input_z input_buf input_limit)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:394](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L394) · [imath.h:403](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L403)
+Source: [imath.h:394](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L394) · [imath.h:403](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L403) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_to_unsigned](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L403)
 
 
 <a id="method-capi_c824387efddb610e"></a>
@@ -2291,7 +2427,7 @@ Source: [imath.h:394](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | — |
+| `z` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `mp_size`.
 
@@ -2311,7 +2447,9 @@ number\bigint\imath\mp_int_unsigned_len(input_z)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:410](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L410) · [imath.h:412](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L412)
+Source: [imath.h:410](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L410) · [imath.h:412](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L412) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_unsigned_len](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L412)
 
 
 <a id="method-capi_b795f89fa70a50ac"></a>
@@ -2321,7 +2459,7 @@ Source: [imath.h:410](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `mp_int` | — |
+| `z` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 ```c
 void mp_int_zero ( mp_int z )
@@ -2339,7 +2477,9 @@ number\bigint\imath\mp_int_zero(input_z)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imath.h:156](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L156) · [imath.h:157](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L157)
+Source: [imath.h:156](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L156) · [imath.h:157](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L157) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_int_zero](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L157)
 
 
 <a id="method-capi_f07f86521bc86108"></a>
@@ -2349,8 +2489,8 @@ Source: [imath.h:156](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_rat` | — |
-| `c` | `mp_rat` | — |
+| `a` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
+| `c` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
 
 **LMX result type:** `mp_result`.
 
@@ -2370,7 +2510,9 @@ number\bigint\imath\mp_rat_abs(input_a input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imrat.h:128](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L128) · [imrat.h:129](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L129)
+Source: [imrat.h:128](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L128) · [imrat.h:129](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L129) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_rat_abs](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L129)
 
 
 <a id="method-capi_c4eb05351ba24690"></a>
@@ -2380,9 +2522,9 @@ Source: [imrat.h:128](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_rat` | — |
-| `b` | `mp_rat` | — |
-| `c` | `mp_rat` | — |
+| `a` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
+| `b` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
+| `c` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
 
 **LMX result type:** `mp_result`.
 
@@ -2402,7 +2544,9 @@ number\bigint\imath\mp_rat_add(input_a input_b input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imrat.h:138](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L138) · [imrat.h:139](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L139)
+Source: [imrat.h:138](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L138) · [imrat.h:139](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L139) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_rat_add](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L139)
 
 
 <a id="method-capi_b23fb5c0f7f1da01"></a>
@@ -2412,9 +2556,9 @@ Source: [imrat.h:138](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_rat` | — |
-| `b` | `mp_int` | — |
-| `c` | `mp_rat` | — |
+| `a` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
+| `b` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `c` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
 
 **LMX result type:** `mp_result`.
 
@@ -2434,7 +2578,9 @@ number\bigint\imath\mp_rat_add_int(input_a input_b input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imrat.h:151](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L151) · [imrat.h:152](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L152)
+Source: [imrat.h:151](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L151) · [imrat.h:152](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L152) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_rat_add_int](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L152)
 
 
 <a id="method-capi_6f86228b28f84d07"></a>
@@ -2464,6 +2610,8 @@ This operation takes no arguments. Its native build profile and documented prere
 
 Source: [imrat.h:61](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L61) · [imrat.h:63](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L63)
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_rat_alloc](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L63)
+
 
 <a id="method-capi_30bff19178cfebf1"></a>
 ## `mp_rat_clear`
@@ -2472,7 +2620,7 @@ Source: [imrat.h:61](https://github.com/creachadair/imath/blob/b7271d04621449a07
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | — |
+| `r` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
 
 ```c
 void mp_rat_clear ( mp_rat r )
@@ -2490,7 +2638,9 @@ number\bigint\imath\mp_rat_clear(input_r)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imrat.h:98](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L98) · [imrat.h:99](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L99)
+Source: [imrat.h:98](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L98) · [imrat.h:99](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L99) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_rat_clear](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L99)
 
 
 <a id="method-capi_6f1c6f444a15142b"></a>
@@ -2500,8 +2650,8 @@ Source: [imrat.h:98](https://github.com/creachadair/imath/blob/b7271d04621449a07
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_rat` | — |
-| `b` | `mp_rat` | — |
+| `a` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
+| `b` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
 
 **LMX result type:** `int`.
 
@@ -2521,7 +2671,9 @@ number\bigint\imath\mp_rat_compare(input_a input_b)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imrat.h:177](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L177) · [imrat.h:178](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L178)
+Source: [imrat.h:177](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L177) · [imrat.h:178](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L178) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_rat_compare](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L178)
 
 
 <a id="method-capi_24fed9fa4d24941e"></a>
@@ -2531,8 +2683,8 @@ Source: [imrat.h:177](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_rat` | — |
-| `b` | `mp_rat` | — |
+| `a` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
+| `b` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
 
 **LMX result type:** `int`.
 
@@ -2552,7 +2704,9 @@ number\bigint\imath\mp_rat_compare_unsigned(input_a input_b)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imrat.h:180](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L180) · [imrat.h:182](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L182)
+Source: [imrat.h:180](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L180) · [imrat.h:182](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L182) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_rat_compare_unsigned](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L182)
 
 
 <a id="method-capi_a1086fd046ebdd7c"></a>
@@ -2562,7 +2716,7 @@ Source: [imrat.h:180](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | — |
+| `r` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
 | `n` | `mp_small` | — |
 | `d` | `mp_small` | — |
 
@@ -2584,7 +2738,9 @@ number\bigint\imath\mp_rat_compare_value(input_r input_n input_d)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imrat.h:187](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L187) · [imrat.h:189](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L189)
+Source: [imrat.h:187](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L187) · [imrat.h:189](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L189) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_rat_compare_value](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L189)
 
 
 <a id="method-capi_2cd1b46b20b44186"></a>
@@ -2594,7 +2750,7 @@ Source: [imrat.h:187](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | — |
+| `r` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
 
 **LMX result type:** `int`.
 
@@ -2614,7 +2770,9 @@ number\bigint\imath\mp_rat_compare_zero(input_r)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imrat.h:184](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L184) · [imrat.h:185](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L185)
+Source: [imrat.h:184](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L184) · [imrat.h:185](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L185) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_rat_compare_zero](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L185)
 
 
 <a id="method-capi_7a4fc3b0b31d2e1c"></a>
@@ -2624,8 +2782,8 @@ Source: [imrat.h:184](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_rat` | — |
-| `c` | `mp_rat` | — |
+| `a` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
+| `c` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
 
 **LMX result type:** `mp_result`.
 
@@ -2645,7 +2803,9 @@ number\bigint\imath\mp_rat_copy(input_a input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imrat.h:120](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L120) · [imrat.h:123](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L123)
+Source: [imrat.h:120](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L120) · [imrat.h:123](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L123) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_rat_copy](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L123)
 
 
 <a id="method-capi_936f8596980e70a6"></a>
@@ -2655,9 +2815,9 @@ Source: [imrat.h:120](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | — |
-| `radix` | `mp_size` | — |
-| `prec` | `mp_size` | — |
+| `r` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
+| `radix` | `mp_size` | Numeral-system base used for numeric conversion. † |
+| `prec` | `mp_size` | Requested arithmetic precision for the operation. † |
 
 **LMX result type:** `mp_size`.
 
@@ -2677,7 +2837,9 @@ number\bigint\imath\mp_rat_decimal_len(input_r input_radix input_prec)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imrat.h:240](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L240) · [imrat.h:243](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L243)
+Source: [imrat.h:240](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L240) · [imrat.h:243](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L243) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_rat_decimal_len](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L243)
 
 
 <a id="method-capi_895d13f9d2c85fec"></a>
@@ -2687,9 +2849,9 @@ Source: [imrat.h:240](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | — |
-| `ipart` | `mp_int` | — |
-| `fpart` | `mp_rat` | — |
+| `r` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
+| `ipart` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `fpart` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
 
 **LMX result type:** `mp_result`.
 
@@ -2713,7 +2875,9 @@ number\bigint\imath\mp_rat_decompose(input_r input_ipart input_fpart)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imrat.h:168](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L168) · [imrat.h:175](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L175)
+Source: [imrat.h:168](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L168) · [imrat.h:175](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L175) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_rat_decompose](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L175)
 
 
 <a id="method-capi_b8554b551bafdefc"></a>
@@ -2723,8 +2887,8 @@ Source: [imrat.h:168](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | — |
-| `z` | `mp_int` | — |
+| `r` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
+| `z` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `mp_result`.
 
@@ -2744,7 +2908,9 @@ number\bigint\imath\mp_rat_denom(input_r input_z)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imrat.h:111](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L111) · [imrat.h:112](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L112)
+Source: [imrat.h:111](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L111) · [imrat.h:112](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L112) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_rat_denom](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L112)
 
 
 <a id="method-capi_da4c46ca09d72adc"></a>
@@ -2754,7 +2920,7 @@ Source: [imrat.h:111](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | — |
+| `r` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
 
 **LMX result type:** `mp_int`.
 
@@ -2774,7 +2940,9 @@ number\bigint\imath\mp_rat_denom_ref(input_r)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imrat.h:114](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L114) · [imrat.h:115](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L115)
+Source: [imrat.h:114](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L114) · [imrat.h:115](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L115) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_rat_denom_ref](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L115)
 
 
 <a id="method-capi_2b90c0fcb939a8b5"></a>
@@ -2784,9 +2952,9 @@ Source: [imrat.h:114](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_rat` | — |
-| `b` | `mp_rat` | — |
-| `c` | `mp_rat` | — |
+| `a` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
+| `b` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
+| `c` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
 
 **LMX result type:** `mp_result`.
 
@@ -2806,7 +2974,9 @@ number\bigint\imath\mp_rat_div(input_a input_b input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imrat.h:147](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L147) · [imrat.h:149](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L149)
+Source: [imrat.h:147](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L147) · [imrat.h:149](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L149) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_rat_div](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L149)
 
 
 <a id="method-capi_7756f6525637e8ac"></a>
@@ -2816,9 +2986,9 @@ Source: [imrat.h:147](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_rat` | — |
-| `b` | `mp_int` | — |
-| `c` | `mp_rat` | — |
+| `a` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
+| `b` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `c` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
 
 **LMX result type:** `mp_result`.
 
@@ -2838,7 +3008,9 @@ number\bigint\imath\mp_rat_div_int(input_a input_b input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imrat.h:160](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L160) · [imrat.h:162](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L162)
+Source: [imrat.h:160](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L160) · [imrat.h:162](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L162) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_rat_div_int](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L162)
 
 
 <a id="method-capi_6f728d6bf0d2ed23"></a>
@@ -2848,9 +3020,9 @@ Source: [imrat.h:160](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_rat` | — |
+| `a` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
 | `b` | `mp_small` | — |
-| `c` | `mp_rat` | — |
+| `c` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
 
 **LMX result type:** `mp_result`.
 
@@ -2870,7 +3042,9 @@ number\bigint\imath\mp_rat_expt(input_a input_b input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imrat.h:164](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L164) · [imrat.h:166](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L166)
+Source: [imrat.h:164](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L164) · [imrat.h:166](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L166) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_rat_expt](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L166)
 
 
 <a id="method-capi_3b6f7a46509d55ae"></a>
@@ -2880,7 +3054,7 @@ Source: [imrat.h:164](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | — |
+| `r` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
 
 ```c
 void mp_rat_free ( mp_rat r )
@@ -2898,7 +3072,9 @@ number\bigint\imath\mp_rat_free(input_r)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imrat.h:101](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L101) · [imrat.h:103](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L103)
+Source: [imrat.h:101](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L101) · [imrat.h:103](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L103) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_rat_free](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L103)
 
 
 <a id="method-capi_207f48dc405c5b5b"></a>
@@ -2908,7 +3084,7 @@ Source: [imrat.h:101](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | — |
+| `r` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
 
 **LMX result type:** `mp_result`.
 
@@ -2928,7 +3104,9 @@ number\bigint\imath\mp_rat_init(input_r)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imrat.h:57](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L57) · [imrat.h:59](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L59)
+Source: [imrat.h:57](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L57) · [imrat.h:59](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L59) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_rat_init](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L59)
 
 
 <a id="method-capi_b8a62edcae53a666"></a>
@@ -2938,8 +3116,8 @@ Source: [imrat.h:57](https://github.com/creachadair/imath/blob/b7271d04621449a07
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | — |
-| `old` | `mp_rat` | — |
+| `r` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
+| `old` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
 
 **LMX result type:** `mp_result`.
 
@@ -2959,7 +3137,9 @@ number\bigint\imath\mp_rat_init_copy(input_r input_old)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imrat.h:78](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L78) · [imrat.h:80](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L80)
+Source: [imrat.h:78](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L78) · [imrat.h:80](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L80) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_rat_init_copy](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L80)
 
 
 <a id="method-capi_99022c396b0b89b3"></a>
@@ -2969,7 +3149,7 @@ Source: [imrat.h:78](https://github.com/creachadair/imath/blob/b7271d04621449a07
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | — |
+| `r` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
 | `n_prec` | `mp_size` | — |
 | `d_prec` | `mp_size` | — |
 
@@ -2994,7 +3174,9 @@ number\bigint\imath\mp_rat_init_size(input_r input_n_prec input_d_prec)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imrat.h:71](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L71) · [imrat.h:76](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L76)
+Source: [imrat.h:71](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L71) · [imrat.h:76](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L76) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_rat_init_size](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L76)
 
 
 <a id="method-capi_18774102c75c9d7c"></a>
@@ -3004,7 +3186,7 @@ Source: [imrat.h:71](https://github.com/creachadair/imath/blob/b7271d04621449a07
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | — |
+| `r` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
 
 **LMX result type:** `native_bool`.
 
@@ -3024,7 +3206,9 @@ number\bigint\imath\mp_rat_is_integer(input_r)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imrat.h:191](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L191) · [imrat.h:192](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L192)
+Source: [imrat.h:191](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L191) · [imrat.h:192](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L192) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_rat_is_integer](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L192)
 
 
 <a id="method-capi_a803704972e074a1"></a>
@@ -3034,9 +3218,9 @@ Source: [imrat.h:191](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_rat` | — |
-| `b` | `mp_rat` | — |
-| `c` | `mp_rat` | — |
+| `a` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
+| `b` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
+| `c` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
 
 **LMX result type:** `mp_result`.
 
@@ -3056,7 +3240,9 @@ number\bigint\imath\mp_rat_mul(input_a input_b input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imrat.h:144](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L144) · [imrat.h:145](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L145)
+Source: [imrat.h:144](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L144) · [imrat.h:145](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L145) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_rat_mul](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L145)
 
 
 <a id="method-capi_9105874e25186fd0"></a>
@@ -3066,9 +3252,9 @@ Source: [imrat.h:144](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_rat` | — |
-| `b` | `mp_int` | — |
-| `c` | `mp_rat` | — |
+| `a` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
+| `b` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `c` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
 
 **LMX result type:** `mp_result`.
 
@@ -3088,7 +3274,9 @@ number\bigint\imath\mp_rat_mul_int(input_a input_b input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imrat.h:157](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L157) · [imrat.h:158](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L158)
+Source: [imrat.h:157](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L157) · [imrat.h:158](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L158) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_rat_mul_int](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L158)
 
 
 <a id="method-capi_00a85e93572b2406"></a>
@@ -3098,8 +3286,8 @@ Source: [imrat.h:157](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_rat` | — |
-| `c` | `mp_rat` | — |
+| `a` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
+| `c` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
 
 **LMX result type:** `mp_result`.
 
@@ -3119,7 +3307,9 @@ number\bigint\imath\mp_rat_neg(input_a input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imrat.h:131](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L131) · [imrat.h:132](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L132)
+Source: [imrat.h:131](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L131) · [imrat.h:132](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L132) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_rat_neg](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L132)
 
 
 <a id="method-capi_e08e388871cc6a1d"></a>
@@ -3129,8 +3319,8 @@ Source: [imrat.h:131](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | — |
-| `z` | `mp_int` | — |
+| `r` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
+| `z` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `mp_result`.
 
@@ -3150,7 +3340,9 @@ number\bigint\imath\mp_rat_numer(input_r input_z)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imrat.h:105](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L105) · [imrat.h:106](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L106)
+Source: [imrat.h:105](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L105) · [imrat.h:106](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L106) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_rat_numer](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L106)
 
 
 <a id="method-capi_34578fcb3935d52c"></a>
@@ -3160,7 +3352,7 @@ Source: [imrat.h:105](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | — |
+| `r` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
 
 **LMX result type:** `mp_int`.
 
@@ -3180,7 +3372,9 @@ number\bigint\imath\mp_rat_numer_ref(input_r)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imrat.h:108](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L108) · [imrat.h:109](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L109)
+Source: [imrat.h:108](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L108) · [imrat.h:109](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L109) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_rat_numer_ref](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L109)
 
 
 <a id="method-capi_6324c619a1c48b7e"></a>
@@ -3190,9 +3384,9 @@ Source: [imrat.h:108](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | — |
-| `radix` | `mp_size` | — |
-| `str` | `const_char_ptr` | — |
+| `r` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
+| `radix` | `mp_size` | Numeral-system base used for numeric conversion. † |
+| `str` | `const_char_ptr` | Character data processed by this text operation. † |
 | `end` | `@@char` | — |
 
 **LMX result type:** `mp_result`.
@@ -3213,7 +3407,9 @@ number\bigint\imath\mp_rat_read_cdecimal(input_r input_radix input_str input_end
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imrat.h:277](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L277) · [imrat.h:282](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L282)
+Source: [imrat.h:277](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L277) · [imrat.h:282](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L282) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_rat_read_cdecimal](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L282)
 
 
 <a id="method-capi_f1a0b5ecc56967b4"></a>
@@ -3223,9 +3419,9 @@ Source: [imrat.h:277](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | — |
-| `radix` | `mp_size` | — |
-| `str` | `const_char_ptr` | — |
+| `r` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
+| `radix` | `mp_size` | Numeral-system base used for numeric conversion. † |
+| `str` | `const_char_ptr` | Character data processed by this text operation. † |
 | `end` | `@@char` | — |
 
 **LMX result type:** `mp_result`.
@@ -3246,7 +3442,9 @@ number\bigint\imath\mp_rat_read_cstring(input_r input_radix input_str input_end)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imrat.h:250](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L250) · [imrat.h:255](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L255)
+Source: [imrat.h:250](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L250) · [imrat.h:255](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L255) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_rat_read_cstring](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L255)
 
 
 <a id="method-capi_b693b785233c4072"></a>
@@ -3256,9 +3454,9 @@ Source: [imrat.h:250](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | — |
-| `radix` | `mp_size` | — |
-| `str` | `const_char_ptr` | — |
+| `r` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
+| `radix` | `mp_size` | Numeral-system base used for numeric conversion. † |
+| `str` | `const_char_ptr` | Character data processed by this text operation. † |
 
 **LMX result type:** `mp_result`.
 
@@ -3278,7 +3476,9 @@ number\bigint\imath\mp_rat_read_decimal(input_r input_radix input_str)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imrat.h:272](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L272) · [imrat.h:275](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L275)
+Source: [imrat.h:272](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L272) · [imrat.h:275](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L275) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_rat_read_decimal](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L275)
 
 
 <a id="method-capi_5e217f5e6e1ed70a"></a>
@@ -3288,9 +3488,9 @@ Source: [imrat.h:272](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | — |
-| `radix` | `mp_size` | — |
-| `str` | `const_char_ptr` | — |
+| `r` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
+| `radix` | `mp_size` | Numeral-system base used for numeric conversion. † |
+| `str` | `const_char_ptr` | Character data processed by this text operation. † |
 
 **LMX result type:** `mp_result`.
 
@@ -3310,7 +3510,9 @@ number\bigint\imath\mp_rat_read_string(input_r input_radix input_str)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imrat.h:245](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L245) · [imrat.h:248](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L248)
+Source: [imrat.h:245](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L245) · [imrat.h:248](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L248) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_rat_read_string](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L248)
 
 
 <a id="method-capi_c21089cb931a2c21"></a>
@@ -3320,9 +3522,9 @@ Source: [imrat.h:245](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | — |
-| `radix` | `mp_size` | — |
-| `str` | `const_char_ptr` | — |
+| `r` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
+| `radix` | `mp_size` | Numeral-system base used for numeric conversion. † |
+| `str` | `const_char_ptr` | Character data processed by this text operation. † |
 | `end` | `@@char` | — |
 
 **LMX result type:** `mp_result`.
@@ -3356,7 +3558,9 @@ number\bigint\imath\mp_rat_read_ustring(input_r input_radix input_str input_end)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imrat.c:697](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.c#L697) · [imrat.h:258](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L258) · [imrat.h:269](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L269)
+Source: [imrat.c:697](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.c#L697) · [imrat.h:258](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L258) · [imrat.h:269](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L269) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_rat_read_ustring](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L269)
 
 
 <a id="method-capi_093edffecb5608ac"></a>
@@ -3366,8 +3570,8 @@ Source: [imrat.c:697](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_rat` | — |
-| `c` | `mp_rat` | — |
+| `a` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
+| `c` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
 
 **LMX result type:** `mp_result`.
 
@@ -3387,7 +3591,9 @@ number\bigint\imath\mp_rat_recip(input_a input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imrat.h:134](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L134) · [imrat.h:136](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L136)
+Source: [imrat.h:134](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L134) · [imrat.h:136](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L136) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_rat_recip](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L136)
 
 
 <a id="method-capi_6729cd18774009a5"></a>
@@ -3397,7 +3603,7 @@ Source: [imrat.h:134](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | — |
+| `r` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
 
 **LMX result type:** `mp_result`.
 
@@ -3420,7 +3626,9 @@ number\bigint\imath\mp_rat_reduce(input_r)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imrat.h:65](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L65) · [imrat.h:69](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L69)
+Source: [imrat.h:65](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L65) · [imrat.h:69](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L69) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_rat_reduce](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L69)
 
 
 <a id="method-capi_1c8f971181dceefa"></a>
@@ -3430,9 +3638,9 @@ Source: [imrat.h:65](https://github.com/creachadair/imath/blob/b7271d04621449a07
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | — |
-| `numer` | `mp_int` | — |
-| `denom` | `mp_int` | — |
+| `r` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
+| `numer` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `denom` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
 
 **LMX result type:** `mp_result`.
 
@@ -3456,7 +3664,9 @@ number\bigint\imath\mp_rat_set(input_r input_numer input_denom)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imrat.h:82](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L82) · [imrat.h:88](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L88)
+Source: [imrat.h:82](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L82) · [imrat.h:88](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L88) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_rat_set](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L88)
 
 
 <a id="method-capi_3b166587f8914a12"></a>
@@ -3466,7 +3676,7 @@ Source: [imrat.h:82](https://github.com/creachadair/imath/blob/b7271d04621449a07
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | — |
+| `r` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
 | `numer` | `mp_usmall` | — |
 | `denom` | `mp_usmall` | — |
 
@@ -3488,7 +3698,9 @@ number\bigint\imath\mp_rat_set_uvalue(input_r input_numer input_denom)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imrat.h:94](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L94) · [imrat.h:96](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L96)
+Source: [imrat.h:94](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L94) · [imrat.h:96](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L96) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_rat_set_uvalue](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L96)
 
 
 <a id="method-capi_bb4bf10c19d0be68"></a>
@@ -3498,7 +3710,7 @@ Source: [imrat.h:94](https://github.com/creachadair/imath/blob/b7271d04621449a07
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | — |
+| `r` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
 | `numer` | `mp_small` | — |
 | `denom` | `mp_small` | — |
 
@@ -3520,7 +3732,9 @@ number\bigint\imath\mp_rat_set_value(input_r input_numer input_denom)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imrat.h:90](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L90) · [imrat.h:92](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L92)
+Source: [imrat.h:90](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L90) · [imrat.h:92](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L92) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_rat_set_value](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L92)
 
 
 <a id="method-capi_a4bd8d6caacebd86"></a>
@@ -3530,7 +3744,7 @@ Source: [imrat.h:90](https://github.com/creachadair/imath/blob/b7271d04621449a07
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | — |
+| `r` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
 
 **LMX result type:** `mp_sign`.
 
@@ -3550,7 +3764,9 @@ number\bigint\imath\mp_rat_sign(input_r)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imrat.h:117](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L117) · [imrat.h:118](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L118)
+Source: [imrat.h:117](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L117) · [imrat.h:118](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L118) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_rat_sign](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L118)
 
 
 <a id="method-capi_399cc43d1c10239e"></a>
@@ -3560,8 +3776,8 @@ Source: [imrat.h:117](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | — |
-| `radix` | `mp_size` | — |
+| `r` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
+| `radix` | `mp_size` | Numeral-system base used for numeric conversion. † |
 
 **LMX result type:** `mp_size`.
 
@@ -3581,7 +3797,9 @@ number\bigint\imath\mp_rat_string_len(input_r input_radix)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imrat.h:235](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L235) · [imrat.h:238](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L238)
+Source: [imrat.h:235](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L235) · [imrat.h:238](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L238) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_rat_string_len](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L238)
 
 
 <a id="method-capi_9c2acb0d119e956d"></a>
@@ -3591,9 +3809,9 @@ Source: [imrat.h:235](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_rat` | — |
-| `b` | `mp_rat` | — |
-| `c` | `mp_rat` | — |
+| `a` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
+| `b` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
+| `c` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
 
 **LMX result type:** `mp_result`.
 
@@ -3613,7 +3831,9 @@ number\bigint\imath\mp_rat_sub(input_a input_b input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imrat.h:141](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L141) · [imrat.h:142](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L142)
+Source: [imrat.h:141](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L141) · [imrat.h:142](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L142) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_rat_sub](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L142)
 
 
 <a id="method-capi_46f5bce4b1b8dd63"></a>
@@ -3623,9 +3843,9 @@ Source: [imrat.h:141](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `mp_rat` | — |
-| `b` | `mp_int` | — |
-| `c` | `mp_rat` | — |
+| `a` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
+| `b` | `mp_int` | Arbitrary-precision signed integer represented by stored digits, their used/allocated length and a sign. † |
+| `c` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
 
 **LMX result type:** `mp_result`.
 
@@ -3645,7 +3865,9 @@ number\bigint\imath\mp_rat_sub_int(input_a input_b input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imrat.h:154](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L154) · [imrat.h:155](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L155)
+Source: [imrat.h:154](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L154) · [imrat.h:155](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L155) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39) · [imath.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imath.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_rat_sub_int](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L155)
 
 
 <a id="method-capi_d9b61b5273142beb"></a>
@@ -3655,11 +3877,11 @@ Source: [imrat.h:154](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | — |
-| `radix` | `mp_size` | — |
-| `prec` | `mp_size` | — |
+| `r` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
+| `radix` | `mp_size` | Numeral-system base used for numeric conversion. † |
+| `prec` | `mp_size` | Requested arithmetic precision for the operation. † |
 | `round` | `mp_round_mode` | — |
-| `str` | `@char` | — |
+| `str` | `@char` | Character data processed by this text operation. † |
 | `limit` | `int` | — |
 
 **LMX result type:** `mp_result`.
@@ -3702,7 +3924,9 @@ number\bigint\imath\mp_rat_to_decimal(input_r input_radix input_prec input_round
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imrat.h:205](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L205) · [imrat.h:232](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L232)
+Source: [imrat.h:205](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L205) · [imrat.h:232](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L232) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_rat_to_decimal](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L232)
 
 
 <a id="method-capi_70ad8bb14b39f78a"></a>
@@ -3712,7 +3936,7 @@ Source: [imrat.h:205](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | — |
+| `r` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
 | `num` | `@mp_small` | — |
 | `den` | `@mp_small` | — |
 
@@ -3734,7 +3958,9 @@ number\bigint\imath\mp_rat_to_ints(input_r input_num input_den)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imrat.h:194](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L194) · [imrat.h:197](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L197)
+Source: [imrat.h:194](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L194) · [imrat.h:197](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L197) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_rat_to_ints](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L197)
 
 
 <a id="method-capi_b1d2133d4906fdef"></a>
@@ -3744,9 +3970,9 @@ Source: [imrat.h:194](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | — |
-| `radix` | `mp_size` | — |
-| `str` | `@char` | — |
+| `r` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
+| `radix` | `mp_size` | Numeral-system base used for numeric conversion. † |
+| `str` | `@char` | Character data processed by this text operation. † |
 | `limit` | `int` | — |
 
 **LMX result type:** `mp_result`.
@@ -3767,7 +3993,9 @@ number\bigint\imath\mp_rat_to_string(input_r input_radix input_str input_limit)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imrat.h:199](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L199) · [imrat.h:203](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L203)
+Source: [imrat.h:199](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L199) · [imrat.h:203](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L203) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_rat_to_string](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L203)
 
 
 <a id="method-capi_6b770423b24a6e73"></a>
@@ -3777,7 +4005,7 @@ Source: [imrat.h:199](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `mp_rat` | — |
+| `r` | `mp_rat` | Rational number represented by arbitrary-precision integer numerator and denominator. † |
 
 ```c
 void mp_rat_zero ( mp_rat r )
@@ -3795,4 +4023,6 @@ number\bigint\imath\mp_rat_zero(input_r)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [imrat.h:125](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L125) · [imrat.h:126](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L126)
+Source: [imrat.h:125](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L125) · [imrat.h:126](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L126) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: imath: mp_rat_zero](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L126)

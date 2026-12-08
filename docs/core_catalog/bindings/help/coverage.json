@@ -2,10 +2,12 @@
   "components": 181,
   "counts": {
     "arguments": 87672,
+    "arguments_with_inferred_meaning": 17834,
     "arguments_with_lmx_types": 87672,
-    "arguments_with_reviewed_meaning": 26287,
-    "arguments_with_source_prose": 49919,
-    "arguments_without_meaning": 37753,
+    "arguments_with_meaning": 68091,
+    "arguments_with_reviewed_meaning": 44459,
+    "arguments_with_source_prose": 50257,
+    "arguments_without_meaning": 19581,
     "available": 32707,
     "declaration_comment": 17136,
     "declaration_only": 16114,
@@ -15,7 +17,7 @@
     "upstream_usage_excerpts": 649,
     "written_examples": 30
   },
-  "definition": "Source prose coverage counts exact declaration comments or reviewed source-based explanations. Prepared-object contents describe the information held by a value; they do not infer ownership or pointer direction. Generated call shapes are not argument meanings.",
+  "definition": "Meaning coverage includes retained source prose, reviewed source-based explanations and explicitly marked interpretations from names, types and function context. Inferred meanings are counted separately and excluded from source-prose coverage. Prepared-object contents describe the information held by a value; pointer type alone does not establish ownership or direction. Generated call shapes are not argument meanings.",
   "evidence_issues": [
     {
       "actual_sha256": "8608699e573fde6e6bfdb0115304e36f95ea95b378b6d2b76ef7daa6e130609c",
@@ -43,6 +45,19 @@
     }
   ],
   "execution": "NOT_RUN",
+  "external_references": {
+    "english_wikipedia_fallbacks": 6149,
+    "links": 122752,
+    "methods": 33256,
+    "methods_with_links": 33256,
+    "providers": {
+      "devdocs": 33256,
+      "official": 1989,
+      "upstream": 33256,
+      "wikipedia": 54251
+    },
+    "russian_wikipedia_links": 48102
+  },
   "format": "lmx.native-method-help.v1",
   "gaps": [
     "capi_0000e6895c02782f",
@@ -16164,11 +16179,16 @@
     "declaration_documentation": 23632,
     "explicit_async_argument_role": 94,
     "explicit_async_callsite_role": 184,
+    "inferred_definition_role": 1135,
+    "inferred_miniaudio_api_role": 1226,
+    "inferred_native_type_role": 7863,
+    "inferred_operation_role": 6381,
+    "inferred_parameter_role": 1229,
     "khronos_reference": 4768,
     "khronos_registry_parameter_role": 1586,
     "pinned_source_documentation": 7869,
-    "prepared_object_content": 2762,
-    "reviewed_operation_role": 718,
+    "prepared_object_content": 3099,
+    "reviewed_operation_role": 719,
     "reviewed_preprocessed_operation_role": 903,
     "reviewed_unnamed_parameter_role": 14,
     "verified_family": 6694,

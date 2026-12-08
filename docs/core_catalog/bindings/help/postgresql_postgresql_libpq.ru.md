@@ -6,6 +6,8 @@
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
+† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+
 <a id="method-capi_5107febc49b524a0"></a>
 ## `PQbackendPID`
 
@@ -13,7 +15,7 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@const_PGconn` | — |
+| `conn` | `@const_PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 
 **Тип результата LMX:** `int`.
 
@@ -33,7 +35,7 @@ db\sql\postgresql_libpq\PQbackendPID(input_conn)
 
 Источник: [libpq-fe.h:416](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L416)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQbackendPID](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_f8a2286951973cb0"></a>
@@ -43,7 +45,7 @@ db\sql\postgresql_libpq\PQbackendPID(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `@const_PGresult` | — |
+| `res` | `@const_PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -63,7 +65,7 @@ db\sql\postgresql_libpq\PQbinaryTuples(input_res)
 
 Источник: [libpq-fe.h:591](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L591)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQbinaryTuples](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_fa9c4e69f0a819e8"></a>
@@ -73,9 +75,9 @@ db\sql\postgresql_libpq\PQbinaryTuples(input_res)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cancel` | `@PGcancel` | — |
+| `cancel` | `@PGcancel` | Дескриптор отмены запроса PostgreSQL. † |
 | `errbuf` | `@char` | — |
-| `errbufsize` | `int` | — |
+| `errbufsize` | `int` | Длина или размер данных, на которые ссылается `errbuf`. † |
 
 **Тип результата LMX:** `int`.
 
@@ -109,6 +111,8 @@ db\sql\postgresql_libpq\PQcancel(input_cancel input_errbuf input_errbufsize)
 
 Источник: [fe-cancel.c:527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-cancel.c#L527) · [libpq-fe.h:392](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L392) · [libpq-fe.h:393](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L393)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQcancel](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-DEPRECATED) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_70eae5f8c63379e6"></a>
 ## `PQcancelBlocking`
@@ -117,7 +121,7 @@ db\sql\postgresql_libpq\PQcancel(input_cancel input_errbuf input_errbufsize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cancelConn` | `@PGcancelConn` | — |
+| `cancelConn` | `@PGcancelConn` | Дескриптор отмены запроса PostgreSQL. † |
 
 **Тип результата LMX:** `int`.
 
@@ -144,6 +148,8 @@ db\sql\postgresql_libpq\PQcancelBlocking(input_cancelConn)
 
 Источник: [fe-cancel.c:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-cancel.c#L183) · [libpq-fe.h:374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L374) · [libpq-fe.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L375)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQcancelBlocking](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-FUNCTIONS) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_9f97df9e67db915e"></a>
 ## `PQcancelCreate`
@@ -152,7 +158,7 @@ db\sql\postgresql_libpq\PQcancelBlocking(input_cancelConn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 
 **Тип результата LMX:** `@PGcancelConn`.
 
@@ -180,6 +186,8 @@ db\sql\postgresql_libpq\PQcancelCreate(input_conn)
 
 Источник: [fe-cancel.c:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-cancel.c#L58) · [libpq-fe.h:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L368) · [libpq-fe.h:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L369)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQcancelCreate](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-FUNCTIONS) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_c6fb27c4eff24317"></a>
 ## `PQcancelErrorMessage`
@@ -188,7 +196,7 @@ db\sql\postgresql_libpq\PQcancelCreate(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cancelConn` | `@const_PGcancelConn` | — |
+| `cancelConn` | `@const_PGcancelConn` | Дескриптор отмены запроса PostgreSQL. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -212,6 +220,8 @@ db\sql\postgresql_libpq\PQcancelErrorMessage(input_cancelConn)
 
 Источник: [fe-cancel.c:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-cancel.c#L318) · [libpq-fe.h:381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L381)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQcancelErrorMessage](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-FUNCTIONS) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_3e0829bd7543e63f"></a>
 ## `PQcancelFinish`
@@ -220,7 +230,7 @@ db\sql\postgresql_libpq\PQcancelErrorMessage(input_cancelConn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cancelConn` | `@PGcancelConn` | — |
+| `cancelConn` | `@PGcancelConn` | Дескриптор отмены запроса PostgreSQL. † |
 
 ```c
 extern void PQcancelFinish ( PGcancelConn * cancelConn )
@@ -242,6 +252,8 @@ db\sql\postgresql_libpq\PQcancelFinish(input_cancelConn)
 
 Источник: [fe-cancel.c:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-cancel.c#L347) · [libpq-fe.h:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L383)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQcancelFinish](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-FUNCTIONS) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_8994332913ba2743"></a>
 ## `PQcancelPoll`
@@ -250,7 +262,7 @@ db\sql\postgresql_libpq\PQcancelFinish(input_cancelConn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cancelConn` | `@PGcancelConn` | — |
+| `cancelConn` | `@PGcancelConn` | Дескриптор отмены запроса PostgreSQL. † |
 
 **Тип результата LMX:** `PostgresPollingStatusType`.
 
@@ -276,6 +288,8 @@ db\sql\postgresql_libpq\PQcancelPoll(input_cancelConn)
 
 Источник: [fe-cancel.c:220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-cancel.c#L220) · [libpq-fe.h:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L377) · [libpq-fe.h:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L378)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQcancelPoll](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-FUNCTIONS) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_607ebb38b6676160"></a>
 ## `PQcancelReset`
@@ -284,7 +298,7 @@ db\sql\postgresql_libpq\PQcancelPoll(input_cancelConn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cancelConn` | `@PGcancelConn` | — |
+| `cancelConn` | `@PGcancelConn` | Дескриптор отмены запроса PostgreSQL. † |
 
 ```c
 extern void PQcancelReset ( PGcancelConn * cancelConn )
@@ -306,6 +320,8 @@ db\sql\postgresql_libpq\PQcancelReset(input_cancelConn)
 
 Источник: [fe-cancel.c:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-cancel.c#L330) · [libpq-fe.h:382](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L382)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQcancelReset](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-FUNCTIONS) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_4968037a8dbc9cbd"></a>
 ## `PQcancelSocket`
@@ -314,7 +330,7 @@ db\sql\postgresql_libpq\PQcancelReset(input_cancelConn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cancelConn` | `@const_PGcancelConn` | — |
+| `cancelConn` | `@const_PGcancelConn` | Дескриптор отмены запроса PostgreSQL. † |
 
 **Тип результата LMX:** `int`.
 
@@ -338,6 +354,8 @@ db\sql\postgresql_libpq\PQcancelSocket(input_cancelConn)
 
 Источник: [fe-cancel.c:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-cancel.c#L307) · [libpq-fe.h:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L380)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQcancelSocket](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-FUNCTIONS) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_fa5e0b3a6fa019d3"></a>
 ## `PQcancelStart`
@@ -346,7 +364,7 @@ db\sql\postgresql_libpq\PQcancelSocket(input_cancelConn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cancelConn` | `@PGcancelConn` | — |
+| `cancelConn` | `@PGcancelConn` | Дескриптор отмены запроса PostgreSQL. † |
 
 **Тип результата LMX:** `int`.
 
@@ -372,6 +390,8 @@ db\sql\postgresql_libpq\PQcancelStart(input_cancelConn)
 
 Источник: [fe-cancel.c:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-cancel.c#L197) · [libpq-fe.h:371](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L371) · [libpq-fe.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L372)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQcancelStart](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-FUNCTIONS) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_977960365a229020"></a>
 ## `PQcancelStatus`
@@ -380,7 +400,7 @@ db\sql\postgresql_libpq\PQcancelStart(input_cancelConn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cancelConn` | `@const_PGcancelConn` | — |
+| `cancelConn` | `@const_PGcancelConn` | Дескриптор отмены запроса PostgreSQL. † |
 
 **Тип результата LMX:** `ConnStatusType`.
 
@@ -404,6 +424,8 @@ db\sql\postgresql_libpq\PQcancelStatus(input_cancelConn)
 
 Источник: [fe-cancel.c:296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-cancel.c#L296) · [libpq-fe.h:379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L379)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQcancelStatus](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-FUNCTIONS) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_e10be9994d432cd9"></a>
 ## `PQchangePassword`
@@ -412,9 +434,9 @@ db\sql\postgresql_libpq\PQcancelStatus(input_cancelConn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `user` | `const_char_ptr` | — |
-| `passwd` | `const_char_ptr` | — |
+| `passwd` | `const_char_ptr` | Пароль для аутентификации или выработки ключа. † |
 
 **Тип результата LMX:** `@PGresult`.
 
@@ -444,6 +466,8 @@ db\sql\postgresql_libpq\PQchangePassword(input_conn input_user input_passwd)
 
 Источник: [fe-auth.c:1507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-auth.c#L1507) · [libpq-fe.h:812](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L812)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQchangePassword](https://www.postgresql.org/docs/18/libpq-misc.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_90fbffab2fd99ea4"></a>
 ## `PQclear`
@@ -452,7 +476,7 @@ db\sql\postgresql_libpq\PQchangePassword(input_conn input_user input_passwd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `@PGresult` | — |
+| `res` | `@PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
 
 ```c
 extern void PQclear ( PGresult * res )
@@ -494,6 +518,8 @@ db\sql\postgresql_libpq\PQclear(input_res)
 
 Источник: [fe-exec.c:722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L722) · [libpq-fe.h:622](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L622) · [libpq-fe.h:623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L623) · [testlibpq.c:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/postgresql/src/test/examples/testlibpq.c#L56)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQclear](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_8dde6bdd53981b7c"></a>
 ## `PQclientEncoding`
@@ -502,7 +528,7 @@ db\sql\postgresql_libpq\PQclear(input_res)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@const_PGconn` | — |
+| `conn` | `@const_PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 
 **Тип результата LMX:** `int`.
 
@@ -522,7 +548,7 @@ db\sql\postgresql_libpq\PQclientEncoding(input_conn)
 
 Источник: [libpq-fe.h:421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L421)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQclientEncoding](https://www.postgresql.org/docs/18/libpq-control.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_a0999f2735e6cf5f"></a>
@@ -532,7 +558,7 @@ db\sql\postgresql_libpq\PQclientEncoding(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `portal` | `const_char_ptr` | — |
 
 **Тип результата LMX:** `@PGresult`.
@@ -557,6 +583,8 @@ db\sql\postgresql_libpq\PQclosePortal(input_conn input_portal)
 
 Источник: [fe-exec.c:2547](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2547) · [libpq-fe.h:618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L618)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQclosePortal](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_7fb238ddd3fa4ec1"></a>
 ## `PQclosePrepared`
@@ -565,7 +593,7 @@ db\sql\postgresql_libpq\PQclosePortal(input_conn input_portal)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `stmt` | `const_char_ptr` | — |
 
 **Тип результата LMX:** `@PGresult`.
@@ -593,6 +621,8 @@ db\sql\postgresql_libpq\PQclosePrepared(input_conn input_stmt)
 
 Источник: [fe-exec.c:2526](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2526) · [libpq-fe.h:616](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L616) · [libpq-fe.h:617](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L617)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQclosePrepared](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_e34dd28f18bfbe2f"></a>
 ## `PQcmdStatus`
@@ -601,7 +631,7 @@ db\sql\postgresql_libpq\PQclosePrepared(input_conn input_stmt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `@PGresult` | — |
+| `res` | `@PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -621,7 +651,7 @@ db\sql\postgresql_libpq\PQcmdStatus(input_res)
 
 Источник: [libpq-fe.h:600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L600)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQcmdStatus](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-NONSELECT) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_7847128c5218b21a"></a>
@@ -631,7 +661,7 @@ db\sql\postgresql_libpq\PQcmdStatus(input_res)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `@PGresult` | — |
+| `res` | `@PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -654,6 +684,8 @@ db\sql\postgresql_libpq\PQcmdTuples(input_res)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [fe-exec.c:3844](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L3844) · [libpq-fe.h:603](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L603)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQcmdTuples](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-NONSELECT) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_9a1e18835fd02f0a"></a>
@@ -692,6 +724,8 @@ db\sql\postgresql_libpq\PQconndefaults()
 
 Источник: [fe-connect.c:2176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L2176) · [libpq-fe.h:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L345) · [libpq-fe.h:346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L346)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQconndefaults](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_40aedac9b316bbf2"></a>
 ## `PQconnectPoll`
@@ -700,7 +734,7 @@ db\sql\postgresql_libpq\PQconndefaults()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 
 **Тип результата LMX:** `PostgresPollingStatusType`.
 
@@ -736,6 +770,8 @@ db\sql\postgresql_libpq\PQconnectPoll(input_conn)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [fe-connect.c:2880](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L2880) · [libpq-fe.h:328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L328)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQconnectPoll](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_eef84ccdc21c5c80"></a>
@@ -777,6 +813,8 @@ db\sql\postgresql_libpq\PQconnectStart(input_conninfo)
 
 Источник: [fe-connect.c:928](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L928) · [libpq-fe.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L324) · [libpq-fe.h:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L325)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQconnectStart](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_4b1e62b8ab47b6d0"></a>
 ## `PQconnectStartParams`
@@ -816,6 +854,8 @@ db\sql\postgresql_libpq\PQconnectStartParams(input_keywords input_values input_e
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [fe-connect.c:847](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L847) · [libpq-fe.h:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L326)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQconnectStartParams](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_2ddfc3605fd1818d"></a>
@@ -882,6 +922,8 @@ db\sql\postgresql_libpq\PQconnectdb(input_conninfo)
 
 Источник: [fe-connect.c:796](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L796) · [libpq-fe.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L330) · [libpq-fe.h:331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L331) · [testlibpq.c:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/postgresql/src/test/examples/testlibpq.c#L41)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQconnectdb](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_c898e74dc9435a92"></a>
 ## `PQconnectdbParams`
@@ -929,6 +971,8 @@ db\sql\postgresql_libpq\PQconnectdbParams(input_keywords input_values input_expa
 
 Источник: [fe-connect.c:742](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L742) · [libpq-fe.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L332)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQconnectdbParams](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_c3a619e8250a7eeb"></a>
 ## `PQconnectionNeedsPassword`
@@ -937,7 +981,7 @@ db\sql\postgresql_libpq\PQconnectdbParams(input_keywords input_values input_expa
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@const_PGconn` | — |
+| `conn` | `@const_PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 
 **Тип результата LMX:** `int`.
 
@@ -957,7 +1001,7 @@ db\sql\postgresql_libpq\PQconnectionNeedsPassword(input_conn)
 
 Источник: [libpq-fe.h:418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L418)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQconnectionNeedsPassword](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_3567d8859dfc4107"></a>
@@ -967,7 +1011,7 @@ db\sql\postgresql_libpq\PQconnectionNeedsPassword(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@const_PGconn` | — |
+| `conn` | `@const_PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 
 **Тип результата LMX:** `int`.
 
@@ -987,7 +1031,7 @@ db\sql\postgresql_libpq\PQconnectionUsedGSSAPI(input_conn)
 
 Источник: [libpq-fe.h:420](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L420)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQconnectionUsedGSSAPI](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_fd90d2e5a36024f0"></a>
@@ -997,7 +1041,7 @@ db\sql\postgresql_libpq\PQconnectionUsedGSSAPI(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@const_PGconn` | — |
+| `conn` | `@const_PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1017,7 +1061,7 @@ db\sql\postgresql_libpq\PQconnectionUsedPassword(input_conn)
 
 Источник: [libpq-fe.h:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L419)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQconnectionUsedPassword](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_6cf3398d17f83664"></a>
@@ -1027,7 +1071,7 @@ db\sql\postgresql_libpq\PQconnectionUsedPassword(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 
 **Тип результата LMX:** `@PQconninfoOption`.
 
@@ -1050,6 +1094,8 @@ db\sql\postgresql_libpq\PQconninfo(input_conn)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [fe-connect.c:7417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L7417) · [libpq-fe.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L351) · [libpq-fe.h:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L352)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQconninfo](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_52121c86e83cf04b"></a>
@@ -1078,6 +1124,8 @@ db\sql\postgresql_libpq\PQconninfoFree(input_connOptions)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [libpq-fe.h:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L354) · [libpq-fe.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L355)
+
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQconninfoFree](https://www.postgresql.org/docs/18/libpq-misc.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_40dd27759e00f603"></a>
@@ -1119,6 +1167,8 @@ db\sql\postgresql_libpq\PQconninfoParse(input_conninfo input_errmsg)
 
 Источник: [fe-connect.c:6165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L6165) · [libpq-fe.h:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L348) · [libpq-fe.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L349)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQconninfoParse](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_821206aeb06f01c3"></a>
 ## `PQconsumeInput`
@@ -1127,7 +1177,7 @@ db\sql\postgresql_libpq\PQconninfoParse(input_conninfo input_errmsg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1169,6 +1219,8 @@ db\sql\postgresql_libpq\PQconsumeInput(input_conn)
 
 Источник: [fe-exec.c:1995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L1995) · [libpq-fe.h:534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L534) · [testlibpq2.c:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/postgresql/src/test/examples/testlibpq2.c#L132)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQconsumeInput](https://www.postgresql.org/docs/18/libpq-async.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_22661bdf1b8e0445"></a>
 ## `PQcopyResult`
@@ -1177,7 +1229,7 @@ db\sql\postgresql_libpq\PQconsumeInput(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `@const_PGresult` | — |
+| `src` | `@const_PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
 | `flags` | `int` | — |
 
 **Тип результата LMX:** `@PGresult`.
@@ -1215,6 +1267,8 @@ db\sql\postgresql_libpq\PQcopyResult(input_src input_flags)
 
 Источник: [fe-exec.c:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L294) · [libpq-fe.h:637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L637)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQcopyResult](https://www.postgresql.org/docs/18/libpq-misc.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_800110ccae66107f"></a>
 ## `PQdb`
@@ -1223,7 +1277,7 @@ db\sql\postgresql_libpq\PQcopyResult(input_src input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@const_PGconn` | — |
+| `conn` | `@const_PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -1247,6 +1301,8 @@ db\sql\postgresql_libpq\PQdb(input_conn)
 
 Источник: [fe-connect.c:7476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L7476) · [libpq-fe.h:398](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L398) · [libpq-fe.h:399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L399)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQdb](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_fa7bfa6a51611c31"></a>
 ## `PQdefaultAuthDataHook`
@@ -1256,7 +1312,7 @@ db\sql\postgresql_libpq\PQdb(input_conn)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `type` | `PGauthData` | — |
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `data` | `@` | — |
 
 **Тип результата LMX:** `int`.
@@ -1277,7 +1333,7 @@ db\sql\postgresql_libpq\PQdefaultAuthDataHook(input_type input_conn input_data)
 
 Источник: [libpq-fe.h:817](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L817)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_1848d80ca12651af"></a>
@@ -1289,7 +1345,7 @@ db\sql\postgresql_libpq\PQdefaultAuthDataHook(input_type input_conn input_data)
 |---|---|---|
 | `buf` | `@char` | — |
 | `size` | `int` | — |
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1311,6 +1367,8 @@ db\sql\postgresql_libpq\PQdefaultSSLKeyPassHook_OpenSSL(input_buf input_size inp
 
 Источник: [fe-secure-openssl.c:1930](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-secure-openssl.c#L1930) · [libpq-fe.h:831](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L831)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_32b4f45076d1bcd4"></a>
 ## `PQdescribePortal`
@@ -1319,7 +1377,7 @@ db\sql\postgresql_libpq\PQdefaultSSLKeyPassHook_OpenSSL(input_buf input_size inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `portal` | `const_char_ptr` | — |
 
 **Тип результата LMX:** `@PGresult`.
@@ -1345,6 +1403,8 @@ db\sql\postgresql_libpq\PQdescribePortal(input_conn input_portal)
 
 Источник: [fe-exec.c:2481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2481) · [libpq-fe.h:612](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L612)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQdescribePortal](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_3017c31eab3c2758"></a>
 ## `PQdescribePrepared`
@@ -1353,7 +1413,7 @@ db\sql\postgresql_libpq\PQdescribePortal(input_conn input_portal)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `stmt` | `const_char_ptr` | — |
 
 **Тип результата LMX:** `@PGresult`.
@@ -1382,6 +1442,8 @@ db\sql\postgresql_libpq\PQdescribePrepared(input_conn input_stmt)
 
 Источник: [fe-exec.c:2458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2458) · [libpq-fe.h:610](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L610) · [libpq-fe.h:611](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L611)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQdescribePrepared](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_edd8067cef09edd5"></a>
 ## `PQdisplayTuples`
@@ -1390,7 +1452,7 @@ db\sql\postgresql_libpq\PQdescribePrepared(input_conn input_stmt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `@const_PGresult` | — |
+| `res` | `@const_PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
 | `fp` | `@FILE` | Куда направлять вывод. |
 | `fillAlign` | `int` | Дополнять поля пробелами. |
 | `fieldSep` | `const_char_ptr` | Разделитель полей. |
@@ -1414,6 +1476,8 @@ db\sql\postgresql_libpq\PQdisplayTuples(input_res input_fp input_fillAlign input
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [libpq-fe.h:668](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L668) · [libpq-fe.h:671](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L671) · [fe-print.c:608](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-print.c#L608) · [fe-print.c:607](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-print.c#L607) · [fe-print.c:606](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-print.c#L606) · [fe-print.c:609](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-print.c#L609)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_05556c4ba271a7d9"></a>
@@ -1448,6 +1512,8 @@ db\sql\postgresql_libpq\PQdsplen(input_s input_encoding)
 
 Источник: [fe-misc.c:1415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-misc.c#L1415) · [libpq-fe.h:724](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L724) · [libpq-fe.h:725](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L725)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_5023225378f32410"></a>
 ## `PQencryptPassword`
@@ -1456,7 +1522,7 @@ db\sql\postgresql_libpq\PQdsplen(input_s input_encoding)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `passwd` | `const_char_ptr` | — |
+| `passwd` | `const_char_ptr` | Пароль для аутентификации или выработки ключа. † |
 | `user` | `const_char_ptr` | — |
 
 **Тип результата LMX:** `@char`.
@@ -1481,6 +1547,8 @@ db\sql\postgresql_libpq\PQencryptPassword(input_passwd input_user)
 
 Источник: [fe-auth.c:1356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-auth.c#L1356) · [libpq-fe.h:810](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L810)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQencryptPassword](https://www.postgresql.org/docs/18/libpq-misc.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_1d7460c4d5ff70c6"></a>
 ## `PQencryptPasswordConn`
@@ -1489,8 +1557,8 @@ db\sql\postgresql_libpq\PQencryptPassword(input_passwd input_user)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
-| `passwd` | `const_char_ptr` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
+| `passwd` | `const_char_ptr` | Пароль для аутентификации или выработки ключа. † |
 | `user` | `const_char_ptr` | — |
 | `algorithm` | `const_char_ptr` | — |
 
@@ -1521,6 +1589,8 @@ db\sql\postgresql_libpq\PQencryptPasswordConn(input_conn input_passwd input_user
 
 Источник: [fe-auth.c:1383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-auth.c#L1383) · [libpq-fe.h:811](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L811)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQencryptPasswordConn](https://www.postgresql.org/docs/18/libpq-misc.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_a9b3bd3df47a365c"></a>
 ## `PQendcopy`
@@ -1529,7 +1599,7 @@ db\sql\postgresql_libpq\PQencryptPasswordConn(input_conn input_passwd input_user
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1553,6 +1623,8 @@ db\sql\postgresql_libpq\PQendcopy(input_conn)
 
 Источник: [fe-exec.c:2953](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2953) · [libpq-fe.h:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L556)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQendcopy](https://www.postgresql.org/docs/18/libpq-copy.html#LIBPQ-COPY-DEPRECATED) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_ffdc75db7ebfe1a4"></a>
 ## `PQenterPipelineMode`
@@ -1561,7 +1633,7 @@ db\sql\postgresql_libpq\PQendcopy(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1595,6 +1667,8 @@ db\sql\postgresql_libpq\PQenterPipelineMode(input_conn)
 
 Источник: [fe-exec.c:3053](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L3053) · [libpq-fe.h:536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L536) · [libpq-fe.h:537](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L537)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQenterPipelineMode](https://www.postgresql.org/docs/18/libpq-pipeline-mode.html#LIBPQ-PIPELINE-FUNCTIONS) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_420d04f9146dce18"></a>
 ## `PQenv2encoding`
@@ -1625,6 +1699,8 @@ db\sql\postgresql_libpq\PQenv2encoding()
 
 Источник: [fe-misc.c:1425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-misc.c#L1425) · [libpq-fe.h:727](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L727) · [libpq-fe.h:728](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L728)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_54127c46fd5b2190"></a>
 ## `PQerrorMessage`
@@ -1633,7 +1709,7 @@ db\sql\postgresql_libpq\PQenv2encoding()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@const_PGconn` | — |
+| `conn` | `@const_PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -1673,7 +1749,7 @@ db\sql\postgresql_libpq\PQerrorMessage(input_conn)
 
 Источник: [libpq-fe.h:414](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L414) · [testlibpq.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/postgresql/src/test/examples/testlibpq.c#L46)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQerrorMessage](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_4801a5bb6dee5f76"></a>
@@ -1684,7 +1760,7 @@ db\sql\postgresql_libpq\PQerrorMessage(input_conn)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `from` | `const_uchar_ptr` | — |
-| `from_length` | `size_t` | — |
+| `from_length` | `size_t` | Длина или размер данных, на которые ссылается `from`. † |
 | `to_length` | `@size_t` | — |
 
 **Тип результата LMX:** `@uchar`.
@@ -1705,7 +1781,7 @@ db\sql\postgresql_libpq\PQescapeBytea(input_from input_from_length input_to_leng
 
 Источник: [libpq-fe.h:657](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L657)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQescapeBytea](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-ESCAPE-STRING) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_2dcf6f0593c42d6d"></a>
@@ -1715,9 +1791,9 @@ db\sql\postgresql_libpq\PQescapeBytea(input_from input_from_length input_to_leng
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `from` | `const_uchar_ptr` | — |
-| `from_length` | `size_t` | — |
+| `from_length` | `size_t` | Длина или размер данных, на которые ссылается `from`. † |
 | `to_length` | `@size_t` | — |
 
 **Тип результата LMX:** `@uchar`.
@@ -1738,7 +1814,7 @@ db\sql\postgresql_libpq\PQescapeByteaConn(input_conn input_from input_from_lengt
 
 Источник: [libpq-fe.h:649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L649)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQescapeByteaConn](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-ESCAPE-STRING) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_fb072368b8ed0801"></a>
@@ -1748,8 +1824,8 @@ db\sql\postgresql_libpq\PQescapeByteaConn(input_conn input_from input_from_lengt
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
-| `str` | `const_char_ptr` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
+| `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 | `len` | `size_t` | — |
 
 **Тип результата LMX:** `@char`.
@@ -1770,7 +1846,7 @@ db\sql\postgresql_libpq\PQescapeIdentifier(input_conn input_str input_len)
 
 Источник: [libpq-fe.h:648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L648)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQescapeIdentifier](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-ESCAPE-STRING) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_755f7e79098d9688"></a>
@@ -1780,8 +1856,8 @@ db\sql\postgresql_libpq\PQescapeIdentifier(input_conn input_str input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
-| `str` | `const_char_ptr` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
+| `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 | `len` | `size_t` | — |
 
 **Тип результата LMX:** `@char`.
@@ -1802,7 +1878,7 @@ db\sql\postgresql_libpq\PQescapeLiteral(input_conn input_str input_len)
 
 Источник: [libpq-fe.h:647](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L647)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQescapeLiteral](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-ESCAPE-STRING) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_cb809d9831100d05"></a>
@@ -1836,6 +1912,8 @@ db\sql\postgresql_libpq\PQescapeString(input_to input_from input_length)
 
 Источник: [libpq-fe.h:655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L655) · [libpq-fe.h:656](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L656)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQescapeString](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-ESCAPE-STRING) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_7a104d6b4d9c65ba"></a>
 ## `PQescapeStringConn`
@@ -1844,7 +1922,7 @@ db\sql\postgresql_libpq\PQescapeString(input_to input_from input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `to` | `@char` | — |
 | `from` | `const_char_ptr` | — |
 | `length` | `size_t` | — |
@@ -1870,6 +1948,8 @@ db\sql\postgresql_libpq\PQescapeStringConn(input_conn input_to input_from input_
 
 Источник: [libpq-fe.h:643](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L643) · [libpq-fe.h:644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L644)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQescapeStringConn](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-ESCAPE-STRING) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_d8646e2ff435cf8c"></a>
 ## `PQexec`
@@ -1878,7 +1958,7 @@ db\sql\postgresql_libpq\PQescapeStringConn(input_conn input_to input_from input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `query` | `const_char_ptr` | — |
 
 **Тип результата LMX:** `@PGresult`.
@@ -1927,6 +2007,8 @@ db\sql\postgresql_libpq\PQexec(input_conn input_query)
 
 Источник: [fe-exec.c:2267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2267) · [libpq-fe.h:485](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L485) · [libpq-fe.h:486](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L486) · [testlibpq.c:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/postgresql/src/test/examples/testlibpq.c#L51)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQexec](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_7cca44c86807a073"></a>
 ## `PQexecParams`
@@ -1935,7 +2017,7 @@ db\sql\postgresql_libpq\PQexec(input_conn input_query)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `command` | `const_char_ptr` | — |
 | `nParams` | `int` | — |
 | `paramTypes` | `@const_Oid` | — |
@@ -1984,6 +2066,8 @@ db\sql\postgresql_libpq\PQexecParams(input_conn input_command input_nParams inpu
 
 Источник: [fe-exec.c:2288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2288) · [libpq-fe.h:487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L487) · [testlibpq3.c:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/postgresql/src/test/examples/testlibpq3.c#L169)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQexecParams](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_bb1789318fb9f97d"></a>
 ## `PQexecPrepared`
@@ -1992,7 +2076,7 @@ db\sql\postgresql_libpq\PQexecParams(input_conn input_command input_nParams inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `stmtName` | `const_char_ptr` | — |
 | `nParams` | `int` | — |
 | `paramValues` | `const_char_ptr_const_ptr` | — |
@@ -2020,6 +2104,8 @@ db\sql\postgresql_libpq\PQexecPrepared(input_conn input_stmtName input_nParams i
 
 Источник: [fe-exec.c:2334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2334) · [libpq-fe.h:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L498)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQexecPrepared](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_70379624e079ade6"></a>
 ## `PQexitPipelineMode`
@@ -2028,7 +2114,7 @@ db\sql\postgresql_libpq\PQexecPrepared(input_conn input_stmtName input_nParams i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2054,6 +2140,8 @@ db\sql\postgresql_libpq\PQexitPipelineMode(input_conn)
 
 Источник: [fe-exec.c:3093](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L3093) · [libpq-fe.h:538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L538)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQexitPipelineMode](https://www.postgresql.org/docs/18/libpq-pipeline-mode.html#LIBPQ-PIPELINE-FUNCTIONS) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_a917453df7ad9830"></a>
 ## `PQfformat`
@@ -2062,7 +2150,7 @@ db\sql\postgresql_libpq\PQexitPipelineMode(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `@const_PGresult` | — |
+| `res` | `@const_PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
 | `field_num` | `int` | — |
 
 **Тип результата LMX:** `int`.
@@ -2083,7 +2171,7 @@ db\sql\postgresql_libpq\PQfformat(input_res input_field_num)
 
 Источник: [libpq-fe.h:596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L596)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQfformat](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_135fd64ce24116bc"></a>
@@ -2093,7 +2181,7 @@ db\sql\postgresql_libpq\PQfformat(input_res input_field_num)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 
 ```c
 extern void PQfinish ( PGconn * conn )
@@ -2135,6 +2223,8 @@ db\sql\postgresql_libpq\PQfinish(input_conn)
 
 Источник: [fe-connect.c:5302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L5302) · [libpq-fe.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L342) · [libpq-fe.h:343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L343) · [testlibpq.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/postgresql/src/test/examples/testlibpq.c#L16)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQfinish](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_52ce87fc84ba364c"></a>
 ## `PQfireResultCreateEvents`
@@ -2143,8 +2233,8 @@ db\sql\postgresql_libpq\PQfinish(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
-| `res` | `@PGresult` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
+| `res` | `@PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2170,6 +2260,8 @@ db\sql\postgresql_libpq\PQfireResultCreateEvents(input_conn input_res)
 
 Источник: [libpq-events.c:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-events.c#L179) · [libpq-events.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-events.h#L87) · [libpq-events.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-events.h#L88)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQfireResultCreateEvents](https://www.postgresql.org/docs/18/libpq-misc.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_ce7407ccb78bc59e"></a>
 ## `PQflush`
@@ -2178,7 +2270,7 @@ db\sql\postgresql_libpq\PQfireResultCreateEvents(input_conn input_res)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2202,6 +2294,8 @@ db\sql\postgresql_libpq\PQflush(input_conn)
 
 Источник: [fe-exec.c:4029](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L4029) · [libpq-fe.h:566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L566) · [libpq-fe.h:567](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L567)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQflush](https://www.postgresql.org/docs/18/libpq-async.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_10e0f223877bcad8"></a>
 ## `PQfmod`
@@ -2210,7 +2304,7 @@ db\sql\postgresql_libpq\PQflush(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `@const_PGresult` | — |
+| `res` | `@const_PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
 | `field_num` | `int` | — |
 
 **Тип результата LMX:** `int`.
@@ -2231,7 +2325,7 @@ db\sql\postgresql_libpq\PQfmod(input_res input_field_num)
 
 Источник: [libpq-fe.h:599](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L599)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQfmod](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_1ed84f44e7849762"></a>
@@ -2279,6 +2373,8 @@ db\sql\postgresql_libpq\PQfn(input_conn input_fnid input_result_buf input_result
 
 Источник: [fe-exec.c:2975](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2975) · [libpq-fe.h:569](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L569) · [libpq-fe.h:573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L573) · [fe-exec.c:2984](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2984) · [fe-exec.c:2978](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2978) · [fe-exec.c:2979](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2979) · [fe-exec.c:2986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2986) · [fe-exec.c:2980](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2980) · [fe-exec.c:2982](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2982) · [fe-exec.c:2981](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2981)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQfn](https://www.postgresql.org/docs/18/libpq-fastpath.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_19121871f8b2c522"></a>
 ## `PQfname`
@@ -2287,7 +2383,7 @@ db\sql\postgresql_libpq\PQfn(input_conn input_fnid input_result_buf input_result
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `@const_PGresult` | — |
+| `res` | `@const_PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
 | `field_num` | `int` | — |
 
 **Тип результата LMX:** `@char`.
@@ -2330,6 +2426,8 @@ db\sql\postgresql_libpq\PQfname(input_res input_field_num)
 
 Источник: [fe-exec.c:3594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L3594) · [libpq-fe.h:592](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L592) · [testlibpq.c:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/postgresql/src/test/examples/testlibpq.c#L106)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQfname](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_4678cef32a8d0a90"></a>
 ## `PQfnumber`
@@ -2338,7 +2436,7 @@ db\sql\postgresql_libpq\PQfname(input_res input_field_num)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `@const_PGresult` | — |
+| `res` | `@const_PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
 | `field_name` | `const_char_ptr` | — |
 
 **Тип результата LMX:** `int`.
@@ -2386,6 +2484,8 @@ db\sql\postgresql_libpq\PQfnumber(input_res input_field_name)
 
 Источник: [fe-exec.c:3608](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L3608) · [libpq-fe.h:593](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L593) · [testlibpq3.c:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/postgresql/src/test/examples/testlibpq3.c#L69)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQfnumber](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_36b664606c5510c8"></a>
 ## `PQfreeCancel`
@@ -2394,7 +2494,7 @@ db\sql\postgresql_libpq\PQfnumber(input_res input_field_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cancel` | `@PGcancel` | — |
+| `cancel` | `@PGcancel` | Дескриптор отмены запроса PostgreSQL. † |
 
 ```c
 extern void PQfreeCancel ( PGcancel * cancel )
@@ -2415,6 +2515,8 @@ db\sql\postgresql_libpq\PQfreeCancel(input_cancel)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [fe-cancel.c:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-cancel.c#L500) · [libpq-fe.h:389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L389) · [libpq-fe.h:390](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L390)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQfreeCancel](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-DEPRECATED) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_0deeb3a8e58729c6"></a>
@@ -2468,6 +2570,8 @@ db\sql\postgresql_libpq\PQfreemem(input_ptr)
 
 Источник: [fe-exec.c:4056](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L4056) · [libpq-fe.h:625](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L625) · [libpq-fe.h:626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L626) · [testlibpq2.c:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/postgresql/src/test/examples/testlibpq2.c#L138)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQfreemem](https://www.postgresql.org/docs/18/libpq-misc.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_60d272bf93404955"></a>
 ## `PQfsize`
@@ -2476,7 +2580,7 @@ db\sql\postgresql_libpq\PQfreemem(input_ptr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `@const_PGresult` | — |
+| `res` | `@const_PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
 | `field_num` | `int` | — |
 
 **Тип результата LMX:** `int`.
@@ -2497,7 +2601,7 @@ db\sql\postgresql_libpq\PQfsize(input_res input_field_num)
 
 Источник: [libpq-fe.h:598](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L598)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQfsize](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_ab2114117f8cbff1"></a>
@@ -2507,7 +2611,7 @@ db\sql\postgresql_libpq\PQfsize(input_res input_field_num)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `@const_PGresult` | — |
+| `res` | `@const_PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
 | `field_num` | `int` | — |
 
 **Тип результата LMX:** `Oid`.
@@ -2528,7 +2632,7 @@ db\sql\postgresql_libpq\PQftable(input_res input_field_num)
 
 Источник: [libpq-fe.h:594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L594)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQftable](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_2c16cd2c65ad2d13"></a>
@@ -2538,7 +2642,7 @@ db\sql\postgresql_libpq\PQftable(input_res input_field_num)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `@const_PGresult` | — |
+| `res` | `@const_PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
 | `field_num` | `int` | — |
 
 **Тип результата LMX:** `int`.
@@ -2559,7 +2663,7 @@ db\sql\postgresql_libpq\PQftablecol(input_res input_field_num)
 
 Источник: [libpq-fe.h:595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L595)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQftablecol](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_14b0434ee9d70c48"></a>
@@ -2569,7 +2673,7 @@ db\sql\postgresql_libpq\PQftablecol(input_res input_field_num)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `@const_PGresult` | — |
+| `res` | `@const_PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
 | `field_num` | `int` | — |
 
 **Тип результата LMX:** `Oid`.
@@ -2590,7 +2694,7 @@ db\sql\postgresql_libpq\PQftype(input_res input_field_num)
 
 Источник: [libpq-fe.h:597](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L597)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQftype](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_020b185303706717"></a>
@@ -2600,7 +2704,7 @@ db\sql\postgresql_libpq\PQftype(input_res input_field_num)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@const_PGconn` | — |
+| `conn` | `@const_PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2620,7 +2724,7 @@ db\sql\postgresql_libpq\PQfullProtocolVersion(input_conn)
 
 Источник: [libpq-fe.h:412](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L412)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQfullProtocolVersion](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_264f89bca91ebd31"></a>
@@ -2650,6 +2754,8 @@ db\sql\postgresql_libpq\PQgetAuthDataHook()
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQgetAuthDataHook](https://www.postgresql.org/docs/18/libpq-oauth.html#LIBPQ-OAUTH-AUTHDATA-HOOKS) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_a1ffc3e6b9f7ebc7"></a>
 ## `PQgetCancel`
@@ -2658,7 +2764,7 @@ db\sql\postgresql_libpq\PQgetAuthDataHook()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 
 **Тип результата LMX:** `@PGcancel`.
 
@@ -2684,6 +2790,8 @@ db\sql\postgresql_libpq\PQgetCancel(input_conn)
 
 Источник: [fe-cancel.c:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-cancel.c#L358) · [libpq-fe.h:386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L386) · [libpq-fe.h:387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L387)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQgetCancel](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-DEPRECATED) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_3454c7dc13dfc011"></a>
 ## `PQgetCopyData`
@@ -2692,7 +2800,7 @@ db\sql\postgresql_libpq\PQgetCancel(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `buffer` | `@@char` | — |
 | `async` | `int` | — |
 
@@ -2718,6 +2826,8 @@ db\sql\postgresql_libpq\PQgetCopyData(input_conn input_buffer input_async)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [fe-exec.c:2822](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2822) · [libpq-fe.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L549)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQgetCopyData](https://www.postgresql.org/docs/18/libpq-copy.html#LIBPQ-COPY-RECEIVE) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_7d4abc4afccf6035"></a>
@@ -2751,6 +2861,8 @@ db\sql\postgresql_libpq\PQgetCurrentTimeUSec()
 
 Источник: [fe-misc.c:1372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-misc.c#L1372) · [libpq-fe.h:715](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L715) · [libpq-fe.h:716](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L716)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQgetCurrentTimeUSec](https://www.postgresql.org/docs/18/libpq-misc.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_9b5cc8aa80d5d156"></a>
 ## `PQgetResult`
@@ -2759,7 +2871,7 @@ db\sql\postgresql_libpq\PQgetCurrentTimeUSec()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 
 **Тип результата LMX:** `@PGresult`.
 
@@ -2782,6 +2894,8 @@ db\sql\postgresql_libpq\PQgetResult(input_conn)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [fe-exec.c:2067](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2067) · [libpq-fe.h:530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L530)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQgetResult](https://www.postgresql.org/docs/18/libpq-async.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_1387c16ef3c109e8"></a>
@@ -2811,6 +2925,8 @@ db\sql\postgresql_libpq\PQgetSSLKeyPassHook_OpenSSL()
 
 Источник: [fe-secure.c:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-secure.c#L478) · [libpq-fe.h:829](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L829)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQgetSSLKeyPassHook_OpenSSL](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_7e52e6cdc3070775"></a>
 ## `PQgetgssctx`
@@ -2819,7 +2935,7 @@ db\sql\postgresql_libpq\PQgetSSLKeyPassHook_OpenSSL()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 
 **Тип результата LMX:** `@`.
 
@@ -2841,6 +2957,8 @@ db\sql\postgresql_libpq\PQgetgssctx(input_conn)
 
 Источник: [libpq-fe.h:443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L443) · [libpq-fe.h:444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L444)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_90da7a1ea658bc17"></a>
 ## `PQgetisnull`
@@ -2849,7 +2967,7 @@ db\sql\postgresql_libpq\PQgetgssctx(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `@const_PGresult` | — |
+| `res` | `@const_PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
 | `tup_num` | `int` | — |
 | `field_num` | `int` | — |
 
@@ -2873,6 +2991,8 @@ db\sql\postgresql_libpq\PQgetisnull(input_res input_tup_num input_field_num)
 
 Источник: [fe-exec.c:3928](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L3928) · [libpq-fe.h:606](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L606)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQgetisnull](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_7901027b43865f89"></a>
 ## `PQgetlength`
@@ -2881,7 +3001,7 @@ db\sql\postgresql_libpq\PQgetisnull(input_res input_tup_num input_field_num)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `@const_PGresult` | — |
+| `res` | `@const_PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
 | `tup_num` | `int` | — |
 | `field_num` | `int` | — |
 
@@ -2925,6 +3045,8 @@ db\sql\postgresql_libpq\PQgetlength(input_res input_tup_num input_field_num)
 
 Источник: [fe-exec.c:3914](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L3914) · [libpq-fe.h:605](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L605) · [testlibpq3.c:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/postgresql/src/test/examples/testlibpq3.c#L100)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQgetlength](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_1b0657429fc20bba"></a>
 ## `PQgetline`
@@ -2933,7 +3055,7 @@ db\sql\postgresql_libpq\PQgetlength(input_res input_tup_num input_field_num)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `buffer` | `@char` | — |
 | `length` | `int` | — |
 
@@ -2968,6 +3090,8 @@ db\sql\postgresql_libpq\PQgetline(input_conn input_buffer input_length)
 
 Источник: [fe-exec.c:2847](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2847) · [libpq-fe.h:551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L551) · [libpq-fe.h:552](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L552)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQgetline](https://www.postgresql.org/docs/18/libpq-copy.html#LIBPQ-COPY-DEPRECATED) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_d9e4b02283e316a6"></a>
 ## `PQgetlineAsync`
@@ -2976,7 +3100,7 @@ db\sql\postgresql_libpq\PQgetline(input_conn input_buffer input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `buffer` | `@char` | — |
 | `bufsize` | `int` | — |
 
@@ -3011,6 +3135,8 @@ db\sql\postgresql_libpq\PQgetlineAsync(input_conn input_buffer input_bufsize)
 
 Источник: [fe-exec.c:2886](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2886) · [libpq-fe.h:554](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L554)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQgetlineAsync](https://www.postgresql.org/docs/18/libpq-copy.html#LIBPQ-COPY-DEPRECATED) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_65f9a6d1b0e37570"></a>
 ## `PQgetssl`
@@ -3019,7 +3145,7 @@ db\sql\postgresql_libpq\PQgetlineAsync(input_conn input_buffer input_bufsize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 
 **Тип результата LMX:** `@`.
 
@@ -3041,6 +3167,8 @@ db\sql\postgresql_libpq\PQgetssl(input_conn)
 
 Источник: [libpq-fe.h:430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L430) · [libpq-fe.h:432](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L432)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQgetssl](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_71f5881f91148b30"></a>
 ## `PQgetvalue`
@@ -3049,7 +3177,7 @@ db\sql\postgresql_libpq\PQgetssl(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `@const_PGresult` | — |
+| `res` | `@const_PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
 | `tup_num` | `int` | — |
 | `field_num` | `int` | — |
 
@@ -3093,6 +3221,8 @@ db\sql\postgresql_libpq\PQgetvalue(input_res input_tup_num input_field_num)
 
 Источник: [fe-exec.c:3902](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L3902) · [libpq-fe.h:604](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L604) · [testlibpq.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/postgresql/src/test/examples/testlibpq.c#L113)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQgetvalue](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_22504fbe18361486"></a>
 ## `PQgssEncInUse`
@@ -3101,7 +3231,7 @@ db\sql\postgresql_libpq\PQgetvalue(input_res input_tup_num input_field_num)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3125,6 +3255,8 @@ db\sql\postgresql_libpq\PQgssEncInUse(input_conn)
 
 Источник: [fe-secure-gssapi.c:774](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-secure-gssapi.c#L774) · [libpq-fe.h:440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L440) · [libpq-fe.h:441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L441)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_fa1a70c2384010a5"></a>
 ## `PQhost`
@@ -3133,7 +3265,7 @@ db\sql\postgresql_libpq\PQgssEncInUse(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@const_PGconn` | — |
+| `conn` | `@const_PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -3153,7 +3285,7 @@ db\sql\postgresql_libpq\PQhost(input_conn)
 
 Источник: [libpq-fe.h:402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L402)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQhost](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_f345c1bfb592b769"></a>
@@ -3163,7 +3295,7 @@ db\sql\postgresql_libpq\PQhost(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@const_PGconn` | — |
+| `conn` | `@const_PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -3183,7 +3315,7 @@ db\sql\postgresql_libpq\PQhostaddr(input_conn)
 
 Источник: [libpq-fe.h:403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L403)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQhostaddr](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_9a93daf5c6108986"></a>
@@ -3216,6 +3348,8 @@ db\sql\postgresql_libpq\PQinitOpenSSL(input_do_ssl input_do_crypto)
 
 Источник: [fe-secure.c:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-secure.c#L122) · [libpq-fe.h:437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L437) · [libpq-fe.h:438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L438)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQinitOpenSSL](https://www.postgresql.org/docs/18/libpq-ssl.html#LIBPQ-SSL-INITIALIZE) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_6c1fe25e5e449290"></a>
 ## `PQinitSSL`
@@ -3246,6 +3380,8 @@ db\sql\postgresql_libpq\PQinitSSL(input_do_init)
 
 Источник: [fe-secure.c:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-secure.c#L110) · [libpq-fe.h:434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L434) · [libpq-fe.h:435](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L435)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQinitSSL](https://www.postgresql.org/docs/18/libpq-ssl.html#LIBPQ-SSL-INITIALIZE) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_93f307338fee5218"></a>
 ## `PQinstanceData`
@@ -3254,7 +3390,7 @@ db\sql\postgresql_libpq\PQinitSSL(input_do_init)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@const_PGconn` | — |
+| `conn` | `@const_PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `proc` | `PGEventProc` | — |
 
 **Тип результата LMX:** `@`.
@@ -3279,6 +3415,8 @@ db\sql\postgresql_libpq\PQinstanceData(input_conn input_proc)
 
 Источник: [libpq-events.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-events.c#L117) · [libpq-events.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-events.h#L78) · [libpq-events.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-events.h#L79)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQinstanceData](https://www.postgresql.org/docs/18/libpq-events.html#LIBPQ-EVENTS-FUNCS) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_eb9f0e6c4b851751"></a>
 ## `PQisBusy`
@@ -3287,7 +3425,7 @@ db\sql\postgresql_libpq\PQinstanceData(input_conn input_proc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3311,6 +3449,8 @@ db\sql\postgresql_libpq\PQisBusy(input_conn)
 
 Источник: [fe-exec.c:2042](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2042) · [libpq-fe.h:532](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L532) · [libpq-fe.h:533](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L533)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQisBusy](https://www.postgresql.org/docs/18/libpq-async.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_a8465bd2557f87b1"></a>
 ## `PQisnonblocking`
@@ -3319,7 +3459,7 @@ db\sql\postgresql_libpq\PQisBusy(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@const_PGconn` | — |
+| `conn` | `@const_PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3340,6 +3480,8 @@ db\sql\postgresql_libpq\PQisnonblocking(input_conn)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [fe-exec.c:4009](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L4009) · [libpq-fe.h:560](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L560)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQisnonblocking](https://www.postgresql.org/docs/18/libpq-async.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_552ba7505e6ffeff"></a>
@@ -3368,6 +3510,8 @@ db\sql\postgresql_libpq\PQisthreadsafe()
 У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
 Источник: [fe-exec.c:4021](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L4021) · [libpq-fe.h:561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L561)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQisthreadsafe](https://www.postgresql.org/docs/18/libpq-threading.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_51a6709113661bd7"></a>
@@ -3399,6 +3543,8 @@ db\sql\postgresql_libpq\PQlibVersion()
 
 Источник: [fe-misc.c:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-misc.c#L61) · [libpq-fe.h:708](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L708) · [libpq-fe.h:709](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L709)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQlibVersion](https://www.postgresql.org/docs/18/libpq-misc.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_5efa0868403e3496"></a>
 ## `PQmakeEmptyPGresult`
@@ -3407,7 +3553,7 @@ db\sql\postgresql_libpq\PQlibVersion()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `status` | `ExecStatusType` | — |
 
 **Тип результата LMX:** `@PGresult`.
@@ -3434,6 +3580,8 @@ db\sql\postgresql_libpq\PQmakeEmptyPGresult(input_conn input_status)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [fe-exec.c:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L149) · [libpq-fe.h:635](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L635) · [libpq-fe.h:636](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L636)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQmakeEmptyPGresult](https://www.postgresql.org/docs/18/libpq-misc.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_167abcbd36f69441"></a>
@@ -3468,6 +3616,8 @@ db\sql\postgresql_libpq\PQmblen(input_s input_encoding)
 
 Источник: [fe-misc.c:1393](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-misc.c#L1393) · [libpq-fe.h:718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L718) · [libpq-fe.h:719](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L719)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_4f8444466ea33269"></a>
 ## `PQmblenBounded`
@@ -3501,6 +3651,8 @@ db\sql\postgresql_libpq\PQmblenBounded(input_s input_encoding)
 
 Источник: [fe-misc.c:1404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-misc.c#L1404) · [libpq-fe.h:721](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L721) · [libpq-fe.h:722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L722)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_8d25bcfd3a33d199"></a>
 ## `PQnfields`
@@ -3509,7 +3661,7 @@ db\sql\postgresql_libpq\PQmblenBounded(input_s input_encoding)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `@const_PGresult` | — |
+| `res` | `@const_PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3549,7 +3701,7 @@ db\sql\postgresql_libpq\PQnfields(input_res)
 
 Источник: [libpq-fe.h:590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L590) · [testlibpq.c:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/postgresql/src/test/examples/testlibpq.c#L104)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQnfields](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_1c54b57dc0028e9e"></a>
@@ -3559,7 +3711,7 @@ db\sql\postgresql_libpq\PQnfields(input_res)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 
 **Тип результата LMX:** `@PGnotify`.
 
@@ -3609,6 +3761,8 @@ db\sql\postgresql_libpq\PQnotifies(input_conn)
 
 Источник: [fe-exec.c:2670](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2670) · [libpq-fe.h:543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L543) · [libpq-fe.h:544](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L544) · [testlibpq2.c:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/postgresql/src/test/examples/testlibpq2.c#L133)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQnotifies](https://www.postgresql.org/docs/18/libpq-notify.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_a14ba45879f8d0ca"></a>
 ## `PQnparams`
@@ -3617,7 +3771,7 @@ db\sql\postgresql_libpq\PQnotifies(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `@const_PGresult` | — |
+| `res` | `@const_PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3639,6 +3793,8 @@ db\sql\postgresql_libpq\PQnparams(input_res)
 
 Источник: [fe-exec.c:3942](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L3942) · [libpq-fe.h:607](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L607)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQnparams](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_71abeabd8e94a5cd"></a>
 ## `PQntuples`
@@ -3647,7 +3803,7 @@ db\sql\postgresql_libpq\PQnparams(input_res)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `@const_PGresult` | — |
+| `res` | `@const_PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3687,7 +3843,7 @@ db\sql\postgresql_libpq\PQntuples(input_res)
 
 Источник: [libpq-fe.h:589](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L589) · [testlibpq.c:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/postgresql/src/test/examples/testlibpq.c#L110)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQntuples](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_b9e0d4879b63ac42"></a>
@@ -3697,7 +3853,7 @@ db\sql\postgresql_libpq\PQntuples(input_res)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `@const_PGresult` | — |
+| `res` | `@const_PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -3719,7 +3875,9 @@ db\sql\postgresql_libpq\PQoidStatus(input_res)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [fe-exec.c:3790](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L3790) · [libpq-fe.h:601](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L601) · [libpq-fe.h:601](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L601)
+Источник: [fe-exec.c:3790](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L3790) · [libpq-fe.h:601](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L601)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQoidStatus](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-NONSELECT) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_1b8dba7f43977f57"></a>
@@ -3729,7 +3887,7 @@ db\sql\postgresql_libpq\PQoidStatus(input_res)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `@const_PGresult` | — |
+| `res` | `@const_PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
 
 **Тип результата LMX:** `Oid`.
 
@@ -3751,7 +3909,9 @@ db\sql\postgresql_libpq\PQoidValue(input_res)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [fe-exec.c:3818](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L3818) · [libpq-fe.h:602](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L602) · [libpq-fe.h:602](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L602)
+Источник: [fe-exec.c:3818](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L3818) · [libpq-fe.h:602](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L602)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQoidValue](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-NONSELECT) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_659cd3481e2a06ac"></a>
@@ -3761,7 +3921,7 @@ db\sql\postgresql_libpq\PQoidValue(input_res)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@const_PGconn` | — |
+| `conn` | `@const_PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -3781,7 +3941,7 @@ db\sql\postgresql_libpq\PQoptions(input_conn)
 
 Источник: [libpq-fe.h:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L406)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQoptions](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_6a20c39eea6ac8ad"></a>
@@ -3791,7 +3951,7 @@ db\sql\postgresql_libpq\PQoptions(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@const_PGconn` | — |
+| `conn` | `@const_PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `paramName` | `const_char_ptr` | — |
 
 **Тип результата LMX:** `const_char_ptr`.
@@ -3812,7 +3972,7 @@ db\sql\postgresql_libpq\PQparameterStatus(input_conn input_paramName)
 
 Источник: [libpq-fe.h:409](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L409)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQparameterStatus](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_8b8b260757aca338"></a>
@@ -3822,7 +3982,7 @@ db\sql\postgresql_libpq\PQparameterStatus(input_conn input_paramName)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `@const_PGresult` | — |
+| `res` | `@const_PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
 | `param_num` | `int` | — |
 
 **Тип результата LMX:** `Oid`.
@@ -3845,6 +4005,8 @@ db\sql\postgresql_libpq\PQparamtype(input_res input_param_num)
 
 Источник: [fe-exec.c:3953](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L3953) · [libpq-fe.h:608](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L608)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQparamtype](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_fe7ea39cdccb8474"></a>
 ## `PQpass`
@@ -3853,7 +4015,7 @@ db\sql\postgresql_libpq\PQparamtype(input_res input_param_num)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@const_PGconn` | — |
+| `conn` | `@const_PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -3873,7 +4035,7 @@ db\sql\postgresql_libpq\PQpass(input_conn)
 
 Источник: [libpq-fe.h:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L401)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQpass](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_6e2d3baf67cf8618"></a>
@@ -3906,6 +4068,8 @@ db\sql\postgresql_libpq\PQping(input_conninfo)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [fe-connect.c:830](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L830) · [libpq-fe.h:562](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L562)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQping](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_f7efc3a945203fa4"></a>
@@ -3941,6 +4105,8 @@ db\sql\postgresql_libpq\PQpingParams(input_keywords input_values input_expand_db
 
 Источник: [fe-connect.c:777](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L777) · [libpq-fe.h:563](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L563)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQpingParams](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_a1726c6d25f486d3"></a>
 ## `PQpipelineStatus`
@@ -3949,7 +4115,7 @@ db\sql\postgresql_libpq\PQpingParams(input_keywords input_values input_expand_db
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@const_PGconn` | — |
+| `conn` | `@const_PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 
 **Тип результата LMX:** `PGpipelineStatus`.
 
@@ -3969,7 +4135,7 @@ db\sql\postgresql_libpq\PQpipelineStatus(input_conn)
 
 Источник: [libpq-fe.h:417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L417)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQpipelineStatus](https://www.postgresql.org/docs/18/libpq-pipeline-mode.html#LIBPQ-PIPELINE-FUNCTIONS) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_6eba9f66de093279"></a>
@@ -3979,7 +4145,7 @@ db\sql\postgresql_libpq\PQpipelineStatus(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4001,6 +4167,8 @@ db\sql\postgresql_libpq\PQpipelineSync(input_conn)
 
 Источник: [fe-exec.c:3298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L3298) · [libpq-fe.h:539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L539)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQpipelineSync](https://www.postgresql.org/docs/18/libpq-pipeline-mode.html#LIBPQ-PIPELINE-FUNCTIONS) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_608f8b8d54740278"></a>
 ## `PQport`
@@ -4009,7 +4177,7 @@ db\sql\postgresql_libpq\PQpipelineSync(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@const_PGconn` | — |
+| `conn` | `@const_PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -4029,7 +4197,7 @@ db\sql\postgresql_libpq\PQport(input_conn)
 
 Источник: [libpq-fe.h:404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L404)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQport](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_bc7928d0325a346f"></a>
@@ -4039,7 +4207,7 @@ db\sql\postgresql_libpq\PQport(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `stmtName` | `const_char_ptr` | — |
 | `query` | `const_char_ptr` | — |
 | `nParams` | `int` | — |
@@ -4069,6 +4237,8 @@ db\sql\postgresql_libpq\PQprepare(input_conn input_stmtName input_query input_nP
 
 Источник: [fe-exec.c:2311](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2311) · [libpq-fe.h:495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L495)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQprepare](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_2014a73354f65f9c"></a>
 ## `PQprint`
@@ -4078,7 +4248,7 @@ db\sql\postgresql_libpq\PQprepare(input_conn input_stmtName input_query input_nP
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `fout` | `@FILE` | Output stream. |
-| `res` | `@const_PGresult` | — |
+| `res` | `@const_PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
 | `po` | `@const_PQprintOpt` | — |
 
 ```c
@@ -4105,7 +4275,9 @@ db\sql\postgresql_libpq\PQprint(input_fout input_res input_po)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [fe-print.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-print.c#L55) · [libpq-fe.h:662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L662) · [libpq-fe.h:664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L664) · [libpq-fe.h:664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L664)
+Источник: [fe-print.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-print.c#L55) · [libpq-fe.h:662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L662) · [libpq-fe.h:664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L664)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQprint](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_de477fb6bc7fe76f"></a>
@@ -4115,7 +4287,7 @@ db\sql\postgresql_libpq\PQprint(input_fout input_res input_po)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `@const_PGresult` | — |
+| `res` | `@const_PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
 | `fout` | `@FILE` | Output stream. |
 | `PrintAttNames` | `int` | Выводить ли имена attributes. |
 | `TerseOutput` | `int` | Выводить ли вертикальные разделители. |
@@ -4137,6 +4309,8 @@ db\sql\postgresql_libpq\PQprintTuples(input_res input_fout input_PrintAttNames i
 
 Источник: [libpq-fe.h:678](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L678) · [fe-print.c:704](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-print.c#L704) · [fe-print.c:705](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-print.c#L705) · [fe-print.c:706](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-print.c#L706) · [fe-print.c:703](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-print.c#L703)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_1536917162c64970"></a>
 ## `PQprotocolVersion`
@@ -4145,7 +4319,7 @@ db\sql\postgresql_libpq\PQprintTuples(input_res input_fout input_PrintAttNames i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@const_PGconn` | — |
+| `conn` | `@const_PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4165,7 +4339,7 @@ db\sql\postgresql_libpq\PQprotocolVersion(input_conn)
 
 Источник: [libpq-fe.h:411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L411)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQprotocolVersion](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_dc07b41fde6a582f"></a>
@@ -4175,9 +4349,9 @@ db\sql\postgresql_libpq\PQprotocolVersion(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `buffer` | `const_char_ptr` | — |
-| `nbytes` | `int` | — |
+| `nbytes` | `int` | Объём данных в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4203,6 +4377,8 @@ db\sql\postgresql_libpq\PQputCopyData(input_conn input_buffer input_nbytes)
 
 Источник: [fe-exec.c:2705](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2705) · [libpq-fe.h:546](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L546) · [libpq-fe.h:547](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L547)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQputCopyData](https://www.postgresql.org/docs/18/libpq-copy.html#LIBPQ-COPY-SEND) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_d8bd8e97a94ab97e"></a>
 ## `PQputCopyEnd`
@@ -4211,7 +4387,7 @@ db\sql\postgresql_libpq\PQputCopyData(input_conn input_buffer input_nbytes)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `errormsg` | `const_char_ptr` | — |
 
 **Тип результата LMX:** `int`.
@@ -4238,6 +4414,8 @@ db\sql\postgresql_libpq\PQputCopyEnd(input_conn input_errormsg)
 
 Источник: [fe-exec.c:2758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2758) · [libpq-fe.h:548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L548)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQputCopyEnd](https://www.postgresql.org/docs/18/libpq-copy.html#LIBPQ-COPY-SEND) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_8c4e46202d2e9589"></a>
 ## `PQputline`
@@ -4246,8 +4424,8 @@ db\sql\postgresql_libpq\PQputCopyEnd(input_conn input_errormsg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
-| `string` | `const_char_ptr` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
+| `string` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4271,6 +4449,8 @@ db\sql\postgresql_libpq\PQputline(input_conn input_string)
 
 Источник: [fe-exec.c:2926](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2926) · [libpq-fe.h:553](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L553)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQputline](https://www.postgresql.org/docs/18/libpq-copy.html#LIBPQ-COPY-DEPRECATED) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_bb0dc4c26c535b9a"></a>
 ## `PQputnbytes`
@@ -4279,9 +4459,9 @@ db\sql\postgresql_libpq\PQputline(input_conn input_string)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `buffer` | `const_char_ptr` | — |
-| `nbytes` | `int` | — |
+| `nbytes` | `int` | Объём данных в байтах. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4303,6 +4483,8 @@ db\sql\postgresql_libpq\PQputnbytes(input_conn input_buffer input_nbytes)
 
 Источник: [fe-exec.c:2940](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2940) · [libpq-fe.h:555](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L555)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQputnbytes](https://www.postgresql.org/docs/18/libpq-copy.html#LIBPQ-COPY-DEPRECATED) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_a6ab7031e747b0a8"></a>
 ## `PQregisterEventProc`
@@ -4311,7 +4493,7 @@ db\sql\postgresql_libpq\PQputnbytes(input_conn input_buffer input_nbytes)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `proc` | `PGEventProc` | — |
 | `name` | `const_char_ptr` | — |
 | `passThrough` | `@` | — |
@@ -4347,6 +4529,8 @@ db\sql\postgresql_libpq\PQregisterEventProc(input_conn input_proc input_name inp
 
 Источник: [libpq-events.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-events.c#L21) · [libpq-events.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-events.h#L71) · [libpq-events.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-events.h#L72)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQregisterEventProc](https://www.postgresql.org/docs/18/libpq-events.html#LIBPQ-EVENTS-FUNCS) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_972d55051d9c385c"></a>
 ## `PQregisterThreadLock`
@@ -4377,6 +4561,8 @@ db\sql\postgresql_libpq\PQregisterThreadLock(input_newhandler)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_24f9f58d02f19d73"></a>
 ## `PQrequestCancel`
@@ -4385,7 +4571,7 @@ db\sql\postgresql_libpq\PQregisterThreadLock(input_newhandler)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4414,6 +4600,8 @@ db\sql\postgresql_libpq\PQrequestCancel(input_conn)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [fe-cancel.c:739](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-cancel.c#L739) · [libpq-fe.h:395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L395) · [libpq-fe.h:396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L396)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQrequestCancel](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-DEPRECATED) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_531a7731b7f2a7e5"></a>
@@ -4445,6 +4633,8 @@ db\sql\postgresql_libpq\PQresStatus(input_status)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQresStatus](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_2a5e68a16c1c201c"></a>
 ## `PQreset`
@@ -4453,7 +4643,7 @@ db\sql\postgresql_libpq\PQresStatus(input_status)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 
 ```c
 extern void PQreset ( PGconn * conn )
@@ -4475,6 +4665,8 @@ db\sql\postgresql_libpq\PQreset(input_conn)
 
 Источник: [fe-connect.c:5316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L5316) · [libpq-fe.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L365) · [libpq-fe.h:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L366)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQreset](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_c1e3bbf5e177a551"></a>
 ## `PQresetPoll`
@@ -4483,7 +4675,7 @@ db\sql\postgresql_libpq\PQreset(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 
 **Тип результата LMX:** `PostgresPollingStatusType`.
 
@@ -4505,6 +4697,8 @@ db\sql\postgresql_libpq\PQresetPoll(input_conn)
 
 Источник: [fe-connect.c:5367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L5367) · [libpq-fe.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L363)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQresetPoll](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_fb6b9afa7f627f9e"></a>
 ## `PQresetStart`
@@ -4513,7 +4707,7 @@ db\sql\postgresql_libpq\PQresetPoll(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4538,6 +4732,8 @@ db\sql\postgresql_libpq\PQresetStart(input_conn)
 
 Источник: [fe-connect.c:5347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L5347) · [libpq-fe.h:361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L361) · [libpq-fe.h:362](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L362)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQresetStart](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_6599626b902f959a"></a>
 ## `PQresultAlloc`
@@ -4546,7 +4742,7 @@ db\sql\postgresql_libpq\PQresetStart(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `@PGresult` | — |
+| `res` | `@PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
 | `nBytes` | `size_t` | — |
 
 **Тип результата LMX:** `@`.
@@ -4571,6 +4767,8 @@ db\sql\postgresql_libpq\PQresultAlloc(input_res input_nBytes)
 
 Источник: [fe-exec.c:537](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L537) · [libpq-fe.h:639](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L639)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQresultAlloc](https://www.postgresql.org/docs/18/libpq-misc.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_086dd6fd63d07323"></a>
 ## `PQresultErrorField`
@@ -4579,7 +4777,7 @@ db\sql\postgresql_libpq\PQresultAlloc(input_res input_nBytes)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `@const_PGresult` | — |
+| `res` | `@const_PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
 | `fieldcode` | `int` | — |
 
 **Тип результата LMX:** `@char`.
@@ -4600,7 +4798,7 @@ db\sql\postgresql_libpq\PQresultErrorField(input_res input_fieldcode)
 
 Источник: [libpq-fe.h:588](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L588)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQresultErrorField](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_d426753168b4a60d"></a>
@@ -4610,7 +4808,7 @@ db\sql\postgresql_libpq\PQresultErrorField(input_res input_fieldcode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `@const_PGresult` | — |
+| `res` | `@const_PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -4630,7 +4828,7 @@ db\sql\postgresql_libpq\PQresultErrorMessage(input_res)
 
 Источник: [libpq-fe.h:584](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L584)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQresultErrorMessage](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_f33a274741a4c5ab"></a>
@@ -4640,7 +4838,7 @@ db\sql\postgresql_libpq\PQresultErrorMessage(input_res)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `result` | `@const_PGresult` | — |
+| `result` | `@const_PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
 | `proc` | `PGEventProc` | — |
 
 **Тип результата LMX:** `@`.
@@ -4665,6 +4863,8 @@ db\sql\postgresql_libpq\PQresultInstanceData(input_result input_proc)
 
 Источник: [libpq-events.c:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-events.c#L161) · [libpq-events.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-events.h#L84) · [libpq-events.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-events.h#L85)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQresultInstanceData](https://www.postgresql.org/docs/18/libpq-events.html#LIBPQ-EVENTS-FUNCS) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_0c74532658c20014"></a>
 ## `PQresultMemorySize`
@@ -4673,7 +4873,7 @@ db\sql\postgresql_libpq\PQresultInstanceData(input_result input_proc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `@const_PGresult` | — |
+| `res` | `@const_PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -4695,6 +4895,8 @@ db\sql\postgresql_libpq\PQresultMemorySize(input_res)
 
 Источник: [fe-exec.c:664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L664) · [libpq-fe.h:640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L640)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQresultMemorySize](https://www.postgresql.org/docs/18/libpq-misc.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_25ba80f8b21d591c"></a>
 ## `PQresultSetInstanceData`
@@ -4703,7 +4905,7 @@ db\sql\postgresql_libpq\PQresultMemorySize(input_res)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `result` | `@PGresult` | — |
+| `result` | `@PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
 | `proc` | `PGEventProc` | — |
 | `data` | `@` | — |
 
@@ -4730,6 +4932,8 @@ db\sql\postgresql_libpq\PQresultSetInstanceData(input_result input_proc input_da
 
 Источник: [libpq-events.c:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-events.c#L137) · [libpq-events.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-events.h#L81) · [libpq-events.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-events.h#L82)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQresultSetInstanceData](https://www.postgresql.org/docs/18/libpq-events.html#LIBPQ-EVENTS-FUNCS) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_7caee68362a66b3e"></a>
 ## `PQresultStatus`
@@ -4738,7 +4942,7 @@ db\sql\postgresql_libpq\PQresultSetInstanceData(input_result input_proc input_da
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `@const_PGresult` | — |
+| `res` | `@const_PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
 
 **Тип результата LMX:** `ExecStatusType`.
 
@@ -4782,6 +4986,8 @@ db\sql\postgresql_libpq\PQresultStatus(input_res)
 
 Источник: [fe-exec.c:3439](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L3439) · [libpq-fe.h:581](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L581) · [libpq-fe.h:582](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L582) · [testlibpq.c:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/postgresql/src/test/examples/testlibpq.c#L53)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQresultStatus](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_db30008ed106c43f"></a>
 ## `PQresultVerboseErrorMessage`
@@ -4790,7 +4996,7 @@ db\sql\postgresql_libpq\PQresultStatus(input_res)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `@const_PGresult` | — |
+| `res` | `@const_PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
 | `verbosity` | `PGVerbosity` | — |
 | `show_context` | `PGContextVisibility` | — |
 
@@ -4812,7 +5018,7 @@ db\sql\postgresql_libpq\PQresultVerboseErrorMessage(input_res input_verbosity in
 
 Источник: [libpq-fe.h:585](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L585)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQresultVerboseErrorMessage](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_1574e6bb85dda079"></a>
@@ -4822,7 +5028,7 @@ db\sql\postgresql_libpq\PQresultVerboseErrorMessage(input_res input_verbosity in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `portal` | `const_char_ptr` | — |
 
 **Тип результата LMX:** `int`.
@@ -4845,6 +5051,8 @@ db\sql\postgresql_libpq\PQsendClosePortal(input_conn input_portal)
 
 Источник: [fe-exec.c:2578](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2578) · [libpq-fe.h:620](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L620)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsendClosePortal](https://www.postgresql.org/docs/18/libpq-async.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_18d98ab5b962c8d6"></a>
 ## `PQsendClosePrepared`
@@ -4853,7 +5061,7 @@ db\sql\postgresql_libpq\PQsendClosePortal(input_conn input_portal)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `stmt` | `const_char_ptr` | — |
 
 **Тип результата LMX:** `int`.
@@ -4876,6 +5084,8 @@ db\sql\postgresql_libpq\PQsendClosePrepared(input_conn input_stmt)
 
 Источник: [fe-exec.c:2565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2565) · [libpq-fe.h:619](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L619)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsendClosePrepared](https://www.postgresql.org/docs/18/libpq-async.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_5769a7bbf6a50c23"></a>
 ## `PQsendDescribePortal`
@@ -4884,7 +5094,7 @@ db\sql\postgresql_libpq\PQsendClosePrepared(input_conn input_stmt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `portal` | `const_char_ptr` | — |
 
 **Тип результата LMX:** `int`.
@@ -4907,6 +5117,8 @@ db\sql\postgresql_libpq\PQsendDescribePortal(input_conn input_portal)
 
 Источник: [fe-exec.c:2513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2513) · [libpq-fe.h:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L614)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsendDescribePortal](https://www.postgresql.org/docs/18/libpq-async.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_45aaef07403f834e"></a>
 ## `PQsendDescribePrepared`
@@ -4915,7 +5127,7 @@ db\sql\postgresql_libpq\PQsendDescribePortal(input_conn input_portal)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `stmt` | `const_char_ptr` | — |
 
 **Тип результата LMX:** `int`.
@@ -4938,6 +5150,8 @@ db\sql\postgresql_libpq\PQsendDescribePrepared(input_conn input_stmt)
 
 Источник: [fe-exec.c:2500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2500) · [libpq-fe.h:613](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L613)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsendDescribePrepared](https://www.postgresql.org/docs/18/libpq-async.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_dc3d7031404d37d9"></a>
 ## `PQsendFlushRequest`
@@ -4946,7 +5160,7 @@ db\sql\postgresql_libpq\PQsendDescribePrepared(input_conn input_stmt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4968,6 +5182,8 @@ db\sql\postgresql_libpq\PQsendFlushRequest(input_conn)
 
 Источник: [fe-exec.c:3396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L3396) · [libpq-fe.h:540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L540)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsendFlushRequest](https://www.postgresql.org/docs/18/libpq-pipeline-mode.html#LIBPQ-PIPELINE-FUNCTIONS) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_500ec2cf085a9f76"></a>
 ## `PQsendPipelineSync`
@@ -4976,7 +5192,7 @@ db\sql\postgresql_libpq\PQsendFlushRequest(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4998,6 +5214,8 @@ db\sql\postgresql_libpq\PQsendPipelineSync(input_conn)
 
 Источник: [fe-exec.c:3308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L3308) · [libpq-fe.h:541](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L541)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsendPipelineSync](https://www.postgresql.org/docs/18/libpq-pipeline-mode.html#LIBPQ-PIPELINE-FUNCTIONS) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_f7b62e287666405b"></a>
 ## `PQsendPrepare`
@@ -5006,7 +5224,7 @@ db\sql\postgresql_libpq\PQsendPipelineSync(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `stmtName` | `const_char_ptr` | — |
 | `query` | `const_char_ptr` | — |
 | `nParams` | `int` | — |
@@ -5032,6 +5250,8 @@ db\sql\postgresql_libpq\PQsendPrepare(input_conn input_stmtName input_query inpu
 
 Источник: [fe-exec.c:1545](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L1545) · [libpq-fe.h:518](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L518)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsendPrepare](https://www.postgresql.org/docs/18/libpq-async.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_21d3c3e6b8fb80da"></a>
 ## `PQsendQuery`
@@ -5040,7 +5260,7 @@ db\sql\postgresql_libpq\PQsendPrepare(input_conn input_stmtName input_query inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `query` | `const_char_ptr` | — |
 
 **Тип результата LMX:** `int`.
@@ -5067,6 +5287,8 @@ db\sql\postgresql_libpq\PQsendQuery(input_conn input_query)
 
 Источник: [fe-exec.c:1422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L1422) · [libpq-fe.h:506](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L506) · [libpq-fe.h:509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L509)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsendQuery](https://www.postgresql.org/docs/18/libpq-async.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_f666e02076d960fb"></a>
 ## `PQsendQueryParams`
@@ -5075,7 +5297,7 @@ db\sql\postgresql_libpq\PQsendQuery(input_conn input_query)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `command` | `const_char_ptr` | — |
 | `nParams` | `int` | — |
 | `paramTypes` | `@const_Oid` | — |
@@ -5104,6 +5326,8 @@ db\sql\postgresql_libpq\PQsendQueryParams(input_conn input_command input_nParams
 
 Источник: [fe-exec.c:1504](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L1504) · [libpq-fe.h:510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L510)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsendQueryParams](https://www.postgresql.org/docs/18/libpq-async.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_58f09a7b71f4a2ea"></a>
 ## `PQsendQueryPrepared`
@@ -5112,7 +5336,7 @@ db\sql\postgresql_libpq\PQsendQueryParams(input_conn input_command input_nParams
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `stmtName` | `const_char_ptr` | — |
 | `nParams` | `int` | — |
 | `paramValues` | `const_char_ptr_const_ptr` | — |
@@ -5140,6 +5364,8 @@ db\sql\postgresql_libpq\PQsendQueryPrepared(input_conn input_stmtName input_nPar
 
 Источник: [fe-exec.c:1644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L1644) · [libpq-fe.h:521](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L521)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsendQueryPrepared](https://www.postgresql.org/docs/18/libpq-async.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_49d20a699dab8821"></a>
 ## `PQserverVersion`
@@ -5148,7 +5374,7 @@ db\sql\postgresql_libpq\PQsendQueryPrepared(input_conn input_stmtName input_nPar
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@const_PGconn` | — |
+| `conn` | `@const_PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5168,7 +5394,7 @@ db\sql\postgresql_libpq\PQserverVersion(input_conn)
 
 Источник: [libpq-fe.h:413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L413)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQserverVersion](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_4862c38c91fee26c"></a>
@@ -5198,6 +5424,8 @@ db\sql\postgresql_libpq\PQsetAuthDataHook(input_hook)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsetAuthDataHook](https://www.postgresql.org/docs/18/libpq-oauth.html#LIBPQ-OAUTH-AUTHDATA-HOOKS) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_27d2dc7177d1c7fd"></a>
 ## `PQsetChunkedRowsMode`
@@ -5206,7 +5434,7 @@ db\sql\postgresql_libpq\PQsetAuthDataHook(input_hook)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `chunkSize` | `int` | — |
 
 **Тип результата LMX:** `int`.
@@ -5229,6 +5457,8 @@ db\sql\postgresql_libpq\PQsetChunkedRowsMode(input_conn input_chunkSize)
 
 Источник: [fe-exec.c:1978](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L1978) · [libpq-fe.h:529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L529)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsetChunkedRowsMode](https://www.postgresql.org/docs/18/libpq-single-row-mode.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_c0ec5f7560a1f09c"></a>
 ## `PQsetClientEncoding`
@@ -5237,7 +5467,7 @@ db\sql\postgresql_libpq\PQsetChunkedRowsMode(input_conn input_chunkSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `encoding` | `const_char_ptr` | — |
 
 **Тип результата LMX:** `int`.
@@ -5258,7 +5488,7 @@ db\sql\postgresql_libpq\PQsetClientEncoding(input_conn input_encoding)
 
 Источник: [libpq-fe.h:422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L422)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsetClientEncoding](https://www.postgresql.org/docs/18/libpq-control.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_d6ef48a0451aaa70"></a>
@@ -5268,7 +5498,7 @@ db\sql\postgresql_libpq\PQsetClientEncoding(input_conn input_encoding)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `show_context` | `PGContextVisibility` | — |
 
 **Тип результата LMX:** `PGContextVisibility`.
@@ -5291,6 +5521,8 @@ db\sql\postgresql_libpq\PQsetErrorContextVisibility(input_conn input_show_contex
 
 Источник: [libpq-fe.h:449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L449) · [libpq-fe.h:450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L450)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsetErrorContextVisibility](https://www.postgresql.org/docs/18/libpq-control.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_07be57f94f2e4840"></a>
 ## `PQsetErrorVerbosity`
@@ -5299,7 +5531,7 @@ db\sql\postgresql_libpq\PQsetErrorContextVisibility(input_conn input_show_contex
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `verbosity` | `PGVerbosity` | — |
 
 **Тип результата LMX:** `PGVerbosity`.
@@ -5322,6 +5554,8 @@ db\sql\postgresql_libpq\PQsetErrorVerbosity(input_conn input_verbosity)
 
 Источник: [libpq-fe.h:446](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L446) · [libpq-fe.h:447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L447)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsetErrorVerbosity](https://www.postgresql.org/docs/18/libpq-control.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_dae8f0e0d686e8d4"></a>
 ## `PQsetInstanceData`
@@ -5330,7 +5564,7 @@ db\sql\postgresql_libpq\PQsetErrorVerbosity(input_conn input_verbosity)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `proc` | `PGEventProc` | — |
 | `data` | `@` | — |
 
@@ -5357,6 +5591,8 @@ db\sql\postgresql_libpq\PQsetInstanceData(input_conn input_proc input_data)
 
 Источник: [libpq-events.c:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-events.c#L93) · [libpq-events.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-events.h#L75) · [libpq-events.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-events.h#L76)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsetInstanceData](https://www.postgresql.org/docs/18/libpq-events.html#LIBPQ-EVENTS-FUNCS) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_9d0efff01db42379"></a>
 ## `PQsetNoticeProcessor`
@@ -5365,7 +5601,7 @@ db\sql\postgresql_libpq\PQsetInstanceData(input_conn input_proc input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `proc` | `PQnoticeProcessor` | — |
 | `arg` | `@` | — |
 
@@ -5387,7 +5623,7 @@ db\sql\postgresql_libpq\PQsetNoticeProcessor(input_conn input_proc input_arg)
 
 Источник: [libpq-fe.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L457)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsetNoticeProcessor](https://www.postgresql.org/docs/18/libpq-notice-processing.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_7052b33d44523309"></a>
@@ -5397,7 +5633,7 @@ db\sql\postgresql_libpq\PQsetNoticeProcessor(input_conn input_proc input_arg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `proc` | `PQnoticeReceiver` | — |
 | `arg` | `@` | — |
 
@@ -5421,6 +5657,8 @@ db\sql\postgresql_libpq\PQsetNoticeReceiver(input_conn input_proc input_arg)
 
 Источник: [libpq-fe.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L453) · [libpq-fe.h:454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L454)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsetNoticeReceiver](https://www.postgresql.org/docs/18/libpq-notice-processing.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_7d50885762e6316c"></a>
 ## `PQsetResultAttrs`
@@ -5429,7 +5667,7 @@ db\sql\postgresql_libpq\PQsetNoticeReceiver(input_conn input_proc input_arg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `@PGresult` | — |
+| `res` | `@PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
 | `numAttributes` | `int` | — |
 | `attDescs` | `@PGresAttDesc` | — |
 
@@ -5454,6 +5692,8 @@ db\sql\postgresql_libpq\PQsetResultAttrs(input_res input_numAttributes input_att
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [fe-exec.c:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L240) · [libpq-fe.h:638](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L638)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsetResultAttrs](https://www.postgresql.org/docs/18/libpq-misc.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_841abab3e29dbefb"></a>
@@ -5483,6 +5723,8 @@ db\sql\postgresql_libpq\PQsetSSLKeyPassHook_OpenSSL(input_hook)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsetSSLKeyPassHook_OpenSSL](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_08731f9fe29d51bf"></a>
 ## `PQsetSingleRowMode`
@@ -5491,7 +5733,7 @@ db\sql\postgresql_libpq\PQsetSSLKeyPassHook_OpenSSL(input_hook)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5513,6 +5755,8 @@ db\sql\postgresql_libpq\PQsetSingleRowMode(input_conn)
 
 Источник: [fe-exec.c:1961](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L1961) · [libpq-fe.h:528](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L528)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsetSingleRowMode](https://www.postgresql.org/docs/18/libpq-single-row-mode.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_1c5cd23286110e49"></a>
 ## `PQsetTraceFlags`
@@ -5521,7 +5765,7 @@ db\sql\postgresql_libpq\PQsetSingleRowMode(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `flags` | `int` | — |
 
 ```c
@@ -5543,6 +5787,8 @@ db\sql\postgresql_libpq\PQsetTraceFlags(input_conn input_flags)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [fe-trace.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-trace.c#L62) · [libpq-fe.h:479](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L479) · [libpq-fe.h:481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L481)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsetTraceFlags](https://www.postgresql.org/docs/18/libpq-control.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_07cb86e3c1e643f5"></a>
@@ -5587,6 +5833,8 @@ db\sql\postgresql_libpq\PQsetdbLogin(input_pghost input_pgport input_pgoptions i
 
 Источник: [fe-connect.c:2218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L2218) · [libpq-fe.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L334)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsetdbLogin](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_e2ff0b29dce9a641"></a>
 ## `PQsetnonblocking`
@@ -5595,7 +5843,7 @@ db\sql\postgresql_libpq\PQsetdbLogin(input_pghost input_pgport input_pgoptions i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `arg` | `int` | — |
 
 **Тип результата LMX:** `int`.
@@ -5622,6 +5870,8 @@ db\sql\postgresql_libpq\PQsetnonblocking(input_conn input_arg)
 
 Источник: [fe-exec.c:3968](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L3968) · [libpq-fe.h:558](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L558) · [libpq-fe.h:559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L559)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsetnonblocking](https://www.postgresql.org/docs/18/libpq-async.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_a60a9700a3175403"></a>
 ## `PQsetvalue`
@@ -5630,7 +5880,7 @@ db\sql\postgresql_libpq\PQsetnonblocking(input_conn input_arg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `@PGresult` | — |
+| `res` | `@PGresult` | Результат команды PostgreSQL: состояние, сведения о столбцах и возвращённые строки. † |
 | `tup_num` | `int` | — |
 | `field_num` | `int` | — |
 | `value` | `@char` | — |
@@ -5656,6 +5906,8 @@ db\sql\postgresql_libpq\PQsetvalue(input_res input_tup_num input_field_num input
 
 Источник: [fe-exec.c:445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L445) · [libpq-fe.h:641](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L641)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsetvalue](https://www.postgresql.org/docs/18/libpq-misc.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_0973d5d1bdfcd4a4"></a>
 ## `PQsocket`
@@ -5664,7 +5916,7 @@ db\sql\postgresql_libpq\PQsetvalue(input_res input_tup_num input_field_num input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@const_PGconn` | — |
+| `conn` | `@const_PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5706,6 +5958,8 @@ db\sql\postgresql_libpq\PQsocket(input_conn)
 
 Источник: [fe-connect.c:7660](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L7660) · [libpq-fe.h:415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L415) · [testlibpq2.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/postgresql/src/test/examples/testlibpq2.c#L117)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsocket](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_7c0046fbe1bb1c37"></a>
 ## `PQsocketPoll`
@@ -5745,6 +5999,8 @@ db\sql\postgresql_libpq\PQsocketPoll(input_sock input_forRead input_forWrite inp
 
 Источник: [fe-misc.c:1273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-misc.c#L1273) · [libpq-fe.h:711](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L711) · [libpq-fe.h:712](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L712)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsocketPoll](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_e13bce1f165db1d9"></a>
 ## `PQsslAttribute`
@@ -5753,7 +6009,7 @@ db\sql\postgresql_libpq\PQsocketPoll(input_sock input_forRead input_forWrite inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `attribute_name` | `const_char_ptr` | — |
 
 **Тип результата LMX:** `const_char_ptr`.
@@ -5774,7 +6030,7 @@ db\sql\postgresql_libpq\PQsslAttribute(input_conn input_attribute_name)
 
 Источник: [libpq-fe.h:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L427)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsslAttribute](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_168a90da81afb603"></a>
@@ -5784,7 +6040,7 @@ db\sql\postgresql_libpq\PQsslAttribute(input_conn input_attribute_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 
 **Тип результата LMX:** `const_char_ptr_const_ptr`.
 
@@ -5804,7 +6060,7 @@ db\sql\postgresql_libpq\PQsslAttributeNames(input_conn)
 
 Источник: [libpq-fe.h:428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L428)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsslAttributeNames](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_6437f8275ec19391"></a>
@@ -5814,7 +6070,7 @@ db\sql\postgresql_libpq\PQsslAttributeNames(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5836,6 +6092,8 @@ db\sql\postgresql_libpq\PQsslInUse(input_conn)
 
 Источник: [libpq-fe.h:424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L424) · [libpq-fe.h:425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L425)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsslInUse](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_ebbc602c948bdeef"></a>
 ## `PQsslStruct`
@@ -5844,7 +6102,7 @@ db\sql\postgresql_libpq\PQsslInUse(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `struct_name` | `const_char_ptr` | — |
 
 **Тип результата LMX:** `@`.
@@ -5865,7 +6123,7 @@ db\sql\postgresql_libpq\PQsslStruct(input_conn input_struct_name)
 
 Источник: [libpq-fe.h:426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L426)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsslStruct](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_9b2050117e282cc1"></a>
@@ -5875,7 +6133,7 @@ db\sql\postgresql_libpq\PQsslStruct(input_conn input_struct_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@const_PGconn` | — |
+| `conn` | `@const_PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 
 **Тип результата LMX:** `ConnStatusType`.
 
@@ -5915,7 +6173,7 @@ db\sql\postgresql_libpq\PQstatus(input_conn)
 
 Источник: [libpq-fe.h:407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L407) · [testlibpq.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/postgresql/src/test/examples/testlibpq.c#L44)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQstatus](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_9c441e6a6aa680d9"></a>
@@ -5925,8 +6183,8 @@ db\sql\postgresql_libpq\PQstatus(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
-| `debug_port` | `@FILE` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
+| `debug_port` | `@FILE` | Файловый поток C, используемый операцией. † |
 
 ```c
 extern void PQtrace ( PGconn * conn , FILE * debug_port )
@@ -5948,6 +6206,8 @@ db\sql\postgresql_libpq\PQtrace(input_conn input_debug_port)
 
 Источник: [fe-trace.c:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-trace.c#L33) · [libpq-fe.h:472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L472) · [libpq-fe.h:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L473)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQtrace](https://www.postgresql.org/docs/18/libpq-control.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_aaca8b2eac1f832c"></a>
 ## `PQtransactionStatus`
@@ -5956,7 +6216,7 @@ db\sql\postgresql_libpq\PQtrace(input_conn input_debug_port)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@const_PGconn` | — |
+| `conn` | `@const_PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 
 **Тип результата LMX:** `PGTransactionStatusType`.
 
@@ -5976,7 +6236,7 @@ db\sql\postgresql_libpq\PQtransactionStatus(input_conn)
 
 Источник: [libpq-fe.h:408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L408)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Транзакция (информатика)](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%B0%D0%BD%D0%B7%D0%B0%D0%BA%D1%86%D0%B8%D1%8F_%28%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQtransactionStatus](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_accd3a7c7c3ee010"></a>
@@ -5986,7 +6246,7 @@ db\sql\postgresql_libpq\PQtransactionStatus(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@const_PGconn` | — |
+| `conn` | `@const_PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -6007,6 +6267,8 @@ db\sql\postgresql_libpq\PQtty(input_conn)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [fe-connect.c:7560](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L7560) · [libpq-fe.h:405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L405)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQtty](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_6336daac7f012c89"></a>
@@ -6042,6 +6304,8 @@ db\sql\postgresql_libpq\PQunescapeBytea(input_strtext input_retbuflen)
 
 Источник: [fe-exec.c:4618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L4618) · [libpq-fe.h:652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L652)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQunescapeBytea](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-ESCAPE-STRING) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_b020f1a8a3c32deb"></a>
 ## `PQuntrace`
@@ -6050,7 +6314,7 @@ db\sql\postgresql_libpq\PQunescapeBytea(input_strtext input_retbuflen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 
 ```c
 extern void PQuntrace ( PGconn * conn )
@@ -6070,6 +6334,8 @@ db\sql\postgresql_libpq\PQuntrace(input_conn)
 
 Источник: [fe-trace.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-trace.c#L47) · [libpq-fe.h:474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L474)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQuntrace](https://www.postgresql.org/docs/18/libpq-control.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_d1d4ae74e15e059b"></a>
 ## `PQuser`
@@ -6078,7 +6344,7 @@ db\sql\postgresql_libpq\PQuntrace(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@const_PGconn` | — |
+| `conn` | `@const_PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -6098,7 +6364,7 @@ db\sql\postgresql_libpq\PQuser(input_conn)
 
 Источник: [libpq-fe.h:400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L400)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQuser](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_b73d4797df732f6b"></a>
@@ -6108,7 +6374,7 @@ db\sql\postgresql_libpq\PQuser(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `fd` | `int` | — |
 
 **Тип результата LMX:** `int`.
@@ -6133,6 +6399,8 @@ db\sql\postgresql_libpq\lo_close(input_conn input_fd)
 
 Источник: [fe-lobj.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-lobj.c#L88) · [libpq-fe.h:690](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L690)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_5d119dfa6bd9dafe"></a>
 ## `lo_creat`
@@ -6141,7 +6409,7 @@ db\sql\postgresql_libpq\lo_close(input_conn input_fd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `mode` | `int` | — |
 
 **Тип результата LMX:** `Oid`.
@@ -6166,6 +6434,8 @@ db\sql\postgresql_libpq\lo_creat(input_conn input_mode)
 
 Источник: [fe-lobj.c:429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-lobj.c#L429) · [libpq-fe.h:695](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L695)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_be672b335b628e40"></a>
 ## `lo_create`
@@ -6174,7 +6444,7 @@ db\sql\postgresql_libpq\lo_creat(input_conn input_mode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `lobjId` | `Oid` | — |
 
 **Тип результата LMX:** `Oid`.
@@ -6199,6 +6469,8 @@ db\sql\postgresql_libpq\lo_create(input_conn input_lobjId)
 
 Источник: [fe-lobj.c:465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-lobj.c#L465) · [libpq-fe.h:696](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L696)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_f215e8ad605065c6"></a>
 ## `lo_export`
@@ -6207,9 +6479,9 @@ db\sql\postgresql_libpq\lo_create(input_conn input_lobjId)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `lobjId` | `Oid` | — |
-| `filename` | `const_char_ptr` | — |
+| `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6231,6 +6503,8 @@ db\sql\postgresql_libpq\lo_export(input_conn input_lobjId input_filename)
 
 Источник: [fe-lobj.c:742](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-lobj.c#L742) · [libpq-fe.h:704](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L704)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_1caf7baff5337260"></a>
 ## `lo_import`
@@ -6239,8 +6513,8 @@ db\sql\postgresql_libpq\lo_export(input_conn input_lobjId input_filename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
-| `filename` | `const_char_ptr` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
+| `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 
 **Тип результата LMX:** `Oid`.
 
@@ -6264,6 +6538,8 @@ db\sql\postgresql_libpq\lo_import(input_conn input_filename)
 
 Источник: [fe-lobj.c:617](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-lobj.c#L617) · [libpq-fe.h:702](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L702)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_6890e9f26bc40f9e"></a>
 ## `lo_import_with_oid`
@@ -6272,8 +6548,8 @@ db\sql\postgresql_libpq\lo_import(input_conn input_filename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
-| `filename` | `const_char_ptr` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
+| `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 | `lobjId` | `Oid` | — |
 
 **Тип результата LMX:** `Oid`.
@@ -6298,6 +6574,8 @@ db\sql\postgresql_libpq\lo_import_with_oid(input_conn input_filename input_lobjI
 
 Источник: [fe-lobj.c:631](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-lobj.c#L631) · [libpq-fe.h:703](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L703)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_be303b7b603bdd67"></a>
 ## `lo_lseek`
@@ -6306,7 +6584,7 @@ db\sql\postgresql_libpq\lo_import_with_oid(input_conn input_filename input_lobjI
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `fd` | `int` | — |
 | `offset` | `int` | — |
 | `whence` | `int` | — |
@@ -6331,6 +6609,8 @@ db\sql\postgresql_libpq\lo_lseek(input_conn input_fd input_offset input_whence)
 
 Источник: [fe-lobj.c:339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-lobj.c#L339) · [libpq-fe.h:693](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L693)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_cf15bec7a2e71bb0"></a>
 ## `lo_lseek64`
@@ -6339,7 +6619,7 @@ db\sql\postgresql_libpq\lo_lseek(input_conn input_fd input_offset input_whence)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `fd` | `int` | — |
 | `offset` | `int64_t` | — |
 | `whence` | `int` | — |
@@ -6364,6 +6644,8 @@ db\sql\postgresql_libpq\lo_lseek64(input_conn input_fd input_offset input_whence
 
 Источник: [fe-lobj.c:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-lobj.c#L380) · [libpq-fe.h:694](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L694)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_e564f94d327dea04"></a>
 ## `lo_open`
@@ -6372,7 +6654,7 @@ db\sql\postgresql_libpq\lo_lseek64(input_conn input_fd input_offset input_whence
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `lobjId` | `Oid` | — |
 | `mode` | `int` | — |
 
@@ -6400,6 +6682,8 @@ db\sql\postgresql_libpq\lo_open(input_conn input_lobjId input_mode)
 
 Источник: [fe-lobj.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-lobj.c#L49) · [libpq-fe.h:688](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L688) · [libpq-fe.h:689](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L689)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_20788dcc76eaf198"></a>
 ## `lo_read`
@@ -6408,7 +6692,7 @@ db\sql\postgresql_libpq\lo_open(input_conn input_lobjId input_mode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `fd` | `int` | — |
 | `buf` | `@char` | — |
 | `len` | `size_t` | — |
@@ -6436,6 +6720,8 @@ db\sql\postgresql_libpq\lo_read(input_conn input_fd input_buf input_len)
 
 Источник: [fe-lobj.c:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-lobj.c#L236) · [libpq-fe.h:691](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L691)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_41757a893ccf2860"></a>
 ## `lo_tell`
@@ -6444,7 +6730,7 @@ db\sql\postgresql_libpq\lo_read(input_conn input_fd input_buf input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `fd` | `int` | — |
 
 **Тип результата LMX:** `int`.
@@ -6467,6 +6753,8 @@ db\sql\postgresql_libpq\lo_tell(input_conn input_fd)
 
 Источник: [fe-lobj.c:510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-lobj.c#L510) · [libpq-fe.h:697](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L697)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_94e9269a9d49e41e"></a>
 ## `lo_tell64`
@@ -6475,7 +6763,7 @@ db\sql\postgresql_libpq\lo_tell(input_conn input_fd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `fd` | `int` | — |
 
 **Тип результата LMX:** `int64_t`.
@@ -6498,6 +6786,8 @@ db\sql\postgresql_libpq\lo_tell64(input_conn input_fd)
 
 Источник: [fe-lobj.c:543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-lobj.c#L543) · [libpq-fe.h:698](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L698)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_b63d35d389fbf0a3"></a>
 ## `lo_truncate`
@@ -6506,7 +6796,7 @@ db\sql\postgresql_libpq\lo_tell64(input_conn input_fd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `fd` | `int` | — |
 | `len` | `size_t` | — |
 
@@ -6532,6 +6822,8 @@ db\sql\postgresql_libpq\lo_truncate(input_conn input_fd input_len)
 
 Источник: [fe-lobj.c:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-lobj.c#L123) · [libpq-fe.h:699](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L699)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_4e08eab15b69b572"></a>
 ## `lo_truncate64`
@@ -6540,7 +6832,7 @@ db\sql\postgresql_libpq\lo_truncate(input_conn input_fd input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `fd` | `int` | — |
 | `len` | `int64_t` | — |
 
@@ -6566,6 +6858,8 @@ db\sql\postgresql_libpq\lo_truncate64(input_conn input_fd input_len)
 
 Источник: [fe-lobj.c:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-lobj.c#L187) · [libpq-fe.h:700](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L700)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_a2ba3fefd354c8f1"></a>
 ## `lo_unlink`
@@ -6574,7 +6868,7 @@ db\sql\postgresql_libpq\lo_truncate64(input_conn input_fd input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `lobjId` | `Oid` | — |
 
 **Тип результата LMX:** `int`.
@@ -6597,6 +6891,8 @@ db\sql\postgresql_libpq\lo_unlink(input_conn input_lobjId)
 
 Источник: [fe-lobj.c:583](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-lobj.c#L583) · [libpq-fe.h:701](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L701)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_5ee0d41b18ff9158"></a>
 ## `lo_write`
@@ -6605,7 +6901,7 @@ db\sql\postgresql_libpq\lo_unlink(input_conn input_lobjId)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@PGconn` | — |
+| `conn` | `@PGconn` | Соединение с PostgreSQL и состояние его протокола. † |
 | `fd` | `int` | — |
 | `buf` | `const_char_ptr` | — |
 | `len` | `size_t` | — |
@@ -6631,6 +6927,8 @@ db\sql\postgresql_libpq\lo_write(input_conn input_fd input_buf input_len)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [fe-lobj.c:288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-lobj.c#L288) · [libpq-fe.h:692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L692)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 
 <a id="method-capi_b00b64568a124534"></a>
@@ -6666,6 +6964,8 @@ db\sql\postgresql_libpq\pg_char_to_encoding(input_name)
 
 Источник: [encnames.c:546](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/common/encnames.c#L546) · [libpq-fe.h:819](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L819) · [libpq-fe.h:821](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L821)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_8efc0e1eb3dfa629"></a>
 ## `pg_encoding_to_char`
@@ -6696,6 +6996,8 @@ db\sql\postgresql_libpq\pg_encoding_to_char(input_encoding)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 
 <a id="method-capi_3db551cead9666fa"></a>
 ## `pg_valid_server_encoding_id`
@@ -6725,3 +7027,5 @@ db\sql\postgresql_libpq\pg_valid_server_encoding_id(input_encoding)
 Источник: [libpq-fe.h:823](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L823)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)

@@ -42,6 +42,8 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_1f290f1c1e6f4239).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_alloc_pipeline](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6395)
+
 - [`image\gpu\sg_apply_pipeline`](../../docs/core_catalog/bindings/image.lm2#L61076)
 
   **Call shape [`sg_apply_pipeline`](../../docs/core_catalog/bindings/image.lm2#L61076):**
@@ -55,6 +57,8 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
   Source: [sokol_gfx.h:6316](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6316)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_087c95bdd70e1fc1).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_apply_pipeline](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6316)
 
 - [`image\gpu\sg_dealloc_pipeline`](../../docs/core_catalog/bindings/image.lm2#L61081)
 
@@ -70,6 +74,8 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_a1a2599832a1157c).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_dealloc_pipeline](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6401)
+
 - [`image\gpu\sg_destroy_pipeline`](../../docs/core_catalog/bindings/image.lm2#L61086)
 
   **Call shape [`sg_destroy_pipeline`](../../docs/core_catalog/bindings/image.lm2#L61086):**
@@ -83,6 +89,8 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
   Source: [sokol_gfx.h:6307](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6307)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_626ef9fba6e99613).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_destroy_pipeline](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6307)
 
 - [`image\gpu\sg_fail_pipeline`](../../docs/core_catalog/bindings/image.lm2#L61091)
 
@@ -98,6 +106,8 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_2d100f4f909997ac).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_fail_pipeline](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6419)
+
 - [`image\gpu\sg_init_pipeline`](../../docs/core_catalog/bindings/image.lm2#L58553)
 
   **Call shape [`sg_init_pipeline`](../../docs/core_catalog/bindings/image.lm2#L58553):**
@@ -111,6 +121,8 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
   Source: [sokol_gfx.h:6407](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6407)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_c0710656402da259).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_init_pipeline](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6407)
 
 - [`image\gpu\sg_make_pipeline`](../../docs/core_catalog/bindings/image.lm2#L59824)
 
@@ -126,6 +138,8 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_b63352b3c89bbde6).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_make_pipeline](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6301)
+
 - [`image\gpu\sg_uninit_pipeline`](../../docs/core_catalog/bindings/image.lm2#L61096)
 
   **Call shape [`sg_uninit_pipeline`](../../docs/core_catalog/bindings/image.lm2#L61096):**
@@ -139,6 +153,8 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
   Source: [sokol_gfx.h:6413](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6413)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_9dec7817e6c0bcc3).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_uninit_pipeline](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6413)
 
 - [`image\gpu\sgl_context_make_pipeline`](../../docs/core_catalog/bindings/image.lm2#L58650)
 
@@ -154,6 +170,8 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_25fb5c8f94cf28c3).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sgl_context_make_pipeline](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L858)
+
 - [`image\gpu\sgl_destroy_pipeline`](../../docs/core_catalog/bindings/image.lm2#L61723)
 
   **Call shape [`sgl_destroy_pipeline`](../../docs/core_catalog/bindings/image.lm2#L61723):**
@@ -167,6 +185,8 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
   Source: [sokol_gl.h:859](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L859)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_38ca8a850fa82d96).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sgl_destroy_pipeline](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L859)
 
 - [`image\gpu\sgl_load_default_pipeline`](../../docs/core_catalog/bindings/image.lm2#L59532)
 
@@ -184,6 +204,8 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_42c7fa91916ee927).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sgl_load_default_pipeline](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L873)
+
 - [`image\gpu\sgl_load_pipeline`](../../docs/core_catalog/bindings/image.lm2#L61728)
 
   **Call shape [`sgl_load_pipeline`](../../docs/core_catalog/bindings/image.lm2#L61728):**
@@ -197,6 +219,8 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
   Source: [sokol_gl.h:874](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L874)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_bfa25dc48b097ed2).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sgl_load_pipeline](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L874)
 
 - [`image\gpu\sgl_make_pipeline`](../../docs/core_catalog/bindings/image.lm2#L59843)
 
@@ -214,6 +238,8 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_4e0c25d81ab4eef2).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sgl_make_pipeline](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L857)
+
 - [`image\gpu\sgl_pop_pipeline`](../../docs/core_catalog/bindings/image.lm2#L59563)
 
   **Call shape [`sgl_pop_pipeline`](../../docs/core_catalog/bindings/image.lm2#L59563):**
@@ -228,6 +254,8 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_8529810bf5c52993).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sgl_pop_pipeline](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L876)
+
 - [`image\gpu\sgl_push_pipeline`](../../docs/core_catalog/bindings/image.lm2#L59573)
 
   **Call shape [`sgl_push_pipeline`](../../docs/core_catalog/bindings/image.lm2#L59573):**
@@ -241,6 +269,8 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
   Source: [sokol_gl.h:875](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L875)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_008136473ccbe664).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sgl_push_pipeline](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L875)
 
 <a id="family-drawing-compute"></a>
 ### Compute and copying
@@ -266,6 +296,8 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_56f13cf1957ec1e6).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_dispatch](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6322)
+
 - [`image\gpu\sg_dispatch_indirect`](../../docs/core_catalog/bindings/image.lm2#L58514)
 
   **Call shape [`sg_dispatch_indirect`](../../docs/core_catalog/bindings/image.lm2#L58514):**
@@ -279,6 +311,8 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
   Source: [sokol_gfx.h:6323](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6323)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_a79e48141c6eb60e).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_dispatch_indirect](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6323)
 
 <a id="family-drawing-indirect"></a>
 ### Indirect commands
@@ -302,6 +336,8 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
   Source: [sokol_gfx.h:6321](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6321)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_9224b9376933d079).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_draw_indirect](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6321)
 
 <a id="family-drawing-geometry"></a>
 ### Geometry and drawing
@@ -329,6 +365,8 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_04b22cb3e6c17b60).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_draw](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6319)
+
 - [`image\gpu\sg_draw_ex`](../../docs/core_catalog/bindings/image.lm2#L57659)
 
   **Call shape [`sg_draw_ex`](../../docs/core_catalog/bindings/image.lm2#L57659):**
@@ -342,6 +380,8 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
   Source: [sokol_gfx.h:6320](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6320)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_51f83e33ee2361ae).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_draw_ex](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6320)
 
 - [`image\gpu\sg_mtl_render_command_encoder`](../../docs/core_catalog/bindings/image.lm2#L58858)
 
@@ -359,6 +399,8 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_25f96e04dc0d3def).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_mtl_render_command_encoder](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6566)
+
 - [`image\gpu\sgl_begin_line_strip`](../../docs/core_catalog/bindings/image.lm2#L59473)
 
   **Call shape [`sgl_begin_line_strip`](../../docs/core_catalog/bindings/image.lm2#L59473):**
@@ -373,6 +415,8 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_fb695e57fb81b6d4).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sgl_begin_line_strip](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L909)
+
 - [`image\gpu\sgl_begin_lines`](../../docs/core_catalog/bindings/image.lm2#L59478)
 
   **Call shape [`sgl_begin_lines`](../../docs/core_catalog/bindings/image.lm2#L59478):**
@@ -386,6 +430,8 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
   Source: [sokol_gl.h:908](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L908)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_98db00389677cf27).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sgl_begin_lines](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L908)
 
 - [`image\gpu\sgl_begin_points`](../../docs/core_catalog/bindings/image.lm2#L59484)
 
@@ -403,6 +449,8 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_204c33df1aeea532).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sgl_begin_points](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L907)
+
 - [`image\gpu\sgl_begin_quads`](../../docs/core_catalog/bindings/image.lm2#L59489)
 
   **Call shape [`sgl_begin_quads`](../../docs/core_catalog/bindings/image.lm2#L59489):**
@@ -416,6 +464,8 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
   Source: [sokol_gl.h:912](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L912)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_14de6b79ade390bd).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sgl_begin_quads](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L912)
 
 - [`image\gpu\sgl_begin_triangle_strip`](../../docs/core_catalog/bindings/image.lm2#L59494)
 
@@ -431,6 +481,8 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_6a7e834834804c21).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sgl_begin_triangle_strip](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L911)
+
 - [`image\gpu\sgl_begin_triangles`](../../docs/core_catalog/bindings/image.lm2#L59499)
 
   **Call shape [`sgl_begin_triangles`](../../docs/core_catalog/bindings/image.lm2#L59499):**
@@ -444,6 +496,8 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
   Source: [sokol_gl.h:910](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L910)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_4677b5059928f731).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sgl_begin_triangles](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L910)
 
 - [`image\gpu\sgl_context_draw`](../../docs/core_catalog/bindings/image.lm2#L61684)
 
@@ -459,6 +513,8 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_049504034cdcbdf7).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sgl_context_draw](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L852)
+
 - [`image\gpu\sgl_context_draw_layer`](../../docs/core_catalog/bindings/image.lm2#L58638)
 
   **Call shape [`sgl_context_draw_layer`](../../docs/core_catalog/bindings/image.lm2#L58638):**
@@ -472,6 +528,8 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
   Source: [sokol_gl.h:854](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L854)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_6c02092d90a094f4).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sgl_context_draw_layer](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L854)
 
 - [`image\gpu\sgl_draw`](../../docs/core_catalog/bindings/image.lm2#L59516)
 
@@ -489,6 +547,8 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_5048fe8a00160d67).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sgl_draw](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L851)
+
 - [`image\gpu\sgl_draw_layer`](../../docs/core_catalog/bindings/image.lm2#L57731)
 
   **Call shape [`sgl_draw_layer`](../../docs/core_catalog/bindings/image.lm2#L57731):**
@@ -503,6 +563,8 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_1a739532b9e0943e).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sgl_draw_layer](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L853)
+
 - [`image\gpu\sgl_point_size`](../../docs/core_catalog/bindings/image.lm2#L57364)
 
   **Call shape [`sgl_point_size`](../../docs/core_catalog/bindings/image.lm2#L57364):**
@@ -516,6 +578,8 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
   Source: [sokol_gl.h:904](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L904)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_ef167be65ddc6c34).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sgl_point_size](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L904)
 
 <a id="family-drawing-state"></a>
 ### Command settings
@@ -541,6 +605,8 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_86db32f9d39f32da).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_apply_scissor_rect](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6314)
+
 - [`image\gpu\sg_apply_scissor_rectf`](../../docs/core_catalog/bindings/image.lm2#L57903)
 
   **Call shape [`sg_apply_scissor_rectf`](../../docs/core_catalog/bindings/image.lm2#L57903):**
@@ -554,6 +620,8 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
   Source: [sokol_gfx.h:6315](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6315)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_a2b04e4f0e06e0de).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_apply_scissor_rectf](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6315)
 
 - [`image\gpu\sg_remove_commit_listener`](../../docs/core_catalog/bindings/image.lm2#L60588)
 
@@ -569,6 +637,8 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_31aaf36b0a60203d).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sg_remove_commit_listener](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_gfx.h#L6294)
+
 - [`image\gpu\sgl_scissor_rect`](../../docs/core_catalog/bindings/image.lm2#L58107)
 
   **Call shape [`sgl_scissor_rect`](../../docs/core_catalog/bindings/image.lm2#L58107):**
@@ -583,6 +653,8 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_b35f951c7a46b327).
 
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sgl_scissor_rect](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L865)
+
 - [`image\gpu\sgl_scissor_rectf`](../../docs/core_catalog/bindings/image.lm2#L57878)
 
   **Call shape [`sgl_scissor_rectf`](../../docs/core_catalog/bindings/image.lm2#L57878):**
@@ -596,5 +668,7 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
   Source: [sokol_gl.h:866](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L866)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_46622a81d022613b).
+
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol: sgl_scissor_rectf](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/util/sokol_gl.h#L866)
 
 [All operator groups](../operators.en.md) · [Graphics and GPU](image-gpu.en.md)

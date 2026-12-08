@@ -6,6 +6,8 @@
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
+† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+
 <a id="method-capi_c67498f5d593b974"></a>
 ## `lfs_aligndown`
 
@@ -35,6 +37,8 @@ fs\littlefs\lfs_aligndown(input_a input_alignment)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [lfs_util.h:134](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L134) · [lfs_util.h:135](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L135)
+
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: littlefs: lfs_aligndown](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L135)
 
 
 <a id="method-capi_736ce293ff8efd3e"></a>
@@ -66,6 +70,8 @@ fs\littlefs\lfs_alignup(input_a input_alignment)
 Источник: [lfs_util.h:139](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L139)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: littlefs: lfs_alignup](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L139)
 
 
 <a id="method-capi_f288d7d026fe4d39"></a>
@@ -99,6 +105,8 @@ fs\littlefs\lfs_crc(input_crc input_buffer input_size)
 
 Источник: [lfs_util.c:16](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.c#L16) · [lfs_util.h:238](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L238)
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: littlefs: lfs_crc](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L238)
+
 
 <a id="method-capi_2d0092af553b87ec"></a>
 ## `lfs_ctz`
@@ -129,6 +137,8 @@ fs\littlefs\lfs_ctz(input_a)
 
 Источник: [lfs_util.h:159](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L159) · [lfs_util.h:161](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L161)
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: littlefs: lfs_ctz](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L161)
+
 
 <a id="method-capi_888448bad9b79919"></a>
 ## `lfs_dir_close`
@@ -137,8 +147,8 @@ fs\littlefs\lfs_ctz(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
-| `dir` | `@lfs_dir_t` | — |
+| `lfs` | `@lfs_t` | Экземпляр LittleFS и состояние смонтированной файловой системы. † |
+| `dir` | `@lfs_dir_t` | Итератор по каталогу LittleFS. † |
 
 **Тип результата LMX:** `int`.
 
@@ -163,6 +173,8 @@ fs\littlefs\lfs_dir_close(input_lfs input_dir)
 
 Источник: [lfs.h:676](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L676) · [lfs.h:680](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L680)
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: littlefs: lfs_dir_close](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L680)
+
 
 <a id="method-capi_d228af52ecc9100b"></a>
 ## `lfs_dir_open`
@@ -171,9 +183,9 @@ fs\littlefs\lfs_dir_close(input_lfs input_dir)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
-| `dir` | `@lfs_dir_t` | — |
-| `path` | `const_char_ptr` | — |
+| `lfs` | `@lfs_t` | Экземпляр LittleFS и состояние смонтированной файловой системы. † |
+| `dir` | `@lfs_dir_t` | Итератор по каталогу LittleFS. † |
+| `path` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 
 **Тип результата LMX:** `int`.
 
@@ -198,6 +210,8 @@ fs\littlefs\lfs_dir_open(input_lfs input_dir input_path)
 
 Источник: [lfs.h:670](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L670) · [lfs.h:674](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L674)
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: littlefs: lfs_dir_open](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L674)
+
 
 <a id="method-capi_45e9f601871c8e69"></a>
 ## `lfs_dir_read`
@@ -206,8 +220,8 @@ fs\littlefs\lfs_dir_open(input_lfs input_dir input_path)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
-| `dir` | `@lfs_dir_t` | — |
+| `lfs` | `@lfs_t` | Экземпляр LittleFS и состояние смонтированной файловой системы. † |
+| `dir` | `@lfs_dir_t` | Итератор по каталогу LittleFS. † |
 | `info` | `@struct_lfs_info` | — |
 
 **Тип результата LMX:** `int`.
@@ -233,6 +247,8 @@ fs\littlefs\lfs_dir_read(input_lfs input_dir input_info)
 
 Источник: [lfs.h:682](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L682) · [lfs.h:687](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L687)
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: littlefs: lfs_dir_read](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L687)
+
 
 <a id="method-capi_6ee038a45fe40691"></a>
 ## `lfs_dir_rewind`
@@ -241,8 +257,8 @@ fs\littlefs\lfs_dir_read(input_lfs input_dir input_info)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
-| `dir` | `@lfs_dir_t` | — |
+| `lfs` | `@lfs_t` | Экземпляр LittleFS и состояние смонтированной файловой системы. † |
+| `dir` | `@lfs_dir_t` | Итератор по каталогу LittleFS. † |
 
 **Тип результата LMX:** `int`.
 
@@ -266,6 +282,8 @@ fs\littlefs\lfs_dir_rewind(input_lfs input_dir)
 
 Источник: [lfs.h:705](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L705) · [lfs.h:708](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L708)
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: littlefs: lfs_dir_rewind](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L708)
+
 
 <a id="method-capi_83d833cf91e17ead"></a>
 ## `lfs_dir_seek`
@@ -274,8 +292,8 @@ fs\littlefs\lfs_dir_rewind(input_lfs input_dir)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
-| `dir` | `@lfs_dir_t` | — |
+| `lfs` | `@lfs_t` | Экземпляр LittleFS и состояние смонтированной файловой системы. † |
+| `dir` | `@lfs_dir_t` | Итератор по каталогу LittleFS. † |
 | `off` | `lfs_off_t` | — |
 
 **Тип результата LMX:** `int`.
@@ -302,6 +320,8 @@ fs\littlefs\lfs_dir_seek(input_lfs input_dir input_off)
 
 Источник: [lfs.h:689](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L689) · [lfs.h:695](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L695)
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: littlefs: lfs_dir_seek](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L695)
+
 
 <a id="method-capi_da313469df66e007"></a>
 ## `lfs_dir_tell`
@@ -310,8 +330,8 @@ fs\littlefs\lfs_dir_seek(input_lfs input_dir input_off)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
-| `dir` | `@lfs_dir_t` | — |
+| `lfs` | `@lfs_t` | Экземпляр LittleFS и состояние смонтированной файловой системы. † |
+| `dir` | `@lfs_dir_t` | Итератор по каталогу LittleFS. † |
 
 **Тип результата LMX:** `lfs_soff_t`.
 
@@ -337,6 +357,8 @@ fs\littlefs\lfs_dir_tell(input_lfs input_dir)
 
 Источник: [lfs.h:697](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L697) · [lfs.h:703](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L703)
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: littlefs: lfs_dir_tell](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L703)
+
 
 <a id="method-capi_fac298f7bfa02e40"></a>
 ## `lfs_file_close`
@@ -345,8 +367,8 @@ fs\littlefs\lfs_dir_tell(input_lfs input_dir)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
-| `file` | `@lfs_file_t` | — |
+| `lfs` | `@lfs_t` | Экземпляр LittleFS и состояние смонтированной файловой системы. † |
+| `file` | `@lfs_file_t` | Файловый дескриптор LittleFS и текущая позиция в файле. † |
 
 **Тип результата LMX:** `int`.
 
@@ -372,6 +394,8 @@ fs\littlefs\lfs_file_close(input_lfs input_file)
 
 Источник: [lfs.h:596](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L596) · [lfs.h:602](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L602)
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: littlefs: lfs_file_close](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L602)
+
 
 <a id="method-capi_690940a9fd865800"></a>
 ## `lfs_file_open`
@@ -380,9 +404,9 @@ fs\littlefs\lfs_file_close(input_lfs input_file)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
-| `file` | `@lfs_file_t` | — |
-| `path` | `const_char_ptr` | — |
+| `lfs` | `@lfs_t` | Экземпляр LittleFS и состояние смонтированной файловой системы. † |
+| `file` | `@lfs_file_t` | Файловый дескриптор LittleFS и текущая позиция в файле. † |
+| `path` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 | `flags` | `int` | — |
 
 **Тип результата LMX:** `int`.
@@ -409,6 +433,8 @@ fs\littlefs\lfs_file_open(input_lfs input_file input_path input_flags)
 
 Источник: [lfs.h:569](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L569) · [lfs.h:575](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L575)
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: littlefs: lfs_file_open](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L575)
+
 
 <a id="method-capi_6e8b268b535e49a0"></a>
 ## `lfs_file_opencfg`
@@ -417,9 +443,9 @@ fs\littlefs\lfs_file_open(input_lfs input_file input_path input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
-| `file` | `@lfs_file_t` | — |
-| `path` | `const_char_ptr` | — |
+| `lfs` | `@lfs_t` | Экземпляр LittleFS и состояние смонтированной файловой системы. † |
+| `file` | `@lfs_file_t` | Файловый дескриптор LittleFS и текущая позиция в файле. † |
+| `path` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 | `flags` | `int` | — |
 | `config` | `@const_struct_lfs_file_config` | — |
 
@@ -449,6 +475,8 @@ fs\littlefs\lfs_file_opencfg(input_lfs input_file input_path input_flags input_c
 
 Источник: [lfs.h:582](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L582) · [lfs.h:592](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L592)
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: littlefs: lfs_file_opencfg](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L592)
+
 
 <a id="method-capi_10fd33f8982a93bb"></a>
 ## `lfs_file_read`
@@ -457,8 +485,8 @@ fs\littlefs\lfs_file_opencfg(input_lfs input_file input_path input_flags input_c
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
-| `file` | `@lfs_file_t` | — |
+| `lfs` | `@lfs_t` | Экземпляр LittleFS и состояние смонтированной файловой системы. † |
+| `file` | `@lfs_file_t` | Файловый дескриптор LittleFS и текущая позиция в файле. † |
 | `buffer` | `@` | — |
 | `size` | `lfs_size_t` | — |
 
@@ -485,6 +513,8 @@ fs\littlefs\lfs_file_read(input_lfs input_file input_buffer input_size)
 
 Источник: [lfs.h:610](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L610) · [lfs.h:614](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L614)
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: littlefs: lfs_file_read](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L614)
+
 
 <a id="method-capi_1ce652a11d5ec996"></a>
 ## `lfs_file_rewind`
@@ -493,8 +523,8 @@ fs\littlefs\lfs_file_read(input_lfs input_file input_buffer input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
-| `file` | `@lfs_file_t` | — |
+| `lfs` | `@lfs_t` | Экземпляр LittleFS и состояние смонтированной файловой системы. † |
+| `file` | `@lfs_file_t` | Файловый дескриптор LittleFS и текущая позиция в файле. † |
 
 **Тип результата LMX:** `int`.
 
@@ -519,6 +549,8 @@ fs\littlefs\lfs_file_rewind(input_lfs input_file)
 
 Источник: [lfs.h:648](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L648) · [lfs.h:652](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L652)
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: littlefs: lfs_file_rewind](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L652)
+
 
 <a id="method-capi_fd0262a1d612a677"></a>
 ## `lfs_file_seek`
@@ -527,8 +559,8 @@ fs\littlefs\lfs_file_rewind(input_lfs input_file)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
-| `file` | `@lfs_file_t` | — |
+| `lfs` | `@lfs_t` | Экземпляр LittleFS и состояние смонтированной файловой системы. † |
+| `file` | `@lfs_file_t` | Файловый дескриптор LittleFS и текущая позиция в файле. † |
 | `off` | `lfs_soff_t` | — |
 | `whence` | `int` | — |
 
@@ -555,6 +587,8 @@ fs\littlefs\lfs_file_seek(input_lfs input_file input_off input_whence)
 
 Источник: [lfs.h:628](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L628) · [lfs.h:632](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L632)
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: littlefs: lfs_file_seek](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L632)
+
 
 <a id="method-capi_184f71b945ba3346"></a>
 ## `lfs_file_size`
@@ -563,8 +597,8 @@ fs\littlefs\lfs_file_seek(input_lfs input_file input_off input_whence)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
-| `file` | `@lfs_file_t` | — |
+| `lfs` | `@lfs_t` | Экземпляр LittleFS и состояние смонтированной файловой системы. † |
+| `file` | `@lfs_file_t` | Файловый дескриптор LittleFS и текущая позиция в файле. † |
 
 **Тип результата LMX:** `lfs_soff_t`.
 
@@ -589,6 +623,8 @@ fs\littlefs\lfs_file_size(input_lfs input_file)
 
 Источник: [lfs.h:654](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L654) · [lfs.h:658](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L658)
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: littlefs: lfs_file_size](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L658)
+
 
 <a id="method-capi_fbd86351756b9f08"></a>
 ## `lfs_file_sync`
@@ -597,8 +633,8 @@ fs\littlefs\lfs_file_size(input_lfs input_file)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
-| `file` | `@lfs_file_t` | — |
+| `lfs` | `@lfs_t` | Экземпляр LittleFS и состояние смонтированной файловой системы. † |
+| `file` | `@lfs_file_t` | Файловый дескриптор LittleFS и текущая позиция в файле. † |
 
 **Тип результата LMX:** `int`.
 
@@ -623,6 +659,8 @@ fs\littlefs\lfs_file_sync(input_lfs input_file)
 
 Источник: [lfs.h:604](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L604) · [lfs.h:608](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L608)
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: littlefs: lfs_file_sync](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L608)
+
 
 <a id="method-capi_695b3e309f358952"></a>
 ## `lfs_file_tell`
@@ -631,8 +669,8 @@ fs\littlefs\lfs_file_sync(input_lfs input_file)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
-| `file` | `@lfs_file_t` | — |
+| `lfs` | `@lfs_t` | Экземпляр LittleFS и состояние смонтированной файловой системы. † |
+| `file` | `@lfs_file_t` | Файловый дескриптор LittleFS и текущая позиция в файле. † |
 
 **Тип результата LMX:** `lfs_soff_t`.
 
@@ -657,6 +695,8 @@ fs\littlefs\lfs_file_tell(input_lfs input_file)
 
 Источник: [lfs.h:642](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L642) · [lfs.h:646](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L646)
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: littlefs: lfs_file_tell](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L646)
+
 
 <a id="method-capi_aaa6f67f738228e6"></a>
 ## `lfs_file_truncate`
@@ -665,8 +705,8 @@ fs\littlefs\lfs_file_tell(input_lfs input_file)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
-| `file` | `@lfs_file_t` | — |
+| `lfs` | `@lfs_t` | Экземпляр LittleFS и состояние смонтированной файловой системы. † |
+| `file` | `@lfs_file_t` | Файловый дескриптор LittleFS и текущая позиция в файле. † |
 | `size` | `lfs_off_t` | — |
 
 **Тип результата LMX:** `int`.
@@ -691,6 +731,8 @@ fs\littlefs\lfs_file_truncate(input_lfs input_file input_size)
 
 Источник: [lfs.h:636](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L636) · [lfs.h:639](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L639)
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: littlefs: lfs_file_truncate](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L639)
+
 
 <a id="method-capi_9de086690de004a7"></a>
 ## `lfs_file_write`
@@ -699,8 +741,8 @@ fs\littlefs\lfs_file_truncate(input_lfs input_file input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
-| `file` | `@lfs_file_t` | — |
+| `lfs` | `@lfs_t` | Экземпляр LittleFS и состояние смонтированной файловой системы. † |
+| `file` | `@lfs_file_t` | Файловый дескриптор LittleFS и текущая позиция в файле. † |
 | `buffer` | `const_void_ptr` | — |
 | `size` | `lfs_size_t` | — |
 
@@ -728,6 +770,8 @@ fs\littlefs\lfs_file_write(input_lfs input_file input_buffer input_size)
 
 Источник: [lfs.h:618](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L618) · [lfs.h:624](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L624)
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: littlefs: lfs_file_write](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L624)
+
 
 <a id="method-capi_d121f19bace7d4eb"></a>
 ## `lfs_format`
@@ -736,7 +780,7 @@ fs\littlefs\lfs_file_write(input_lfs input_file input_buffer input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
+| `lfs` | `@lfs_t` | Экземпляр LittleFS и состояние смонтированной файловой системы. † |
 | `config` | `@const_struct_lfs_config` | — |
 
 **Тип результата LMX:** `int`.
@@ -765,6 +809,8 @@ fs\littlefs\lfs_format(input_lfs input_config)
 
 Источник: [lfs.c:5978](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.c#L5978) · [lfs.h:477](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L477) · [lfs.h:484](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L484)
 
+**По теме:** [DevDocs: Форматированный вывод C: по теме](https://devdocs.io/c/io/fprintf) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: littlefs: lfs_format](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L484)
+
 
 <a id="method-capi_9cca701c6004bf99"></a>
 ## `lfs_free`
@@ -792,6 +838,8 @@ fs\littlefs\lfs_free(input_p)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [lfs_util.h:256](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L256) · [lfs_util.h:257](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L257)
+
+**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: littlefs: lfs_free](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L257)
 
 
 <a id="method-capi_bd152e8b78fa2fcd"></a>
@@ -823,6 +871,8 @@ fs\littlefs\lfs_frombe32(input_a)
 
 Источник: [lfs_util.h:209](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L209) · [lfs_util.h:210](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L210)
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: littlefs: lfs_frombe32](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L210)
+
 
 <a id="method-capi_58291d026c5bef02"></a>
 ## `lfs_fromle32`
@@ -853,6 +903,8 @@ fs\littlefs\lfs_fromle32(input_a)
 
 Источник: [lfs_util.h:186](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L186) · [lfs_util.h:187](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L187)
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: littlefs: lfs_fromle32](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L187)
+
 
 <a id="method-capi_44fe64437205c7fa"></a>
 ## `lfs_fs_gc`
@@ -861,7 +913,7 @@ fs\littlefs\lfs_fromle32(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
+| `lfs` | `@lfs_t` | Экземпляр LittleFS и состояние смонтированной файловой системы. † |
 
 **Тип результата LMX:** `int`.
 
@@ -893,6 +945,8 @@ fs\littlefs\lfs_fs_gc(input_lfs)
 
 Источник: [lfs.h:749](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L749) · [lfs.h:763](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L763)
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: littlefs: lfs_fs_gc](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L763)
+
 
 <a id="method-capi_a00f8b023b4041c8"></a>
 ## `lfs_fs_grow`
@@ -901,7 +955,7 @@ fs\littlefs\lfs_fs_gc(input_lfs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
+| `lfs` | `@lfs_t` | Экземпляр LittleFS и состояние смонтированной файловой системы. † |
 | `block_count` | `lfs_size_t` | — |
 
 **Тип результата LMX:** `int`.
@@ -929,6 +983,8 @@ fs\littlefs\lfs_fs_grow(input_lfs input_block_count)
 
 Источник: [lfs.h:767](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L767) · [lfs.h:777](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L777)
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: littlefs: lfs_fs_grow](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L777)
+
 
 <a id="method-capi_a1e4e1d35ef5a281"></a>
 ## `lfs_fs_mkconsistent`
@@ -937,7 +993,7 @@ fs\littlefs\lfs_fs_grow(input_lfs input_block_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
+| `lfs` | `@lfs_t` | Экземпляр LittleFS и состояние смонтированной файловой системы. † |
 
 **Тип результата LMX:** `int`.
 
@@ -963,6 +1019,8 @@ fs\littlefs\lfs_fs_mkconsistent(input_lfs)
 
 Источник: [lfs.h:737](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L737) · [lfs.h:745](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L745)
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: littlefs: lfs_fs_mkconsistent](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L745)
+
 
 <a id="method-capi_2b2c64b0a60be730"></a>
 ## `lfs_fs_size`
@@ -971,7 +1029,7 @@ fs\littlefs\lfs_fs_mkconsistent(input_lfs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
+| `lfs` | `@lfs_t` | Экземпляр LittleFS и состояние смонтированной файловой системы. † |
 
 **Тип результата LMX:** `lfs_ssize_t`.
 
@@ -997,6 +1055,8 @@ fs\littlefs\lfs_fs_size(input_lfs)
 
 Источник: [lfs.h:719](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L719) · [lfs.h:725](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L725)
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: littlefs: lfs_fs_size](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L725)
+
 
 <a id="method-capi_d3841decb195e8a7"></a>
 ## `lfs_fs_stat`
@@ -1005,7 +1065,7 @@ fs\littlefs\lfs_fs_size(input_lfs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
+| `lfs` | `@lfs_t` | Экземпляр LittleFS и состояние смонтированной файловой системы. † |
 | `fsinfo` | `@struct_lfs_fsinfo` | — |
 
 **Тип результата LMX:** `int`.
@@ -1033,6 +1093,8 @@ fs\littlefs\lfs_fs_stat(input_lfs input_fsinfo)
 
 Источник: [lfs.h:711](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L711) · [lfs.h:717](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L717)
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: littlefs: lfs_fs_stat](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L717)
+
 
 <a id="method-capi_d281d61542ee7c6e"></a>
 ## `lfs_fs_traverse`
@@ -1041,7 +1103,7 @@ fs\littlefs\lfs_fs_stat(input_lfs input_fsinfo)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
+| `lfs` | `@lfs_t` | Экземпляр LittleFS и состояние смонтированной файловой системы. † |
 | `cb` | `lfs_fs_traverse_cb_callback` | — |
 | `data` | `@` | — |
 
@@ -1069,6 +1131,8 @@ fs\littlefs\lfs_fs_traverse(input_lfs input_cb input_data)
 
 Источник: [lfs.h:727](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L727) · [lfs.h:734](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L734)
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: littlefs: lfs_fs_traverse](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L734)
+
 
 <a id="method-capi_980354c31342d150"></a>
 ## `lfs_getattr`
@@ -1077,8 +1141,8 @@ fs\littlefs\lfs_fs_traverse(input_lfs input_cb input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
-| `path` | `const_char_ptr` | — |
+| `lfs` | `@lfs_t` | Экземпляр LittleFS и состояние смонтированной файловой системы. † |
+| `path` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 | `type` | `uint8_t` | — |
 | `buffer` | `@` | — |
 | `size` | `lfs_size_t` | — |
@@ -1107,6 +1171,8 @@ fs\littlefs\lfs_getattr(input_lfs input_path input_type input_buffer input_size)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [lfs.h:529](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L529) · [lfs.h:541](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L541)
+
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: littlefs: lfs_getattr](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L541)
 
 
 <a id="method-capi_e625f27624dd60c8"></a>
@@ -1139,6 +1205,8 @@ fs\littlefs\lfs_malloc(input_size)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [lfs_util.h:241](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L241) · [lfs_util.h:245](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L245)
+
+**По теме:** [DevDocs: malloc (связанная операция C)](https://devdocs.io/c/memory/malloc) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: littlefs: lfs_malloc](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L245)
 
 
 <a id="method-capi_685b4aac2078dfa0"></a>
@@ -1173,6 +1241,8 @@ fs\littlefs\lfs_max(input_a input_b)
 
 Источник: [lfs_util.h:121](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L121) · [lfs_util.h:126](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L126)
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: littlefs: lfs_max](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L126)
+
 
 <a id="method-capi_be348c9b5fab59dc"></a>
 ## `lfs_migrate`
@@ -1181,7 +1251,7 @@ fs\littlefs\lfs_max(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
+| `lfs` | `@lfs_t` | Экземпляр LittleFS и состояние смонтированной файловой системы. † |
 | `cfg` | `@const_struct_lfs_config` | — |
 
 **Тип результата LMX:** `int`.
@@ -1209,6 +1279,8 @@ fs\littlefs\lfs_migrate(input_lfs input_cfg)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [lfs.h:782](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L782) · [lfs.h:793](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L793)
+
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: littlefs: lfs_migrate](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L793)
 
 
 <a id="method-capi_2f4bbe1e1dcf2f49"></a>
@@ -1241,6 +1313,8 @@ fs\littlefs\lfs_min(input_a input_b)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: littlefs: lfs_min](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L130)
+
 
 <a id="method-capi_6236ae4923d8b151"></a>
 ## `lfs_mkdir`
@@ -1249,8 +1323,8 @@ fs\littlefs\lfs_min(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
-| `path` | `const_char_ptr` | — |
+| `lfs` | `@lfs_t` | Экземпляр LittleFS и состояние смонтированной файловой системы. † |
+| `path` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1274,6 +1348,8 @@ fs\littlefs\lfs_mkdir(input_lfs input_path)
 
 Источник: [lfs.h:664](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L664) · [lfs.h:667](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L667)
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: littlefs: lfs_mkdir](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L667)
+
 
 <a id="method-capi_aced235de146b953"></a>
 ## `lfs_mount`
@@ -1282,7 +1358,7 @@ fs\littlefs\lfs_mkdir(input_lfs input_path)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
+| `lfs` | `@lfs_t` | Экземпляр LittleFS и состояние смонтированной файловой системы. † |
 | `config` | `@const_struct_lfs_config` | — |
 
 **Тип результата LMX:** `int`.
@@ -1308,6 +1384,8 @@ fs\littlefs\lfs_mount(input_lfs input_config)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [lfs.h:487](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L487) · [lfs.h:495](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L495)
+
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: littlefs: lfs_mount](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L495)
 
 
 <a id="method-capi_3476f2a76bf94a23"></a>
@@ -1339,6 +1417,8 @@ fs\littlefs\lfs_npw2(input_a)
 
 Источник: [lfs_util.h:143](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L143) · [lfs_util.h:144](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L144)
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: littlefs: lfs_npw2](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L144)
+
 
 <a id="method-capi_809c15c037b7bbfc"></a>
 ## `lfs_popc`
@@ -1369,6 +1449,8 @@ fs\littlefs\lfs_popc(input_a)
 
 Источник: [lfs_util.h:169](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L169) · [lfs_util.h:170](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L170)
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: littlefs: lfs_popc](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L170)
+
 
 <a id="method-capi_7e16810b5cc7fb9c"></a>
 ## `lfs_remove`
@@ -1377,8 +1459,8 @@ fs\littlefs\lfs_popc(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
-| `path` | `const_char_ptr` | — |
+| `lfs` | `@lfs_t` | Экземпляр LittleFS и состояние смонтированной файловой системы. † |
+| `path` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1403,6 +1485,8 @@ fs\littlefs\lfs_remove(input_lfs input_path)
 
 Источник: [lfs.h:506](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L506) · [lfs.h:510](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L510)
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: littlefs: lfs_remove](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L510)
+
 
 <a id="method-capi_605604dc0f4d5f20"></a>
 ## `lfs_removeattr`
@@ -1411,8 +1495,8 @@ fs\littlefs\lfs_remove(input_lfs input_path)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
-| `path` | `const_char_ptr` | — |
+| `lfs` | `@lfs_t` | Экземпляр LittleFS и состояние смонтированной файловой системы. † |
+| `path` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 | `type` | `uint8_t` | — |
 
 **Тип результата LMX:** `int`.
@@ -1439,6 +1523,8 @@ fs\littlefs\lfs_removeattr(input_lfs input_path input_type)
 
 Источник: [lfs.h:557](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L557) · [lfs.h:562](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L562)
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: littlefs: lfs_removeattr](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L562)
+
 
 <a id="method-capi_165f07a9105c62e7"></a>
 ## `lfs_rename`
@@ -1447,7 +1533,7 @@ fs\littlefs\lfs_removeattr(input_lfs input_path input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
+| `lfs` | `@lfs_t` | Экземпляр LittleFS и состояние смонтированной файловой системы. † |
 | `oldpath` | `const_char_ptr` | — |
 | `newpath` | `const_char_ptr` | — |
 
@@ -1475,6 +1561,8 @@ fs\littlefs\lfs_rename(input_lfs input_oldpath input_newpath)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [lfs.h:514](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L514) · [lfs.h:520](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L520)
+
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: littlefs: lfs_rename](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L520)
 
 
 <a id="method-capi_6e6913024e7ed885"></a>
@@ -1507,6 +1595,8 @@ fs\littlefs\lfs_scmp(input_a input_b)
 
 Источник: [lfs_util.h:180](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L180) · [lfs_util.h:182](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L182)
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: littlefs: lfs_scmp](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L182)
+
 
 <a id="method-capi_9c2b2494b2cf7a90"></a>
 ## `lfs_setattr`
@@ -1515,8 +1605,8 @@ fs\littlefs\lfs_scmp(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
-| `path` | `const_char_ptr` | — |
+| `lfs` | `@lfs_t` | Экземпляр LittleFS и состояние смонтированной файловой системы. † |
+| `path` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 | `type` | `uint8_t` | — |
 | `buffer` | `const_void_ptr` | — |
 | `size` | `lfs_size_t` | — |
@@ -1545,6 +1635,8 @@ fs\littlefs\lfs_setattr(input_lfs input_path input_type input_buffer input_size)
 
 Источник: [lfs.h:545](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L545) · [lfs.h:552](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L552)
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: littlefs: lfs_setattr](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L552)
+
 
 <a id="method-capi_627816752992aa9c"></a>
 ## `lfs_stat`
@@ -1553,8 +1645,8 @@ fs\littlefs\lfs_setattr(input_lfs input_path input_type input_buffer input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
-| `path` | `const_char_ptr` | — |
+| `lfs` | `@lfs_t` | Экземпляр LittleFS и состояние смонтированной файловой системы. † |
+| `path` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 | `info` | `@struct_lfs_info` | — |
 
 **Тип результата LMX:** `int`.
@@ -1579,6 +1671,8 @@ fs\littlefs\lfs_stat(input_lfs input_path input_info)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [lfs.h:523](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L523) · [lfs.h:527](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L527)
+
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: littlefs: lfs_stat](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L527)
 
 
 <a id="method-capi_c2e9f788e7390168"></a>
@@ -1610,6 +1704,8 @@ fs\littlefs\lfs_tobe32(input_a)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: littlefs: lfs_tobe32](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L228)
+
 
 <a id="method-capi_df9ba43deda98c35"></a>
 ## `lfs_tole32`
@@ -1640,6 +1736,8 @@ fs\littlefs\lfs_tole32(input_a)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: littlefs: lfs_tole32](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L205)
+
 
 <a id="method-capi_d2935483c91c5e03"></a>
 ## `lfs_unmount`
@@ -1648,7 +1746,7 @@ fs\littlefs\lfs_tole32(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
+| `lfs` | `@lfs_t` | Экземпляр LittleFS и состояние смонтированной файловой системы. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1672,3 +1770,5 @@ fs\littlefs\lfs_unmount(input_lfs)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [lfs.h:497](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L497) · [lfs.h:501](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L501)
+
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Репозиторий: littlefs: lfs_unmount](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L501)

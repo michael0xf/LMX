@@ -49,6 +49,8 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_3ea308b92df3baa5).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraCal2jd`](../../docs/core_catalog/bindings/astro.lm2#L3739)
 
   Astronomy/Calendars
@@ -64,6 +66,8 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
   Source: [erfa.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L50) · [erfa.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L51)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_d862494f7b336d95).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraD2dtf`](../../docs/core_catalog/bindings/astro.lm2#L750)
 
@@ -81,6 +85,8 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_84563a7958ef2fa5).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraD2tf`](../../docs/core_catalog/bindings/astro.lm2#L3685)
 
   **Call shape [`eraD2tf`](../../docs/core_catalog/bindings/astro.lm2#L3685):**
@@ -94,6 +100,8 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
   Source: [erfa.h:448](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L448) · [d2tf.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/d2tf.c#L14)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_cc8390b8546f6d6f).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraDat`](../../docs/core_catalog/bindings/astro.lm2#L3720)
 
@@ -109,6 +117,8 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_1672d6a71f0d69de).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraDtdb`](../../docs/core_catalog/bindings/astro.lm2#L152)
 
   **Call shape [`eraDtdb`](../../docs/core_catalog/bindings/astro.lm2#L152):**
@@ -122,6 +132,8 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
   Source: [erfa.h:394](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L394) · [dtdb.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/dtdb.c#L45)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_491474806ca8e7d9).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraDtf2d`](../../docs/core_catalog/bindings/astro.lm2#L776)
 
@@ -137,6 +149,8 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_14e353024bc3ffa7).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraEpb`](../../docs/core_catalog/bindings/astro.lm2#L186)
 
   **Call shape [`eraEpb`](../../docs/core_catalog/bindings/astro.lm2#L186):**
@@ -150,6 +164,8 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
   Source: [erfa.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L52) · [epb.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/epb.c#L13)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_cff463e139ba6d73).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraEpb2jd`](../../docs/core_catalog/bindings/astro.lm2#L3566)
 
@@ -165,6 +181,8 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_1e81448e2b4dbbc3).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraEpj`](../../docs/core_catalog/bindings/astro.lm2#L192)
 
   **Call shape [`eraEpj`](../../docs/core_catalog/bindings/astro.lm2#L192):**
@@ -178,6 +196,8 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
   Source: [erfa.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L54) · [epj.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/epj.c#L13)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_2d019c8fcddcccef).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraEpj2jd`](../../docs/core_catalog/bindings/astro.lm2#L3578)
 
@@ -193,6 +213,8 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_6020d808bfe2a7d3).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraJd2cal`](../../docs/core_catalog/bindings/astro.lm2#L3553)
 
   **Call shape [`eraJd2cal`](../../docs/core_catalog/bindings/astro.lm2#L3553):**
@@ -206,6 +228,8 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
   Source: [erfa.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L56) · [jd2cal.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/jd2cal.c#L15)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_306e36455a585a81).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraJdcalf`](../../docs/core_catalog/bindings/astro.lm2#L3641)
 
@@ -221,6 +245,8 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_9ddad21dc7040360).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraTaitt`](../../docs/core_catalog/bindings/astro.lm2#L3143)
 
   **Call shape [`eraTaitt`](../../docs/core_catalog/bindings/astro.lm2#L3143):**
@@ -234,6 +260,8 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
   Source: [erfa.h:398](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L398) · [taitt.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/taitt.c#L14)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_720b0ecd03d398dd).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraTaiut1`](../../docs/core_catalog/bindings/astro.lm2#L2874)
 
@@ -249,6 +277,8 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_69e08451d8750d34).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraTaiutc`](../../docs/core_catalog/bindings/astro.lm2#L3158)
 
   **Call shape [`eraTaiutc`](../../docs/core_catalog/bindings/astro.lm2#L3158):**
@@ -262,6 +292,8 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
   Source: [erfa.h:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L401) · [taiutc.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/taiutc.c#L13)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_da4fad6d481de084).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraTcbtdb`](../../docs/core_catalog/bindings/astro.lm2#L3173)
 
@@ -277,6 +309,8 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_2bf88bd9a8ffa433).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraTcgtt`](../../docs/core_catalog/bindings/astro.lm2#L3188)
 
   **Call shape [`eraTcgtt`](../../docs/core_catalog/bindings/astro.lm2#L3188):**
@@ -290,6 +324,8 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
   Source: [erfa.h:403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L403) · [tcgtt.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tcgtt.c#L14)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_100cca20ceb1c1db).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraTdbtcb`](../../docs/core_catalog/bindings/astro.lm2#L3203)
 
@@ -305,6 +341,8 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_77b21084c415350d).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraTdbtt`](../../docs/core_catalog/bindings/astro.lm2#L2891)
 
   **Call shape [`eraTdbtt`](../../docs/core_catalog/bindings/astro.lm2#L2891):**
@@ -318,6 +356,8 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
   Source: [erfa.h:405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L405) · [tdbtt.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tdbtt.c#L16)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_9114d3b4d1f7bdd8).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraTf2a`](../../docs/core_catalog/bindings/astro.lm2#L623)
 
@@ -333,6 +373,8 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_1466c81d2dad6cc5).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraTf2d`](../../docs/core_catalog/bindings/astro.lm2#L606)
 
   **Call shape [`eraTf2d`](../../docs/core_catalog/bindings/astro.lm2#L606):**
@@ -346,6 +388,8 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
   Source: [erfa.h:450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L450) · [tf2d.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tf2d.c#L20)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_6a25e7f41335fe72).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraTttai`](../../docs/core_catalog/bindings/astro.lm2#L3218)
 
@@ -361,6 +405,8 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_4b2d637c0c9698ed).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraTttcg`](../../docs/core_catalog/bindings/astro.lm2#L3233)
 
   **Call shape [`eraTttcg`](../../docs/core_catalog/bindings/astro.lm2#L3233):**
@@ -374,6 +420,8 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
   Source: [erfa.h:408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L408) · [tttcg.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tttcg.c#L17)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_e1226554e9e2cfe1).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraTttdb`](../../docs/core_catalog/bindings/astro.lm2#L2925)
 
@@ -389,6 +437,8 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_1cb9cb9f27cba9bc).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraTtut1`](../../docs/core_catalog/bindings/astro.lm2#L2908)
 
   **Call shape [`eraTtut1`](../../docs/core_catalog/bindings/astro.lm2#L2908):**
@@ -402,6 +452,8 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
   Source: [erfa.h:411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L411) · [ttut1.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ttut1.c#L16)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_0544b8941b15bf93).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraUt1tai`](../../docs/core_catalog/bindings/astro.lm2#L2959)
 
@@ -417,6 +469,8 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_f9f4c81d988afe20).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraUt1tt`](../../docs/core_catalog/bindings/astro.lm2#L2942)
 
   **Call shape [`eraUt1tt`](../../docs/core_catalog/bindings/astro.lm2#L2942):**
@@ -430,6 +484,8 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
   Source: [erfa.h:415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L415) · [ut1tt.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ut1tt.c#L16)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_d352980bb2e0c9e8).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraUt1utc`](../../docs/core_catalog/bindings/astro.lm2#L2976)
 
@@ -445,6 +501,8 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_f3b8a0f419dad119).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraUtctai`](../../docs/core_catalog/bindings/astro.lm2#L3248)
 
   **Call shape [`eraUtctai`](../../docs/core_catalog/bindings/astro.lm2#L3248):**
@@ -459,6 +517,8 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_43b09af049d9ef69).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraUtcut1`](../../docs/core_catalog/bindings/astro.lm2#L2993)
 
   **Call shape [`eraUtcut1`](../../docs/core_catalog/bindings/astro.lm2#L2993):**
@@ -472,6 +532,8 @@ Conversions explicitly identify the source and destination scales: UTC, TAI, TT,
   Source: [erfa.h:420](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L420) · [utcut1.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/utcut1.c#L15)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_d4f8240129e0d054).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 <a id="purpose-angles"></a>
 ## Angles and atmospheric refraction
@@ -500,6 +562,8 @@ Normalization places an angle in a specified range; conversion to hours, degrees
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_bde448c0023b3706).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraAe2hd`](../../docs/core_catalog/bindings/astro.lm2#L2793)
 
   Astronomy/HorizonEquatorial
@@ -516,6 +580,8 @@ Normalization places an angle in a specified range; conversion to hours, degrees
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_f1f961242d064650).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraAf2a`](../../docs/core_catalog/bindings/astro.lm2#L589)
 
   **Call shape [`eraAf2a`](../../docs/core_catalog/bindings/astro.lm2#L589):**
@@ -529,6 +595,8 @@ Normalization places an angle in a specified range; conversion to hours, degrees
   Source: [erfa.h:445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L445) · [af2a.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/af2a.c#L17)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_4129ce2fef72493d).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraAnp`](../../docs/core_catalog/bindings/astro.lm2#L12)
 
@@ -552,6 +620,8 @@ Normalization places an angle in a specified range; conversion to hours, degrees
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_d75e5c4f7bf302fb).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraAnpm`](../../docs/core_catalog/bindings/astro.lm2#L17)
 
   **Call shape [`eraAnpm`](../../docs/core_catalog/bindings/astro.lm2#L17):**
@@ -565,6 +635,8 @@ Normalization places an angle in a specified range; conversion to hours, degrees
   Source: [erfa.h:447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L447) · [anpm.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/anpm.c#L13)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_f8c98d4361137977).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraFapa03`](../../docs/core_catalog/bindings/astro.lm2#L277)
 
@@ -580,6 +652,8 @@ Normalization places an angle in a specified range; conversion to hours, degrees
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_655d1eda1c937779).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraHd2ae`](../../docs/core_catalog/bindings/astro.lm2#L2841)
 
   **Call shape [`eraHd2ae`](../../docs/core_catalog/bindings/astro.lm2#L2841):**
@@ -594,6 +668,8 @@ Normalization places an angle in a specified range; conversion to hours, degrees
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_c1d9a23f88e92484).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraHd2pa`](../../docs/core_catalog/bindings/astro.lm2#L217)
 
   **Call shape [`eraHd2pa`](../../docs/core_catalog/bindings/astro.lm2#L217):**
@@ -607,6 +683,8 @@ Normalization places an angle in a specified range; conversion to hours, degrees
   Source: [erfa.h:428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L428) · [hd2pa.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/hd2pa.c#L13)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_ce86a33a043a00e4).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraPap`](../../docs/core_catalog/bindings/astro.lm2#L500)
 
@@ -624,6 +702,8 @@ Normalization places an angle in a specified range; conversion to hours, degrees
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_a0caf67b36370b1e).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraPas`](../../docs/core_catalog/bindings/astro.lm2#L32)
 
   **Call shape [`eraPas`](../../docs/core_catalog/bindings/astro.lm2#L32):**
@@ -637,6 +717,8 @@ Normalization places an angle in a specified range; conversion to hours, degrees
   Source: [erfa.h:486](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L486) · [pas.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pas.c#L12)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_55eb6951dec08043).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraRefco`](../../docs/core_catalog/bindings/astro.lm2#L2647)
 
@@ -652,6 +734,8 @@ Normalization places an angle in a specified range; conversion to hours, degrees
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_b00c1b2a57321d9b).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraSepp`](../../docs/core_catalog/bindings/astro.lm2#L513)
 
   **Call shape [`eraSepp`](../../docs/core_catalog/bindings/astro.lm2#L513):**
@@ -666,6 +750,8 @@ Normalization places an angle in a specified range; conversion to hours, degrees
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_790e032e5187fc2c).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraSeps`](../../docs/core_catalog/bindings/astro.lm2#L40)
 
   **Call shape [`eraSeps`](../../docs/core_catalog/bindings/astro.lm2#L40):**
@@ -679,6 +765,8 @@ Normalization places an angle in a specified range; conversion to hours, degrees
   Source: [erfa.h:488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L488) · [seps.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/seps.c#L12)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_72017a131272651b).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 <a id="example-capi_d75e5c4f7bf302fb"></a>
 ### Example: `astro\eraAnp`
@@ -734,6 +822,8 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_9641288de014e81e).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraApcg13`](../../docs/core_catalog/bindings/astro.lm2#L3429)
 
   **Call shape [`eraApcg13`](../../docs/core_catalog/bindings/astro.lm2#L3429):**
@@ -747,6 +837,8 @@ These operations convert celestial coordinates and calculate observed coordinate
   Source: [erfa.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L66) · [apcg13.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apcg13.c#L23)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_c18a7e65781cbb04).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraApci`](../../docs/core_catalog/bindings/astro.lm2#L1393)
 
@@ -762,6 +854,8 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_b1ce12b61a28f528).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraApci13`](../../docs/core_catalog/bindings/astro.lm2#L3477)
 
   **Call shape [`eraApci13`](../../docs/core_catalog/bindings/astro.lm2#L3477):**
@@ -775,6 +869,8 @@ These operations convert celestial coordinates and calculate observed coordinate
   Source: [erfa.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L71) · [apci13.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apci13.c#L24)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_f752eef5efb3ff57).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraApco`](../../docs/core_catalog/bindings/astro.lm2#L1370)
 
@@ -790,6 +886,8 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_2cabe8723cb5562f).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraApco13`](../../docs/core_catalog/bindings/astro.lm2#L2130)
 
   **Call shape [`eraApco13`](../../docs/core_catalog/bindings/astro.lm2#L2130):**
@@ -803,6 +901,8 @@ These operations convert celestial coordinates and calculate observed coordinate
   Source: [erfa.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L80) · [apco13.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apco13.c#L37)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_6392f7b04d673f98).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraApcs`](../../docs/core_catalog/bindings/astro.lm2#L1298)
 
@@ -818,6 +918,8 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_11f913ec19c559ef).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraApcs13`](../../docs/core_catalog/bindings/astro.lm2#L1425)
 
   **Call shape [`eraApcs13`](../../docs/core_catalog/bindings/astro.lm2#L1425):**
@@ -831,6 +933,8 @@ These operations convert celestial coordinates and calculate observed coordinate
   Source: [erfa.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L87) · [apcs13.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apcs13.c#L24)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_b997d9b7d2b39929).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraApio`](../../docs/core_catalog/bindings/astro.lm2#L2247)
 
@@ -846,6 +950,8 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_1b652591afe78167).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraApio13`](../../docs/core_catalog/bindings/astro.lm2#L2220)
 
   **Call shape [`eraApio13`](../../docs/core_catalog/bindings/astro.lm2#L2220):**
@@ -859,6 +965,8 @@ These operations convert celestial coordinates and calculate observed coordinate
   Source: [erfa.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L95) · [apio13.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/apio13.c#L32)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_7d16dc7a278e65c0).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraAtci13`](../../docs/core_catalog/bindings/astro.lm2#L2276)
 
@@ -874,6 +982,8 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_9b9506036c1f2dc4).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraAtciq`](../../docs/core_catalog/bindings/astro.lm2#L2511)
 
   **Call shape [`eraAtciq`](../../docs/core_catalog/bindings/astro.lm2#L2511):**
@@ -887,6 +997,8 @@ These operations convert celestial coordinates and calculate observed coordinate
   Source: [erfa.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L110) · [atciq.c:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atciq.c#L28)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_6de117ee0c709430).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraAtciqn`](../../docs/core_catalog/bindings/astro.lm2#L2462)
 
@@ -902,6 +1014,8 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_e79a904e5f5a16e2).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraAtciqz`](../../docs/core_catalog/bindings/astro.lm2#L3494)
 
   **Call shape [`eraAtciqz`](../../docs/core_catalog/bindings/astro.lm2#L3494):**
@@ -915,6 +1029,8 @@ These operations convert celestial coordinates and calculate observed coordinate
   Source: [erfa.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L116) · [atciqz.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atciqz.c#L24)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_e2f7313009c21a01).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraAtco13`](../../docs/core_catalog/bindings/astro.lm2#L2186)
 
@@ -930,6 +1046,8 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_ff2ea1a979a80e1f).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraAtic13`](../../docs/core_catalog/bindings/astro.lm2#L2724)
 
   **Call shape [`eraAtic13`](../../docs/core_catalog/bindings/astro.lm2#L2724):**
@@ -943,6 +1061,8 @@ These operations convert celestial coordinates and calculate observed coordinate
   Source: [erfa.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L125) · [atic13.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atic13.c#L14)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_3697f0fcb511338c).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraAticq`](../../docs/core_catalog/bindings/astro.lm2#L3510)
 
@@ -958,6 +1078,8 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_7e1fa7c37acdbbbe).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraAticqn`](../../docs/core_catalog/bindings/astro.lm2#L3462)
 
   **Call shape [`eraAticqn`](../../docs/core_catalog/bindings/astro.lm2#L3462):**
@@ -971,6 +1093,8 @@ These operations convert celestial coordinates and calculate observed coordinate
   Source: [erfa.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L130) · [aticqn.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/aticqn.c#L25)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_677019739754799e).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraAtio13`](../../docs/core_catalog/bindings/astro.lm2#L2094)
 
@@ -986,6 +1110,8 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_eca2081316433be3).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraAtioq`](../../docs/core_catalog/bindings/astro.lm2#L3533)
 
   **Call shape [`eraAtioq`](../../docs/core_catalog/bindings/astro.lm2#L3533):**
@@ -999,6 +1125,8 @@ These operations convert celestial coordinates and calculate observed coordinate
   Source: [erfa.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L138) · [atioq.c:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atioq.c#L40)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_c3f2da91d5d49571).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraAtoi13`](../../docs/core_catalog/bindings/astro.lm2#L706)
 
@@ -1014,6 +1142,8 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_4bc39aa12870d107).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraAtoiq`](../../docs/core_catalog/bindings/astro.lm2#L725)
 
   **Call shape [`eraAtoiq`](../../docs/core_catalog/bindings/astro.lm2#L725):**
@@ -1027,6 +1157,8 @@ These operations convert celestial coordinates and calculate observed coordinate
   Source: [erfa.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L151) · [atoiq.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atoiq.c#L23)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_d852a2cf08b186c0).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraC2i00a`](../../docs/core_catalog/bindings/astro.lm2#L1476)
 
@@ -1042,6 +1174,8 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_0d6bcb59a4b60397).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraC2i00b`](../../docs/core_catalog/bindings/astro.lm2#L1483)
 
   **Call shape [`eraC2i00b`](../../docs/core_catalog/bindings/astro.lm2#L1483):**
@@ -1055,6 +1189,8 @@ These operations convert celestial coordinates and calculate observed coordinate
   Source: [erfa.h:202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L202) · [c2i00b.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2i00b.c#L13)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_b926a4079219f0dd).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraC2i06a`](../../docs/core_catalog/bindings/astro.lm2#L1490)
 
@@ -1070,6 +1206,8 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_a604c98d74210608).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraC2ibpn`](../../docs/core_catalog/bindings/astro.lm2#L1586)
 
   **Call shape [`eraC2ibpn`](../../docs/core_catalog/bindings/astro.lm2#L1586):**
@@ -1083,6 +1221,8 @@ These operations convert celestial coordinates and calculate observed coordinate
   Source: [erfa.h:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L204) · [c2ibpn.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2ibpn.c#L14)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_eefcf8047ca96e1b).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraC2ixy`](../../docs/core_catalog/bindings/astro.lm2#L1753)
 
@@ -1098,6 +1238,8 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_bd77b5e2a75decb6).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraC2ixys`](../../docs/core_catalog/bindings/astro.lm2#L1707)
 
   **Call shape [`eraC2ixys`](../../docs/core_catalog/bindings/astro.lm2#L1707):**
@@ -1111,6 +1253,8 @@ These operations convert celestial coordinates and calculate observed coordinate
   Source: [erfa.h:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L208) · [c2ixys.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2ixys.c#L17)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_3985e7f0805b1e70).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraC2s`](../../docs/core_catalog/bindings/astro.lm2#L1096)
 
@@ -1128,6 +1272,8 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_e197142b743eb051).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraC2t00a`](../../docs/core_catalog/bindings/astro.lm2#L1869)
 
   **Call shape [`eraC2t00a`](../../docs/core_catalog/bindings/astro.lm2#L1869):**
@@ -1141,6 +1287,8 @@ These operations convert celestial coordinates and calculate observed coordinate
   Source: [erfa.h:209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L209) · [c2t00a.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2t00a.c#L19)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_d026b92b33e5e607).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraC2t00b`](../../docs/core_catalog/bindings/astro.lm2#L1880)
 
@@ -1156,6 +1304,8 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_80cce4532c2f5aa0).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraC2t06a`](../../docs/core_catalog/bindings/astro.lm2#L1891)
 
   **Call shape [`eraC2t06a`](../../docs/core_catalog/bindings/astro.lm2#L1891):**
@@ -1169,6 +1319,8 @@ These operations convert celestial coordinates and calculate observed coordinate
   Source: [erfa.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L213) · [c2t06a.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2t06a.c#L20)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_322d0f7f73d34ac8).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraC2tcio`](../../docs/core_catalog/bindings/astro.lm2#L970)
 
@@ -1184,6 +1336,8 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_20856b3514f7a915).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraC2teqx`](../../docs/core_catalog/bindings/astro.lm2#L956)
 
   **Call shape [`eraC2teqx`](../../docs/core_catalog/bindings/astro.lm2#L956):**
@@ -1197,6 +1351,8 @@ These operations convert celestial coordinates and calculate observed coordinate
   Source: [erfa.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L217) · [c2teqx.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2teqx.c#L16)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_ffbb72c297b40898).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraC2tpe`](../../docs/core_catalog/bindings/astro.lm2#L1964)
 
@@ -1212,6 +1368,8 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_a8e722688b787874).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraC2txy`](../../docs/core_catalog/bindings/astro.lm2#L1988)
 
   **Call shape [`eraC2txy`](../../docs/core_catalog/bindings/astro.lm2#L1988):**
@@ -1225,6 +1383,8 @@ These operations convert celestial coordinates and calculate observed coordinate
   Source: [erfa.h:222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L222) · [c2txy.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/c2txy.c#L21)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_aaa8b17238543440).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraEform`](../../docs/core_catalog/bindings/astro.lm2#L3754)
 
@@ -1242,6 +1402,8 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_0c754ba51202fdf5).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraFk425`](../../docs/core_catalog/bindings/astro.lm2#L2339)
 
   Astronomy/StarCatalogs
@@ -1258,6 +1420,8 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_80a86ba93eaa0b89).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraFk45z`](../../docs/core_catalog/bindings/astro.lm2#L2857)
 
   **Call shape [`eraFk45z`](../../docs/core_catalog/bindings/astro.lm2#L2857):**
@@ -1271,6 +1435,8 @@ These operations convert celestial coordinates and calculate observed coordinate
   Source: [erfa.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L335) · [fk45z.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fk45z.c#L23)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_b68a9880a1b134c6).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraFk524`](../../docs/core_catalog/bindings/astro.lm2#L2373)
 
@@ -1286,6 +1452,8 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_cdacf2dd329e4716).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraFk52h`](../../docs/core_catalog/bindings/astro.lm2#L2403)
 
   **Call shape [`eraFk52h`](../../docs/core_catalog/bindings/astro.lm2#L2403):**
@@ -1299,6 +1467,8 @@ These operations convert celestial coordinates and calculate observed coordinate
   Source: [erfa.h:343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L343) · [fk52h.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fk52h.c#L16)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_aedb50d0e2d979ca).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraFk54z`](../../docs/core_catalog/bindings/astro.lm2#L3016)
 
@@ -1314,6 +1484,8 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_61666c86b501ed2e).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraFk5hip`](../../docs/core_catalog/bindings/astro.lm2#L904)
 
   **Call shape [`eraFk5hip`](../../docs/core_catalog/bindings/astro.lm2#L904):**
@@ -1328,6 +1500,8 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_8e7131031ffefe61).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraFk5hz`](../../docs/core_catalog/bindings/astro.lm2#L2665)
 
   **Call shape [`eraFk5hz`](../../docs/core_catalog/bindings/astro.lm2#L2665):**
@@ -1341,6 +1515,8 @@ These operations convert celestial coordinates and calculate observed coordinate
   Source: [erfa.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L351) · [fk5hz.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fk5hz.c#L16)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_9e7dcf4d5f6e6ec4).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraG2icrs`](../../docs/core_catalog/bindings/astro.lm2#L3114)
 
@@ -1358,6 +1534,8 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_8a89ac616fdf1860).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraGc2gd`](../../docs/core_catalog/bindings/astro.lm2#L3607)
 
   **Call shape [`eraGc2gd`](../../docs/core_catalog/bindings/astro.lm2#L3607):**
@@ -1371,6 +1549,8 @@ These operations convert celestial coordinates and calculate observed coordinate
   Source: [erfa.h:381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L381) · [gc2gd.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/gc2gd.c#L19)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_9319bd88f71867a4).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraGc2gde`](../../docs/core_catalog/bindings/astro.lm2#L1678)
 
@@ -1386,6 +1566,8 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_38e80c6131081f35).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraGd2gc`](../../docs/core_catalog/bindings/astro.lm2#L3625)
 
   **Call shape [`eraGd2gc`](../../docs/core_catalog/bindings/astro.lm2#L3625):**
@@ -1399,6 +1581,8 @@ These operations convert celestial coordinates and calculate observed coordinate
   Source: [erfa.h:385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L385) · [gd2gc.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/gd2gc.c#L16)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_001e11d2b327849b).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraGd2gce`](../../docs/core_catalog/bindings/astro.lm2#L1806)
 
@@ -1414,6 +1598,8 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_8a269af365036b05).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraH2fk5`](../../docs/core_catalog/bindings/astro.lm2#L2433)
 
   **Call shape [`eraH2fk5`](../../docs/core_catalog/bindings/astro.lm2#L2433):**
@@ -1427,6 +1613,8 @@ These operations convert celestial coordinates and calculate observed coordinate
   Source: [erfa.h:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L353) · [h2fk5.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/h2fk5.c#L24)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_c42ee8ccb204c2c7).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraHfk5z`](../../docs/core_catalog/bindings/astro.lm2#L2747)
 
@@ -1442,6 +1630,8 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_d9cf81620e119b33).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraIcrs2g`](../../docs/core_catalog/bindings/astro.lm2#L3128)
 
   **Call shape [`eraIcrs2g`](../../docs/core_catalog/bindings/astro.lm2#L3128):**
@@ -1455,6 +1645,8 @@ These operations convert celestial coordinates and calculate observed coordinate
   Source: [erfa.h:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L377) · [icrs2g.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/icrs2g.c#L17)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_d0f1c8dab6ba3b1b).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraS2c`](../../docs/core_catalog/bindings/astro.lm2#L1625)
 
@@ -1470,6 +1662,8 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_00e949a4d10d7562).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraS2p`](../../docs/core_catalog/bindings/astro.lm2#L1736)
 
   **Call shape [`eraS2p`](../../docs/core_catalog/bindings/astro.lm2#L1736):**
@@ -1483,6 +1677,8 @@ These operations convert celestial coordinates and calculate observed coordinate
   Source: [erfa.h:497](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L497) · [s2p.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/s2p.c#L17)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_3c83e5d66dd6caa0).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraS2pv`](../../docs/core_catalog/bindings/astro.lm2#L1848)
 
@@ -1498,6 +1694,8 @@ These operations convert celestial coordinates and calculate observed coordinate
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_b60d234589f2793a).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraS2xpv`](../../docs/core_catalog/bindings/astro.lm2#L1329)
 
   **Call shape [`eraS2xpv`](../../docs/core_catalog/bindings/astro.lm2#L1329):**
@@ -1511,6 +1709,8 @@ These operations convert celestial coordinates and calculate observed coordinate
   Source: [erfa.h:517](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L517) · [s2xpv.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/s2xpv.c#L14)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_42e45fe6f38ba8f1).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 <a id="purpose-earth"></a>
 ## Earth rotation, precession and nutation
@@ -1538,6 +1738,8 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_0f1392ca24809929).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraBp06`](../../docs/core_catalog/bindings/astro.lm2#L1612)
 
   **Call shape [`eraBp06`](../../docs/core_catalog/bindings/astro.lm2#L1612):**
@@ -1552,6 +1754,8 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_cae8a0298ff8d917).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraBpn2xy`](../../docs/core_catalog/bindings/astro.lm2#L983)
 
   **Call shape [`eraBpn2xy`](../../docs/core_catalog/bindings/astro.lm2#L983):**
@@ -1565,6 +1769,8 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
   Source: [erfa.h:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L200) · [bpn2xy.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/bpn2xy.c#L13)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_e6cd1feb1ba521aa).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraEe00`](../../docs/core_catalog/bindings/astro.lm2#L133)
 
@@ -1582,6 +1788,8 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_22796729158b9a98).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraEe00a`](../../docs/core_catalog/bindings/astro.lm2#L51)
 
   **Call shape [`eraEe00a`](../../docs/core_catalog/bindings/astro.lm2#L51):**
@@ -1595,6 +1803,8 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
   Source: [erfa.h:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L305) · [ee00a.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ee00a.c#L12)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_7b97cc4d4fbe88d2).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraEe00b`](../../docs/core_catalog/bindings/astro.lm2#L57)
 
@@ -1610,6 +1820,8 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_15fdbada9272dd7e).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraEe06a`](../../docs/core_catalog/bindings/astro.lm2#L63)
 
   **Call shape [`eraEe06a`](../../docs/core_catalog/bindings/astro.lm2#L63):**
@@ -1623,6 +1835,8 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
   Source: [erfa.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L307) · [ee06a.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ee06a.c#L13)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_886720143bbb84d1).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraEect00`](../../docs/core_catalog/bindings/astro.lm2#L69)
 
@@ -1638,6 +1852,8 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_168114aa60da3dfd).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraEo06a`](../../docs/core_catalog/bindings/astro.lm2#L75)
 
   **Call shape [`eraEo06a`](../../docs/core_catalog/bindings/astro.lm2#L75):**
@@ -1651,6 +1867,8 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
   Source: [erfa.h:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L225) · [eo06a.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/eo06a.c#L12)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_e5bb57e8fb25c33c).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraEors`](../../docs/core_catalog/bindings/astro.lm2#L868)
 
@@ -1666,6 +1884,8 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_c424759edced09b1).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraEra00`](../../docs/core_catalog/bindings/astro.lm2#L198)
 
   **Call shape [`eraEra00`](../../docs/core_catalog/bindings/astro.lm2#L198):**
@@ -1679,6 +1899,8 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
   Source: [erfa.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L310) · [era00.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/era00.c#L13)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_0dc6ed437c19e835).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraGmst00`](../../docs/core_catalog/bindings/astro.lm2#L324)
 
@@ -1694,6 +1916,8 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_935565e21b67b9de).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraGmst06`](../../docs/core_catalog/bindings/astro.lm2#L332)
 
   **Call shape [`eraGmst06`](../../docs/core_catalog/bindings/astro.lm2#L332):**
@@ -1707,6 +1931,8 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
   Source: [erfa.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L312) · [gmst06.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/gmst06.c#L14)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_53e5e20ffcb5d3f3).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraGmst82`](../../docs/core_catalog/bindings/astro.lm2#L204)
 
@@ -1722,6 +1948,8 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_eda3c471c61a9754).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraGst00a`](../../docs/core_catalog/bindings/astro.lm2#L340)
 
   **Call shape [`eraGst00a`](../../docs/core_catalog/bindings/astro.lm2#L340):**
@@ -1735,6 +1963,8 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
   Source: [erfa.h:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L314) · [gst00a.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/gst00a.c#L14)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_20d4792532a4304b).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraGst00b`](../../docs/core_catalog/bindings/astro.lm2#L303)
 
@@ -1750,6 +1980,8 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_36a43bea025a80f9).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraGst06`](../../docs/core_catalog/bindings/astro.lm2#L1786)
 
   **Call shape [`eraGst06`](../../docs/core_catalog/bindings/astro.lm2#L1786):**
@@ -1763,6 +1995,8 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
   Source: [erfa.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L316) · [gst06.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/gst06.c#L15)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_a8489185266070a3).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraGst06a`](../../docs/core_catalog/bindings/astro.lm2#L348)
 
@@ -1778,6 +2012,8 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_7ff690c64216005a).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraGst94`](../../docs/core_catalog/bindings/astro.lm2#L309)
 
   **Call shape [`eraGst94`](../../docs/core_catalog/bindings/astro.lm2#L309):**
@@ -1791,6 +2027,8 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
   Source: [erfa.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L319) · [gst94.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/gst94.c#L13)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_a1706a175bf5c7d5).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraNut00a`](../../docs/core_catalog/bindings/astro.lm2#L3047)
 
@@ -1806,6 +2044,8 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_65927e5a5251823d).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraNut00b`](../../docs/core_catalog/bindings/astro.lm2#L3055)
 
   **Call shape [`eraNut00b`](../../docs/core_catalog/bindings/astro.lm2#L3055):**
@@ -1819,6 +2059,8 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
   Source: [erfa.h:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L240) · [nut00b.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/nut00b.c#L13)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_44ac6eb22c3f483c).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraNut06a`](../../docs/core_catalog/bindings/astro.lm2#L3063)
 
@@ -1834,6 +2076,8 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_993933c37341d545).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraNut80`](../../docs/core_catalog/bindings/astro.lm2#L3071)
 
   **Call shape [`eraNut80`](../../docs/core_catalog/bindings/astro.lm2#L3071):**
@@ -1847,6 +2091,8 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
   Source: [erfa.h:242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L242) · [nut80.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/nut80.c#L13)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_2c18d5b542494ebb).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraNutm80`](../../docs/core_catalog/bindings/astro.lm2#L1535)
 
@@ -1862,6 +2108,8 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_bcd9d64dcb182e0b).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraObl06`](../../docs/core_catalog/bindings/astro.lm2#L87)
 
   **Call shape [`eraObl06`](../../docs/core_catalog/bindings/astro.lm2#L87):**
@@ -1875,6 +2123,8 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
   Source: [erfa.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L244) · [obl06.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/obl06.c#L13)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_cf96cef6d16df9e8).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraObl80`](../../docs/core_catalog/bindings/astro.lm2#L93)
 
@@ -1890,6 +2140,8 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_d5faa0c84fc2ba63).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraPn`](../../docs/core_catalog/bindings/astro.lm2#L1082)
 
   **Call shape [`eraPn`](../../docs/core_catalog/bindings/astro.lm2#L1082):**
@@ -1903,6 +2155,8 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
   Source: [erfa.h:506](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L506) · [pn.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pn.c#L12)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_58a213635e1f3c33).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraPn00`](../../docs/core_catalog/bindings/astro.lm2#L2538)
 
@@ -1918,6 +2172,8 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_31173781bb289bc3).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraPn00a`](../../docs/core_catalog/bindings/astro.lm2#L3326)
 
   **Call shape [`eraPn00a`](../../docs/core_catalog/bindings/astro.lm2#L3326):**
@@ -1931,6 +2187,8 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
   Source: [erfa.h:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L263) · [pn00a.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pn00a.c#L17)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_dd5b54774aeb471d).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraPn00b`](../../docs/core_catalog/bindings/astro.lm2#L3340)
 
@@ -1946,6 +2204,8 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_bbfb71eb1e1cf729).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraPn06`](../../docs/core_catalog/bindings/astro.lm2#L2552)
 
   **Call shape [`eraPn06`](../../docs/core_catalog/bindings/astro.lm2#L2552):**
@@ -1959,6 +2219,8 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
   Source: [erfa.h:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L271) · [pn06.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pn06.c#L18)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_2b0c4287886e31d5).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraPn06a`](../../docs/core_catalog/bindings/astro.lm2#L3354)
 
@@ -1974,6 +2236,8 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_f31af7d836933260).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraPnm00a`](../../docs/core_catalog/bindings/astro.lm2#L1457)
 
   **Call shape [`eraPnm00a`](../../docs/core_catalog/bindings/astro.lm2#L1457):**
@@ -1987,6 +2251,8 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
   Source: [erfa.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L279) · [pnm00a.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pnm00a.c#L13)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_3a564a5b0ac52a3a).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraPnm00b`](../../docs/core_catalog/bindings/astro.lm2#L1464)
 
@@ -2002,6 +2268,8 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_c3b1c88c57b0326e).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraPnm06a`](../../docs/core_catalog/bindings/astro.lm2#L1571)
 
   **Call shape [`eraPnm06a`](../../docs/core_catalog/bindings/astro.lm2#L1571):**
@@ -2015,6 +2283,8 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
   Source: [erfa.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L281) · [pnm06a.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pnm06a.c#L14)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_467676fb91f33166).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraPnm80`](../../docs/core_catalog/bindings/astro.lm2#L1559)
 
@@ -2030,6 +2300,8 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_bb18df9a705af6c8).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraPom00`](../../docs/core_catalog/bindings/astro.lm2#L1721)
 
   **Call shape [`eraPom00`](../../docs/core_catalog/bindings/astro.lm2#L1721):**
@@ -2043,6 +2315,8 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
   Source: [erfa.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L283) · [pom00.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pom00.c#L16)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_630ad5a4c70b413d).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraPrec76`](../../docs/core_catalog/bindings/astro.lm2#L2704)
 
@@ -2058,6 +2332,8 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_53ae70c91e9d5979).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraS00`](../../docs/core_catalog/bindings/astro.lm2#L167)
 
   **Call shape [`eraS00`](../../docs/core_catalog/bindings/astro.lm2#L167):**
@@ -2071,6 +2347,8 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
   Source: [erfa.h:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L289) · [s00.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/s00.c#L15)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_621d64311cdf694a).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraS00a`](../../docs/core_catalog/bindings/astro.lm2#L99)
 
@@ -2086,6 +2364,8 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_0afe551e5626306b).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraS00b`](../../docs/core_catalog/bindings/astro.lm2#L105)
 
   **Call shape [`eraS00b`](../../docs/core_catalog/bindings/astro.lm2#L105):**
@@ -2099,6 +2379,8 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
   Source: [erfa.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L291) · [s00b.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/s00b.c#L14)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_3ff6f16c46bab0df).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraS06`](../../docs/core_catalog/bindings/astro.lm2#L175)
 
@@ -2114,6 +2396,8 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_7dfbcb94d5e76607).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraS06a`](../../docs/core_catalog/bindings/astro.lm2#L111)
 
   **Call shape [`eraS06a`](../../docs/core_catalog/bindings/astro.lm2#L111):**
@@ -2127,6 +2411,8 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
   Source: [erfa.h:293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L293) · [s06a.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/s06a.c#L14)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_0ca2aeb745da2c50).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraSp00`](../../docs/core_catalog/bindings/astro.lm2#L117)
 
@@ -2142,6 +2428,8 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_ad401db7ee77dc28).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraXy06`](../../docs/core_catalog/bindings/astro.lm2#L3099)
 
   **Call shape [`eraXy06`](../../docs/core_catalog/bindings/astro.lm2#L3099):**
@@ -2155,6 +2443,8 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
   Source: [erfa.h:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L295) · [xy06.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/xy06.c#L14)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_d9a2cc0853c4b5fc).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraXys00a`](../../docs/core_catalog/bindings/astro.lm2#L3281)
 
@@ -2170,6 +2460,8 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_13024ac1d68b8a86).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraXys00b`](../../docs/core_catalog/bindings/astro.lm2#L3290)
 
   **Call shape [`eraXys00b`](../../docs/core_catalog/bindings/astro.lm2#L3290):**
@@ -2184,6 +2476,8 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_ab74c5ba44fee39c).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraXys06a`](../../docs/core_catalog/bindings/astro.lm2#L3299)
 
   **Call shape [`eraXys06a`](../../docs/core_catalog/bindings/astro.lm2#L3299):**
@@ -2197,6 +2491,8 @@ Precession, nutation, Earth rotation and polar-motion matrices describe distinct
   Source: [erfa.h:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L300) · [xys06a.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/xys06a.c#L15)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_436c8f93896a53b3).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 <a id="purpose-ephemerides"></a>
 ## Ephemerides and body motion
@@ -2226,6 +2522,8 @@ Ephemerides relate a date to a body's position and velocity. The selected model 
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_a181ee2fab5178d3).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraLd`](../../docs/core_catalog/bindings/astro.lm2#L1266)
 
   **Call shape [`eraLd`](../../docs/core_catalog/bindings/astro.lm2#L1266):**
@@ -2239,6 +2537,8 @@ Ephemerides relate a date to a body's position and velocity. The selected model 
   Source: [erfa.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L154) · [ld.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ld.c#L15)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_e5e07e6896ff9648).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraLdn`](../../docs/core_catalog/bindings/astro.lm2#L3702)
 
@@ -2254,6 +2554,8 @@ Ephemerides relate a date to a body's position and velocity. The selected model 
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_60fe4944af12c910).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraLdsun`](../../docs/core_catalog/bindings/astro.lm2#L1038)
 
   **Call shape [`eraLdsun`](../../docs/core_catalog/bindings/astro.lm2#L1038):**
@@ -2267,6 +2569,8 @@ Ephemerides relate a date to a body's position and velocity. The selected model 
   Source: [erfa.h:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L158) · [ldsun.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ldsun.c#L13)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_10be2e4f54b9597d).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraMoon98`](../../docs/core_catalog/bindings/astro.lm2#L1279)
 
@@ -2282,6 +2586,8 @@ Ephemerides relate a date to a body's position and velocity. The selected model 
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_efc8851b3578c9d6).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraPlan94`](../../docs/core_catalog/bindings/astro.lm2#L3032)
 
   **Call shape [`eraPlan94`](../../docs/core_catalog/bindings/astro.lm2#L3032):**
@@ -2295,6 +2601,8 @@ Ephemerides relate a date to a body's position and velocity. The selected model 
   Source: [erfa.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L176) · [plan94.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/plan94.c#L17)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_2e4a79ca59c0ab83).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraPmpx`](../../docs/core_catalog/bindings/astro.lm2#L1939)
 
@@ -2310,6 +2618,8 @@ Ephemerides relate a date to a body's position and velocity. The selected model 
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_9146216701150a2b).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraPmsafe`](../../docs/core_catalog/bindings/astro.lm2#L2028)
 
   **Call shape [`eraPmsafe`](../../docs/core_catalog/bindings/astro.lm2#L2028):**
@@ -2323,6 +2633,8 @@ Ephemerides relate a date to a body's position and velocity. The selected model 
   Source: [erfa.h:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L162) · [pmsafe.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pmsafe.c#L18)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_a03069dffbf7f552).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraPvstar`](../../docs/core_catalog/bindings/astro.lm2#L836)
 
@@ -2340,6 +2652,8 @@ Ephemerides relate a date to a body's position and velocity. The selected model 
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_247e308844c15175).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraStarpm`](../../docs/core_catalog/bindings/astro.lm2#L2048)
 
   **Call shape [`eraStarpm`](../../docs/core_catalog/bindings/astro.lm2#L2048):**
@@ -2354,6 +2668,8 @@ Ephemerides relate a date to a body's position and velocity. The selected model 
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_03ba7de34033ed33).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraStarpv`](../../docs/core_catalog/bindings/astro.lm2#L1828)
 
   **Call shape [`eraStarpv`](../../docs/core_catalog/bindings/astro.lm2#L1828):**
@@ -2367,6 +2683,8 @@ Ephemerides relate a date to a body's position and velocity. The selected model 
   Source: [erfa.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L324) · [starpv.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/starpv.c#L16)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_e1de34387e2598da).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 <a id="purpose-vectors"></a>
 ## Vectors, matrices and kinematics
@@ -2398,6 +2716,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_ff365e3a0423b5da).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraAper`](../../docs/core_catalog/bindings/astro.lm2#L3589)
 
   **Call shape [`eraAper`](../../docs/core_catalog/bindings/astro.lm2#L3589):**
@@ -2411,6 +2731,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
   Source: [erfa.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L89) · [aper.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/aper.c#L14)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_b994973c0d659b75).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraAper13`](../../docs/core_catalog/bindings/astro.lm2#L3441)
 
@@ -2426,6 +2748,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_da0fc0d436c2e8a7).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraAtcc13`](../../docs/core_catalog/bindings/astro.lm2#L2303)
 
   **Call shape [`eraAtcc13`](../../docs/core_catalog/bindings/astro.lm2#L2303):**
@@ -2439,6 +2763,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
   Source: [erfa.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L99) · [atcc13.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atcc13.c#L26)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_35e679a3d0933544).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraAtccq`](../../docs/core_catalog/bindings/astro.lm2#L2487)
 
@@ -2454,6 +2780,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_5f36dfcc0cef4539).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraAtoc13`](../../docs/core_catalog/bindings/astro.lm2#L665)
 
   **Call shape [`eraAtoc13`](../../docs/core_catalog/bindings/astro.lm2#L665):**
@@ -2467,6 +2795,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
   Source: [erfa.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L141) · [atoc13.c:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/atoc13.c#L35)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_38f8cab91a6cb835).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraBi00`](../../docs/core_catalog/bindings/astro.lm2#L3816)
 
@@ -2484,6 +2814,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_1382de5cd58da2b9).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraCp`](../../docs/core_catalog/bindings/astro.lm2#L541)
 
   VectorMatrix/CopyExtendExtract
@@ -2500,6 +2832,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_f257df4a71838d8e).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraCpv`](../../docs/core_catalog/bindings/astro.lm2#L395)
 
   **Call shape [`eraCpv`](../../docs/core_catalog/bindings/astro.lm2#L395):**
@@ -2514,6 +2848,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_1a7bf4f302bc16f0).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraCr`](../../docs/core_catalog/bindings/astro.lm2#L451)
 
   **Call shape [`eraCr`](../../docs/core_catalog/bindings/astro.lm2#L451):**
@@ -2527,6 +2863,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
   Source: [erfa.h:460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L460) · [cr.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/cr.c#L15)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_0c4ddeb7a8f5c811).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraEceq06`](../../docs/core_catalog/bindings/astro.lm2#L2593)
 
@@ -2544,6 +2882,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_5795082fb0d9b156).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraEcm06`](../../docs/core_catalog/bindings/astro.lm2#L1502)
 
   **Call shape [`eraEcm06`](../../docs/core_catalog/bindings/astro.lm2#L1502):**
@@ -2557,6 +2897,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
   Source: [erfa.h:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L368) · [ecm06.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ecm06.c#L12)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_a140c0a9261f6966).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraEqec06`](../../docs/core_catalog/bindings/astro.lm2#L2611)
 
@@ -2572,6 +2914,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_22ac651c50c352a5).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraEqeq94`](../../docs/core_catalog/bindings/astro.lm2#L81)
 
   **Call shape [`eraEqeq94`](../../docs/core_catalog/bindings/astro.lm2#L81):**
@@ -2585,6 +2929,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
   Source: [erfa.h:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L309) · [eqeq94.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/eqeq94.c#L13)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_9de21b86113e84d5).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraFad03`](../../docs/core_catalog/bindings/astro.lm2#L227)
 
@@ -2602,6 +2948,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_22047e155dbb40be).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraFae03`](../../docs/core_catalog/bindings/astro.lm2#L232)
 
   **Call shape [`eraFae03`](../../docs/core_catalog/bindings/astro.lm2#L232):**
@@ -2615,6 +2963,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
   Source: [erfa.h:180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L180) · [fae03.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fae03.c#L14)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_5bf2fc2cec699fa1).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraFaf03`](../../docs/core_catalog/bindings/astro.lm2#L237)
 
@@ -2630,6 +2980,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_5f8c48e8a8d6b6e7).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraFaju03`](../../docs/core_catalog/bindings/astro.lm2#L242)
 
   **Call shape [`eraFaju03`](../../docs/core_catalog/bindings/astro.lm2#L242):**
@@ -2643,6 +2995,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
   Source: [erfa.h:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L182) · [faju03.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/faju03.c#L14)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_eb8db714fce43f5c).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraFal03`](../../docs/core_catalog/bindings/astro.lm2#L247)
 
@@ -2658,6 +3012,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_d3fbc4ea010dd6ef).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraFalp03`](../../docs/core_catalog/bindings/astro.lm2#L252)
 
   **Call shape [`eraFalp03`](../../docs/core_catalog/bindings/astro.lm2#L252):**
@@ -2671,6 +3027,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
   Source: [erfa.h:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L184) · [falp03.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/falp03.c#L14)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_464f30d393b4fe0d).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraFama03`](../../docs/core_catalog/bindings/astro.lm2#L257)
 
@@ -2686,6 +3044,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_3356a2b1cb73824a).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraFame03`](../../docs/core_catalog/bindings/astro.lm2#L262)
 
   **Call shape [`eraFame03`](../../docs/core_catalog/bindings/astro.lm2#L262):**
@@ -2699,6 +3059,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
   Source: [erfa.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L186) · [fame03.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fame03.c#L14)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_d240f645b1163ca6).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraFane03`](../../docs/core_catalog/bindings/astro.lm2#L267)
 
@@ -2714,6 +3076,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_ff8d4cffa8328b35).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraFaom03`](../../docs/core_catalog/bindings/astro.lm2#L272)
 
   **Call shape [`eraFaom03`](../../docs/core_catalog/bindings/astro.lm2#L272):**
@@ -2727,6 +3091,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
   Source: [erfa.h:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L188) · [faom03.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/faom03.c#L14)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_b61a57aed52c8178).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraFasa03`](../../docs/core_catalog/bindings/astro.lm2#L282)
 
@@ -2742,6 +3108,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_fb7d125a0bace9bc).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraFaur03`](../../docs/core_catalog/bindings/astro.lm2#L287)
 
   **Call shape [`eraFaur03`](../../docs/core_catalog/bindings/astro.lm2#L287):**
@@ -2755,6 +3123,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
   Source: [erfa.h:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L191) · [faur03.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/faur03.c#L14)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_a40e58ed44e8337f).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraFave03`](../../docs/core_catalog/bindings/astro.lm2#L292)
 
@@ -2770,6 +3140,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_a61f8622bd5a590f).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraFw2m`](../../docs/core_catalog/bindings/astro.lm2#L1769)
 
   **Call shape [`eraFw2m`](../../docs/core_catalog/bindings/astro.lm2#L1769):**
@@ -2783,6 +3155,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
   Source: [erfa.h:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L227) · [fw2m.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/fw2m.c#L16)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_4309205f39b217ca).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraFw2xy`](../../docs/core_catalog/bindings/astro.lm2#L2629)
 
@@ -2798,6 +3172,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_61da7f64009d3585).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraGetLeapSeconds`](../../docs/core_catalog/bindings/astro.lm2#L3826)
 
   **Call shape [`eraGetLeapSeconds`](../../docs/core_catalog/bindings/astro.lm2#L3826):**
@@ -2811,6 +3187,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
   Source: [erfaextra.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfaextra.h#L74) · [erfadatextra.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfadatextra.c#L30)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_a8c0d5ac95784893).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraIr`](../../docs/core_catalog/bindings/astro.lm2#L436)
 
@@ -2828,6 +3206,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_7448f064615586d6).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraLteceq`](../../docs/core_catalog/bindings/astro.lm2#L2809)
 
   **Call shape [`eraLteceq`](../../docs/core_catalog/bindings/astro.lm2#L2809):**
@@ -2841,6 +3221,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
   Source: [erfa.h:371](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L371) · [lteceq.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/lteceq.c#L14)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_07ff2b10d45d65c3).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraLtecm`](../../docs/core_catalog/bindings/astro.lm2#L1160)
 
@@ -2856,6 +3238,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_b0646f3beb0ed6da).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraLteqec`](../../docs/core_catalog/bindings/astro.lm2#L2825)
 
   **Call shape [`eraLteqec`](../../docs/core_catalog/bindings/astro.lm2#L2825):**
@@ -2869,6 +3253,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
   Source: [erfa.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L373) · [lteqec.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/lteqec.c#L17)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_bc07d0569f2bfc6b).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraLtp`](../../docs/core_catalog/bindings/astro.lm2#L1170)
 
@@ -2884,6 +3270,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_b7f2f61b98cebd22).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraLtpb`](../../docs/core_catalog/bindings/astro.lm2#L1180)
 
   **Call shape [`eraLtpb`](../../docs/core_catalog/bindings/astro.lm2#L1180):**
@@ -2897,6 +3285,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
   Source: [erfa.h:232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L232) · [ltpb.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ltpb.c#L13)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_8e021044852681f3).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraLtpecl`](../../docs/core_catalog/bindings/astro.lm2#L1222)
 
@@ -2912,6 +3302,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_d686904272bfb00e).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraLtpequ`](../../docs/core_catalog/bindings/astro.lm2#L1232)
 
   **Call shape [`eraLtpequ`](../../docs/core_catalog/bindings/astro.lm2#L1232):**
@@ -2925,6 +3317,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
   Source: [erfa.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L234) · [ltpequ.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ltpequ.c#L13)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_c98496e6d1d2fc6d).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraNum00a`](../../docs/core_catalog/bindings/astro.lm2#L1514)
 
@@ -2940,6 +3334,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_04dbe3231e82a72c).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraNum00b`](../../docs/core_catalog/bindings/astro.lm2#L1521)
 
   **Call shape [`eraNum00b`](../../docs/core_catalog/bindings/astro.lm2#L1521):**
@@ -2953,6 +3349,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
   Source: [erfa.h:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L236) · [num00b.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/num00b.c#L12)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_46e1a617821dc77c).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraNum06a`](../../docs/core_catalog/bindings/astro.lm2#L1528)
 
@@ -2968,6 +3366,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_7fb9df4aa33a644a).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraNumat`](../../docs/core_catalog/bindings/astro.lm2#L1693)
 
   **Call shape [`eraNumat`](../../docs/core_catalog/bindings/astro.lm2#L1693):**
@@ -2981,6 +3381,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
   Source: [erfa.h:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L238) · [numat.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/numat.c#L13)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_f7e99c4c45207030).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraP06e`](../../docs/core_catalog/bindings/astro.lm2#L3416)
 
@@ -2996,6 +3398,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_e73dd73718b7d56b).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraP2pv`](../../docs/core_catalog/bindings/astro.lm2#L994)
 
   **Call shape [`eraP2pv`](../../docs/core_catalog/bindings/astro.lm2#L994):**
@@ -3009,6 +3413,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
   Source: [erfa.h:461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L461) · [p2pv.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/p2pv.c#L12)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_03f0bbbee1018129).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraP2s`](../../docs/core_catalog/bindings/astro.lm2#L1111)
 
@@ -3024,6 +3430,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_fddd09db243795cd).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraPb06`](../../docs/core_catalog/bindings/astro.lm2#L3265)
 
   **Call shape [`eraPb06`](../../docs/core_catalog/bindings/astro.lm2#L3265):**
@@ -3037,6 +3445,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
   Source: [erfa.h:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L252) · [pb06.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pb06.c#L20)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_0617d01ad64e9ba2).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraPdp`](../../docs/core_catalog/bindings/astro.lm2#L507)
 
@@ -3054,6 +3464,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_46012da0a9b23792).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraPfw06`](../../docs/core_catalog/bindings/astro.lm2#L3373)
 
   **Call shape [`eraPfw06`](../../docs/core_catalog/bindings/astro.lm2#L3373):**
@@ -3067,6 +3479,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
   Source: [erfa.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L254) · [pfw06.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pfw06.c#L14)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_a9fed392bd892dfa).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraPm`](../../docs/core_catalog/bindings/astro.lm2#L522)
 
@@ -3082,6 +3496,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_1211587f2ddd1f98).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraPmat00`](../../docs/core_catalog/bindings/astro.lm2#L1438)
 
   **Call shape [`eraPmat00`](../../docs/core_catalog/bindings/astro.lm2#L1438):**
@@ -3095,6 +3511,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
   Source: [erfa.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L256) · [pmat00.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pmat00.c#L13)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_725fd345760f7b12).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraPmat06`](../../docs/core_catalog/bindings/astro.lm2#L1445)
 
@@ -3110,6 +3528,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_e13128b09ebee9e1).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraPmat76`](../../docs/core_catalog/bindings/astro.lm2#L1547)
 
   **Call shape [`eraPmat76`](../../docs/core_catalog/bindings/astro.lm2#L1547):**
@@ -3123,6 +3543,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
   Source: [erfa.h:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L258) · [pmat76.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pmat76.c#L13)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_431601e72cc80bd3).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraPmp`](../../docs/core_catalog/bindings/astro.lm2#L464)
 
@@ -3138,6 +3560,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_89c0a274ef433bf9).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraPpp`](../../docs/core_catalog/bindings/astro.lm2#L476)
 
   **Call shape [`eraPpp`](../../docs/core_catalog/bindings/astro.lm2#L476):**
@@ -3151,6 +3575,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
   Source: [erfa.h:507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L507) · [ppp.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ppp.c#L12)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_5aea49dd05f0f6a2).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraPpsp`](../../docs/core_catalog/bindings/astro.lm2#L1069)
 
@@ -3166,6 +3592,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_14a5de8fcc65b38e).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraPr00`](../../docs/core_catalog/bindings/astro.lm2#L3085)
 
   **Call shape [`eraPr00`](../../docs/core_catalog/bindings/astro.lm2#L3085):**
@@ -3179,6 +3607,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
   Source: [erfa.h:284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L284) · [pr00.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pr00.c#L14)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_b711333f615992c4).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraPv2p`](../../docs/core_catalog/bindings/astro.lm2#L800)
 
@@ -3194,6 +3624,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_ccea65c4d349e75f).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraPv2s`](../../docs/core_catalog/bindings/astro.lm2#L856)
 
   **Call shape [`eraPv2s`](../../docs/core_catalog/bindings/astro.lm2#L856):**
@@ -3207,6 +3639,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
   Source: [erfa.h:493](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L493) · [pv2s.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pv2s.c#L21)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_72c52fa57a85e345).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraPvdpv`](../../docs/core_catalog/bindings/astro.lm2#L789)
 
@@ -3222,6 +3656,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_924e83b3e06c27a0).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraPvm`](../../docs/core_catalog/bindings/astro.lm2#L813)
 
   **Call shape [`eraPvm`](../../docs/core_catalog/bindings/astro.lm2#L813):**
@@ -3235,6 +3671,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
   Source: [erfa.h:510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L510) · [pvm.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pvm.c#L12)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_f30f3d104f504308).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraPvmpv`](../../docs/core_catalog/bindings/astro.lm2#L361)
 
@@ -3250,6 +3688,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_1650c429e91e1fce).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraPvppv`](../../docs/core_catalog/bindings/astro.lm2#L373)
 
   **Call shape [`eraPvppv`](../../docs/core_catalog/bindings/astro.lm2#L373):**
@@ -3263,6 +3703,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
   Source: [erfa.h:512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L512) · [pvppv.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pvppv.c#L12)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_fc091eb467fb53e6).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraPvtob`](../../docs/core_catalog/bindings/astro.lm2#L1914)
 
@@ -3278,6 +3720,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_6f80fdd849af0442).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraPvu`](../../docs/core_catalog/bindings/astro.lm2#L1124)
 
   **Call shape [`eraPvu`](../../docs/core_catalog/bindings/astro.lm2#L1124):**
@@ -3291,6 +3735,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
   Source: [erfa.h:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L513) · [pvu.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pvu.c#L12)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_6255a08c7a492a19).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraPvup`](../../docs/core_catalog/bindings/astro.lm2#L1149)
 
@@ -3306,6 +3752,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_173cbac2f675ecbe).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraPvxpv`](../../docs/core_catalog/bindings/astro.lm2#L385)
 
   **Call shape [`eraPvxpv`](../../docs/core_catalog/bindings/astro.lm2#L385):**
@@ -3320,6 +3768,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_62a289c32c42fc7f).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraPxp`](../../docs/core_catalog/bindings/astro.lm2#L488)
 
   **Call shape [`eraPxp`](../../docs/core_catalog/bindings/astro.lm2#L488):**
@@ -3333,6 +3783,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
   Source: [erfa.h:516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L516) · [pxp.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/pxp.c#L12)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_914b5519b824f9c3).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraRm2v`](../../docs/core_catalog/bindings/astro.lm2#L915)
 
@@ -3350,6 +3802,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_0003c13aa1446c24).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraRv2m`](../../docs/core_catalog/bindings/astro.lm2#L1005)
 
   **Call shape [`eraRv2m`](../../docs/core_catalog/bindings/astro.lm2#L1005):**
@@ -3363,6 +3817,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
   Source: [erfa.h:482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L482) · [rv2m.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/rv2m.c#L15)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_1aad26e2bf9fe3b5).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraRx`](../../docs/core_catalog/bindings/astro.lm2#L1191)
 
@@ -3380,6 +3836,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_ffafccf0aa489ca5).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraRxp`](../../docs/core_catalog/bindings/astro.lm2#L929)
 
   VectorMatrix/MatrixVectorProducts
@@ -3396,6 +3854,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_13a0b2a5781299af).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraRxpv`](../../docs/core_catalog/bindings/astro.lm2#L881)
 
   **Call shape [`eraRxpv`](../../docs/core_catalog/bindings/astro.lm2#L881):**
@@ -3409,6 +3869,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
   Source: [erfa.h:476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L476) · [rxpv.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/rxpv.c#L13)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_d4b1dfb196dac001).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraRxr`](../../docs/core_catalog/bindings/astro.lm2#L417)
 
@@ -3426,6 +3888,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_9d724135dc16fb82).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraRy`](../../docs/core_catalog/bindings/astro.lm2#L1211)
 
   **Call shape [`eraRy`](../../docs/core_catalog/bindings/astro.lm2#L1211):**
@@ -3439,6 +3903,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
   Source: [erfa.h:454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L454) · [ry.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/ry.c#L15)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_2878fa4197ef9687).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraRz`](../../docs/core_catalog/bindings/astro.lm2#L1201)
 
@@ -3454,6 +3920,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_7af55ce6e6145a79).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraSetLeapSeconds`](../../docs/core_catalog/bindings/astro.lm2#L3765)
 
   **Call shape [`eraSetLeapSeconds`](../../docs/core_catalog/bindings/astro.lm2#L3765):**
@@ -3467,6 +3935,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
   Source: [erfaextra.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfaextra.h#L75) · [erfadatextra.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfadatextra.c#L55)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_ad160e1e554f91c6).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraSofaVersion`](../../docs/core_catalog/bindings/astro.lm2#L3775)
 
@@ -3484,6 +3954,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_829cb52971946b97).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraSxp`](../../docs/core_catalog/bindings/astro.lm2#L1245)
 
   **Call shape [`eraSxp`](../../docs/core_catalog/bindings/astro.lm2#L1245):**
@@ -3498,6 +3970,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_3e7ffb75bee67400).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraSxpv`](../../docs/core_catalog/bindings/astro.lm2#L1136)
 
   **Call shape [`eraSxpv`](../../docs/core_catalog/bindings/astro.lm2#L1136):**
@@ -3511,6 +3985,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
   Source: [erfa.h:519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L519) · [sxpv.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/sxpv.c#L13)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_013c165b836e2c08).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraTpors`](../../docs/core_catalog/bindings/astro.lm2#L2775)
 
@@ -3528,6 +4004,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_ab7954310ea5d9d6).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraTporv`](../../docs/core_catalog/bindings/astro.lm2#L1643)
 
   **Call shape [`eraTporv`](../../docs/core_catalog/bindings/astro.lm2#L1643):**
@@ -3541,6 +4019,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
   Source: [erfa.h:433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L433) · [tporv.c:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tporv.c#L15)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_a55945cd2b0f7321).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraTpsts`](../../docs/core_catalog/bindings/astro.lm2#L2683)
 
@@ -3556,6 +4036,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_199e0fdcff3ffb67).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraTpstv`](../../docs/core_catalog/bindings/astro.lm2#L1658)
 
   **Call shape [`eraTpstv`](../../docs/core_catalog/bindings/astro.lm2#L1658):**
@@ -3569,6 +4051,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
   Source: [erfa.h:437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L437) · [tpstv.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tpstv.c#L14)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_1a3f84e6700c045c).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraTpxes`](../../docs/core_catalog/bindings/astro.lm2#L2574)
 
@@ -3584,6 +4068,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_fccf0ba41cb92f11).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraTpxev`](../../docs/core_catalog/bindings/astro.lm2#L1054)
 
   **Call shape [`eraTpxev`](../../docs/core_catalog/bindings/astro.lm2#L1054):**
@@ -3597,6 +4083,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
   Source: [erfa.h:440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L440) · [tpxev.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/tpxev.c#L18)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_2748d3262367a39b).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraTr`](../../docs/core_catalog/bindings/astro.lm2#L427)
 
@@ -3612,6 +4100,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_fe6e091c5096977d).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraTrxp`](../../docs/core_catalog/bindings/astro.lm2#L941)
 
   **Call shape [`eraTrxp`](../../docs/core_catalog/bindings/astro.lm2#L941):**
@@ -3626,6 +4116,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_e40fc85faea00690).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraTrxpv`](../../docs/core_catalog/bindings/astro.lm2#L893)
 
   **Call shape [`eraTrxpv`](../../docs/core_catalog/bindings/astro.lm2#L893):**
@@ -3639,6 +4131,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
   Source: [erfa.h:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L478) · [trxpv.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/trxpv.c#L13)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_39e7252d42c6300e).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraVersion`](../../docs/core_catalog/bindings/astro.lm2#L3781)
 
@@ -3656,6 +4150,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_a3fc426a4cda2cba).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraVersionMajor`](../../docs/core_catalog/bindings/astro.lm2#L3790)
 
   * Returns the package major version * as defined in configure.ac * as integer
@@ -3671,6 +4167,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
   Source: [erfaextra.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfaextra.h#L36) · [erfaextra.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfaextra.h#L41)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_b4865be6302a62a2).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraVersionMicro`](../../docs/core_catalog/bindings/astro.lm2#L3796)
 
@@ -3688,6 +4186,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_fdd537f651c29220).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraVersionMinor`](../../docs/core_catalog/bindings/astro.lm2#L3802)
 
   * Returns the package minor version * as defined in configure.ac * as integer
@@ -3704,6 +4204,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_1912fd28910e6539).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraZp`](../../docs/core_catalog/bindings/astro.lm2#L530)
 
   **Call shape [`eraZp`](../../docs/core_catalog/bindings/astro.lm2#L530):**
@@ -3717,6 +4219,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
   Source: [erfa.h:466](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L466) · [zp.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/zp.c#L12)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_4066e082bc59350a).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 - [`astro\eraZpv`](../../docs/core_catalog/bindings/astro.lm2#L403)
 
@@ -3732,6 +4236,8 @@ Positions use three-component vectors; position–velocity pairs have separate o
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_5d0bd9d99c1e60d3).
 
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
+
 - [`astro\eraZr`](../../docs/core_catalog/bindings/astro.lm2#L441)
 
   **Call shape [`eraZr`](../../docs/core_catalog/bindings/astro.lm2#L441):**
@@ -3745,5 +4251,7 @@ Positions use three-component vectors; position–velocity pairs have separate o
   Source: [erfa.h:468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfa.h#L468) · [zr.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/zr.c#L12)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_erfa.md#method-capi_b944969d956b00fb).
+
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Astronomy](https://en.wikipedia.org/wiki/Astronomy) · [Repository: erfa](https://github.com/liberfa/erfa)
 
 [All operator groups](../operators.en.md)

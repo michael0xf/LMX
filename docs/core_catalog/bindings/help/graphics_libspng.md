@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_c6d7dccb26ef706d"></a>
 ## `spng_ctx_free`
 
@@ -13,7 +15,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 
 ```c
 SPNG_API void spng_ctx_free ( spng_ctx * ctx )
@@ -51,7 +53,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:444](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L444) · [example.c:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L59)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_ctx_free](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L444)
 
 
 <a id="method-capi_392bf2aedb4d1f23"></a>
@@ -103,6 +105,8 @@ Source: [spng.h:442](https://github.com/randy408/libspng/blob/fb768002d428859008
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_ctx_new](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L442)
+
 
 <a id="method-capi_88061e21f91406c0"></a>
 ## `spng_ctx_new2`
@@ -134,6 +138,8 @@ Source: [spng.h:443](https://github.com/randy408/libspng/blob/fb768002d428859008
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_ctx_new2](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L443)
+
 
 <a id="method-capi_8713fcb90bc83a7c"></a>
 ## `spng_decode_chunks`
@@ -142,7 +148,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 
 **LMX result type:** `int`.
 
@@ -162,7 +168,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:471](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L471)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_decode_chunks](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L471)
 
 
 <a id="method-capi_ff43f251bf1564b7"></a>
@@ -172,8 +178,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
-| `out` | `@` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
+| `out` | `@` | Storage for the result produced by the operation. † |
 | `len` | `size_t` | — |
 | `fmt` | `int` | — |
 | `flags` | `int` | — |
@@ -218,6 +224,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:465](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L465) · [spng.h:466](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L466) · [example.c:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L182)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_decode_image](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L466)
+
 
 <a id="method-capi_9b1d4c0ba9c35ee1"></a>
 ## `spng_decode_row`
@@ -226,8 +234,8 @@ Source: [spng.h:465](https://github.com/randy408/libspng/blob/fb768002d428859008
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
-| `out` | `@` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
+| `out` | `@` | Storage for the result produced by the operation. † |
 | `len` | `size_t` | — |
 
 **LMX result type:** `int`.
@@ -268,7 +276,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:470](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L470) · [example.c:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L200)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_decode_row](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L470)
 
 
 <a id="method-capi_ec227e9e25325ecb"></a>
@@ -278,8 +286,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
-| `out` | `@` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
+| `out` | `@` | Storage for the result produced by the operation. † |
 | `len` | `size_t` | — |
 
 **LMX result type:** `int`.
@@ -302,6 +310,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:468](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L468) · [spng.h:469](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L469)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_decode_scanline](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L469)
+
 
 <a id="method-capi_990f3d70ee3bd816"></a>
 ## `spng_decoded_image_size`
@@ -310,7 +320,7 @@ Source: [spng.h:468](https://github.com/randy408/libspng/blob/fb768002d428859008
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `fmt` | `int` | — |
 | `len` | `@size_t` | — |
 
@@ -352,7 +362,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:463](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L463) · [example.c:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L163)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_decoded_image_size](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L463)
 
 
 <a id="method-capi_e8f0e78507f64cd6"></a>
@@ -362,7 +372,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 
 **LMX result type:** `int`.
 
@@ -382,7 +392,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:482](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L482)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_encode_chunks](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L482)
 
 
 <a id="method-capi_07743c075eb49b7e"></a>
@@ -392,7 +402,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `img` | `const_void_ptr` | — |
 | `len` | `size_t` | — |
 | `fmt` | `int` | — |
@@ -438,6 +448,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:476](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L476) · [spng.h:477](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L477) · [example.c:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L35)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_encode_image](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L477)
+
 
 <a id="method-capi_05ef9982c7700f1a"></a>
 ## `spng_encode_row`
@@ -446,7 +458,7 @@ Source: [spng.h:476](https://github.com/randy408/libspng/blob/fb768002d428859008
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `row` | `const_void_ptr` | — |
 | `len` | `size_t` | — |
 
@@ -468,7 +480,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:481](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L481)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_encode_row](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L481)
 
 
 <a id="method-capi_200cb244074c7024"></a>
@@ -478,7 +490,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `scanline` | `const_void_ptr` | — |
 | `len` | `size_t` | — |
 
@@ -502,6 +514,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:479](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L479) · [spng.h:480](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L480)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_encode_scanline](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L480)
+
 
 <a id="method-capi_6fb9848c8f91d4d8"></a>
 ## `spng_get_bkgd`
@@ -510,7 +524,7 @@ Source: [spng.h:479](https://github.com/randy408/libspng/blob/fb768002d428859008
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `bkgd` | `@struct_spng_bkgd` | — |
 
 **LMX result type:** `int`.
@@ -531,7 +545,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:495](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L495)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_get_bkgd](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L495)
 
 
 <a id="method-capi_deaede90f813cb30"></a>
@@ -541,7 +555,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `chrm` | `@struct_spng_chrm` | — |
 
 **LMX result type:** `int`.
@@ -562,7 +576,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:487](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L487)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_get_chrm](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L487)
 
 
 <a id="method-capi_d63205329bc59ec6"></a>
@@ -572,7 +586,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `chrm_int` | `@struct_spng_chrm_int` | — |
 
 **LMX result type:** `int`.
@@ -593,7 +607,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:488](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L488)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_get_chrm_int](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L488)
 
 
 <a id="method-capi_320bdd9d66326134"></a>
@@ -603,7 +617,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `chunk_size` | `@size_t` | — |
 | `cache_size` | `@size_t` | — |
 
@@ -625,7 +639,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:456](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L456)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_get_chunk_limits](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L456)
 
 
 <a id="method-capi_933bb68d5148cb4a"></a>
@@ -635,7 +649,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `exif` | `@struct_spng_exif` | — |
 
 **LMX result type:** `int`.
@@ -656,7 +670,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:504](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L504)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_get_exif](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L504)
 
 
 <a id="method-capi_eee11fabec716af0"></a>
@@ -666,7 +680,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `gamma` | `@double` | — |
 
 **LMX result type:** `int`.
@@ -687,7 +701,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:489](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L489)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_get_gama](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L489)
 
 
 <a id="method-capi_b5d0a2e23610f60c"></a>
@@ -697,7 +711,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `gama_int` | `@uint32_t` | — |
 
 **LMX result type:** `int`.
@@ -718,7 +732,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:490](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L490)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_get_gama_int](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L490)
 
 
 <a id="method-capi_cd6e764b40429fae"></a>
@@ -728,7 +742,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `hist` | `@struct_spng_hist` | — |
 
 **LMX result type:** `int`.
@@ -749,7 +763,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:496](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L496)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_get_hist](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L496)
 
 
 <a id="method-capi_9cc24b9f62e4ac59"></a>
@@ -759,7 +773,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `iccp` | `@struct_spng_iccp` | — |
 
 **LMX result type:** `int`.
@@ -780,7 +794,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:491](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L491)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_get_iccp](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L491)
 
 
 <a id="method-capi_4a54a57ee691bae0"></a>
@@ -790,7 +804,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `ihdr` | `@struct_spng_ihdr` | — |
 
 **LMX result type:** `int`.
@@ -831,7 +845,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:484](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L484) · [example.c:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L118)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_get_ihdr](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L484)
 
 
 <a id="method-capi_cec89e3e64ed8afe"></a>
@@ -841,7 +855,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `width` | `@uint32_t` | — |
 | `height` | `@uint32_t` | — |
 
@@ -863,7 +877,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:453](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L453)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_get_image_limits](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L453)
 
 
 <a id="method-capi_4215e13185174e81"></a>
@@ -873,7 +887,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `offs` | `@struct_spng_offs` | — |
 
 **LMX result type:** `int`.
@@ -896,6 +910,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:502](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L502) · [spng.h:503](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L503)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_get_offs](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L503)
+
 
 <a id="method-capi_628c2043a9864fdc"></a>
 ## `spng_get_option`
@@ -904,7 +920,7 @@ Source: [spng.h:502](https://github.com/randy408/libspng/blob/fb768002d428859008
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `option` | `enum_spng_option` | — |
 | `value` | `@int` | — |
 
@@ -926,7 +942,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:461](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L461)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_get_option](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L461)
 
 
 <a id="method-capi_517f16e65effa478"></a>
@@ -936,7 +952,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `phys` | `@struct_spng_phys` | — |
 
 **LMX result type:** `int`.
@@ -957,7 +973,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:497](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L497)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_get_phys](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L497)
 
 
 <a id="method-capi_ea9cdf54a47dfa65"></a>
@@ -967,7 +983,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `plte` | `@struct_spng_plte` | — |
 
 **LMX result type:** `int`.
@@ -1008,7 +1024,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:485](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L485) · [example.c:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L140)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_get_plte](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L485)
 
 
 <a id="method-capi_c452e85c0ac33785"></a>
@@ -1018,7 +1034,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `len` | `@size_t` | — |
 | `error` | `@int` | — |
 
@@ -1060,7 +1076,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:450](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L450) · [example.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L47)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_get_png_buffer](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L450)
 
 
 <a id="method-capi_e04feba715e4063b"></a>
@@ -1070,7 +1086,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `row_info` | `@struct_spng_row_info` | — |
 
 **LMX result type:** `int`.
@@ -1113,6 +1129,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:473](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L473) · [spng.h:474](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L474) · [example.c:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L197)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_get_row_info](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L474)
+
 
 <a id="method-capi_f47f9d8011342bcc"></a>
 ## `spng_get_sbit`
@@ -1121,7 +1139,7 @@ Source: [spng.h:473](https://github.com/randy408/libspng/blob/fb768002d428859008
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `sbit` | `@struct_spng_sbit` | — |
 
 **LMX result type:** `int`.
@@ -1142,7 +1160,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:492](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L492)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_get_sbit](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L492)
 
 
 <a id="method-capi_b2bc33c178583cec"></a>
@@ -1152,9 +1170,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `splt` | `@struct_spng_splt` | — |
-| `n_splt` | `@uint32_t` | — |
+| `n_splt` | `@uint32_t` | Number of entries in `splt`. † |
 
 **LMX result type:** `int`.
 
@@ -1174,7 +1192,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:498](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L498)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_get_splt](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L498)
 
 
 <a id="method-capi_5d4f8083ddb456a8"></a>
@@ -1184,7 +1202,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `rendering_intent` | `@uint8_t` | — |
 
 **LMX result type:** `int`.
@@ -1205,7 +1223,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:493](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L493)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_get_srgb](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L493)
 
 
 <a id="method-capi_85d86ee91fa46533"></a>
@@ -1215,9 +1233,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `text` | `@struct_spng_text` | — |
-| `n_text` | `@uint32_t` | — |
+| `n_text` | `@uint32_t` | Number of entries in `text`. † |
 
 **LMX result type:** `int`.
 
@@ -1257,7 +1275,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:494](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L494) · [example.c:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L217)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_get_text](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L494)
 
 
 <a id="method-capi_43883c54941048ea"></a>
@@ -1267,7 +1285,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `time` | `@struct_spng_time` | — |
 
 **LMX result type:** `int`.
@@ -1288,7 +1306,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:499](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L499)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_get_time](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L499)
 
 
 <a id="method-capi_63204cdff044708e"></a>
@@ -1298,7 +1316,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `trns` | `@struct_spng_trns` | — |
 
 **LMX result type:** `int`.
@@ -1319,7 +1337,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:486](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L486)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_get_trns](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L486)
 
 
 <a id="method-capi_d605b95fb618cd95"></a>
@@ -1329,9 +1347,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `chunks` | `@struct_spng_unknown_chunk` | — |
-| `n_chunks` | `@uint32_t` | — |
+| `n_chunks` | `@uint32_t` | Number of entries in `chunks`. † |
 
 **LMX result type:** `int`.
 
@@ -1351,7 +1369,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:500](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L500)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_get_unknown_chunks](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L500)
 
 
 <a id="method-capi_20847bca5987fab3"></a>
@@ -1361,7 +1379,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `bkgd` | `@struct_spng_bkgd` | — |
 
 **LMX result type:** `int`.
@@ -1382,7 +1400,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:518](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L518)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_set_bkgd](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L518)
 
 
 <a id="method-capi_d165cf79c69697a7"></a>
@@ -1392,7 +1410,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `chrm` | `@struct_spng_chrm` | — |
 
 **LMX result type:** `int`.
@@ -1413,7 +1431,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:510](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L510)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_set_chrm](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L510)
 
 
 <a id="method-capi_ea4af888dd2f8b7f"></a>
@@ -1423,7 +1441,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `chrm_int` | `@struct_spng_chrm_int` | — |
 
 **LMX result type:** `int`.
@@ -1444,7 +1462,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:511](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L511)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_set_chrm_int](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L511)
 
 
 <a id="method-capi_c5cdda4b1ce8edfa"></a>
@@ -1454,7 +1472,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `chunk_size` | `size_t` | — |
 | `cache_size` | `size_t` | — |
 
@@ -1496,7 +1514,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:455](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L455) · [example.c:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L112)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_set_chunk_limits](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L455)
 
 
 <a id="method-capi_3dbde7db46bafc02"></a>
@@ -1506,7 +1524,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `critical` | `int` | — |
 | `ancillary` | `int` | — |
 
@@ -1548,7 +1566,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:458](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L458) · [example.c:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L107)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_set_crc_action](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L458)
 
 
 <a id="method-capi_ef6e8b6578d40e63"></a>
@@ -1558,7 +1576,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `exif` | `@struct_spng_exif` | — |
 
 **LMX result type:** `int`.
@@ -1579,7 +1597,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:527](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L527)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_set_exif](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L527)
 
 
 <a id="method-capi_872c65ae304a9c91"></a>
@@ -1589,7 +1607,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `gamma` | `double` | — |
 
 **LMX result type:** `int`.
@@ -1610,7 +1628,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:512](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L512)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_set_gama](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L512)
 
 
 <a id="method-capi_76554bfab8ea74de"></a>
@@ -1620,7 +1638,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `gamma` | `uint32_t` | — |
 
 **LMX result type:** `int`.
@@ -1641,7 +1659,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:513](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L513)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_set_gama_int](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L513)
 
 
 <a id="method-capi_432676ad50ad00a4"></a>
@@ -1651,7 +1669,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `hist` | `@struct_spng_hist` | — |
 
 **LMX result type:** `int`.
@@ -1672,7 +1690,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:519](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L519)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_set_hist](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L519)
 
 
 <a id="method-capi_4ad1202d5dfc8748"></a>
@@ -1682,7 +1700,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `iccp` | `@struct_spng_iccp` | — |
 
 **LMX result type:** `int`.
@@ -1703,7 +1721,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:514](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L514)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_set_iccp](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L514)
 
 
 <a id="method-capi_f0c3d40e83d63d10"></a>
@@ -1713,7 +1731,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `ihdr` | `@struct_spng_ihdr` | — |
 
 **LMX result type:** `int`.
@@ -1754,7 +1772,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:507](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L507) · [example.c:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L28)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_set_ihdr](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L507)
 
 
 <a id="method-capi_cce390d3e476e845"></a>
@@ -1764,7 +1782,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `width` | `uint32_t` | — |
 | `height` | `uint32_t` | — |
 
@@ -1786,7 +1804,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:452](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L452)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_set_image_limits](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L452)
 
 
 <a id="method-capi_1faf385647f51d00"></a>
@@ -1796,7 +1814,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `offs` | `@struct_spng_offs` | — |
 
 **LMX result type:** `int`.
@@ -1819,6 +1837,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:525](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L525) · [spng.h:526](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L526)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_set_offs](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L526)
+
 
 <a id="method-capi_9f4f202d67e4017f"></a>
 ## `spng_set_option`
@@ -1827,7 +1847,7 @@ Source: [spng.h:525](https://github.com/randy408/libspng/blob/fb768002d428859008
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `option` | `enum_spng_option` | — |
 | `value` | `int` | — |
 
@@ -1869,7 +1889,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:460](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L460) · [example.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L17)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_set_option](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L460)
 
 
 <a id="method-capi_bb795d9db1b20869"></a>
@@ -1879,7 +1899,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `phys` | `@struct_spng_phys` | — |
 
 **LMX result type:** `int`.
@@ -1900,7 +1920,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:520](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L520)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_set_phys](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L520)
 
 
 <a id="method-capi_67e9e850aeea4636"></a>
@@ -1910,7 +1930,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `plte` | `@struct_spng_plte` | — |
 
 **LMX result type:** `int`.
@@ -1931,7 +1951,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:508](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L508)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_set_plte](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L508)
 
 
 <a id="method-capi_552c6bea3d2b8eb0"></a>
@@ -1941,7 +1961,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `buf` | `const_void_ptr` | — |
 | `size` | `size_t` | — |
 
@@ -1963,7 +1983,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:446](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L446)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_set_png_buffer](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L446)
 
 
 <a id="method-capi_134d31867d5e71c0"></a>
@@ -1973,8 +1993,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
-| `file` | `@FILE` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
+| `file` | `@FILE` | C file stream used by the operation. † |
 
 **LMX result type:** `int`.
 
@@ -2014,7 +2034,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:448](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L448) · [example.c:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libspng/examples/example.c#L115)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_set_png_file](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L448)
 
 
 <a id="method-capi_e907cbd398cc104f"></a>
@@ -2024,7 +2044,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `rw_func` | `@spng_rw_fn` | — |
 | `user` | `@` | — |
 
@@ -2046,7 +2066,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:447](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L447)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_set_png_stream](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L447)
 
 
 <a id="method-capi_8f430d3fee5d574c"></a>
@@ -2056,7 +2076,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `sbit` | `@struct_spng_sbit` | — |
 
 **LMX result type:** `int`.
@@ -2077,7 +2097,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:515](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L515)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_set_sbit](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L515)
 
 
 <a id="method-capi_4e4b724b67114884"></a>
@@ -2087,9 +2107,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `splt` | `@struct_spng_splt` | — |
-| `n_splt` | `uint32_t` | — |
+| `n_splt` | `uint32_t` | Number of entries in `splt`. † |
 
 **LMX result type:** `int`.
 
@@ -2109,7 +2129,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:521](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L521)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_set_splt](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L521)
 
 
 <a id="method-capi_584d1d5b95625ef9"></a>
@@ -2119,7 +2139,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `rendering_intent` | `uint8_t` | — |
 
 **LMX result type:** `int`.
@@ -2140,7 +2160,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:516](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L516)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_set_srgb](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L516)
 
 
 <a id="method-capi_4bce1856987fa2fe"></a>
@@ -2150,9 +2170,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `text` | `@struct_spng_text` | — |
-| `n_text` | `uint32_t` | — |
+| `n_text` | `uint32_t` | Number of entries in `text`. † |
 
 **LMX result type:** `int`.
 
@@ -2172,7 +2192,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:517](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L517)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_set_text](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L517)
 
 
 <a id="method-capi_0561429a0da53c52"></a>
@@ -2182,7 +2202,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `time` | `@struct_spng_time` | — |
 
 **LMX result type:** `int`.
@@ -2203,7 +2223,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:522](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L522)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_set_time](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L522)
 
 
 <a id="method-capi_68a86cf2ff716256"></a>
@@ -2213,7 +2233,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `trns` | `@struct_spng_trns` | — |
 
 **LMX result type:** `int`.
@@ -2234,7 +2254,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:509](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L509)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_set_trns](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L509)
 
 
 <a id="method-capi_b1772870dbe4b966"></a>
@@ -2244,9 +2264,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@spng_ctx` | — |
+| `ctx` | `@spng_ctx` | PNG codec context used to read or write an image. † |
 | `chunks` | `@struct_spng_unknown_chunk` | — |
-| `n_chunks` | `uint32_t` | — |
+| `n_chunks` | `uint32_t` | Number of entries in `chunks`. † |
 
 **LMX result type:** `int`.
 
@@ -2266,7 +2286,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [spng.h:523](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L523)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_set_unknown_chunks](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L523)
 
 
 <a id="method-capi_62a2bb3ea6e3219e"></a>
@@ -2318,6 +2338,8 @@ Source: [spng.h:530](https://github.com/randy408/libspng/blob/fb768002d428859008
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_strerror](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L530)
+
 
 <a id="method-capi_d9df1417cdd8fcdb"></a>
 ## `spng_version_string`
@@ -2345,3 +2367,5 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [spng.h:531](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L531)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: libspng: spng_version_string](https://github.com/randy408/libspng/blob/fb768002d4288590083a476af628e51c3f1d47cd/spng/spng.h#L531)

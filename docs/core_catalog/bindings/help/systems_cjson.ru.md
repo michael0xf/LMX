@@ -6,6 +6,8 @@
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
+† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+
 <a id="method-capi_a07c7d30624aa936"></a>
 ## `cJSONUtils_AddPatchToArray`
 
@@ -13,10 +15,10 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `cJSON_ptr_const` | — |
+| `array` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 | `operation` | `const_char_ptr_const` | — |
-| `path` | `const_char_ptr_const` | — |
-| `value` | `const_cJSON_ptr_const` | — |
+| `path` | `const_char_ptr_const` | JSON Pointer, указывающий место изменения операцией исправления. † |
+| `value` | `const_cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 ```c
 CJSON_PUBLIC ( void ) cJSONUtils_AddPatchToArray ( cJSON * const array , const char * const operation , const char * const path , const cJSON * const value )
@@ -36,6 +38,8 @@ document\json\cjson\cJSONUtils_AddPatchToArray(input_array input_operation input
 
 Источник: [cJSON_Utils.h:41](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L41) · [cJSON_Utils.h:42](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L42)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSONUtils_AddPatchToArray](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L42)
+
 
 <a id="method-capi_6f3e6a0190bcb582"></a>
 ## `cJSONUtils_ApplyPatches`
@@ -44,8 +48,8 @@ document\json\cjson\cJSONUtils_AddPatchToArray(input_array input_operation input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON_ptr_const` | — |
-| `patches` | `const_cJSON_ptr_const` | — |
+| `object` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `patches` | `const_cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `int`.
 
@@ -67,6 +71,8 @@ document\json\cjson\cJSONUtils_ApplyPatches(input_object input_patches)
 
 Источник: [cJSON_Utils.h:43](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L43) · [cJSON_Utils.h:44](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L44)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSONUtils_ApplyPatches](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L44)
+
 
 <a id="method-capi_0d65ca09e311aefb"></a>
 ## `cJSONUtils_ApplyPatchesCaseSensitive`
@@ -75,8 +81,8 @@ document\json\cjson\cJSONUtils_ApplyPatches(input_object input_patches)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON_ptr_const` | — |
-| `patches` | `const_cJSON_ptr_const` | — |
+| `object` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `patches` | `const_cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `int`.
 
@@ -96,7 +102,7 @@ document\json\cjson\cJSONUtils_ApplyPatchesCaseSensitive(input_object input_patc
 
 Источник: [cJSON_Utils.h:45](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L45)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSONUtils_ApplyPatchesCaseSensitive](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L45)
 
 
 <a id="method-capi_49935e5612b8f5ae"></a>
@@ -106,8 +112,8 @@ document\json\cjson\cJSONUtils_ApplyPatchesCaseSensitive(input_object input_patc
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `const_cJSON_ptr_const` | — |
-| `target` | `const_cJSON_ptr_const` | — |
+| `object` | `const_cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `target` | `const_cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -129,6 +135,8 @@ document\json\cjson\cJSONUtils_FindPointerFromObjectTo(input_object input_target
 
 Источник: [cJSON_Utils.h:77](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L77) · [cJSON_Utils.h:78](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L78)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSONUtils_FindPointerFromObjectTo](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L78)
+
 
 <a id="method-capi_fb19933555533426"></a>
 ## `cJSONUtils_GenerateMergePatch`
@@ -137,8 +145,8 @@ document\json\cjson\cJSONUtils_FindPointerFromObjectTo(input_object input_target
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `from` | `cJSON_ptr_const` | — |
-| `to` | `cJSON_ptr_const` | — |
+| `from` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `to` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -160,6 +168,8 @@ document\json\cjson\cJSONUtils_GenerateMergePatch(input_from input_to)
 
 Источник: [cJSON_Utils.h:73](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L73) · [cJSON_Utils.h:74](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L74)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSONUtils_GenerateMergePatch](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L74)
+
 
 <a id="method-capi_fdea25977f4a30bd"></a>
 ## `cJSONUtils_GenerateMergePatchCaseSensitive`
@@ -168,8 +178,8 @@ document\json\cjson\cJSONUtils_GenerateMergePatch(input_from input_to)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `from` | `cJSON_ptr_const` | — |
-| `to` | `cJSON_ptr_const` | — |
+| `from` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `to` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -189,7 +199,7 @@ document\json\cjson\cJSONUtils_GenerateMergePatchCaseSensitive(input_from input_
 
 Источник: [cJSON_Utils.h:75](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L75)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSONUtils_GenerateMergePatchCaseSensitive](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L75)
 
 
 <a id="method-capi_da0dc2df211ea13d"></a>
@@ -199,8 +209,8 @@ document\json\cjson\cJSONUtils_GenerateMergePatchCaseSensitive(input_from input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `from` | `cJSON_ptr_const` | — |
-| `to` | `cJSON_ptr_const` | — |
+| `from` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `to` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -222,6 +232,8 @@ document\json\cjson\cJSONUtils_GeneratePatches(input_from input_to)
 
 Источник: [cJSON_Utils.h:38](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L38) · [cJSON_Utils.h:39](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L39)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSONUtils_GeneratePatches](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L39)
+
 
 <a id="method-capi_c1342475a3494547"></a>
 ## `cJSONUtils_GeneratePatchesCaseSensitive`
@@ -230,8 +242,8 @@ document\json\cjson\cJSONUtils_GeneratePatches(input_from input_to)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `from` | `cJSON_ptr_const` | — |
-| `to` | `cJSON_ptr_const` | — |
+| `from` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `to` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -251,7 +263,7 @@ document\json\cjson\cJSONUtils_GeneratePatchesCaseSensitive(input_from input_to)
 
 Источник: [cJSON_Utils.h:40](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L40)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSONUtils_GeneratePatchesCaseSensitive](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L40)
 
 
 <a id="method-capi_1489abc5688aab5d"></a>
@@ -261,7 +273,7 @@ document\json\cjson\cJSONUtils_GeneratePatchesCaseSensitive(input_from input_to)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON_ptr_const` | — |
+| `object` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 | `pointer` | `const_char_ptr` | — |
 
 **Тип результата LMX:** `@cJSON`.
@@ -284,6 +296,8 @@ document\json\cjson\cJSONUtils_GetPointer(input_object input_pointer)
 
 Источник: [cJSON_Utils.h:33](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L33) · [cJSON_Utils.h:34](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L34)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSONUtils_GetPointer](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L34)
+
 
 <a id="method-capi_1081368bfd397ef5"></a>
 ## `cJSONUtils_GetPointerCaseSensitive`
@@ -292,7 +306,7 @@ document\json\cjson\cJSONUtils_GetPointer(input_object input_pointer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON_ptr_const` | — |
+| `object` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 | `pointer` | `const_char_ptr` | — |
 
 **Тип результата LMX:** `@cJSON`.
@@ -313,7 +327,7 @@ document\json\cjson\cJSONUtils_GetPointerCaseSensitive(input_object input_pointe
 
 Источник: [cJSON_Utils.h:35](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L35)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSONUtils_GetPointerCaseSensitive](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L35)
 
 
 <a id="method-capi_3027d21dc7dec654"></a>
@@ -323,8 +337,8 @@ document\json\cjson\cJSONUtils_GetPointerCaseSensitive(input_object input_pointe
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `target` | `@cJSON` | — |
-| `patch` | `const_cJSON_ptr_const` | — |
+| `target` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `patch` | `const_cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -346,6 +360,8 @@ document\json\cjson\cJSONUtils_MergePatch(input_target input_patch)
 
 Источник: [cJSON_Utils.h:69](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L69) · [cJSON_Utils.h:70](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L70)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSONUtils_MergePatch](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L70)
+
 
 <a id="method-capi_5e58eb7d4eeafcb5"></a>
 ## `cJSONUtils_MergePatchCaseSensitive`
@@ -354,8 +370,8 @@ document\json\cjson\cJSONUtils_MergePatch(input_target input_patch)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `target` | `@cJSON` | — |
-| `patch` | `const_cJSON_ptr_const` | — |
+| `target` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `patch` | `const_cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -375,7 +391,7 @@ document\json\cjson\cJSONUtils_MergePatchCaseSensitive(input_target input_patch)
 
 Источник: [cJSON_Utils.h:71](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L71)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSONUtils_MergePatchCaseSensitive](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L71)
 
 
 <a id="method-capi_fefb9b455083d88c"></a>
@@ -385,7 +401,7 @@ document\json\cjson\cJSONUtils_MergePatchCaseSensitive(input_target input_patch)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON_ptr_const` | — |
+| `object` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 ```c
 CJSON_PUBLIC ( void ) cJSONUtils_SortObject ( cJSON * const object )
@@ -405,6 +421,8 @@ document\json\cjson\cJSONUtils_SortObject(input_object)
 
 Источник: [cJSON_Utils.h:80](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L80) · [cJSON_Utils.h:81](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L81)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSONUtils_SortObject](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L81)
+
 
 <a id="method-capi_9981830564d954f0"></a>
 ## `cJSONUtils_SortObjectCaseSensitive`
@@ -413,7 +431,7 @@ document\json\cjson\cJSONUtils_SortObject(input_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON_ptr_const` | — |
+| `object` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 ```c
 CJSON_PUBLIC ( void ) cJSONUtils_SortObjectCaseSensitive ( cJSON * const object )
@@ -431,7 +449,7 @@ document\json\cjson\cJSONUtils_SortObjectCaseSensitive(input_object)
 
 Источник: [cJSON_Utils.h:82](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L82)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSONUtils_SortObjectCaseSensitive](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L82)
 
 
 <a id="method-capi_c928ad112b484a48"></a>
@@ -441,7 +459,7 @@ document\json\cjson\cJSONUtils_SortObjectCaseSensitive(input_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON_ptr_const` | — |
+| `object` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 | `name` | `const_char_ptr_const` | — |
 
 **Тип результата LMX:** `@cJSON`.
@@ -462,7 +480,7 @@ document\json\cjson\AddArrayToObject(input_object input_name)
 
 Источник: [cJSON.h:278](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L278)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_AddArrayToObject](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L278)
 
 
 <a id="method-capi_ae503c3f6aa00f53"></a>
@@ -472,7 +490,7 @@ document\json\cjson\AddArrayToObject(input_object input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON_ptr_const` | — |
+| `object` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 | `name` | `const_char_ptr_const` | — |
 | `boolean` | `const_cJSON_bool` | — |
 
@@ -494,7 +512,7 @@ document\json\cjson\AddBoolToObject(input_object input_name input_boolean)
 
 Источник: [cJSON.h:273](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L273)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_AddBoolToObject](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L273)
 
 
 <a id="method-capi_619bfe8fef63a269"></a>
@@ -504,7 +522,7 @@ document\json\cjson\AddBoolToObject(input_object input_name input_boolean)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON_ptr_const` | — |
+| `object` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 | `name` | `const_char_ptr_const` | — |
 
 **Тип результата LMX:** `@cJSON`.
@@ -545,7 +563,7 @@ document\json\cjson\AddFalseToObject(input_object input_name)
 
 Источник: [cJSON.h:272](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L272) · [test.c:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/cjson/test.c#L174)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_AddFalseToObject](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L272)
 
 
 <a id="method-capi_b4e1b120b313bb47"></a>
@@ -555,8 +573,8 @@ document\json\cjson\AddFalseToObject(input_object input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `@cJSON` | — |
-| `item` | `@cJSON` | — |
+| `array` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `item` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `cJSON_bool`.
 
@@ -578,6 +596,8 @@ document\json\cjson\AddItemReferenceToArray(input_array input_item)
 
 Источник: [cJSON.h:234](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L234) · [cJSON.h:235](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L235)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_AddItemReferenceToArray](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L235)
+
 
 <a id="method-capi_ccb9c7b509eb5562"></a>
 ## `cJSON_AddItemReferenceToObject`
@@ -586,9 +606,9 @@ document\json\cjson\AddItemReferenceToArray(input_array input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@cJSON` | — |
-| `string` | `const_char_ptr` | — |
-| `item` | `@cJSON` | — |
+| `object` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `string` | `const_char_ptr` | Имя поля объекта JSON, выбираемого или записываемого операцией. † |
+| `item` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `cJSON_bool`.
 
@@ -608,7 +628,7 @@ document\json\cjson\AddItemReferenceToObject(input_object input_string input_ite
 
 Источник: [cJSON.h:236](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L236)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_AddItemReferenceToObject](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L236)
 
 
 <a id="method-capi_ef79228db58cf768"></a>
@@ -618,8 +638,8 @@ document\json\cjson\AddItemReferenceToObject(input_object input_string input_ite
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `@cJSON` | — |
-| `item` | `@cJSON` | — |
+| `array` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `item` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `cJSON_bool`.
 
@@ -661,6 +681,8 @@ document\json\cjson\AddItemToArray(input_array input_item)
 
 Источник: [cJSON.h:227](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L227) · [cJSON.h:228](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L228) · [test.c:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/cjson/test.c#L197)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_AddItemToArray](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L228)
+
 
 <a id="method-capi_a7bba9352476a968"></a>
 ## `cJSON_AddItemToObject`
@@ -669,9 +691,9 @@ document\json\cjson\AddItemToArray(input_array input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@cJSON` | — |
-| `string` | `const_char_ptr` | — |
-| `item` | `@cJSON` | — |
+| `object` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `string` | `const_char_ptr` | Имя поля объекта JSON, выбираемого или записываемого операцией. † |
+| `item` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `cJSON_bool`.
 
@@ -711,7 +733,7 @@ document\json\cjson\AddItemToObject(input_object input_string input_item)
 
 Источник: [cJSON.h:229](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L229) · [test.c:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/cjson/test.c#L169)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_AddItemToObject](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L229)
 
 
 <a id="method-capi_8f0b8b8e2e420729"></a>
@@ -721,9 +743,9 @@ document\json\cjson\AddItemToObject(input_object input_string input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@cJSON` | — |
-| `string` | `const_char_ptr` | — |
-| `item` | `@cJSON` | — |
+| `object` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `string` | `const_char_ptr` | Имя поля объекта JSON, выбираемого или записываемого операцией. † |
+| `item` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `cJSON_bool`.
 
@@ -745,6 +767,8 @@ document\json\cjson\AddItemToObjectCS(input_object input_string input_item)
 
 Источник: [cJSON.h:230](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L230) · [cJSON.h:233](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L233)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_AddItemToObjectCS](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L233)
+
 
 <a id="method-capi_0b051d5f7a7d4b73"></a>
 ## `cJSON_AddNullToObject`
@@ -753,7 +777,7 @@ document\json\cjson\AddItemToObjectCS(input_object input_string input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON_ptr_const` | — |
+| `object` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 | `name` | `const_char_ptr_const` | — |
 
 **Тип результата LMX:** `@cJSON`.
@@ -776,6 +800,8 @@ document\json\cjson\AddNullToObject(input_object input_name)
 
 Источник: [cJSON.h:268](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L268) · [cJSON.h:270](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L270)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_AddNullToObject](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L270)
+
 
 <a id="method-capi_baa5a20a052977bd"></a>
 ## `cJSON_AddNumberToObject`
@@ -784,7 +810,7 @@ document\json\cjson\AddNullToObject(input_object input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON_ptr_const` | — |
+| `object` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 | `name` | `const_char_ptr_const` | — |
 | `number` | `const_double` | — |
 
@@ -826,7 +852,7 @@ document\json\cjson\AddNumberToObject(input_object input_name input_number)
 
 Источник: [cJSON.h:274](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L274) · [test.c:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/cjson/test.c#L172)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_AddNumberToObject](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L274)
 
 
 <a id="method-capi_ad1fcafe6f903629"></a>
@@ -836,7 +862,7 @@ document\json\cjson\AddNumberToObject(input_object input_name input_number)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON_ptr_const` | — |
+| `object` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 | `name` | `const_char_ptr_const` | — |
 
 **Тип результата LMX:** `@cJSON`.
@@ -857,7 +883,7 @@ document\json\cjson\AddObjectToObject(input_object input_name)
 
 Источник: [cJSON.h:277](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L277)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_AddObjectToObject](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L277)
 
 
 <a id="method-capi_2b2aade8d745c3fa"></a>
@@ -867,7 +893,7 @@ document\json\cjson\AddObjectToObject(input_object input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON_ptr_const` | — |
+| `object` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 | `name` | `const_char_ptr_const` | — |
 | `raw` | `const_char_ptr_const` | — |
 
@@ -889,7 +915,7 @@ document\json\cjson\AddRawToObject(input_object input_name input_raw)
 
 Источник: [cJSON.h:276](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L276)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_AddRawToObject](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L276)
 
 
 <a id="method-capi_123a39cfe586905a"></a>
@@ -899,9 +925,9 @@ document\json\cjson\AddRawToObject(input_object input_name input_raw)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON_ptr_const` | — |
+| `object` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 | `name` | `const_char_ptr_const` | — |
-| `string` | `const_char_ptr_const` | — |
+| `string` | `const_char_ptr_const` | Имя поля объекта JSON, выбираемого или записываемого операцией. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -941,7 +967,7 @@ document\json\cjson\AddStringToObject(input_object input_name input_string)
 
 Источник: [cJSON.h:275](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L275) · [test.c:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/cjson/test.c#L171)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_AddStringToObject](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L275)
 
 
 <a id="method-capi_96b4a336b95e6828"></a>
@@ -951,7 +977,7 @@ document\json\cjson\AddStringToObject(input_object input_name input_string)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON_ptr_const` | — |
+| `object` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 | `name` | `const_char_ptr_const` | — |
 
 **Тип результата LMX:** `@cJSON`.
@@ -972,7 +998,7 @@ document\json\cjson\AddTrueToObject(input_object input_name)
 
 Источник: [cJSON.h:271](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L271)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_AddTrueToObject](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L271)
 
 
 <a id="method-capi_8f265bd96daedb57"></a>
@@ -982,8 +1008,8 @@ document\json\cjson\AddTrueToObject(input_object input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const_cJSON_ptr_const` | — |
-| `b` | `const_cJSON_ptr_const` | — |
+| `a` | `const_cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `b` | `const_cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 | `case_sensitive` | `const_cJSON_bool` | — |
 
 **Тип результата LMX:** `cJSON_bool`.
@@ -1005,6 +1031,8 @@ document\json\cjson\Compare(input_a input_b input_case_sensitive)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [cJSON.h:259](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L259) · [cJSON.h:261](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L261)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_Compare](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L261)
 
 
 <a id="method-capi_ddc3525e2fb4c934"></a>
@@ -1054,6 +1082,8 @@ document\json\cjson\CreateArray()
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_CreateArray](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L209)
+
 
 <a id="method-capi_12d7a6c318ff6b47"></a>
 ## `cJSON_CreateArrayReference`
@@ -1062,7 +1092,7 @@ document\json\cjson\CreateArray()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `child` | `@const_cJSON` | — |
+| `child` | `@const_cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -1082,7 +1112,7 @@ document\json\cjson\CreateArrayReference(input_child)
 
 Источник: [cJSON.h:218](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L218)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_CreateArrayReference](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L218)
 
 
 <a id="method-capi_0ec1f23e77ce61c8"></a>
@@ -1113,6 +1143,8 @@ document\json\cjson\CreateBool(input_boolean)
 Источник: [cJSON.h:204](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L204)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_CreateBool](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L204)
 
 
 <a id="method-capi_6de62591e40aaef6"></a>
@@ -1145,6 +1177,8 @@ document\json\cjson\CreateDoubleArray(input_numbers input_count)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_CreateDoubleArray](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L224)
+
 
 <a id="method-capi_8d882cbd2e36b344"></a>
 ## `cJSON_CreateFalse`
@@ -1172,6 +1206,8 @@ document\json\cjson\CreateFalse()
 Источник: [cJSON.h:203](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L203)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_CreateFalse](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L203)
 
 
 <a id="method-capi_73a73a8a11767810"></a>
@@ -1203,6 +1239,8 @@ document\json\cjson\CreateFloatArray(input_numbers input_count)
 Источник: [cJSON.h:223](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L223)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_CreateFloatArray](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L223)
 
 
 <a id="method-capi_d868d9881e6c8bea"></a>
@@ -1255,6 +1293,8 @@ document\json\cjson\CreateIntArray(input_numbers input_count)
 
 Источник: [cJSON.h:220](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L220) · [cJSON.h:222](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L222) · [test.c:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/cjson/test.c#L197)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_CreateIntArray](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L222)
+
 
 <a id="method-capi_55eb6cb3082f6b16"></a>
 ## `cJSON_CreateNull`
@@ -1282,6 +1322,8 @@ document\json\cjson\CreateNull()
 У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
 Источник: [cJSON.h:200](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L200) · [cJSON.h:201](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L201)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_CreateNull](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L201)
 
 
 <a id="method-capi_72fec9bea70cfa89"></a>
@@ -1312,6 +1354,8 @@ document\json\cjson\CreateNumber(input_num)
 Источник: [cJSON.h:205](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L205)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_CreateNumber](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L205)
 
 
 <a id="method-capi_06f026ea9c0a7001"></a>
@@ -1361,6 +1405,8 @@ document\json\cjson\CreateObject()
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_CreateObject](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L210)
+
 
 <a id="method-capi_4572a5afe012f72c"></a>
 ## `cJSON_CreateObjectReference`
@@ -1369,7 +1415,7 @@ document\json\cjson\CreateObject()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `child` | `@const_cJSON` | — |
+| `child` | `@const_cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -1390,6 +1436,8 @@ document\json\cjson\CreateObjectReference(input_child)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [cJSON.h:215](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L215) · [cJSON.h:217](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L217)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_CreateObjectReference](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L217)
 
 
 <a id="method-capi_15c90a02fae96779"></a>
@@ -1421,6 +1469,8 @@ document\json\cjson\CreateRaw(input_raw)
 
 Источник: [cJSON.h:207](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L207) · [cJSON.h:208](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L208)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_CreateRaw](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L208)
+
 
 <a id="method-capi_0896bc4d15671f96"></a>
 ## `cJSON_CreateString`
@@ -1429,7 +1479,7 @@ document\json\cjson\CreateRaw(input_raw)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `string` | `const_char_ptr` | — |
+| `string` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -1469,7 +1519,7 @@ document\json\cjson\CreateString(input_string)
 
 Источник: [cJSON.h:206](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L206) · [test.c:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/cjson/test.c#L169)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_CreateString](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L206)
 
 
 <a id="method-capi_6a4825ad69241e2d"></a>
@@ -1522,6 +1572,8 @@ document\json\cjson\CreateStringArray(input_strings input_count)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_CreateStringArray](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L225)
+
 
 <a id="method-capi_572f2d4478e81705"></a>
 ## `cJSON_CreateStringReference`
@@ -1530,7 +1582,7 @@ document\json\cjson\CreateStringArray(input_strings input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `string` | `const_char_ptr` | — |
+| `string` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -1551,6 +1603,8 @@ document\json\cjson\CreateStringReference(input_string)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [cJSON.h:212](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L212) · [cJSON.h:214](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L214)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_CreateStringReference](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L214)
 
 
 <a id="method-capi_c22f956b8c477581"></a>
@@ -1580,6 +1634,8 @@ document\json\cjson\CreateTrue()
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_CreateTrue](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L202)
+
 
 <a id="method-capi_c285911607d0ab37"></a>
 ## `cJSON_Delete`
@@ -1588,7 +1644,7 @@ document\json\cjson\CreateTrue()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `@cJSON` | — |
+| `item` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 ```c
 CJSON_PUBLIC ( void ) cJSON_Delete ( cJSON * item )
@@ -1628,6 +1684,8 @@ document\json\cjson\Delete(input_item)
 
 Источник: [cJSON.h:170](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L170) · [cJSON.h:171](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L171) · [test.c:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/cjson/test.c#L179)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_Delete](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L171)
+
 
 <a id="method-capi_5516e9f341108c34"></a>
 ## `cJSON_DeleteItemFromArray`
@@ -1636,7 +1694,7 @@ document\json\cjson\Delete(input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `@cJSON` | — |
+| `array` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 | `which` | `int` | — |
 
 ```c
@@ -1655,7 +1713,7 @@ document\json\cjson\DeleteItemFromArray(input_array input_which)
 
 Источник: [cJSON.h:241](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L241)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_DeleteItemFromArray](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L241)
 
 
 <a id="method-capi_6a81a6b560582431"></a>
@@ -1665,8 +1723,8 @@ document\json\cjson\DeleteItemFromArray(input_array input_which)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@cJSON` | — |
-| `string` | `const_char_ptr` | — |
+| `object` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `string` | `const_char_ptr` | Имя поля объекта JSON, выбираемого или записываемого операцией. † |
 
 ```c
 CJSON_PUBLIC ( void ) cJSON_DeleteItemFromObject ( cJSON * object , const char * string )
@@ -1684,7 +1742,7 @@ document\json\cjson\DeleteItemFromObject(input_object input_string)
 
 Источник: [cJSON.h:244](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L244)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_DeleteItemFromObject](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L244)
 
 
 <a id="method-capi_0f9e66223f1bfa29"></a>
@@ -1694,8 +1752,8 @@ document\json\cjson\DeleteItemFromObject(input_object input_string)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@cJSON` | — |
-| `string` | `const_char_ptr` | — |
+| `object` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `string` | `const_char_ptr` | Имя поля объекта JSON, выбираемого или записываемого операцией. † |
 
 ```c
 CJSON_PUBLIC ( void ) cJSON_DeleteItemFromObjectCaseSensitive ( cJSON * object , const char * string )
@@ -1713,7 +1771,7 @@ document\json\cjson\DeleteItemFromObjectCaseSensitive(input_object input_string)
 
 Источник: [cJSON.h:245](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L245)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_DeleteItemFromObjectCaseSensitive](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L245)
 
 
 <a id="method-capi_96fd59068a047c58"></a>
@@ -1723,7 +1781,7 @@ document\json\cjson\DeleteItemFromObjectCaseSensitive(input_object input_string)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `@cJSON` | — |
+| `array` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 | `which` | `int` | — |
 
 **Тип результата LMX:** `@cJSON`.
@@ -1744,7 +1802,7 @@ document\json\cjson\DetachItemFromArray(input_array input_which)
 
 Источник: [cJSON.h:240](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L240)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_DetachItemFromArray](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L240)
 
 
 <a id="method-capi_b7e2e074353e57a1"></a>
@@ -1754,8 +1812,8 @@ document\json\cjson\DetachItemFromArray(input_array input_which)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@cJSON` | — |
-| `string` | `const_char_ptr` | — |
+| `object` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `string` | `const_char_ptr` | Имя поля объекта JSON, выбираемого или записываемого операцией. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -1775,7 +1833,7 @@ document\json\cjson\DetachItemFromObject(input_object input_string)
 
 Источник: [cJSON.h:242](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L242)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_DetachItemFromObject](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L242)
 
 
 <a id="method-capi_a7e695f9f8d08be0"></a>
@@ -1785,8 +1843,8 @@ document\json\cjson\DetachItemFromObject(input_object input_string)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@cJSON` | — |
-| `string` | `const_char_ptr` | — |
+| `object` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `string` | `const_char_ptr` | Имя поля объекта JSON, выбираемого или записываемого операцией. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -1806,7 +1864,7 @@ document\json\cjson\DetachItemFromObjectCaseSensitive(input_object input_string)
 
 Источник: [cJSON.h:243](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L243)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_DetachItemFromObjectCaseSensitive](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L243)
 
 
 <a id="method-capi_c0efa9342246610d"></a>
@@ -1816,8 +1874,8 @@ document\json\cjson\DetachItemFromObjectCaseSensitive(input_object input_string)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parent` | `@cJSON` | — |
-| `item` | `cJSON_ptr_const` | — |
+| `parent` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `item` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -1839,6 +1897,8 @@ document\json\cjson\DetachItemViaPointer(input_parent input_item)
 
 Источник: [cJSON.h:238](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L238) · [cJSON.h:239](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L239)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_DetachItemViaPointer](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L239)
+
 
 <a id="method-capi_bc19b8166d03b36f"></a>
 ## `cJSON_Duplicate`
@@ -1847,7 +1907,7 @@ document\json\cjson\DetachItemViaPointer(input_parent input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `@const_cJSON` | — |
+| `item` | `@const_cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 | `recurse` | `cJSON_bool` | — |
 
 **Тип результата LMX:** `@cJSON`.
@@ -1870,6 +1930,8 @@ document\json\cjson\Duplicate(input_item input_recurse)
 
 Источник: [cJSON.h:254](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L254) · [cJSON.h:255](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L255)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_Duplicate](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L255)
+
 
 <a id="method-capi_7ab11c51415909db"></a>
 ## `cJSON_GetArrayItem`
@@ -1878,7 +1940,7 @@ document\json\cjson\Duplicate(input_item input_recurse)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `@const_cJSON` | — |
+| `array` | `@const_cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 | `index` | `int` | — |
 
 **Тип результата LMX:** `@cJSON`.
@@ -1901,6 +1963,8 @@ document\json\cjson\GetArrayItem(input_array input_index)
 
 Источник: [cJSON.h:175](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L175) · [cJSON.h:176](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L176)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_GetArrayItem](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L176)
+
 
 <a id="method-capi_7996a557560719f4"></a>
 ## `cJSON_GetArraySize`
@@ -1909,7 +1973,7 @@ document\json\cjson\GetArrayItem(input_array input_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `@const_cJSON` | — |
+| `array` | `@const_cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1930,6 +1994,8 @@ document\json\cjson\GetArraySize(input_array)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [cJSON.h:173](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L173) · [cJSON.h:174](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L174)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_GetArraySize](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L174)
 
 
 <a id="method-capi_34d6625128c4b72a"></a>
@@ -1959,6 +2025,8 @@ document\json\cjson\GetErrorPtr()
 
 Источник: [cJSON.h:181](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L181) · [cJSON.h:182](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L182)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_GetErrorPtr](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L182)
+
 
 <a id="method-capi_298964f847a81abd"></a>
 ## `cJSON_GetNumberValue`
@@ -1967,7 +2035,7 @@ document\json\cjson\GetErrorPtr()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `const_cJSON_ptr_const` | — |
+| `item` | `const_cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `double`.
 
@@ -1987,7 +2055,7 @@ document\json\cjson\GetNumberValue(input_item)
 
 Источник: [cJSON.h:186](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L186)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_GetNumberValue](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L186)
 
 
 <a id="method-capi_4fc6f4796a64735d"></a>
@@ -1997,8 +2065,8 @@ document\json\cjson\GetNumberValue(input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `const_cJSON_ptr_const` | — |
-| `string` | `const_char_ptr_const` | — |
+| `object` | `const_cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `string` | `const_char_ptr_const` | Имя поля объекта JSON, выбираемого или записываемого операцией. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -2020,6 +2088,8 @@ document\json\cjson\GetObjectItem(input_object input_string)
 
 Источник: [cJSON.h:177](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L177) · [cJSON.h:178](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L178)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_GetObjectItem](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L178)
+
 
 <a id="method-capi_d0b754680b26cd14"></a>
 ## `cJSON_GetObjectItemCaseSensitive`
@@ -2028,8 +2098,8 @@ document\json\cjson\GetObjectItem(input_object input_string)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `const_cJSON_ptr_const` | — |
-| `string` | `const_char_ptr_const` | — |
+| `object` | `const_cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `string` | `const_char_ptr_const` | Имя поля объекта JSON, выбираемого или записываемого операцией. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -2049,7 +2119,7 @@ document\json\cjson\GetObjectItemCaseSensitive(input_object input_string)
 
 Источник: [cJSON.h:179](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L179)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_GetObjectItemCaseSensitive](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L179)
 
 
 <a id="method-capi_262fa54ff6113e0d"></a>
@@ -2059,7 +2129,7 @@ document\json\cjson\GetObjectItemCaseSensitive(input_object input_string)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `const_cJSON_ptr_const` | — |
+| `item` | `const_cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -2081,6 +2151,8 @@ document\json\cjson\GetStringValue(input_item)
 
 Источник: [cJSON.h:184](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L184) · [cJSON.h:185](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L185)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_GetStringValue](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L185)
+
 
 <a id="method-capi_0c8915191b68c279"></a>
 ## `cJSON_HasObjectItem`
@@ -2089,8 +2161,8 @@ document\json\cjson\GetStringValue(input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@const_cJSON` | — |
-| `string` | `const_char_ptr` | — |
+| `object` | `@const_cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `string` | `const_char_ptr` | Имя поля объекта JSON, выбираемого или записываемого операцией. † |
 
 **Тип результата LMX:** `cJSON_bool`.
 
@@ -2110,7 +2182,7 @@ document\json\cjson\HasObjectItem(input_object input_string)
 
 Источник: [cJSON.h:180](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L180)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_HasObjectItem](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L180)
 
 
 <a id="method-capi_df737a5add77b3f8"></a>
@@ -2140,6 +2212,8 @@ document\json\cjson\InitHooks(input_hooks)
 
 Источник: [cJSON.h:149](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L149) · [cJSON.h:150](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L150)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_InitHooks](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L150)
+
 
 <a id="method-capi_0f91941d3da3dfc9"></a>
 ## `cJSON_InsertItemInArray`
@@ -2148,9 +2222,9 @@ document\json\cjson\InitHooks(input_hooks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `@cJSON` | — |
+| `array` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 | `which` | `int` | — |
-| `newitem` | `@cJSON` | — |
+| `newitem` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `cJSON_bool`.
 
@@ -2172,6 +2246,8 @@ document\json\cjson\InsertItemInArray(input_array input_which input_newitem)
 
 Источник: [cJSON.h:247](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L247) · [cJSON.h:248](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L248)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_InsertItemInArray](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L248)
+
 
 <a id="method-capi_40f72071b318024b"></a>
 ## `cJSON_IsArray`
@@ -2180,7 +2256,7 @@ document\json\cjson\InsertItemInArray(input_array input_which input_newitem)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `const_cJSON_ptr_const` | — |
+| `item` | `const_cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `cJSON_bool`.
 
@@ -2200,7 +2276,7 @@ document\json\cjson\IsArray(input_item)
 
 Источник: [cJSON.h:196](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L196)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_IsArray](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L196)
 
 
 <a id="method-capi_6a0ddea37a20d74e"></a>
@@ -2210,7 +2286,7 @@ document\json\cjson\IsArray(input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `const_cJSON_ptr_const` | — |
+| `item` | `const_cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `cJSON_bool`.
 
@@ -2230,7 +2306,7 @@ document\json\cjson\IsBool(input_item)
 
 Источник: [cJSON.h:192](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L192)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_IsBool](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L192)
 
 
 <a id="method-capi_c571cb2e33aa3ded"></a>
@@ -2240,7 +2316,7 @@ document\json\cjson\IsBool(input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `const_cJSON_ptr_const` | — |
+| `item` | `const_cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `cJSON_bool`.
 
@@ -2260,7 +2336,7 @@ document\json\cjson\IsFalse(input_item)
 
 Источник: [cJSON.h:190](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L190)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_IsFalse](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L190)
 
 
 <a id="method-capi_f6edb7b8f71c3b58"></a>
@@ -2270,7 +2346,7 @@ document\json\cjson\IsFalse(input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `const_cJSON_ptr_const` | — |
+| `item` | `const_cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `cJSON_bool`.
 
@@ -2292,6 +2368,8 @@ document\json\cjson\IsInvalid(input_item)
 
 Источник: [cJSON.h:188](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L188) · [cJSON.h:189](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L189)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_IsInvalid](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L189)
+
 
 <a id="method-capi_947bbfc53ed53b1c"></a>
 ## `cJSON_IsNull`
@@ -2300,7 +2378,7 @@ document\json\cjson\IsInvalid(input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `const_cJSON_ptr_const` | — |
+| `item` | `const_cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `cJSON_bool`.
 
@@ -2320,7 +2398,7 @@ document\json\cjson\IsNull(input_item)
 
 Источник: [cJSON.h:193](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L193)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_IsNull](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L193)
 
 
 <a id="method-capi_b9de74b4c3d2ce70"></a>
@@ -2330,7 +2408,7 @@ document\json\cjson\IsNull(input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `const_cJSON_ptr_const` | — |
+| `item` | `const_cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `cJSON_bool`.
 
@@ -2350,7 +2428,7 @@ document\json\cjson\IsNumber(input_item)
 
 Источник: [cJSON.h:194](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L194)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_IsNumber](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L194)
 
 
 <a id="method-capi_a563c3dcd6c9d40b"></a>
@@ -2360,7 +2438,7 @@ document\json\cjson\IsNumber(input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `const_cJSON_ptr_const` | — |
+| `item` | `const_cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `cJSON_bool`.
 
@@ -2380,7 +2458,7 @@ document\json\cjson\IsObject(input_item)
 
 Источник: [cJSON.h:197](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L197)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_IsObject](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L197)
 
 
 <a id="method-capi_3c12740fda6d7661"></a>
@@ -2390,7 +2468,7 @@ document\json\cjson\IsObject(input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `const_cJSON_ptr_const` | — |
+| `item` | `const_cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `cJSON_bool`.
 
@@ -2410,7 +2488,7 @@ document\json\cjson\IsRaw(input_item)
 
 Источник: [cJSON.h:198](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L198)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_IsRaw](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L198)
 
 
 <a id="method-capi_cfea6d78c22a84c5"></a>
@@ -2420,7 +2498,7 @@ document\json\cjson\IsRaw(input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `const_cJSON_ptr_const` | — |
+| `item` | `const_cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `cJSON_bool`.
 
@@ -2440,7 +2518,7 @@ document\json\cjson\IsString(input_item)
 
 Источник: [cJSON.h:195](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L195)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_IsString](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L195)
 
 
 <a id="method-capi_451fad2f91a06a8f"></a>
@@ -2450,7 +2528,7 @@ document\json\cjson\IsString(input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `const_cJSON_ptr_const` | — |
+| `item` | `const_cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `cJSON_bool`.
 
@@ -2470,7 +2548,7 @@ document\json\cjson\IsTrue(input_item)
 
 Источник: [cJSON.h:191](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L191)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_IsTrue](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L191)
 
 
 <a id="method-capi_b9b4174e0abfe58c"></a>
@@ -2499,6 +2577,8 @@ document\json\cjson\Minify(input_json)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [cJSON.h:263](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L263) · [cJSON.h:266](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L266)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_Minify](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L266)
 
 
 <a id="method-capi_c222152e596a3f84"></a>
@@ -2530,6 +2610,8 @@ document\json\cjson\Parse(input_value)
 
 Источник: [cJSON.h:153](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L153) · [cJSON.h:154](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L154)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Синтаксический анализ](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%BD%D1%82%D0%B0%D0%BA%D1%81%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_Parse](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L154)
+
 
 <a id="method-capi_38d234b288ea6b0c"></a>
 ## `cJSON_ParseWithLength`
@@ -2560,6 +2642,8 @@ document\json\cjson\ParseWithLength(input_value input_buffer_length)
 Источник: [cJSON.h:155](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L155)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Синтаксический анализ](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%BD%D1%82%D0%B0%D0%BA%D1%81%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_ParseWithLength](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L155)
 
 
 <a id="method-capi_2f39b2e2b0a8865a"></a>
@@ -2594,6 +2678,8 @@ document\json\cjson\ParseWithLengthOpts(input_value input_buffer_length input_re
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Синтаксический анализ](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%BD%D1%82%D0%B0%D0%BA%D1%81%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_ParseWithLengthOpts](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L159)
+
 
 <a id="method-capi_dd90774df991f74c"></a>
 ## `cJSON_ParseWithOpts`
@@ -2626,6 +2712,8 @@ document\json\cjson\ParseWithOpts(input_value input_return_parse_end input_requi
 
 Источник: [cJSON.h:157](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L157) · [cJSON.h:158](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L158)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Синтаксический анализ](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%BD%D1%82%D0%B0%D0%BA%D1%81%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_ParseWithOpts](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L158)
+
 
 <a id="method-capi_daa1ad85f1c3d335"></a>
 ## `cJSON_Print`
@@ -2634,7 +2722,7 @@ document\json\cjson\ParseWithOpts(input_value input_return_parse_end input_requi
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `@const_cJSON` | — |
+| `item` | `@const_cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -2676,6 +2764,8 @@ document\json\cjson\Print(input_item)
 
 Источник: [cJSON.h:161](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L161) · [cJSON.h:162](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L162) · [test.c:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/cjson/test.c#L53)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_Print](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L162)
+
 
 <a id="method-capi_637eec934817bced"></a>
 ## `cJSON_PrintBuffered`
@@ -2684,7 +2774,7 @@ document\json\cjson\Print(input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `@const_cJSON` | — |
+| `item` | `@const_cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 | `prebuffer` | `int` | — |
 | `fmt` | `cJSON_bool` | — |
 
@@ -2708,6 +2798,8 @@ document\json\cjson\PrintBuffered(input_item input_prebuffer input_fmt)
 
 Источник: [cJSON.h:165](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L165) · [cJSON.h:166](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L166)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_PrintBuffered](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L166)
+
 
 <a id="method-capi_f95daf60173b78e0"></a>
 ## `cJSON_PrintPreallocated`
@@ -2716,7 +2808,7 @@ document\json\cjson\PrintBuffered(input_item input_prebuffer input_fmt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `@cJSON` | — |
+| `item` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 | `buffer` | `@char` | — |
 | `length` | `const_int` | — |
 | `format` | `const_cJSON_bool` | — |
@@ -2761,6 +2853,8 @@ document\json\cjson\PrintPreallocated(input_item input_buffer input_length input
 
 Источник: [cJSON.h:168](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L168) · [cJSON.h:169](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L169) · [test.c:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/cjson/test.c#L75)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_PrintPreallocated](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L169)
+
 
 <a id="method-capi_7a063f6659c8e1d6"></a>
 ## `cJSON_PrintUnformatted`
@@ -2769,7 +2863,7 @@ document\json\cjson\PrintPreallocated(input_item input_buffer input_length input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `@const_cJSON` | — |
+| `item` | `@const_cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -2791,6 +2885,8 @@ document\json\cjson\PrintUnformatted(input_item)
 
 Источник: [cJSON.h:163](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L163) · [cJSON.h:164](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L164)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_PrintUnformatted](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L164)
+
 
 <a id="method-capi_e8fcbd1498ab55f2"></a>
 ## `cJSON_ReplaceItemInArray`
@@ -2799,9 +2895,9 @@ document\json\cjson\PrintUnformatted(input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `@cJSON` | — |
+| `array` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 | `which` | `int` | — |
-| `newitem` | `@cJSON` | — |
+| `newitem` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `cJSON_bool`.
 
@@ -2821,7 +2917,7 @@ document\json\cjson\ReplaceItemInArray(input_array input_which input_newitem)
 
 Источник: [cJSON.h:250](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L250)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_ReplaceItemInArray](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L250)
 
 
 <a id="method-capi_b287c1ebacdd63b8"></a>
@@ -2831,9 +2927,9 @@ document\json\cjson\ReplaceItemInArray(input_array input_which input_newitem)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@cJSON` | — |
-| `string` | `const_char_ptr` | — |
-| `newitem` | `@cJSON` | — |
+| `object` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `string` | `const_char_ptr` | Имя поля объекта JSON, выбираемого или записываемого операцией. † |
+| `newitem` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `cJSON_bool`.
 
@@ -2853,7 +2949,7 @@ document\json\cjson\ReplaceItemInObject(input_object input_string input_newitem)
 
 Источник: [cJSON.h:251](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L251)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_ReplaceItemInObject](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L251)
 
 
 <a id="method-capi_91544beecd21763f"></a>
@@ -2863,9 +2959,9 @@ document\json\cjson\ReplaceItemInObject(input_object input_string input_newitem)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@cJSON` | — |
-| `string` | `const_char_ptr` | — |
-| `newitem` | `@cJSON` | — |
+| `object` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `string` | `const_char_ptr` | Имя поля объекта JSON, выбираемого или записываемого операцией. † |
+| `newitem` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `cJSON_bool`.
 
@@ -2885,7 +2981,7 @@ document\json\cjson\ReplaceItemInObjectCaseSensitive(input_object input_string i
 
 Источник: [cJSON.h:252](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L252)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_ReplaceItemInObjectCaseSensitive](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L252)
 
 
 <a id="method-capi_e6ef052750e8a8e5"></a>
@@ -2895,9 +2991,9 @@ document\json\cjson\ReplaceItemInObjectCaseSensitive(input_object input_string i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parent` | `cJSON_ptr_const` | — |
-| `item` | `cJSON_ptr_const` | — |
-| `replacement` | `@cJSON` | — |
+| `parent` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `item` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `replacement` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `cJSON_bool`.
 
@@ -2917,7 +3013,7 @@ document\json\cjson\ReplaceItemViaPointer(input_parent input_item input_replacem
 
 Источник: [cJSON.h:249](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L249)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_ReplaceItemViaPointer](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L249)
 
 
 <a id="method-capi_64fd9ff7160b37f2"></a>
@@ -2927,7 +3023,7 @@ document\json\cjson\ReplaceItemViaPointer(input_parent input_item input_replacem
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@cJSON` | — |
+| `object` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 | `number` | `double` | — |
 
 **Тип результата LMX:** `double`.
@@ -2950,6 +3046,8 @@ document\json\cjson\SetNumberHelper(input_object input_number)
 
 Источник: [cJSON.h:282](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L282) · [cJSON.h:283](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L283)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_SetNumberHelper](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L283)
+
 
 <a id="method-capi_e0fcbbfe16a474bd"></a>
 ## `cJSON_SetValuestring`
@@ -2958,7 +3056,7 @@ document\json\cjson\SetNumberHelper(input_object input_number)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@cJSON` | — |
+| `object` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 | `valuestring` | `const_char_ptr` | — |
 
 **Тип результата LMX:** `@char`.
@@ -2980,6 +3078,8 @@ document\json\cjson\SetValuestring(input_object input_valuestring)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [cJSON.h:285](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L285) · [cJSON.h:286](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L286)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_SetValuestring](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L286)
 
 
 <a id="method-capi_f06f233d0a8ebb48"></a>
@@ -3028,6 +3128,8 @@ document\json\cjson\Version()
 
 Источник: [cJSON.h:146](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L146) · [cJSON.h:147](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L147) · [test.c:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/cjson/test.c#L262)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_Version](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L147)
+
 
 <a id="method-capi_82f823ad5301e890"></a>
 ## `cJSON_free`
@@ -3055,6 +3157,8 @@ document\json\cjson\free(input_object)
 Источник: [cJSON.h:300](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L300)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_free](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L300)
 
 
 <a id="method-capi_a969b97d074e0f05"></a>
@@ -3085,3 +3189,5 @@ document\json\cjson\malloc(input_size)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [cJSON.h:298](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L298) · [cJSON.h:299](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L299)
+
+**По теме:** [DevDocs: malloc (связанная операция C)](https://devdocs.io/c/memory/malloc) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_malloc](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L299)

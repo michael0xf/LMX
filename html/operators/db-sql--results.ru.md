@@ -44,6 +44,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_5a02ce0175e4c020).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\sql\dbd_get_row`](../../docs/core_catalog/bindings/db.lm2#L21660)
 
   apr_dbd_get_row: получить строку из набора результатов.
@@ -62,6 +64,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_4f118a40cefee3cf).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\sql\column_blob`](../../docs/core_catalog/bindings/db.lm2#L27898)
 
   * CAPI3REF: значения результатов запроса * KEYWORDS: {function доступа к столбцам} * METHOD: sqlite3_stmt * * Сводка: * <table border=0 cellpadding=0 cellspacing=0> * <tr><td> sqlite3_column_blob <td>→<td>BLOB result * <tr><td> sqlite3_column_double <td>→<td>REAL result * <tr><td> sqlite3_column_int <td>→<td>32-bit INTEGER результат * <tr><td> sqlite3_column_int64 <td>→<td>64-bit INTEGER результат * <tr><td> sqlite3_column_text <td>→<td>UTF-8 TEXT результат * <tr><td> sqlite3_column_text16 <td>→<td>UTF-16 TEXT result * <tr><td> sqlite3_column_value <td>→<td>Результат в виде * [sqlite3_value|незащищенного sqlite3_value] object. * <tr><td> <td> <td> * <tr><td> sqlite3_column_bytes <td>→<td>Размер BLOB * или UTF-8 TEXT результат в byte * <tr><td> sqlite3_column_bytes16 * <td>→ <td>Размер UTF-16 * TEXT в byte * <tr><td> sqlite3_column_type <td>→<td>Default * datatype результата * </table> * * Подробности: * * ^Эти процедуры возвращают информацию об одном столбце * текущей строки результата запроса. ^В каждом случае первый argument — это pointer * на [подготовленный оператор], который оценивается ([sqlite3_stmt*] *, который был возвращен из [sqlite3_prepare_v2()] или одного из его вариантов) *, а второй argument — это index столбца, для которого * должна быть возвращена информация. ^Крайний левый столбец набора результатов имеет index 0. * ^Количество столбцов в результате можно определить с помощью * [sqlite3_column_count()]. * * Если оператор SQL в данный момент не указывает на допустимую строку или если * index столбца выходит за пределы допустимого диапазона, результат не определен. * Эти подпрограммы могут быть вызваны только тогда, когда последний вызов * [sqlite3_step()] вернул [SQLITE_ROW] и ни * [sqlite3_reset()], ни [sqlite3_finalize()] впоследствии не вызывались. * Если какая-либо из этих подпрограмм вызывается после [sqlite3_reset()] или * [sqlite3_finalize()] или после того, как [sqlite3_step()] вернула * что-то отличное от [SQLITE_ROW], результаты не определены. * Если [sqlite3_step()] или [sqlite3_reset()] или [sqlite3_finalize()] * вызываются из другого thread, пока любая из этих подпрограмм * находится в состоянии ожидания, то результаты не определены. * * Первые шесть интерфейсов (_blob, _double, _int, _int64, _text и _text16) * каждый возвращают значение столбца результата в определенном format данных. Если * столбец результата изначально не соответствует запрошенному format (например, * если запрос возвращает integer, но для извлечения значения используется * интерфейс sqlite3_column_text()), то выполняется автоматическое преобразование type. * * ^Процедура sqlite3_column_type() возвращает * [SQLITE_INTEGER | код datatype] для исходного datatype * столбца результата. ^return value — одно из [SQLITE_INTEGER], * [SQLITE_FLOAT], [SQLITE_TEXT], [SQLITE_BLOB], или [SQLITE_NULL]. * return value sqlite3_column_type() может использоваться для решения, * какой из первых шести интерфейсов следует использовать для извлечения значения столбца. * Значение, возвращаемое function sqlite3_column_type(), имеет смысл только в том случае, если * для рассматриваемого значения не произошло никаких автоматических преобразований type. * После преобразования type результат вызова sqlite3_column_type() * не определен, хотя и безвреден. Будущие * версии SQLite могут изменить поведение sqlite3_column_type() * после преобразования type. * * Если результатом является строка BLOB или TEXT, то интерфейсы sqlite3_column_bytes() * или sqlite3_column_bytes16() могут использоваться для определения размера * этого BLOB или строки. * * ^Если результатом является строка BLOB или UTF-8 , то процедура sqlite3_column_bytes() * возвращает количество byte в этом BLOB или строке. * ^Если результатом является строка UTF-16 , то sqlite3_column_bytes() преобразует * строку в UTF-8  и затем возвращает количество byte. * ^Если результатом является числовое значение, то sqlite3_column_bytes() использует * [sqlite3_snprintf()] для преобразования этого значения в строку UTF-8  и возвращает * количество byte в этой строке. * ^Если результатом является NULL, то sqlite3_column_bytes() возвращает ноль. * * ^Если результатом является строка BLOB или UTF-16 , то процедура sqlite3_column_bytes16() * возвращает количество byte в этом BLOB или строке. * ^Если результатом является строка UTF-8 , то sqlite3_column_bytes16() преобразует * строку в UTF-16  и затем возвращает количество byte. * ^Если результатом является числовое значение, то sqlite3_column_bytes16() использует * [sqlite3_snprintf()] для преобразования этого значения в строку UTF-16  и возвращает * количество byte в этой строке. * ^Если результатом является NULL, то sqlite3_column_bytes16() возвращает ноль. * * ^Значения, возвращаемые function [sqlite3_column_bytes()] и * [sqlite3_column_bytes16()], не включают нулевые терминаторы в конце * строки. ^Для ясности: значения, возвращаемые * [sqlite3_column_bytes()] и [sqlite3_column_bytes16()] — это количество * byte в строке, а не количество символов. * * ^Строки, возвращаемые function sqlite3_column_text() и sqlite3_column_text16(), * даже пустые строки, всегда заканчиваются нулем. ^ Возвращаемое * значение из sqlite3_column_blob() для BLOB нулевой длины представляет собой pointer NULL. * * ^Строки, возвращаемые sqlite3_column_text16(), всегда имеют byte order *, который является родным для платформы, независимо от установленной * кодировки текста для базы данных. * * Внимание: ^object, возвращаемый function [sqlite3_column_value()], является * [незащищенным sqlite3_value]. В многопоточной среде * незащищенный object sqlite3_value можно безопасно использовать только с * [sqlite3_bind_value()] и [sqlite3_result_value()]. * Если object [незащищенный sqlite3_value], возвращаемый * [sqlite3_column_value()], используется каким-либо другим способом, включая вызовы * таких подпрограмм, как [sqlite3_value_int()], [sqlite3_value_text()], * or [sqlite3_value_bytes()], поведение не является потокобезопасным. * Следовательно, интерфейс sqlite3_column_value() * обычно полезен только в реализации * [определяемых приложением function SQL] или [виртуальных таблиц], а не в * коде приложения верхнего уровня. * * Эти процедуры могут пытаться преобразовать datatype результата. * ^Например, если внутреннее представление — FLOAT и запрашивается текстовый результат *, то [sqlite3_snprintf()] используется внутри для автоматического * преобразования. ^(В следующей таблице подробно описаны * применяемые преобразования: * * * <table border="1"> * <tr><th> Internal Type <th> Запрошенный type <th> Conversion * * <tr><td> NULL <td> INTEGER <td> Result — 0 * <tr><td> NULL <td> FLOAT <td> Result — 0.0 * <tr><td> NULL <td> TEXT <td> Result — pointer NULL * <tr><td> NULL <td> BLOB <td> Result — это pointer NULL * <tr><td> INTEGER <td> FLOAT <td> Преобразование integer в float * <tr><td> INTEGER <td> TEXT <td> ASCII Визуализация integer * <tr><td> INTEGER <td> BLOB <td> То же, что и INTEGER->TEXT * <tr><td> FLOAT <td> INTEGER <td> [CAST] to INTEGER * <tr><td> FLOAT <td> TEXT <td> ASCII Визуализация float * <tr><td> FLOAT <td> BLOB <td> [CAST] to BLOB * <tr><td> TEXT <td> INTEGER <td> [CAST] to INTEGER * <tr><td> TEXT <td> FLOAT <td> [CAST] to REAL * <tr><td> TEXT <td> BLOB <td> Без изменений * <tr><td> BLOB <td> INTEGER <td> [CAST] to INTEGER * <tr><td> BLOB <td> FLOAT <td> [CAST] to REAL * <tr><td> BLOB <td> TEXT <td> [CAST] to TEXT, убедитесь, что нулевой терминатор * </table> * )^ * * Обратите внимание, что при преобразовании type pointer, возвращенные предыдущими * вызовами sqlite3_column_blob(), sqlite3_column_text(),  и/или * sqlite3_column_text16(), могут быть признаны недействительными. * Преобразования type и недействительность pointer могут произойти * в следующих случаях: * * <ul> * <li> . Исходным содержимым является BLOB и вызывается sqlite3_column_text() или * sqlite3_column_text16(). Возможно, * к строке потребуется добавить нулевой терминатор. </li> * <li> Первоначальное содержимое — UTF-8 text и вызывается sqlite3_column_bytes16() или * sqlite3_column_text16(). Содержимое должно быть преобразовано * в UTF-16.</li> * <li> . Исходное содержимое — UTF-16 text и вызывается sqlite3_column_bytes() или * sqlite3_column_text(). Содержимое должно быть преобразовано * в UTF-8.</li> * </ul> * * ^Преобразования между UTF-16be и UTF-16le всегда выполняются на месте и * не делают недействительным предыдущий pointer, хотя, конечно, содержимое buffer, * на который ссылаются предыдущие pointer, будет изменено. Другие виды преобразования * выполняются на месте, когда это возможно, но иногда они * невозможны, и в таких случаях предыдущие pointer становятся недействительными. * * Самая безопасная политика — вызывать эти подпрограммы * одним из следующих способов: * * <ul> * <li>sqlite3_column_text() , за которым следует sqlite3_column_bytes()</li> * <li>sqlite3_column_blob() , за которым следует sqlite3_column_bytes()</li> * <li>sqlite3_column_text16() , за которым следует sqlite3_column_bytes16()</li> * </ul> * * . Другими словами, вам следует сначала вызвать sqlite3_column_text(), * sqlite3_column_blob(),  или sqlite3_column_text16(), чтобы принудительно получить результат. * в нужный format, затем вызовите sqlite3_column_bytes() или * sqlite3_column_bytes16(), чтобы узнать размер результата. Не смешивайте вызовы * sqlite3_column_text() или sqlite3_column_blob() с вызовами * sqlite3_column_bytes16() и не смешивайте вызовы sqlite3_column_text16() * с вызовами sqlite3_column_bytes(). * * ^Возвращенные pointer действительны до тех пор, пока не произойдет преобразование type, * описанное выше, или пока не будет вызвано [sqlite3_step()] или [sqlite3_reset()] или * [sqlite3_finalize()]. ^Область memory, используемая для хранения строк * и BLOB-object, освобождается автоматически. Не передавайте pointer, возвращенные * из [sqlite3_column_blob()], [sqlite3_column_text()], etc. в * [sqlite3_free()]. * * Пока входные parameter верны, эти процедуры * завершатся ошибкой только в том случае, если во время преобразования format возникает ошибка нехватки memory. * Только следующий подмножество интерфейсов подвержено ошибкам нехватки memory: * * <ul> * <li> sqlite3_column_blob() * <li> sqlite3_column_text() * <li> sqlite3_column_text16() * <li> sqlite3_column_bytes() * <li> sqlite3_column_bytes16() * </ul> * * Если возникает ошибка нехватки memory, то return value этих * процедур такое же, как если бы столбец содержал значение SQL NULL . * Действительные возвраты SQL NULL  можно отличить от ошибок нехватки memory * путем вызова [sqlite3_errcode()] сразу после получения подозрительного * return value и перед вызовом любого * другого интерфейса SQLite в том же [подключении к базе данных].
@@ -78,6 +82,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_72d4037724e2cd70).
 
+  **По теме:** [DevDocs: sqlite3_column_blob](https://devdocs.io/sqlite/c3ref/column_blob) · [Википедия: Объектная система хранения](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D1%85%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_column_blob](https://www.sqlite.org/c3ref/column_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\column_bytes`](../../docs/core_catalog/bindings/db.lm2#L27929)
 
   **Форма вызова [`sqlite3_column_bytes`](../../docs/core_catalog/bindings/db.lm2#L27929):**
@@ -92,6 +98,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_47549e91edd3301f).
 
+  **По теме:** [DevDocs: sqlite3_column_bytes](https://devdocs.io/sqlite/c3ref/column_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_column_bytes](https://www.sqlite.org/c3ref/column_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\column_bytes16`](../../docs/core_catalog/bindings/db.lm2#L27936)
 
   **Форма вызова [`sqlite3_column_bytes16`](../../docs/core_catalog/bindings/db.lm2#L27936):**
@@ -105,6 +113,8 @@
   Источник: [sqlite3.h:5637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5637) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_3ca2f579b2a1b6dd).
+
+  **По теме:** [DevDocs: sqlite3_column_bytes16](https://devdocs.io/sqlite/c3ref/column_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_column_bytes16](https://www.sqlite.org/c3ref/column_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\column_count`](../../docs/core_catalog/bindings/db.lm2#L29438)
 
@@ -122,6 +132,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_ffb29a2550f6ac79).
 
+  **По теме:** [DevDocs: sqlite3_column_count](https://devdocs.io/sqlite/c3ref/column_count) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_column_count](https://www.sqlite.org/c3ref/column_count.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\column_database_name`](../../docs/core_catalog/bindings/db.lm2#L27797)
 
   * CAPI3REF: источник данных в результате запроса * METHOD: sqlite3_stmt * * ^Эти процедуры предоставляют средства для определения базы данных, таблицы и * столбца таблицы, которые являются источником определенного столбца результата в * [SELECT] операторе. * ^Имя базы данных, таблицы или столбца может быть возвращено в виде * string UTF-8  или UTF-16 . ^Процедуры _database_ возвращают * имя базы данных, процедуры _table_ возвращают имя таблицы и * процедуры origin_ возвращают имя столбца. * ^Возвращённая string действительна до тех пор, пока [подготовленный оператор] не будет уничтожен * с помощью [sqlite3_finalize()] или пока оператор не будет автоматически * повторно подготовлен при первом вызове [sqlite3_step()] для конкретного запуска * или пока та же информация не будет запрошена * снова в другой кодировке. * * ^Возвращаемые имена являются исходными именами без псевдонимов * базы данных, таблицы и столбца. * * ^Первым argument этих интерфейсов является [подготовленный оператор]. * ^Эти function возвращают информацию о N-м столбце результата, * возвращенном оператором, где N — второй argument function. * ^Самый левый столбец для этих процедур — это столбец 0. * * ^Если N-й столбец, возвращаемый оператором, является выражением или * подзапросом и не является значением столбца, то все эти function возвращают * NULL. ^Эти процедуры могут также возвращать NULL, если возникает ошибка распределения memory *. ^В противном случае они возвращают имя подключенной базы данных, таблицы или столбца, из которого был извлечен столбец результатов запроса. * * ^Как и все другие API SQLite, те, чьи имена заканчиваются на "16", возвращают * UTF-16 кодированные string, а другие function возвращают UTF-8. * * ^Эти API доступны только в том случае, если библиотека была скомпилирована с * [SQLITE_ENABLE_COLUMN_METADATA] символом C-препроцессора. * * Если два или более thread вызывают один или несколько * [sqlite3_column_database_name | интерфейсы метаданных столбца] * для одного и того же [подготовленного оператора] и столбца результатов * одновременно, тогда результаты не определены.
@@ -138,6 +150,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_80834bdae9546cd0).
 
+  **По теме:** [DevDocs: sqlite3_column_database_name](https://devdocs.io/sqlite/c3ref/column_database_name) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_column_database_name](https://www.sqlite.org/c3ref/column_database_name.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\column_database_name16`](../../docs/core_catalog/bindings/db.lm2#L27838)
 
   **Форма вызова [`sqlite3_column_database_name16`](../../docs/core_catalog/bindings/db.lm2#L27838):**
@@ -151,6 +165,8 @@
   Источник: [sqlite3.h:5240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5240) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_f46bbc5c8435d8e3).
+
+  **По теме:** [DevDocs: sqlite3_column_database_name16](https://devdocs.io/sqlite/c3ref/column_database_name) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_column_database_name16](https://www.sqlite.org/c3ref/column_database_name.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\column_decltype`](../../docs/core_catalog/bindings/db.lm2#L27807)
 
@@ -168,6 +184,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_cc85dc3763be6b5b).
 
+  **По теме:** [DevDocs: sqlite3_column_decltype](https://devdocs.io/sqlite/c3ref/column_decltype) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_column_decltype](https://www.sqlite.org/c3ref/column_decltype.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\column_decltype16`](../../docs/core_catalog/bindings/db.lm2#L27845)
 
   **Форма вызова [`sqlite3_column_decltype16`](../../docs/core_catalog/bindings/db.lm2#L27845):**
@@ -181,6 +199,8 @@
   Источник: [sqlite3.h:5277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5277) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_636d869264849513).
+
+  **По теме:** [DevDocs: sqlite3_column_decltype16](https://devdocs.io/sqlite/c3ref/column_decltype) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_column_decltype16](https://www.sqlite.org/c3ref/column_decltype.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\column_double`](../../docs/core_catalog/bindings/db.lm2#L27917)
 
@@ -196,6 +216,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_57cbf18afd047b90).
 
+  **По теме:** [DevDocs: sqlite3_column_double](https://devdocs.io/sqlite/c3ref/column_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_column_double](https://www.sqlite.org/c3ref/column_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\column_int`](../../docs/core_catalog/bindings/db.lm2#L27943)
 
   **Форма вызова [`sqlite3_column_int`](../../docs/core_catalog/bindings/db.lm2#L27943):**
@@ -210,6 +232,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_61418369c7dc0b0e).
 
+  **По теме:** [DevDocs: sqlite3_column_int](https://devdocs.io/sqlite/c3ref/column_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_column_int](https://www.sqlite.org/c3ref/column_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\column_int64`](../../docs/core_catalog/bindings/db.lm2#L27974)
 
   **Форма вызова [`sqlite3_column_int64`](../../docs/core_catalog/bindings/db.lm2#L27974):**
@@ -223,6 +247,8 @@
   Источник: [sqlite3.h:5632](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5632) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_e0efa67849c4d3f5).
+
+  **По теме:** [DevDocs: sqlite3_column_int64](https://devdocs.io/sqlite/c3ref/column_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_column_int64](https://www.sqlite.org/c3ref/column_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\column_name`](../../docs/core_catalog/bindings/db.lm2#L27759)
 
@@ -240,6 +266,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_b7a814dfb32052f7).
 
+  **По теме:** [DevDocs: sqlite3_column_name](https://devdocs.io/sqlite/c3ref/column_name) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_column_name](https://www.sqlite.org/c3ref/column_name.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\column_name16`](../../docs/core_catalog/bindings/db.lm2#L27771)
 
   **Форма вызова [`sqlite3_column_name16`](../../docs/core_catalog/bindings/db.lm2#L27771):**
@@ -253,6 +281,8 @@
   Источник: [sqlite3.h:5195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5195) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_0990cd1c1bfae190).
+
+  **По теме:** [DevDocs: sqlite3_column_name16](https://devdocs.io/sqlite/c3ref/column_name) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_column_name16](https://www.sqlite.org/c3ref/column_name.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\column_origin_name`](../../docs/core_catalog/bindings/db.lm2#L27817)
 
@@ -270,6 +300,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_6b89285cac853d1b).
 
+  **По теме:** [DevDocs: sqlite3_column_origin_name](https://devdocs.io/sqlite/c3ref/column_database_name) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_column_origin_name](https://www.sqlite.org/c3ref/column_database_name.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\column_origin_name16`](../../docs/core_catalog/bindings/db.lm2#L27852)
 
   **Форма вызова [`sqlite3_column_origin_name16`](../../docs/core_catalog/bindings/db.lm2#L27852):**
@@ -283,6 +315,8 @@
   Источник: [sqlite3.h:5244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5244) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_3b6eb13f739f0b31).
+
+  **По теме:** [DevDocs: sqlite3_column_origin_name16](https://devdocs.io/sqlite/c3ref/column_database_name) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_column_origin_name16](https://www.sqlite.org/c3ref/column_database_name.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\column_table_name`](../../docs/core_catalog/bindings/db.lm2#L27826)
 
@@ -300,6 +334,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_0c950e0eba145f54).
 
+  **По теме:** [DevDocs: sqlite3_column_table_name](https://devdocs.io/sqlite/c3ref/column_database_name) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_column_table_name](https://www.sqlite.org/c3ref/column_database_name.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\column_table_name16`](../../docs/core_catalog/bindings/db.lm2#L27859)
 
   **Форма вызова [`sqlite3_column_table_name16`](../../docs/core_catalog/bindings/db.lm2#L27859):**
@@ -313,6 +349,8 @@
   Источник: [sqlite3.h:5242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5242) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_06d442d90f15b0a0).
+
+  **По теме:** [DevDocs: sqlite3_column_table_name16](https://devdocs.io/sqlite/c3ref/column_database_name) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_column_table_name16](https://www.sqlite.org/c3ref/column_database_name.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\column_text`](../../docs/core_catalog/bindings/db.lm2#L27883)
 
@@ -328,6 +366,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_e7c2168a0941e6f9).
 
+  **По теме:** [DevDocs: sqlite3_column_text](https://devdocs.io/sqlite/c3ref/column_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_column_text](https://www.sqlite.org/c3ref/column_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\column_text16`](../../docs/core_catalog/bindings/db.lm2#L27905)
 
   **Форма вызова [`sqlite3_column_text16`](../../docs/core_catalog/bindings/db.lm2#L27905):**
@@ -341,6 +381,8 @@
   Источник: [sqlite3.h:5634](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5634) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_84d4fe72f863306f).
+
+  **По теме:** [DevDocs: sqlite3_column_text16](https://devdocs.io/sqlite/c3ref/column_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_column_text16](https://www.sqlite.org/c3ref/column_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\column_type`](../../docs/core_catalog/bindings/db.lm2#L27950)
 
@@ -356,6 +398,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_752d4f8105100099).
 
+  **По теме:** [DevDocs: sqlite3_column_type](https://devdocs.io/sqlite/c3ref/column_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_column_type](https://www.sqlite.org/c3ref/column_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\column_value`](../../docs/core_catalog/bindings/db.lm2#L27962)
 
   **Форма вызова [`sqlite3_column_value`](../../docs/core_catalog/bindings/db.lm2#L27962):**
@@ -369,6 +413,8 @@
   Источник: [sqlite3.h:5635](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5635) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_d7c6ba696860c3e9).
+
+  **По теме:** [DevDocs: sqlite3_column_value](https://devdocs.io/sqlite/c3ref/column_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_column_value](https://www.sqlite.org/c3ref/column_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 ### Значения аргументов
 
@@ -392,6 +438,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_4c9fc04ef8337d24).
 
+  **По теме:** [DevDocs: sqlite3_value_blob](https://devdocs.io/sqlite/c3ref/value_blob) · [Википедия: Объектная система хранения](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D1%85%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_value_blob](https://www.sqlite.org/c3ref/value_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\value_bytes`](../../docs/core_catalog/bindings/db.lm2#L29616)
 
   **Форма вызова [`sqlite3_value_bytes`](../../docs/core_catalog/bindings/db.lm2#L29616):**
@@ -405,6 +453,8 @@
   Источник: [sqlite3.h:6194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6194) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_0c830145bc50ce2a).
+
+  **По теме:** [DevDocs: sqlite3_value_bytes](https://devdocs.io/sqlite/c3ref/value_blob) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_value_bytes](https://www.sqlite.org/c3ref/value_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\value_bytes16`](../../docs/core_catalog/bindings/db.lm2#L29622)
 
@@ -420,6 +470,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_a58f462c3bb15762).
 
+  **По теме:** [DevDocs: sqlite3_value_bytes16](https://devdocs.io/sqlite/c3ref/value_blob) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_value_bytes16](https://www.sqlite.org/c3ref/value_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\value_double`](../../docs/core_catalog/bindings/db.lm2#L29606)
 
   **Форма вызова [`sqlite3_value_double`](../../docs/core_catalog/bindings/db.lm2#L29606):**
@@ -433,6 +485,8 @@
   Источник: [sqlite3.h:6186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6186) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_a1acf6f09bd68eb6).
+
+  **По теме:** [DevDocs: sqlite3_value_double](https://devdocs.io/sqlite/c3ref/value_blob) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_value_double](https://www.sqlite.org/c3ref/value_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\value_dup`](../../docs/core_catalog/bindings/db.lm2#L28735)
 
@@ -450,6 +504,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_4ca5611a12b0ba61).
 
+  **По теме:** [DevDocs: sqlite3_value_dup](https://devdocs.io/sqlite/c3ref/value_dup) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_value_dup](https://www.sqlite.org/c3ref/value_dup.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\value_encoding`](../../docs/core_catalog/bindings/db.lm2#L29632)
 
   * CAPI3REF: сообщает о состоянии внутренней кодировки текста object sqlite3_value * METHOD: sqlite3_value * * ^(Интерфейс sqlite3_value_encoding(X) возвращает один из [SQLITE_UTF8], * [SQLITE_UTF16BE], or [SQLITE_UTF16LE] в соответствии с текущей кодировкой текста * значения X, предполагая, что X имеет type TEXT.)^ Если sqlite3_value_type(X) * возвращает что-то отличное от SQLITE_TEXT, то return value * sqlite3_value_encoding(X) не имеет смысла. ^Вызовы * [sqlite3_value_text(X)], [sqlite3_value_text16(X)], * [sqlite3_value_text16be(X)], * [sqlite3_value_text16le(X)], [sqlite3_value_bytes(X)] или * [sqlite3_value_bytes16(X)] могут изменить кодировку значений X и * таким образом измените возврат последующих вызовов на sqlite3_value_encoding(X). * * Эта процедура предназначена для использования приложениями, которые тестируют и проверяют * реализацию SQLite. Эта процедура запрашивает непрозрачное * внутреннее состояние object [sqlite3_value]. Обычным приложениям * не нужно знать, каково внутреннее состояние object sqlite3_value, и * следовательно, не нужно использовать этот интерфейс.
@@ -465,6 +521,8 @@
   Источник: [sqlite3.h:6201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6201) · [sqlite3.h:6222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6222)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_b4afd1ddbac6dbd2).
+
+  **По теме:** [DevDocs: sqlite3_value_encoding](https://devdocs.io/sqlite/c3ref/value_encoding) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_value_encoding](https://www.sqlite.org/c3ref/value_encoding.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\value_free`](../../docs/core_catalog/bindings/db.lm2#L29703)
 
@@ -482,6 +540,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_11d9f3296cb4a257).
 
+  **По теме:** [DevDocs: sqlite3_value_free](https://devdocs.io/sqlite/c3ref/value_dup) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_value_free](https://www.sqlite.org/c3ref/value_dup.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\value_int`](../../docs/core_catalog/bindings/db.lm2#L29645)
 
   **Форма вызова [`sqlite3_value_int`](../../docs/core_catalog/bindings/db.lm2#L29645):**
@@ -496,6 +556,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_3dad42fb439d7633).
 
+  **По теме:** [DevDocs: sqlite3_value_int](https://devdocs.io/sqlite/c3ref/value_blob) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_value_int](https://www.sqlite.org/c3ref/value_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\value_int64`](../../docs/core_catalog/bindings/db.lm2#L29679)
 
   **Форма вызова [`sqlite3_value_int64`](../../docs/core_catalog/bindings/db.lm2#L29679):**
@@ -509,6 +571,8 @@
   Источник: [sqlite3.h:6188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6188) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_63574890f61e7beb).
+
+  **По теме:** [DevDocs: sqlite3_value_int64](https://devdocs.io/sqlite/c3ref/value_blob) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_value_int64](https://www.sqlite.org/c3ref/value_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\value_nochange`](../../docs/core_catalog/bindings/db.lm2#L29652)
 
@@ -526,6 +590,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_07db8a901037274f).
 
+  **По теме:** [DevDocs: sqlite3_value_nochange](https://devdocs.io/sqlite/c3ref/value_blob) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_value_nochange](https://www.sqlite.org/c3ref/value_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\value_numeric_type`](../../docs/core_catalog/bindings/db.lm2#L29661)
 
   * Попробуйте преобразовать type argument function или столбца результата * в числовое представление. Используйте INTEGER или REAL, в зависимости от *, который подходит. Но выполняйте преобразование только в том случае, если это возможно * без потери информации и возвращайте измененный type argument.
@@ -542,6 +608,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_dd480cc699a0199e).
 
+  **По теме:** [DevDocs: sqlite3_value_numeric_type](https://devdocs.io/sqlite/c3ref/value_blob) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_value_numeric_type](https://www.sqlite.org/c3ref/value_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\value_pointer`](../../docs/core_catalog/bindings/db.lm2#L28402)
 
   **Форма вызова [`sqlite3_value_pointer`](../../docs/core_catalog/bindings/db.lm2#L28402):**
@@ -555,6 +623,8 @@
   Источник: [sqlite3.h:6189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6189) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_d59e308493721553).
+
+  **По теме:** [DevDocs: sqlite3_value_pointer](https://devdocs.io/sqlite/c3ref/value_blob) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_value_pointer](https://www.sqlite.org/c3ref/value_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\value_subtype`](../../docs/core_catalog/bindings/db.lm2#L29693)
 
@@ -572,6 +642,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_f77a4460e4219f95).
 
+  **По теме:** [DevDocs: sqlite3_value_subtype](https://devdocs.io/sqlite/c3ref/value_subtype) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_value_subtype](https://www.sqlite.org/c3ref/value_subtype.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\value_text`](../../docs/core_catalog/bindings/db.lm2#L29564)
 
   **Форма вызова [`sqlite3_value_text`](../../docs/core_catalog/bindings/db.lm2#L29564):**
@@ -585,6 +657,8 @@
   Источник: [sqlite3.h:6190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6190) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_3f4c3b5618e1b1bf).
+
+  **По теме:** [DevDocs: sqlite3_value_text](https://devdocs.io/sqlite/c3ref/value_blob) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_value_text](https://www.sqlite.org/c3ref/value_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\value_text16`](../../docs/core_catalog/bindings/db.lm2#L29584)
 
@@ -600,6 +674,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_563ec99176610652).
 
+  **По теме:** [DevDocs: sqlite3_value_text16](https://devdocs.io/sqlite/c3ref/value_blob) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_value_text16](https://www.sqlite.org/c3ref/value_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\value_text16be`](../../docs/core_catalog/bindings/db.lm2#L29590)
 
   **Форма вызова [`sqlite3_value_text16be`](../../docs/core_catalog/bindings/db.lm2#L29590):**
@@ -614,6 +690,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_3b94f300e3207312).
 
+  **По теме:** [DevDocs: sqlite3_value_text16be](https://devdocs.io/sqlite/c3ref/value_blob) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_value_text16be](https://www.sqlite.org/c3ref/value_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\value_text16le`](../../docs/core_catalog/bindings/db.lm2#L29596)
 
   **Форма вызова [`sqlite3_value_text16le`](../../docs/core_catalog/bindings/db.lm2#L29596):**
@@ -627,6 +705,8 @@
   Источник: [sqlite3.h:6192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6192) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_8bde025371599ded).
+
+  **По теме:** [DevDocs: sqlite3_value_text16le](https://devdocs.io/sqlite/c3ref/value_blob) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_value_text16le](https://www.sqlite.org/c3ref/value_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\value_type`](../../docs/core_catalog/bindings/db.lm2#L29669)
 
@@ -643,6 +723,8 @@
   Источник: [sqlite3.c:93491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L93491) · [sqlite3.h:6196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6196)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_3d7f745a6a009229).
+
+  **По теме:** [DevDocs: sqlite3_value_type](https://devdocs.io/sqlite/c3ref/value_blob) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_value_type](https://www.sqlite.org/c3ref/value_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 ### Результат пользовательской функции
 
@@ -666,6 +748,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_97b75aca47855b00).
 
+  **По теме:** [DevDocs: sqlite3_result_blob](https://devdocs.io/sqlite/c3ref/result_blob) · [Википедия: Объектная система хранения](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D1%85%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_result_blob](https://www.sqlite.org/c3ref/result_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\result_blob64`](../../docs/core_catalog/bindings/db.lm2#L26631)
 
   **Форма вызова [`sqlite3_result_blob64`](../../docs/core_catalog/bindings/db.lm2#L26631):**
@@ -679,6 +763,8 @@
   Источник: [sqlite3.h:6637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6637) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_c4dc7955837f23dd).
+
+  **По теме:** [DevDocs: sqlite3_result_blob64](https://devdocs.io/sqlite/c3ref/result_blob) · [Википедия: Объектная система хранения](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D1%85%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_result_blob64](https://www.sqlite.org/c3ref/result_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\result_double`](../../docs/core_catalog/bindings/db.lm2#L26643)
 
@@ -694,6 +780,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_e80c9462b33f7e85).
 
+  **По теме:** [DevDocs: sqlite3_result_double](https://devdocs.io/sqlite/c3ref/result_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_result_double](https://www.sqlite.org/c3ref/result_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\result_error`](../../docs/core_catalog/bindings/db.lm2#L26499)
 
   **Форма вызова [`sqlite3_result_error`](../../docs/core_catalog/bindings/db.lm2#L26499):**
@@ -707,6 +795,8 @@
   Источник: [sqlite3.h:6640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6640) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_eb92d97ee242a7e3).
+
+  **По теме:** [DevDocs: sqlite3_result_error](https://devdocs.io/sqlite/c3ref/result_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_result_error](https://www.sqlite.org/c3ref/result_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\result_error16`](../../docs/core_catalog/bindings/db.lm2#L26547)
 
@@ -722,6 +812,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_815b51400445b5c3).
 
+  **По теме:** [DevDocs: sqlite3_result_error16](https://devdocs.io/sqlite/c3ref/result_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_result_error16](https://www.sqlite.org/c3ref/result_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\result_error_code`](../../docs/core_catalog/bindings/db.lm2#L26671)
 
   **Форма вызова [`sqlite3_result_error_code`](../../docs/core_catalog/bindings/db.lm2#L26671):**
@@ -735,6 +827,8 @@
   Источник: [sqlite3.h:6644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6644) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_91c316ac1b1f8588).
+
+  **По теме:** [DevDocs: sqlite3_result_error_code](https://devdocs.io/sqlite/c3ref/result_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_result_error_code](https://www.sqlite.org/c3ref/result_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\result_error_nomem`](../../docs/core_catalog/bindings/db.lm2#L29148)
 
@@ -752,6 +846,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_e95fc2f7a48d9282).
 
+  **По теме:** [DevDocs: sqlite3_result_error_nomem](https://devdocs.io/sqlite/c3ref/result_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_result_error_nomem](https://www.sqlite.org/c3ref/result_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\result_error_toobig`](../../docs/core_catalog/bindings/db.lm2#L29155)
 
   Заставит function SQL вызвать ошибку SQLITE_TOOBIG.
@@ -768,6 +864,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_2b8baec4749031d4).
 
+  **По теме:** [DevDocs: sqlite3_result_error_toobig](https://devdocs.io/sqlite/c3ref/result_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_result_error_toobig](https://www.sqlite.org/c3ref/result_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\result_int`](../../docs/core_catalog/bindings/db.lm2#L26678)
 
   **Форма вызова [`sqlite3_result_int`](../../docs/core_catalog/bindings/db.lm2#L26678):**
@@ -781,6 +879,8 @@
   Источник: [sqlite3.h:6645](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6645) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_d9f2317a210f83df).
+
+  **По теме:** [DevDocs: sqlite3_result_int](https://devdocs.io/sqlite/c3ref/result_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_result_int](https://www.sqlite.org/c3ref/result_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\result_int64`](../../docs/core_catalog/bindings/db.lm2#L26783)
 
@@ -796,6 +896,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_eefb2f9a65d30cdd).
 
+  **По теме:** [DevDocs: sqlite3_result_int64](https://devdocs.io/sqlite/c3ref/result_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_result_int64](https://www.sqlite.org/c3ref/result_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\result_null`](../../docs/core_catalog/bindings/db.lm2#L29161)
 
   **Форма вызова [`sqlite3_result_null`](../../docs/core_catalog/bindings/db.lm2#L29161):**
@@ -810,6 +912,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_fb631344c350c435).
 
+  **По теме:** [DevDocs: sqlite3_result_null](https://devdocs.io/sqlite/c3ref/result_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_result_null](https://www.sqlite.org/c3ref/result_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\result_pointer`](../../docs/core_catalog/bindings/db.lm2#L26741)
 
   **Форма вызова [`sqlite3_result_pointer`](../../docs/core_catalog/bindings/db.lm2#L26741):**
@@ -823,6 +927,8 @@
   Источник: [sqlite3.h:6655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6655) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_e1dbb4c8e0ebc9d5).
+
+  **По теме:** [DevDocs: sqlite3_result_pointer](https://devdocs.io/sqlite/c3ref/result_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_result_pointer](https://www.sqlite.org/c3ref/result_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\result_str`](../../docs/core_catalog/bindings/db.lm2#L26758)
 
@@ -840,6 +946,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_60e6226144e2e614).
 
+  **По теме:** [DevDocs: sqlite3_result_str](https://devdocs.io/sqlite/c3ref/result_str) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_result_str](https://www.sqlite.org/c3ref/result_str.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\result_subtype`](../../docs/core_catalog/bindings/db.lm2#L26811)
 
   * CAPI3REF: установка подтипа function SQL * METHOD: sqlite3_context * * function sqlite3_result_subtype(C,T) приводит к тому, что подтип * результата из [определяемой приложением function SQL] с * [sqlite3_context] C принимает значение T. Только нижнее значение bit 8* подтипа T сохранены в текущих версиях SQLite; * bit более высокого порядка отбрасываются. * Количество byte подтипа, сохраняемых SQLite, может увеличиться * в будущих выпусках SQLite. * * Каждая [определяемая приложением function SQL], которая вызывает этот интерфейс, * должна включать свойство [SQLITE_RESULT_SUBTYPE] в свой * argument кодирования текста, если function SQL * [sqlite3_create_function|зарегистрирована]. Если свойство [SQLITE_RESULT_SUBTYPE] * опущено в function, вызывающей sqlite3_result_subtype(), * то в некоторых случаях sqlite3_result_subtype() может не * установить подтип результата. * * Если SQLite скомпилирован с параметром -DSQLITE_STRICT_SUBTYPE=1, , то любая * function SQL, вызывающая интерфейс sqlite3_result_subtype() * и не имеющая свойства SQLITE_RESULT_SUBTYPE, вызовет * ошибку. В будущих версиях SQLite может быть включено -DSQLITE_STRICT_SUBTYPE=1 *  по умолчанию.
@@ -856,6 +964,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_3c72d569345577f0).
 
+  **По теме:** [DevDocs: sqlite3_result_subtype](https://devdocs.io/sqlite/c3ref/result_subtype) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_result_subtype](https://www.sqlite.org/c3ref/result_subtype.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\result_text`](../../docs/core_catalog/bindings/db.lm2#L26515)
 
   **Форма вызова [`sqlite3_result_text`](../../docs/core_catalog/bindings/db.lm2#L26515):**
@@ -869,6 +979,8 @@
   Источник: [sqlite3.h:6648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6648) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_5993a485730327d5).
+
+  **По теме:** [DevDocs: sqlite3_result_text](https://devdocs.io/sqlite/c3ref/result_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_result_text](https://www.sqlite.org/c3ref/result_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\result_text16`](../../docs/core_catalog/bindings/db.lm2#L26583)
 
@@ -884,6 +996,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_b6044a90577f927a).
 
+  **По теме:** [DevDocs: sqlite3_result_text16](https://devdocs.io/sqlite/c3ref/result_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_result_text16](https://www.sqlite.org/c3ref/result_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\result_text16be`](../../docs/core_catalog/bindings/db.lm2#L26599)
 
   **Форма вызова [`sqlite3_result_text16be`](../../docs/core_catalog/bindings/db.lm2#L26599):**
@@ -897,6 +1011,8 @@
   Источник: [sqlite3.h:6653](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6653) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_8bfd08efd7f91f57).
+
+  **По теме:** [DevDocs: sqlite3_result_text16be](https://devdocs.io/sqlite/c3ref/result_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_result_text16be](https://www.sqlite.org/c3ref/result_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\result_text16le`](../../docs/core_catalog/bindings/db.lm2#L26615)
 
@@ -912,6 +1028,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_26242570c46250e7).
 
+  **По теме:** [DevDocs: sqlite3_result_text16le](https://devdocs.io/sqlite/c3ref/result_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_result_text16le](https://www.sqlite.org/c3ref/result_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\result_text64`](../../docs/core_catalog/bindings/db.lm2#L26533)
 
   **Форма вызова [`sqlite3_result_text64`](../../docs/core_catalog/bindings/db.lm2#L26533):**
@@ -925,6 +1043,8 @@
   Источник: [sqlite3.h:6649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6649) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_ed09d4166cbbe12d).
+
+  **По теме:** [DevDocs: sqlite3_result_text64](https://devdocs.io/sqlite/c3ref/result_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_result_text64](https://www.sqlite.org/c3ref/result_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\result_value`](../../docs/core_catalog/bindings/db.lm2#L26771)
 
@@ -940,6 +1060,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_75620c0757c9efb1).
 
+  **По теме:** [DevDocs: sqlite3_result_value](https://devdocs.io/sqlite/c3ref/result_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_result_value](https://www.sqlite.org/c3ref/result_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\result_zeroblob`](../../docs/core_catalog/bindings/db.lm2#L26705)
 
   **Форма вызова [`sqlite3_result_zeroblob`](../../docs/core_catalog/bindings/db.lm2#L26705):**
@@ -954,6 +1076,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_54f85e86632c5950).
 
+  **По теме:** [DevDocs: sqlite3_result_zeroblob](https://devdocs.io/sqlite/c3ref/result_blob) · [Википедия: Объектная система хранения](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D1%85%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_result_zeroblob](https://www.sqlite.org/c3ref/result_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\result_zeroblob64`](../../docs/core_catalog/bindings/db.lm2#L26796)
 
   **Форма вызова [`sqlite3_result_zeroblob64`](../../docs/core_catalog/bindings/db.lm2#L26796):**
@@ -967,6 +1091,8 @@
   Источник: [sqlite3.h:6657](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6657) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_85a128e7395bffbf).
+
+  **По теме:** [DevDocs: sqlite3_result_zeroblob64](https://devdocs.io/sqlite/c3ref/result_blob) · [Википедия: Объектная система хранения](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D1%85%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_result_zeroblob64](https://www.sqlite.org/c3ref/result_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 ### Объект результата запроса
 
@@ -990,6 +1116,8 @@
   Источник: [libpq-fe.h:591](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L591)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_f8a2286951973cb0).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQbinaryTuples](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQclear`](../../docs/core_catalog/bindings/db.lm2#L24111)
 
@@ -1027,6 +1155,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_90fbffab2fd99ea4).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQclear](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQcmdStatus`](../../docs/core_catalog/bindings/db.lm2#L24095)
 
   **Форма вызова [`PQcmdStatus`](../../docs/core_catalog/bindings/db.lm2#L24095):**
@@ -1040,6 +1170,8 @@
   Источник: [libpq-fe.h:600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L600)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_e34dd28f18bfbe2f).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQcmdStatus](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-NONSELECT) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQcmdTuples`](../../docs/core_catalog/bindings/db.lm2#L24102)
 
@@ -1057,6 +1189,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_7847128c5218b21a).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQcmdTuples](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-NONSELECT) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQcopyResult`](../../docs/core_catalog/bindings/db.lm2#L23656)
 
   PQcopyResult
@@ -1073,6 +1207,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_22661bdf1b8e0445).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQcopyResult](https://www.postgresql.org/docs/18/libpq-misc.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQfformat`](../../docs/core_catalog/bindings/db.lm2#L23591)
 
   **Форма вызова [`PQfformat`](../../docs/core_catalog/bindings/db.lm2#L23591):**
@@ -1086,6 +1222,8 @@
   Источник: [libpq-fe.h:596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L596)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_a917453df7ad9830).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQfformat](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQfireResultCreateEvents`](../../docs/core_catalog/bindings/db.lm2#L23331)
 
@@ -1103,6 +1241,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_52ce87fc84ba364c).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQfireResultCreateEvents](https://www.postgresql.org/docs/18/libpq-misc.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQfmod`](../../docs/core_catalog/bindings/db.lm2#L23597)
 
   **Форма вызова [`PQfmod`](../../docs/core_catalog/bindings/db.lm2#L23597):**
@@ -1116,6 +1256,8 @@
   Источник: [libpq-fe.h:599](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L599)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_10e0f223877bcad8).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQfmod](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQfname`](../../docs/core_catalog/bindings/db.lm2#L23621)
 
@@ -1153,6 +1295,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_19121871f8b2c522).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQfname](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQfnumber`](../../docs/core_catalog/bindings/db.lm2#L23562)
 
   PQfnumber: найти номер столбца по имени столбца
@@ -1189,6 +1333,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_4678cef32a8d0a90).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQfnumber](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQfsize`](../../docs/core_catalog/bindings/db.lm2#L23603)
 
   **Форма вызова [`PQfsize`](../../docs/core_catalog/bindings/db.lm2#L23603):**
@@ -1203,6 +1349,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_60d272bf93404955).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQfsize](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQftype`](../../docs/core_catalog/bindings/db.lm2#L23580)
 
   **Форма вызова [`PQftype`](../../docs/core_catalog/bindings/db.lm2#L23580):**
@@ -1216,6 +1364,8 @@
   Источник: [libpq-fe.h:597](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L597)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_14b0434ee9d70c48).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQftype](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQgetisnull`](../../docs/core_catalog/bindings/db.lm2#L23671)
 
@@ -1232,6 +1382,8 @@
   Источник: [fe-exec.c:3928](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L3928) · [libpq-fe.h:606](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L606)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_90da7a1ea658bc17).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQgetisnull](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQgetlength`](../../docs/core_catalog/bindings/db.lm2#L23679)
 
@@ -1269,6 +1421,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_7901027b43865f89).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQgetlength](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQgetvalue`](../../docs/core_catalog/bindings/db.lm2#L23693)
 
   PQgetvalue: возвращает значение field 'field_num' строки 'tup_num'.
@@ -1305,6 +1459,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_71f5881f91148b30).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQgetvalue](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQmakeEmptyPGresult`](../../docs/core_catalog/bindings/db.lm2#L22546)
 
   Создание и управление PGresults
@@ -1320,6 +1476,8 @@
   Источник: [fe-exec.c:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L149) · [libpq-fe.h:635](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L635)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_5efa0868403e3496).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQmakeEmptyPGresult](https://www.postgresql.org/docs/18/libpq-misc.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQnfields`](../../docs/core_catalog/bindings/db.lm2#L24324)
 
@@ -1355,6 +1513,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_8d25bcfd3a33d199).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQnfields](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQntuples`](../../docs/core_catalog/bindings/db.lm2#L24335)
 
   **Фрагмент исходного примера:**
@@ -1389,6 +1549,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_71abeabd8e94a5cd).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQntuples](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQresultAlloc`](../../docs/core_catalog/bindings/db.lm2#L23466)
 
   pqResultAlloc — экспортированная процедура выделения локального storage в PGresult.
@@ -1405,6 +1567,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_6599626b902f959a).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQresultAlloc](https://www.postgresql.org/docs/18/libpq-misc.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQresultErrorField`](../../docs/core_catalog/bindings/db.lm2#L23632)
 
   **Форма вызова [`PQresultErrorField`](../../docs/core_catalog/bindings/db.lm2#L23632):**
@@ -1419,6 +1583,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_086dd6fd63d07323).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQresultErrorField](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQresultErrorMessage`](../../docs/core_catalog/bindings/db.lm2#L24350)
 
   **Форма вызова [`PQresultErrorMessage`](../../docs/core_catalog/bindings/db.lm2#L24350):**
@@ -1432,6 +1598,8 @@
   Источник: [libpq-fe.h:584](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L584)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_d426753168b4a60d).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQresultErrorMessage](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQresultInstanceData`](../../docs/core_catalog/bindings/db.lm2#L23535)
 
@@ -1449,6 +1617,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_f33a274741a4c5ab).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQresultInstanceData](https://www.postgresql.org/docs/18/libpq-events.html#LIBPQ-EVENTS-FUNCS) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQresultMemorySize`](../../docs/core_catalog/bindings/db.lm2#L24360)
 
   PQresultMemorySize — возвращает общий объем пространства, выделенного для PGresult.
@@ -1465,6 +1635,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_0c74532658c20014).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQresultMemorySize](https://www.postgresql.org/docs/18/libpq-misc.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQresultSetInstanceData`](../../docs/core_catalog/bindings/db.lm2#L23417)
 
   Устанавливает данные instance PGresult для предоставленной процедуры в data.
@@ -1480,6 +1652,8 @@
   Источник: [libpq-events.c:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-events.c#L137) · [libpq-events.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-events.h#L81)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_25ba80f8b21d591c).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQresultSetInstanceData](https://www.postgresql.org/docs/18/libpq-events.html#LIBPQ-EVENTS-FUNCS) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQresultStatus`](../../docs/core_catalog/bindings/db.lm2#L24300)
 
@@ -1517,6 +1691,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_7caee68362a66b3e).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQresultStatus](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQresultVerboseErrorMessage`](../../docs/core_catalog/bindings/db.lm2#L23549)
 
   **Форма вызова [`PQresultVerboseErrorMessage`](../../docs/core_catalog/bindings/db.lm2#L23549):**
@@ -1530,6 +1706,8 @@
   Источник: [libpq-fe.h:585](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L585)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_db30008ed106c43f).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQresultVerboseErrorMessage](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQsetvalue`](../../docs/core_catalog/bindings/db.lm2#L23438)
 
@@ -1546,6 +1724,8 @@
   Источник: [fe-exec.c:445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L445) · [libpq-fe.h:641](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L641)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_a60a9700a3175403).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsetvalue](https://www.postgresql.org/docs/18/libpq-misc.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\dbd_datum_get`](../../docs/core_catalog/bindings/db.lm2#L21492)
 
@@ -1565,6 +1745,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_cd8bef857be86de5).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\sql\dbd_num_cols`](../../docs/core_catalog/bindings/db.lm2#L21432)
 
   apr_dbd_num_cols: получить количество столбцов в наборе результатов.
@@ -1583,6 +1765,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_82aed1ebad0c77a3).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\sql\dbd_num_tuples`](../../docs/core_catalog/bindings/db.lm2#L21440)
 
   apr_dbd_num_tuples: получить количество строк в наборе результатов синхронного выбора.
@@ -1600,6 +1784,8 @@
   Источник: [apr_dbd.h:299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L299) · [apr_dbd.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L306)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_d5a16780e10b13f9).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
 ### Получение и доставка результатов
 
@@ -1625,6 +1811,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_264f89bca91ebd31).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQgetAuthDataHook](https://www.postgresql.org/docs/18/libpq-oauth.html#LIBPQ-OAUTH-AUTHDATA-HOOKS) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQgetCancel`](../../docs/core_catalog/bindings/db.lm2#L24023)
 
   запросить structure отмены
@@ -1640,6 +1828,8 @@
   Источник: [fe-cancel.c:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-cancel.c#L358) · [libpq-fe.h:386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L386)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_a1ffc3e6b9f7ebc7).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQgetCancel](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-DEPRECATED) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQgetCopyData`](../../docs/core_catalog/bindings/db.lm2#L23402)
 
@@ -1657,6 +1847,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_3454c7dc13dfc011).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQgetCopyData](https://www.postgresql.org/docs/18/libpq-copy.html#LIBPQ-COPY-RECEIVE) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQgetCurrentTimeUSec`](../../docs/core_catalog/bindings/db.lm2#L23778)
 
   Получите текущее время в форме, которую хочет PQsocketPoll.
@@ -1672,6 +1864,8 @@
   Источник: [fe-misc.c:1372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-misc.c#L1372) · [libpq-fe.h:715](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L715)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_7d4abc4afccf6035).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQgetCurrentTimeUSec](https://www.postgresql.org/docs/18/libpq-misc.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQgetResult`](../../docs/core_catalog/bindings/db.lm2#L24054)
 
@@ -1689,6 +1883,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_9b5cc8aa80d5d156).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQgetResult](https://www.postgresql.org/docs/18/libpq-async.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQgetSSLKeyPassHook_OpenSSL`](../../docs/core_catalog/bindings/db.lm2#L23748)
 
   Фиктивные версии function перехвата пароля ключа OpenSSL, созданные без OpenSSL.
@@ -1705,6 +1901,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_1387c16ef3c109e8).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQgetSSLKeyPassHook_OpenSSL](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQgetgssctx`](../../docs/core_catalog/bindings/db.lm2#L24006)
 
   Возвращает context GSSAPI, если GSSAPI используется.
@@ -1720,6 +1918,8 @@
   Источник: [libpq-fe.h:443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L443) · [libpq-fe.h:444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L444)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_7e52e6cdc3070775).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQgetline`](../../docs/core_catalog/bindings/db.lm2#L23387)
 
@@ -1738,6 +1938,8 @@
   Источник: [fe-exec.c:2847](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2847) · [libpq-fe.h:551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L551)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_1b0657429fc20bba).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQgetline](https://www.postgresql.org/docs/18/libpq-copy.html#LIBPQ-COPY-DEPRECATED) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQgetlineAsync`](../../docs/core_catalog/bindings/db.lm2#L23370)
 
@@ -1762,6 +1964,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_d9e4b02283e316a6).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQgetlineAsync](https://www.postgresql.org/docs/18/libpq-copy.html#LIBPQ-COPY-DEPRECATED) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQgetssl`](../../docs/core_catalog/bindings/db.lm2#L24013)
 
   Получите structure OpenSSL, связанную с соединением. Возвращает NULL для незашифрованных соединений или если используется какая-либо другая библиотека TLS.
@@ -1777,6 +1981,8 @@
   Источник: [libpq-fe.h:430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L430) · [libpq-fe.h:432](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L432)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_65f9a6d1b0e37570).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQgetssl](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQoidStatus`](../../docs/core_catalog/bindings/db.lm2#L24345)
 
@@ -1794,6 +2000,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_b9e0d4879b63ac42).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQoidStatus](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-NONSELECT) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQoidValue`](../../docs/core_catalog/bindings/db.lm2#L24310)
 
   новый и улучшенный
@@ -1809,6 +2017,8 @@
   Источник: [fe-exec.c:3818](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L3818) · [libpq-fe.h:602](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L602)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_1b8dba7f43977f57).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQoidValue](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-NONSELECT) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQsetChunkedRowsMode`](../../docs/core_catalog/bindings/db.lm2#L23130)
 
@@ -1826,6 +2036,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_27d2dc7177d1c7fd).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsetChunkedRowsMode](https://www.postgresql.org/docs/18/libpq-single-row-mode.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQsetResultAttrs`](../../docs/core_catalog/bindings/db.lm2#L23453)
 
   PQsetResultAttrs
@@ -1841,6 +2053,8 @@
   Источник: [fe-exec.c:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L240) · [libpq-fe.h:638](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L638)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_7d50885762e6316c).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsetResultAttrs](https://www.postgresql.org/docs/18/libpq-misc.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQsetSingleRowMode`](../../docs/core_catalog/bindings/db.lm2#L23990)
 
@@ -1858,6 +2072,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_08731f9fe29d51bf).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsetSingleRowMode](https://www.postgresql.org/docs/18/libpq-single-row-mode.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\blob_bytes`](../../docs/core_catalog/bindings/db.lm2#L29045)
 
   * CAPI3REF: Возвращает размер открытого BLOB * METHOD: sqlite3_blob * * ^Возвращает размер в byte BLOB, доступного через * успешно открытый [handle BLOB] в своем единственном argument. ^Процедуры * инкрементного ввода-вывода больших двоичных объектов могут только читать или перезаписывать * существующее содержимое больших двоичных объектов; они не могут изменить размер капли. * * Эта процедура работает только с [BLOB handle], который был создан * предыдущим успешным вызовом [sqlite3_blob_open()] и который * не был закрыт с помощью [sqlite3_blob_close()]. Передача любого другого pointer в * этой подпрограмме приводит к неопределенному и, возможно, нежелательному поведению.
@@ -1873,6 +2089,8 @@
   Источник: [sqlite3.c:106335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L106335) · [sqlite3.h:8278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8278)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_d1176af1cb7e4ccb).
+
+  **По теме:** [DevDocs: sqlite3_blob_bytes](https://devdocs.io/sqlite/c3ref/blob_bytes) · [Википедия: Объектная система хранения](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D1%85%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_blob_bytes](https://www.sqlite.org/c3ref/blob_bytes.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\blob_close`](../../docs/core_catalog/bindings/db.lm2#L29053)
 
@@ -1890,6 +2108,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_6b6977c05caba9d1).
 
+  **По теме:** [DevDocs: sqlite3_blob_close](https://devdocs.io/sqlite/c3ref/blob_close) · [Википедия: Объектная система хранения](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D1%85%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_blob_close](https://www.sqlite.org/c3ref/blob_close.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\blob_open`](../../docs/core_catalog/bindings/db.lm2#L25858)
 
   * CAPI3REF: открыть BLOB для инкрементального ввода-вывода * METHOD: sqlite3 * CONSTRUCTOR: sqlite3_blob * * ^(Этот интерфейс открывает [BLOB handle | handle] для BLOB, расположенного * в строке iRow, столбец zColumn, таблица zTable в базе данных zDb; * другими словами, тот же BLOB, который будет выбран по: * * * SELECT zColumn FROM zDb.zTable WHERE [rowid] = iRow * )^ * * ^(parameter zDb не является имя файла, содержащего базу данных, * а скорее символическое имя базы данных. Для подключенных баз данных это * имя, которое появляется после ключевого слова AS в операторе [ATTACH]. * Имя основного файла базы данных — "main". Для таблиц TEMP * имя базы данных — "temp".)^ * * ^Если parameter flags ненулевой, то BLOB открывается для чтения * и записи. ^Если parameter flags равен нулю, BLOB открывается * для доступа read-only. * * ^(В случае успеха возвращается [SQLITE_OK] и новый [handle BLOB] сохраняется * в *ppBlob. В противном случае возвращается [error code] и, если error code * не равен SQLITE_MISUSE, *ppBlob , устанавливается значение NULL.)^ ^Это означает, что при условии * API не используется неправильно, всегда безопасно вызвать [sqlite3_blob_close()] * для *ppBlob после возврата этой function. * * Эта function завершается с ошибкой SQLITE_ERROR, если выполняется любое из следующих условий: * <ul> * <li> ^(База данных zDb не существует)^, * <li> ^(Таблица zTable не существует в базе данных zDb)^, * <li> ^(Таблица zTable представляет собой таблицу WITHOUT ROWID )^, * <li> ^(Столбец zColumn не существует)^, * <li> ^(Строка iRow отсутствует в таблице)^, * <li> ^(Указанный столбец строки iRow содержит значение, которое не является * TEXT или BLOB value)^, * <li> ^(Столбец zColumn является частью index, ограничение PRIMARY KEY or UNIQUE * и большой двоичный объект открывается для доступа на чтение/запись)^, * <li> ^([ограничения внешнего ключа | ограничения внешнего ключа] включены, * столбец zColumn является частью определения [дочернего ключа], и большой двоичный объект * открывается для доступа для чтения/записи)^. * </ul> * * ^Если она не возвращает SQLITE_MISUSE, эта function устанавливает * error code и сообщение [подключение к базе данных], доступные через * [sqlite3_errcode()] и [sqlite3_errmsg()] и связанные function. * * BLOB, на который ссылается sqlite3_blob_open(), можно прочитать с помощью * интерфейса [sqlite3_blob_read()] и изменить с помощью * [sqlite3_blob_write()]. handle [BLOB] можно переместить в * другую строку той же таблицы с помощью интерфейса [sqlite3_blob_reopen()] *. Однако столбец, таблица или база данных [handle BLOB] * не могут быть изменены после открытия [handle BLOB]. * * ^(Если строка, на которую указывает handle BLOB, изменена с помощью * [UPDATE], [DELETE],  или [ON CONFLICT] side-effects *), то handle BLOB помечен как "expired". * Это верно, если изменен любой столбец строки, даже столбец *, отличный от того, в котором открыт handle BLOB.)^ * ^Вызовы [sqlite3_blob_read()] и [sqlite3_blob_write()] для * handle BLOB с истекшим сроком действия завершаются с ошибкой с кодом возврата [SQLITE_ABORT]. * ^(Изменения, записанные в BLOB до истечения срока действия BLOB, не * откатываются по истечении срока действия BLOB. Такие изменения в конечном итоге будут * зафиксированы, если транзакция продолжит завершаться.)^ * * ^Используйте интерфейс [sqlite3_blob_bytes()] для определения размера * открытого BLOB-объекта. ^Размер BLOB-объекта не может быть изменен этим * интерфейсом. Используйте команду [UPDATE] SQL , чтобы изменить размер * blob. * * ^Интерфейсы [sqlite3_bind_zeroblob()] и [sqlite3_result_zeroblob()] * и встроенная function [zeroblob] SQL могут использоваться для создания * заполненного нулями большого двоичного объекта для чтения или записи с использованием интерфейса инкрементных больших двоичных объектов. * * Чтобы избежать утечки ресурсов, каждый открытый [BLOB handle] должен в конечном итоге * быть освобожден вызовом [sqlite3_blob_close()]. * * См. также: [sqlite3_blob_close()], * [sqlite3_blob_reopen()], [sqlite3_blob_read()], * [sqlite3_blob_bytes()], [sqlite3_blob_write()].
@@ -1905,6 +2125,8 @@
   Источник: [sqlite3.h:8137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8137) · [sqlite3.h:8220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8220)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_26bbe51009b5a8bb).
+
+  **По теме:** [DevDocs: sqlite3_blob_open](https://devdocs.io/sqlite/c3ref/blob_open) · [Википедия: Объектная система хранения](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D1%85%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_blob_open](https://www.sqlite.org/c3ref/blob_open.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\blob_read`](../../docs/core_catalog/bindings/db.lm2#L25330)
 
@@ -1922,6 +2144,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_01a859bea9f72ea4).
 
+  **По теме:** [DevDocs: sqlite3_blob_read](https://devdocs.io/sqlite/c3ref/blob_read) · [Википедия: Объектная система хранения](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D1%85%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_blob_read](https://www.sqlite.org/c3ref/blob_read.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\blob_reopen`](../../docs/core_catalog/bindings/db.lm2#L25346)
 
   * CAPI3REF: перемещение handle BLOB в новую строку * METHOD: sqlite3_blob * * ^Эта function используется для перемещения существующего [handle BLOB] так, чтобы он указывал * на другую строку той же таблицы базы данных. ^Новая строка идентифицируется * по значению rowid, переданному в качестве второго argument. Изменить можно * только строку. ^База данных, таблица и столбец, в которых открыт handle большого двоичного объекта *, остаются прежними. Перемещение существующего handle [BLOB] в новую строку происходит * быстрее, чем закрытие существующего handle и открытие нового. * * ^(Новая строка должна соответствовать тем же критериям, что и для [sqlite3_blob_open()] - * она должна существовать, и в * указанном столбце должно храниться либо BLOB-объект, либо текстовое значение.)^ ^Если новая строка отсутствует в таблице, или если * она не содержит BLOB-объекта или текстового значения, или если происходит другая ошибка, * возвращается error code SQLite, и handle BLOB-объекта считается прерванным. * ^Все последующие вызовы [sqlite3_blob_read()], [sqlite3_blob_write()] or * [sqlite3_blob_reopen()] для прерванного handle большого двоичного объекта немедленно возвращают * SQLITE_ABORT. ^Вызов [sqlite3_blob_bytes()] для прерванного handle BLOB-объекта * всегда возвращает ноль. * * ^Эта function устанавливает error code и сообщение handle базы данных.
@@ -1937,6 +2161,8 @@
   Источник: [sqlite3.c:106346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L106346) · [sqlite3.h:8230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8230)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_880ee2c404ece78f).
+
+  **По теме:** [DevDocs: sqlite3_blob_reopen](https://devdocs.io/sqlite/c3ref/blob_reopen) · [Википедия: Объектная система хранения](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D1%85%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_blob_reopen](https://www.sqlite.org/c3ref/blob_reopen.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\blob_write`](../../docs/core_catalog/bindings/db.lm2#L25310)
 
@@ -1954,6 +2180,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_415e9e9544fde71e).
 
+  **По теме:** [DevDocs: sqlite3_blob_write](https://devdocs.io/sqlite/c3ref/blob_write) · [Википедия: Объектная система хранения](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D1%85%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_blob_write](https://www.sqlite.org/c3ref/blob_write.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\changes`](../../docs/core_catalog/bindings/db.lm2#L28808)
 
   * CAPI3REF: Подсчитать количество измененных строк * METHOD: sqlite3 * * ^Эти function возвращают количество строк, измененных, вставленных или * удаленных последним выполненным оператором INSERT, UPDATE or DELETE * при соединении с базой данных, указанном единственным parameter. * Эти две function идентичны, за исключением type return value * и того, что если количество строк, измененных самым последним INSERT, UPDATE, *  или DELETE, превышает максимальное значение, поддерживаемое type "int", то * return value sqlite3_changes() не определено. ^Выполнение любого другого * type оператора SQL не изменяет значение, возвращаемое этими function. * Для целей этого интерфейса оператор CREATE TABLE AS SELECT  * не считается оператором INSERT, UPDATE  или DELETE и, следовательно, строки, * добавленные в новую таблицу оператором CREATE TABLE AS SELECT , * не учитываются. * * ^Учитываются только изменения, сделанные непосредственно оператором INSERT, UPDATE  или DELETE - вспомогательные изменения, вызванные [CREATE TRIGGER | triggers], * [действиями внешнего ключа] или разрешением ограничения [REPLACE], не учитываются. * * Изменения в представлении, перехваченные * [INSTEAD OF trigger | INSTEAD OF триггеры] не учитываются. ^Значение *, возвращаемое function sqlite3_changes() сразу после выполнения оператора INSERT, UPDATE or * DELETE для представления, всегда равно нулю. Учитываются только изменения, внесенные в реальные * таблицы. * * Ситуация усложняется, если function sqlite3_changes() выполняется * во время работы триггерной программы. Это может произойти, если программа * использует function [changes() SQL] или если какая-либо другая callback * напрямую вызывает sqlite3_changes(). По сути: * * <ul> * <li> ^(Перед входом в программу-триггер сохраняется значение, возвращаемое function * sqlite3_changes(). После завершения программы триггера * восстанавливается исходное значение.)^ * * <li> ^(Внутри программы триггера каждый оператор INSERT, UPDATE  и DELETE * устанавливает значение, возвращаемое sqlite3_changes() * после завершения, как обычно. Конечно, это значение не будет включать * любые изменения, выполненные подтриггерами, поскольку sqlite3_changes() * значение будет сохраняться и восстанавливаться после запуска каждого подтриггера.)^ * </ul> * * ^Это означает, что если function Changes() SQL (или подобная) используется * первым оператором INSERT, UPDATE or DELETE внутри триггера, она * возвращает значение, установленное при запуске вызывающего оператора. выполнение. * ^Если он используется вторым или последующим таким оператором в программе триггера, * return value отражает количество строк, измененных * предыдущим оператором INSERT, UPDATE  или DELETE в том же триггере. * * Если отдельный thread вносит изменения в то же соединение с базой данных * во время работы [sqlite3_changes()], то return value * является непредсказуемым и бессмысленным. * * См. также: * <ul> * <li>  интерфейс [sqlite3_total_changes()] * <li> [прагма count_changes] * <li> function [changes() SQL] * <li> [data_version] прагма] * </ul>
@@ -1969,6 +2197,8 @@
   Источник: [sqlite3.h:2807](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L2807) · [sqlite3.h:2870](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L2870)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_4665cd5c4b862c8b).
+
+  **По теме:** [DevDocs: sqlite3_changes](https://devdocs.io/sqlite/c3ref/changes) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_changes](https://www.sqlite.org/c3ref/changes.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\changes64`](../../docs/core_catalog/bindings/db.lm2#L28952)
 
@@ -1986,6 +2216,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_1a440178baf1549a).
 
+  **По теме:** [DevDocs: sqlite3_changes64](https://devdocs.io/sqlite/c3ref/changes) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_changes64](https://www.sqlite.org/c3ref/changes.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\data_count`](../../docs/core_catalog/bindings/db.lm2#L29447)
 
   * CAPI3REF: Количество столбцов в наборе результатов * METHOD: sqlite3_stmt * * ^Интерфейс sqlite3_data_count(P) возвращает количество столбцов в * текущей строке набора результатов [подготовленного оператора] P. * ^Если подготовленный оператор P не имеет результатов, готовых к возврату * (через вызовы [sqlite3_column_int | sqlite3_column()] семейства * интерфейсов), тогда sqlite3_data_count(P) возвращает 0. * ^Процедура sqlite3_data_count(P) также возвращает 0, если P является pointer NULL. * ^Подпрограмма sqlite3_data_count(P) возвращает 0, если предыдущий вызов * [sqlite3_step](P) вернул [SQLITE_DONE]. ^ sqlite3_data_count(P) * вернет ненулевое значение, если предыдущий вызов [sqlite3_step](P) вернул * [SQLITE_ROW], за исключением случая [PRAGMA incremental_vacuum] * , где он всегда возвращает ноль, поскольку каждый шаг этой многошаговой * прагмы возвращает 0 столбцов данных. * * См. также: [sqlite3_column_count()]
@@ -2001,6 +2233,8 @@
   Источник: [sqlite3.c:94583](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L94583) · [sqlite3.h:5363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5363)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_a92a59cf42644af1).
+
+  **По теме:** [DevDocs: sqlite3_data_count](https://devdocs.io/sqlite/c3ref/data_count) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_data_count](https://www.sqlite.org/c3ref/data_count.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\extended_result_codes`](../../docs/core_catalog/bindings/db.lm2#L26894)
 
@@ -2018,6 +2252,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_42322fc334fe8ea4).
 
+  **По теме:** [DevDocs: sqlite3_extended_result_codes](https://devdocs.io/sqlite/c3ref/extended_result_codes) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_extended_result_codes](https://www.sqlite.org/c3ref/extended_result_codes.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\last_insert_rowid`](../../docs/core_catalog/bindings/db.lm2#L28962)
 
   * CAPI3REF: идентификатор последней вставки * METHOD: sqlite3 * * ^Каждая запись в большинстве таблиц SQLite (за исключением [WITHOUT ROWID] tables) * имеет уникальный подписанный bit 64 * integer ключ, называемый [ROWID | "rowid"]. ^Идентификатор строки всегда доступен * как необъявленный столбец с именем ROWID, OID, или _ROWID_, если эти * имена также не используются явно объявленными столбцами. ^Если * в таблице есть столбец type [INTEGER PRIMARY KEY] , то этот столбец * является другим псевдонимом для идентификатора строки. * * ^Интерфейс sqlite3_last_insert_rowid(D) обычно возвращает [rowid] * самого последнего успешного [INSERT] в таблицу rowid или [виртуальную таблицу] * при подключении к базе данных D. ^Вставки в [WITHOUT ROWID] таблицы * не записываются. ^Если в соединении с базой данных D не было ни одного успешного ввода [INSERT] в таблицы rowid, то sqlite3_last_insert_rowid(D) возвращает * ноль. * * Значение, возвращаемое этой function, не только устанавливается автоматически при вставке строк в таблицы * базы данных, но и может быть установлено явно с помощью * [sqlite3_set_last_insert_rowid()] * * Некоторые реализации виртуальных таблиц могут INSERT добавлять строки в таблицы rowid как часть * фиксации транзакции (например, для сброса данных, накопленных в memory * на диск). В этом случае последующие вызовы этой function возвращают * идентификатор строки, связанный с этими внутренними операциями INSERT, что приводит * к неинтуитивным результатам. Реализации виртуальных таблиц, которые записывают * таблицы rowid таким образом, могут избежать этой проблемы, восстанавливая исходное * значение rowid с помощью [sqlite3_set_last_insert_rowid()] перед возвратом * управления пользователю. * * ^(Если в триггере возникает [INSERT], то эта процедура * вернет [rowid] вставленной строки, пока триггер * работает. После завершения программы-триггера значение, возвращаемое * этой подпрограммой, возвращается к тому, которое было до запуска триггера.)^ * * ^[INSERT], который завершается неудачно из-за нарушения ограничения, не является * успешным [INSERT] и не меняет значение, возвращаемое этой * подпрограммой. ^ Таким образом, INSERT OR FAIL, INSERT OR IGNORE, INSERT OR ROLLBACK, *  и INSERT OR ABORT  не вносят никаких изменений в return value этой * процедуры, если их вставка не удалась. ^(Когда INSERT OR REPLACE *  обнаруживает нарушение ограничения, он не завершается. * INSERT продолжает завершаться после удаления строк, вызвавших * проблему с ограничением, поэтому INSERT OR REPLACE  всегда будет * изменять * return value этого интерфейса.)^ * * ^Для целей этой процедуры [INSERT] считается * успешным, даже если он впоследствии повторяется назад. * * Эта function доступна для операторов SQL через * [last_insert_rowid() SQL function]. * * Если отдельный thread выполняет новую [INSERT] в том же * соединении с базой данных во время работы function [sqlite3_last_insert_rowid()] * и, таким образом, изменяет последнюю вставку [rowid], * тогда значение, возвращаемое [sqlite3_last_insert_rowid()] является * непредсказуемым и может не совпадать ни со старой, ни с новой * последней вставкой [rowid].
@@ -2033,6 +2269,8 @@
   Источник: [sqlite3.c:189481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L189481) · [sqlite3.h:2735](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L2735)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_02f9f96f8b777502).
+
+  **По теме:** [DevDocs: sqlite3_last_insert_rowid](https://devdocs.io/sqlite/c3ref/last_insert_rowid) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_last_insert_rowid](https://www.sqlite.org/c3ref/last_insert_rowid.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\preupdate_blobwrite`](../../docs/core_catalog/bindings/db.lm2#L28868)
 
@@ -2050,6 +2288,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_ddfbf9f3d5b9cbc2).
 
+  **По теме:** [DevDocs: sqlite3_preupdate_blobwrite](https://devdocs.io/sqlite/c3ref/preupdate_blobwrite) · [Википедия: Объектная система хранения](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D1%85%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_preupdate_blobwrite](https://www.sqlite.org/c3ref/preupdate_blobwrite.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\set_last_insert_rowid`](../../docs/core_catalog/bindings/db.lm2#L27508)
 
   * CAPI3REF: установите значение последней вставленной строки. * METHOD: sqlite3 * * method sqlite3_set_last_insert_rowid(D, R) позволяет приложению * устанавливать значение, возвращаемое вызовом sqlite3_last_insert_rowid(D) в R * без вставки строки в базу данных.
@@ -2065,6 +2305,8 @@
   Источник: [sqlite3.c:189498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L189498) · [sqlite3.h:2797](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L2797)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_d88ef21591525e84).
+
+  **По теме:** [DevDocs: sqlite3_set_last_insert_rowid](https://devdocs.io/sqlite/c3ref/set_last_insert_rowid) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_set_last_insert_rowid](https://www.sqlite.org/c3ref/set_last_insert_rowid.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\str_value`](../../docs/core_catalog/bindings/db.lm2#L29539)
 
@@ -2082,6 +2324,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_cb53f788c683bfe2).
 
+  **По теме:** [DevDocs: sqlite3_str_value](https://devdocs.io/sqlite/c3ref/str_errcode) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_str_value](https://www.sqlite.org/c3ref/str_errcode.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\table_column_metadata`](../../docs/core_catalog/bindings/db.lm2#L25831)
 
   * CAPI3REF: Извлечение метаданных о столбце таблицы * METHOD: sqlite3 * * ^(Процедура sqlite3_table_column_metadata(X,D,T,C,....) возвращает * информацию о столбце C таблицы T в базе данных D * в [подключение к базе данных] X.)^ ^Интерфейс sqlite3_table_column_metadata() * возвращает SQLITE_OK и заполняет pointer, отличные от NULL, в * последних пяти argument соответствующими значениями, если указанный * столбец существует. ^Интерфейс sqlite3_table_column_metadata() возвращает * SQLITE_ERROR, если указанный столбец не существует. * ^Если parameter имя_столбца function sqlite3_table_column_metadata() является pointer * NULL, то эта процедура просто проверяет существование * таблицы и возвращает SQLITE_OK, если таблица существует, и SQLITE_ERROR, если * нет. Если parameter имени таблицы T при вызове * sqlite3_table_column_metadata(X,D,T,C,...) равен NULL, то результатом будет * неопределенное поведение. * * ^Столбец идентифицируется вторым, третьим и четвертым parameter * этой function. ^(Второй parameter — это либо имя базы данных * (т. е. "main", "temp",  или присоединенная база данных), содержащей указанную * таблицу, либо NULL.)^ ^Если это NULL, то во всех подключенных базах данных выполняется поиск * таблицы с использованием того же алгоритма, который используется ядром базы данных для * разрешения неполных ссылок на таблицы. * * ^Третий и четвертый parameter этой function — это имя таблицы и * столбца нужного столбца соответственно. * * ^Метаданные возвращаются путем записи в ячейки memory, переданные в качестве 5-го * и последующих parameter этой function. ^Любой из этих argument может быть * NULL, и в этом случае соответствующий элемент метаданных опускается. * * ^( * <table border="1"> * <tr><th> parameter <th> type вывода <th> Описание * * <tr><td> 5th <td> const char* <td> datatype * <tr><td> 6th <td> const char* <td> Имя последовательности сопоставления по умолчанию * <tr><td> 7th <td> int <td> True, если столбец имеет ограничение not NULL * <tr><td> 8th <td> int <td> True, если столбец является частью PRIMARY KEY * <tr><td> 9th <td> int <td> True, если столбец равен [AUTOINCREMENT] * </table> * )^ * * ^memory, на которую указывают pointer символов, возвращаемые для type объявления * и последовательности сопоставления, действительна до следующего * вызов любой function SQLite API. * * ^Если указанная таблица на самом деле является представлением, возвращается [error code]. * * ^Если указанный столбец — "rowid", "oid" или "_rowid_", а таблица * не является [WITHOUT ROWID] table и * [INTEGER PRIMARY KEY] column был явно объявлен, то выходные * parameter устанавливаются для явно объявленного столбца. ^(Если столбец * [INTEGER PRIMARY KEY] ] отсутствует, то выходные данные * для [rowid] устанавливаются следующим образом: * * * datatype: "INTEGER" * последовательность сопоставления: "BINARY" * ненулевое значение: 0 * первичный ключ: 1 * автоматическое увеличение: 0 * )^ * * ^Эта function заставляет все схемы базы данных считываться с диска и * анализироваться, если это еще не было сделано, и возвращает ошибку, если * обнаружены какие-либо ошибки при загрузке схемы.
@@ -2097,6 +2341,8 @@
   Источник: [sqlite3.h:7498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7498) · [sqlite3.h:7567](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7567)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_a6263351cbaf2f47).
+
+  **По теме:** [DevDocs: sqlite3_table_column_metadata](https://devdocs.io/sqlite/c3ref/table_column_metadata) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_table_column_metadata](https://www.sqlite.org/c3ref/table_column_metadata.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\total_changes`](../../docs/core_catalog/bindings/db.lm2#L28905)
 
@@ -2114,6 +2360,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_0b410960c3b003dc).
 
+  **По теме:** [DevDocs: sqlite3_total_changes](https://devdocs.io/sqlite/c3ref/total_changes) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_total_changes](https://www.sqlite.org/c3ref/total_changes.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\total_changes64`](../../docs/core_catalog/bindings/db.lm2#L28969)
 
   * Возвращает количество изменений с момента открытия handle базы данных.
@@ -2129,6 +2377,8 @@
   Источник: [sqlite3.c:189534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L189534) · [sqlite3.h:2913](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L2913)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_5057742a6b982903).
+
+  **По теме:** [DevDocs: sqlite3_total_changes64](https://devdocs.io/sqlite/c3ref/total_changes) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_total_changes64](https://www.sqlite.org/c3ref/total_changes.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\vtab_rhs_value`](../../docs/core_catalog/bindings/db.lm2#L26862)
 
@@ -2146,6 +2396,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_c4479588bfbd832e).
 
+  **По теме:** [DevDocs: sqlite3_vtab_rhs_value](https://devdocs.io/sqlite/c3ref/vtab_rhs_value) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_vtab_rhs_value](https://www.sqlite.org/c3ref/vtab_rhs_value.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3changegroup_change_blob`](../../docs/core_catalog/bindings/db.lm2#L25427)
 
   * CAPI3REF: добавление объекта в группу изменений * * Эта function аналогична sqlite3changegroup_change_int64(). Он конфигурирует * текущие накопленные изменения с помощью значения blob вместо integer 64-bit *. parameter pVal указывает на buffer, содержащий большой двоичный объект. parameter * nVal — размер blob в byte.
@@ -2161,6 +2413,8 @@
   Источник: [sqlite3.c:242569](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242569) · [sqlite3.h:13614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13614)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_498376190cb29b1e).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Объектная система хранения](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D1%85%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3changeset_apply`](../../docs/core_catalog/bindings/db.lm2#L27072)
 
@@ -2178,6 +2432,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_a391710a1a3d9a07).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3changeset_apply_strm`](../../docs/core_catalog/bindings/db.lm2#L27673)
 
   * CAPI3REF: Потоковые версии function API. * * Шесть потоковых function API xxx_strm()  служат целям, аналогичным * соответствующим непотоковым function API: * * <table border=1 style="margin-left:8ex;margin-right:8ex"> * <tr><th>Потоковая function<th>Непоточный эквивалент</th> * <tr><td>sqlite3changeset_apply_strm<td>[sqlite3changeset_apply] * <tr><td>sqlite3changeset_apply_strm_v2<td>[sqlite3changeset_apply_v2] * <tr><td>sqlite3changeset_concat_strm<td>[sqlite3changeset_concat] * <tr><td>sqlite3changeset_invert_strm<td>[sqlite3changeset_invert] * <tr><td>sqlite3changeset_start_strm<td>[sqlite3changeset_start] * <tr><td>sqlite3session_changeset_strm<td>[sqlite3session_changeset] * <tr><td>sqlite3session_patchset_strm<td>[sqlite3session_patchset] * </table> * * Непотоковые function, которые принимают наборы изменений (или наборы исправлений) в качестве входных данных * требуют, чтобы весь набор изменений хранился в одном buffer в memory. * Аналогично, те, которые возвращают набор изменений или патчей, делают это, * возвращая pointer на один большой buffer, выделенный с помощью sqlite3_malloc(). * Обычно это удобно. Однако если приложению, работающему в * среде с малым объемом memory, требуется обрабатывать очень большие наборы изменений, * большие непрерывные выделения memory могут стать обременительными. * * Чтобы избежать этой проблемы, вместо одного большого buffer входные данные * передаются потоковым function API посредством callback, которую * вызывает модуль сеансов для постепенного запроса входных данных * по мере необходимости. Во всех случаях пара parameter function API, таких как * * * int nChangeset, * void *pChangeset, * * * , заменяется на: * * * int (*xInput)(void *pIn, void *pData, int *pnData), * void *pIn, * * * Каждый раз, когда модуль сеансов вызывает callback xInput, первый передаваемый argument * является копией предоставленного pointer context pIn. Второй argument *, pData, указывает на размер buffer (*pnData) в byte. Предполагая, что ошибка * не возникает, method xInput должен скопировать до (*pnData) byte данных * в buffer и установить (*pnData) фактическое количество скопированных * byte перед возвратом SQLITE_OK. Если вход полностью исчерпан, (*pnData) * должен быть установлен в ноль, чтобы указать это. Или, в случае возникновения ошибки, должен быть возвращен error code SQLite*. Во всех случаях, если callback xInput возвращает * ошибку, вся обработка прекращается, и потоковая function API * возвращает копию error code вызывающему объекту. * * В случае sqlite3changeset_start_strm() callback xInput может быть * вызван модулем сеансов в любой момент времени существования * iterator. Если такой callback xInput возвращает ошибку, iterator * входит в состояние ошибки, в результате чего все последующие вызовы function iterator * немедленно завершаются с ошибкой с тем же error code, который был возвращен xInput. * * Аналогично, потоковые function API, которые возвращают наборы изменений (или наборы исправлений), * возвращают их частями с помощью callback, а не через * pointer на один большой buffer. В этом случае пара parameter, * таких как: * * * int *pnChangeset, * void **ppChangeset, * * * , заменяется на: * * * int (*xOutput)(void *pOut, const void *pData, int nData), * void *pOut * * *  callback xOutput вызывается ноль или более раз для возврата * данных в приложение. Первый parameter, передаваемый каждому вызову, представляет собой копию pointer * pOut, предоставленного приложением. Второй parameter, pData, * указывает на buffer размером nData в byte, содержащий фрагмент возвращаемых * выходных данных. Если callback xOutput успешно обрабатывает * предоставленные данные, он должен вернуть SQLITE_OK, указывая на успех. В противном случае * он должен вернуть какой-либо другой error code SQLite. В этом случае обработка * немедленно прекращается, и потоковая function API возвращает копию * error code xOutput приложению. * * Модуль сеансов никогда не вызывает callback xOutput, если для третьего parameter * установлено значение меньше или равное нулю. Кроме этого, * не предоставляется никаких гарантий относительно размера возвращаемых фрагментов данных.
@@ -2194,6 +2450,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_fb4bab4136f11582).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3changeset_apply_v2`](../../docs/core_catalog/bindings/db.lm2#L27022)
 
   **Форма вызова [`sqlite3changeset_apply_v2`](../../docs/core_catalog/bindings/db.lm2#L27022):**
@@ -2207,6 +2465,8 @@
   Источник: [sqlite3.h:12882](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12882) · [sqlite3.c:13204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13204)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_9715fb4863f9bb44).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3changeset_apply_v2_strm`](../../docs/core_catalog/bindings/db.lm2#L27699)
 
@@ -2222,6 +2482,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_b9b94555b853dfc4).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3changeset_apply_v3`](../../docs/core_catalog/bindings/db.lm2#L27048)
 
   **Форма вызова [`sqlite3changeset_apply_v3`](../../docs/core_catalog/bindings/db.lm2#L27048):**
@@ -2236,6 +2498,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_72c0973cb270bed6).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3changeset_apply_v3_strm`](../../docs/core_catalog/bindings/db.lm2#L27725)
 
   **Форма вызова [`sqlite3changeset_apply_v3_strm`](../../docs/core_catalog/bindings/db.lm2#L27725):**
@@ -2249,6 +2513,8 @@
   Источник: [sqlite3.h:13347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13347) · [sqlite3.c:13669](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13669)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_595edb9f3f6503cf).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3changeset_concat`](../../docs/core_catalog/bindings/db.lm2#L25131)
 
@@ -2266,6 +2532,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_a5b97924f2735d66).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3changeset_concat_strm`](../../docs/core_catalog/bindings/db.lm2#L28534)
 
   * Потоковая версия sqlite3changeset_concat().
@@ -2281,6 +2549,8 @@
   Источник: [sqlite3.c:241991](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L241991) · [sqlite3.h:13364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13364)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_40efc865792e0cf3).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3changeset_conflict`](../../docs/core_catalog/bindings/db.lm2#L25640)
 
@@ -2298,6 +2568,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_f3e87d405b3a6145).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3changeset_finalize`](../../docs/core_catalog/bindings/db.lm2#L29077)
 
   * CAPI3REF: Завершение iterator набора изменений * METHOD: sqlite3_changeset_iter * * Эта function используется для финализации iterator, выделенного с помощью * [sqlite3changeset_start()]. * * Эту function следует вызывать только для iterator, созданных с помощью function * [sqlite3changeset_start()]. Если приложение вызывает эту * function с iterator, переданным обработчику конфликтов * [sqlite3changeset_apply()], [SQLITE_MISUSE] , это немедленно возвращается, и * вызов не имеет никакого эффекта. * * Если при вызове function sqlite3changeset_xxx() * возникла ошибка (например, [SQLITE_CORRUPT] в [sqlite3changeset_next()] или * [SQLITE_NOMEM] в [sqlite3changeset_new()]), то эта function возвращает error code, * соответствующий этой ошибке. В противном случае * возвращается SQLITE_OK. Это сделано для того, чтобы разрешить следующий шаблон (псевдокод): * * * sqlite3changeset_start(); * while( SQLITE_ROW==sqlite3changeset_next() ){ * // Сделайте что-нибудь с изменением. * } * rc = sqlite3changeset_finalize(); * if( rc!=SQLITE_OK ){ * // Произошла ошибка * } *
@@ -2313,6 +2585,8 @@
   Источник: [sqlite3.c:239203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L239203) · [sqlite3.h:12375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12375)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_0aed3cbcfdb4f057).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3changeset_fk_conflicts`](../../docs/core_catalog/bindings/db.lm2#L25678)
 
@@ -2330,6 +2604,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_8c73455c3306ad9a).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3changeset_invert`](../../docs/core_catalog/bindings/db.lm2#L25078)
 
   * CAPI3REF: инвертировать набор изменений * * Эта function используется для "invert" object набора изменений. Применение инвертированного * набора изменений к базе данных отменяет эффект применения неинвертированного * набора изменений. В частности: * * <ul> * <li> Каждое изменение DELETE заменяется на INSERT, и * <li> Каждое изменение INSERT заменяется на DELETE, и * <li> Для каждого изменения UPDATE значения old.* и new.* меняются местами. * </ul> * * Эта function не меняет порядок появления изменений в * наборе изменений. Оно просто меняет смысл каждого отдельного изменения. * * В случае успеха pointer на buffer, содержащий инвертированный набор изменений, * сохраняется в *ppOut, размер того же buffer сохраняется в *pnOut, и * возвращается SQLITE_OK. В случае возникновения ошибки *pnOut и *ppOut * обнуляются и возвращается error code SQLite. * * Вызывающая сторона несет ответственность за вызов sqlite3_free() * по pointer *ppOut, чтобы освободить выделение buffer после успешного * вызова этой function. * * предупреждение/TODO: В настоящее время эта function предполагает, что входные данные являются действительным * набором изменений. Если это не так, результаты не определены.
@@ -2345,6 +2621,8 @@
   Источник: [sqlite3.h:12407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12407) · [sqlite3.h:12435](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12435)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_96d4744114fe1b7c).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3changeset_invert_strm`](../../docs/core_catalog/bindings/db.lm2#L28551)
 
@@ -2362,6 +2640,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_093543dbe7a05d04).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3changeset_new`](../../docs/core_catalog/bindings/db.lm2#L25651)
 
   * CAPI3REF: Получить новые.* Значения из iterator набора изменений * METHOD: sqlite3_changeset_iter * * argument pIter, передаваемый этой function, может быть либо iterator, * переданным обработчику конфликтов с помощью [sqlite3changeset_apply()], либо iterator, * созданным с помощью [sqlite3changeset_start()]. В последнем случае последний * вызов [sqlite3changeset_next()] должен был вернуть SQLITE_ROW. * Более того, его можно вызвать только в том случае, если type изменения, на который в данный момент * указывает iterator, — это [SQLITE_UPDATE] или [SQLITE_INSERT]. В противном случае * эта function возвращает [SQLITE_MISUSE] и устанавливает для *ppValue значение NULL. * * argument iVal должен быть больше или равен 0 и меньше числа * столбцов в таблице, на которые влияет текущее изменение. В противном случае возвращается * [SQLITE_RANGE], а для *ppValue устанавливается значение NULL. * * В случае успеха эта function устанавливает *ppValue так, чтобы он указывал на защищенный * object sqlite3_value, содержащий значение iVal из вектора * новых значений строк, сохраненных как часть изменения UPDATE или INSERT, и * возвращает SQLITE_OK. Если изменение представляет собой UPDATE и не включает * новое значение для запрошенного столбца, для *ppValue устанавливается значение NULL и возвращается * SQLITE_OK. Название function происходит от того, что * это похоже на столбцы "new.*", доступные для обновления или удаления * триггеров. * * Если возникает какая-либо другая ошибка (например, условие OOM), возвращается error code SQLite *, а для *ppValue устанавливается значение NULL.
@@ -2377,6 +2657,8 @@
   Источник: [sqlite3.h:12296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12296) · [sqlite3.h:12324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12324)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_0d910832d2763d2b).
+
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3changeset_next`](../../docs/core_catalog/bindings/db.lm2#L29086)
 
@@ -2394,6 +2676,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_4cdd98d5f127deb5).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3changeset_old`](../../docs/core_catalog/bindings/db.lm2#L25662)
 
   * CAPI3REF: Получить старые значения.* Значения из iterator набора изменений * METHOD: sqlite3_changeset_iter * * argument pIter, передаваемый этой function, может быть либо iterator, * переданным обработчику конфликтов с помощью [sqlite3changeset_apply()], либо iterator, * созданным с помощью [sqlite3changeset_start()]. В последнем случае последний * вызов [sqlite3changeset_next()] должен был вернуть SQLITE_ROW. * Более того, его можно вызвать только в том случае, если type изменения, на который в данный момент * указывает iterator, — это [SQLITE_DELETE] или [SQLITE_UPDATE]. В противном случае * эта function возвращает [SQLITE_MISUSE] и устанавливает для *ppValue значение NULL. * * argument iVal должен быть больше или равен 0 и меньше числа * столбцов в таблице, на которые влияет текущее изменение. В противном случае возвращается * [SQLITE_RANGE], а для *ppValue устанавливается значение NULL. * * В случае успеха эта function устанавливает *ppValue так, чтобы он указывал на защищенный * object sqlite3_value, содержащий значение iVal из вектора * исходных значений строк, сохраненных как часть изменения UPDATE или DELETE, и * возвращает SQLITE_OK. Название function связано с тем, что этот * похож на столбцы "old.*", доступные для обновления или удаления триггеров. * * Если возникает какая-либо другая ошибка (например, условие OOM), возвращается error code SQLite *, а для *ppValue устанавливается значение NULL.
@@ -2409,6 +2693,8 @@
   Источник: [sqlite3.h:12265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12265) · [sqlite3.h:12290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12290)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_2f9dc49f665bcca0).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3changeset_op`](../../docs/core_catalog/bindings/db.lm2#L25622)
 
@@ -2426,6 +2712,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_f38f3cbff0d2debf).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3changeset_pk`](../../docs/core_catalog/bindings/db.lm2#L25695)
 
   * CAPI3REF: получение определения первичного ключа таблицы * METHOD: sqlite3_changeset_iter * * Для каждой измененной таблицы набор изменений включает следующее: * * <ul> * <li> Количество столбцов в таблице и * <li> Какие из этих столбцов составляют таблицы PRIMARY KEY. * </ul> * * Эта function используется для определения того, какие столбцы составляют PRIMARY KEY of * таблица, измененная изменением, на которое в данный момент указывает iterator pIter. * В случае успеха *pabPK будет указывать на array записей nCol, где * nCol — количество столбцов в таблице. Элементам *pabPK присваивается значение * 0x01, если соответствующий столбец является частью первичного ключа таблицы, или * 0x00, если это не так. * * Если argument pnCol не равен NULL, то *pnCol устанавливается равным количеству столбцов * в таблице. * * Если эта function вызывается, когда iterator не указывает на допустимую * запись, возвращается SQLITE_MISUSE и выходные переменные обнуляются. В противном случае возвращается * SQLITE_OK и выходные переменные заполняются, как описано * выше.
@@ -2441,6 +2729,8 @@
   Источник: [sqlite3.h:12233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12233) · [sqlite3.h:12259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12259)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_5af7c2d3301e164d).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3changeset_start`](../../docs/core_catalog/bindings/db.lm2#L25232)
 
@@ -2458,6 +2748,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_a616881b876f3ef7).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3changeset_start_strm`](../../docs/core_catalog/bindings/db.lm2#L25262)
 
   **Форма вызова [`sqlite3changeset_start_strm`](../../docs/core_catalog/bindings/db.lm2#L25262):**
@@ -2471,6 +2763,8 @@
   Источник: [sqlite3.h:13378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13378) · [sqlite3.c:238509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L238509)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_74ecb37d53d2478e).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3changeset_start_v2`](../../docs/core_catalog/bindings/db.lm2#L25248)
 
@@ -2486,6 +2780,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_7beb97cc4d50636a).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3changeset_start_v2_strm`](../../docs/core_catalog/bindings/db.lm2#L25278)
 
   **Форма вызова [`sqlite3changeset_start_v2_strm`](../../docs/core_catalog/bindings/db.lm2#L25278):**
@@ -2499,6 +2795,8 @@
   Источник: [sqlite3.h:13383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13383) · [sqlite3.c:238516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L238516)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_59fcfe3a3f1a6abd).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\sqlite3session_changeset`](../../docs/core_catalog/bindings/db.lm2#L27372)
 
@@ -2516,6 +2814,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_089aeb07975260ce).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3session_changeset_size`](../../docs/core_catalog/bindings/db.lm2#L29260)
 
   * CAPI3REF: возвращает верхний предел размера набора изменений * METHOD: sqlite3_session * * По умолчанию эта function всегда возвращает 0. Чтобы он возвращал * полезный результат, object sqlite3_session должен быть сконфигурирован * для включения этого API с помощью sqlite3session_object_config() с * глаголом SQLITE_SESSION_OBJCONFIG_SIZE. * * Если эта function включена, она возвращает верхний предел в byte для размера * набора изменений, который мог бы быть создан, если бы был * вызван sqlite3session_changeset(). Окончательный размер набора изменений может быть равен или меньше размера * в byte, возвращаемого этой function.
@@ -2532,6 +2832,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_a1d51bebcc7916a6).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\sqlite3session_changeset_strm`](../../docs/core_catalog/bindings/db.lm2#L27404)
 
   * Потоковая версия sqlite3session_changeset().
@@ -2547,5 +2849,7 @@
   Источник: [sqlite3.c:238309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L238309) · [sqlite3.h:13389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13389)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_8a43cb2b277f5b6a).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 [Все группы операторов](../operators.ru.md) · [Базы данных SQL](db-sql.ru.md)

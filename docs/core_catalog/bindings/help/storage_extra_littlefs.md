@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_c67498f5d593b974"></a>
 ## `lfs_aligndown`
 
@@ -35,6 +37,8 @@ fs\littlefs\lfs_aligndown(input_a input_alignment)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [lfs_util.h:134](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L134) · [lfs_util.h:135](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L135)
+
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_aligndown](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L135)
 
 
 <a id="method-capi_736ce293ff8efd3e"></a>
@@ -66,6 +70,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [lfs_util.h:139](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L139)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_alignup](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L139)
 
 
 <a id="method-capi_f288d7d026fe4d39"></a>
@@ -99,6 +105,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lfs_util.c:16](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.c#L16) · [lfs_util.h:238](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L238)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_crc](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L238)
+
 
 <a id="method-capi_2d0092af553b87ec"></a>
 ## `lfs_ctz`
@@ -129,6 +137,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lfs_util.h:159](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L159) · [lfs_util.h:161](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L161)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_ctz](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L161)
+
 
 <a id="method-capi_888448bad9b79919"></a>
 ## `lfs_dir_close`
@@ -137,8 +147,8 @@ Source: [lfs_util.h:159](https://github.com/littlefs-project/littlefs/blob/6cb4e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
-| `dir` | `@lfs_dir_t` | — |
+| `lfs` | `@lfs_t` | LittleFS filesystem instance and its mounted filesystem state. † |
+| `dir` | `@lfs_dir_t` | LittleFS directory iterator. † |
 
 **LMX result type:** `int`.
 
@@ -163,6 +173,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lfs.h:676](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L676) · [lfs.h:680](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L680)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_dir_close](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L680)
+
 
 <a id="method-capi_d228af52ecc9100b"></a>
 ## `lfs_dir_open`
@@ -171,9 +183,9 @@ Source: [lfs.h:676](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
-| `dir` | `@lfs_dir_t` | — |
-| `path` | `const_char_ptr` | — |
+| `lfs` | `@lfs_t` | LittleFS filesystem instance and its mounted filesystem state. † |
+| `dir` | `@lfs_dir_t` | LittleFS directory iterator. † |
+| `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 
 **LMX result type:** `int`.
 
@@ -198,6 +210,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lfs.h:670](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L670) · [lfs.h:674](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L674)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_dir_open](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L674)
+
 
 <a id="method-capi_45e9f601871c8e69"></a>
 ## `lfs_dir_read`
@@ -206,8 +220,8 @@ Source: [lfs.h:670](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
-| `dir` | `@lfs_dir_t` | — |
+| `lfs` | `@lfs_t` | LittleFS filesystem instance and its mounted filesystem state. † |
+| `dir` | `@lfs_dir_t` | LittleFS directory iterator. † |
 | `info` | `@struct_lfs_info` | — |
 
 **LMX result type:** `int`.
@@ -234,6 +248,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lfs.h:682](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L682) · [lfs.h:687](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L687)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_dir_read](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L687)
+
 
 <a id="method-capi_6ee038a45fe40691"></a>
 ## `lfs_dir_rewind`
@@ -242,8 +258,8 @@ Source: [lfs.h:682](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
-| `dir` | `@lfs_dir_t` | — |
+| `lfs` | `@lfs_t` | LittleFS filesystem instance and its mounted filesystem state. † |
+| `dir` | `@lfs_dir_t` | LittleFS directory iterator. † |
 
 **LMX result type:** `int`.
 
@@ -267,6 +283,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lfs.h:705](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L705) · [lfs.h:708](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L708)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_dir_rewind](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L708)
+
 
 <a id="method-capi_83d833cf91e17ead"></a>
 ## `lfs_dir_seek`
@@ -275,8 +293,8 @@ Source: [lfs.h:705](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
-| `dir` | `@lfs_dir_t` | — |
+| `lfs` | `@lfs_t` | LittleFS filesystem instance and its mounted filesystem state. † |
+| `dir` | `@lfs_dir_t` | LittleFS directory iterator. † |
 | `off` | `lfs_off_t` | — |
 
 **LMX result type:** `int`.
@@ -304,6 +322,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lfs.h:689](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L689) · [lfs.h:695](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L695)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_dir_seek](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L695)
+
 
 <a id="method-capi_da313469df66e007"></a>
 ## `lfs_dir_tell`
@@ -312,8 +332,8 @@ Source: [lfs.h:689](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
-| `dir` | `@lfs_dir_t` | — |
+| `lfs` | `@lfs_t` | LittleFS filesystem instance and its mounted filesystem state. † |
+| `dir` | `@lfs_dir_t` | LittleFS directory iterator. † |
 
 **LMX result type:** `lfs_soff_t`.
 
@@ -340,6 +360,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lfs.h:697](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L697) · [lfs.h:703](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L703)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_dir_tell](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L703)
+
 
 <a id="method-capi_fac298f7bfa02e40"></a>
 ## `lfs_file_close`
@@ -348,8 +370,8 @@ Source: [lfs.h:697](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
-| `file` | `@lfs_file_t` | — |
+| `lfs` | `@lfs_t` | LittleFS filesystem instance and its mounted filesystem state. † |
+| `file` | `@lfs_file_t` | LittleFS file handle and its current position. † |
 
 **LMX result type:** `int`.
 
@@ -376,6 +398,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lfs.h:596](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L596) · [lfs.h:602](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L602)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_file_close](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L602)
+
 
 <a id="method-capi_690940a9fd865800"></a>
 ## `lfs_file_open`
@@ -384,9 +408,9 @@ Source: [lfs.h:596](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
-| `file` | `@lfs_file_t` | — |
-| `path` | `const_char_ptr` | — |
+| `lfs` | `@lfs_t` | LittleFS filesystem instance and its mounted filesystem state. † |
+| `file` | `@lfs_file_t` | LittleFS file handle and its current position. † |
+| `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 | `flags` | `int` | — |
 
 **LMX result type:** `int`.
@@ -414,6 +438,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lfs.h:569](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L569) · [lfs.h:575](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L575)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_file_open](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L575)
+
 
 <a id="method-capi_6e8b268b535e49a0"></a>
 ## `lfs_file_opencfg`
@@ -422,9 +448,9 @@ Source: [lfs.h:569](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
-| `file` | `@lfs_file_t` | — |
-| `path` | `const_char_ptr` | — |
+| `lfs` | `@lfs_t` | LittleFS filesystem instance and its mounted filesystem state. † |
+| `file` | `@lfs_file_t` | LittleFS file handle and its current position. † |
+| `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 | `flags` | `int` | — |
 | `config` | `@const_struct_lfs_file_config` | — |
 
@@ -457,6 +483,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lfs.h:582](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L582) · [lfs.h:592](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L592)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_file_opencfg](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L592)
+
 
 <a id="method-capi_10fd33f8982a93bb"></a>
 ## `lfs_file_read`
@@ -465,8 +493,8 @@ Source: [lfs.h:582](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
-| `file` | `@lfs_file_t` | — |
+| `lfs` | `@lfs_t` | LittleFS filesystem instance and its mounted filesystem state. † |
+| `file` | `@lfs_file_t` | LittleFS file handle and its current position. † |
 | `buffer` | `@` | — |
 | `size` | `lfs_size_t` | — |
 
@@ -493,6 +521,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lfs.h:610](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L610) · [lfs.h:614](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L614)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_file_read](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L614)
+
 
 <a id="method-capi_1ce652a11d5ec996"></a>
 ## `lfs_file_rewind`
@@ -501,8 +531,8 @@ Source: [lfs.h:610](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
-| `file` | `@lfs_file_t` | — |
+| `lfs` | `@lfs_t` | LittleFS filesystem instance and its mounted filesystem state. † |
+| `file` | `@lfs_file_t` | LittleFS file handle and its current position. † |
 
 **LMX result type:** `int`.
 
@@ -527,6 +557,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lfs.h:648](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L648) · [lfs.h:652](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L652)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_file_rewind](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L652)
+
 
 <a id="method-capi_fd0262a1d612a677"></a>
 ## `lfs_file_seek`
@@ -535,8 +567,8 @@ Source: [lfs.h:648](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
-| `file` | `@lfs_file_t` | — |
+| `lfs` | `@lfs_t` | LittleFS filesystem instance and its mounted filesystem state. † |
+| `file` | `@lfs_file_t` | LittleFS file handle and its current position. † |
 | `off` | `lfs_soff_t` | — |
 | `whence` | `int` | — |
 
@@ -563,6 +595,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lfs.h:628](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L628) · [lfs.h:632](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L632)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_file_seek](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L632)
+
 
 <a id="method-capi_184f71b945ba3346"></a>
 ## `lfs_file_size`
@@ -571,8 +605,8 @@ Source: [lfs.h:628](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
-| `file` | `@lfs_file_t` | — |
+| `lfs` | `@lfs_t` | LittleFS filesystem instance and its mounted filesystem state. † |
+| `file` | `@lfs_file_t` | LittleFS file handle and its current position. † |
 
 **LMX result type:** `lfs_soff_t`.
 
@@ -597,6 +631,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lfs.h:654](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L654) · [lfs.h:658](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L658)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_file_size](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L658)
+
 
 <a id="method-capi_fbd86351756b9f08"></a>
 ## `lfs_file_sync`
@@ -605,8 +641,8 @@ Source: [lfs.h:654](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
-| `file` | `@lfs_file_t` | — |
+| `lfs` | `@lfs_t` | LittleFS filesystem instance and its mounted filesystem state. † |
+| `file` | `@lfs_file_t` | LittleFS file handle and its current position. † |
 
 **LMX result type:** `int`.
 
@@ -631,6 +667,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lfs.h:604](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L604) · [lfs.h:608](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L608)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_file_sync](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L608)
+
 
 <a id="method-capi_695b3e309f358952"></a>
 ## `lfs_file_tell`
@@ -639,8 +677,8 @@ Source: [lfs.h:604](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
-| `file` | `@lfs_file_t` | — |
+| `lfs` | `@lfs_t` | LittleFS filesystem instance and its mounted filesystem state. † |
+| `file` | `@lfs_file_t` | LittleFS file handle and its current position. † |
 
 **LMX result type:** `lfs_soff_t`.
 
@@ -665,6 +703,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lfs.h:642](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L642) · [lfs.h:646](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L646)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_file_tell](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L646)
+
 
 <a id="method-capi_aaa6f67f738228e6"></a>
 ## `lfs_file_truncate`
@@ -673,8 +713,8 @@ Source: [lfs.h:642](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
-| `file` | `@lfs_file_t` | — |
+| `lfs` | `@lfs_t` | LittleFS filesystem instance and its mounted filesystem state. † |
+| `file` | `@lfs_file_t` | LittleFS file handle and its current position. † |
 | `size` | `lfs_off_t` | — |
 
 **LMX result type:** `int`.
@@ -699,6 +739,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lfs.h:636](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L636) · [lfs.h:639](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L639)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_file_truncate](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L639)
+
 
 <a id="method-capi_9de086690de004a7"></a>
 ## `lfs_file_write`
@@ -707,8 +749,8 @@ Source: [lfs.h:636](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
-| `file` | `@lfs_file_t` | — |
+| `lfs` | `@lfs_t` | LittleFS filesystem instance and its mounted filesystem state. † |
+| `file` | `@lfs_file_t` | LittleFS file handle and its current position. † |
 | `buffer` | `const_void_ptr` | — |
 | `size` | `lfs_size_t` | — |
 
@@ -737,6 +779,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lfs.h:618](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L618) · [lfs.h:624](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L624)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_file_write](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L624)
+
 
 <a id="method-capi_d121f19bace7d4eb"></a>
 ## `lfs_format`
@@ -745,7 +789,7 @@ Source: [lfs.h:618](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
+| `lfs` | `@lfs_t` | LittleFS filesystem instance and its mounted filesystem state. † |
 | `config` | `@const_struct_lfs_config` | — |
 
 **LMX result type:** `int`.
@@ -776,6 +820,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lfs.c:5978](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.c#L5978) · [lfs.h:477](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L477) · [lfs.h:484](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L484)
 
+**Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_format](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L484)
+
 
 <a id="method-capi_9cca701c6004bf99"></a>
 ## `lfs_free`
@@ -803,6 +849,8 @@ fs\littlefs\lfs_free(input_p)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [lfs_util.h:256](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L256) · [lfs_util.h:257](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L257)
+
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_free](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L257)
 
 
 <a id="method-capi_bd152e8b78fa2fcd"></a>
@@ -834,6 +882,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lfs_util.h:209](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L209) · [lfs_util.h:210](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L210)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_frombe32](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L210)
+
 
 <a id="method-capi_58291d026c5bef02"></a>
 ## `lfs_fromle32`
@@ -864,6 +914,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lfs_util.h:186](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L186) · [lfs_util.h:187](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L187)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_fromle32](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L187)
+
 
 <a id="method-capi_44fe64437205c7fa"></a>
 ## `lfs_fs_gc`
@@ -872,7 +924,7 @@ Source: [lfs_util.h:186](https://github.com/littlefs-project/littlefs/blob/6cb4e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
+| `lfs` | `@lfs_t` | LittleFS filesystem instance and its mounted filesystem state. † |
 
 **LMX result type:** `int`.
 
@@ -907,6 +959,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lfs.h:749](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L749) · [lfs.h:763](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L763)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_fs_gc](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L763)
+
 
 <a id="method-capi_a00f8b023b4041c8"></a>
 ## `lfs_fs_grow`
@@ -915,7 +969,7 @@ Source: [lfs.h:749](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
+| `lfs` | `@lfs_t` | LittleFS filesystem instance and its mounted filesystem state. † |
 | `block_count` | `lfs_size_t` | — |
 
 **LMX result type:** `int`.
@@ -946,6 +1000,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lfs.h:767](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L767) · [lfs.h:777](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L777)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_fs_grow](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L777)
+
 
 <a id="method-capi_a1e4e1d35ef5a281"></a>
 ## `lfs_fs_mkconsistent`
@@ -954,7 +1010,7 @@ Source: [lfs.h:767](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
+| `lfs` | `@lfs_t` | LittleFS filesystem instance and its mounted filesystem state. † |
 
 **LMX result type:** `int`.
 
@@ -983,6 +1039,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lfs.h:737](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L737) · [lfs.h:745](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L745)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_fs_mkconsistent](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L745)
+
 
 <a id="method-capi_2b2c64b0a60be730"></a>
 ## `lfs_fs_size`
@@ -991,7 +1049,7 @@ Source: [lfs.h:737](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
+| `lfs` | `@lfs_t` | LittleFS filesystem instance and its mounted filesystem state. † |
 
 **LMX result type:** `lfs_ssize_t`.
 
@@ -1018,6 +1076,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lfs.h:719](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L719) · [lfs.h:725](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L725)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_fs_size](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L725)
+
 
 <a id="method-capi_d3841decb195e8a7"></a>
 ## `lfs_fs_stat`
@@ -1026,7 +1086,7 @@ Source: [lfs.h:719](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
+| `lfs` | `@lfs_t` | LittleFS filesystem instance and its mounted filesystem state. † |
 | `fsinfo` | `@struct_lfs_fsinfo` | — |
 
 **LMX result type:** `int`.
@@ -1054,6 +1114,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lfs.h:711](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L711) · [lfs.h:717](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L717)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_fs_stat](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L717)
+
 
 <a id="method-capi_d281d61542ee7c6e"></a>
 ## `lfs_fs_traverse`
@@ -1062,7 +1124,7 @@ Source: [lfs.h:711](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
+| `lfs` | `@lfs_t` | LittleFS filesystem instance and its mounted filesystem state. † |
 | `cb` | `lfs_fs_traverse_cb_callback` | — |
 | `data` | `@` | — |
 
@@ -1092,6 +1154,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lfs.h:727](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L727) · [lfs.h:734](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L734)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_fs_traverse](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L734)
+
 
 <a id="method-capi_980354c31342d150"></a>
 ## `lfs_getattr`
@@ -1100,8 +1164,8 @@ Source: [lfs.h:727](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
-| `path` | `const_char_ptr` | — |
+| `lfs` | `@lfs_t` | LittleFS filesystem instance and its mounted filesystem state. † |
+| `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 | `type` | `uint8_t` | — |
 | `buffer` | `@` | — |
 | `size` | `lfs_size_t` | — |
@@ -1137,6 +1201,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lfs.h:529](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L529) · [lfs.h:541](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L541)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_getattr](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L541)
+
 
 <a id="method-capi_e625f27624dd60c8"></a>
 ## `lfs_malloc`
@@ -1169,6 +1235,8 @@ fs\littlefs\lfs_malloc(input_size)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [lfs_util.h:241](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L241) · [lfs_util.h:245](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L245)
+
+**Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_malloc](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L245)
 
 
 <a id="method-capi_685b4aac2078dfa0"></a>
@@ -1203,6 +1271,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lfs_util.h:121](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L121) · [lfs_util.h:126](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L126)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_max](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L126)
+
 
 <a id="method-capi_be348c9b5fab59dc"></a>
 ## `lfs_migrate`
@@ -1211,7 +1281,7 @@ Source: [lfs_util.h:121](https://github.com/littlefs-project/littlefs/blob/6cb4e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
+| `lfs` | `@lfs_t` | LittleFS filesystem instance and its mounted filesystem state. † |
 | `cfg` | `@const_struct_lfs_config` | — |
 
 **LMX result type:** `int`.
@@ -1244,6 +1314,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lfs.h:782](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L782) · [lfs.h:793](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L793)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_migrate](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L793)
+
 
 <a id="method-capi_2f4bbe1e1dcf2f49"></a>
 ## `lfs_min`
@@ -1275,6 +1347,8 @@ Source: [lfs_util.h:130](https://github.com/littlefs-project/littlefs/blob/6cb4e
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_min](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L130)
+
 
 <a id="method-capi_6236ae4923d8b151"></a>
 ## `lfs_mkdir`
@@ -1283,8 +1357,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
-| `path` | `const_char_ptr` | — |
+| `lfs` | `@lfs_t` | LittleFS filesystem instance and its mounted filesystem state. † |
+| `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 
 **LMX result type:** `int`.
 
@@ -1308,6 +1382,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lfs.h:664](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L664) · [lfs.h:667](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L667)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_mkdir](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L667)
+
 
 <a id="method-capi_aced235de146b953"></a>
 ## `lfs_mount`
@@ -1316,7 +1392,7 @@ Source: [lfs.h:664](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
+| `lfs` | `@lfs_t` | LittleFS filesystem instance and its mounted filesystem state. † |
 | `config` | `@const_struct_lfs_config` | — |
 
 **LMX result type:** `int`.
@@ -1345,6 +1421,8 @@ fs\littlefs\lfs_mount(input_lfs input_config)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [lfs.h:487](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L487) · [lfs.h:495](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L495)
+
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_mount](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L495)
 
 
 <a id="method-capi_3476f2a76bf94a23"></a>
@@ -1376,6 +1454,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lfs_util.h:143](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L143) · [lfs_util.h:144](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L144)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_npw2](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L144)
+
 
 <a id="method-capi_809c15c037b7bbfc"></a>
 ## `lfs_popc`
@@ -1406,6 +1486,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lfs_util.h:169](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L169) · [lfs_util.h:170](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L170)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_popc](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L170)
+
 
 <a id="method-capi_7e16810b5cc7fb9c"></a>
 ## `lfs_remove`
@@ -1414,8 +1496,8 @@ Source: [lfs_util.h:169](https://github.com/littlefs-project/littlefs/blob/6cb4e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
-| `path` | `const_char_ptr` | — |
+| `lfs` | `@lfs_t` | LittleFS filesystem instance and its mounted filesystem state. † |
+| `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 
 **LMX result type:** `int`.
 
@@ -1440,6 +1522,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lfs.h:506](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L506) · [lfs.h:510](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L510)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_remove](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L510)
+
 
 <a id="method-capi_605604dc0f4d5f20"></a>
 ## `lfs_removeattr`
@@ -1448,8 +1532,8 @@ Source: [lfs.h:506](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
-| `path` | `const_char_ptr` | — |
+| `lfs` | `@lfs_t` | LittleFS filesystem instance and its mounted filesystem state. † |
+| `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 | `type` | `uint8_t` | — |
 
 **LMX result type:** `int`.
@@ -1476,6 +1560,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lfs.h:557](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L557) · [lfs.h:562](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L562)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_removeattr](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L562)
+
 
 <a id="method-capi_165f07a9105c62e7"></a>
 ## `lfs_rename`
@@ -1484,7 +1570,7 @@ Source: [lfs.h:557](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
+| `lfs` | `@lfs_t` | LittleFS filesystem instance and its mounted filesystem state. † |
 | `oldpath` | `const_char_ptr` | — |
 | `newpath` | `const_char_ptr` | — |
 
@@ -1512,6 +1598,8 @@ fs\littlefs\lfs_rename(input_lfs input_oldpath input_newpath)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [lfs.h:514](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L514) · [lfs.h:520](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L520)
+
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_rename](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L520)
 
 
 <a id="method-capi_6e6913024e7ed885"></a>
@@ -1544,6 +1632,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lfs_util.h:180](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L180) · [lfs_util.h:182](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L182)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_scmp](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L182)
+
 
 <a id="method-capi_9c2b2494b2cf7a90"></a>
 ## `lfs_setattr`
@@ -1552,8 +1642,8 @@ Source: [lfs_util.h:180](https://github.com/littlefs-project/littlefs/blob/6cb4e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
-| `path` | `const_char_ptr` | — |
+| `lfs` | `@lfs_t` | LittleFS filesystem instance and its mounted filesystem state. † |
+| `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 | `type` | `uint8_t` | — |
 | `buffer` | `const_void_ptr` | — |
 | `size` | `lfs_size_t` | — |
@@ -1584,6 +1674,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [lfs.h:545](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L545) · [lfs.h:552](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L552)
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_setattr](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L552)
+
 
 <a id="method-capi_627816752992aa9c"></a>
 ## `lfs_stat`
@@ -1592,8 +1684,8 @@ Source: [lfs.h:545](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
-| `path` | `const_char_ptr` | — |
+| `lfs` | `@lfs_t` | LittleFS filesystem instance and its mounted filesystem state. † |
+| `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 | `info` | `@struct_lfs_info` | — |
 
 **LMX result type:** `int`.
@@ -1618,6 +1710,8 @@ fs\littlefs\lfs_stat(input_lfs input_path input_info)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [lfs.h:523](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L523) · [lfs.h:527](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L527)
+
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_stat](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L527)
 
 
 <a id="method-capi_c2e9f788e7390168"></a>
@@ -1649,6 +1743,8 @@ Source: [lfs_util.h:228](https://github.com/littlefs-project/littlefs/blob/6cb4e
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_tobe32](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L228)
+
 
 <a id="method-capi_df9ba43deda98c35"></a>
 ## `lfs_tole32`
@@ -1679,6 +1775,8 @@ Source: [lfs_util.h:205](https://github.com/littlefs-project/littlefs/blob/6cb4e
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_tole32](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L205)
+
 
 <a id="method-capi_d2935483c91c5e03"></a>
 ## `lfs_unmount`
@@ -1687,7 +1785,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lfs` | `@lfs_t` | — |
+| `lfs` | `@lfs_t` | LittleFS filesystem instance and its mounted filesystem state. † |
 
 **LMX result type:** `int`.
 
@@ -1711,3 +1809,5 @@ fs\littlefs\lfs_unmount(input_lfs)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [lfs.h:497](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L497) · [lfs.h:501](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L501)
+
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_unmount](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L501)

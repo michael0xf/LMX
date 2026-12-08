@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_7da40c924800d3bd"></a>
 ## `XXH128`
 
@@ -44,6 +46,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:1815](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1815) · [xxhash.h:1831](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1831)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH128](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1831)
+
 
 <a id="method-capi_a977de4c77947022"></a>
 ## `XXH128_canonicalFromHash`
@@ -77,6 +81,8 @@ hash\xxhash_modern\XXH128_canonicalFromHash(input_dst input_hash)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [xxhash.h:1601](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1601) · [xxhash.h:1611](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1611)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH128_canonicalFromHash](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1611)
 
 
 <a id="method-capi_82050e4386a73973"></a>
@@ -113,6 +119,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:1582](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1582) · [xxhash.h:1594](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1594)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH128_cmp](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1594)
+
 
 <a id="method-capi_f83924b708b24616"></a>
 ## `XXH128_hashFromCanonical`
@@ -148,6 +156,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:1613](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1613) · [xxhash.h:1624](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1624)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH128_hashFromCanonical](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1624)
+
 
 <a id="method-capi_b00a50d9054b3b6e"></a>
 ## `XXH128_isEqual`
@@ -180,6 +190,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:1571](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1571) · [xxhash.h:1580](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1580)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH128_isEqual](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1580)
+
 
 <a id="method-capi_53d980204113a47b"></a>
 ## `XXH128_mix32B`
@@ -192,7 +204,7 @@ Source: [xxhash.h:1571](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 | `input_1` | `@const_xxh_u8` | — |
 | `input_2` | `@const_xxh_u8` | — |
 | `secret` | `@const_xxh_u8` | — |
-| `seed` | `XXH64_hash_t` | — |
+| `seed` | `XXH64_hash_t` | Seed mixed into the hash calculation. † |
 
 **LMX result type:** `XXH128_hash_t`.
 
@@ -213,6 +225,8 @@ hash\xxhash_modern\XXH128_mix32B(input_acc input_input_1 input_input_2 input_sec
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [xxhash.h:7060](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L7060) · [xxhash.h:7064](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L7064)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH128_mix32B](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L7064)
 
 
 <a id="method-capi_327485432ae5d732"></a>
@@ -253,6 +267,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:628](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L628) · [xxhash.h:644](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L644)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH32](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L644)
+
 
 <a id="method-capi_f930caf481ee0e13"></a>
 ## `XXH32_canonicalFromHash`
@@ -287,6 +303,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:759](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L759) · [xxhash.h:770](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L770)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH32_canonicalFromHash](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L770)
+
 
 <a id="method-capi_5218d1d4ff9231ce"></a>
 ## `XXH32_consumeLong`
@@ -296,7 +314,7 @@ Source: [xxhash.h:759](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37
 | Name | LMX type | Meaning |
 |---|---|---|
 | `acc` | `xxh_u32_ptr_XXH_RESTRICT` | — |
-| `input` | `xxh_u8_const_ptr_XXH_RESTRICT` | — |
+| `input` | `xxh_u8_const_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
 | `len` | `size_t` | — |
 | `align` | `XXH_alignment` | — |
 
@@ -319,6 +337,8 @@ hash\xxhash_modern\XXH32_consumeLong(input_acc input_input input_len input_align
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [xxhash.h:3030](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L3030) · [xxhash.h:3037](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L3037)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH32_consumeLong](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L3037)
 
 
 <a id="method-capi_f0ff099a1bef78b9"></a>
@@ -353,6 +373,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:680](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L680) · [xxhash.h:688](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L688)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH32_copyState](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L688)
+
 
 <a id="method-capi_5f5baa759e6ce78c"></a>
 ## `XXH32_createState`
@@ -385,6 +407,8 @@ hash\xxhash_modern\XXH32_createState()
 This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 Source: [xxhash.h:656](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L656) · [xxhash.h:666](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L666)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH32_createState](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L666)
 
 
 <a id="method-capi_b75898e006e14d91"></a>
@@ -425,6 +449,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:731](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L731) · [xxhash.h:747](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L747)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH32_digest](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L747)
+
 
 <a id="method-capi_4857118e968f6b43"></a>
 ## `XXH32_endian_align`
@@ -433,9 +459,9 @@ Source: [xxhash.h:731](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `@const_xxh_u8` | — |
+| `input` | `@const_xxh_u8` | Input data consumed by the operation. † |
 | `len` | `size_t` | — |
-| `seed` | `xxh_u32` | — |
+| `seed` | `xxh_u32` | Seed mixed into the hash calculation. † |
 | `align` | `XXH_alignment` | — |
 
 **LMX result type:** `XXH_PUREF_xxh_u32`.
@@ -456,7 +482,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:3181](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L3181)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH32_endian_align](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L3181)
 
 
 <a id="method-capi_07a17da11114e842"></a>
@@ -491,6 +517,8 @@ hash\xxhash_modern\XXH32_freeState(input_statePtr)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [xxhash.h:667](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L667) · [xxhash.h:679](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L679)
+
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH32_freeState](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L679)
 
 
 <a id="method-capi_1a816a8a97e669ae"></a>
@@ -527,6 +555,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:772](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L772) · [xxhash.h:784](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L784)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH32_hashFromCanonical](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L784)
+
 
 <a id="method-capi_2ee85297ab4566e6"></a>
 ## `XXH32_initAccs`
@@ -536,7 +566,7 @@ Source: [xxhash.h:772](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37
 | Name | LMX type | Meaning |
 |---|---|---|
 | `acc` | `@xxh_u32` | — |
-| `seed` | `xxh_u32` | — |
+| `seed` | `xxh_u32` | Seed mixed into the hash calculation. † |
 
 ```c
 XXH_FORCE_INLINE void XXH32_initAccs ( xxh_u32 * acc , xxh_u32 seed )
@@ -555,6 +585,8 @@ hash\xxhash_modern\XXH32_initAccs(input_acc input_seed)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [xxhash.h:3016](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L3016) · [xxhash.h:3021](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L3021)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH32_initAccs](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L3021)
 
 
 <a id="method-capi_e6443bdf92ae6edc"></a>
@@ -585,6 +617,8 @@ hash\xxhash_modern\XXH32_mergeAccs(input_acc)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [xxhash.h:3059](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L3059) · [xxhash.h:3064](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L3064)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH32_mergeAccs](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L3064)
 
 
 <a id="method-capi_7ed9c99e4054dc25"></a>
@@ -624,6 +658,8 @@ hash\xxhash_modern\XXH32_reset(input_statePtr input_seed)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [xxhash.h:690](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L690) · [xxhash.h:706](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L706)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH32_reset](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L706)
 
 
 <a id="method-capi_afd807ac54ad629a"></a>
@@ -670,6 +706,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:708](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L708) · [xxhash.h:729](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L729)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH32_update](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L729)
+
 
 <a id="method-capi_43c05cb1f434a727"></a>
 ## `XXH3_128bits`
@@ -711,6 +749,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:1380](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1380) · [xxhash.h:1398](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1398)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_128bits](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1398)
+
 
 <a id="method-capi_9cd0c73b7a01d08f"></a>
 ## `XXH3_128bits_digest`
@@ -748,6 +788,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:1549](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1549) · [xxhash.h:1564](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1564)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_128bits_digest](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1564)
+
 
 <a id="method-capi_20769341237e24ab"></a>
 ## `XXH3_128bits_internal`
@@ -756,11 +798,11 @@ Source: [xxhash.h:1549](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const_void_ptr` | — |
+| `input` | `const_void_ptr` | Input data consumed by the operation. † |
 | `len` | `size_t` | — |
 | `seed64` | `XXH64_hash_t` | — |
 | `secret` | `const_void_ptr_XXH_RESTRICT` | — |
-| `secretLen` | `size_t` | — |
+| `secretLen` | `size_t` | Length or extent of the data referenced by `secret`. † |
 | `f_hl128` | `XXH3_hashLong128_f` | — |
 
 **LMX result type:** `XXH128_hash_t`.
@@ -781,7 +823,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:7268](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L7268)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_128bits_internal](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L7268)
 
 
 <a id="method-capi_c295a4eb7bfa9f71"></a>
@@ -823,6 +865,8 @@ hash\xxhash_modern\XXH3_128bits_reset(input_statePtr)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [xxhash.h:1462](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1462) · [xxhash.h:1480](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1480)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_128bits_reset](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1480)
 
 
 <a id="method-capi_32669b2540cba4e5"></a>
@@ -869,6 +913,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:1502](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1502) · [xxhash.h:1524](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1524)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_128bits_reset_withSecret](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1524)
+
 
 <a id="method-capi_beda811d0ec6b580"></a>
 ## `XXH3_128bits_reset_withSecretandSeed`
@@ -913,6 +959,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:2019](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L2019) · [xxhash.h:2041](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L2041)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_128bits_reset_withSecretandSeed](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L2041)
+
 
 <a id="method-capi_c950430659a45a49"></a>
 ## `XXH3_128bits_reset_withSeed`
@@ -954,6 +1002,8 @@ hash\xxhash_modern\XXH3_128bits_reset_withSeed(input_statePtr input_seed)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [xxhash.h:1482](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1482) · [xxhash.h:1501](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1501)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_128bits_reset_withSeed](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1501)
 
 
 <a id="method-capi_4eda636f720c2859"></a>
@@ -997,6 +1047,8 @@ hash\xxhash_modern\XXH3_128bits_update(input_statePtr input_input input_length)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [xxhash.h:1526](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1526) · [xxhash.h:1547](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1547)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_128bits_update](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1547)
 
 
 <a id="method-capi_4795460fc2bc5511"></a>
@@ -1048,6 +1100,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:1419](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1419) · [xxhash.h:1446](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1446)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_128bits_withSecret](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1446)
+
 
 <a id="method-capi_25f409cf9aed049c"></a>
 ## `XXH3_128bits_withSecretandSeed`
@@ -1084,6 +1138,8 @@ hash\xxhash_modern\XXH3_128bits_withSecretandSeed(input_input input_length input
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [xxhash.h:1981](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1981) · [xxhash.h:1996](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1996)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_128bits_withSecretandSeed](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1996)
 
 
 <a id="method-capi_c6ef21c21ae38a99"></a>
@@ -1127,6 +1183,8 @@ hash\xxhash_modern\XXH3_128bits_withSeed(input_data input_len input_seed)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [xxhash.h:1399](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1399) · [xxhash.h:1418](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1418)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_128bits_withSeed](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1418)
 
 
 <a id="method-capi_ef396c0b182c0973"></a>
@@ -1173,6 +1231,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:1127](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1127) · [xxhash.h:1149](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1149)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_64bits](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1149)
+
 
 <a id="method-capi_51e31110af40536b"></a>
 ## `XXH3_64bits_digest`
@@ -1212,6 +1272,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:1342](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1342) · [xxhash.h:1358](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1358)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_64bits_digest](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1358)
+
 
 <a id="method-capi_e9ee42fa35beceed"></a>
 ## `XXH3_64bits_internal`
@@ -1220,11 +1282,11 @@ Source: [xxhash.h:1342](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const_void_ptr_XXH_RESTRICT` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
 | `len` | `size_t` | — |
 | `seed64` | `XXH64_hash_t` | — |
 | `secret` | `const_void_ptr_XXH_RESTRICT` | — |
-| `secretLen` | `size_t` | — |
+| `secretLen` | `size_t` | Length or extent of the data referenced by `secret`. † |
 | `f_hashLong` | `XXH3_hashLong64_f` | — |
 
 **LMX result type:** `XXH64_hash_t`.
@@ -1245,7 +1307,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:6444](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6444)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_64bits_internal](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6444)
 
 
 <a id="method-capi_e1a146a1d437ea73"></a>
@@ -1287,6 +1349,8 @@ hash\xxhash_modern\XXH3_64bits_reset(input_statePtr)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [xxhash.h:1250](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1250) · [xxhash.h:1269](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1269)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_64bits_reset](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1269)
 
 
 <a id="method-capi_9d193616e3617606"></a>
@@ -1335,6 +1399,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:1293](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1293) · [xxhash.h:1317](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1317)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_64bits_reset_withSecret](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1317)
+
 
 <a id="method-capi_9ee0059ba486dbb0"></a>
 ## `XXH3_64bits_reset_withSecretandSeed`
@@ -1370,6 +1436,8 @@ hash\xxhash_modern\XXH3_64bits_reset_withSecretandSeed(input_statePtr input_secr
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [xxhash.h:2001](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L2001) · [xxhash.h:2015](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L2015)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_64bits_reset_withSecretandSeed](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L2015)
 
 
 <a id="method-capi_7275c9571c507885"></a>
@@ -1412,6 +1480,8 @@ hash\xxhash_modern\XXH3_64bits_reset_withSeed(input_statePtr input_seed)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [xxhash.h:1271](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1271) · [xxhash.h:1291](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1291)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_64bits_reset_withSeed](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1291)
 
 
 <a id="method-capi_9e4f9a416fc81057"></a>
@@ -1457,6 +1527,8 @@ hash\xxhash_modern\XXH3_64bits_update(input_statePtr input_input input_length)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [xxhash.h:1319](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1319) · [xxhash.h:1340](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1340)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_64bits_update](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1340)
 
 
 <a id="method-capi_31b006cbd328e87a"></a>
@@ -1513,6 +1585,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:1186](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1186) · [xxhash.h:1218](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1218)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_64bits_withSecret](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1218)
+
 
 <a id="method-capi_310372fd73f87f1f"></a>
 ## `XXH3_64bits_withSecretandSeed`
@@ -1546,6 +1620,8 @@ hash\xxhash_modern\XXH3_64bits_withSecretandSeed(input_data input_len input_secr
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [xxhash.h:1942](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1942) · [xxhash.h:1977](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1977)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_64bits_withSecretandSeed](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1977)
 
 
 <a id="method-capi_01157d8d3937b2a3"></a>
@@ -1594,6 +1670,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:1151](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1151) · [xxhash.h:1175](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1175)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_64bits_withSeed](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1175)
+
 
 <a id="method-capi_009908897a03fa16"></a>
 ## `XXH3_accumulate_512_avx2`
@@ -1603,7 +1681,7 @@ Source: [xxhash.h:1151](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `acc` | `void_ptr_XXH_RESTRICT` | — |
-| `input` | `const_void_ptr_XXH_RESTRICT` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
 | `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 
 **LMX result type:** `XXH_TARGET_AVX2_void`.
@@ -1624,7 +1702,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:5142](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5142)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_accumulate_512_avx2](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5142)
 
 
 <a id="method-capi_ff23e62f65cba257"></a>
@@ -1635,7 +1713,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `acc` | `void_ptr_XXH_RESTRICT` | — |
-| `input` | `const_void_ptr_XXH_RESTRICT` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
 | `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 
 **LMX result type:** `XXH_TARGET_AVX512_void`.
@@ -1656,7 +1734,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:5039](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5039)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_accumulate_512_avx512](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5039)
 
 
 <a id="method-capi_84074c1a3f10fcbd"></a>
@@ -1667,7 +1745,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `acc` | `void_ptr_XXH_RESTRICT` | — |
-| `input` | `const_void_ptr_XXH_RESTRICT` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
 | `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 
 ```c
@@ -1686,7 +1764,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:5822](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5822)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_accumulate_512_lasx](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5822)
 
 
 <a id="method-capi_b3990102f9dfc80d"></a>
@@ -1697,7 +1775,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `acc` | `void_ptr_XXH_RESTRICT` | — |
-| `input` | `const_void_ptr_XXH_RESTRICT` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
 | `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 
 ```c
@@ -1716,7 +1794,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:5758](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5758)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_accumulate_512_lsx](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5758)
 
 
 <a id="method-capi_b90b02e689959003"></a>
@@ -1727,7 +1805,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `acc` | `void_ptr_XXH_RESTRICT` | — |
-| `input` | `const_void_ptr_XXH_RESTRICT` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
 | `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 
 ```c
@@ -1767,6 +1845,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:5366](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5366) · [xxhash.h:5391](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5391)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_accumulate_512_neon](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5391)
+
 
 <a id="method-capi_16f86657219c14ca"></a>
 ## `XXH3_accumulate_512_rvv`
@@ -1776,7 +1856,7 @@ Source: [xxhash.h:5366](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `acc` | `void_ptr_XXH_RESTRICT` | — |
-| `input` | `const_void_ptr_XXH_RESTRICT` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
 | `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 
 ```c
@@ -1795,7 +1875,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:5894](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5894)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_accumulate_512_rvv](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5894)
 
 
 <a id="method-capi_69c5d7cbfa131357"></a>
@@ -1806,7 +1886,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `acc` | `void_ptr_XXH_RESTRICT` | — |
-| `input` | `const_void_ptr_XXH_RESTRICT` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
 | `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 
 ```c
@@ -1827,6 +1907,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:6068](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6068) · [xxhash.h:6073](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6073)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_accumulate_512_scalar](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6073)
+
 
 <a id="method-capi_ee446b46233021e8"></a>
 ## `XXH3_accumulate_512_sse2`
@@ -1836,7 +1918,7 @@ Source: [xxhash.h:6068](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `acc` | `void_ptr_XXH_RESTRICT` | — |
-| `input` | `const_void_ptr_XXH_RESTRICT` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
 | `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 
 **LMX result type:** `XXH_TARGET_SSE2_void`.
@@ -1857,7 +1939,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:5248](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5248)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_accumulate_512_sse2](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5248)
 
 
 <a id="method-capi_486603fd17bff0c3"></a>
@@ -1868,7 +1950,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `acc` | `void_ptr_XXH_RESTRICT` | — |
-| `input` | `const_void_ptr_XXH_RESTRICT` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
 | `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 
 ```c
@@ -1887,7 +1969,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:5648](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5648)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_accumulate_512_sve](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5648)
 
 
 <a id="method-capi_3316b566f7ea1fc2"></a>
@@ -1898,7 +1980,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `acc` | `void_ptr_XXH_RESTRICT` | — |
-| `input` | `const_void_ptr_XXH_RESTRICT` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
 | `secret` | `const_void_ptr_XXH_RESTRICT` | — |
 
 ```c
@@ -1917,7 +1999,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:5578](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5578)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_accumulate_512_vsx](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5578)
 
 
 <a id="method-capi_fdb288837f209c2b"></a>
@@ -1928,7 +2010,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `acc` | `xxh_u64_ptr_XXH_RESTRICT` | — |
-| `input` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
+| `input` | `const_xxh_u8_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
 | `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
 | `nbStripes` | `size_t` | — |
 
@@ -1948,7 +2030,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:5688](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5688)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_accumulate_sve](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5688)
 
 
 <a id="method-capi_27070425e19cfa8f"></a>
@@ -1978,6 +2060,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [xxhash.h:7451](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L7451)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_combine16](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L7451)
 
 
 <a id="method-capi_e7984b148d43d0c5"></a>
@@ -2019,6 +2103,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:6679](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6679) · [xxhash.h:6697](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6697)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_consumeStripes](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6697)
+
 
 <a id="method-capi_4653973ef0bd52e4"></a>
 ## `XXH3_copyState`
@@ -2052,6 +2138,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:1240](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1240) · [xxhash.h:1248](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1248)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_copyState](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1248)
+
 
 <a id="method-capi_1a9533d99101ec50"></a>
 ## `XXH3_createState`
@@ -2079,6 +2167,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [xxhash.h:1237](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1237)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_createState](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1237)
 
 
 <a id="method-capi_3a591be4f0b84629"></a>
@@ -2110,6 +2200,8 @@ Source: [xxhash.h:6840](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_digest_long](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6840)
+
 
 <a id="method-capi_06463f115aee73fc"></a>
 ## `XXH3_freeState`
@@ -2137,6 +2229,8 @@ hash\xxhash_modern\XXH3_freeState(input_statePtr)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [xxhash.h:1238](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1238) · [xxhash.h:6587](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xxhash/xxhash.h#L6587)
+
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_freeState](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1238)
 
 
 <a id="method-capi_8cc758caf46133f6"></a>
@@ -2225,6 +2319,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:1837](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1837) · [xxhash.h:1895](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1895)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_generateSecret](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1895)
+
 
 <a id="method-capi_5022c866a9fdd82d"></a>
 ## `XXH3_generateSecret_fromSeed`
@@ -2286,6 +2382,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:1897](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1897) · [xxhash.h:1935](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1935)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_generateSecret_fromSeed](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1935)
+
 
 <a id="method-capi_02d8281e49532d2b"></a>
 ## `XXH3_hashLong_128b_default`
@@ -2294,11 +2392,11 @@ Source: [xxhash.h:1897](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const_void_ptr_XXH_RESTRICT` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
 | `len` | `size_t` | — |
 | `seed64` | `XXH64_hash_t` | — |
 | `secret` | `const_void_ptr_XXH_RESTRICT` | — |
-| `secretLen` | `size_t` | — |
+| `secretLen` | `size_t` | Length or extent of the data referenced by `secret`. † |
 
 **LMX result type:** `XXH_PUREF_XXH128_hash_t`.
 
@@ -2320,6 +2418,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:7204](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L7204) · [xxhash.h:7208](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L7208)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_hashLong_128b_default](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L7208)
+
 
 <a id="method-capi_fcd11e7c70ed856a"></a>
 ## `XXH3_hashLong_128b_internal`
@@ -2328,10 +2428,10 @@ Source: [xxhash.h:7204](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const_void_ptr_XXH_RESTRICT` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
 | `len` | `size_t` | — |
 | `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
-| `secretSize` | `size_t` | — |
+| `secretSize` | `size_t` | Length or extent of the data referenced by `secret`. † |
 | `f_acc` | `XXH3_f_accumulate` | — |
 | `f_scramble` | `XXH3_f_scrambleAcc` | — |
 
@@ -2353,7 +2453,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:7189](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L7189)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_hashLong_128b_internal](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L7189)
 
 
 <a id="method-capi_7f263453e6c959d1"></a>
@@ -2363,11 +2463,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const_void_ptr_XXH_RESTRICT` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
 | `len` | `size_t` | — |
 | `seed64` | `XXH64_hash_t` | — |
 | `secret` | `const_void_ptr_XXH_RESTRICT` | — |
-| `secretLen` | `size_t` | — |
+| `secretLen` | `size_t` | Length or extent of the data referenced by `secret`. † |
 
 **LMX result type:** `XXH128_hash_t`.
 
@@ -2392,6 +2492,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:7217](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L7217) · [xxhash.h:7225](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L7225)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_hashLong_128b_withSecret](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L7225)
+
 
 <a id="method-capi_3fb5303517e81f0f"></a>
 ## `XXH3_hashLong_128b_withSeed`
@@ -2400,11 +2502,11 @@ Source: [xxhash.h:7217](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const_void_ptr` | — |
+| `input` | `const_void_ptr` | Input data consumed by the operation. † |
 | `len` | `size_t` | — |
 | `seed64` | `XXH64_hash_t` | — |
 | `secret` | `const_void_ptr_XXH_RESTRICT` | — |
-| `secretLen` | `size_t` | — |
+| `secretLen` | `size_t` | Length or extent of the data referenced by `secret`. † |
 
 **LMX result type:** `XXH128_hash_t`.
 
@@ -2426,6 +2528,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:7252](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L7252) · [xxhash.h:7256](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L7256)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_hashLong_128b_withSeed](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L7256)
+
 
 <a id="method-capi_4ea75fb72662fd0d"></a>
 ## `XXH3_hashLong_128b_withSeed_internal`
@@ -2434,7 +2538,7 @@ Source: [xxhash.h:7252](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const_void_ptr_XXH_RESTRICT` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
 | `len` | `size_t` | — |
 | `seed64` | `XXH64_hash_t` | — |
 | `f_acc` | `XXH3_f_accumulate` | — |
@@ -2459,7 +2563,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:7235](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L7235)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_hashLong_128b_withSeed_internal](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L7235)
 
 
 <a id="method-capi_0846ae7fdf1b4dcf"></a>
@@ -2469,11 +2573,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const_void_ptr_XXH_RESTRICT` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
 | `len` | `size_t` | — |
 | `seed64` | `XXH64_hash_t` | — |
 | `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
-| `secretLen` | `size_t` | — |
+| `secretLen` | `size_t` | Length or extent of the data referenced by `secret`. † |
 
 **LMX result type:** `XXH_PUREF_XXH64_hash_t`.
 
@@ -2495,6 +2599,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:6382](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6382) · [xxhash.h:6389](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6389)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_hashLong_64b_default](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6389)
+
 
 <a id="method-capi_19518f19c39acde7"></a>
 ## `XXH3_hashLong_64b_internal`
@@ -2503,10 +2609,10 @@ Source: [xxhash.h:6382](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const_void_ptr_XXH_RESTRICT` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
 | `len` | `size_t` | — |
 | `secret` | `const_void_ptr_XXH_RESTRICT` | — |
-| `secretSize` | `size_t` | — |
+| `secretSize` | `size_t` | Length or extent of the data referenced by `secret`. † |
 | `f_acc` | `XXH3_f_accumulate` | — |
 | `f_scramble` | `XXH3_f_scrambleAcc` | — |
 
@@ -2528,7 +2634,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:6352](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6352)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_hashLong_64b_internal](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6352)
 
 
 <a id="method-capi_76e4fd68840a20c2"></a>
@@ -2538,11 +2644,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const_void_ptr_XXH_RESTRICT` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
 | `len` | `size_t` | — |
 | `seed64` | `XXH64_hash_t` | — |
 | `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
-| `secretLen` | `size_t` | — |
+| `secretLen` | `size_t` | Length or extent of the data referenced by `secret`. † |
 
 **LMX result type:** `XXH64_hash_t`.
 
@@ -2564,6 +2670,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:6367](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6367) · [xxhash.h:6375](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6375)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_hashLong_64b_withSecret](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6375)
+
 
 <a id="method-capi_4dde472568b38433"></a>
 ## `XXH3_hashLong_64b_withSeed`
@@ -2572,11 +2680,11 @@ Source: [xxhash.h:6367](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const_void_ptr_XXH_RESTRICT` | — |
+| `input` | `const_void_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
 | `len` | `size_t` | — |
-| `seed` | `XXH64_hash_t` | — |
+| `seed` | `XXH64_hash_t` | Seed mixed into the hash calculation. † |
 | `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
-| `secretLen` | `size_t` | — |
+| `secretLen` | `size_t` | Length or extent of the data referenced by `secret`. † |
 
 **LMX result type:** `XXH64_hash_t`.
 
@@ -2598,6 +2706,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:6427](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6427) · [xxhash.h:6431](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6431)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_hashLong_64b_withSeed](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6431)
+
 
 <a id="method-capi_7f1d4dd4cfe24ed5"></a>
 ## `XXH3_hashLong_64b_withSeed_internal`
@@ -2606,9 +2716,9 @@ Source: [xxhash.h:6427](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const_void_ptr` | — |
+| `input` | `const_void_ptr` | Input data consumed by the operation. † |
 | `len` | `size_t` | — |
-| `seed` | `XXH64_hash_t` | — |
+| `seed` | `XXH64_hash_t` | Seed mixed into the hash calculation. † |
 | `f_acc` | `XXH3_f_accumulate` | — |
 | `f_scramble` | `XXH3_f_scrambleAcc` | — |
 | `f_initSec` | `XXH3_f_initCustomSecret` | — |
@@ -2639,6 +2749,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:6396](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6396) · [xxhash.h:6408](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6408)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_hashLong_64b_withSeed_internal](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6408)
+
 
 <a id="method-capi_524586ba69016a24"></a>
 ## `XXH3_hashLong_internal_loop`
@@ -2648,10 +2760,10 @@ Source: [xxhash.h:6396](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `acc` | `xxh_u64_ptr_XXH_RESTRICT` | — |
-| `input` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
+| `input` | `const_xxh_u8_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
 | `len` | `size_t` | — |
 | `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
-| `secretSize` | `size_t` | — |
+| `secretSize` | `size_t` | Length or extent of the data referenced by `secret`. † |
 | `f_acc` | `XXH3_f_accumulate` | — |
 | `f_scramble` | `XXH3_f_scrambleAcc` | — |
 
@@ -2671,7 +2783,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:6272](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6272)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_hashLong_internal_loop](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6272)
 
 
 <a id="method-capi_2c812dbc84f99651"></a>
@@ -2704,6 +2816,8 @@ Source: [xxhash.h:5205](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_initCustomSecret_avx2](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5205)
+
 
 <a id="method-capi_1033cd4bc5d1d922"></a>
 ## `XXH3_initCustomSecret_avx512`
@@ -2735,6 +2849,8 @@ Source: [xxhash.h:5112](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_initCustomSecret_avx512](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5112)
+
 
 <a id="method-capi_77b97ff98d564099"></a>
 ## `XXH3_initCustomSecret_rvv`
@@ -2764,6 +2880,8 @@ Source: [xxhash.h:5969](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_initCustomSecret_rvv](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5969)
+
 
 <a id="method-capi_44822593dd8f2a21"></a>
 ## `XXH3_initCustomSecret_scalar`
@@ -2792,6 +2910,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [xxhash.h:6131](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6131)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_initCustomSecret_scalar](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6131)
 
 
 <a id="method-capi_ff8234e5a59128ac"></a>
@@ -2824,6 +2944,8 @@ Source: [xxhash.h:5312](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_initCustomSecret_sse2](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5312)
+
 
 <a id="method-capi_7dd0123d5a75a41e"></a>
 ## `XXH3_len_0to16_128b`
@@ -2832,10 +2954,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `@const_xxh_u8` | — |
+| `input` | `@const_xxh_u8` | Input data consumed by the operation. † |
 | `len` | `size_t` | — |
 | `secret` | `@const_xxh_u8` | — |
-| `seed` | `XXH64_hash_t` | — |
+| `seed` | `XXH64_hash_t` | Seed mixed into the hash calculation. † |
 
 **LMX result type:** `XXH_PUREF_XXH128_hash_t`.
 
@@ -2857,6 +2979,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:7041](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L7041) · [xxhash.h:7045](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L7045)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_len_0to16_128b](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L7045)
+
 
 <a id="method-capi_1bb641face33291c"></a>
 ## `XXH3_len_0to16_64b`
@@ -2865,10 +2989,10 @@ Source: [xxhash.h:7041](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `@const_xxh_u8` | — |
+| `input` | `@const_xxh_u8` | Input data consumed by the operation. † |
 | `len` | `size_t` | — |
 | `secret` | `@const_xxh_u8` | — |
-| `seed` | `XXH64_hash_t` | — |
+| `seed` | `XXH64_hash_t` | Seed mixed into the hash calculation. † |
 
 **LMX result type:** `XXH_PUREF_XXH64_hash_t`.
 
@@ -2888,7 +3012,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:4741](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4741)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_len_0to16_64b](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4741)
 
 
 <a id="method-capi_ee8fec7c4c35458e"></a>
@@ -2898,11 +3022,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
+| `input` | `const_xxh_u8_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
 | `len` | `size_t` | — |
 | `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
-| `secretSize` | `size_t` | — |
-| `seed` | `XXH64_hash_t` | — |
+| `secretSize` | `size_t` | Length or extent of the data referenced by `secret`. † |
+| `seed` | `XXH64_hash_t` | Seed mixed into the hash calculation. † |
 
 **LMX result type:** `XXH_PUREF_XXH128_hash_t`.
 
@@ -2922,7 +3046,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:7120](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L7120)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_len_129to240_128b](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L7120)
 
 
 <a id="method-capi_83f58f6ceabf9915"></a>
@@ -2932,11 +3056,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
+| `input` | `const_xxh_u8_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
 | `len` | `size_t` | — |
 | `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
-| `secretSize` | `size_t` | — |
-| `seed` | `XXH64_hash_t` | — |
+| `secretSize` | `size_t` | Length or extent of the data referenced by `secret`. † |
+| `seed` | `XXH64_hash_t` | Seed mixed into the hash calculation. † |
 
 **LMX result type:** `XXH_PUREF_XXH64_hash_t`.
 
@@ -2956,7 +3080,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:4876](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4876)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_len_129to240_64b](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4876)
 
 
 <a id="method-capi_14073a38494508fb"></a>
@@ -2966,11 +3090,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
+| `input` | `const_xxh_u8_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
 | `len` | `size_t` | — |
 | `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
-| `secretSize` | `size_t` | — |
-| `seed` | `XXH64_hash_t` | — |
+| `secretSize` | `size_t` | Length or extent of the data referenced by `secret`. † |
+| `seed` | `XXH64_hash_t` | Seed mixed into the hash calculation. † |
 
 **LMX result type:** `XXH_PUREF_XXH128_hash_t`.
 
@@ -2990,7 +3114,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:7076](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L7076)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_len_17to128_128b](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L7076)
 
 
 <a id="method-capi_678646b6106d5e10"></a>
@@ -3000,11 +3124,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
+| `input` | `const_xxh_u8_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
 | `len` | `size_t` | — |
 | `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
-| `secretSize` | `size_t` | — |
-| `seed` | `XXH64_hash_t` | — |
+| `secretSize` | `size_t` | Length or extent of the data referenced by `secret`. † |
+| `seed` | `XXH64_hash_t` | Seed mixed into the hash calculation. † |
 
 **LMX result type:** `XXH_PUREF_XXH64_hash_t`.
 
@@ -3026,6 +3150,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:4838](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4838) · [xxhash.h:4840](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4840)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_len_17to128_64b](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4840)
+
 
 <a id="method-capi_88193e53ee1f0912"></a>
 ## `XXH3_len_1to3_128b`
@@ -3034,10 +3160,10 @@ Source: [xxhash.h:4838](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `@const_xxh_u8` | — |
+| `input` | `@const_xxh_u8` | Input data consumed by the operation. † |
 | `len` | `size_t` | — |
 | `secret` | `@const_xxh_u8` | — |
-| `seed` | `XXH64_hash_t` | — |
+| `seed` | `XXH64_hash_t` | Seed mixed into the hash calculation. † |
 
 **LMX result type:** `XXH_PUREF_XXH128_hash_t`.
 
@@ -3071,6 +3197,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:6894](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6894) · [xxhash.h:6914](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6914)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_len_1to3_128b](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6914)
+
 
 <a id="method-capi_cde1f4dee991ba72"></a>
 ## `XXH3_len_1to3_64b`
@@ -3079,10 +3207,10 @@ Source: [xxhash.h:6894](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `@const_xxh_u8` | — |
+| `input` | `@const_xxh_u8` | Input data consumed by the operation. † |
 | `len` | `size_t` | — |
 | `secret` | `@const_xxh_u8` | — |
-| `seed` | `XXH64_hash_t` | — |
+| `seed` | `XXH64_hash_t` | Seed mixed into the hash calculation. † |
 
 **LMX result type:** `XXH_PUREF_XXH64_hash_t`.
 
@@ -3116,6 +3244,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:4669](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4669) · [xxhash.h:4686](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4686)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_len_1to3_64b](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4686)
+
 
 <a id="method-capi_437281d0da59dca0"></a>
 ## `XXH3_len_4to8_128b`
@@ -3124,10 +3254,10 @@ Source: [xxhash.h:4669](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `@const_xxh_u8` | — |
+| `input` | `@const_xxh_u8` | Input data consumed by the operation. † |
 | `len` | `size_t` | — |
 | `secret` | `@const_xxh_u8` | — |
-| `seed` | `XXH64_hash_t` | — |
+| `seed` | `XXH64_hash_t` | Seed mixed into the hash calculation. † |
 
 **LMX result type:** `XXH_PUREF_XXH128_hash_t`.
 
@@ -3147,7 +3277,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:6943](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6943)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_len_4to8_128b](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6943)
 
 
 <a id="method-capi_561892d5a185d67b"></a>
@@ -3157,10 +3287,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `@const_xxh_u8` | — |
+| `input` | `@const_xxh_u8` | Input data consumed by the operation. † |
 | `len` | `size_t` | — |
 | `secret` | `@const_xxh_u8` | — |
-| `seed` | `XXH64_hash_t` | — |
+| `seed` | `XXH64_hash_t` | Seed mixed into the hash calculation. † |
 
 **LMX result type:** `XXH_PUREF_XXH64_hash_t`.
 
@@ -3180,7 +3310,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:4708](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4708)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_len_4to8_64b](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4708)
 
 
 <a id="method-capi_70ecacebdba8189f"></a>
@@ -3190,10 +3320,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `@const_xxh_u8` | — |
+| `input` | `@const_xxh_u8` | Input data consumed by the operation. † |
 | `len` | `size_t` | — |
 | `secret` | `@const_xxh_u8` | — |
-| `seed` | `XXH64_hash_t` | — |
+| `seed` | `XXH64_hash_t` | Seed mixed into the hash calculation. † |
 
 **LMX result type:** `XXH_PUREF_XXH128_hash_t`.
 
@@ -3213,7 +3343,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:6970](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6970)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_len_9to16_128b](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6970)
 
 
 <a id="method-capi_5c48a76a328d1805"></a>
@@ -3223,10 +3353,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `@const_xxh_u8` | — |
+| `input` | `@const_xxh_u8` | Input data consumed by the operation. † |
 | `len` | `size_t` | — |
 | `secret` | `@const_xxh_u8` | — |
-| `seed` | `XXH64_hash_t` | — |
+| `seed` | `XXH64_hash_t` | Seed mixed into the hash calculation. † |
 
 **LMX result type:** `XXH_PUREF_XXH64_hash_t`.
 
@@ -3246,7 +3376,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:4724](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4724)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_len_9to16_64b](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4724)
 
 
 <a id="method-capi_0c5cf4aec90544bc"></a>
@@ -3256,7 +3386,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
+| `input` | `const_xxh_u8_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
 | `secret` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
 | `seed64` | `xxh_u64` | — |
 
@@ -3327,6 +3457,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:4751](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4751) · [xxhash.h:4806](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4806)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_mix16B](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4806)
+
 
 <a id="method-capi_c77c83efa63e8677"></a>
 ## `XXH3_mix2Accs`
@@ -3358,6 +3490,8 @@ Source: [xxhash.h:6305](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_mix2Accs](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6305)
+
 
 <a id="method-capi_6448734258aaab42"></a>
 ## `XXH3_scalarRound`
@@ -3367,7 +3501,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `acc` | `void_ptr_XXH_RESTRICT` | — |
-| `input` | `void_const_ptr_XXH_RESTRICT` | — |
+| `input` | `void_const_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
 | `secret` | `void_const_ptr_XXH_RESTRICT` | — |
 | `lane` | `size_t` | — |
 
@@ -3391,6 +3525,8 @@ hash\xxhash_modern\XXH3_scalarRound(input_acc input_input input_secret input_lan
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [xxhash.h:6042](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6042) · [xxhash.h:5359](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5359)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_scalarRound](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5359)
 
 
 <a id="method-capi_98ac6c434c155476"></a>
@@ -3422,6 +3558,8 @@ Source: [xxhash.h:5363](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_scalarScrambleRound](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5363)
+
 
 <a id="method-capi_de4f1a92b1b8b1e1"></a>
 ## `XXH3_scrambleAcc_avx2`
@@ -3444,6 +3582,8 @@ XXH_FORCE_INLINE XXH_TARGET_AVX2 XXH3_ACCUMULATE_TEMPLATE ( avx2 ) XXH_FORCE_INL
 Source: [xxhash.h:5177](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5177)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_scrambleAcc_avx2](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5177)
 
 
 <a id="method-capi_b727f5634931d72b"></a>
@@ -3485,6 +3625,8 @@ Both XXH3_64bits and XXH3_128bits use this subroutine.
 
 Source: [xxhash.h:5067](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5067) · [xxhash.h:5089](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5089)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_scrambleAcc_avx512](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5089)
+
 
 <a id="method-capi_e30849b89f0144a5"></a>
 ## `XXH3_scrambleAcc_lasx`
@@ -3507,6 +3649,8 @@ XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( lasx ) XXH_FORCE_INLINE void XXH3_sc
 Source: [xxhash.h:5856](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5856)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_scrambleAcc_lasx](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5856)
 
 
 <a id="method-capi_1680c2be9980631b"></a>
@@ -3531,6 +3675,8 @@ Source: [xxhash.h:5792](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_scrambleAcc_lsx](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5792)
+
 
 <a id="method-capi_b880b90303149929"></a>
 ## `XXH3_scrambleAcc_neon`
@@ -3554,6 +3700,8 @@ Source: [xxhash.h:5519](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_scrambleAcc_neon](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5519)
+
 
 <a id="method-capi_97f4f147cc069c63"></a>
 ## `XXH3_scrambleAcc_rvv`
@@ -3576,6 +3724,8 @@ XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( rvv ) XXH_FORCE_INLINE void XXH3_scr
 Source: [xxhash.h:5939](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5939)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_scrambleAcc_rvv](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5939)
 
 
 <a id="method-capi_31f0167e709bb7ef"></a>
@@ -3606,6 +3756,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:6117](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6117) · [xxhash.h:6122](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6122)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_scrambleAcc_scalar](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6122)
+
 
 <a id="method-capi_d523b2b61a48315e"></a>
 ## `XXH3_scrambleAcc_sse2`
@@ -3628,6 +3780,8 @@ XXH_FORCE_INLINE XXH_TARGET_SSE2 XXH3_ACCUMULATE_TEMPLATE ( sse2 ) XXH_FORCE_INL
 Source: [xxhash.h:5284](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5284)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_scrambleAcc_sse2](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5284)
 
 
 <a id="method-capi_6cebb4ceafdbe727"></a>
@@ -3652,6 +3806,8 @@ Source: [xxhash.h:5614](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_scrambleAcc_vsx](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5614)
+
 
 <a id="method-capi_7e40c7143c800e01"></a>
 ## `XXH3_update`
@@ -3661,7 +3817,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `state` | `XXH3_state_t_ptr_XXH_RESTRICT_const` | — |
-| `input` | `const_xxh_u8_ptr_XXH_RESTRICT` | — |
+| `input` | `const_xxh_u8_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
 | `len` | `size_t` | — |
 | `f_acc` | `XXH3_f_accumulate` | — |
 | `f_scramble` | `XXH3_f_scrambleAcc` | — |
@@ -3686,6 +3842,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:6737](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6737) · [xxhash.h:6742](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6742)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_update](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6742)
+
 
 <a id="method-capi_91f925b5ad5e4c93"></a>
 ## `XXH3_update_regular`
@@ -3695,7 +3853,7 @@ Source: [xxhash.h:6737](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `state` | `@XXH_NOESCAPE_XXH3_state_t` | — |
-| `input` | `@XXH_NOESCAPE_const_void` | — |
+| `input` | `@XXH_NOESCAPE_const_void` | Input data consumed by the operation. † |
 | `len` | `size_t` | — |
 
 **LMX result type:** `XXH_errorcode`.
@@ -3717,6 +3875,8 @@ hash\xxhash_modern\XXH3_update_regular(input_state input_input input_len)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [xxhash.h:6821](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6821) · [xxhash.h:6825](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6825)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH3_update_regular](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6825)
 
 
 <a id="method-capi_9414e22b0fb42608"></a>
@@ -3757,6 +3917,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:893](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L893) · [xxhash.h:909](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L909)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH64](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L909)
+
 
 <a id="method-capi_500862020779b3c2"></a>
 ## `XXH64_canonicalFromHash`
@@ -3791,6 +3953,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:1022](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1022) · [xxhash.h:1033](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1033)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH64_canonicalFromHash](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1033)
+
 
 <a id="method-capi_6eb37a2d22285302"></a>
 ## `XXH64_consumeLong`
@@ -3800,7 +3964,7 @@ Source: [xxhash.h:1022](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `acc` | `xxh_u64_ptr_XXH_RESTRICT` | — |
-| `input` | `xxh_u8_const_ptr_XXH_RESTRICT` | — |
+| `input` | `xxh_u8_const_ptr_XXH_RESTRICT` | Input data consumed by the operation. † |
 | `len` | `size_t` | — |
 | `align` | `XXH_alignment` | — |
 
@@ -3823,6 +3987,8 @@ hash\xxhash_modern\XXH64_consumeLong(input_acc input_input input_len input_align
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [xxhash.h:3557](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L3557) · [xxhash.h:3564](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L3564)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH64_consumeLong](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L3564)
 
 
 <a id="method-capi_f50f353f7d790d74"></a>
@@ -3857,6 +4023,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:946](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L946) · [xxhash.h:954](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L954)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH64_copyState](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L954)
+
 
 <a id="method-capi_ad37dd8a3a733aff"></a>
 ## `XXH64_createState`
@@ -3889,6 +4057,8 @@ hash\xxhash_modern\XXH64_createState()
 This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 Source: [xxhash.h:921](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L921) · [xxhash.h:931](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L931)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH64_createState](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L931)
 
 
 <a id="method-capi_0dc543cb77af2d6b"></a>
@@ -3929,6 +4099,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:997](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L997) · [xxhash.h:1013](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1013)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH64_digest](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1013)
+
 
 <a id="method-capi_d215c06bd00a4190"></a>
 ## `XXH64_endian_align`
@@ -3961,6 +4133,8 @@ hash\xxhash_modern\XXH64_endian_align(input_input input_len input_seed input_ali
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [xxhash.h:3673](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L3673) · [xxhash.h:3682](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L3682) · [xxhash.h:3677](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xxhash/xxhash.h#L3677)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH64_endian_align](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L3682)
 
 
 <a id="method-capi_6466829dba2afc95"></a>
@@ -4001,6 +4175,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:3622](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L3622) · [xxhash.h:3638](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L3638)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH64_finalize](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L3638)
+
 
 <a id="method-capi_c6cd13b317a9dea6"></a>
 ## `XXH64_freeState`
@@ -4034,6 +4210,8 @@ hash\xxhash_modern\XXH64_freeState(input_statePtr)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [xxhash.h:933](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L933) · [xxhash.h:944](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L944)
+
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH64_freeState](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L944)
 
 
 <a id="method-capi_bb994af40cae9290"></a>
@@ -4070,6 +4248,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:1035](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1035) · [xxhash.h:1047](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1047)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH64_hashFromCanonical](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1047)
+
 
 <a id="method-capi_7ed2d2c8ea97a947"></a>
 ## `XXH64_initAccs`
@@ -4079,7 +4259,7 @@ Source: [xxhash.h:1035](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `acc` | `@xxh_u64` | — |
-| `seed` | `xxh_u64` | — |
+| `seed` | `xxh_u64` | Seed mixed into the hash calculation. † |
 
 ```c
 XXH_FORCE_INLINE void XXH64_initAccs ( xxh_u64 * acc , xxh_u64 seed )
@@ -4098,6 +4278,8 @@ hash\xxhash_modern\XXH64_initAccs(input_acc input_seed)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [xxhash.h:3543](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L3543) · [xxhash.h:3548](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L3548)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH64_initAccs](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L3548)
 
 
 <a id="method-capi_b2d79ba51ae27877"></a>
@@ -4128,6 +4310,8 @@ hash\xxhash_modern\XXH64_mergeAccs(input_acc)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [xxhash.h:3595](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L3595) · [xxhash.h:3600](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L3600)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH64_mergeAccs](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L3600)
 
 
 <a id="method-capi_e70bc7022925e138"></a>
@@ -4167,6 +4351,8 @@ hash\xxhash_modern\XXH64_reset(input_statePtr input_seed)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [xxhash.h:956](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L956) · [xxhash.h:972](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L972)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH64_reset](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L972)
 
 
 <a id="method-capi_33d0039e2448633a"></a>
@@ -4213,6 +4399,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:974](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L974) · [xxhash.h:995](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L995)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH64_update](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L995)
+
 
 <a id="method-capi_fc3a42549028395c"></a>
 ## `XXH_mult32to64`
@@ -4253,6 +4441,8 @@ hash\xxhash_modern\XXH_mult32to64(input_x input_y)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [xxhash.h:4433](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4433) · [xxhash.h:4450](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4450) · [xxhash.h:4446](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xxhash/xxhash.h#L4446)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH_mult32to64](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4450)
 
 
 <a id="method-capi_afa73e02fa14ab14"></a>
@@ -4296,6 +4486,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:6012](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6012) · [xxhash.h:6027](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6027)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH_mult32to64_add64](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6027)
+
 
 <a id="method-capi_07fa92b2f3cf2af4"></a>
 ## `XXH_readBE32`
@@ -4326,6 +4518,8 @@ Source: [xxhash.h:2871](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH_readBE32](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L2871)
+
 
 <a id="method-capi_2f5aee7c7a1cd1de"></a>
 ## `XXH_readBE64`
@@ -4355,6 +4549,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [xxhash.h:3436](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L3436)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH_readBE64](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L3436)
 
 
 <a id="method-capi_5e1ac1ea1e2590ef"></a>
@@ -4388,6 +4584,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:2855](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L2855) · [xxhash.h:2862](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L2862)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH_readLE32](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L2862)
+
 
 <a id="method-capi_804afe076de25b07"></a>
 ## `XXH_readLE32_align`
@@ -4419,6 +4617,8 @@ Source: [xxhash.h:2893](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH_readLE32_align](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L2893)
+
 
 <a id="method-capi_fe72815877933aa8"></a>
 ## `XXH_readLE64`
@@ -4448,6 +4648,8 @@ hash\xxhash_modern\XXH_readLE64(input_memPtr)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [xxhash.h:3420](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L3420) · [xxhash.h:3423](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L3423)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH_readLE64](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L3423)
 
 
 <a id="method-capi_2f93d7b29162ead5"></a>
@@ -4480,6 +4682,8 @@ Source: [xxhash.h:3462](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH_readLE64_align](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L3462)
+
 
 <a id="method-capi_15cbd2784a41bcd1"></a>
 ## `XXH_vec_loadu`
@@ -4509,6 +4713,8 @@ hash\xxhash_modern\XXH_vec_loadu(input_ptr)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [xxhash.h:4318](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4318) · [xxhash.h:4321](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4321)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH_vec_loadu](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4321)
 
 
 <a id="method-capi_cc39d506f9a17030"></a>
@@ -4541,6 +4747,8 @@ Source: [xxhash.h:4355](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH_vec_mule](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4355)
+
 
 <a id="method-capi_dd9e7909556c6d06"></a>
 ## `XXH_vec_mulo`
@@ -4572,6 +4780,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:4348](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4348) · [xxhash.h:4349](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4349)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH_vec_mulo](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4349)
+
 
 <a id="method-capi_707a0b2461c70f17"></a>
 ## `XXH_vec_revb`
@@ -4601,6 +4811,8 @@ hash\xxhash_modern\XXH_vec_revb(input_val)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [xxhash.h:4306](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4306) · [xxhash.h:4309](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4309)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH_vec_revb](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4309)
 
 
 <a id="method-capi_040781edb2982009"></a>
@@ -4632,6 +4844,8 @@ hash\xxhash_modern\XXH_versionNumber()
 This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 Source: [xxhash.h:555](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L555) · [xxhash.h:563](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L563)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH_versionNumber](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L563)
 
 
 <a id="method-capi_6dd2b3652beba0d0"></a>
@@ -4672,6 +4886,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:4134](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4134) · [xxhash.h:4148](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4148)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH_vld1q_u64](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4148)
+
 
 <a id="method-capi_0c78c5dff01fe1c6"></a>
 ## `XXH_vmlal_high_u32`
@@ -4703,6 +4919,8 @@ hash\xxhash_modern\XXH_vmlal_high_u32(input_acc input_lhs input_rhs)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [xxhash.h:4188](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4188) · [xxhash.h:4176](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4176)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH_vmlal_high_u32](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4176)
 
 
 <a id="method-capi_d326d9fed76989a1"></a>
@@ -4740,6 +4958,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:4159](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4159) · [xxhash.h:4169](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4169)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH_vmlal_low_u32](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4169)
+
 
 <a id="method-capi_ae623d17919ef79c"></a>
 ## `XXH_writeLE64`
@@ -4748,7 +4968,7 @@ Source: [xxhash.h:4159](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dst` | `@` | — |
+| `dst` | `@` | Destination storage for the operation result. † |
 | `v64` | `xxh_u64` | — |
 
 ```c
@@ -4767,7 +4987,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [xxhash.h:4987](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4987)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH_writeLE64](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4987)
 
 
 <a id="method-capi_158afc6641faedb2"></a>
@@ -4799,3 +5019,5 @@ hash\xxhash_modern\XXH_xorshift64(input_v64 input_shift)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [xxhash.h:4617](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4617) · [xxhash.h:4618](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4618)
+
+**Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Hash function](https://en.wikipedia.org/wiki/Hash_function) · [Repository: xxhash_modern: XXH_xorshift64](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4618)

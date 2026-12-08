@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_a4a44249e1e80267"></a>
 ## `tlsf_add_pool`
 
@@ -15,7 +17,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 |---|---|---|
 | `tlsf` | `tlsf_t` | — |
 | `mem` | `@` | — |
-| `bytes` | `size_t` | — |
+| `bytes` | `size_t` | Amount of data measured in bytes. † |
 
 **LMX result type:** `pool_t`.
 
@@ -36,6 +38,8 @@ os\memory\tlsf\tlsf_add_pool(input_tlsf input_mem input_bytes)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [tlsf.h:58](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L58) · [tlsf.h:59](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L59)
+
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
 
 
 <a id="method-capi_3fc7eeb5bb58776d"></a>
@@ -73,6 +77,8 @@ Source: [tlsf.h:73](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addb
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
+
 
 <a id="method-capi_77116bb8edac684c"></a>
 ## `tlsf_alloc_overhead`
@@ -100,6 +106,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [tlsf.h:77](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L77)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
 
 
 <a id="method-capi_f0d9f2e58c0cf353"></a>
@@ -131,6 +139,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tlsf.h:68](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L68) · [tlsf.h:69](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L69)
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
+
 
 <a id="method-capi_f0d9dcc7295e2083"></a>
 ## `tlsf_block_size_max`
@@ -159,6 +169,8 @@ Source: [tlsf.h:75](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addb
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
+
 
 <a id="method-capi_7cae2946c705ca8a"></a>
 ## `tlsf_block_size_min`
@@ -186,6 +198,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [tlsf.h:74](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L74)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
 
 
 <a id="method-capi_6cd6e0531a558856"></a>
@@ -217,6 +231,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tlsf.h:82](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L82) · [tlsf.h:83](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L83)
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
+
 
 <a id="method-capi_dbe1c9de6b052ea6"></a>
 ## `tlsf_check_pool`
@@ -246,6 +262,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [tlsf.h:84](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L84)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
 
 
 <a id="method-capi_1ee0a5cb384c014b"></a>
@@ -277,6 +295,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tlsf.h:52](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L52) · [tlsf.h:53](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L53)
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
+
 
 <a id="method-capi_2240c27fdeb3c84b"></a>
 ## `tlsf_create_with_pool`
@@ -286,7 +306,7 @@ Source: [tlsf.h:52](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `mem` | `@` | — |
-| `bytes` | `size_t` | — |
+| `bytes` | `size_t` | Amount of data measured in bytes. † |
 
 **LMX result type:** `tlsf_t`.
 
@@ -306,7 +326,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tlsf.h:54](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L54)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
 
 
 <a id="method-capi_7f5bb61fc008155c"></a>
@@ -336,6 +356,8 @@ Source: [tlsf.h:55](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addb
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
+
 
 <a id="method-capi_31a02f439095fba3"></a>
 ## `tlsf_free`
@@ -364,6 +386,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [tlsf.h:66](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L66)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
 
 
 <a id="method-capi_1444dfad5bbe19a9"></a>
@@ -395,6 +419,8 @@ Source: [tlsf.h:56](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addb
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
+
 
 <a id="method-capi_461df9bc6b916efa"></a>
 ## `tlsf_malloc`
@@ -404,7 +430,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `tlsf` | `tlsf_t` | — |
-| `bytes` | `size_t` | — |
+| `bytes` | `size_t` | Amount of data measured in bytes. † |
 
 **LMX result type:** `@`.
 
@@ -426,6 +452,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tlsf.h:62](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L62) · [tlsf.h:63](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L63)
 
+**Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
+
 
 <a id="method-capi_95e289a10228409f"></a>
 ## `tlsf_memalign`
@@ -436,7 +464,7 @@ Source: [tlsf.h:62](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addb
 |---|---|---|
 | `tlsf` | `tlsf_t` | — |
 | `align` | `size_t` | — |
-| `bytes` | `size_t` | — |
+| `bytes` | `size_t` | Amount of data measured in bytes. † |
 
 **LMX result type:** `@`.
 
@@ -456,7 +484,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tlsf.h:64](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L64)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
 
 
 <a id="method-capi_2bbccca5cf0ba6e6"></a>
@@ -485,6 +513,8 @@ os\memory\tlsf\tlsf_pool_overhead()
 This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 Source: [tlsf.c:965](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.c#L965) · [tlsf.h:76](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L76)
+
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
 
 
 <a id="method-capi_c81c88dc3c771f71"></a>
@@ -518,6 +548,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [tlsf.c:1195](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.c#L1195) · [tlsf.h:65](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L65)
 
+**Further reading:** [DevDocs: realloc (related C operation)](https://devdocs.io/c/memory/realloc) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
+
 
 <a id="method-capi_d7ec2c6ba1a89a6f"></a>
 ## `tlsf_remove_pool`
@@ -546,6 +578,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [tlsf.h:60](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L60)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
 
 
 <a id="method-capi_3d226a183b34852d"></a>
@@ -578,6 +612,8 @@ This operation takes no arguments. Its native build profile and documented prere
 
 Source: [tlsf.c:941](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.c#L941) · [tlsf.h:71](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L71) · [tlsf.h:72](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L72)
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
+
 
 <a id="method-capi_d07765b0f992f17d"></a>
 ## `tlsf_walk_pool`
@@ -607,3 +643,5 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [tlsf.h:81](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L81)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)

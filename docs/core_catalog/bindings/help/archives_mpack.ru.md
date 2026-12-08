@@ -6,6 +6,8 @@
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
+† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+
 <a id="method-capi_fc6b05a21c9a44cf"></a>
 ## `mpack_assert_fail`
 
@@ -39,6 +41,8 @@ document\binary\mpack\mpack_assert_fail(input_message)
 
 Источник: [mpack-platform.h:891](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-platform.h#L891) · [mpack-platform.h:903](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-platform.h#L903)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_259c0718e55d36e3"></a>
 ## `mpack_break_hit`
@@ -69,6 +73,8 @@ document\binary\mpack\mpack_break_hit(input_message)
 
 Источник: [mpack-platform.c:103](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-platform.c#L103) · [mpack-platform.h:1699](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-platform.h#L1699)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_dd858b6825ec94b2"></a>
 ## `mpack_break_hit_format`
@@ -77,8 +83,8 @@ document\binary\mpack\mpack_break_hit(input_message)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `format` | `const_char_ptr` | — |
-| `varargs` | `[]lmx` | — |
+| `format` | `const_char_ptr` | Строка формата, описывающая преобразование значений в текст или из текста. † |
+| `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
@@ -92,7 +98,7 @@ void mpack_break_hit_format ( const char * format , ... )
 
 Источник: [mpack-platform.h:1701](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-platform.h#L1701)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
 
 <a id="method-capi_7f5fd06cbe309516"></a>
@@ -102,7 +108,7 @@ void mpack_break_hit_format ( const char * format , ... )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@struct_mpack_writer_t` | — |
+| `writer` | `@struct_mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
 
 ```c
 void mpack_build_array ( struct mpack_writer_t * writer )
@@ -132,6 +138,8 @@ document\binary\mpack\mpack_build_array(input_writer)
 
 Источник: [mpack-writer.h:763](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L763) · [mpack-writer.h:781](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L781)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_67770a2733cdbc24"></a>
 ## `mpack_build_map`
@@ -140,7 +148,7 @@ document\binary\mpack\mpack_build_array(input_writer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@struct_mpack_writer_t` | — |
+| `writer` | `@struct_mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
 
 ```c
 void mpack_build_map ( struct mpack_writer_t * writer )
@@ -178,6 +186,8 @@ document\binary\mpack\mpack_build_map(input_writer)
 
 Источник: [mpack-writer.h:783](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L783) · [mpack-writer.h:821](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L821)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_bdc3b3e486d7cbc8"></a>
 ## `mpack_builder_compound_pop`
@@ -186,7 +196,7 @@ document\binary\mpack\mpack_build_map(input_writer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
 
 ```c
 MPACK_INLINE void mpack_builder_compound_pop ( mpack_writer_t * writer )
@@ -204,7 +214,7 @@ document\binary\mpack\mpack_builder_compound_pop(input_writer)
 
 Источник: [mpack-writer.h:719](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L719)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
 
 <a id="method-capi_733a67333bb950fd"></a>
@@ -214,7 +224,7 @@ document\binary\mpack\mpack_builder_compound_pop(input_writer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
 
 ```c
 MPACK_INLINE void mpack_builder_compound_push ( mpack_writer_t * writer )
@@ -232,7 +242,7 @@ document\binary\mpack\mpack_builder_compound_push(input_writer)
 
 Источник: [mpack-writer.h:708](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L708)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
 
 <a id="method-capi_2f54a3195e816cc1"></a>
@@ -242,7 +252,7 @@ document\binary\mpack\mpack_builder_compound_push(input_writer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@struct_mpack_writer_t` | — |
+| `writer` | `@struct_mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
 
 ```c
 void mpack_complete_array ( struct mpack_writer_t * writer )
@@ -264,6 +274,8 @@ document\binary\mpack\mpack_complete_array(input_writer)
 
 Источник: [mpack-writer.h:823](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L823) · [mpack-writer.h:828](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L828)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_2e869dc675c38adb"></a>
 ## `mpack_complete_map`
@@ -272,7 +284,7 @@ document\binary\mpack\mpack_complete_array(input_writer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@struct_mpack_writer_t` | — |
+| `writer` | `@struct_mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
 
 ```c
 void mpack_complete_map ( struct mpack_writer_t * writer )
@@ -294,6 +306,8 @@ document\binary\mpack\mpack_complete_map(input_writer)
 
 Источник: [mpack-writer.h:830](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L830) · [mpack-writer.h:835](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L835)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_46747a9af8028c51"></a>
 ## `mpack_discard`
@@ -302,7 +316,7 @@ document\binary\mpack\mpack_complete_map(input_writer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 
 ```c
 void mpack_discard ( mpack_reader_t * reader )
@@ -322,6 +336,8 @@ document\binary\mpack\mpack_discard(input_reader)
 
 Источник: [mpack-reader.h:813](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L813) · [mpack-reader.h:817](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L817)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_b5547c56cca24bd5"></a>
 ## `mpack_done_array`
@@ -330,7 +346,7 @@ document\binary\mpack\mpack_discard(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 
 ```c
 MPACK_INLINE void mpack_done_array ( mpack_reader_t * reader )
@@ -352,6 +368,8 @@ document\binary\mpack\mpack_done_array(input_reader)
 
 Источник: [mpack-reader.h:756](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L756) · [mpack-reader.h:761](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L761)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_76e486aef97526b1"></a>
 ## `mpack_done_bin`
@@ -360,7 +378,7 @@ document\binary\mpack\mpack_done_array(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 
 ```c
 MPACK_INLINE void mpack_done_bin ( mpack_reader_t * reader )
@@ -384,6 +402,8 @@ document\binary\mpack\mpack_done_bin(input_reader)
 
 Источник: [mpack-reader.h:787](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L787) · [mpack-reader.h:794](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L794)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_d9269ae8662241ac"></a>
 ## `mpack_done_ext`
@@ -392,7 +412,7 @@ document\binary\mpack\mpack_done_bin(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 
 ```c
 MPACK_INLINE void mpack_done_ext ( mpack_reader_t * reader )
@@ -418,6 +438,8 @@ document\binary\mpack\mpack_done_ext(input_reader)
 
 Источник: [mpack-reader.h:799](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L799) · [mpack-reader.h:808](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L808)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_aa81a29cab74ad25"></a>
 ## `mpack_done_map`
@@ -426,7 +448,7 @@ document\binary\mpack\mpack_done_ext(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 
 ```c
 MPACK_INLINE void mpack_done_map ( mpack_reader_t * reader )
@@ -450,6 +472,8 @@ document\binary\mpack\mpack_done_map(input_reader)
 
 Источник: [mpack-reader.h:765](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L765) · [mpack-reader.h:772](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L772)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_8d5c5547070ece5b"></a>
 ## `mpack_done_str`
@@ -458,7 +482,7 @@ document\binary\mpack\mpack_done_map(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 
 ```c
 MPACK_INLINE void mpack_done_str ( mpack_reader_t * reader )
@@ -482,6 +506,8 @@ document\binary\mpack\mpack_done_str(input_reader)
 
 Источник: [mpack-reader.h:776](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L776) · [mpack-reader.h:783](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L783)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_90826e0023519bcc"></a>
 ## `mpack_done_type`
@@ -490,7 +516,7 @@ document\binary\mpack\mpack_done_str(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 | `type` | `mpack_type_t` | — |
 
 ```c
@@ -512,6 +538,8 @@ document\binary\mpack\mpack_done_type(input_reader input_type)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mpack-reader.h:742](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L742) · [mpack-reader.h:748](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L748)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
 
 <a id="method-capi_f23c0e829806d130"></a>
@@ -543,6 +571,8 @@ document\binary\mpack\mpack_error_to_string(input_error)
 
 Источник: [mpack-common.h:174](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L174) · [mpack-common.h:178](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L178)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_error_to_string](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L178)
+
 
 <a id="method-capi_9f6760b4349cb649"></a>
 ## `mpack_expect_array`
@@ -551,7 +581,7 @@ document\binary\mpack\mpack_error_to_string(input_error)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -578,6 +608,8 @@ document\binary\mpack\mpack_expect_array(input_reader)
 
 Источник: [mpack-expect.h:758](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L758) · [mpack-expect.h:773](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L773)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_array](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L773)
+
 
 <a id="method-capi_7ef73a778685a783"></a>
 ## `mpack_expect_array_alloc_impl`
@@ -586,7 +618,7 @@ document\binary\mpack\mpack_expect_array(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 | `element_size` | `size_t` | — |
 | `max_count` | `uint32_t` | — |
 | `out_count` | `@uint32_t` | — |
@@ -610,7 +642,7 @@ document\binary\mpack\mpack_expect_array_alloc_impl(input_reader input_element_s
 
 Источник: [mpack-expect.h:912](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L912) · [mpack-expect.h:914](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L914)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_array_alloc_impl](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L914)
 
 
 <a id="method-capi_d2dfe3f11d0f4cc4"></a>
@@ -620,7 +652,7 @@ document\binary\mpack\mpack_expect_array_alloc_impl(input_reader input_element_s
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 | `count` | `uint32_t` | — |
 
 ```c
@@ -646,6 +678,8 @@ document\binary\mpack\mpack_expect_array_match(input_reader input_count)
 
 Источник: [mpack-expect.h:805](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L805) · [mpack-expect.h:814](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L814)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_array_match](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L814)
+
 
 <a id="method-capi_6da1293e72cb83a7"></a>
 ## `mpack_expect_array_max`
@@ -654,7 +688,7 @@ document\binary\mpack\mpack_expect_array_match(input_reader input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 | `max_count` | `uint32_t` | — |
 
 **Тип результата LMX:** `uint32_t`.
@@ -684,6 +718,8 @@ document\binary\mpack\mpack_expect_array_max(input_reader input_max_count)
 
 Источник: [mpack-expect.h:789](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L789) · [mpack-expect.h:801](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L801)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_array_max](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L801)
+
 
 <a id="method-capi_fb47e23f4183e06d"></a>
 ## `mpack_expect_array_max_or_nil`
@@ -692,7 +728,7 @@ document\binary\mpack\mpack_expect_array_max(input_reader input_max_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 | `max_count` | `uint32_t` | — |
 | `count` | `@uint32_t` | — |
 
@@ -720,6 +756,8 @@ document\binary\mpack\mpack_expect_array_max_or_nil(input_reader input_max_count
 
 Источник: [mpack-expect.h:839](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L839) · [mpack-expect.h:852](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L852)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_array_max_or_nil](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L852)
+
 
 <a id="method-capi_1e82a50ef8dea3e4"></a>
 ## `mpack_expect_array_or_nil`
@@ -728,7 +766,7 @@ document\binary\mpack\mpack_expect_array_max_or_nil(input_reader input_max_count
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 | `count` | `@uint32_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -757,6 +795,8 @@ document\binary\mpack\mpack_expect_array_or_nil(input_reader input_count)
 
 Источник: [mpack-expect.h:816](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L816) · [mpack-expect.h:837](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L837)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_array_or_nil](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L837)
+
 
 <a id="method-capi_5c3868ed453f38fb"></a>
 ## `mpack_expect_array_range`
@@ -765,7 +805,7 @@ document\binary\mpack\mpack_expect_array_or_nil(input_reader input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 | `min_count` | `uint32_t` | — |
 | `max_count` | `uint32_t` | — |
 
@@ -796,6 +836,8 @@ document\binary\mpack\mpack_expect_array_range(input_reader input_min_count inpu
 
 Источник: [mpack-expect.h:775](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L775) · [mpack-expect.h:787](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L787)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_array_range](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L787)
+
 
 <a id="method-capi_61ba915b28277fbb"></a>
 ## `mpack_expect_bin`
@@ -804,7 +846,7 @@ document\binary\mpack\mpack_expect_array_range(input_reader input_min_count inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -830,6 +872,8 @@ document\binary\mpack\mpack_expect_bin(input_reader)
 
 Источник: [mpack-expect.h:1093](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1093) · [mpack-expect.h:1102](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1102)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_bin](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1102)
+
 
 <a id="method-capi_4bec8d8708d6a29a"></a>
 ## `mpack_expect_bin_alloc`
@@ -838,7 +882,7 @@ document\binary\mpack\mpack_expect_bin(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 | `maxsize` | `size_t` | — |
 | `size` | `@size_t` | — |
 
@@ -862,6 +906,8 @@ document\binary\mpack\mpack_expect_bin_alloc(input_reader input_maxsize input_si
 
 Источник: [mpack-expect.h:1161](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1161) · [mpack-expect.h:1164](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1164)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_bin_alloc](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1164)
+
 
 <a id="method-capi_80f6b11f7740e8a4"></a>
 ## `mpack_expect_bin_buf`
@@ -870,7 +916,7 @@ document\binary\mpack\mpack_expect_bin_alloc(input_reader input_maxsize input_si
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 | `buf` | `@char` | — |
 | `size` | `size_t` | — |
 
@@ -896,6 +942,8 @@ document\binary\mpack\mpack_expect_bin_buf(input_reader input_buf input_size)
 
 Источник: [mpack-expect.h:1140](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1140) · [mpack-expect.h:1147](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1147)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_bin_buf](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1147)
+
 
 <a id="method-capi_9df0f8b5a44253a4"></a>
 ## `mpack_expect_bin_max`
@@ -904,7 +952,7 @@ document\binary\mpack\mpack_expect_bin_buf(input_reader input_buf input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 | `maxsize` | `uint32_t` | — |
 
 **Тип результата LMX:** `uint32_t`.
@@ -931,6 +979,8 @@ document\binary\mpack\mpack_expect_bin_max(input_reader input_maxsize)
 
 Источник: [mpack-expect.h:1104](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1104) · [mpack-expect.h:1115](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1115)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_bin_max](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1115)
+
 
 <a id="method-capi_cda85440eb3820c2"></a>
 ## `mpack_expect_bin_size`
@@ -939,7 +989,7 @@ document\binary\mpack\mpack_expect_bin_max(input_reader input_maxsize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 | `count` | `uint32_t` | — |
 
 ```c
@@ -964,6 +1014,8 @@ document\binary\mpack\mpack_expect_bin_size(input_reader input_count)
 
 Источник: [mpack-expect.h:1124](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1124) · [mpack-expect.h:1135](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1135)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_bin_size](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1135)
+
 
 <a id="method-capi_0d3fce4a8d03949e"></a>
 ## `mpack_expect_bin_size_buf`
@@ -972,7 +1024,7 @@ document\binary\mpack\mpack_expect_bin_size(input_reader input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 | `buf` | `@char` | — |
 | `size` | `uint32_t` | — |
 
@@ -998,6 +1050,8 @@ document\binary\mpack\mpack_expect_bin_size_buf(input_reader input_buf input_siz
 
 Источник: [mpack-expect.h:1149](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1149) · [mpack-expect.h:1159](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1159)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_bin_size_buf](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1159)
+
 
 <a id="method-capi_f7b8a7cc8e78cdb5"></a>
 ## `mpack_expect_bool`
@@ -1006,7 +1060,7 @@ document\binary\mpack\mpack_expect_bin_size_buf(input_reader input_buf input_siz
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -1030,6 +1084,8 @@ document\binary\mpack\mpack_expect_bool(input_reader)
 
 Источник: [mpack-expect.h:580](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L580) · [mpack-expect.h:585](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L585)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_bool](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L585)
+
 
 <a id="method-capi_091135d7919d9047"></a>
 ## `mpack_expect_cstr`
@@ -1038,7 +1094,7 @@ document\binary\mpack\mpack_expect_bool(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 | `buf` | `@char` | — |
 | `size` | `size_t` | — |
 
@@ -1063,6 +1119,8 @@ document\binary\mpack\mpack_expect_cstr(input_reader input_buf input_size)
 
 Источник: [mpack-expect.h:1010](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1010) · [mpack-expect.h:1017](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1017)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_cstr](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1017)
+
 
 <a id="method-capi_41830da222113804"></a>
 ## `mpack_expect_cstr_alloc`
@@ -1071,7 +1129,7 @@ document\binary\mpack\mpack_expect_cstr(input_reader input_buf input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 | `maxsize` | `size_t` | — |
 
 **Тип результата LMX:** `@char`.
@@ -1099,6 +1157,8 @@ document\binary\mpack\mpack_expect_cstr_alloc(input_reader input_maxsize)
 
 Источник: [mpack-expect.h:1033](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1033) · [mpack-expect.h:1045](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1045)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_cstr_alloc](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1045)
+
 
 <a id="method-capi_0bd03dc4b30e7eec"></a>
 ## `mpack_expect_cstr_match`
@@ -1107,8 +1167,8 @@ document\binary\mpack\mpack_expect_cstr_alloc(input_reader input_maxsize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
-| `cstr` | `const_char_ptr` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
+| `cstr` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 ```c
 MPACK_INLINE void mpack_expect_cstr_match ( mpack_reader_t * reader , const char * cstr )
@@ -1130,6 +1190,8 @@ document\binary\mpack\mpack_expect_cstr_match(input_reader input_cstr)
 
 Источник: [mpack-expect.h:1072](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1072) · [mpack-expect.h:1079](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1079)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_cstr_match](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1079)
+
 
 <a id="method-capi_0c1f15de022dd6ca"></a>
 ## `mpack_expect_double`
@@ -1138,7 +1200,7 @@ document\binary\mpack\mpack_expect_cstr_match(input_reader input_cstr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 
 **Тип результата LMX:** `double`.
 
@@ -1164,6 +1226,8 @@ document\binary\mpack\mpack_expect_double(input_reader)
 
 Источник: [mpack-expect.h:163](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L163) · [mpack-expect.h:172](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L172)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_double](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L172)
+
 
 <a id="method-capi_014fbbff67a8ec84"></a>
 ## `mpack_expect_double_range`
@@ -1172,9 +1236,9 @@ document\binary\mpack\mpack_expect_double(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
-| `min_value` | `double` | — |
-| `max_value` | `double` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
+| `min_value` | `double` | Нижняя допустимая граница числового значения MessagePack. † |
+| `max_value` | `double` | Верхняя допустимая граница числового значения MessagePack. † |
 
 **Тип результата LMX:** `double`.
 
@@ -1200,6 +1264,8 @@ document\binary\mpack\mpack_expect_double_range(input_reader input_min_value inp
 
 Источник: [mpack-expect.h:475](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L475) · [mpack-expect.h:485](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L485)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_double_range](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L485)
+
 
 <a id="method-capi_3d75b5d0d87914cc"></a>
 ## `mpack_expect_double_strict`
@@ -1208,7 +1274,7 @@ document\binary\mpack\mpack_expect_double_range(input_reader input_min_value inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 
 **Тип результата LMX:** `double`.
 
@@ -1231,6 +1297,8 @@ document\binary\mpack\mpack_expect_double_strict(input_reader)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mpack-expect.h:186](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L186) · [mpack-expect.h:192](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L192)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_double_strict](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L192)
 
 
 <a id="method-capi_a7aff0bee924c185"></a>
@@ -1285,6 +1353,8 @@ document\binary\mpack\mpack_expect_enum(input_reader input_strings input_count)
 
 Источник: [mpack-expect.h:1349](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1349) · [mpack-expect.h:1381](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1381)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_enum](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1381)
+
 
 <a id="method-capi_d666452d7ad60b87"></a>
 ## `mpack_expect_enum_optional`
@@ -1338,6 +1408,8 @@ document\binary\mpack\mpack_expect_enum_optional(input_reader input_strings inpu
 
 Источник: [mpack-expect.h:1383](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1383) · [mpack-expect.h:1416](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1416)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_enum_optional](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1416)
+
 
 <a id="method-capi_a8726fbcbe222ffa"></a>
 ## `mpack_expect_ext`
@@ -1346,7 +1418,7 @@ document\binary\mpack\mpack_expect_enum_optional(input_reader input_strings inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 | `type` | `@int8_t` | — |
 
 **Тип результата LMX:** `uint32_t`.
@@ -1381,6 +1453,8 @@ document\binary\mpack\mpack_expect_ext(input_reader input_type)
 
 Источник: [mpack-expect.h:1176](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1176) · [mpack-expect.h:1200](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1200)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_ext](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1200)
+
 
 <a id="method-capi_4361cac24b2e205b"></a>
 ## `mpack_expect_ext_alloc`
@@ -1389,7 +1463,7 @@ document\binary\mpack\mpack_expect_ext(input_reader input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 | `type` | `@int8_t` | — |
 | `maxsize` | `size_t` | — |
 | `size` | `@size_t` | — |
@@ -1426,6 +1500,8 @@ document\binary\mpack\mpack_expect_ext_alloc(input_reader input_type input_maxsi
 
 Источник: [mpack-expect.h:1296](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1296) · [mpack-expect.h:1318](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1318)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_ext_alloc](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1318)
+
 
 <a id="method-capi_fc65c45bc0a16276"></a>
 ## `mpack_expect_ext_buf`
@@ -1434,7 +1510,7 @@ document\binary\mpack\mpack_expect_ext_alloc(input_reader input_type input_maxsi
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 | `type` | `@int8_t` | — |
 | `buf` | `@char` | — |
 | `size` | `size_t` | — |
@@ -1471,6 +1547,8 @@ document\binary\mpack\mpack_expect_ext_buf(input_reader input_type input_buf inp
 
 Источник: [mpack-expect.h:1270](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1270) · [mpack-expect.h:1292](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1292)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_ext_buf](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1292)
+
 
 <a id="method-capi_48979184e1fc201f"></a>
 ## `mpack_expect_ext_max`
@@ -1479,7 +1557,7 @@ document\binary\mpack\mpack_expect_ext_buf(input_reader input_type input_buf inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 | `type` | `@int8_t` | — |
 | `maxsize` | `uint32_t` | — |
 
@@ -1517,6 +1595,8 @@ document\binary\mpack\mpack_expect_ext_max(input_reader input_type input_maxsize
 
 Источник: [mpack-expect.h:1202](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1202) · [mpack-expect.h:1228](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1228)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_ext_max](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1228)
+
 
 <a id="method-capi_35c52940cbb864c7"></a>
 ## `mpack_expect_ext_size`
@@ -1525,7 +1605,7 @@ document\binary\mpack\mpack_expect_ext_max(input_reader input_type input_maxsize
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 | `type` | `@int8_t` | — |
 | `count` | `uint32_t` | — |
 
@@ -1561,6 +1641,8 @@ document\binary\mpack\mpack_expect_ext_size(input_reader input_type input_count)
 
 Источник: [mpack-expect.h:1237](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1237) · [mpack-expect.h:1263](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1263)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_ext_size](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1263)
+
 
 <a id="method-capi_1463c23e7fbfb69b"></a>
 ## `mpack_expect_false`
@@ -1569,7 +1651,7 @@ document\binary\mpack\mpack_expect_ext_size(input_reader input_type input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 
 ```c
 void mpack_expect_false ( mpack_reader_t * reader )
@@ -1589,6 +1671,8 @@ document\binary\mpack\mpack_expect_false(input_reader)
 
 Источник: [mpack-expect.h:592](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L592) · [mpack-expect.h:595](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L595)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_false](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L595)
+
 
 <a id="method-capi_5c7c5c8dc24cefdd"></a>
 ## `mpack_expect_float`
@@ -1597,7 +1681,7 @@ document\binary\mpack\mpack_expect_false(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 
 **Тип результата LMX:** `float`.
 
@@ -1623,6 +1707,8 @@ document\binary\mpack\mpack_expect_float(input_reader)
 
 Источник: [mpack-expect.h:150](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L150) · [mpack-expect.h:159](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L159)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_float](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L159)
+
 
 <a id="method-capi_037a3434d1c147ad"></a>
 ## `mpack_expect_float_range`
@@ -1631,9 +1717,9 @@ document\binary\mpack\mpack_expect_float(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
-| `min_value` | `float` | — |
-| `max_value` | `float` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
+| `min_value` | `float` | Нижняя допустимая граница числового значения MessagePack. † |
+| `max_value` | `float` | Верхняя допустимая граница числового значения MessagePack. † |
 
 **Тип результата LMX:** `float`.
 
@@ -1659,6 +1745,8 @@ document\binary\mpack\mpack_expect_float_range(input_reader input_min_value inpu
 
 Источник: [mpack-expect.h:461](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L461) · [mpack-expect.h:471](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L471)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_float_range](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L471)
+
 
 <a id="method-capi_d4af8c0353aa4bdd"></a>
 ## `mpack_expect_float_strict`
@@ -1667,7 +1755,7 @@ document\binary\mpack\mpack_expect_float_range(input_reader input_min_value inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 
 **Тип результата LMX:** `float`.
 
@@ -1691,6 +1779,8 @@ document\binary\mpack\mpack_expect_float_strict(input_reader)
 
 Источник: [mpack-expect.h:176](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L176) · [mpack-expect.h:182](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L182)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_float_strict](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L182)
+
 
 <a id="method-capi_a3a6feee3452cf2c"></a>
 ## `mpack_expect_i16`
@@ -1699,7 +1789,7 @@ document\binary\mpack\mpack_expect_float_strict(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 
 **Тип результата LMX:** `int16_t`.
 
@@ -1725,6 +1815,8 @@ document\binary\mpack\mpack_expect_i16(input_reader)
 
 Источник: [mpack-expect.h:119](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L119) · [mpack-expect.h:127](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L127)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_i16](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L127)
+
 
 <a id="method-capi_87e689fb634e9887"></a>
 ## `mpack_expect_i16_max`
@@ -1733,8 +1825,8 @@ document\binary\mpack\mpack_expect_i16(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
-| `max_value` | `int16_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
+| `max_value` | `int16_t` | Верхняя допустимая граница числового значения MessagePack. † |
 
 **Тип результата LMX:** `int16_t`.
 
@@ -1760,6 +1852,8 @@ document\binary\mpack\mpack_expect_i16_max(input_reader input_max_value)
 
 Источник: [mpack-expect.h:409](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L409) · [mpack-expect.h:418](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L418)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_i16_max](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L418)
+
 
 <a id="method-capi_6047ed46ee3f45d2"></a>
 ## `mpack_expect_i16_range`
@@ -1768,9 +1862,9 @@ document\binary\mpack\mpack_expect_i16_max(input_reader input_max_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
-| `min_value` | `int16_t` | — |
-| `max_value` | `int16_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
+| `min_value` | `int16_t` | Нижняя допустимая граница числового значения MessagePack. † |
+| `max_value` | `int16_t` | Верхняя допустимая граница числового значения MessagePack. † |
 
 **Тип результата LMX:** `int16_t`.
 
@@ -1796,6 +1890,8 @@ document\binary\mpack\mpack_expect_i16_range(input_reader input_min_value input_
 
 Источник: [mpack-expect.h:350](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L350) · [mpack-expect.h:358](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L358)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_i16_range](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L358)
+
 
 <a id="method-capi_bb4ab89d1895a207"></a>
 ## `mpack_expect_i32`
@@ -1804,7 +1900,7 @@ document\binary\mpack\mpack_expect_i16_range(input_reader input_min_value input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -1830,6 +1926,8 @@ document\binary\mpack\mpack_expect_i32(input_reader)
 
 Источник: [mpack-expect.h:129](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L129) · [mpack-expect.h:137](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L137)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_i32](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L137)
+
 
 <a id="method-capi_9d4a18b8308423c7"></a>
 ## `mpack_expect_i32_max`
@@ -1838,8 +1936,8 @@ document\binary\mpack\mpack_expect_i32(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
-| `max_value` | `int32_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
+| `max_value` | `int32_t` | Верхняя допустимая граница числового значения MessagePack. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -1865,6 +1963,8 @@ document\binary\mpack\mpack_expect_i32_max(input_reader input_max_value)
 
 Источник: [mpack-expect.h:422](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L422) · [mpack-expect.h:431](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L431)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_i32_max](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L431)
+
 
 <a id="method-capi_667c1e9bbb335a78"></a>
 ## `mpack_expect_i32_range`
@@ -1873,9 +1973,9 @@ document\binary\mpack\mpack_expect_i32_max(input_reader input_max_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
-| `min_value` | `int32_t` | — |
-| `max_value` | `int32_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
+| `min_value` | `int32_t` | Нижняя допустимая граница числового значения MessagePack. † |
+| `max_value` | `int32_t` | Верхняя допустимая граница числового значения MessagePack. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -1901,6 +2001,8 @@ document\binary\mpack\mpack_expect_i32_range(input_reader input_min_value input_
 
 Источник: [mpack-expect.h:360](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L360) · [mpack-expect.h:368](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L368)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_i32_range](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L368)
+
 
 <a id="method-capi_20876c501cd88a1d"></a>
 ## `mpack_expect_i64`
@@ -1909,7 +2011,7 @@ document\binary\mpack\mpack_expect_i32_range(input_reader input_min_value input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 
 **Тип результата LMX:** `int64_t`.
 
@@ -1935,6 +2037,8 @@ document\binary\mpack\mpack_expect_i64(input_reader)
 
 Источник: [mpack-expect.h:139](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L139) · [mpack-expect.h:147](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L147)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_i64](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L147)
+
 
 <a id="method-capi_1570642d089f3d89"></a>
 ## `mpack_expect_i64_max`
@@ -1943,8 +2047,8 @@ document\binary\mpack\mpack_expect_i64(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
-| `max_value` | `int64_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
+| `max_value` | `int64_t` | Верхняя допустимая граница числового значения MessagePack. † |
 
 **Тип результата LMX:** `int64_t`.
 
@@ -1970,6 +2074,8 @@ document\binary\mpack\mpack_expect_i64_max(input_reader input_max_value)
 
 Источник: [mpack-expect.h:435](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L435) · [mpack-expect.h:444](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L444)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_i64_max](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L444)
+
 
 <a id="method-capi_cb257899bf67ab6f"></a>
 ## `mpack_expect_i64_range`
@@ -1978,9 +2084,9 @@ document\binary\mpack\mpack_expect_i64_max(input_reader input_max_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
-| `min_value` | `int64_t` | — |
-| `max_value` | `int64_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
+| `min_value` | `int64_t` | Нижняя допустимая граница числового значения MessagePack. † |
+| `max_value` | `int64_t` | Верхняя допустимая граница числового значения MessagePack. † |
 
 **Тип результата LMX:** `int64_t`.
 
@@ -2006,6 +2112,8 @@ document\binary\mpack\mpack_expect_i64_range(input_reader input_min_value input_
 
 Источник: [mpack-expect.h:370](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L370) · [mpack-expect.h:378](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L378)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_i64_range](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L378)
+
 
 <a id="method-capi_506a0204980a8777"></a>
 ## `mpack_expect_i8`
@@ -2014,7 +2122,7 @@ document\binary\mpack\mpack_expect_i64_range(input_reader input_min_value input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 
 **Тип результата LMX:** `int8_t`.
 
@@ -2040,6 +2148,8 @@ document\binary\mpack\mpack_expect_i8(input_reader)
 
 Источник: [mpack-expect.h:109](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L109) · [mpack-expect.h:117](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L117)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_i8](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L117)
+
 
 <a id="method-capi_314b963af18503c1"></a>
 ## `mpack_expect_i8_max`
@@ -2048,8 +2158,8 @@ document\binary\mpack\mpack_expect_i8(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
-| `max_value` | `int8_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
+| `max_value` | `int8_t` | Верхняя допустимая граница числового значения MessagePack. † |
 
 **Тип результата LMX:** `int8_t`.
 
@@ -2075,6 +2185,8 @@ document\binary\mpack\mpack_expect_i8_max(input_reader input_max_value)
 
 Источник: [mpack-expect.h:396](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L396) · [mpack-expect.h:405](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L405)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_i8_max](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L405)
+
 
 <a id="method-capi_5a3e8af6a0752132"></a>
 ## `mpack_expect_i8_range`
@@ -2083,9 +2195,9 @@ document\binary\mpack\mpack_expect_i8_max(input_reader input_max_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
-| `min_value` | `int8_t` | — |
-| `max_value` | `int8_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
+| `min_value` | `int8_t` | Нижняя допустимая граница числового значения MessagePack. † |
+| `max_value` | `int8_t` | Верхняя допустимая граница числового значения MessagePack. † |
 
 **Тип результата LMX:** `int8_t`.
 
@@ -2111,6 +2223,8 @@ document\binary\mpack\mpack_expect_i8_range(input_reader input_min_value input_m
 
 Источник: [mpack-expect.h:340](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L340) · [mpack-expect.h:348](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L348)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_i8_range](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L348)
+
 
 <a id="method-capi_f2bf8284f9403728"></a>
 ## `mpack_expect_int`
@@ -2119,7 +2233,7 @@ document\binary\mpack\mpack_expect_i8_range(input_reader input_min_value input_m
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2145,6 +2259,8 @@ document\binary\mpack\mpack_expect_int(input_reader)
 
 Источник: [mpack-expect.h:520](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L520) · [mpack-expect.h:528](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L528)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_int](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L528)
+
 
 <a id="method-capi_a081dd9a25a06bbd"></a>
 ## `mpack_expect_int_match`
@@ -2153,8 +2269,8 @@ document\binary\mpack\mpack_expect_int(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
-| `value` | `int64_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
+| `value` | `int64_t` | Скалярное значение, записываемое в выходные данные MessagePack. † |
 
 ```c
 void mpack_expect_int_match ( mpack_reader_t * reader , int64_t value )
@@ -2176,6 +2292,8 @@ document\binary\mpack\mpack_expect_int_match(input_reader input_value)
 
 Источник: [mpack-expect.h:558](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L558) · [mpack-expect.h:564](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L564)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_int_match](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L564)
+
 
 <a id="method-capi_25ec711bdab9964b"></a>
 ## `mpack_expect_int_max`
@@ -2184,8 +2302,8 @@ document\binary\mpack\mpack_expect_int_match(input_reader input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
-| `max_value` | `int` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
+| `max_value` | `int` | Верхняя допустимая граница числового значения MessagePack. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2211,6 +2329,8 @@ document\binary\mpack\mpack_expect_int_max(input_reader input_max_value)
 
 Источник: [mpack-expect.h:448](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L448) · [mpack-expect.h:456](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L456)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_int_max](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L456)
+
 
 <a id="method-capi_00ca852fbe767f76"></a>
 ## `mpack_expect_int_range`
@@ -2219,9 +2339,9 @@ document\binary\mpack\mpack_expect_int_max(input_reader input_max_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
-| `min_value` | `int` | — |
-| `max_value` | `int` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
+| `min_value` | `int` | Нижняя допустимая граница числового значения MessagePack. † |
+| `max_value` | `int` | Верхняя допустимая граница числового значения MessagePack. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2246,6 +2366,8 @@ document\binary\mpack\mpack_expect_int_range(input_reader input_min_value input_
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mpack-expect.h:380](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L380) · [mpack-expect.h:388](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L388)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_int_range](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L388)
 
 
 <a id="method-capi_728bef234dd6cd2e"></a>
@@ -2290,6 +2412,8 @@ document\binary\mpack\mpack_expect_key_cstr(input_reader input_keys input_found 
 
 Источник: [mpack-expect.h:1445](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1445) · [mpack-expect.h:1471](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1471)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_key_cstr](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1471)
+
 
 <a id="method-capi_ffe428eb0d09b6d3"></a>
 ## `mpack_expect_key_uint`
@@ -2330,6 +2454,8 @@ document\binary\mpack\mpack_expect_key_uint(input_reader input_found input_count
 
 Источник: [mpack-expect.h:1418](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1418) · [mpack-expect.h:1443](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1443)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_key_uint](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1443)
+
 
 <a id="method-capi_2695176d71d17b37"></a>
 ## `mpack_expect_map`
@@ -2338,7 +2464,7 @@ document\binary\mpack\mpack_expect_key_uint(input_reader input_found input_count
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -2370,6 +2496,8 @@ document\binary\mpack\mpack_expect_map(input_reader)
 
 Источник: [mpack-expect.c:367](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.c#L367) · [mpack-expect.h:631](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L631) · [mpack-expect.h:653](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L653)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_map](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L653)
+
 
 <a id="method-capi_ebcda0a4de06fc59"></a>
 ## `mpack_expect_map_match`
@@ -2378,7 +2506,7 @@ document\binary\mpack\mpack_expect_map(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 | `count` | `uint32_t` | — |
 
 ```c
@@ -2405,6 +2533,8 @@ document\binary\mpack\mpack_expect_map_match(input_reader input_count)
 
 Источник: [mpack-expect.h:695](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L695) · [mpack-expect.h:709](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L709)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_map_match](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L709)
+
 
 <a id="method-capi_a9c8835183203dd0"></a>
 ## `mpack_expect_map_max`
@@ -2413,7 +2543,7 @@ document\binary\mpack\mpack_expect_map_match(input_reader input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 | `max_count` | `uint32_t` | — |
 
 **Тип результата LMX:** `uint32_t`.
@@ -2444,6 +2574,8 @@ document\binary\mpack\mpack_expect_map_max(input_reader input_max_count)
 
 Источник: [mpack-expect.h:674](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L674) · [mpack-expect.h:691](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L691)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_map_max](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L691)
+
 
 <a id="method-capi_83f1122d9b0e9f9f"></a>
 ## `mpack_expect_map_max_or_nil`
@@ -2452,7 +2584,7 @@ document\binary\mpack\mpack_expect_map_max(input_reader input_max_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 | `max_count` | `uint32_t` | — |
 | `count` | `@uint32_t` | — |
 
@@ -2482,6 +2614,8 @@ document\binary\mpack\mpack_expect_map_max_or_nil(input_reader input_max_count i
 
 Источник: [mpack-expect.h:738](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L738) · [mpack-expect.h:756](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L756)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_map_max_or_nil](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L756)
+
 
 <a id="method-capi_e6daeed1dae0a129"></a>
 ## `mpack_expect_map_or_nil`
@@ -2490,7 +2624,7 @@ document\binary\mpack\mpack_expect_map_max_or_nil(input_reader input_max_count i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 | `count` | `@uint32_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -2521,6 +2655,8 @@ document\binary\mpack\mpack_expect_map_or_nil(input_reader input_count)
 
 Источник: [mpack-expect.h:711](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L711) · [mpack-expect.h:736](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L736)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_map_or_nil](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L736)
+
 
 <a id="method-capi_fe34f26774ae497e"></a>
 ## `mpack_expect_map_range`
@@ -2529,7 +2665,7 @@ document\binary\mpack\mpack_expect_map_or_nil(input_reader input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 | `min_count` | `uint32_t` | — |
 | `max_count` | `uint32_t` | — |
 
@@ -2561,6 +2697,8 @@ document\binary\mpack\mpack_expect_map_range(input_reader input_min_count input_
 
 Источник: [mpack-expect.h:655](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L655) · [mpack-expect.h:672](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L672)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_map_range](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L672)
+
 
 <a id="method-capi_8e8b572be8ba15ca"></a>
 ## `mpack_expect_nil`
@@ -2569,7 +2707,7 @@ document\binary\mpack\mpack_expect_map_range(input_reader input_min_count input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 
 ```c
 void mpack_expect_nil ( mpack_reader_t * reader )
@@ -2591,6 +2729,8 @@ document\binary\mpack\mpack_expect_nil(input_reader)
 
 Источник: [mpack-expect.c:320](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.c#L320) · [mpack-expect.h:575](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L575) · [mpack-expect.h:578](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L578)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_nil](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L578)
+
 
 <a id="method-capi_2d6645d0c452875a"></a>
 ## `mpack_expect_raw_double`
@@ -2599,7 +2739,7 @@ document\binary\mpack\mpack_expect_nil(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -2623,6 +2763,8 @@ document\binary\mpack\mpack_expect_raw_double(input_reader)
 
 Источник: [mpack-expect.h:206](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L206) · [mpack-expect.h:212](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L212)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_raw_double](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L212)
+
 
 <a id="method-capi_a4c9af48cacde3dd"></a>
 ## `mpack_expect_raw_float`
@@ -2631,7 +2773,7 @@ document\binary\mpack\mpack_expect_raw_double(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -2655,6 +2797,8 @@ document\binary\mpack\mpack_expect_raw_float(input_reader)
 
 Источник: [mpack-expect.h:196](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L196) · [mpack-expect.h:202](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L202)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_raw_float](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L202)
+
 
 <a id="method-capi_53a88264dfa354b5"></a>
 ## `mpack_expect_str`
@@ -2663,7 +2807,7 @@ document\binary\mpack\mpack_expect_raw_float(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -2693,6 +2837,8 @@ document\binary\mpack\mpack_expect_str(input_reader)
 
 Источник: [mpack-expect.c:489](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.c#L489) · [mpack-expect.h:925](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L925) · [mpack-expect.h:936](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L936)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_str](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L936)
+
 
 <a id="method-capi_af21388162d283a7"></a>
 ## `mpack_expect_str_buf`
@@ -2701,9 +2847,9 @@ document\binary\mpack\mpack_expect_str(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 | `buf` | `@char` | — |
-| `bufsize` | `size_t` | — |
+| `bufsize` | `size_t` | Длина или размер данных, на которые ссылается `buf`. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -2729,6 +2875,8 @@ document\binary\mpack\mpack_expect_str_buf(input_reader input_buf input_bufsize)
 
 Источник: [mpack-expect.h:938](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L938) · [mpack-expect.h:947](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L947)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_str_buf](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L947)
+
 
 <a id="method-capi_b74af754eae42b81"></a>
 ## `mpack_expect_str_length`
@@ -2737,7 +2885,7 @@ document\binary\mpack\mpack_expect_str_buf(input_reader input_buf input_bufsize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 | `count` | `uint32_t` | — |
 
 ```c
@@ -2762,6 +2910,8 @@ document\binary\mpack\mpack_expect_str_length(input_reader input_count)
 
 Источник: [mpack-expect.h:986](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L986) · [mpack-expect.h:997](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L997)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_str_length](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L997)
+
 
 <a id="method-capi_bae4a17def543ac5"></a>
 ## `mpack_expect_str_match`
@@ -2770,8 +2920,8 @@ document\binary\mpack\mpack_expect_str_length(input_reader input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
-| `str` | `const_char_ptr` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
+| `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 | `length` | `size_t` | — |
 
 ```c
@@ -2794,6 +2944,8 @@ document\binary\mpack\mpack_expect_str_match(input_reader input_str input_length
 
 Источник: [mpack-expect.h:1002](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1002) · [mpack-expect.h:1008](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1008)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_str_match](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1008)
+
 
 <a id="method-capi_566153917c9bf9ac"></a>
 ## `mpack_expect_str_max`
@@ -2802,7 +2954,7 @@ document\binary\mpack\mpack_expect_str_match(input_reader input_str input_length
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 | `maxsize` | `uint32_t` | — |
 
 **Тип результата LMX:** `uint32_t`.
@@ -2830,6 +2982,8 @@ document\binary\mpack\mpack_expect_str_max(input_reader input_maxsize)
 
 Источник: [mpack-expect.h:966](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L966) · [mpack-expect.h:977](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L977)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_str_max](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L977)
+
 
 <a id="method-capi_5fa7a2d8d2b5f434"></a>
 ## `mpack_expect_tag`
@@ -2838,8 +2992,8 @@ document\binary\mpack\mpack_expect_str_max(input_reader input_maxsize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
-| `tag` | `mpack_tag_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
+| `tag` | `mpack_tag_t` | Тег значения MessagePack: тип закодированного значения и связанное скалярное значение либо длина. † |
 
 ```c
 void mpack_expect_tag ( mpack_reader_t * reader , mpack_tag_t tag )
@@ -2870,6 +3024,8 @@ document\binary\mpack\mpack_expect_tag(input_reader input_tag)
 
 Источник: [mpack-expect.h:1330](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1330) · [mpack-expect.h:1347](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1347)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_tag](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1347)
+
 
 <a id="method-capi_e1b2d28b4599b0a6"></a>
 ## `mpack_expect_timestamp`
@@ -2878,7 +3034,7 @@ document\binary\mpack\mpack_expect_tag(input_reader input_tag)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 
 **Тип результата LMX:** `mpack_timestamp_t`.
 
@@ -2902,6 +3058,8 @@ document\binary\mpack\mpack_expect_timestamp(input_reader)
 
 Источник: [mpack-expect.h:607](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L607) · [mpack-expect.h:612](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L612)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_timestamp](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L612)
+
 
 <a id="method-capi_3fc710510143c7a5"></a>
 ## `mpack_expect_timestamp_truncate`
@@ -2910,7 +3068,7 @@ document\binary\mpack\mpack_expect_timestamp(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 
 **Тип результата LMX:** `int64_t`.
 
@@ -2934,6 +3092,8 @@ document\binary\mpack\mpack_expect_timestamp_truncate(input_reader)
 
 Источник: [mpack-expect.h:614](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L614) · [mpack-expect.h:619](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L619)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_timestamp_truncate](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L619)
+
 
 <a id="method-capi_79f2e7587c7af157"></a>
 ## `mpack_expect_true`
@@ -2942,7 +3102,7 @@ document\binary\mpack\mpack_expect_timestamp_truncate(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 
 ```c
 void mpack_expect_true ( mpack_reader_t * reader )
@@ -2962,6 +3122,8 @@ document\binary\mpack\mpack_expect_true(input_reader)
 
 Источник: [mpack-expect.h:587](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L587) · [mpack-expect.h:590](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L590)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_true](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L590)
+
 
 <a id="method-capi_09bab1f53ec43ac3"></a>
 ## `mpack_expect_u16`
@@ -2970,7 +3132,7 @@ document\binary\mpack\mpack_expect_true(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 
 **Тип результата LMX:** `uint16_t`.
 
@@ -2996,6 +3158,8 @@ document\binary\mpack\mpack_expect_u16(input_reader)
 
 Источник: [mpack-expect.h:79](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L79) · [mpack-expect.h:87](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L87)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_u16](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L87)
+
 
 <a id="method-capi_47fd46011a639476"></a>
 ## `mpack_expect_u16_max`
@@ -3004,8 +3168,8 @@ document\binary\mpack\mpack_expect_u16(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
-| `max_value` | `uint16_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
+| `max_value` | `uint16_t` | Верхняя допустимая граница числового значения MessagePack. † |
 
 **Тип результата LMX:** `uint16_t`.
 
@@ -3031,6 +3195,8 @@ document\binary\mpack\mpack_expect_u16_max(input_reader input_max_value)
 
 Источник: [mpack-expect.h:292](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L292) · [mpack-expect.h:300](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L300)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_u16_max](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L300)
+
 
 <a id="method-capi_4bac13dc6229960b"></a>
 ## `mpack_expect_u16_range`
@@ -3039,9 +3205,9 @@ document\binary\mpack\mpack_expect_u16_max(input_reader input_max_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
-| `min_value` | `uint16_t` | — |
-| `max_value` | `uint16_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
+| `min_value` | `uint16_t` | Нижняя допустимая граница числового значения MessagePack. † |
+| `max_value` | `uint16_t` | Верхняя допустимая граница числового значения MessagePack. † |
 
 **Тип результата LMX:** `uint16_t`.
 
@@ -3067,6 +3233,8 @@ document\binary\mpack\mpack_expect_u16_range(input_reader input_min_value input_
 
 Источник: [mpack-expect.h:234](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L234) · [mpack-expect.h:242](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L242)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_u16_range](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L242)
+
 
 <a id="method-capi_75d3b006576e23e5"></a>
 ## `mpack_expect_u32`
@@ -3075,7 +3243,7 @@ document\binary\mpack\mpack_expect_u16_range(input_reader input_min_value input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -3101,6 +3269,8 @@ document\binary\mpack\mpack_expect_u32(input_reader)
 
 Источник: [mpack-expect.h:89](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L89) · [mpack-expect.h:97](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L97)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_u32](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L97)
+
 
 <a id="method-capi_84737ce81f332b69"></a>
 ## `mpack_expect_u32_max`
@@ -3109,8 +3279,8 @@ document\binary\mpack\mpack_expect_u32(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
-| `max_value` | `uint32_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
+| `max_value` | `uint32_t` | Верхняя допустимая граница числового значения MessagePack. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -3136,6 +3306,8 @@ document\binary\mpack\mpack_expect_u32_max(input_reader input_max_value)
 
 Источник: [mpack-expect.h:304](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L304) · [mpack-expect.h:312](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L312)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_u32_max](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L312)
+
 
 <a id="method-capi_f72275830625a29c"></a>
 ## `mpack_expect_u32_range`
@@ -3144,9 +3316,9 @@ document\binary\mpack\mpack_expect_u32_max(input_reader input_max_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
-| `min_value` | `uint32_t` | — |
-| `max_value` | `uint32_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
+| `min_value` | `uint32_t` | Нижняя допустимая граница числового значения MessagePack. † |
+| `max_value` | `uint32_t` | Верхняя допустимая граница числового значения MessagePack. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -3172,6 +3344,8 @@ document\binary\mpack\mpack_expect_u32_range(input_reader input_min_value input_
 
 Источник: [mpack-expect.h:244](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L244) · [mpack-expect.h:252](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L252)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_u32_range](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L252)
+
 
 <a id="method-capi_a84ea7f7ebec7c62"></a>
 ## `mpack_expect_u64`
@@ -3180,7 +3354,7 @@ document\binary\mpack\mpack_expect_u32_range(input_reader input_min_value input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -3206,6 +3380,8 @@ document\binary\mpack\mpack_expect_u64(input_reader)
 
 Источник: [mpack-expect.h:99](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L99) · [mpack-expect.h:107](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L107)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_u64](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L107)
+
 
 <a id="method-capi_b750c55b3350c29e"></a>
 ## `mpack_expect_u64_max`
@@ -3214,8 +3390,8 @@ document\binary\mpack\mpack_expect_u64(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
-| `max_value` | `uint64_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
+| `max_value` | `uint64_t` | Верхняя допустимая граница числового значения MessagePack. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -3241,6 +3417,8 @@ document\binary\mpack\mpack_expect_u64_max(input_reader input_max_value)
 
 Источник: [mpack-expect.h:316](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L316) · [mpack-expect.h:324](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L324)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_u64_max](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L324)
+
 
 <a id="method-capi_f7491fc550158fc5"></a>
 ## `mpack_expect_u64_range`
@@ -3249,9 +3427,9 @@ document\binary\mpack\mpack_expect_u64_max(input_reader input_max_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
-| `min_value` | `uint64_t` | — |
-| `max_value` | `uint64_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
+| `min_value` | `uint64_t` | Нижняя допустимая граница числового значения MessagePack. † |
+| `max_value` | `uint64_t` | Верхняя допустимая граница числового значения MessagePack. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -3277,6 +3455,8 @@ document\binary\mpack\mpack_expect_u64_range(input_reader input_min_value input_
 
 Источник: [mpack-expect.h:254](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L254) · [mpack-expect.h:262](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L262)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_u64_range](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L262)
+
 
 <a id="method-capi_d570d5884efe3c5d"></a>
 ## `mpack_expect_u8`
@@ -3285,7 +3465,7 @@ document\binary\mpack\mpack_expect_u64_range(input_reader input_min_value input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -3313,6 +3493,8 @@ document\binary\mpack\mpack_expect_u8(input_reader)
 
 Источник: [mpack-expect.c:74](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.c#L74) · [mpack-expect.h:69](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L69) · [mpack-expect.h:77](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L77)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_u8](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L77)
+
 
 <a id="method-capi_6403a3d0fc9843b4"></a>
 ## `mpack_expect_u8_max`
@@ -3321,8 +3503,8 @@ document\binary\mpack\mpack_expect_u8(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
-| `max_value` | `uint8_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
+| `max_value` | `uint8_t` | Верхняя допустимая граница числового значения MessagePack. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -3348,6 +3530,8 @@ document\binary\mpack\mpack_expect_u8_max(input_reader input_max_value)
 
 Источник: [mpack-expect.h:280](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L280) · [mpack-expect.h:288](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L288)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_u8_max](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L288)
+
 
 <a id="method-capi_9054a6c98d5921b6"></a>
 ## `mpack_expect_u8_range`
@@ -3356,9 +3540,9 @@ document\binary\mpack\mpack_expect_u8_max(input_reader input_max_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
-| `min_value` | `uint8_t` | — |
-| `max_value` | `uint8_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
+| `min_value` | `uint8_t` | Нижняя допустимая граница числового значения MessagePack. † |
+| `max_value` | `uint8_t` | Верхняя допустимая граница числового значения MessagePack. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -3384,6 +3568,8 @@ document\binary\mpack\mpack_expect_u8_range(input_reader input_min_value input_m
 
 Источник: [mpack-expect.h:224](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L224) · [mpack-expect.h:232](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L232)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_u8_range](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L232)
+
 
 <a id="method-capi_fc299a26c547ba2b"></a>
 ## `mpack_expect_uint`
@@ -3392,7 +3578,7 @@ document\binary\mpack\mpack_expect_u8_range(input_reader input_min_value input_m
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -3418,6 +3604,8 @@ document\binary\mpack\mpack_expect_uint(input_reader)
 
 Источник: [mpack-expect.h:501](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L501) · [mpack-expect.h:509](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L509)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_uint](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L509)
+
 
 <a id="method-capi_628b53b4d678f805"></a>
 ## `mpack_expect_uint_match`
@@ -3426,8 +3614,8 @@ document\binary\mpack\mpack_expect_uint(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
-| `value` | `uint64_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
+| `value` | `uint64_t` | Скалярное значение, записываемое в выходные данные MessagePack. † |
 
 ```c
 void mpack_expect_uint_match ( mpack_reader_t * reader , uint64_t value )
@@ -3451,6 +3639,8 @@ document\binary\mpack\mpack_expect_uint_match(input_reader input_value)
 
 Источник: [mpack-expect.c:307](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.c#L307) · [mpack-expect.h:550](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L550) · [mpack-expect.h:556](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L556)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_uint_match](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L556)
+
 
 <a id="method-capi_02a4967853584783"></a>
 ## `mpack_expect_uint_max`
@@ -3459,8 +3649,8 @@ document\binary\mpack\mpack_expect_uint_match(input_reader input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
-| `max_value` | `uint` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
+| `max_value` | `uint` | Верхняя допустимая граница числового значения MessagePack. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -3486,6 +3676,8 @@ document\binary\mpack\mpack_expect_uint_max(input_reader input_max_value)
 
 Источник: [mpack-expect.h:328](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L328) · [mpack-expect.h:336](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L336)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_uint_max](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L336)
+
 
 <a id="method-capi_9304db0c9d430523"></a>
 ## `mpack_expect_uint_range`
@@ -3494,9 +3686,9 @@ document\binary\mpack\mpack_expect_uint_max(input_reader input_max_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
-| `min_value` | `uint` | — |
-| `max_value` | `uint` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
+| `min_value` | `uint` | Нижняя допустимая граница числового значения MessagePack. † |
+| `max_value` | `uint` | Верхняя допустимая граница числового значения MessagePack. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -3522,6 +3714,8 @@ document\binary\mpack\mpack_expect_uint_range(input_reader input_min_value input
 
 Источник: [mpack-expect.h:264](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L264) · [mpack-expect.h:272](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L272)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_uint_range](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L272)
+
 
 <a id="method-capi_d6ca39c32a2b0212"></a>
 ## `mpack_expect_utf8`
@@ -3530,9 +3724,9 @@ document\binary\mpack\mpack_expect_uint_range(input_reader input_min_value input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 | `buf` | `@char` | — |
-| `bufsize` | `size_t` | — |
+| `bufsize` | `size_t` | Длина или размер данных, на которые ссылается `buf`. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -3563,6 +3757,8 @@ document\binary\mpack\mpack_expect_utf8(input_reader input_buf input_bufsize)
 
 Источник: [mpack-expect.h:949](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L949) · [mpack-expect.h:964](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L964)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_utf8](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L964)
+
 
 <a id="method-capi_fe8a49510e768682"></a>
 ## `mpack_expect_utf8_cstr`
@@ -3571,7 +3767,7 @@ document\binary\mpack\mpack_expect_utf8(input_reader input_buf input_bufsize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 | `buf` | `@char` | — |
 | `size` | `size_t` | — |
 
@@ -3598,6 +3794,8 @@ document\binary\mpack\mpack_expect_utf8_cstr(input_reader input_buf input_size)
 
 Источник: [mpack-expect.h:1019](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1019) · [mpack-expect.h:1030](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1030)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_utf8_cstr](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1030)
+
 
 <a id="method-capi_56d5a1ef07d611bb"></a>
 ## `mpack_expect_utf8_cstr_alloc`
@@ -3606,7 +3804,7 @@ document\binary\mpack\mpack_expect_utf8_cstr(input_reader input_buf input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 | `maxsize` | `size_t` | — |
 
 **Тип результата LMX:** `@char`.
@@ -3638,6 +3836,8 @@ document\binary\mpack\mpack_expect_utf8_cstr_alloc(input_reader input_maxsize)
 
 Источник: [mpack-expect.h:1047](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1047) · [mpack-expect.h:1069](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1069)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_utf8_cstr_alloc](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1069)
+
 
 <a id="method-capi_d71cbb29de71125c"></a>
 ## `mpack_finish_array`
@@ -3646,7 +3846,7 @@ document\binary\mpack\mpack_expect_utf8_cstr_alloc(input_reader input_maxsize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
 
 ```c
 MPACK_INLINE void mpack_finish_array ( mpack_writer_t * writer )
@@ -3672,6 +3872,8 @@ document\binary\mpack\mpack_finish_array(input_writer)
 
 Источник: [mpack-writer.h:731](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L731) · [mpack-writer.h:742](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L742)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_7ccd7367ff5cd067"></a>
 ## `mpack_finish_bin`
@@ -3680,7 +3882,7 @@ document\binary\mpack\mpack_finish_array(input_writer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
 
 ```c
 MPACK_INLINE void mpack_finish_bin ( mpack_writer_t * writer )
@@ -3707,6 +3909,8 @@ document\binary\mpack\mpack_finish_bin(input_writer)
 
 Источник: [mpack-writer.h:1039](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L1039) · [mpack-writer.h:1050](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L1050)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_2a8809877d0dec24"></a>
 ## `mpack_finish_ext`
@@ -3715,7 +3919,7 @@ document\binary\mpack\mpack_finish_bin(input_writer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
 
 ```c
 MPACK_INLINE void mpack_finish_ext ( mpack_writer_t * writer )
@@ -3744,6 +3948,8 @@ document\binary\mpack\mpack_finish_ext(input_writer)
 
 Источник: [mpack-writer.h:1055](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L1055) · [mpack-writer.h:1068](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L1068)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_9e61dcedef2fc997"></a>
 ## `mpack_finish_map`
@@ -3752,7 +3958,7 @@ document\binary\mpack\mpack_finish_ext(input_writer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
 
 ```c
 MPACK_INLINE void mpack_finish_map ( mpack_writer_t * writer )
@@ -3778,6 +3984,8 @@ document\binary\mpack\mpack_finish_map(input_writer)
 
 Источник: [mpack-writer.h:747](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L747) · [mpack-writer.h:758](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L758)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_9b51951e7af6ef4c"></a>
 ## `mpack_finish_str`
@@ -3786,7 +3994,7 @@ document\binary\mpack\mpack_finish_map(input_writer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
 
 ```c
 MPACK_INLINE void mpack_finish_str ( mpack_writer_t * writer )
@@ -3813,6 +4021,8 @@ document\binary\mpack\mpack_finish_str(input_writer)
 
 Источник: [mpack-writer.h:1024](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L1024) · [mpack-writer.h:1035](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L1035)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_614d576dd6da1bd1"></a>
 ## `mpack_finish_type`
@@ -3821,7 +4031,7 @@ document\binary\mpack\mpack_finish_str(input_writer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
 | `type` | `mpack_type_t` | — |
 
 ```c
@@ -3845,6 +4055,8 @@ document\binary\mpack\mpack_finish_type(input_writer input_type)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mpack-writer.h:1073](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L1073) · [mpack-writer.h:1082](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L1082)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
 
 <a id="method-capi_ac084f2e86f8c33d"></a>
@@ -3876,6 +4088,8 @@ document\binary\mpack\mpack_load_double(input_p)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_load_double](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L961)
+
 
 <a id="method-capi_d6ad5b8b18ae7ae7"></a>
 ## `mpack_load_float`
@@ -3905,6 +4119,8 @@ document\binary\mpack\mpack_load_float(input_p)
 Источник: [mpack-common.h:948](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L948)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_load_float](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L948)
 
 
 <a id="method-capi_ea1d35da5185199d"></a>
@@ -3936,6 +4152,8 @@ document\binary\mpack\mpack_load_i16(input_p)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_load_i16](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L939)
+
 
 <a id="method-capi_81dc0dbe66d1c079"></a>
 ## `mpack_load_i32`
@@ -3965,6 +4183,8 @@ document\binary\mpack\mpack_load_i32(input_p)
 Источник: [mpack-common.h:940](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L940)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_load_i32](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L940)
 
 
 <a id="method-capi_807438a07dbf2212"></a>
@@ -3996,6 +4216,8 @@ document\binary\mpack\mpack_load_i64(input_p)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_load_i64](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L941)
+
 
 <a id="method-capi_596d455ce88dd80c"></a>
 ## `mpack_load_i8`
@@ -4025,6 +4247,8 @@ document\binary\mpack\mpack_load_i8(input_p)
 Источник: [mpack-common.h:938](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L938)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_load_i8](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L938)
 
 
 <a id="method-capi_ee5b3617036a9f8a"></a>
@@ -4056,6 +4280,8 @@ document\binary\mpack\mpack_load_u16(input_p)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_load_u16](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L851)
+
 
 <a id="method-capi_fabc9d138d370636"></a>
 ## `mpack_load_u32`
@@ -4086,6 +4312,8 @@ document\binary\mpack\mpack_load_u32(input_p)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_load_u32](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L862)
+
 
 <a id="method-capi_ea2de03725d4048e"></a>
 ## `mpack_load_u64`
@@ -4115,6 +4343,8 @@ document\binary\mpack\mpack_load_u64(input_p)
 Источник: [mpack-common.h:875](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L875)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_load_u64](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L875)
 
 
 <a id="method-capi_64e6d84257f9a2fe"></a>
@@ -4147,6 +4377,8 @@ document\binary\mpack\mpack_load_u8(input_p)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mpack-common.h:838](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L838) · [mpack-common.h:847](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L847)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_load_u8](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L847)
 
 
 <a id="method-capi_7f3c487420302135"></a>
@@ -4183,6 +4415,8 @@ document\binary\mpack\mpack_memcmp(input_s1 input_s2 input_n)
 
 Источник: [mpack-platform.c:139](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-platform.c#L139) · [mpack-platform.h:1744](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-platform.h#L1744) · [mpack-platform.h:1750](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-platform.h#L1750)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_c28efe8fadb386c2"></a>
 ## `mpack_memcpy`
@@ -4214,6 +4448,8 @@ document\binary\mpack\mpack_memcpy(input_s1 input_s2 input_n)
 Источник: [mpack-platform.h:1756](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-platform.h#L1756)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: memcpy (связанная операция C)](https://devdocs.io/c/string/byte/memcpy) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
 
 <a id="method-capi_2fcbb0bef9570f2f"></a>
@@ -4247,6 +4483,8 @@ document\binary\mpack\mpack_memmove(input_s1 input_s2 input_n)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: memmove (связанная операция C)](https://devdocs.io/c/string/byte/memmove) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_be280d428c24c804"></a>
 ## `mpack_memset`
@@ -4279,6 +4517,8 @@ document\binary\mpack\mpack_memset(input_s input_c input_n)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: memset (связанная операция C)](https://devdocs.io/c/string/byte/memset) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_9ba97b3760a75dc0"></a>
 ## `mpack_node`
@@ -4287,7 +4527,7 @@ document\binary\mpack\mpack_memset(input_s input_c input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `@mpack_tree_t` | — |
+| `tree` | `@mpack_tree_t` | Дерево разобранного сообщения MessagePack и его узлов. † |
 | `data` | `@mpack_node_data_t` | — |
 
 **Тип результата LMX:** `mpack_node_t`.
@@ -4310,6 +4550,8 @@ document\binary\mpack\mpack_node(input_tree input_data)
 
 Источник: [mpack-node.h:275](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L275) · [mpack-node.h:277](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L277)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L277)
+
 
 <a id="method-capi_79df40cf6e596f3c"></a>
 ## `mpack_node_array_at`
@@ -4318,7 +4560,7 @@ document\binary\mpack\mpack_node(input_tree input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 | `index` | `size_t` | — |
 
 **Тип результата LMX:** `mpack_node_t`.
@@ -4341,6 +4583,8 @@ document\binary\mpack\mpack_node_array_at(input_node input_index)
 
 Источник: [mpack-node.h:1241](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1241) · [mpack-node.h:1247](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1247)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_array_at](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1247)
+
 
 <a id="method-capi_7dae45329ca425ed"></a>
 ## `mpack_node_array_length`
@@ -4349,7 +4593,7 @@ document\binary\mpack\mpack_node_array_at(input_node input_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -4371,6 +4615,8 @@ document\binary\mpack\mpack_node_array_length(input_node)
 
 Источник: [mpack-node.h:1235](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1235) · [mpack-node.h:1239](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1239)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_array_length](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1239)
+
 
 <a id="method-capi_93f14c8e733b5d77"></a>
 ## `mpack_node_bin_data`
@@ -4379,7 +4625,7 @@ document\binary\mpack\mpack_node_array_length(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -4405,6 +4651,8 @@ document\binary\mpack\mpack_node_bin_data(input_node)
 
 Источник: [mpack-node.h:1037](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1037) · [mpack-node.h:1045](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1045)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_bin_data](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1045)
+
 
 <a id="method-capi_af3c39b2306fc97e"></a>
 ## `mpack_node_bin_size`
@@ -4413,7 +4661,7 @@ document\binary\mpack\mpack_node_bin_data(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -4439,6 +4687,8 @@ document\binary\mpack\mpack_node_bin_size(input_node)
 
 Источник: [mpack-node.h:974](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L974) · [mpack-node.h:981](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L981)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_bin_size](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L981)
+
 
 <a id="method-capi_ce02b7a2c86b3c41"></a>
 ## `mpack_node_bool`
@@ -4447,7 +4697,7 @@ document\binary\mpack\mpack_node_bin_size(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -4468,6 +4718,8 @@ document\binary\mpack\mpack_node_bool(input_node)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mpack-node.h:733](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L733) · [mpack-node.h:737](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L737)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_bool](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L737)
 
 
 <a id="method-capi_b2b9103f80b2e8fb"></a>
@@ -4505,6 +4757,8 @@ document\binary\mpack\mpack_node_check_utf8(input_node)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mpack-node.c:1484](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.c#L1484) · [mpack-node.h:923](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L923) · [mpack-node.h:938](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L938)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_check_utf8](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L938)
 
 
 <a id="method-capi_cb484e513fece29f"></a>
@@ -4547,6 +4801,8 @@ document\binary\mpack\mpack_node_check_utf8_cstr(input_node)
 
 Источник: [mpack-node.h:940](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L940) · [mpack-node.h:961](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L961)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_check_utf8_cstr](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L961)
+
 
 <a id="method-capi_00d8b877bd248087"></a>
 ## `mpack_node_child`
@@ -4555,7 +4811,7 @@ document\binary\mpack\mpack_node_check_utf8_cstr(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 | `child` | `size_t` | — |
 
 **Тип результата LMX:** `@mpack_node_data_t`.
@@ -4576,7 +4832,7 @@ document\binary\mpack\mpack_node_child(input_node input_child)
 
 Источник: [mpack-node.h:284](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L284)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_child](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L284)
 
 
 <a id="method-capi_ffdfde5972b41143"></a>
@@ -4612,6 +4868,8 @@ document\binary\mpack\mpack_node_copy_cstr(input_node input_buffer input_size)
 
 Источник: [mpack-node.h:1077](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1077) · [mpack-node.h:1090](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1090)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_copy_cstr](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1090)
+
 
 <a id="method-capi_c8a4f37271c30ed7"></a>
 ## `mpack_node_copy_data`
@@ -4645,6 +4903,8 @@ document\binary\mpack\mpack_node_copy_data(input_node input_buffer input_bufsize
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mpack-node.h:1047](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1047) · [mpack-node.h:1060](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1060)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_copy_data](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1060)
 
 
 <a id="method-capi_8f9c982eb98e40a3"></a>
@@ -4680,6 +4940,8 @@ document\binary\mpack\mpack_node_copy_utf8(input_node input_buffer input_bufsize
 
 Источник: [mpack-node.h:1062](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1062) · [mpack-node.h:1075](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1075)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_copy_utf8](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1075)
+
 
 <a id="method-capi_480aa80db5d7062f"></a>
 ## `mpack_node_copy_utf8_cstr`
@@ -4713,6 +4975,8 @@ document\binary\mpack\mpack_node_copy_utf8_cstr(input_node input_buffer input_si
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mpack-node.h:1092](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1092) · [mpack-node.h:1105](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1105)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_copy_utf8_cstr](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1105)
 
 
 <a id="method-capi_8d0c2fe08085358d"></a>
@@ -4749,6 +5013,8 @@ document\binary\mpack\mpack_node_cstr_alloc(input_node input_maxsize)
 
 Источник: [mpack-node.h:1127](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1127) · [mpack-node.h:1144](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1144)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_cstr_alloc](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1144)
+
 
 <a id="method-capi_f4196c915908a2a7"></a>
 ## `mpack_node_data`
@@ -4757,7 +5023,7 @@ document\binary\mpack\mpack_node_cstr_alloc(input_node input_maxsize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -4789,6 +5055,8 @@ document\binary\mpack\mpack_node_data(input_node)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mpack-node.h:1020](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1020) · [mpack-node.h:1035](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1035)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_data](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1035)
 
 
 <a id="method-capi_ccd7288e2051b7f7"></a>
@@ -4825,6 +5093,8 @@ document\binary\mpack\mpack_node_data_alloc(input_node input_maxsize)
 
 Источник: [mpack-node.h:1108](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1108) · [mpack-node.h:1125](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1125)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_data_alloc](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1125)
+
 
 <a id="method-capi_20f98a896add7a56"></a>
 ## `mpack_node_data_len`
@@ -4833,7 +5103,7 @@ document\binary\mpack\mpack_node_data_alloc(input_node input_maxsize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -4859,6 +5129,8 @@ document\binary\mpack\mpack_node_data_len(input_node)
 
 Источник: [mpack-node.h:983](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L983) · [mpack-node.h:991](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L991)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_data_len](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L991)
+
 
 <a id="method-capi_6aac51c75d0f5278"></a>
 ## `mpack_node_double`
@@ -4867,7 +5139,7 @@ document\binary\mpack\mpack_node_data_len(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 
 **Тип результата LMX:** `double`.
 
@@ -4893,6 +5165,8 @@ document\binary\mpack\mpack_node_double(input_node)
 
 Источник: [mpack-node.h:831](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L831) · [mpack-node.h:840](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L840)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_double](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L840)
+
 
 <a id="method-capi_6bb53feff265e377"></a>
 ## `mpack_node_double_strict`
@@ -4901,7 +5175,7 @@ document\binary\mpack\mpack_node_double(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 
 **Тип результата LMX:** `double`.
 
@@ -4924,6 +5198,8 @@ document\binary\mpack\mpack_node_double_strict(input_node)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mpack-node.h:854](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L854) · [mpack-node.h:860](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L860)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_double_strict](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L860)
 
 
 <a id="method-capi_16ca5f6cda78d682"></a>
@@ -4974,6 +5250,8 @@ document\binary\mpack\mpack_node_enum(input_node input_strings input_count)
 
 Источник: [mpack-node.h:1167](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1167) · [mpack-node.h:1195](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1195)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_enum](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1195)
+
 
 <a id="method-capi_6f94fe316114a355"></a>
 ## `mpack_node_enum_optional`
@@ -5023,6 +5301,8 @@ document\binary\mpack\mpack_node_enum_optional(input_node input_strings input_co
 
 Источник: [mpack-node.h:1197](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1197) · [mpack-node.h:1224](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1224)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_enum_optional](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1224)
+
 
 <a id="method-capi_530e32f60811d25b"></a>
 ## `mpack_node_error`
@@ -5031,7 +5311,7 @@ document\binary\mpack\mpack_node_enum_optional(input_node input_strings input_co
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 
 **Тип результата LMX:** `mpack_error_t`.
 
@@ -5053,6 +5333,8 @@ document\binary\mpack\mpack_node_error(input_node)
 
 Источник: [mpack-node.h:616](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L616) · [mpack-node.h:619](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L619)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_error](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L619)
+
 
 <a id="method-capi_16da897cde454de5"></a>
 ## `mpack_node_exttype`
@@ -5061,7 +5343,7 @@ document\binary\mpack\mpack_node_error(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 
 **Тип результата LMX:** `int8_t`.
 
@@ -5087,6 +5369,8 @@ document\binary\mpack\mpack_node_exttype(input_node)
 
 Источник: [mpack-node.h:964](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L964) · [mpack-node.h:971](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L971)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_exttype](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L971)
+
 
 <a id="method-capi_164f4814c9a716d7"></a>
 ## `mpack_node_false`
@@ -5095,7 +5379,7 @@ document\binary\mpack\mpack_node_exttype(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 
 ```c
 void mpack_node_false ( mpack_node_t node )
@@ -5115,6 +5399,8 @@ document\binary\mpack\mpack_node_false(input_node)
 
 Источник: [mpack-node.h:745](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L745) · [mpack-node.h:749](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L749)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_false](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L749)
+
 
 <a id="method-capi_287311ae38ac5d6a"></a>
 ## `mpack_node_flag_error`
@@ -5123,7 +5409,7 @@ document\binary\mpack\mpack_node_false(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 | `error` | `mpack_error_t` | — |
 
 ```c
@@ -5150,6 +5436,8 @@ document\binary\mpack\mpack_node_flag_error(input_node input_error)
 
 Источник: [mpack-node.c:1245](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.c#L1245) · [mpack-node.h:604](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L604) · [mpack-node.h:614](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L614)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_flag_error](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L614)
+
 
 <a id="method-capi_af0b15b7790bbe91"></a>
 ## `mpack_node_float`
@@ -5158,7 +5446,7 @@ document\binary\mpack\mpack_node_flag_error(input_node input_error)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 
 **Тип результата LMX:** `float`.
 
@@ -5184,6 +5472,8 @@ document\binary\mpack\mpack_node_float(input_node)
 
 Источник: [mpack-node.h:818](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L818) · [mpack-node.h:827](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L827)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_float](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L827)
+
 
 <a id="method-capi_4b04ad0b331df716"></a>
 ## `mpack_node_float_strict`
@@ -5192,7 +5482,7 @@ document\binary\mpack\mpack_node_float(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 
 **Тип результата LMX:** `float`.
 
@@ -5216,6 +5506,8 @@ document\binary\mpack\mpack_node_float_strict(input_node)
 
 Источник: [mpack-node.h:844](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L844) · [mpack-node.h:850](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L850)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_float_strict](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L850)
+
 
 <a id="method-capi_a7ed9dadfaab1940"></a>
 ## `mpack_node_i16`
@@ -5224,7 +5516,7 @@ document\binary\mpack\mpack_node_float_strict(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 
 **Тип результата LMX:** `int16_t`.
 
@@ -5246,6 +5538,8 @@ document\binary\mpack\mpack_node_i16(input_node)
 
 Источник: [mpack-node.h:769](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L769) · [mpack-node.h:773](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L773)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_i16](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L773)
+
 
 <a id="method-capi_7630c3d72d5f80c0"></a>
 ## `mpack_node_i32`
@@ -5254,7 +5548,7 @@ document\binary\mpack\mpack_node_i16(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -5276,6 +5570,8 @@ document\binary\mpack\mpack_node_i32(input_node)
 
 Источник: [mpack-node.h:781](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L781) · [mpack-node.h:785](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L785)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_i32](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L785)
+
 
 <a id="method-capi_12a442d19496eb1d"></a>
 ## `mpack_node_i64`
@@ -5284,7 +5580,7 @@ document\binary\mpack\mpack_node_i32(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 
 **Тип результата LMX:** `int64_t`.
 
@@ -5306,6 +5602,8 @@ document\binary\mpack\mpack_node_i64(input_node)
 
 Источник: [mpack-node.h:793](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L793) · [mpack-node.h:797](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L797)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_i64](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L797)
+
 
 <a id="method-capi_ae4c26f8b0f7656c"></a>
 ## `mpack_node_i8`
@@ -5314,7 +5612,7 @@ document\binary\mpack\mpack_node_i64(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 
 **Тип результата LMX:** `int8_t`.
 
@@ -5336,6 +5634,8 @@ document\binary\mpack\mpack_node_i8(input_node)
 
 Источник: [mpack-node.h:757](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L757) · [mpack-node.h:761](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L761)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_i8](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L761)
+
 
 <a id="method-capi_cd7a806da6e72490"></a>
 ## `mpack_node_int`
@@ -5344,7 +5644,7 @@ document\binary\mpack\mpack_node_i8(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5370,6 +5670,8 @@ document\binary\mpack\mpack_node_int(input_node)
 
 Источник: [mpack-node.h:808](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L808) · [mpack-node.h:815](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L815)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_int](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L815)
+
 
 <a id="method-capi_80aa5a21cf072030"></a>
 ## `mpack_node_is_missing`
@@ -5378,7 +5680,7 @@ document\binary\mpack\mpack_node_int(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -5402,6 +5704,8 @@ document\binary\mpack\mpack_node_is_missing(input_node)
 
 Источник: [mpack-node.h:709](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L709) · [mpack-node.h:715](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L715)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_is_missing](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L715)
+
 
 <a id="method-capi_e215a315c702297c"></a>
 ## `mpack_node_is_nil`
@@ -5410,7 +5714,7 @@ document\binary\mpack\mpack_node_is_missing(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -5434,6 +5738,8 @@ document\binary\mpack\mpack_node_is_nil(input_node)
 
 Источник: [mpack-node.h:701](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L701) · [mpack-node.h:707](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L707)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_is_nil](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L707)
+
 
 <a id="method-capi_7aee2ef055431f3a"></a>
 ## `mpack_node_map_contains_cstr`
@@ -5442,8 +5748,8 @@ document\binary\mpack\mpack_node_is_nil(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
-| `cstr` | `const_char_ptr` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
+| `cstr` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -5469,6 +5775,8 @@ document\binary\mpack\mpack_node_map_contains_cstr(input_node input_cstr)
 
 Источник: [mpack-node.h:1444](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1444) · [mpack-node.h:1454](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1454)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_map_contains_cstr](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1454)
+
 
 <a id="method-capi_49d24221fa5ea29c"></a>
 ## `mpack_node_map_contains_int`
@@ -5477,7 +5785,7 @@ document\binary\mpack\mpack_node_map_contains_cstr(input_node input_cstr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 | `num` | `int64_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -5504,6 +5812,8 @@ document\binary\mpack\mpack_node_map_contains_int(input_node input_num)
 
 Источник: [mpack-node.h:1408](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1408) · [mpack-node.h:1418](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1418)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_map_contains_int](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1418)
+
 
 <a id="method-capi_9b48f7ccf16fea57"></a>
 ## `mpack_node_map_contains_str`
@@ -5512,8 +5822,8 @@ document\binary\mpack\mpack_node_map_contains_int(input_node input_num)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
-| `str` | `const_char_ptr` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
+| `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 | `length` | `size_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -5540,6 +5850,8 @@ document\binary\mpack\mpack_node_map_contains_str(input_node input_str input_len
 
 Источник: [mpack-node.h:1432](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1432) · [mpack-node.h:1442](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1442)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_map_contains_str](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1442)
+
 
 <a id="method-capi_cc8771a224cf82b3"></a>
 ## `mpack_node_map_contains_uint`
@@ -5548,7 +5860,7 @@ document\binary\mpack\mpack_node_map_contains_str(input_node input_str input_len
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 | `num` | `uint64_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -5575,6 +5887,8 @@ document\binary\mpack\mpack_node_map_contains_uint(input_node input_num)
 
 Источник: [mpack-node.h:1420](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1420) · [mpack-node.h:1430](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1430)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_map_contains_uint](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1430)
+
 
 <a id="method-capi_e1688af0beb96e2f"></a>
 ## `mpack_node_map_count`
@@ -5583,7 +5897,7 @@ document\binary\mpack\mpack_node_map_contains_uint(input_node input_num)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -5605,6 +5919,8 @@ document\binary\mpack\mpack_node_map_count(input_node)
 
 Источник: [mpack-node.h:1249](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1249) · [mpack-node.h:1253](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1253)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_map_count](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1253)
+
 
 <a id="method-capi_62e5d3015c2fde2a"></a>
 ## `mpack_node_map_cstr`
@@ -5613,8 +5929,8 @@ document\binary\mpack\mpack_node_map_count(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
-| `cstr` | `const_char_ptr` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
+| `cstr` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 **Тип результата LMX:** `mpack_node_t`.
 
@@ -5642,6 +5958,8 @@ document\binary\mpack\mpack_node_map_cstr(input_node input_cstr)
 
 Источник: [mpack-node.h:1374](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1374) · [mpack-node.h:1389](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1389)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_map_cstr](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1389)
+
 
 <a id="method-capi_5dbf72629ba11efd"></a>
 ## `mpack_node_map_cstr_optional`
@@ -5650,8 +5968,8 @@ document\binary\mpack\mpack_node_map_cstr(input_node input_cstr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
-| `cstr` | `const_char_ptr` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
+| `cstr` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 **Тип результата LMX:** `mpack_node_t`.
 
@@ -5679,6 +5997,8 @@ document\binary\mpack\mpack_node_map_cstr_optional(input_node input_cstr)
 
 Источник: [mpack-node.h:1391](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1391) · [mpack-node.h:1406](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1406)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_map_cstr_optional](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1406)
+
 
 <a id="method-capi_267a029e11ae0277"></a>
 ## `mpack_node_map_int`
@@ -5687,7 +6007,7 @@ document\binary\mpack\mpack_node_map_cstr_optional(input_node input_cstr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 | `num` | `int64_t` | — |
 
 **Тип результата LMX:** `mpack_node_t`.
@@ -5716,6 +6036,8 @@ document\binary\mpack\mpack_node_map_int(input_node input_num)
 
 Источник: [mpack-node.h:1275](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1275) · [mpack-node.h:1289](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1289)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_map_int](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1289)
+
 
 <a id="method-capi_14c75f56627f68b5"></a>
 ## `mpack_node_map_int_optional`
@@ -5724,7 +6046,7 @@ document\binary\mpack\mpack_node_map_int(input_node input_num)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 | `num` | `int64_t` | — |
 
 **Тип результата LMX:** `mpack_node_t`.
@@ -5753,6 +6075,8 @@ document\binary\mpack\mpack_node_map_int_optional(input_node input_num)
 
 Источник: [mpack-node.h:1291](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1291) · [mpack-node.h:1306](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1306)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_map_int_optional](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1306)
+
 
 <a id="method-capi_50280feed42a49a1"></a>
 ## `mpack_node_map_key_at`
@@ -5761,7 +6085,7 @@ document\binary\mpack\mpack_node_map_int_optional(input_node input_num)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 | `index` | `size_t` | — |
 
 **Тип результата LMX:** `mpack_node_t`.
@@ -5788,6 +6112,8 @@ document\binary\mpack\mpack_node_map_key_at(input_node input_index)
 
 Источник: [mpack-node.h:1255](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1255) · [mpack-node.h:1263](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1263)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_map_key_at](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1263)
+
 
 <a id="method-capi_be5967df3d5709d6"></a>
 ## `mpack_node_map_str`
@@ -5796,8 +6122,8 @@ document\binary\mpack\mpack_node_map_key_at(input_node input_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
-| `str` | `const_char_ptr` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
+| `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 | `length` | `size_t` | — |
 
 **Тип результата LMX:** `mpack_node_t`.
@@ -5826,6 +6152,8 @@ document\binary\mpack\mpack_node_map_str(input_node input_str input_length)
 
 Источник: [mpack-node.h:1341](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1341) · [mpack-node.h:1355](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1355)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_map_str](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1355)
+
 
 <a id="method-capi_3bc6b4d00a11c600"></a>
 ## `mpack_node_map_str_optional`
@@ -5834,8 +6162,8 @@ document\binary\mpack\mpack_node_map_str(input_node input_str input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
-| `str` | `const_char_ptr` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
+| `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 | `length` | `size_t` | — |
 
 **Тип результата LMX:** `mpack_node_t`.
@@ -5864,6 +6192,8 @@ document\binary\mpack\mpack_node_map_str_optional(input_node input_str input_len
 
 Источник: [mpack-node.h:1357](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1357) · [mpack-node.h:1372](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1372)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_map_str_optional](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1372)
+
 
 <a id="method-capi_29dfc06e65708c01"></a>
 ## `mpack_node_map_uint`
@@ -5872,7 +6202,7 @@ document\binary\mpack\mpack_node_map_str_optional(input_node input_str input_len
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 | `num` | `uint64_t` | — |
 
 **Тип результата LMX:** `mpack_node_t`.
@@ -5901,6 +6231,8 @@ document\binary\mpack\mpack_node_map_uint(input_node input_num)
 
 Источник: [mpack-node.h:1308](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1308) · [mpack-node.h:1322](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1322)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_map_uint](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1322)
+
 
 <a id="method-capi_52ed19c92f1e2d73"></a>
 ## `mpack_node_map_uint_optional`
@@ -5909,7 +6241,7 @@ document\binary\mpack\mpack_node_map_uint(input_node input_num)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 | `num` | `uint64_t` | — |
 
 **Тип результата LMX:** `mpack_node_t`.
@@ -5938,6 +6270,8 @@ document\binary\mpack\mpack_node_map_uint_optional(input_node input_num)
 
 Источник: [mpack-node.h:1324](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1324) · [mpack-node.h:1339](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1339)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_map_uint_optional](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1339)
+
 
 <a id="method-capi_7e696fc0231a534e"></a>
 ## `mpack_node_map_value_at`
@@ -5946,7 +6280,7 @@ document\binary\mpack\mpack_node_map_uint_optional(input_node input_num)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 | `index` | `size_t` | — |
 
 **Тип результата LMX:** `mpack_node_t`.
@@ -5973,6 +6307,8 @@ document\binary\mpack\mpack_node_map_value_at(input_node input_index)
 
 Источник: [mpack-node.h:1265](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1265) · [mpack-node.h:1273](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1273)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_map_value_at](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1273)
+
 
 <a id="method-capi_2ac2e5d68a7d174d"></a>
 ## `mpack_node_missing`
@@ -5981,7 +6317,7 @@ document\binary\mpack\mpack_node_map_value_at(input_node input_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 
 ```c
 void mpack_node_missing ( mpack_node_t node )
@@ -6003,6 +6339,8 @@ document\binary\mpack\mpack_node_missing(input_node)
 
 Источник: [mpack-node.h:725](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L725) · [mpack-node.h:731](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L731)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_missing](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L731)
+
 
 <a id="method-capi_33554f47e6c5a28f"></a>
 ## `mpack_node_nil`
@@ -6011,7 +6349,7 @@ document\binary\mpack\mpack_node_missing(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 
 ```c
 void mpack_node_nil ( mpack_node_t node )
@@ -6033,6 +6371,8 @@ document\binary\mpack\mpack_node_nil(input_node)
 
 Источник: [mpack-node.h:717](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L717) · [mpack-node.h:723](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L723)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_nil](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L723)
+
 
 <a id="method-capi_e76dfc26f5fe8800"></a>
 ## `mpack_node_print`
@@ -6041,7 +6381,7 @@ document\binary\mpack\mpack_node_nil(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 
 ```c
 MPACK_INLINE void mpack_node_print ( mpack_node_t node )
@@ -6063,6 +6403,8 @@ document\binary\mpack\mpack_node_print(input_node)
 
 Источник: [mpack-node.h:675](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L675) · [mpack-node.h:680](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L680)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_print](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L680)
+
 
 <a id="method-capi_2851b6ad43af7e3c"></a>
 ## `mpack_node_print_to_buffer`
@@ -6071,9 +6413,9 @@ document\binary\mpack\mpack_node_print(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 | `buffer` | `@char` | — |
-| `buffer_size` | `size_t` | — |
+| `buffer_size` | `size_t` | Длина или размер данных, на которые ссылается `buffer`. † |
 
 ```c
 void mpack_node_print_to_buffer ( mpack_node_t node , char * buffer , size_t buffer_size )
@@ -6097,6 +6439,8 @@ document\binary\mpack\mpack_node_print_to_buffer(input_node input_buffer input_b
 
 Источник: [mpack-node.h:632](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L632) · [mpack-node.h:642](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L642)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_print_to_buffer](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L642)
+
 
 <a id="method-capi_3ba239ecef69a9a5"></a>
 ## `mpack_node_print_to_callback`
@@ -6105,7 +6449,7 @@ document\binary\mpack\mpack_node_print_to_buffer(input_node input_buffer input_b
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 | `callback` | `mpack_print_callback_t` | — |
 | `context` | `@` | — |
 
@@ -6131,6 +6475,8 @@ document\binary\mpack\mpack_node_print_to_callback(input_node input_callback inp
 
 Источник: [mpack-node.h:644](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L644) · [mpack-node.h:653](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L653)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_print_to_callback](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L653)
+
 
 <a id="method-capi_2acf1e6dcb89e3d6"></a>
 ## `mpack_node_print_to_file`
@@ -6139,8 +6485,8 @@ document\binary\mpack\mpack_node_print_to_callback(input_node input_callback inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
-| `file` | `@FILE` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
+| `file` | `@FILE` | Файловый поток C, используемый операцией. † |
 
 ```c
 void mpack_node_print_to_file ( mpack_node_t node , FILE * file )
@@ -6162,6 +6508,8 @@ document\binary\mpack\mpack_node_print_to_file(input_node input_file)
 
 Источник: [mpack-node.h:655](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L655) · [mpack-node.h:662](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L662)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_print_to_file](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L662)
+
 
 <a id="method-capi_70c1eb797761d023"></a>
 ## `mpack_node_print_to_stdout`
@@ -6170,7 +6518,7 @@ document\binary\mpack\mpack_node_print_to_file(input_node input_file)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 
 ```c
 MPACK_INLINE void mpack_node_print_to_stdout ( mpack_node_t node )
@@ -6192,6 +6540,8 @@ document\binary\mpack\mpack_node_print_to_stdout(input_node)
 
 Источник: [mpack-node.h:664](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L664) · [mpack-node.h:671](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L671)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_print_to_stdout](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L671)
+
 
 <a id="method-capi_a819f082658d0cf9"></a>
 ## `mpack_node_raw_double`
@@ -6200,7 +6550,7 @@ document\binary\mpack\mpack_node_print_to_stdout(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -6224,6 +6574,8 @@ document\binary\mpack\mpack_node_raw_double(input_node)
 
 Источник: [mpack-node.h:874](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L874) · [mpack-node.h:880](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L880)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_raw_double](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L880)
+
 
 <a id="method-capi_20cdfb6b3cc0bdbd"></a>
 ## `mpack_node_raw_float`
@@ -6232,7 +6584,7 @@ document\binary\mpack\mpack_node_raw_double(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -6256,6 +6608,8 @@ document\binary\mpack\mpack_node_raw_float(input_node)
 
 Источник: [mpack-node.h:864](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L864) · [mpack-node.h:870](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L870)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_raw_float](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L870)
+
 
 <a id="method-capi_2a24971eefa6d957"></a>
 ## `mpack_node_str`
@@ -6264,7 +6618,7 @@ document\binary\mpack\mpack_node_raw_float(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -6296,6 +6650,8 @@ document\binary\mpack\mpack_node_str(input_node)
 
 Источник: [mpack-node.h:1003](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1003) · [mpack-node.h:1018](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1018)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_str](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1018)
+
 
 <a id="method-capi_f0d4c2e1e347c765"></a>
 ## `mpack_node_strlen`
@@ -6304,7 +6660,7 @@ document\binary\mpack\mpack_node_str(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -6330,6 +6686,8 @@ document\binary\mpack\mpack_node_strlen(input_node)
 
 Источник: [mpack-node.h:993](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L993) · [mpack-node.h:1001](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1001)
 
+**По теме:** [DevDocs: strlen (связанная операция C)](https://devdocs.io/c/string/byte/strlen) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_strlen](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1001)
+
 
 <a id="method-capi_7656a7bc88de37c1"></a>
 ## `mpack_node_tag`
@@ -6338,7 +6696,7 @@ document\binary\mpack\mpack_node_strlen(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 
 **Тип результата LMX:** `mpack_tag_t`.
 
@@ -6360,6 +6718,8 @@ document\binary\mpack\mpack_node_tag(input_node)
 
 Источник: [mpack-node.h:623](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L623) · [mpack-node.h:627](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L627)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_tag](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L627)
+
 
 <a id="method-capi_f6d20468db03edfc"></a>
 ## `mpack_node_timestamp`
@@ -6368,7 +6728,7 @@ document\binary\mpack\mpack_node_tag(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 
 **Тип результата LMX:** `mpack_timestamp_t`.
 
@@ -6396,6 +6756,8 @@ document\binary\mpack\mpack_node_timestamp(input_node)
 
 Источник: [mpack-node.c:1424](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.c#L1424) · [mpack-node.h:885](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L885) · [mpack-node.h:892](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L892)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_timestamp](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L892)
+
 
 <a id="method-capi_0a65e8900c78fc0e"></a>
 ## `mpack_node_timestamp_nanoseconds`
@@ -6404,7 +6766,7 @@ document\binary\mpack\mpack_node_timestamp(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -6430,6 +6792,8 @@ document\binary\mpack\mpack_node_timestamp_nanoseconds(input_node)
 
 Источник: [mpack-node.h:903](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L903) · [mpack-node.h:911](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L911)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_timestamp_nanoseconds](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L911)
+
 
 <a id="method-capi_6aa02392b4941388"></a>
 ## `mpack_node_timestamp_seconds`
@@ -6438,7 +6802,7 @@ document\binary\mpack\mpack_node_timestamp_nanoseconds(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 
 **Тип результата LMX:** `int64_t`.
 
@@ -6464,6 +6828,8 @@ document\binary\mpack\mpack_node_timestamp_seconds(input_node)
 
 Источник: [mpack-node.h:894](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L894) · [mpack-node.h:901](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L901)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_timestamp_seconds](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L901)
+
 
 <a id="method-capi_1fb98c999c4a5648"></a>
 ## `mpack_node_true`
@@ -6472,7 +6838,7 @@ document\binary\mpack\mpack_node_timestamp_seconds(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 
 ```c
 void mpack_node_true ( mpack_node_t node )
@@ -6492,6 +6858,8 @@ document\binary\mpack\mpack_node_true(input_node)
 
 Источник: [mpack-node.h:739](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L739) · [mpack-node.h:743](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L743)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_true](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L743)
+
 
 <a id="method-capi_7de0e2ff9825e9f5"></a>
 ## `mpack_node_type`
@@ -6500,7 +6868,7 @@ document\binary\mpack\mpack_node_true(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 
 **Тип результата LMX:** `mpack_type_t`.
 
@@ -6522,6 +6890,8 @@ document\binary\mpack\mpack_node_type(input_node)
 
 Источник: [mpack-node.h:696](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L696) · [mpack-node.h:699](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L699)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_type](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L699)
+
 
 <a id="method-capi_73c41ffaea13c991"></a>
 ## `mpack_node_u16`
@@ -6530,7 +6900,7 @@ document\binary\mpack\mpack_node_type(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 
 **Тип результата LMX:** `uint16_t`.
 
@@ -6552,6 +6922,8 @@ document\binary\mpack\mpack_node_u16(input_node)
 
 Источник: [mpack-node.h:763](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L763) · [mpack-node.h:767](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L767)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_u16](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L767)
+
 
 <a id="method-capi_73cc9837de91176b"></a>
 ## `mpack_node_u32`
@@ -6560,7 +6932,7 @@ document\binary\mpack\mpack_node_u16(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -6582,6 +6954,8 @@ document\binary\mpack\mpack_node_u32(input_node)
 
 Источник: [mpack-node.h:775](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L775) · [mpack-node.h:779](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L779)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_u32](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L779)
+
 
 <a id="method-capi_fa11fb96ebcf9c2c"></a>
 ## `mpack_node_u64`
@@ -6590,7 +6964,7 @@ document\binary\mpack\mpack_node_u32(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -6612,6 +6986,8 @@ document\binary\mpack\mpack_node_u64(input_node)
 
 Источник: [mpack-node.h:787](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L787) · [mpack-node.h:791](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L791)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_u64](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L791)
+
 
 <a id="method-capi_5e5a3dff5f1d9352"></a>
 ## `mpack_node_u8`
@@ -6620,7 +6996,7 @@ document\binary\mpack\mpack_node_u64(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -6642,6 +7018,8 @@ document\binary\mpack\mpack_node_u8(input_node)
 
 Источник: [mpack-node.h:751](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L751) · [mpack-node.h:755](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L755)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_u8](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L755)
+
 
 <a id="method-capi_9b568e7f7aa5d815"></a>
 ## `mpack_node_uint`
@@ -6650,7 +7028,7 @@ document\binary\mpack\mpack_node_u8(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `mpack_node_t` | — |
+| `node` | `mpack_node_t` | Узел дерева разобранных значений MessagePack. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -6675,6 +7053,8 @@ document\binary\mpack\mpack_node_uint(input_node)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mpack-node.h:799](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L799) · [mpack-node.h:806](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L806)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_uint](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L806)
 
 
 <a id="method-capi_b23aef466c03bc40"></a>
@@ -6712,6 +7092,8 @@ document\binary\mpack\mpack_node_utf8_cstr_alloc(input_node input_maxsize)
 
 Источник: [mpack-node.h:1146](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1146) · [mpack-node.h:1164](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1164)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_utf8_cstr_alloc](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1164)
+
 
 <a id="method-capi_863d677abecce32f"></a>
 ## `mpack_peek_tag`
@@ -6720,7 +7102,7 @@ document\binary\mpack\mpack_node_utf8_cstr_alloc(input_node input_maxsize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 
 **Тип результата LMX:** `mpack_tag_t`.
 
@@ -6748,6 +7130,8 @@ document\binary\mpack\mpack_peek_tag(input_reader)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mpack-reader.h:467](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L467) · [mpack-reader.h:482](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L482)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
 
 <a id="method-capi_5adc8578eaba33c6"></a>
@@ -6780,6 +7164,8 @@ document\binary\mpack\mpack_print(input_data input_len)
 
 Источник: [mpack-reader.h:874](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L874) · [mpack-reader.h:879](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L879)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_09c5fbd06acc061d"></a>
 ## `mpack_print_append`
@@ -6810,6 +7196,8 @@ document\binary\mpack\mpack_print_append(input_print input_data input_count)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_print_append](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L728)
+
 
 <a id="method-capi_efe7902cc6c20e57"></a>
 ## `mpack_print_append_cstr`
@@ -6819,7 +7207,7 @@ document\binary\mpack\mpack_print_append(input_print input_data input_count)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `print` | `@mpack_print_t` | — |
-| `cstr` | `const_char_ptr` | — |
+| `cstr` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 ```c
 MPACK_INLINE void mpack_print_append_cstr ( mpack_print_t * print , const char * cstr )
@@ -6837,7 +7225,7 @@ document\binary\mpack\mpack_print_append_cstr(input_print input_cstr)
 
 Источник: [mpack-common.h:730](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L730)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_print_append_cstr](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L730)
 
 
 <a id="method-capi_0dfc6ec159c6765e"></a>
@@ -6848,9 +7236,9 @@ document\binary\mpack\mpack_print_append_cstr(input_print input_cstr)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `data` | `const_char_ptr` | — |
-| `data_size` | `size_t` | — |
+| `data_size` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
 | `buffer` | `@char` | — |
-| `buffer_size` | `size_t` | — |
+| `buffer_size` | `size_t` | Длина или размер данных, на которые ссылается `buffer`. † |
 
 ```c
 void mpack_print_data_to_buffer ( const char * data , size_t data_size , char * buffer , size_t buffer_size )
@@ -6873,6 +7261,8 @@ document\binary\mpack\mpack_print_data_to_buffer(input_data input_data_size inpu
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mpack-reader.h:830](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L830) · [mpack-reader.h:840](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L840)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
 
 <a id="method-capi_e4ff647658d9177c"></a>
@@ -6909,6 +7299,8 @@ document\binary\mpack\mpack_print_data_to_callback(input_data input_size input_c
 
 Источник: [mpack-reader.h:842](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L842) · [mpack-reader.h:851](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L851)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_ec8e994b6b825516"></a>
 ## `mpack_print_data_to_file`
@@ -6919,7 +7311,7 @@ document\binary\mpack\mpack_print_data_to_callback(input_data input_size input_c
 |---|---|---|
 | `data` | `const_char_ptr` | — |
 | `len` | `size_t` | — |
-| `file` | `@FILE` | — |
+| `file` | `@FILE` | Файловый поток C, используемый операцией. † |
 
 ```c
 void mpack_print_data_to_file ( const char * data , size_t len , FILE * file )
@@ -6938,6 +7330,8 @@ document\binary\mpack\mpack_print_data_to_file(input_data input_len input_file)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mpack-reader.h:853](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L853) · [mpack-reader.h:857](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L857)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
 
 <a id="method-capi_1f760cb728faa6ab"></a>
@@ -6967,6 +7361,8 @@ document\binary\mpack\mpack_print_data_to_stdout(input_data input_len)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mpack-reader.h:859](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L859) · [mpack-reader.h:863](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L863)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
 
 <a id="method-capi_fb9c78e4683bccee"></a>
@@ -6998,6 +7394,8 @@ document\binary\mpack\mpack_print_file_callback(input_context input_data input_c
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_print_file_callback](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L736)
+
 
 <a id="method-capi_fe2a7213dfc5307b"></a>
 ## `mpack_print_flush`
@@ -7026,6 +7424,8 @@ document\binary\mpack\mpack_print_flush(input_print)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_print_flush](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L734)
+
 
 <a id="method-capi_de464fa28dbcde42"></a>
 ## `mpack_print_stdfile_to_callback`
@@ -7034,7 +7434,7 @@ document\binary\mpack\mpack_print_flush(input_print)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `@FILE` | — |
+| `file` | `@FILE` | Файловый поток C, используемый операцией. † |
 | `callback` | `mpack_print_callback_t` | — |
 | `context` | `@` | — |
 
@@ -7055,6 +7455,8 @@ document\binary\mpack\mpack_print_stdfile_to_callback(input_file input_callback 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mpack-reader.h:867](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L867) · [mpack-reader.h:872](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L872)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
 
 <a id="method-capi_675fd5820161b808"></a>
@@ -7092,6 +7494,8 @@ document\binary\mpack\mpack_read_bytes(input_reader input_p input_count)
 
 Источник: [mpack-reader.h:499](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L499) · [mpack-reader.h:517](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L517)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_a1ec6f051041eb91"></a>
 ## `mpack_read_bytes_alloc`
@@ -7100,7 +7504,7 @@ document\binary\mpack\mpack_read_bytes(input_reader input_p input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 | `count` | `size_t` | — |
 
 **Тип результата LMX:** `@char`.
@@ -7127,6 +7531,8 @@ document\binary\mpack\mpack_read_bytes_alloc(input_reader input_count)
 
 Источник: [mpack-reader.h:612](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L612) · [mpack-reader.h:621](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L621)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_a4699eac5684a223"></a>
 ## `mpack_read_bytes_alloc_impl`
@@ -7135,7 +7541,7 @@ document\binary\mpack\mpack_read_bytes_alloc(input_reader input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 | `count` | `size_t` | — |
 | `null_terminated` | `native_bool` | — |
 
@@ -7159,6 +7565,8 @@ document\binary\mpack\mpack_read_bytes_alloc_impl(input_reader input_count input
 
 Источник: [mpack-reader.h:606](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L606) · [mpack-reader.h:609](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L609)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_b39737ed81988f2d"></a>
 ## `mpack_read_bytes_inplace`
@@ -7167,7 +7575,7 @@ document\binary\mpack\mpack_read_bytes_alloc_impl(input_reader input_count input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 | `count` | `size_t` | — |
 
 **Тип результата LMX:** `const_char_ptr`.
@@ -7206,6 +7614,8 @@ document\binary\mpack\mpack_read_bytes_inplace(input_reader input_count)
 
 Источник: [mpack-reader.h:626](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L626) · [mpack-reader.h:656](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L656)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_9615a53f959fe922"></a>
 ## `mpack_read_cstr`
@@ -7214,10 +7624,10 @@ document\binary\mpack\mpack_read_bytes_inplace(input_reader input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 | `buf` | `@char` | — |
 | `buffer_size` | `size_t` | — |
-| `byte_count` | `size_t` | — |
+| `byte_count` | `size_t` | Объём данных в байтах. † |
 
 ```c
 void mpack_read_cstr ( mpack_reader_t * reader , char * buf , size_t buffer_size , size_t byte_count )
@@ -7252,6 +7662,8 @@ document\binary\mpack\mpack_read_cstr(input_reader input_buf input_buffer_size i
 
 Источник: [mpack-reader.h:544](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L544) · [mpack-reader.h:570](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L570)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_f6cc7b7f97944949"></a>
 ## `mpack_read_native`
@@ -7260,7 +7672,7 @@ document\binary\mpack\mpack_read_cstr(input_reader input_buf input_buffer_size i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 | `p` | `@char` | — |
 | `count` | `size_t` | — |
 
@@ -7282,6 +7694,8 @@ document\binary\mpack\mpack_read_native(input_reader input_p input_count)
 
 Источник: [mpack-reader.h:916](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L916) · [mpack-reader.h:918](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L918)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_41edf4a40ada7cae"></a>
 ## `mpack_read_native_straddle`
@@ -7290,7 +7704,7 @@ document\binary\mpack\mpack_read_native(input_reader input_p input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 | `p` | `@char` | — |
 | `count` | `size_t` | — |
 
@@ -7312,6 +7726,8 @@ document\binary\mpack\mpack_read_native_straddle(input_reader input_p input_coun
 
 Источник: [mpack-reader.c:292](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.c#L292) · [mpack-reader.h:914](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L914)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_927f3a2034dcf784"></a>
 ## `mpack_read_tag`
@@ -7320,7 +7736,7 @@ document\binary\mpack\mpack_read_native_straddle(input_reader input_p input_coun
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 
 **Тип результата LMX:** `mpack_tag_t`.
 
@@ -7355,6 +7771,8 @@ document\binary\mpack\mpack_read_tag(input_reader)
 
 Источник: [mpack-reader.h:443](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L443) · [mpack-reader.h:465](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L465)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_fdf53eb3fd9766f4"></a>
 ## `mpack_read_timestamp`
@@ -7363,7 +7781,7 @@ document\binary\mpack\mpack_read_tag(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 | `size` | `size_t` | — |
 
 **Тип результата LMX:** `mpack_timestamp_t`.
@@ -7394,6 +7812,8 @@ document\binary\mpack\mpack_read_timestamp(input_reader input_size)
 
 Источник: [mpack-reader.h:713](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L713) · [mpack-reader.h:729](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L729)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_cf8a083eca503f7d"></a>
 ## `mpack_read_utf8`
@@ -7402,9 +7822,9 @@ document\binary\mpack\mpack_read_timestamp(input_reader input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 | `p` | `@char` | — |
-| `byte_count` | `size_t` | — |
+| `byte_count` | `size_t` | Объём данных в байтах. † |
 
 ```c
 void mpack_read_utf8 ( mpack_reader_t * reader , char * p , size_t byte_count )
@@ -7436,6 +7856,8 @@ document\binary\mpack\mpack_read_utf8(input_reader input_p input_byte_count)
 
 Источник: [mpack-reader.h:519](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L519) · [mpack-reader.h:542](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L542)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_7bb9e3119a3a22ba"></a>
 ## `mpack_read_utf8_cstr`
@@ -7444,10 +7866,10 @@ document\binary\mpack\mpack_read_utf8(input_reader input_p input_byte_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 | `buf` | `@char` | — |
 | `buffer_size` | `size_t` | — |
-| `byte_count` | `size_t` | — |
+| `byte_count` | `size_t` | Объём данных в байтах. † |
 
 ```c
 void mpack_read_utf8_cstr ( mpack_reader_t * reader , char * buf , size_t buffer_size , size_t byte_count )
@@ -7483,6 +7905,8 @@ document\binary\mpack\mpack_read_utf8_cstr(input_reader input_buf input_buffer_s
 
 Источник: [mpack-reader.h:572](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L572) · [mpack-reader.h:602](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L602)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_ee785aa1eca1d1da"></a>
 ## `mpack_read_utf8_inplace`
@@ -7491,7 +7915,7 @@ document\binary\mpack\mpack_read_utf8_cstr(input_reader input_buf input_buffer_s
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 | `count` | `size_t` | — |
 
 **Тип результата LMX:** `const_char_ptr`.
@@ -7533,6 +7957,8 @@ document\binary\mpack\mpack_read_utf8_inplace(input_reader input_count)
 
 Источник: [mpack-reader.h:658](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L658) · [mpack-reader.h:692](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L692)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_d54be581eb873cb0"></a>
 ## `mpack_reader_context`
@@ -7541,7 +7967,7 @@ document\binary\mpack\mpack_read_utf8_inplace(input_reader input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 
 **Тип результата LMX:** `@`.
 
@@ -7567,6 +7993,8 @@ document\binary\mpack\mpack_reader_context(input_reader)
 
 Источник: [mpack-reader.h:298](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L298) · [mpack-reader.h:305](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L305)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_f0a8fe877c8a9bdb"></a>
 ## `mpack_reader_destroy`
@@ -7575,7 +8003,7 @@ document\binary\mpack\mpack_reader_context(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 
 **Тип результата LMX:** `mpack_error_t`.
 
@@ -7603,6 +8031,8 @@ document\binary\mpack\mpack_reader_destroy(input_reader)
 
 Источник: [mpack-reader.h:260](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L260) · [mpack-reader.h:274](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L274)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_02d8d75f5a0de138"></a>
 ## `mpack_reader_ensure`
@@ -7611,7 +8041,7 @@ document\binary\mpack\mpack_reader_destroy(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 | `count` | `size_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -7634,6 +8064,8 @@ document\binary\mpack\mpack_reader_ensure(input_reader input_count)
 
 Источник: [mpack-reader.h:900](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L900) · [mpack-reader.h:905](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L905)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_455c9ae42eac5e70"></a>
 ## `mpack_reader_ensure_straddle`
@@ -7642,7 +8074,7 @@ document\binary\mpack\mpack_reader_ensure(input_reader input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 | `count` | `size_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -7663,7 +8095,7 @@ document\binary\mpack\mpack_reader_ensure_straddle(input_reader input_count)
 
 Источник: [mpack-reader.h:898](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L898)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
 
 <a id="method-capi_f54528396792673e"></a>
@@ -7673,7 +8105,7 @@ document\binary\mpack\mpack_reader_ensure_straddle(input_reader input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 
 **Тип результата LMX:** `mpack_error_t`.
 
@@ -7697,6 +8129,8 @@ document\binary\mpack\mpack_reader_error(input_reader)
 
 Источник: [mpack-reader.h:385](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L385) · [mpack-reader.h:391](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L391)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_a251d440ae43e8b5"></a>
 ## `mpack_reader_flag_error`
@@ -7705,7 +8139,7 @@ document\binary\mpack\mpack_reader_error(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 | `error` | `mpack_error_t` | — |
 
 ```c
@@ -7730,6 +8164,8 @@ document\binary\mpack\mpack_reader_flag_error(input_reader input_error)
 
 Источник: [mpack-reader.h:395](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L395) · [mpack-reader.h:405](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L405)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_c5c353a24a8ce9ee"></a>
 ## `mpack_reader_flag_if_error`
@@ -7738,7 +8174,7 @@ document\binary\mpack\mpack_reader_flag_error(input_reader input_error)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 | `error` | `mpack_error_t` | — |
 
 **Тип результата LMX:** `mpack_error_t`.
@@ -7764,6 +8200,8 @@ document\binary\mpack\mpack_reader_flag_if_error(input_reader input_error)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mpack-reader.h:407](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L407) · [mpack-reader.h:417](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L417)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
 
 <a id="method-capi_2e6b4f7e3f7d3a65"></a>
@@ -7796,6 +8234,8 @@ document\binary\mpack\mpack_reader_init(input_reader input_buffer input_size inp
 
 Источник: [mpack-reader.h:176](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L176) · [mpack-reader.h:186](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L186)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_e21b7ebab4e06978"></a>
 ## `mpack_reader_init_data`
@@ -7826,6 +8266,8 @@ document\binary\mpack\mpack_reader_init_data(input_reader input_data input_count
 
 Источник: [mpack-reader.h:194](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L194) · [mpack-reader.h:202](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L202)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_1d1b2b0177d3cd17"></a>
 ## `mpack_reader_init_error`
@@ -7834,7 +8276,7 @@ document\binary\mpack\mpack_reader_init_data(input_reader input_data input_count
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 | `error` | `mpack_error_t` | — |
 
 ```c
@@ -7855,6 +8297,8 @@ document\binary\mpack\mpack_reader_init_error(input_reader input_error)
 
 Источник: [mpack-reader.h:188](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L188) · [mpack-reader.h:192](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L192)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_ddea6cdbba07c56b"></a>
 ## `mpack_reader_init_file`
@@ -7863,8 +8307,8 @@ document\binary\mpack\mpack_reader_init_error(input_reader input_error)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
-| `filename` | `const_char_ptr` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
+| `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 
 ```c
 MPACK_INLINE void mpack_reader_init_file ( mpack_reader_t * reader , const char * filename )
@@ -7886,6 +8330,8 @@ document\binary\mpack\mpack_reader_init_file(input_reader input_filename)
 
 Источник: [mpack-reader.h:212](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L212) · [mpack-reader.h:217](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L217)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_a09420e7a56f0e54"></a>
 ## `mpack_reader_init_filename`
@@ -7894,8 +8340,8 @@ document\binary\mpack\mpack_reader_init_file(input_reader input_filename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
-| `filename` | `const_char_ptr` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
+| `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 
 ```c
 void mpack_reader_init_filename ( mpack_reader_t * reader , const char * filename )
@@ -7916,6 +8362,8 @@ document\binary\mpack\mpack_reader_init_filename(input_reader input_filename)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mpack-reader.h:205](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L205) · [mpack-reader.h:210](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L210)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
 
 <a id="method-capi_eb42b1da50ca6f79"></a>
@@ -7948,6 +8396,8 @@ document\binary\mpack\mpack_reader_init_stdfile(input_reader input_stdfile input
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mpack-reader.h:221](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L221) · [mpack-reader.h:235](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L235)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
 
 <a id="method-capi_2ecef6c77da38e70"></a>
@@ -7986,6 +8436,8 @@ document\binary\mpack\mpack_reader_remaining(input_reader input_data)
 
 Источник: [mpack-reader.h:423](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L423) · [mpack-reader.h:441](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L441)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_8e4db64feb283ff9"></a>
 ## `mpack_reader_set_context`
@@ -8016,6 +8468,8 @@ document\binary\mpack\mpack_reader_set_context(input_reader input_context)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mpack-reader.h:285](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L285) · [mpack-reader.h:294](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L294)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
 
 <a id="method-capi_87144ef21b8a653b"></a>
@@ -8052,6 +8506,8 @@ document\binary\mpack\mpack_reader_set_error_handler(input_reader input_error_fn
 
 Источник: [mpack-reader.h:346](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L346) · [mpack-reader.h:359](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L359)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_03394e2272c173ed"></a>
 ## `mpack_reader_set_fill`
@@ -8086,6 +8542,8 @@ document\binary\mpack\mpack_reader_set_fill(input_reader input_fill)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mpack-reader.h:309](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L309) · [mpack-reader.h:326](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L326)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
 
 <a id="method-capi_c2ba0969be333332"></a>
@@ -8122,6 +8580,8 @@ document\binary\mpack\mpack_reader_set_skip(input_reader input_skip)
 
 Источник: [mpack-reader.h:328](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L328) · [mpack-reader.h:344](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L344)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_4809df38bfd0bd91"></a>
 ## `mpack_reader_set_teardown`
@@ -8153,6 +8613,8 @@ document\binary\mpack\mpack_reader_set_teardown(input_reader input_teardown)
 
 Источник: [mpack-reader.h:363](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L363) · [mpack-reader.h:372](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L372)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_4de283f9ad930ecc"></a>
 ## `mpack_reader_track_bytes`
@@ -8161,7 +8623,7 @@ document\binary\mpack\mpack_reader_set_teardown(input_reader input_teardown)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 | `count` | `size_t` | — |
 
 **Тип результата LMX:** `mpack_error_t`.
@@ -8182,7 +8644,7 @@ document\binary\mpack\mpack_reader_track_bytes(input_reader input_count)
 
 Источник: [mpack-reader.h:944](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L944)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
 
 <a id="method-capi_ba9f4684e5afe6a4"></a>
@@ -8192,7 +8654,7 @@ document\binary\mpack\mpack_reader_track_bytes(input_reader input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 
 **Тип результата LMX:** `mpack_error_t`.
 
@@ -8212,7 +8674,7 @@ document\binary\mpack\mpack_reader_track_element(input_reader)
 
 Источник: [mpack-reader.h:936](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L936)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
 
 <a id="method-capi_61a9de2112d48bf1"></a>
@@ -8222,7 +8684,7 @@ document\binary\mpack\mpack_reader_track_element(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 
 **Тип результата LMX:** `mpack_error_t`.
 
@@ -8242,7 +8704,7 @@ document\binary\mpack\mpack_reader_track_peek_element(input_reader)
 
 Источник: [mpack-reader.h:940](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L940)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
 
 <a id="method-capi_c31a2eef012734fe"></a>
@@ -8252,7 +8714,7 @@ document\binary\mpack\mpack_reader_track_peek_element(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 | `count` | `size_t` | — |
 
 **Тип результата LMX:** `mpack_error_t`.
@@ -8273,7 +8735,7 @@ document\binary\mpack\mpack_reader_track_str_bytes_all(input_reader input_count)
 
 Источник: [mpack-reader.h:949](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L949)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
 
 <a id="method-capi_64891af5a8ecc44f"></a>
@@ -8307,6 +8769,8 @@ document\binary\mpack\mpack_realloc(input_old_ptr input_used_size input_new_size
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: realloc (связанная операция C)](https://devdocs.io/c/memory/realloc) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_847b2dbd2ac695ee"></a>
 ## `mpack_shorten_raw_double_to_float`
@@ -8339,6 +8803,8 @@ document\binary\mpack\mpack_shorten_raw_double_to_float(input_d)
 
 Источник: [mpack-common.h:998](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L998) · [mpack-common.h:1007](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L1007)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_shorten_raw_double_to_float](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L1007)
+
 
 <a id="method-capi_c61408ee6c15329f"></a>
 ## `mpack_should_read_bytes_inplace`
@@ -8347,7 +8813,7 @@ document\binary\mpack\mpack_shorten_raw_double_to_float(input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 | `count` | `size_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -8376,6 +8842,8 @@ document\binary\mpack\mpack_should_read_bytes_inplace(input_reader input_count)
 
 Источник: [mpack-reader.h:694](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L694) · [mpack-reader.h:708](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L708)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_8a3379c356e9cefb"></a>
 ## `mpack_skip_bytes`
@@ -8384,7 +8852,7 @@ document\binary\mpack\mpack_should_read_bytes_inplace(input_reader input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | Считыватель MessagePack и его состояние декодирования. † |
 | `count` | `size_t` | — |
 
 ```c
@@ -8405,6 +8873,8 @@ document\binary\mpack\mpack_skip_bytes(input_reader input_count)
 
 Источник: [mpack-reader.h:493](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L493) · [mpack-reader.h:497](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L497)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_fb45552f692c8c72"></a>
 ## `mpack_start_array`
@@ -8413,7 +8883,7 @@ document\binary\mpack\mpack_skip_bytes(input_reader input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
 | `count` | `uint32_t` | — |
 
 ```c
@@ -8441,6 +8911,8 @@ document\binary\mpack\mpack_start_array(input_writer input_count)
 
 Источник: [mpack-writer.h:676](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L676) · [mpack-writer.h:688](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L688)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_ff07501cb1ac410a"></a>
 ## `mpack_start_bin`
@@ -8449,7 +8921,7 @@ document\binary\mpack\mpack_start_array(input_writer input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
 | `count` | `uint32_t` | — |
 
 ```c
@@ -8470,6 +8942,8 @@ document\binary\mpack\mpack_start_bin(input_writer input_count)
 
 Источник: [mpack-writer.h:979](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L979) · [mpack-writer.h:984](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L984)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_e3ccc3e330654e04"></a>
 ## `mpack_start_ext`
@@ -8478,7 +8952,7 @@ document\binary\mpack\mpack_start_bin(input_writer input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
 | `exttype` | `int8_t` | — |
 | `count` | `uint32_t` | — |
 
@@ -8504,6 +8978,8 @@ document\binary\mpack\mpack_start_ext(input_writer input_exttype input_count)
 
 Источник: [mpack-writer.h:987](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L987) · [mpack-writer.h:997](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L997)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_bd2f290699c30e4c"></a>
 ## `mpack_start_map`
@@ -8512,7 +8988,7 @@ document\binary\mpack\mpack_start_ext(input_writer input_exttype input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
 | `count` | `uint32_t` | — |
 
 ```c
@@ -8542,6 +9018,8 @@ document\binary\mpack\mpack_start_map(input_writer input_count)
 
 Источник: [mpack-writer.h:690](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L690) · [mpack-writer.h:706](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L706)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_bb8280610c50e2db"></a>
 ## `mpack_start_str`
@@ -8550,7 +9028,7 @@ document\binary\mpack\mpack_start_map(input_writer input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
 | `count` | `uint32_t` | — |
 
 ```c
@@ -8574,6 +9052,8 @@ document\binary\mpack\mpack_start_str(input_writer input_count)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mpack-writer.h:966](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L966) · [mpack-writer.h:977](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L977)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
 
 <a id="method-capi_29274a4e3c6cc227"></a>
@@ -8604,6 +9084,8 @@ document\binary\mpack\mpack_store_double(input_p input_value)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_store_double](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L986)
+
 
 <a id="method-capi_25aa60895af49d20"></a>
 ## `mpack_store_float`
@@ -8632,6 +9114,8 @@ document\binary\mpack\mpack_store_float(input_p input_value)
 Источник: [mpack-common.h:974](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L974)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_store_float](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L974)
 
 
 <a id="method-capi_75dca7baaf3576b1"></a>
@@ -8662,6 +9146,8 @@ document\binary\mpack\mpack_store_i16(input_p input_val)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_store_i16](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L943)
+
 
 <a id="method-capi_e721a25d72d990e1"></a>
 ## `mpack_store_i32`
@@ -8690,6 +9176,8 @@ document\binary\mpack\mpack_store_i32(input_p input_val)
 Источник: [mpack-common.h:944](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L944)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_store_i32](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L944)
 
 
 <a id="method-capi_f13c67308d97362f"></a>
@@ -8720,6 +9208,8 @@ document\binary\mpack\mpack_store_i64(input_p input_val)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_store_i64](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L945)
+
 
 <a id="method-capi_2596d32edeebfe11"></a>
 ## `mpack_store_i8`
@@ -8748,6 +9238,8 @@ document\binary\mpack\mpack_store_i8(input_p input_val)
 Источник: [mpack-common.h:942](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L942)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_store_i8](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L942)
 
 
 <a id="method-capi_ba6a49ea38e2fdb1"></a>
@@ -8778,6 +9270,8 @@ document\binary\mpack\mpack_store_u16(input_p input_val)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_store_u16](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L897)
+
 
 <a id="method-capi_4a1f90953d74d6e5"></a>
 ## `mpack_store_u32`
@@ -8806,6 +9300,8 @@ document\binary\mpack\mpack_store_u32(input_p input_val)
 Источник: [mpack-common.h:908](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L908)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_store_u32](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L908)
 
 
 <a id="method-capi_e1353552cf7bf3d9"></a>
@@ -8836,6 +9332,8 @@ document\binary\mpack\mpack_store_u64(input_p input_val)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_store_u64](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L921)
+
 
 <a id="method-capi_2020525d38ffc6af"></a>
 ## `mpack_store_u8`
@@ -8865,6 +9363,8 @@ document\binary\mpack\mpack_store_u8(input_p input_val)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_store_u8](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L892)
+
 
 <a id="method-capi_e929009c2c9d9af3"></a>
 ## `mpack_str_check_no_null`
@@ -8873,8 +9373,8 @@ document\binary\mpack\mpack_store_u8(input_p input_val)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `const_char_ptr` | — |
-| `bytes` | `size_t` | — |
+| `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
+| `bytes` | `size_t` | Объём данных в байтах. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -8895,6 +9395,8 @@ document\binary\mpack\mpack_str_check_no_null(input_str input_bytes)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mpack-common.h:1174](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L1174) · [mpack-common.h:1177](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L1177)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_str_check_no_null](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L1177)
 
 
 <a id="method-capi_7c2f294203b31359"></a>
@@ -8926,6 +9428,8 @@ document\binary\mpack\mpack_strlen(input_s)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: strlen (связанная операция C)](https://devdocs.io/c/string/byte/strlen) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_ab0a9b87d158aeeb"></a>
 ## `mpack_tag_array`
@@ -8956,6 +9460,8 @@ document\binary\mpack\mpack_tag_array(input_count)
 
 Источник: [mpack-common.h:805](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L805) · [mpack-common.h:806](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L806)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tag_array](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L806)
+
 
 <a id="method-capi_16462462601c975c"></a>
 ## `mpack_tag_array_count`
@@ -8964,7 +9470,7 @@ document\binary\mpack\mpack_tag_array(input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tag` | `@mpack_tag_t` | — |
+| `tag` | `@mpack_tag_t` | Тег значения MessagePack: тип закодированного значения и связанное скалярное значение либо длина. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -8989,6 +9495,8 @@ document\binary\mpack\mpack_tag_array_count(input_tag)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mpack-common.h:528](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L528) · [mpack-common.h:536](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L536)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tag_array_count](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L536)
 
 
 <a id="method-capi_45a6f9a1a3683af5"></a>
@@ -9020,6 +9528,8 @@ document\binary\mpack\mpack_tag_bin(input_length)
 
 Источник: [mpack-common.h:820](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L820) · [mpack-common.h:821](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L821)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tag_bin](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L821)
+
 
 <a id="method-capi_ddda060de90c8e35"></a>
 ## `mpack_tag_bin_length`
@@ -9028,7 +9538,7 @@ document\binary\mpack\mpack_tag_bin(input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tag` | `@mpack_tag_t` | — |
+| `tag` | `@mpack_tag_t` | Тег значения MessagePack: тип закодированного значения и связанное скалярное значение либо длина. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -9053,6 +9563,8 @@ document\binary\mpack\mpack_tag_bin_length(input_tag)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mpack-common.h:567](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L567) · [mpack-common.h:575](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L575)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tag_bin_length](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L575)
 
 
 <a id="method-capi_caf86b5385a99251"></a>
@@ -9084,6 +9596,8 @@ document\binary\mpack\mpack_tag_bool(input_value)
 
 Источник: [mpack-common.h:766](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L766) · [mpack-common.h:767](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L767)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tag_bool](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L767)
+
 
 <a id="method-capi_5d1fbdd6b9a35e90"></a>
 ## `mpack_tag_bool_value`
@@ -9092,7 +9606,7 @@ document\binary\mpack\mpack_tag_bool(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tag` | `@mpack_tag_t` | — |
+| `tag` | `@mpack_tag_t` | Тег значения MessagePack: тип закодированного значения и связанное скалярное значение либо длина. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -9116,6 +9630,8 @@ document\binary\mpack\mpack_tag_bool_value(input_tag)
 
 Источник: [mpack-common.h:436](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L436) · [mpack-common.h:443](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L443)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tag_bool_value](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L443)
+
 
 <a id="method-capi_11dc1d7811d71460"></a>
 ## `mpack_tag_bytes`
@@ -9124,7 +9640,7 @@ document\binary\mpack\mpack_tag_bool_value(input_tag)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tag` | `@mpack_tag_t` | — |
+| `tag` | `@mpack_tag_t` | Тег значения MessagePack: тип закодированного значения и связанное скалярное значение либо длина. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -9152,6 +9668,8 @@ document\binary\mpack\mpack_tag_bytes(input_tag)
 
 Источник: [mpack-common.h:612](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L612) · [mpack-common.h:623](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L623)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tag_bytes](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L623)
+
 
 <a id="method-capi_bbc083addf5f7e75"></a>
 ## `mpack_tag_cmp`
@@ -9160,8 +9678,8 @@ document\binary\mpack\mpack_tag_bytes(input_tag)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `left` | `mpack_tag_t` | — |
-| `right` | `mpack_tag_t` | — |
+| `left` | `mpack_tag_t` | Тег значения MessagePack: тип закодированного значения и связанное скалярное значение либо длина. † |
+| `right` | `mpack_tag_t` | Тег значения MessagePack: тип закодированного значения и связанное скалярное значение либо длина. † |
 
 **Тип результата LMX:** `int`.
 
@@ -9190,6 +9708,8 @@ document\binary\mpack\mpack_tag_cmp(input_left input_right)
 
 Источник: [mpack-common.h:652](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L652) · [mpack-common.h:666](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L666)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tag_cmp](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L666)
+
 
 <a id="method-capi_a667dfe9e86dceb4"></a>
 ## `mpack_tag_debug_describe`
@@ -9198,9 +9718,9 @@ document\binary\mpack\mpack_tag_cmp(input_left input_right)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tag` | `mpack_tag_t` | — |
+| `tag` | `mpack_tag_t` | Тег значения MessagePack: тип закодированного значения и связанное скалярное значение либо длина. † |
 | `buffer` | `@char` | — |
-| `buffer_size` | `size_t` | — |
+| `buffer_size` | `size_t` | Длина или размер данных, на которые ссылается `buffer`. † |
 
 ```c
 void mpack_tag_debug_describe ( mpack_tag_t tag , char * buffer , size_t buffer_size )
@@ -9222,6 +9742,8 @@ document\binary\mpack\mpack_tag_debug_describe(input_tag input_buffer input_buff
 
 Источник: [mpack-common.h:701](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L701) · [mpack-common.h:707](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L707)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tag_debug_describe](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L707)
+
 
 <a id="method-capi_cf9a7b54e64b30b9"></a>
 ## `mpack_tag_debug_pseudo_json`
@@ -9230,11 +9752,11 @@ document\binary\mpack\mpack_tag_debug_describe(input_tag input_buffer input_buff
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tag` | `mpack_tag_t` | — |
+| `tag` | `mpack_tag_t` | Тег значения MessagePack: тип закодированного значения и связанное скалярное значение либо длина. † |
 | `buffer` | `@char` | — |
-| `buffer_size` | `size_t` | — |
+| `buffer_size` | `size_t` | Длина или размер данных, на которые ссылается `buffer`. † |
 | `prefix` | `const_char_ptr` | — |
-| `prefix_size` | `size_t` | — |
+| `prefix_size` | `size_t` | Длина или размер данных, на которые ссылается `prefix`. † |
 
 ```c
 void mpack_tag_debug_pseudo_json ( mpack_tag_t tag , char * buffer , size_t buffer_size , const char * prefix , size_t prefix_size )
@@ -9257,6 +9779,8 @@ document\binary\mpack\mpack_tag_debug_pseudo_json(input_tag input_buffer input_b
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mpack-common.h:689](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L689) · [mpack-common.h:698](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L698)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tag_debug_pseudo_json](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L698)
 
 
 <a id="method-capi_62a311f8283fbbd0"></a>
@@ -9288,6 +9812,8 @@ document\binary\mpack\mpack_tag_double(input_value)
 
 Источник: [mpack-common.h:799](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L799) · [mpack-common.h:800](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L800)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tag_double](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L800)
+
 
 <a id="method-capi_8496173febf5ce3e"></a>
 ## `mpack_tag_equal`
@@ -9296,8 +9822,8 @@ document\binary\mpack\mpack_tag_double(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `left` | `mpack_tag_t` | — |
-| `right` | `mpack_tag_t` | — |
+| `left` | `mpack_tag_t` | Тег значения MessagePack: тип закодированного значения и связанное скалярное значение либо длина. † |
+| `right` | `mpack_tag_t` | Тег значения MessagePack: тип закодированного значения и связанное скалярное значение либо длина. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -9325,6 +9851,8 @@ document\binary\mpack\mpack_tag_equal(input_left input_right)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mpack-common.h:668](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L668) · [mpack-common.h:684](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L684)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tag_equal](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L684)
 
 
 <a id="method-capi_cc52c2d0211f2529"></a>
@@ -9357,6 +9885,8 @@ document\binary\mpack\mpack_tag_ext(input_exttype input_length)
 
 Источник: [mpack-common.h:826](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L826) · [mpack-common.h:827](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L827)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tag_ext](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L827)
+
 
 <a id="method-capi_45c40b305d178bf6"></a>
 ## `mpack_tag_ext_exttype`
@@ -9365,7 +9895,7 @@ document\binary\mpack\mpack_tag_ext(input_exttype input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tag` | `@mpack_tag_t` | — |
+| `tag` | `@mpack_tag_t` | Тег значения MessagePack: тип закодированного значения и связанное скалярное значение либо длина. † |
 
 **Тип результата LMX:** `int8_t`.
 
@@ -9393,6 +9923,8 @@ document\binary\mpack\mpack_tag_ext_exttype(input_tag)
 
 Источник: [mpack-common.h:596](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L596) · [mpack-common.h:606](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L606)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tag_ext_exttype](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L606)
+
 
 <a id="method-capi_b413c11326296a00"></a>
 ## `mpack_tag_ext_length`
@@ -9401,7 +9933,7 @@ document\binary\mpack\mpack_tag_ext_exttype(input_tag)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tag` | `@mpack_tag_t` | — |
+| `tag` | `@mpack_tag_t` | Тег значения MessagePack: тип закодированного значения и связанное скалярное значение либо длина. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -9428,6 +9960,8 @@ document\binary\mpack\mpack_tag_ext_length(input_tag)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mpack-common.h:581](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L581) · [mpack-common.h:591](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L591)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tag_ext_length](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L591)
 
 
 <a id="method-capi_3e3b359fa1ff6edb"></a>
@@ -9456,6 +9990,8 @@ document\binary\mpack\mpack_tag_false()
 У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
 Источник: [mpack-common.h:776](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L776) · [mpack-common.h:777](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L777)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tag_false](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L777)
 
 
 <a id="method-capi_f2a08b00038e367b"></a>
@@ -9487,6 +10023,8 @@ document\binary\mpack\mpack_tag_float(input_value)
 
 Источник: [mpack-common.h:792](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L792) · [mpack-common.h:793](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L793)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tag_float](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L793)
+
 
 <a id="method-capi_4e55c5905d5c51a7"></a>
 ## `mpack_tag_int`
@@ -9517,6 +10055,8 @@ document\binary\mpack\mpack_tag_int(input_value)
 
 Источник: [mpack-common.h:781](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L781) · [mpack-common.h:782](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L782)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tag_int](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L782)
+
 
 <a id="method-capi_3ba1f55bc3aebff7"></a>
 ## `mpack_tag_int_value`
@@ -9525,7 +10065,7 @@ document\binary\mpack\mpack_tag_int(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tag` | `@mpack_tag_t` | — |
+| `tag` | `@mpack_tag_t` | Тег значения MessagePack: тип закодированного значения и связанное скалярное значение либо длина. † |
 
 **Тип результата LMX:** `int64_t`.
 
@@ -9552,6 +10092,8 @@ document\binary\mpack\mpack_tag_int_value(input_tag)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mpack-common.h:448](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L448) · [mpack-common.h:461](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L461)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tag_int_value](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L461)
 
 
 <a id="method-capi_25667c6f7a638ca4"></a>
@@ -9583,6 +10125,8 @@ document\binary\mpack\mpack_tag_make_array(input_count)
 
 Источник: [mpack-common.h:373](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L373) · [mpack-common.h:374](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L374)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tag_make_array](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L374)
+
 
 <a id="method-capi_6fa76d440c8a4648"></a>
 ## `mpack_tag_make_bin`
@@ -9613,6 +10157,8 @@ document\binary\mpack\mpack_tag_make_bin(input_length)
 
 Источник: [mpack-common.h:397](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L397) · [mpack-common.h:398](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L398)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tag_make_bin](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L398)
+
 
 <a id="method-capi_dc4fb3e1a2c63181"></a>
 ## `mpack_tag_make_bool`
@@ -9621,7 +10167,7 @@ document\binary\mpack\mpack_tag_make_bin(input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `native_bool` | — |
+| `value` | `native_bool` | Скалярное значение, записываемое в выходные данные MessagePack. † |
 
 **Тип результата LMX:** `mpack_tag_t`.
 
@@ -9642,6 +10188,8 @@ document\binary\mpack\mpack_tag_make_bool(input_value)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mpack-common.h:305](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L305) · [mpack-common.h:306](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L306)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tag_make_bool](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L306)
 
 
 <a id="method-capi_e42ccc50ac8d0c5c"></a>
@@ -9676,6 +10224,8 @@ document\binary\mpack\mpack_tag_make_ext(input_exttype input_length)
 
 Источник: [mpack-common.h:406](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L406) · [mpack-common.h:411](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L411)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tag_make_ext](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L411)
+
 
 <a id="method-capi_37ccd14beaa52601"></a>
 ## `mpack_tag_make_false`
@@ -9704,6 +10254,8 @@ document\binary\mpack\mpack_tag_make_false()
 
 Источник: [mpack-common.h:321](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L321) · [mpack-common.h:322](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L322)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tag_make_false](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L322)
+
 
 <a id="method-capi_debd1056f7a2c2dc"></a>
 ## `mpack_tag_make_int`
@@ -9712,7 +10264,7 @@ document\binary\mpack\mpack_tag_make_false()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `int64_t` | — |
+| `value` | `int64_t` | Скалярное значение, записываемое в выходные данные MessagePack. † |
 
 **Тип результата LMX:** `mpack_tag_t`.
 
@@ -9733,6 +10285,8 @@ document\binary\mpack\mpack_tag_make_int(input_value)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mpack-common.h:329](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L329) · [mpack-common.h:330](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L330)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tag_make_int](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L330)
 
 
 <a id="method-capi_fa7175142e48da1b"></a>
@@ -9764,6 +10318,8 @@ document\binary\mpack\mpack_tag_make_map(input_count)
 
 Источник: [mpack-common.h:381](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L381) · [mpack-common.h:382](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L382)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tag_make_map](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L382)
+
 
 <a id="method-capi_c9bee7f0232b73dc"></a>
 ## `mpack_tag_make_nil`
@@ -9792,6 +10348,8 @@ document\binary\mpack\mpack_tag_make_nil()
 
 Источник: [mpack-common.h:298](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L298) · [mpack-common.h:299](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L299)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tag_make_nil](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L299)
+
 
 <a id="method-capi_0c7a5455d2d7880a"></a>
 ## `mpack_tag_make_raw_double`
@@ -9800,7 +10358,7 @@ document\binary\mpack\mpack_tag_make_nil()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `uint64_t` | — |
+| `value` | `uint64_t` | Скалярное значение, записываемое в выходные данные MessagePack. † |
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_make_double ( double value ) MPACK_INLINE mpack_tag_t mpack_tag_make_raw_double ( uint64_t value )
@@ -9814,6 +10372,8 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_double ( double value ) MPACK_INLINE mpa
 
 Источник: [mpack-common.h:363](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L363) · [mpack-common.h:364](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L364)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tag_make_raw_double](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L364)
+
 
 <a id="method-capi_d228c55915d190b9"></a>
 ## `mpack_tag_make_raw_float`
@@ -9822,7 +10382,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_double ( double value ) MPACK_INLINE mpa
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `uint32_t` | — |
+| `value` | `uint32_t` | Скалярное значение, записываемое в выходные данные MessagePack. † |
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_make_float ( float value ) MPACK_INLINE mpack_tag_t mpack_tag_make_raw_float ( uint32_t value )
@@ -9835,6 +10395,8 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_float ( float value ) MPACK_INLINE mpack
 **Форма вызова `mpack_tag_make_raw_float`:** Результат: составное объявление C необходимо уточнить по исходникам
 
 Источник: [mpack-common.h:349](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L349) · [mpack-common.h:350](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L350)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tag_make_raw_float](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L350)
 
 
 <a id="method-capi_9e5a20e66dc63617"></a>
@@ -9866,6 +10428,8 @@ document\binary\mpack\mpack_tag_make_str(input_length)
 
 Источник: [mpack-common.h:389](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L389) · [mpack-common.h:390](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L390)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tag_make_str](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L390)
+
 
 <a id="method-capi_7dff2d38203a9da4"></a>
 ## `mpack_tag_make_true`
@@ -9894,6 +10458,8 @@ document\binary\mpack\mpack_tag_make_true()
 
 Источник: [mpack-common.h:313](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L313) · [mpack-common.h:314](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L314)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tag_make_true](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L314)
+
 
 <a id="method-capi_0ad0428cfda1f04f"></a>
 ## `mpack_tag_make_uint`
@@ -9902,7 +10468,7 @@ document\binary\mpack\mpack_tag_make_true()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `uint64_t` | — |
+| `value` | `uint64_t` | Скалярное значение, записываемое в выходные данные MessagePack. † |
 
 **Тип результата LMX:** `mpack_tag_t`.
 
@@ -9923,6 +10489,8 @@ document\binary\mpack\mpack_tag_make_uint(input_value)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mpack-common.h:337](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L337) · [mpack-common.h:338](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L338)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tag_make_uint](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L338)
 
 
 <a id="method-capi_d8276d3be225a146"></a>
@@ -9954,6 +10522,8 @@ document\binary\mpack\mpack_tag_map(input_count)
 
 Источник: [mpack-common.h:810](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L810) · [mpack-common.h:811](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L811)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tag_map](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L811)
+
 
 <a id="method-capi_20d93423fcb376bb"></a>
 ## `mpack_tag_map_count`
@@ -9962,7 +10532,7 @@ document\binary\mpack\mpack_tag_map(input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tag` | `@mpack_tag_t` | — |
+| `tag` | `@mpack_tag_t` | Тег значения MessagePack: тип закодированного значения и связанное скалярное значение либо длина. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -9987,6 +10557,8 @@ document\binary\mpack\mpack_tag_map_count(input_tag)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mpack-common.h:541](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L541) · [mpack-common.h:549](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L549)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tag_map_count](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L549)
 
 
 <a id="method-capi_697b1e7ee1fb1eb2"></a>
@@ -10016,6 +10588,8 @@ document\binary\mpack\mpack_tag_nil()
 
 Источник: [mpack-common.h:761](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L761) · [mpack-common.h:762](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L762)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tag_nil](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L762)
+
 
 <a id="method-capi_69d5efcc0ccbab75"></a>
 ## `mpack_tag_raw_double_value`
@@ -10024,7 +10598,7 @@ document\binary\mpack\mpack_tag_nil()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tag` | `@mpack_tag_t` | — |
+| `tag` | `@mpack_tag_t` | Тег значения MessagePack: тип закодированного значения и связанное скалярное значение либо длина. † |
 
 ```c
 MPACK_INLINE double mpack_tag_double_value ( mpack_tag_t * tag ) uint64_t mpack_tag_raw_double_value ( mpack_tag_t * tag )
@@ -10036,7 +10610,7 @@ MPACK_INLINE double mpack_tag_double_value ( mpack_tag_t * tag ) uint64_t mpack_
 
 Источник: [mpack-common.h:521](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L521)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tag_raw_double_value](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L521)
 
 
 <a id="method-capi_035698215d372cec"></a>
@@ -10046,7 +10620,7 @@ MPACK_INLINE double mpack_tag_double_value ( mpack_tag_t * tag ) uint64_t mpack_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tag` | `@mpack_tag_t` | — |
+| `tag` | `@mpack_tag_t` | Тег значения MessagePack: тип закодированного значения и связанное скалярное значение либо длина. † |
 
 ```c
 MPACK_INLINE float mpack_tag_float_value ( mpack_tag_t * tag ) uint32_t mpack_tag_raw_float_value ( mpack_tag_t * tag )
@@ -10058,7 +10632,7 @@ MPACK_INLINE float mpack_tag_float_value ( mpack_tag_t * tag ) uint32_t mpack_ta
 
 Источник: [mpack-common.h:499](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L499)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tag_raw_float_value](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L499)
 
 
 <a id="method-capi_28f0124a4cd12f88"></a>
@@ -10090,6 +10664,8 @@ document\binary\mpack\mpack_tag_str(input_length)
 
 Источник: [mpack-common.h:815](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L815) · [mpack-common.h:816](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L816)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tag_str](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L816)
+
 
 <a id="method-capi_525e780db4f15c6a"></a>
 ## `mpack_tag_str_length`
@@ -10098,7 +10674,7 @@ document\binary\mpack\mpack_tag_str(input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tag` | `@mpack_tag_t` | — |
+| `tag` | `@mpack_tag_t` | Тег значения MessagePack: тип закодированного значения и связанное скалярное значение либо длина. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -10123,6 +10699,8 @@ document\binary\mpack\mpack_tag_str_length(input_tag)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mpack-common.h:554](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L554) · [mpack-common.h:562](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L562)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tag_str_length](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L562)
 
 
 <a id="method-capi_644e65908d26219e"></a>
@@ -10152,6 +10730,8 @@ document\binary\mpack\mpack_tag_true()
 
 Источник: [mpack-common.h:771](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L771) · [mpack-common.h:772](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L772)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tag_true](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L772)
+
 
 <a id="method-capi_36bb2744bc542fe2"></a>
 ## `mpack_tag_type`
@@ -10160,7 +10740,7 @@ document\binary\mpack\mpack_tag_true()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tag` | `@mpack_tag_t` | — |
+| `tag` | `@mpack_tag_t` | Тег значения MessagePack: тип закодированного значения и связанное скалярное значение либо длина. † |
 
 **Тип результата LMX:** `mpack_type_t`.
 
@@ -10181,6 +10761,8 @@ document\binary\mpack\mpack_tag_type(input_tag)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mpack-common.h:429](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L429) · [mpack-common.h:432](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L432)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tag_type](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L432)
 
 
 <a id="method-capi_0e5fb588f15ceb00"></a>
@@ -10212,6 +10794,8 @@ document\binary\mpack\mpack_tag_uint(input_value)
 
 Источник: [mpack-common.h:786](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L786) · [mpack-common.h:787](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L787)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tag_uint](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L787)
+
 
 <a id="method-capi_7f439a9d3cd40603"></a>
 ## `mpack_tag_uint_value`
@@ -10220,7 +10804,7 @@ document\binary\mpack\mpack_tag_uint(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tag` | `@mpack_tag_t` | — |
+| `tag` | `@mpack_tag_t` | Тег значения MessagePack: тип закодированного значения и связанное скалярное значение либо длина. † |
 
 **Тип результата LMX:** `uint64_t`.
 
@@ -10248,6 +10832,8 @@ document\binary\mpack\mpack_tag_uint_value(input_tag)
 
 Источник: [mpack-common.h:466](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L466) · [mpack-common.h:479](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L479)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tag_uint_value](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L479)
+
 
 <a id="method-capi_d0cb2a3da6325197"></a>
 ## `mpack_track_bytes`
@@ -10256,7 +10842,7 @@ document\binary\mpack\mpack_tag_uint_value(input_tag)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `track` | `@mpack_track_t` | — |
+| `track` | `@mpack_track_t` | Состояние учёта вложенных контейнеров MessagePack и их оставшегося содержимого. † |
 | `read` | `native_bool` | — |
 | `count` | `size_t` | — |
 
@@ -10278,7 +10864,7 @@ document\binary\mpack\mpack_track_bytes(input_track input_read input_count)
 
 Источник: [mpack-common.h:1146](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L1146)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_track_bytes](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L1146)
 
 
 <a id="method-capi_ef1a84815bd8789d"></a>
@@ -10288,7 +10874,7 @@ document\binary\mpack\mpack_track_bytes(input_track input_read input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `track` | `@mpack_track_t` | — |
+| `track` | `@mpack_track_t` | Состояние учёта вложенных контейнеров MessagePack и их оставшегося содержимого. † |
 
 **Тип результата LMX:** `mpack_error_t`.
 
@@ -10308,7 +10894,7 @@ document\binary\mpack\mpack_track_check_empty(input_track)
 
 Источник: [mpack-common.h:1148](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L1148)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_track_check_empty](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L1148)
 
 
 <a id="method-capi_b59c1ad5c7ee956e"></a>
@@ -10318,7 +10904,7 @@ document\binary\mpack\mpack_track_check_empty(input_track)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `track` | `@mpack_track_t` | — |
+| `track` | `@mpack_track_t` | Состояние учёта вложенных контейнеров MessagePack и их оставшегося содержимого. † |
 | `cancel` | `native_bool` | — |
 
 **Тип результата LMX:** `mpack_error_t`.
@@ -10339,7 +10925,7 @@ document\binary\mpack\mpack_track_destroy(input_track input_cancel)
 
 Источник: [mpack-common.h:1149](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L1149)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_track_destroy](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L1149)
 
 
 <a id="method-capi_6cbd3aa6c8fd97ca"></a>
@@ -10349,7 +10935,7 @@ document\binary\mpack\mpack_track_destroy(input_track input_cancel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `track` | `@mpack_track_t` | — |
+| `track` | `@mpack_track_t` | Состояние учёта вложенных контейнеров MessagePack и их оставшегося содержимого. † |
 | `read` | `native_bool` | — |
 
 **Тип результата LMX:** `mpack_error_t`.
@@ -10370,7 +10956,7 @@ document\binary\mpack\mpack_track_element(input_track input_read)
 
 Источник: [mpack-common.h:1144](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L1144)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_track_element](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L1144)
 
 
 <a id="method-capi_366c92f569ac4c7e"></a>
@@ -10380,7 +10966,7 @@ document\binary\mpack\mpack_track_element(input_track input_read)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `track` | `@mpack_track_t` | — |
+| `track` | `@mpack_track_t` | Состояние учёта вложенных контейнеров MessagePack и их оставшегося содержимого. † |
 
 **Тип результата LMX:** `mpack_error_t`.
 
@@ -10400,7 +10986,7 @@ document\binary\mpack\mpack_track_grow(input_track)
 
 Источник: [mpack-common.h:1139](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L1139)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_track_grow](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L1139)
 
 
 <a id="method-capi_08a69a416692ac63"></a>
@@ -10410,7 +10996,7 @@ document\binary\mpack\mpack_track_grow(input_track)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `track` | `@mpack_track_t` | — |
+| `track` | `@mpack_track_t` | Состояние учёта вложенных контейнеров MessagePack и их оставшегося содержимого. † |
 
 **Тип результата LMX:** `mpack_error_t`.
 
@@ -10432,6 +11018,8 @@ document\binary\mpack\mpack_track_init(input_track)
 
 Источник: [mpack-common.c:362](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.c#L362) · [mpack-common.h:1138](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L1138)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_track_init](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L1138)
+
 
 <a id="method-capi_85e623e5fbcb75d3"></a>
 ## `mpack_track_peek_element`
@@ -10440,7 +11028,7 @@ document\binary\mpack\mpack_track_init(input_track)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `track` | `@mpack_track_t` | — |
+| `track` | `@mpack_track_t` | Состояние учёта вложенных контейнеров MessagePack и их оставшегося содержимого. † |
 | `read` | `native_bool` | — |
 
 **Тип результата LMX:** `mpack_error_t`.
@@ -10461,7 +11049,7 @@ document\binary\mpack\mpack_track_peek_element(input_track input_read)
 
 Источник: [mpack-common.h:1145](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L1145)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_track_peek_element](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L1145)
 
 
 <a id="method-capi_459b045256e82eab"></a>
@@ -10471,7 +11059,7 @@ document\binary\mpack\mpack_track_peek_element(input_track input_read)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `track` | `@mpack_track_t` | — |
+| `track` | `@mpack_track_t` | Состояние учёта вложенных контейнеров MessagePack и их оставшегося содержимого. † |
 | `type` | `mpack_type_t` | — |
 
 **Тип результата LMX:** `mpack_error_t`.
@@ -10492,7 +11080,7 @@ document\binary\mpack\mpack_track_pop(input_track input_type)
 
 Источник: [mpack-common.h:1142](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L1142)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_track_pop](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L1142)
 
 
 <a id="method-capi_6bccdaa52911a72f"></a>
@@ -10502,7 +11090,7 @@ document\binary\mpack\mpack_track_pop(input_track input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `track` | `@mpack_track_t` | — |
+| `track` | `@mpack_track_t` | Состояние учёта вложенных контейнеров MessagePack и их оставшегося содержимого. † |
 | `type` | `mpack_type_t` | — |
 
 **Тип результата LMX:** `mpack_error_t`.
@@ -10523,7 +11111,7 @@ document\binary\mpack\mpack_track_pop_builder(input_track input_type)
 
 Источник: [mpack-common.h:1143](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L1143)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_track_pop_builder](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L1143)
 
 
 <a id="method-capi_d6ad49a0c43b82f4"></a>
@@ -10533,7 +11121,7 @@ document\binary\mpack\mpack_track_pop_builder(input_track input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `track` | `@mpack_track_t` | — |
+| `track` | `@mpack_track_t` | Состояние учёта вложенных контейнеров MessagePack и их оставшегося содержимого. † |
 | `type` | `mpack_type_t` | — |
 | `count` | `uint32_t` | — |
 
@@ -10555,7 +11143,7 @@ document\binary\mpack\mpack_track_push(input_track input_type input_count)
 
 Источник: [mpack-common.h:1140](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L1140)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_track_push](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L1140)
 
 
 <a id="method-capi_d5d14000b42250bf"></a>
@@ -10565,7 +11153,7 @@ document\binary\mpack\mpack_track_push(input_track input_type input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `track` | `@mpack_track_t` | — |
+| `track` | `@mpack_track_t` | Состояние учёта вложенных контейнеров MessagePack и их оставшегося содержимого. † |
 | `type` | `mpack_type_t` | — |
 
 **Тип результата LMX:** `mpack_error_t`.
@@ -10588,6 +11176,8 @@ document\binary\mpack\mpack_track_push_builder(input_track input_type)
 
 Источник: [mpack-common.c:412](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.c#L412) · [mpack-common.h:1141](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L1141)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_track_push_builder](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L1141)
+
 
 <a id="method-capi_dae94e1509d9dc7f"></a>
 ## `mpack_track_str_bytes_all`
@@ -10596,7 +11186,7 @@ document\binary\mpack\mpack_track_push_builder(input_track input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `track` | `@mpack_track_t` | — |
+| `track` | `@mpack_track_t` | Состояние учёта вложенных контейнеров MessagePack и их оставшегося содержимого. † |
 | `read` | `native_bool` | — |
 | `count` | `size_t` | — |
 
@@ -10618,7 +11208,7 @@ document\binary\mpack\mpack_track_str_bytes_all(input_track input_read input_cou
 
 Источник: [mpack-common.h:1147](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L1147)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_track_str_bytes_all](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L1147)
 
 
 <a id="method-capi_ea234ce4878c7653"></a>
@@ -10628,7 +11218,7 @@ document\binary\mpack\mpack_track_str_bytes_all(input_track input_read input_cou
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `@mpack_tree_t` | — |
+| `tree` | `@mpack_tree_t` | Дерево разобранного сообщения MessagePack и его узлов. † |
 
 **Тип результата LMX:** `@`.
 
@@ -10653,6 +11243,8 @@ document\binary\mpack\mpack_tree_context(input_tree)
 
 Источник: [mpack-node.h:543](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L543) · [mpack-node.h:549](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L549)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tree_context](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L549)
+
 
 <a id="method-capi_d82bd3f9b9389285"></a>
 ## `mpack_tree_destroy`
@@ -10661,7 +11253,7 @@ document\binary\mpack\mpack_tree_context(input_tree)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `@mpack_tree_t` | — |
+| `tree` | `@mpack_tree_t` | Дерево разобранного сообщения MessagePack и его узлов. † |
 
 **Тип результата LMX:** `mpack_error_t`.
 
@@ -10683,6 +11275,8 @@ document\binary\mpack\mpack_tree_destroy(input_tree)
 
 Источник: [mpack-node.h:526](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L526) · [mpack-node.h:529](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L529)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tree_destroy](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L529)
+
 
 <a id="method-capi_4ff9db1471756334"></a>
 ## `mpack_tree_error`
@@ -10691,7 +11285,7 @@ document\binary\mpack\mpack_tree_destroy(input_tree)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `@mpack_tree_t` | — |
+| `tree` | `@mpack_tree_t` | Дерево разобранного сообщения MessagePack и его узлов. † |
 
 **Тип результата LMX:** `mpack_error_t`.
 
@@ -10713,6 +11307,8 @@ document\binary\mpack\mpack_tree_error(input_tree)
 
 Источник: [mpack-node.h:505](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L505) · [mpack-node.h:508](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L508)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tree_error](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L508)
+
 
 <a id="method-capi_8e68a095e8fb8e30"></a>
 ## `mpack_tree_flag_error`
@@ -10721,7 +11317,7 @@ document\binary\mpack\mpack_tree_error(input_tree)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `@mpack_tree_t` | — |
+| `tree` | `@mpack_tree_t` | Дерево разобранного сообщения MessagePack и его узлов. † |
 | `error` | `mpack_error_t` | — |
 
 ```c
@@ -10746,6 +11342,8 @@ document\binary\mpack\mpack_tree_flag_error(input_tree input_error)
 
 Источник: [mpack-node.h:583](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L583) · [mpack-node.h:593](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L593)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tree_flag_error](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L593)
+
 
 <a id="method-capi_b5f4785bd744c09f"></a>
 ## `mpack_tree_init`
@@ -10754,7 +11352,7 @@ document\binary\mpack\mpack_tree_flag_error(input_tree input_error)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `@mpack_tree_t` | — |
+| `tree` | `@mpack_tree_t` | Дерево разобранного сообщения MessagePack и его узлов. † |
 | `data` | `const_char_ptr` | — |
 | `length` | `size_t` | — |
 
@@ -10778,6 +11376,8 @@ document\binary\mpack\mpack_tree_init(input_tree input_data input_length)
 
 Источник: [mpack-node.h:320](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L320) · [mpack-node.h:325](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L325)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tree_init](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L325)
+
 
 <a id="method-capi_b9db04ab02eec767"></a>
 ## `mpack_tree_init_data`
@@ -10786,7 +11386,7 @@ document\binary\mpack\mpack_tree_init(input_tree input_data input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `@mpack_tree_t` | — |
+| `tree` | `@mpack_tree_t` | Дерево разобранного сообщения MessagePack и его узлов. † |
 | `data` | `const_char_ptr` | — |
 | `length` | `size_t` | — |
 
@@ -10814,6 +11414,8 @@ document\binary\mpack\mpack_tree_init_data(input_tree input_data input_length)
 
 Источник: [mpack-node.h:306](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L306) · [mpack-node.h:318](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L318)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tree_init_data](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L318)
+
 
 <a id="method-capi_ed9fb60c06aea73e"></a>
 ## `mpack_tree_init_error`
@@ -10822,7 +11424,7 @@ document\binary\mpack\mpack_tree_init_data(input_tree input_data input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `@mpack_tree_t` | — |
+| `tree` | `@mpack_tree_t` | Дерево разобранного сообщения MessagePack и его узлов. † |
 | `error` | `mpack_error_t` | — |
 
 ```c
@@ -10842,6 +11444,8 @@ document\binary\mpack\mpack_tree_init_error(input_tree input_error)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mpack-node.h:374](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L374) · [mpack-node.h:379](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L379)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tree_init_error](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L379)
 
 
 <a id="method-capi_89b5ec8723c3ebc8"></a>
@@ -10875,6 +11479,8 @@ document\binary\mpack\mpack_tree_init_file(input_tree input_filename input_max_b
 
 Источник: [mpack-node.h:395](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L395) · [mpack-node.h:400](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L400) · [mpack-node.h:400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpack/src/mpack/mpack-node.h#L400) · [mpack-node.h:382](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpack/src/mpack/mpack-node.h#L382)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tree_init_file](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L400)
+
 
 <a id="method-capi_e000073b4aad11ac"></a>
 ## `mpack_tree_init_filename`
@@ -10907,6 +11513,8 @@ document\binary\mpack\mpack_tree_init_filename(input_tree input_filename input_m
 
 Источник: [mpack-node.h:382](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L382) · [mpack-node.h:393](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L393)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tree_init_filename](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L393)
+
 
 <a id="method-capi_93e2e3aadc3dcf0d"></a>
 ## `mpack_tree_init_pool`
@@ -10915,11 +11523,11 @@ document\binary\mpack\mpack_tree_init_filename(input_tree input_filename input_m
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `@mpack_tree_t` | — |
+| `tree` | `@mpack_tree_t` | Дерево разобранного сообщения MessagePack и его узлов. † |
 | `data` | `const_char_ptr` | — |
 | `length` | `size_t` | — |
 | `node_pool` | `@mpack_node_data_t` | — |
-| `node_pool_count` | `size_t` | — |
+| `node_pool_count` | `size_t` | Количество элементов `node_pool`. † |
 
 ```c
 void mpack_tree_init_pool ( mpack_tree_t * tree , const char * data , size_t length , mpack_node_data_t * node_pool , size_t node_pool_count )
@@ -10944,6 +11552,8 @@ document\binary\mpack\mpack_tree_init_pool(input_tree input_data input_length in
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mpack-node.h:360](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L360) · [mpack-node.h:371](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L371)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tree_init_pool](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L371)
 
 
 <a id="method-capi_4e18b47ce8fa9e08"></a>
@@ -10981,6 +11591,8 @@ document\binary\mpack\mpack_tree_init_stdfile(input_tree input_stdfile input_max
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mpack-node.h:404](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L404) · [mpack-node.h:424](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L424)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tree_init_stdfile](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L424)
 
 
 <a id="method-capi_2428ea94225aa229"></a>
@@ -11025,6 +11637,8 @@ document\binary\mpack\mpack_tree_init_stream(input_tree input_read_fn input_cont
 
 Источник: [mpack-node.h:329](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L329) · [mpack-node.h:356](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L356)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tree_init_stream](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L356)
+
 
 <a id="method-capi_40a8a008a7b13620"></a>
 ## `mpack_tree_missing_node`
@@ -11033,7 +11647,7 @@ document\binary\mpack\mpack_tree_init_stream(input_tree input_read_fn input_cont
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `@mpack_tree_t` | — |
+| `tree` | `@mpack_tree_t` | Дерево разобранного сообщения MessagePack и его узлов. † |
 
 **Тип результата LMX:** `mpack_node_t`.
 
@@ -11053,7 +11667,7 @@ document\binary\mpack\mpack_tree_missing_node(input_tree)
 
 Источник: [mpack-node.h:292](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L292)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tree_missing_node](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L292)
 
 
 <a id="method-capi_101e00d5a988acb0"></a>
@@ -11063,7 +11677,7 @@ document\binary\mpack\mpack_tree_missing_node(input_tree)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `@mpack_tree_t` | — |
+| `tree` | `@mpack_tree_t` | Дерево разобранного сообщения MessagePack и его узлов. † |
 
 **Тип результата LMX:** `mpack_node_t`.
 
@@ -11083,7 +11697,7 @@ document\binary\mpack\mpack_tree_nil_node(input_tree)
 
 Источник: [mpack-node.h:288](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L288)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tree_nil_node](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L288)
 
 
 <a id="method-capi_eef4ec5a7dc3f07d"></a>
@@ -11093,7 +11707,7 @@ document\binary\mpack\mpack_tree_nil_node(input_tree)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `@mpack_tree_t` | — |
+| `tree` | `@mpack_tree_t` | Дерево разобранного сообщения MessagePack и его узлов. † |
 
 ```c
 void mpack_tree_parse ( mpack_tree_t * tree )
@@ -11122,6 +11736,8 @@ document\binary\mpack\mpack_tree_parse(input_tree)
 
 Источник: [mpack-node.h:453](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L453) · [mpack-node.h:470](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L470)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tree_parse](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L470)
+
 
 <a id="method-capi_f8e99d1f938a5226"></a>
 ## `mpack_tree_root`
@@ -11130,7 +11746,7 @@ document\binary\mpack\mpack_tree_parse(input_tree)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `@mpack_tree_t` | — |
+| `tree` | `@mpack_tree_t` | Дерево разобранного сообщения MessagePack и его узлов. † |
 
 **Тип результата LMX:** `mpack_node_t`.
 
@@ -11157,6 +11773,8 @@ document\binary\mpack\mpack_tree_root(input_tree)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mpack-node.c:989](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.c#L989) · [mpack-node.h:496](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L496) · [mpack-node.h:503](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L503)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tree_root](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L503)
 
 
 <a id="method-capi_c805ded352b63f2f"></a>
@@ -11188,6 +11806,8 @@ document\binary\mpack\mpack_tree_set_context(input_tree input_context)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mpack-node.h:531](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L531) · [mpack-node.h:539](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L539)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tree_set_context](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L539)
 
 
 <a id="method-capi_7c545f350576b7e9"></a>
@@ -11223,6 +11843,8 @@ document\binary\mpack\mpack_tree_set_error_handler(input_tree input_error_fn)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mpack-node.h:553](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L553) · [mpack-node.h:566](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L566)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tree_set_error_handler](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L566)
 
 
 <a id="method-capi_cffb990a5e1d2993"></a>
@@ -11260,6 +11882,8 @@ document\binary\mpack\mpack_tree_set_limits(input_tree input_max_message_size in
 
 Источник: [mpack-node.h:436](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L436) · [mpack-node.h:450](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L450)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tree_set_limits](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L450)
+
 
 <a id="method-capi_c2bc267336e27c1a"></a>
 ## `mpack_tree_set_teardown`
@@ -11291,6 +11915,8 @@ document\binary\mpack\mpack_tree_set_teardown(input_tree input_teardown)
 
 Источник: [mpack-node.h:570](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L570) · [mpack-node.h:579](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L579)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tree_set_teardown](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L579)
+
 
 <a id="method-capi_a5ac14d4475c244a"></a>
 ## `mpack_tree_size`
@@ -11299,7 +11925,7 @@ document\binary\mpack\mpack_tree_set_teardown(input_tree input_teardown)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `@mpack_tree_t` | — |
+| `tree` | `@mpack_tree_t` | Дерево разобранного сообщения MessagePack и его узлов. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -11325,6 +11951,8 @@ document\binary\mpack\mpack_tree_size(input_tree)
 
 Источник: [mpack-node.h:512](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L512) · [mpack-node.h:522](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L522)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tree_size](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L522)
+
 
 <a id="method-capi_b06c3d134583060c"></a>
 ## `mpack_tree_try_parse`
@@ -11333,7 +11961,7 @@ document\binary\mpack\mpack_tree_size(input_tree)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `@mpack_tree_t` | — |
+| `tree` | `@mpack_tree_t` | Дерево разобранного сообщения MessagePack и его узлов. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -11365,6 +11993,8 @@ document\binary\mpack\mpack_tree_try_parse(input_tree)
 
 Источник: [mpack-node.h:472](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L472) · [mpack-node.h:494](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L494)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_tree_try_parse](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L494)
+
 
 <a id="method-capi_fc0210441f572c98"></a>
 ## `mpack_type_to_string`
@@ -11395,6 +12025,8 @@ document\binary\mpack\mpack_type_to_string(input_type)
 
 Источник: [mpack-common.h:210](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L210) · [mpack-common.h:214](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L214)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_type_to_string](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L214)
+
 
 <a id="method-capi_bbbb000d8d92d23f"></a>
 ## `mpack_utf8_check`
@@ -11403,8 +12035,8 @@ document\binary\mpack\mpack_type_to_string(input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `const_char_ptr` | — |
-| `bytes` | `size_t` | — |
+| `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
+| `bytes` | `size_t` | Объём данных в байтах. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -11426,6 +12058,8 @@ document\binary\mpack\mpack_utf8_check(input_str input_bytes)
 
 Источник: [mpack-common.h:1164](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L1164) · [mpack-common.h:1167](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L1167)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_utf8_check](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L1167)
+
 
 <a id="method-capi_cb79da0415c2c689"></a>
 ## `mpack_utf8_check_no_null`
@@ -11434,8 +12068,8 @@ document\binary\mpack\mpack_utf8_check(input_str input_bytes)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `const_char_ptr` | — |
-| `bytes` | `size_t` | — |
+| `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
+| `bytes` | `size_t` | Объём данных в байтах. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -11457,6 +12091,8 @@ document\binary\mpack\mpack_utf8_check_no_null(input_str input_bytes)
 
 Источник: [mpack-common.h:1169](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L1169) · [mpack-common.h:1172](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L1172)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_utf8_check_no_null](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L1172)
+
 
 <a id="method-capi_f0839668df1a57fa"></a>
 ## `mpack_write`
@@ -11465,8 +12101,8 @@ document\binary\mpack\mpack_utf8_check_no_null(input_str input_bytes)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
-| `value` | `int8_t` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
+| `value` | `int8_t` | Скалярное значение, записываемое в выходные данные MessagePack. † |
 
 **Тип результата LMX:** `MPACK_EXTERN_C_END_void`.
 
@@ -11488,6 +12124,8 @@ document\binary\mpack\mpack_write(input_writer input_value)
 
 Источник: [mpack-writer.h:1176](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L1176) · [mpack-writer.h:1185](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L1185)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_41bdf82b81018ad8"></a>
 ## `mpack_write_bin`
@@ -11496,7 +12134,7 @@ document\binary\mpack\mpack_write(input_writer input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
 | `data` | `const_char_ptr` | — |
 | `count` | `uint32_t` | — |
 
@@ -11522,6 +12160,8 @@ document\binary\mpack\mpack_write_bin(input_writer input_data input_count)
 
 Источник: [mpack-writer.h:930](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L930) · [mpack-writer.h:938](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L938)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_835683f852b2a7d8"></a>
 ## `mpack_write_bool`
@@ -11530,8 +12170,8 @@ document\binary\mpack\mpack_write_bin(input_writer input_data input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
-| `value` | `native_bool` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
+| `value` | `native_bool` | Скалярное значение, записываемое в выходные данные MessagePack. † |
 
 ```c
 void mpack_write_bool ( mpack_writer_t * writer , bool value )
@@ -11551,6 +12191,8 @@ document\binary\mpack\mpack_write_bool(input_writer input_value)
 
 Источник: [mpack-writer.h:618](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L618) · [mpack-writer.h:619](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L619)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_82bdb2ab5af035be"></a>
 ## `mpack_write_bytes`
@@ -11559,7 +12201,7 @@ document\binary\mpack\mpack_write_bool(input_writer input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
 | `data` | `const_char_ptr` | — |
 | `count` | `size_t` | — |
 
@@ -11596,6 +12238,8 @@ document\binary\mpack\mpack_write_bytes(input_writer input_data input_count)
 
 Источник: [mpack-writer.h:1000](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L1000) · [mpack-writer.h:1022](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L1022)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_b07f3659922b6d07"></a>
 ## `mpack_write_cstr`
@@ -11604,8 +12248,8 @@ document\binary\mpack\mpack_write_bytes(input_writer input_data input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
-| `cstr` | `const_char_ptr` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
+| `cstr` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 ```c
 void mpack_write_cstr ( mpack_writer_t * writer , const char * cstr )
@@ -11629,6 +12273,8 @@ document\binary\mpack\mpack_write_cstr(input_writer input_cstr)
 
 Источник: [mpack-writer.h:874](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L874) · [mpack-writer.h:885](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L885)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_7fa961f4f87b4eae"></a>
 ## `mpack_write_cstr_or_nil`
@@ -11637,8 +12283,8 @@ document\binary\mpack\mpack_write_cstr(input_writer input_cstr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
-| `cstr` | `const_char_ptr` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
+| `cstr` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 ```c
 void mpack_write_cstr_or_nil ( mpack_writer_t * writer , const char * cstr )
@@ -11662,6 +12308,8 @@ document\binary\mpack\mpack_write_cstr_or_nil(input_writer input_cstr)
 
 Источник: [mpack-writer.h:887](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L887) · [mpack-writer.h:899](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L899)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_7442950fa35fd528"></a>
 ## `mpack_write_double`
@@ -11670,8 +12318,8 @@ document\binary\mpack\mpack_write_cstr_or_nil(input_writer input_cstr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
-| `value` | `double` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
+| `value` | `double` | Скалярное значение, записываемое в выходные данные MessagePack. † |
 
 ```c
 void mpack_write_double ( mpack_writer_t * writer , double value )
@@ -11691,6 +12339,8 @@ document\binary\mpack\mpack_write_double(input_writer input_value)
 
 Источник: [mpack-writer.h:611](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L611) · [mpack-writer.h:612](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L612)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_2229d4f1c281bfe2"></a>
 ## `mpack_write_ext`
@@ -11699,7 +12349,7 @@ document\binary\mpack\mpack_write_double(input_writer input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
 | `exttype` | `int8_t` | — |
 | `data` | `const_char_ptr` | — |
 | `count` | `uint32_t` | — |
@@ -11730,6 +12380,8 @@ document\binary\mpack\mpack_write_ext(input_writer input_exttype input_data inpu
 
 Источник: [mpack-writer.h:941](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L941) · [mpack-writer.h:954](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L954)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_f67947729fefdee6"></a>
 ## `mpack_write_false`
@@ -11738,7 +12390,7 @@ document\binary\mpack\mpack_write_ext(input_writer input_exttype input_data inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
 
 ```c
 void mpack_write_false ( mpack_writer_t * writer )
@@ -11758,6 +12410,8 @@ document\binary\mpack\mpack_write_false(input_writer)
 
 Источник: [mpack-writer.h:624](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L624) · [mpack-writer.h:625](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L625)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_3e6baab94dd58df6"></a>
 ## `mpack_write_float`
@@ -11766,8 +12420,8 @@ document\binary\mpack\mpack_write_false(input_writer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
-| `value` | `float` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
+| `value` | `float` | Скалярное значение, записываемое в выходные данные MessagePack. † |
 
 ```c
 void mpack_write_float ( mpack_writer_t * writer , float value )
@@ -11787,6 +12441,8 @@ document\binary\mpack\mpack_write_float(input_writer input_value)
 
 Источник: [mpack-writer.h:603](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L603) · [mpack-writer.h:604](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L604)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_e47410e655b94d05"></a>
 ## `mpack_write_i16`
@@ -11795,8 +12451,8 @@ document\binary\mpack\mpack_write_float(input_writer input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
-| `value` | `int16_t` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
+| `value` | `int16_t` | Скалярное значение, записываемое в выходные данные MessagePack. † |
 
 ```c
 void mpack_write_i16 ( mpack_writer_t * writer , int16_t value )
@@ -11816,6 +12472,8 @@ document\binary\mpack\mpack_write_i16(input_writer input_value)
 
 Источник: [mpack-writer.h:562](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L562) · [mpack-writer.h:563](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L563)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_c1eafd5678fd8bab"></a>
 ## `mpack_write_i32`
@@ -11824,8 +12482,8 @@ document\binary\mpack\mpack_write_i16(input_writer input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
-| `value` | `int32_t` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
+| `value` | `int32_t` | Скалярное значение, записываемое в выходные данные MessagePack. † |
 
 ```c
 void mpack_write_i32 ( mpack_writer_t * writer , int32_t value )
@@ -11845,6 +12503,8 @@ document\binary\mpack\mpack_write_i32(input_writer input_value)
 
 Источник: [mpack-writer.h:565](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L565) · [mpack-writer.h:566](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L566)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_a9a9b202f7e51c5b"></a>
 ## `mpack_write_i64`
@@ -11853,8 +12513,8 @@ document\binary\mpack\mpack_write_i32(input_writer input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
-| `value` | `int64_t` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
+| `value` | `int64_t` | Скалярное значение, записываемое в выходные данные MessagePack. † |
 
 ```c
 void mpack_write_i64 ( mpack_writer_t * writer , int64_t value )
@@ -11874,6 +12534,8 @@ document\binary\mpack\mpack_write_i64(input_writer input_value)
 
 Источник: [mpack-writer.h:568](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L568) · [mpack-writer.h:569](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L569)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_0fce32f512f6b486"></a>
 ## `mpack_write_i8`
@@ -11882,8 +12544,8 @@ document\binary\mpack\mpack_write_i64(input_writer input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
-| `value` | `int8_t` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
+| `value` | `int8_t` | Скалярное значение, записываемое в выходные данные MessagePack. † |
 
 ```c
 void mpack_write_i8 ( mpack_writer_t * writer , int8_t value )
@@ -11903,6 +12565,8 @@ document\binary\mpack\mpack_write_i8(input_writer input_value)
 
 Источник: [mpack-writer.h:559](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L559) · [mpack-writer.h:560](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L560)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_0bd2ec2bd48cd56d"></a>
 ## `mpack_write_int`
@@ -11911,8 +12575,8 @@ document\binary\mpack\mpack_write_i8(input_writer input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
-| `value` | `int64_t` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
+| `value` | `int64_t` | Скалярное значение, записываемое в выходные данные MessagePack. † |
 
 ```c
 MPACK_INLINE void mpack_write_int ( mpack_writer_t * writer , int64_t value )
@@ -11932,6 +12596,8 @@ document\binary\mpack\mpack_write_int(input_writer input_value)
 
 Источник: [mpack-writer.h:571](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L571) · [mpack-writer.h:572](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L572)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_b53f1222a57a609b"></a>
 ## `mpack_write_kv`
@@ -11940,9 +12606,9 @@ document\binary\mpack\mpack_write_int(input_writer input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
 | `key` | `const_char_ptr` | — |
-| `value` | `int8_t` | — |
+| `value` | `int8_t` | Скалярное значение, записываемое в выходные данные MessagePack. † |
 
 ```c
 MPACK_INLINE void mpack_write_kv ( mpack_writer_t * writer , const char * key , int8_t value )
@@ -11962,6 +12628,8 @@ document\binary\mpack\mpack_write_kv(input_writer input_key input_value)
 
 Источник: [mpack-writer.h:1237](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L1237) · [mpack-writer.h:1239](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L1239)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_cefc3dba276d9ec8"></a>
 ## `mpack_write_nil`
@@ -11970,7 +12638,7 @@ document\binary\mpack\mpack_write_kv(input_writer input_key input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
 
 ```c
 void mpack_write_nil ( mpack_writer_t * writer )
@@ -11990,6 +12658,8 @@ document\binary\mpack\mpack_write_nil(input_writer)
 
 Источник: [mpack-writer.h:627](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L627) · [mpack-writer.h:628](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L628)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_23fd96a6c4aba9f1"></a>
 ## `mpack_write_object_bytes`
@@ -11998,9 +12668,9 @@ document\binary\mpack\mpack_write_nil(input_writer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
 | `data` | `const_char_ptr` | — |
-| `bytes` | `size_t` | — |
+| `bytes` | `size_t` | Объём данных в байтах. † |
 
 ```c
 void mpack_write_object_bytes ( mpack_writer_t * writer , const char * data , size_t bytes )
@@ -12020,6 +12690,8 @@ document\binary\mpack\mpack_write_object_bytes(input_writer input_data input_byt
 
 Источник: [mpack-writer.h:630](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L630) · [mpack-writer.h:631](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L631)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_c7f5cd4217023529"></a>
 ## `mpack_write_raw_double`
@@ -12028,7 +12700,7 @@ document\binary\mpack\mpack_write_object_bytes(input_writer input_data input_byt
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
 | `raw_value` | `uint64_t` | — |
 
 ```c
@@ -12049,6 +12721,8 @@ document\binary\mpack\mpack_write_raw_double(input_writer input_raw_value)
 
 Источник: [mpack-writer.h:614](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L614) · [mpack-writer.h:615](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L615)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_cfb729cd54ec5cb6"></a>
 ## `mpack_write_raw_float`
@@ -12057,7 +12731,7 @@ document\binary\mpack\mpack_write_raw_double(input_writer input_raw_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
 | `raw_value` | `uint32_t` | — |
 
 ```c
@@ -12078,6 +12752,8 @@ document\binary\mpack\mpack_write_raw_float(input_writer input_raw_value)
 
 Источник: [mpack-writer.h:606](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L606) · [mpack-writer.h:607](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L607)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_1fa06c4dd09eba00"></a>
 ## `mpack_write_str`
@@ -12086,8 +12762,8 @@ document\binary\mpack\mpack_write_raw_float(input_writer input_raw_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
-| `str` | `const_char_ptr` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
+| `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 | `length` | `uint32_t` | — |
 
 ```c
@@ -12116,6 +12792,8 @@ document\binary\mpack\mpack_write_str(input_writer input_str input_length)
 
 Источник: [mpack-writer.c:1244](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.c#L1244) · [mpack-writer.h:846](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L846) · [mpack-writer.h:859](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L859)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_41db42b324b84b29"></a>
 ## `mpack_write_tag`
@@ -12124,8 +12802,8 @@ document\binary\mpack\mpack_write_str(input_writer input_str input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
-| `tag` | `mpack_tag_t` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
+| `tag` | `mpack_tag_t` | Тег значения MessagePack: тип закодированного значения и связанное скалярное значение либо длина. † |
 
 ```c
 void mpack_write_tag ( mpack_writer_t * writer , mpack_tag_t tag )
@@ -12154,6 +12832,8 @@ document\binary\mpack\mpack_write_tag(input_writer input_tag)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mpack-writer.h:532](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L532) · [mpack-writer.h:548](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L548)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
 
 <a id="method-capi_7b216b4948881c38"></a>
@@ -12187,6 +12867,8 @@ document\binary\mpack\mpack_write_timestamp(input_writer input_seconds input_nan
 
 Источник: [mpack-writer.h:634](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L634) · [mpack-writer.h:643](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L643)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_9365c7522e4c4420"></a>
 ## `mpack_write_timestamp_seconds`
@@ -12218,6 +12900,8 @@ document\binary\mpack\mpack_write_timestamp_seconds(input_writer input_seconds)
 
 Источник: [mpack-writer.h:645](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L645) · [mpack-writer.h:653](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L653)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_c315c6bcdba2c294"></a>
 ## `mpack_write_timestamp_struct`
@@ -12226,7 +12910,7 @@ document\binary\mpack\mpack_write_timestamp_seconds(input_writer input_seconds)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
 | `timestamp` | `mpack_timestamp_t` | — |
 
 ```c
@@ -12249,6 +12933,8 @@ document\binary\mpack\mpack_write_timestamp_struct(input_writer input_timestamp)
 
 Источник: [mpack-writer.h:657](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L657) · [mpack-writer.h:662](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L662)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_02f008906efffc20"></a>
 ## `mpack_write_true`
@@ -12257,7 +12943,7 @@ document\binary\mpack\mpack_write_timestamp_struct(input_writer input_timestamp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
 
 ```c
 void mpack_write_true ( mpack_writer_t * writer )
@@ -12277,6 +12963,8 @@ document\binary\mpack\mpack_write_true(input_writer)
 
 Источник: [mpack-writer.h:621](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L621) · [mpack-writer.h:622](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L622)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_d89ddcc75333315a"></a>
 ## `mpack_write_u16`
@@ -12285,8 +12973,8 @@ document\binary\mpack\mpack_write_true(input_writer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
-| `value` | `uint16_t` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
+| `value` | `uint16_t` | Скалярное значение, записываемое в выходные данные MessagePack. † |
 
 ```c
 void mpack_write_u16 ( mpack_writer_t * writer , uint16_t value )
@@ -12306,6 +12994,8 @@ document\binary\mpack\mpack_write_u16(input_writer input_value)
 
 Источник: [mpack-writer.h:579](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L579) · [mpack-writer.h:580](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L580)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_2b697484f272de59"></a>
 ## `mpack_write_u32`
@@ -12314,8 +13004,8 @@ document\binary\mpack\mpack_write_u16(input_writer input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
-| `value` | `uint32_t` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
+| `value` | `uint32_t` | Скалярное значение, записываемое в выходные данные MessagePack. † |
 
 ```c
 void mpack_write_u32 ( mpack_writer_t * writer , uint32_t value )
@@ -12335,6 +13025,8 @@ document\binary\mpack\mpack_write_u32(input_writer input_value)
 
 Источник: [mpack-writer.h:582](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L582) · [mpack-writer.h:583](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L583)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_2b40115b7786d8fa"></a>
 ## `mpack_write_u64`
@@ -12343,8 +13035,8 @@ document\binary\mpack\mpack_write_u32(input_writer input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
-| `value` | `uint64_t` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
+| `value` | `uint64_t` | Скалярное значение, записываемое в выходные данные MessagePack. † |
 
 ```c
 void mpack_write_u64 ( mpack_writer_t * writer , uint64_t value )
@@ -12364,6 +13056,8 @@ document\binary\mpack\mpack_write_u64(input_writer input_value)
 
 Источник: [mpack-writer.h:585](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L585) · [mpack-writer.h:586](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L586)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_b442bbd42e269639"></a>
 ## `mpack_write_u8`
@@ -12372,8 +13066,8 @@ document\binary\mpack\mpack_write_u64(input_writer input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
-| `value` | `uint8_t` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
+| `value` | `uint8_t` | Скалярное значение, записываемое в выходные данные MessagePack. † |
 
 ```c
 void mpack_write_u8 ( mpack_writer_t * writer , uint8_t value )
@@ -12393,6 +13087,8 @@ document\binary\mpack\mpack_write_u8(input_writer input_value)
 
 Источник: [mpack-writer.h:576](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L576) · [mpack-writer.h:577](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L577)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_93efe0fac0270d80"></a>
 ## `mpack_write_uint`
@@ -12401,8 +13097,8 @@ document\binary\mpack\mpack_write_u8(input_writer input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
-| `value` | `uint64_t` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
+| `value` | `uint64_t` | Скалярное значение, записываемое в выходные данные MessagePack. † |
 
 ```c
 MPACK_INLINE void mpack_write_uint ( mpack_writer_t * writer , uint64_t value )
@@ -12422,6 +13118,8 @@ document\binary\mpack\mpack_write_uint(input_writer input_value)
 
 Источник: [mpack-writer.h:588](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L588) · [mpack-writer.h:589](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L589)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_6ae4f0263848e039"></a>
 ## `mpack_write_utf8`
@@ -12430,8 +13128,8 @@ document\binary\mpack\mpack_write_uint(input_writer input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
-| `str` | `const_char_ptr` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
+| `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 | `length` | `uint32_t` | — |
 
 ```c
@@ -12458,6 +13156,8 @@ document\binary\mpack\mpack_write_utf8(input_writer input_str input_length)
 
 Источник: [mpack-writer.h:861](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L861) · [mpack-writer.h:872](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L872)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_4dad4c2af4a596f6"></a>
 ## `mpack_write_utf8_cstr`
@@ -12466,8 +13166,8 @@ document\binary\mpack\mpack_write_utf8(input_writer input_str input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
-| `cstr` | `const_char_ptr` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
+| `cstr` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 ```c
 void mpack_write_utf8_cstr ( mpack_writer_t * writer , const char * cstr )
@@ -12493,6 +13193,8 @@ document\binary\mpack\mpack_write_utf8_cstr(input_writer input_cstr)
 
 Источник: [mpack-writer.h:901](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L901) · [mpack-writer.h:913](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L913)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_f3f8c85f230e598b"></a>
 ## `mpack_write_utf8_cstr_or_nil`
@@ -12501,8 +13203,8 @@ document\binary\mpack\mpack_write_utf8_cstr(input_writer input_cstr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
-| `cstr` | `const_char_ptr` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
+| `cstr` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 ```c
 void mpack_write_utf8_cstr_or_nil ( mpack_writer_t * writer , const char * cstr )
@@ -12528,6 +13230,8 @@ document\binary\mpack\mpack_write_utf8_cstr_or_nil(input_writer input_cstr)
 
 Источник: [mpack-writer.h:915](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L915) · [mpack-writer.h:928](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L928)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_2b8976a67a745d6f"></a>
 ## `mpack_writer_buffer_left`
@@ -12536,7 +13240,7 @@ document\binary\mpack\mpack_write_utf8_cstr_or_nil(input_writer input_cstr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -12558,6 +13262,8 @@ document\binary\mpack\mpack_writer_buffer_left(input_writer)
 
 Источник: [mpack-writer.h:488](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L488) · [mpack-writer.h:492](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L492)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_c65c200fe1e86757"></a>
 ## `mpack_writer_buffer_size`
@@ -12566,7 +13272,7 @@ document\binary\mpack\mpack_writer_buffer_left(input_writer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -12588,6 +13294,8 @@ document\binary\mpack\mpack_writer_buffer_size(input_writer)
 
 Источник: [mpack-writer.h:496](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L496) · [mpack-writer.h:500](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L500)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_4bdcb9ebc7c45162"></a>
 ## `mpack_writer_buffer_used`
@@ -12596,7 +13304,7 @@ document\binary\mpack\mpack_writer_buffer_size(input_writer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -12618,6 +13326,8 @@ document\binary\mpack\mpack_writer_buffer_used(input_writer)
 
 Источник: [mpack-writer.h:479](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L479) · [mpack-writer.h:484](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L484)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_ab9d21f22d7f79c3"></a>
 ## `mpack_writer_context`
@@ -12626,7 +13336,7 @@ document\binary\mpack\mpack_writer_buffer_used(input_writer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
 
 **Тип результата LMX:** `@`.
 
@@ -12651,6 +13361,8 @@ document\binary\mpack\mpack_writer_context(input_writer)
 
 Источник: [mpack-writer.h:394](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L394) · [mpack-writer.h:400](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L400)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_1feed7fdf766ac83"></a>
 ## `mpack_writer_destroy`
@@ -12659,7 +13371,7 @@ document\binary\mpack\mpack_writer_context(input_writer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
 
 **Тип результата LMX:** `mpack_error_t`.
 
@@ -12693,6 +13405,8 @@ document\binary\mpack\mpack_writer_destroy(input_writer)
 
 Источник: [mpack-writer.h:330](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L330) · [mpack-writer.h:356](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L356)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_031ac310a99cd714"></a>
 ## `mpack_writer_error`
@@ -12701,7 +13415,7 @@ document\binary\mpack\mpack_writer_destroy(input_writer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
 
 **Тип результата LMX:** `mpack_error_t`.
 
@@ -12725,6 +13439,8 @@ document\binary\mpack\mpack_writer_error(input_writer)
 
 Источник: [mpack-writer.h:522](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L522) · [mpack-writer.h:528](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L528)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_4faaa64440a4d631"></a>
 ## `mpack_writer_flag_error`
@@ -12733,7 +13449,7 @@ document\binary\mpack\mpack_writer_error(input_writer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
 | `error` | `mpack_error_t` | — |
 
 ```c
@@ -12761,6 +13477,8 @@ document\binary\mpack\mpack_writer_flag_error(input_writer input_error)
 
 Источник: [mpack-writer.h:504](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L504) · [mpack-writer.h:520](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L520)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_4028be0111232b5d"></a>
 ## `mpack_writer_flush_message`
@@ -12769,7 +13487,7 @@ document\binary\mpack\mpack_writer_flag_error(input_writer input_error)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
 
 ```c
 void mpack_writer_flush_message ( mpack_writer_t * writer )
@@ -12796,6 +13514,8 @@ document\binary\mpack\mpack_writer_flush_message(input_writer)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mpack-writer.h:459](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L459) · [mpack-writer.h:477](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L477)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
 
 <a id="method-capi_07873768560b69d6"></a>
@@ -12829,6 +13549,8 @@ document\binary\mpack\mpack_writer_init(input_writer input_buffer input_size)
 
 Источник: [mpack-writer.h:231](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L231) · [mpack-writer.h:244](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L244)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_673b615344c00b20"></a>
 ## `mpack_writer_init_error`
@@ -12837,7 +13559,7 @@ document\binary\mpack\mpack_writer_init(input_writer input_buffer input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
 | `error` | `mpack_error_t` | — |
 
 ```c
@@ -12858,6 +13580,8 @@ document\binary\mpack\mpack_writer_init_error(input_writer input_error)
 
 Источник: [mpack-writer.h:267](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L267) · [mpack-writer.h:271](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L271)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_cbff09b5417446b4"></a>
 ## `mpack_writer_init_file`
@@ -12866,8 +13590,8 @@ document\binary\mpack\mpack_writer_init_error(input_writer input_error)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
-| `filename` | `const_char_ptr` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
+| `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 
 ```c
 MPACK_INLINE void mpack_writer_init_file ( mpack_writer_t * writer , const char * filename )
@@ -12889,6 +13613,8 @@ document\binary\mpack\mpack_writer_init_file(input_writer input_filename)
 
 Источник: [mpack-writer.h:282](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L282) · [mpack-writer.h:287](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L287)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_13c0e4297473490b"></a>
 ## `mpack_writer_init_filename`
@@ -12897,8 +13623,8 @@ document\binary\mpack\mpack_writer_init_file(input_writer input_filename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
-| `filename` | `const_char_ptr` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
+| `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 
 ```c
 void mpack_writer_init_filename ( mpack_writer_t * writer , const char * filename )
@@ -12919,6 +13645,8 @@ document\binary\mpack\mpack_writer_init_filename(input_writer input_filename)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mpack-writer.h:274](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L274) · [mpack-writer.h:280](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L280)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
 
 <a id="method-capi_076a676cd78471eb"></a>
@@ -12956,6 +13684,8 @@ document\binary\mpack\mpack_writer_init_growable(input_writer input_data input_s
 
 Источник: [mpack-writer.h:247](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L247) · [mpack-writer.h:264](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L264)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_6c37617af322963d"></a>
 ## `mpack_writer_init_stdfile`
@@ -12990,6 +13720,8 @@ document\binary\mpack\mpack_writer_init_stdfile(input_writer input_stdfile input
 
 Источник: [mpack-writer.h:291](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L291) · [mpack-writer.h:306](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L306)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_8bf1978dceba90f3"></a>
 ## `mpack_writer_set_context`
@@ -13020,6 +13752,8 @@ document\binary\mpack\mpack_writer_set_context(input_writer input_context)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mpack-writer.h:381](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L381) · [mpack-writer.h:390](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L390)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
 
 <a id="method-capi_fbe555075402e1db"></a>
@@ -13056,6 +13790,8 @@ document\binary\mpack\mpack_writer_set_error_handler(input_writer input_error_fn
 
 Источник: [mpack-writer.h:420](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L420) · [mpack-writer.h:433](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L433)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_97db13325372ab5e"></a>
 ## `mpack_writer_set_flush`
@@ -13091,6 +13827,8 @@ document\binary\mpack\mpack_writer_set_flush(input_writer input_flush)
 
 Источник: [mpack-writer.h:404](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L404) · [mpack-writer.h:418](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L418)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_165b885842a63868"></a>
 ## `mpack_writer_set_teardown`
@@ -13122,6 +13860,8 @@ document\binary\mpack\mpack_writer_set_teardown(input_writer input_teardown)
 
 Источник: [mpack-writer.h:437](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L437) · [mpack-writer.h:446](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L446)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_e4fb99da4091d31b"></a>
 ## `mpack_writer_set_version`
@@ -13130,7 +13870,7 @@ document\binary\mpack\mpack_writer_set_teardown(input_writer input_teardown)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
 | `version` | `mpack_version_t` | — |
 
 ```c
@@ -13155,6 +13895,8 @@ document\binary\mpack\mpack_writer_set_version(input_writer input_version)
 
 Источник: [mpack-writer.h:368](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L368) · [mpack-writer.h:376](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L376)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
 
 <a id="method-capi_93abca2121690913"></a>
 ## `mpack_writer_track_bytes`
@@ -13163,7 +13905,7 @@ document\binary\mpack\mpack_writer_set_version(input_writer input_version)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
 | `count` | `size_t` | — |
 
 ```c
@@ -13182,7 +13924,7 @@ document\binary\mpack\mpack_writer_track_bytes(input_writer input_count)
 
 Источник: [mpack-writer.h:199](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L199)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
 
 <a id="method-capi_317809427e13ad07"></a>
@@ -13192,7 +13934,7 @@ document\binary\mpack\mpack_writer_track_bytes(input_writer input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
 | `type` | `mpack_type_t` | — |
 
 ```c
@@ -13211,7 +13953,7 @@ document\binary\mpack\mpack_writer_track_pop(input_writer input_type)
 
 Источник: [mpack-writer.h:197](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L197)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
 
 <a id="method-capi_f66dcbc1716a3c2c"></a>
@@ -13221,7 +13963,7 @@ document\binary\mpack\mpack_writer_track_pop(input_writer input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
 | `type` | `mpack_type_t` | — |
 
 ```c
@@ -13240,7 +13982,7 @@ document\binary\mpack\mpack_writer_track_pop_builder(input_writer input_type)
 
 Источник: [mpack-writer.h:198](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L198)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
 
 <a id="method-capi_8b2b1b22443529e5"></a>
@@ -13250,7 +13992,7 @@ document\binary\mpack\mpack_writer_track_pop_builder(input_writer input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
 | `type` | `mpack_type_t` | — |
 | `count` | `uint32_t` | — |
 
@@ -13270,7 +14012,7 @@ document\binary\mpack\mpack_writer_track_push(input_writer input_type input_coun
 
 Источник: [mpack-writer.h:195](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L195)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
 
 <a id="method-capi_9b4691253f72c131"></a>
@@ -13280,7 +14022,7 @@ document\binary\mpack\mpack_writer_track_push(input_writer input_type input_coun
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | Записыватель MessagePack и его состояние кодирования. † |
 | `type` | `mpack_type_t` | — |
 
 ```c
@@ -13299,4 +14041,4 @@ document\binary\mpack\mpack_writer_track_push_builder(input_writer input_type)
 
 Источник: [mpack-writer.h:196](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L196)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)

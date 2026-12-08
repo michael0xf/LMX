@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_49f65f3906c14e7d"></a>
 ## `jansson_version_cmp`
 
@@ -45,6 +47,8 @@ Source: [jansson.h:419](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: jansson_version_cmp](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L419)
+
 
 <a id="method-capi_6219d15ac036be8f"></a>
 ## `jansson_version_str`
@@ -72,6 +76,8 @@ document\json\jansson\jansson_version_str()
 This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 Source: [jansson.h:416](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L416) · [jansson.h:418](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L418)
+
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: jansson_version_str](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L418)
 
 
 <a id="method-capi_93fa6a62ecd0e15c"></a>
@@ -101,6 +107,8 @@ This operation takes no arguments. Its native build profile and documented prere
 
 Source: [value.c:431](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/value.c#L431) · [jansson.h:96](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L96)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_array](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L96)
+
 
 <a id="method-capi_869cd83e6124370b"></a>
 ## `json_array_append`
@@ -109,8 +117,8 @@ Source: [value.c:431](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `array` | `@json_t` | — |
-| `value` | `@json_t` | — |
+| `array` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
+| `value` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
 **LMX result type:** `int`.
 
@@ -130,7 +138,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:303](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L303)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_array_append](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L303)
 
 
 <a id="method-capi_dcde2798940ca59e"></a>
@@ -140,8 +148,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `array` | `@json_t` | — |
-| `value` | `@json_t` | — |
+| `array` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
+| `value` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
 **LMX result type:** `int`.
 
@@ -161,7 +169,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:293](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L293)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_array_append_new](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L293)
 
 
 <a id="method-capi_aaee72289201d4b0"></a>
@@ -171,7 +179,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `array` | `@json_t` | — |
+| `array` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
 **LMX result type:** `int`.
 
@@ -191,7 +199,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:296](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L296)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_array_clear](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L296)
 
 
 <a id="method-capi_3929a38ea37369b5"></a>
@@ -201,8 +209,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `array` | `@json_t` | — |
-| `other` | `@json_t` | — |
+| `array` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
+| `other` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
 **LMX result type:** `int`.
 
@@ -222,7 +230,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:297](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L297)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_array_extend](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L297)
 
 
 <a id="method-capi_0fdd7fd9f7c002e2"></a>
@@ -232,7 +240,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `array` | `@const_json_t` | — |
+| `array` | `@const_json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 | `index` | `size_t` | — |
 
 **LMX result type:** `@json_t`.
@@ -253,7 +261,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:290](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L290)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_array_get](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L290)
 
 
 <a id="method-capi_e746b9dd76031947"></a>
@@ -263,9 +271,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `array` | `@json_t` | — |
+| `array` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 | `ind` | `size_t` | — |
-| `value` | `@json_t` | — |
+| `value` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
 **LMX result type:** `int`.
 
@@ -285,7 +293,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:307](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L307)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_array_insert](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L307)
 
 
 <a id="method-capi_91fadc09aa8bb619"></a>
@@ -295,9 +303,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `array` | `@json_t` | — |
+| `array` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 | `index` | `size_t` | — |
-| `value` | `@json_t` | — |
+| `value` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
 **LMX result type:** `int`.
 
@@ -317,7 +325,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:294](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L294)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_array_insert_new](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L294)
 
 
 <a id="method-capi_d40ab37dd578ba11"></a>
@@ -327,7 +335,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `array` | `@json_t` | — |
+| `array` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 | `index` | `size_t` | — |
 
 **LMX result type:** `int`.
@@ -348,7 +356,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:295](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L295)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_array_remove](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L295)
 
 
 <a id="method-capi_eb6cf46792a72f6e"></a>
@@ -358,9 +366,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `array` | `@json_t` | — |
+| `array` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 | `ind` | `size_t` | — |
-| `value` | `@json_t` | — |
+| `value` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
 **LMX result type:** `int`.
 
@@ -380,7 +388,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:299](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L299)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_array_set](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L299)
 
 
 <a id="method-capi_013046d98d4bfcf6"></a>
@@ -390,9 +398,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `array` | `@json_t` | — |
+| `array` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 | `index` | `size_t` | — |
-| `value` | `@json_t` | — |
+| `value` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
 **LMX result type:** `int`.
 
@@ -412,7 +420,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:292](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L292)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_array_set_new](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L292)
 
 
 <a id="method-capi_304891d655ed20f0"></a>
@@ -422,7 +430,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `array` | `@const_json_t` | — |
+| `array` | `@const_json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
 **LMX result type:** `size_t`.
 
@@ -442,7 +450,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:289](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L289)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_array_size](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L289)
 
 
 <a id="method-capi_7f90e103d223f411"></a>
@@ -452,7 +460,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@json_t` | — |
+| `value` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
 **LMX result type:** `@json_t`.
 
@@ -476,6 +484,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [value.c:1056](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/value.c#L1056) · [jansson.h:351](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L351) · [jansson.h:353](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L353)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_copy](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L353)
+
 
 <a id="method-capi_708542bb97f5a051"></a>
 ## `json_decref`
@@ -484,7 +494,7 @@ Source: [value.c:1056](https://github.com/akheron/jansson/blob/dbb5fb3636e155fcc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `json` | `@json_t` | — |
+| `json` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
 ```c
 static JSON_INLINE void json_decref ( json_t * json )
@@ -502,7 +512,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:131](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L131)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_decref](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L131)
 
 
 <a id="method-capi_3d295399b7bf484e"></a>
@@ -512,7 +522,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `json` | `@@json_t` | — |
+| `json` | `@@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
 ```c
 static JSON_INLINE void json_decrefp ( json_t * * json )
@@ -530,7 +540,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:137](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L137)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_decrefp](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L137)
 
 
 <a id="method-capi_8bffdc5ee66d3cd2"></a>
@@ -540,7 +550,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_json_t` | — |
+| `value` | `@const_json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
 **LMX result type:** `@json_t`.
 
@@ -560,7 +570,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:354](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L354)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_deep_copy](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L354)
 
 
 <a id="method-capi_67f111ced3c6be18"></a>
@@ -570,7 +580,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `json` | `@json_t` | — |
+| `json` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
 ```c
 void json_delete ( json_t * json )
@@ -592,6 +602,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [value.c:991](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/value.c#L991) · [jansson.h:128](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L128) · [jansson.h:129](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L129)
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_delete](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L129)
+
 
 <a id="method-capi_af4b923613ae09d9"></a>
 ## `json_dump_callback`
@@ -600,7 +612,7 @@ Source: [value.c:991](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `json` | `@const_json_t` | — |
+| `json` | `@const_json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 | `callback` | `json_dump_callback_t` | — |
 | `data` | `@` | — |
 | `flags` | `size_t` | — |
@@ -623,7 +635,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:399](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L399)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_dump_callback](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L399)
 
 
 <a id="method-capi_ef98f85adcfbd30b"></a>
@@ -633,8 +645,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `json` | `@const_json_t` | — |
-| `path` | `const_char_ptr` | — |
+| `json` | `@const_json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
+| `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 | `flags` | `size_t` | — |
 
 **LMX result type:** `int`.
@@ -655,7 +667,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:398](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L398)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_dump_file](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L398)
 
 
 <a id="method-capi_1a40d491e65c96a6"></a>
@@ -665,7 +677,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `json` | `@const_json_t` | — |
+| `json` | `@const_json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 | `buffer` | `@char` | — |
 | `size` | `size_t` | — |
 | `flags` | `size_t` | — |
@@ -688,7 +700,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:395](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L395)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_dumpb](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L395)
 
 
 <a id="method-capi_1fde950fe44ebfe5"></a>
@@ -698,8 +710,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `json` | `@const_json_t` | — |
-| `output` | `@FILE` | — |
+| `json` | `@const_json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
+| `output` | `@FILE` | C file stream used by the operation. † |
 | `flags` | `size_t` | — |
 
 **LMX result type:** `int`.
@@ -720,7 +732,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:396](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L396)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_dumpf](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L396)
 
 
 <a id="method-capi_6edc1ef179b468ac"></a>
@@ -730,7 +742,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `json` | `@const_json_t` | — |
+| `json` | `@const_json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 | `output` | `int` | — |
 | `flags` | `size_t` | — |
 
@@ -752,7 +764,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:397](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L397)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_dumpfd](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L397)
 
 
 <a id="method-capi_b9156ccd2ddf1730"></a>
@@ -762,7 +774,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `json` | `@const_json_t` | — |
+| `json` | `@const_json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 | `flags` | `size_t` | — |
 
 **LMX result type:** `@char`.
@@ -783,7 +795,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:394](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L394)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_dumps](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L394)
 
 
 <a id="method-capi_c0c2021a34cf995c"></a>
@@ -793,8 +805,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value1` | `@const_json_t` | — |
-| `value2` | `@const_json_t` | — |
+| `value1` | `@const_json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
+| `value2` | `@const_json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
 **LMX result type:** `int`.
 
@@ -817,6 +829,8 @@ document\json\jansson\equal(input_value1 input_value2)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [value.c:1020](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/value.c#L1020) · [jansson.h:347](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L347) · [jansson.h:349](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L349)
+
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_equal](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L349)
 
 
 <a id="method-capi_3e7862ae784863ec"></a>
@@ -848,6 +862,8 @@ Source: [jansson.h:181](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_error_code](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L181)
+
 
 <a id="method-capi_e8a81c1c0eb2c33b"></a>
 ## `json_false`
@@ -875,6 +891,8 @@ This operation takes no arguments. Its native build profile and documented prere
 Source: [jansson.h:104](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L104)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_false](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L104)
 
 
 <a id="method-capi_50943e125e697b05"></a>
@@ -904,6 +922,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [jansson.h:409](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L409)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_get_alloc_funcs](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L409)
 
 
 <a id="method-capi_26df8d67bd5428e0"></a>
@@ -935,6 +955,8 @@ Source: [jansson.h:413](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_get_alloc_funcs2](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L413)
+
 
 <a id="method-capi_f7915f7939ceff4e"></a>
 ## `json_incref`
@@ -943,7 +965,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `json` | `@json_t` | — |
+| `json` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
 **LMX result type:** `@json_t`.
 
@@ -963,7 +985,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:122](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L122)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_incref](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L122)
 
 
 <a id="method-capi_a7cffc64e44397ab"></a>
@@ -995,6 +1017,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [value.c:882](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/value.c#L882) · [jansson.h:101](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L101)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_integer](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L101)
+
 
 <a id="method-capi_3f0516e89a24bbe6"></a>
 ## `json_integer_set`
@@ -1003,7 +1027,7 @@ Source: [value.c:882](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `integer` | `@json_t` | — |
+| `integer` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 | `value` | `json_int_t` | — |
 
 **LMX result type:** `int`.
@@ -1024,7 +1048,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:321](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L321)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_integer_set](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L321)
 
 
 <a id="method-capi_a25c15bc972eb10a"></a>
@@ -1034,7 +1058,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `integer` | `@const_json_t` | — |
+| `integer` | `@const_json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
 **LMX result type:** `json_int_t`.
 
@@ -1054,7 +1078,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:313](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L313)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_integer_value](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L313)
 
 
 <a id="method-capi_acbecc7c12490e3c"></a>
@@ -1089,6 +1113,8 @@ Source: [jansson.h:376](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Parsing](https://en.wikipedia.org/wiki/Parsing) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_load_callback](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L376)
+
 
 <a id="method-capi_36896f715ddbdb93"></a>
 ## `json_load_file`
@@ -1097,7 +1123,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const_char_ptr` | — |
+| `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 | `flags` | `size_t` | — |
 | `error` | `@json_error_t` | — |
 
@@ -1119,7 +1145,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:374](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L374)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Parsing](https://en.wikipedia.org/wiki/Parsing) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_load_file](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L374)
 
 
 <a id="method-capi_5bf3eaac1de535e5"></a>
@@ -1154,6 +1180,8 @@ Source: [jansson.h:368](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Parsing](https://en.wikipedia.org/wiki/Parsing) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_loadb](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L368)
+
 
 <a id="method-capi_e3b35f6ca70aec5d"></a>
 ## `json_loadf`
@@ -1162,7 +1190,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `@FILE` | — |
+| `input` | `@FILE` | Input data consumed by the operation. † |
 | `flags` | `size_t` | — |
 | `error` | `@json_error_t` | — |
 
@@ -1184,7 +1212,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:370](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L370)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Parsing](https://en.wikipedia.org/wiki/Parsing) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_loadf](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L370)
 
 
 <a id="method-capi_28c0cf96ce9ee470"></a>
@@ -1218,6 +1246,8 @@ Source: [jansson.h:372](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Parsing](https://en.wikipedia.org/wiki/Parsing) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_loadfd](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L372)
+
 
 <a id="method-capi_3e2b03b8970c9712"></a>
 ## `json_loads`
@@ -1226,7 +1256,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const_char_ptr` | — |
+| `input` | `const_char_ptr` | Input data consumed by the operation. † |
 | `flags` | `size_t` | — |
 | `error` | `@json_error_t` | — |
 
@@ -1248,7 +1278,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:366](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L366)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Parsing](https://en.wikipedia.org/wiki/Parsing) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_loads](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L366)
 
 
 <a id="method-capi_d45d771b27ee3a11"></a>
@@ -1278,6 +1308,8 @@ Source: [jansson.h:106](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_null](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L106)
+
 
 <a id="method-capi_d3554a9c0c990f82"></a>
 ## `json_number_value`
@@ -1286,7 +1318,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `json` | `@const_json_t` | — |
+| `json` | `@const_json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
 **LMX result type:** `double`.
 
@@ -1307,6 +1339,8 @@ document\json\jansson\number_value(input_json)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [value.c:963](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/value.c#L963) · [jansson.h:315](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L315)
+
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_number_value](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L315)
 
 
 <a id="method-capi_df3b87cba35b0d34"></a>
@@ -1336,6 +1370,8 @@ This operation takes no arguments. Its native build profile and documented prere
 
 Source: [jansson.h:93](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L93) · [jansson.h:95](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L95)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_object](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L95)
+
 
 <a id="method-capi_200ba5602528a847"></a>
 ## `json_object_clear`
@@ -1344,7 +1380,7 @@ Source: [jansson.h:93](https://github.com/akheron/jansson/blob/dbb5fb3636e155fcc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@json_t` | — |
+| `object` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
 **LMX result type:** `int`.
 
@@ -1364,7 +1400,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:200](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L200)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_object_clear](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L200)
 
 
 <a id="method-capi_4da1123788a4be94"></a>
@@ -1374,7 +1410,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@json_t` | — |
+| `object` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 | `key` | `const_char_ptr` | — |
 
 **LMX result type:** `int`.
@@ -1395,7 +1431,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:198](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L198)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_object_del](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L198)
 
 
 <a id="method-capi_d9b3ba101d370768"></a>
@@ -1405,9 +1441,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@json_t` | — |
+| `object` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 | `key` | `const_char_ptr` | — |
-| `key_len` | `size_t` | — |
+| `key_len` | `size_t` | Length or extent of the data referenced by `key`. † |
 
 **LMX result type:** `int`.
 
@@ -1427,7 +1463,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:199](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L199)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_object_deln](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L199)
 
 
 <a id="method-capi_afffdcd3a11c9e43"></a>
@@ -1437,7 +1473,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@const_json_t` | — |
+| `object` | `@const_json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 | `key` | `const_char_ptr` | — |
 
 **LMX result type:** `@json_t`.
@@ -1458,7 +1494,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:189](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L189)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_object_get](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L189)
 
 
 <a id="method-capi_1642e37251124437"></a>
@@ -1468,9 +1504,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@const_json_t` | — |
+| `object` | `@const_json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 | `key` | `const_char_ptr` | — |
-| `key_len` | `size_t` | — |
+| `key_len` | `size_t` | Length or extent of the data referenced by `key`. † |
 
 **LMX result type:** `@json_t`.
 
@@ -1490,7 +1526,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:191](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L191)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_object_getn](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L191)
 
 
 <a id="method-capi_e72b38bd02231c31"></a>
@@ -1500,7 +1536,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@json_t` | — |
+| `object` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
 **LMX result type:** `@`.
 
@@ -1520,7 +1556,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:205](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L205)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_object_iter](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L205)
 
 
 <a id="method-capi_a9f9ed56186d5497"></a>
@@ -1530,7 +1566,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@json_t` | — |
+| `object` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 | `key` | `const_char_ptr` | — |
 
 **LMX result type:** `@`.
@@ -1551,7 +1587,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:206](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L206)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_object_iter_at](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L206)
 
 
 <a id="method-capi_16bd40e6dde5530b"></a>
@@ -1583,6 +1619,8 @@ Source: [jansson.h:209](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_object_iter_key](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L209)
+
 
 <a id="method-capi_194636187f291866"></a>
 ## `json_object_iter_key_len`
@@ -1613,6 +1651,8 @@ Source: [jansson.h:210](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_object_iter_key_len](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L210)
+
 
 <a id="method-capi_b18e5190b4f150a7"></a>
 ## `json_object_iter_next`
@@ -1621,7 +1661,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@json_t` | — |
+| `object` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 | `iter` | `@` | — |
 
 **LMX result type:** `@`.
@@ -1642,7 +1682,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:208](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L208)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_object_iter_next](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L208)
 
 
 <a id="method-capi_bc4ba060d23de549"></a>
@@ -1652,9 +1692,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@json_t` | — |
+| `object` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 | `iter` | `@` | — |
-| `value` | `@json_t` | — |
+| `value` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
 **LMX result type:** `int`.
 
@@ -1674,7 +1714,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:267](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L267)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_object_iter_set](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L267)
 
 
 <a id="method-capi_1ad545e32d6ba13e"></a>
@@ -1684,9 +1724,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@json_t` | — |
+| `object` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 | `iter` | `@` | — |
-| `value` | `@json_t` | — |
+| `value` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
 **LMX result type:** `int`.
 
@@ -1706,7 +1746,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:212](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L212)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_object_iter_set_new](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L212)
 
 
 <a id="method-capi_a0e6b0b13694788d"></a>
@@ -1738,6 +1778,8 @@ Source: [jansson.h:211](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_object_iter_value](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L211)
+
 
 <a id="method-capi_df16e3d0369d958f"></a>
 ## `json_object_key_to_iter`
@@ -1768,6 +1810,8 @@ Source: [jansson.h:207](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_object_key_to_iter](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L207)
+
 
 <a id="method-capi_907532dff4e6022c"></a>
 ## `json_object_seed`
@@ -1776,7 +1820,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `seed` | `size_t` | — |
+| `seed` | `size_t` | Seed mixed into the hash calculation. † |
 
 ```c
 void json_object_seed ( size_t seed )
@@ -1798,6 +1842,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [hashtable_seed.c:266](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/hashtable_seed.c#L266) · [jansson.h:185](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L185) · [jansson.h:187](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L187)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_object_seed](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L187)
+
 
 <a id="method-capi_6926838d71aa1297"></a>
 ## `json_object_set`
@@ -1806,9 +1852,9 @@ Source: [hashtable_seed.c:266](https://github.com/akheron/jansson/blob/dbb5fb363
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@json_t` | — |
+| `object` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 | `key` | `const_char_ptr` | — |
-| `value` | `@json_t` | — |
+| `value` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
 **LMX result type:** `int`.
 
@@ -1828,7 +1874,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:248](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L248)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_object_set](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L248)
 
 
 <a id="method-capi_a1600c98a4ec8a45"></a>
@@ -1838,9 +1884,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@json_t` | — |
+| `object` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 | `key` | `const_char_ptr` | — |
-| `value` | `@json_t` | — |
+| `value` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
 **LMX result type:** `int`.
 
@@ -1860,7 +1906,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:193](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L193)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_object_set_new](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L193)
 
 
 <a id="method-capi_9fa00a26348d6396"></a>
@@ -1870,9 +1916,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@json_t` | — |
+| `object` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 | `key` | `const_char_ptr` | — |
-| `value` | `@json_t` | — |
+| `value` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
 **LMX result type:** `int`.
 
@@ -1892,7 +1938,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:195](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L195)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_object_set_new_nocheck](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L195)
 
 
 <a id="method-capi_db2cdf4417e59ae4"></a>
@@ -1902,9 +1948,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@json_t` | — |
+| `object` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 | `key` | `const_char_ptr` | — |
-| `value` | `@json_t` | — |
+| `value` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
 **LMX result type:** `int`.
 
@@ -1924,7 +1970,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:257](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L257)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_object_set_nocheck](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L257)
 
 
 <a id="method-capi_604d5b2e90993f06"></a>
@@ -1934,10 +1980,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@json_t` | — |
+| `object` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 | `key` | `const_char_ptr` | — |
-| `key_len` | `size_t` | — |
-| `value` | `@json_t` | — |
+| `key_len` | `size_t` | Length or extent of the data referenced by `key`. † |
+| `value` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
 **LMX result type:** `int`.
 
@@ -1957,7 +2003,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:252](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L252)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_object_setn](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L252)
 
 
 <a id="method-capi_0832371603b01bc9"></a>
@@ -1967,10 +2013,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@json_t` | — |
+| `object` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 | `key` | `const_char_ptr` | — |
-| `key_len` | `size_t` | — |
-| `value` | `@json_t` | — |
+| `key_len` | `size_t` | Length or extent of the data referenced by `key`. † |
+| `value` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
 **LMX result type:** `int`.
 
@@ -1990,7 +2036,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:194](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L194)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_object_setn_new](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L194)
 
 
 <a id="method-capi_7a445da625e4a061"></a>
@@ -2000,10 +2046,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@json_t` | — |
+| `object` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 | `key` | `const_char_ptr` | — |
-| `key_len` | `size_t` | — |
-| `value` | `@json_t` | — |
+| `key_len` | `size_t` | Length or extent of the data referenced by `key`. † |
+| `value` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
 **LMX result type:** `int`.
 
@@ -2023,7 +2069,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:196](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L196)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_object_setn_new_nocheck](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L196)
 
 
 <a id="method-capi_ed03800cc7758b22"></a>
@@ -2033,10 +2079,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@json_t` | — |
+| `object` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 | `key` | `const_char_ptr` | — |
-| `key_len` | `size_t` | — |
-| `value` | `@json_t` | — |
+| `key_len` | `size_t` | Length or extent of the data referenced by `key`. † |
+| `value` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
 **LMX result type:** `int`.
 
@@ -2056,7 +2102,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:262](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L262)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_object_setn_nocheck](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L262)
 
 
 <a id="method-capi_7a1ab211076e92c9"></a>
@@ -2066,7 +2112,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@const_json_t` | — |
+| `object` | `@const_json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
 **LMX result type:** `size_t`.
 
@@ -2086,7 +2132,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:188](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L188)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_object_size](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L188)
 
 
 <a id="method-capi_8cf319e82df3b81f"></a>
@@ -2096,8 +2142,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@json_t` | — |
-| `other` | `@json_t` | — |
+| `object` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
+| `other` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
 **LMX result type:** `int`.
 
@@ -2117,7 +2163,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:201](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L201)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_object_update](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L201)
 
 
 <a id="method-capi_96450ad155847e8d"></a>
@@ -2127,8 +2173,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@json_t` | — |
-| `other` | `@json_t` | — |
+| `object` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
+| `other` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
 **LMX result type:** `int`.
 
@@ -2148,7 +2194,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:202](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L202)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_object_update_existing](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L202)
 
 
 <a id="method-capi_d53ae2f80899f516"></a>
@@ -2158,8 +2204,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@json_t` | — |
-| `other` | `@json_t` | — |
+| `object` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
+| `other` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
 **LMX result type:** `int`.
 
@@ -2179,7 +2225,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:277](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L277)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_object_update_existing_new](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L277)
 
 
 <a id="method-capi_12b42e93aae5309c"></a>
@@ -2189,8 +2235,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@json_t` | — |
-| `other` | `@json_t` | — |
+| `object` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
+| `other` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
 **LMX result type:** `int`.
 
@@ -2210,7 +2256,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:203](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L203)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_object_update_missing](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L203)
 
 
 <a id="method-capi_f9b786af0ae451a1"></a>
@@ -2220,8 +2266,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@json_t` | — |
-| `other` | `@json_t` | — |
+| `object` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
+| `other` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
 **LMX result type:** `int`.
 
@@ -2241,7 +2287,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:283](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L283)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_object_update_missing_new](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L283)
 
 
 <a id="method-capi_246acb6a7ed3e814"></a>
@@ -2251,8 +2297,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@json_t` | — |
-| `other` | `@json_t` | — |
+| `object` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
+| `other` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
 **LMX result type:** `int`.
 
@@ -2272,7 +2318,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:271](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L271)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_object_update_new](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L271)
 
 
 <a id="method-capi_8668468f258e04fe"></a>
@@ -2282,8 +2328,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `@json_t` | — |
-| `other` | `@json_t` | — |
+| `object` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
+| `other` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
 **LMX result type:** `int`.
 
@@ -2303,7 +2349,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:204](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L204)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_object_update_recursive](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L204)
 
 
 <a id="method-capi_e79c0d07a7e298e0"></a>
@@ -2314,7 +2360,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `fmt` | `const_char_ptr` | — |
-| `varargs` | `[]lmx` | — |
+| `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
@@ -2332,6 +2378,8 @@ pack, unpack
 
 Source: [jansson.h:324](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L324) · [jansson.h:326](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L326)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_pack](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L326)
+
 
 <a id="method-capi_71617a4fd8e6cc18"></a>
 ## `json_pack_ex`
@@ -2343,7 +2391,7 @@ Source: [jansson.h:324](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 | `error` | `@json_error_t` | — |
 | `flags` | `size_t` | — |
 | `fmt` | `const_char_ptr` | — |
-| `varargs` | `[]lmx` | — |
+| `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
@@ -2359,7 +2407,7 @@ json_t * json_pack_ex ( json_error_t * error , size_t flags , const char * fmt ,
 
 Source: [jansson.h:327](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L327)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_pack_ex](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L327)
 
 
 <a id="method-capi_e4e86c2173006d3f"></a>
@@ -2391,6 +2439,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [value.c:920](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/value.c#L920) · [jansson.h:102](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L102)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_real](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L102)
+
 
 <a id="method-capi_9c55e11a69a4709e"></a>
 ## `json_real_set`
@@ -2399,7 +2449,7 @@ Source: [value.c:920](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `real` | `@json_t` | — |
+| `real` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 | `value` | `double` | — |
 
 **LMX result type:** `int`.
@@ -2420,7 +2470,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:322](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L322)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_real_set](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L322)
 
 
 <a id="method-capi_ddeb70d6e46238df"></a>
@@ -2430,7 +2480,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `real` | `@const_json_t` | — |
+| `real` | `@const_json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
 **LMX result type:** `double`.
 
@@ -2450,7 +2500,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:314](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L314)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_real_value](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L314)
 
 
 <a id="method-capi_e4c39e7be7f1d60f"></a>
@@ -2480,6 +2530,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [jansson.h:408](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L408)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_set_alloc_funcs](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L408)
 
 
 <a id="method-capi_b8d9340d0ff3b406"></a>
@@ -2511,6 +2563,8 @@ Source: [jansson.h:411](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_set_alloc_funcs2](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L411)
+
 
 <a id="method-capi_f40f7612785b2f6b"></a>
 ## `json_sprintf`
@@ -2519,8 +2573,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fmt` | `const_char_ptr` | — |
-| `varargs` | `[]lmx` | — |
+| `fmt` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
+| `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
@@ -2537,6 +2591,8 @@ sprintf
 **Call form `json_sprintf`:** variadic arguments require a finite typed specialization
 
 Source: [jansson.h:340](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L340) · [jansson.h:342](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L342)
+
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_sprintf](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L342)
 
 
 <a id="method-capi_a7e78d2668b00673"></a>
@@ -2568,6 +2624,8 @@ Source: [jansson.h:97](https://github.com/akheron/jansson/blob/dbb5fb3636e155fcc
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_string](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L97)
+
 
 <a id="method-capi_096d9072c0f40e04"></a>
 ## `json_string_length`
@@ -2576,7 +2634,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `string` | `@const_json_t` | — |
+| `string` | `@const_json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
 **LMX result type:** `size_t`.
 
@@ -2596,7 +2654,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:312](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L312)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_string_length](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L312)
 
 
 <a id="method-capi_8731e3f85109456f"></a>
@@ -2628,6 +2686,8 @@ Source: [jansson.h:99](https://github.com/akheron/jansson/blob/dbb5fb3636e155fcc
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_string_nocheck](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L99)
+
 
 <a id="method-capi_674aba17385188a5"></a>
 ## `json_string_set`
@@ -2636,7 +2696,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `string` | `@json_t` | — |
+| `string` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 | `value` | `const_char_ptr` | — |
 
 **LMX result type:** `int`.
@@ -2657,7 +2717,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:317](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L317)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_string_set](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L317)
 
 
 <a id="method-capi_e93ebcd9c60f22c9"></a>
@@ -2667,7 +2727,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `string` | `@json_t` | — |
+| `string` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 | `value` | `const_char_ptr` | — |
 
 **LMX result type:** `int`.
@@ -2688,7 +2748,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:319](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L319)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_string_set_nocheck](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L319)
 
 
 <a id="method-capi_dfce0d50b6d9b57d"></a>
@@ -2698,7 +2758,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `string` | `@json_t` | — |
+| `string` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 | `value` | `const_char_ptr` | — |
 | `len` | `size_t` | — |
 
@@ -2720,7 +2780,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:318](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L318)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_string_setn](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L318)
 
 
 <a id="method-capi_8d5ae43ddf530b53"></a>
@@ -2730,7 +2790,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `string` | `@json_t` | — |
+| `string` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 | `value` | `const_char_ptr` | — |
 | `len` | `size_t` | — |
 
@@ -2752,7 +2812,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:320](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L320)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_string_setn_nocheck](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L320)
 
 
 <a id="method-capi_109b988686584608"></a>
@@ -2762,7 +2822,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `string` | `@const_json_t` | — |
+| `string` | `@const_json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 
 **LMX result type:** `const_char_ptr`.
 
@@ -2782,7 +2842,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:311](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L311)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_string_value](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L311)
 
 
 <a id="method-capi_a64763c3bd53caa7"></a>
@@ -2815,6 +2875,8 @@ Source: [jansson.h:98](https://github.com/akheron/jansson/blob/dbb5fb3636e155fcc
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_stringn](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L98)
+
 
 <a id="method-capi_0a007480efc1010f"></a>
 ## `json_stringn_nocheck`
@@ -2846,6 +2908,8 @@ Source: [jansson.h:100](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_stringn_nocheck](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L100)
+
 
 <a id="method-capi_6226aa7f87b4e3c0"></a>
 ## `json_true`
@@ -2874,6 +2938,8 @@ This operation takes no arguments. Its native build profile and documented prere
 
 Source: [value.c:974](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/value.c#L974) · [jansson.h:103](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L103)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_true](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L103)
+
 
 <a id="method-capi_17c5e2a3a6a0f997"></a>
 ## `json_unpack`
@@ -2882,9 +2948,9 @@ Source: [value.c:974](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `root` | `@json_t` | — |
+| `root` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 | `fmt` | `const_char_ptr` | — |
-| `varargs` | `[]lmx` | — |
+| `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
@@ -2900,7 +2966,7 @@ int json_unpack ( json_t * root , const char * fmt , ... )
 
 Source: [jansson.h:335](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L335)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_unpack](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L335)
 
 
 <a id="method-capi_9a3840dc1fb199cd"></a>
@@ -2910,11 +2976,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `root` | `@json_t` | — |
+| `root` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 | `error` | `@json_error_t` | — |
 | `flags` | `size_t` | — |
 | `fmt` | `const_char_ptr` | — |
-| `varargs` | `[]lmx` | — |
+| `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
@@ -2930,7 +2996,7 @@ int json_unpack_ex ( json_t * root , json_error_t * error , size_t flags , const
 
 Source: [jansson.h:336](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L336)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_unpack_ex](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L336)
 
 
 <a id="method-capi_f55b97655a34bc95"></a>
@@ -2943,7 +3009,7 @@ The retained source has no individual prose comment for this declaration. The si
 | `error` | `@json_error_t` | — |
 | `flags` | `size_t` | — |
 | `fmt` | `const_char_ptr` | — |
-| `ap` | `va_list` | — |
+| `ap` | `va_list` | Native variable-argument list used by this operation. † |
 
 **LMX result type:** `@json_t`.
 
@@ -2963,7 +3029,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:329](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L329)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_vpack_ex](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L329)
 
 
 <a id="method-capi_7f75ac2d2c3ad6b4"></a>
@@ -2973,8 +3039,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fmt` | `const_char_ptr` | — |
-| `ap` | `va_list` | — |
+| `fmt` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
+| `ap` | `va_list` | Native variable-argument list used by this operation. † |
 
 **LMX result type:** `@json_t`.
 
@@ -2994,7 +3060,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:344](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L344)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_vsprintf](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L344)
 
 
 <a id="method-capi_2f16ad575d7351f6"></a>
@@ -3004,11 +3070,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `root` | `@json_t` | — |
+| `root` | `@json_t` | JSON value: an object, array, string, number, Boolean or null value. † |
 | `error` | `@json_error_t` | — |
 | `flags` | `size_t` | — |
 | `fmt` | `const_char_ptr` | — |
-| `ap` | `va_list` | — |
+| `ap` | `va_list` | Native variable-argument list used by this operation. † |
 
 **LMX result type:** `int`.
 
@@ -3028,4 +3094,4 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [jansson.h:337](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L337)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_vunpack_ex](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L337)

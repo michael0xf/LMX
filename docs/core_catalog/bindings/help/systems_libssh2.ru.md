@@ -6,6 +6,8 @@
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
+† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+
 <a id="method-capi_f4a34fad7704030c"></a>
 ## `libssh2_agent_connect`
 
@@ -13,7 +15,7 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `agent` | `@LIBSSH2_AGENT` | — |
+| `agent` | `@LIBSSH2_AGENT` | Соединение с агентом аутентификации SSH. † |
 
 **Тип результата LMX:** `int`.
 
@@ -45,6 +47,8 @@ net\ssh\libssh2\agent_connect(input_agent)
 
 Источник: [agent.c:808](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L808) · [libssh2.h:1355](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1355) · [libssh2.h:1363](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1363)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_agent_connect](https://libssh2.org/libssh2_agent_connect.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_1ecb223bb7401e6e"></a>
 ## `libssh2_agent_disconnect`
@@ -53,7 +57,7 @@ net\ssh\libssh2\agent_connect(input_agent)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `agent` | `@LIBSSH2_AGENT` | — |
+| `agent` | `@LIBSSH2_AGENT` | Соединение с агентом аутентификации SSH. † |
 
 **Тип результата LMX:** `int`.
 
@@ -85,6 +89,8 @@ net\ssh\libssh2\agent_disconnect(input_agent)
 
 Источник: [agent.c:962](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L962) · [libssh2.h:1421](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1421) · [libssh2.h:1429](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1429)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_agent_disconnect](https://libssh2.org/libssh2_agent_disconnect.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_a612651f2d8bd1a7"></a>
 ## `libssh2_agent_free`
@@ -93,7 +99,7 @@ net\ssh\libssh2\agent_disconnect(input_agent)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `agent` | `@LIBSSH2_AGENT` | — |
+| `agent` | `@LIBSSH2_AGENT` | Соединение с агентом аутентификации SSH. † |
 
 ```c
 LIBSSH2_API void libssh2_agent_free ( LIBSSH2_AGENT * agent )
@@ -119,6 +125,8 @@ net\ssh\libssh2\agent_free(input_agent)
 
 Источник: [agent.c:977](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L977) · [libssh2.h:1431](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1431) · [libssh2.h:1438](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1438)
 
+**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_agent_free](https://libssh2.org/libssh2_agent_free.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_c8fb2fa8cd8e04e5"></a>
 ## `libssh2_agent_get_identity`
@@ -127,7 +135,7 @@ net\ssh\libssh2\agent_free(input_agent)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `agent` | `@LIBSSH2_AGENT` | — |
+| `agent` | `@LIBSSH2_AGENT` | Соединение с агентом аутентификации SSH. † |
 | `store` | `@@struct_libssh2_agent_publickey` | — |
 | `prev` | `@struct_libssh2_agent_publickey` | — |
 
@@ -158,6 +166,8 @@ net\ssh\libssh2\agent_get_identity(input_agent input_store input_prev)
 
 Источник: [agent.c:844](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L844) · [libssh2.h:1375](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1375) · [libssh2.h:1388](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1388)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_agent_get_identity](https://libssh2.org/libssh2_agent_get_identity.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_6278d81e00628fa5"></a>
 ## `libssh2_agent_get_identity_path`
@@ -166,7 +176,7 @@ net\ssh\libssh2\agent_get_identity(input_agent input_store input_prev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `agent` | `@LIBSSH2_AGENT` | — |
+| `agent` | `@LIBSSH2_AGENT` | Соединение с агентом аутентификации SSH. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -194,6 +204,8 @@ net\ssh\libssh2\agent_get_identity_path(input_agent)
 
 Источник: [agent.c:1023](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L1023) · [libssh2.h:1450](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1450) · [libssh2.h:1457](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1457)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_agent_get_identity_path](https://libssh2.org/libssh2_agent_get_identity_path.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_227f387c01fc0796"></a>
 ## `libssh2_agent_init`
@@ -202,7 +214,7 @@ net\ssh\libssh2\agent_get_identity_path(input_agent)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
 
 **Тип результата LMX:** `@LIBSSH2_AGENT`.
 
@@ -230,6 +242,8 @@ net\ssh\libssh2\agent_init(input_session)
 
 Источник: [agent.c:777](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L777) · [libssh2.h:1346](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1346) · [libssh2.h:1353](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1353)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_agent_init](https://libssh2.org/libssh2_agent_init.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_3b175b5881bd333f"></a>
 ## `libssh2_agent_list_identities`
@@ -238,7 +252,7 @@ net\ssh\libssh2\agent_init(input_session)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `agent` | `@LIBSSH2_AGENT` | — |
+| `agent` | `@LIBSSH2_AGENT` | Соединение с агентом аутентификации SSH. † |
 
 **Тип результата LMX:** `int`.
 
@@ -270,6 +284,8 @@ net\ssh\libssh2\agent_list_identities(input_agent)
 
 Источник: [agent.c:828](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L828) · [libssh2.h:1365](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1365) · [libssh2.h:1373](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1373)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_agent_list_identities](https://libssh2.org/libssh2_agent_list_identities.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_ac1ee00684dbfb77"></a>
 ## `libssh2_agent_set_identity_path`
@@ -278,8 +294,8 @@ net\ssh\libssh2\agent_list_identities(input_agent)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `agent` | `@LIBSSH2_AGENT` | — |
-| `path` | `const_char_ptr` | — |
+| `agent` | `@LIBSSH2_AGENT` | Соединение с агентом аутентификации SSH. † |
+| `path` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 
 ```c
 LIBSSH2_API void libssh2_agent_set_identity_path ( LIBSSH2_AGENT * agent , const char * path )
@@ -305,6 +321,8 @@ net\ssh\libssh2\agent_set_identity_path(input_agent input_path)
 
 Источник: [agent.c:998](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L998) · [libssh2.h:1440](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1440) · [libssh2.h:1447](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1447)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_agent_set_identity_path](https://libssh2.org/libssh2_agent_set_identity_path.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_c14b67e02db40f2d"></a>
 ## `libssh2_agent_sign`
@@ -313,14 +331,14 @@ net\ssh\libssh2\agent_set_identity_path(input_agent input_path)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `agent` | `@LIBSSH2_AGENT` | — |
+| `agent` | `@LIBSSH2_AGENT` | Соединение с агентом аутентификации SSH. † |
 | `identity` | `@struct_libssh2_agent_publickey` | — |
 | `sig` | `@@uchar` | — |
 | `s_len` | `@size_t` | — |
 | `data` | `const_uchar_ptr` | — |
 | `d_len` | `size_t` | — |
 | `method` | `const_char_ptr` | — |
-| `method_len` | `uint` | — |
+| `method_len` | `uint` | Длина или размер данных, на которые ссылается `method`. † |
 
 **Тип результата LMX:** `int`.
 
@@ -352,6 +370,8 @@ net\ssh\libssh2\agent_sign(input_agent input_identity input_sig input_s_len inpu
 
 Источник: [agent.c:911](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L911) · [libssh2.h:1404](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1404) · [libssh2.h:1412](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1412)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_agent_sign](https://libssh2.org/libssh2_agent_sign.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_cef5e4bd797a009c"></a>
 ## `libssh2_agent_userauth`
@@ -360,8 +380,8 @@ net\ssh\libssh2\agent_sign(input_agent input_identity input_sig input_s_len inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `agent` | `@LIBSSH2_AGENT` | — |
-| `username` | `const_char_ptr` | — |
+| `agent` | `@LIBSSH2_AGENT` | Соединение с агентом аутентификации SSH. † |
+| `username` | `const_char_ptr` | Имя пользователя для аутентификации или настройки соединения. † |
 | `identity` | `@struct_libssh2_agent_publickey` | — |
 
 **Тип результата LMX:** `int`.
@@ -394,6 +414,8 @@ net\ssh\libssh2\agent_userauth(input_agent input_username input_identity)
 
 Источник: [agent.c:881](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L881) · [libssh2.h:1392](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1392) · [libssh2.h:1400](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1400)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_agent_userauth](https://libssh2.org/libssh2_agent_userauth.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_cdf0133956abeb3e"></a>
 ## `libssh2_banner_set`
@@ -402,7 +424,7 @@ net\ssh\libssh2\agent_userauth(input_agent input_username input_identity)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
 | `banner` | `const_char_ptr` | — |
 
 ```c
@@ -417,6 +439,8 @@ libssh2_banner_set Установить локальный баннер. уст�
 
 Источник: [session.c:422](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L422) · [libssh2.h:666](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L666)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_banner_set](https://libssh2.org/libssh2_banner_set.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_cf3ddf31bace3461"></a>
 ## `libssh2_base64_decode`
@@ -425,11 +449,11 @@ libssh2_banner_set Установить локальный баннер. уст�
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
-| `dest` | `@@char` | — |
-| `dest_len` | `@uint` | — |
-| `src` | `const_char_ptr` | — |
-| `src_len` | `uint` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
+| `dest` | `@@char` | Целевое хранилище результата операции. † |
+| `dest_len` | `@uint` | Длина или размер данных, на которые ссылается `dest`. † |
+| `src` | `const_char_ptr` | Исходные данные операции. † |
+| `src_len` | `uint` | Длина или размер данных, на которые ссылается `src`. † |
 
 **Тип результата LMX:** `int`.
 
@@ -455,6 +479,8 @@ net\ssh\libssh2\base64_decode(input_session input_dest input_dest_len input_src 
 
 Источник: [misc.c:356](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/misc.c#L356) · [libssh2.h:1070](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1070) · [libssh2.h:1071](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1071)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Base64](https://ru.wikipedia.org/wiki/Base64) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_base64_decode](https://libssh2.org/libssh2_base64_decode.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_29cb60341dd84180"></a>
 ## `libssh2_channel_close`
@@ -463,7 +489,7 @@ net\ssh\libssh2\base64_decode(input_session input_dest input_dest_len input_src 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@LIBSSH2_CHANNEL` | — |
+| `channel` | `@LIBSSH2_CHANNEL` | Логический канал внутри SSH-сессии. † |
 
 **Тип результата LMX:** `int`.
 
@@ -507,6 +533,8 @@ net\ssh\libssh2\channel_close(input_channel)
 
 Источник: [channel.c:2729](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2729) · [libssh2.h:1045](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1045) · [ssh2_exec.c:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/ssh2_exec.c#L276)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_close](https://libssh2.org/libssh2_channel_close.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_5b4de338abe80f04"></a>
 ## `libssh2_channel_direct_streamlocal_ex`
@@ -515,7 +543,7 @@ net\ssh\libssh2\channel_close(input_channel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
 | `socket_path` | `const_char_ptr` | — |
 | `shost` | `const_char_ptr` | — |
 | `sport` | `int` | — |
@@ -542,6 +570,8 @@ net\ssh\libssh2\channel_direct_streamlocal_ex(input_session input_socket_path in
 
 Источник: [channel.c:515](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L515) · [libssh2.h:856](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L856)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_direct_streamlocal_ex](https://libssh2.org/libssh2_channel_direct_streamlocal_ex.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_0d07ae9c9df07499"></a>
 ## `libssh2_channel_direct_tcpip_ex`
@@ -550,9 +580,9 @@ net\ssh\libssh2\channel_direct_streamlocal_ex(input_session input_socket_path in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
-| `host` | `const_char_ptr` | — |
-| `port` | `int` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
+| `host` | `const_char_ptr` | Имя узла или сетевой адрес другой стороны соединения. † |
+| `port` | `int` | Номер сетевого порта конечной точки. † |
 | `shost` | `const_char_ptr` | — |
 | `sport` | `int` | — |
 
@@ -578,6 +608,8 @@ net\ssh\libssh2\channel_direct_tcpip_ex(input_session input_host input_port inpu
 
 Источник: [channel.c:437](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L437) · [libssh2.h:850](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L850)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TCP](https://ru.wikipedia.org/wiki/TCP) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_direct_tcpip_ex](https://libssh2.org/libssh2_channel_direct_tcpip_ex.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_4bbed693c5d12453"></a>
 ## `libssh2_channel_eof`
@@ -586,7 +618,7 @@ net\ssh\libssh2\channel_direct_tcpip_ex(input_session input_host input_port inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@LIBSSH2_CHANNEL` | — |
+| `channel` | `@LIBSSH2_CHANNEL` | Логический канал внутри SSH-сессии. † |
 
 **Тип результата LMX:** `int`.
 
@@ -610,6 +642,8 @@ net\ssh\libssh2\channel_eof(input_channel)
 
 Источник: [channel.c:2538](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2538) · [libssh2.h:1043](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1043)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_eof](https://libssh2.org/libssh2_channel_eof.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_c7a3771913413b26"></a>
 ## `libssh2_channel_flush_ex`
@@ -618,7 +652,7 @@ net\ssh\libssh2\channel_eof(input_channel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@LIBSSH2_CHANNEL` | — |
+| `channel` | `@LIBSSH2_CHANNEL` | Логический канал внутри SSH-сессии. † |
 | `streamid` | `int` | — |
 
 **Тип результата LMX:** `int`.
@@ -642,6 +676,8 @@ net\ssh\libssh2\channel_flush_ex(input_channel input_streamid)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [channel.c:1761](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1761) · [libssh2.h:1028](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1028)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_flush_ex](https://libssh2.org/libssh2_channel_flush_ex.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
 
 
 <a id="method-capi_a7569e0363015ed4"></a>
@@ -674,6 +710,8 @@ net\ssh\libssh2\channel_forward_accept(input_listener)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [channel.c:859](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L859) · [libssh2.h:870](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L870)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_forward_accept](https://libssh2.org/libssh2_channel_forward_accept.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
 
 
 <a id="method-capi_84ab3728bf1adf4e"></a>
@@ -709,6 +747,8 @@ net\ssh\libssh2\channel_forward_cancel(input_listener)
 
 Источник: [channel.c:800](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L800) · [libssh2.h:867](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L867)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_forward_cancel](https://libssh2.org/libssh2_channel_forward_cancel.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_646dc8de5f49b8cb"></a>
 ## `libssh2_channel_forward_listen_ex`
@@ -717,9 +757,9 @@ net\ssh\libssh2\channel_forward_cancel(input_listener)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
-| `host` | `const_char_ptr` | — |
-| `port` | `int` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
+| `host` | `const_char_ptr` | Имя узла или сетевой адрес другой стороны соединения. † |
+| `port` | `int` | Номер сетевого порта конечной точки. † |
 | `bound_port` | `@int` | — |
 | `queue_maxsize` | `int` | — |
 
@@ -745,6 +785,8 @@ net\ssh\libssh2\channel_forward_listen_ex(input_session input_host input_port in
 
 Источник: [channel.c:690](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L690) · [libssh2.h:861](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L861)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_forward_listen_ex](https://libssh2.org/libssh2_channel_forward_listen_ex.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_f1699f30b1988a24"></a>
 ## `libssh2_channel_free`
@@ -753,7 +795,7 @@ net\ssh\libssh2\channel_forward_listen_ex(input_session input_host input_port in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@LIBSSH2_CHANNEL` | — |
+| `channel` | `@LIBSSH2_CHANNEL` | Логический канал внутри SSH-сессии. † |
 
 **Тип результата LMX:** `int`.
 
@@ -799,6 +841,8 @@ net\ssh\libssh2\channel_free(input_channel)
 
 Источник: [channel.c:2893](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2893) · [libssh2.h:1047](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1047) · [ssh2_exec.c:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/ssh2_exec.c#L291)
 
+**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_free](https://libssh2.org/libssh2_channel_free.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_c869d83719fe01ea"></a>
 ## `libssh2_channel_get_exit_signal`
@@ -807,13 +851,13 @@ net\ssh\libssh2\channel_free(input_channel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@LIBSSH2_CHANNEL` | — |
+| `channel` | `@LIBSSH2_CHANNEL` | Логический канал внутри SSH-сессии. † |
 | `exitsignal` | `@@char` | — |
-| `exitsignal_len` | `@size_t` | — |
+| `exitsignal_len` | `@size_t` | Длина или размер данных, на которые ссылается `exitsignal`. † |
 | `errmsg` | `@@char` | — |
-| `errmsg_len` | `@size_t` | — |
+| `errmsg_len` | `@size_t` | Длина или размер данных, на которые ссылается `errmsg`. † |
 | `langtag` | `@@char` | — |
-| `langtag_len` | `@size_t` | — |
+| `langtag_len` | `@size_t` | Длина или размер данных, на которые ссылается `langtag`. † |
 
 **Тип результата LMX:** `int`.
 
@@ -858,6 +902,8 @@ net\ssh\libssh2\channel_get_exit_signal(input_channel input_exitsignal input_exi
 
 Источник: [channel.c:1797](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1797) · [libssh2.h:1035](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1035) · [ssh2_exec.c:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/ssh2_exec.c#L281)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_get_exit_signal](https://libssh2.org/libssh2_channel_get_exit_signal.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_8c6a767239004f0c"></a>
 ## `libssh2_channel_get_exit_status`
@@ -866,7 +912,7 @@ net\ssh\libssh2\channel_get_exit_signal(input_channel input_exitsignal input_exi
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@LIBSSH2_CHANNEL` | — |
+| `channel` | `@LIBSSH2_CHANNEL` | Логический канал внутри SSH-сессии. † |
 
 **Тип результата LMX:** `int`.
 
@@ -910,6 +956,8 @@ net\ssh\libssh2\channel_get_exit_status(input_channel)
 
 Источник: [channel.c:1780](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1780) · [libssh2.h:1034](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1034) · [ssh2_exec.c:280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/ssh2_exec.c#L280)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_get_exit_status](https://libssh2.org/libssh2_channel_get_exit_status.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_a327227147429239"></a>
 ## `libssh2_channel_handle_extended_data`
@@ -918,7 +966,7 @@ net\ssh\libssh2\channel_get_exit_status(input_channel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@LIBSSH2_CHANNEL` | — |
+| `channel` | `@LIBSSH2_CHANNEL` | Логический канал внутри SSH-сессии. † |
 | `ignore_mode` | `int` | — |
 
 ```c
@@ -938,6 +986,8 @@ standard data? [всё через _read()]? (MERGE) Полностью игно�
 
 Источник: [channel.c:2042](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2042) · [libssh2.h:1005](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1005)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_handle_extended_data](https://libssh2.org/libssh2_channel_handle_extended_data.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_efdfa59577d4b8a1"></a>
 ## `libssh2_channel_handle_extended_data2`
@@ -946,7 +996,7 @@ standard data? [всё через _read()]? (MERGE) Полностью игно�
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@LIBSSH2_CHANNEL` | — |
+| `channel` | `@LIBSSH2_CHANNEL` | Логический канал внутри SSH-сессии. † |
 | `ignore_mode` | `int` | — |
 
 **Тип результата LMX:** `int`.
@@ -969,6 +1019,8 @@ net\ssh\libssh2\channel_handle_extended_data2(input_channel input_ignore_mode)
 
 Источник: [channel.c:2023](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2023) · [libssh2.h:1008](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1008)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_handle_extended_data2](https://libssh2.org/libssh2_channel_handle_extended_data2.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_8795cf0e3701a886"></a>
 ## `libssh2_channel_open_ex`
@@ -977,13 +1029,13 @@ net\ssh\libssh2\channel_handle_extended_data2(input_channel input_ignore_mode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
 | `channel_type` | `const_char_ptr` | — |
-| `channel_type_len` | `uint` | — |
+| `channel_type_len` | `uint` | Длина или размер данных, на которые ссылается `channel_type`. † |
 | `window_size` | `uint` | — |
 | `packet_size` | `uint` | — |
 | `message` | `const_char_ptr` | — |
-| `message_len` | `uint` | — |
+| `message_len` | `uint` | Длина или размер данных, на которые ссылается `message`. † |
 
 **Тип результата LMX:** `@LIBSSH2_CHANNEL`.
 
@@ -1009,6 +1061,8 @@ net\ssh\libssh2\channel_open_ex(input_session input_channel_type input_channel_t
 
 Источник: [channel.c:352](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L352) · [libssh2.h:835](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L835) · [libssh2.h:839](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L839)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_open_ex](https://libssh2.org/libssh2_channel_open_ex.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_ae41489e08b6da18"></a>
 ## `libssh2_channel_process_startup`
@@ -1017,11 +1071,11 @@ net\ssh\libssh2\channel_open_ex(input_session input_channel_type input_channel_t
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@LIBSSH2_CHANNEL` | — |
+| `channel` | `@LIBSSH2_CHANNEL` | Логический канал внутри SSH-сессии. † |
 | `request` | `const_char_ptr` | — |
-| `request_len` | `uint` | — |
+| `request_len` | `uint` | Длина или размер данных, на которые ссылается `request`. † |
 | `message` | `const_char_ptr` | — |
-| `message_len` | `uint` | — |
+| `message_len` | `uint` | Длина или размер данных, на которые ссылается `message`. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1045,6 +1099,8 @@ net\ssh\libssh2\channel_process_startup(input_channel input_request input_reques
 
 Источник: [channel.c:1628](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1628) · [libssh2.h:922](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L922)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_process_startup](https://libssh2.org/libssh2_channel_process_startup.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_201906a64d697ce9"></a>
 ## `libssh2_channel_read_ex`
@@ -1053,10 +1109,10 @@ net\ssh\libssh2\channel_process_startup(input_channel input_request input_reques
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@LIBSSH2_CHANNEL` | — |
+| `channel` | `@LIBSSH2_CHANNEL` | Логический канал внутри SSH-сессии. † |
 | `stream_id` | `int` | — |
 | `buf` | `@char` | — |
-| `buflen` | `size_t` | — |
+| `buflen` | `size_t` | Длина или размер данных, на которые ссылается `buf`. † |
 
 **Тип результата LMX:** `native_ssize_t`.
 
@@ -1085,6 +1141,8 @@ net\ssh\libssh2\channel_read_ex(input_channel input_stream_id input_buf input_bu
 
 Источник: [channel.c:2227](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2227) · [libssh2.h:938](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L938)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_read_ex](https://libssh2.org/libssh2_channel_read_ex.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_6aca0076577e2710"></a>
 ## `libssh2_channel_receive_window_adjust`
@@ -1093,7 +1151,7 @@ net\ssh\libssh2\channel_read_ex(input_channel input_stream_id input_buf input_bu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@LIBSSH2_CHANNEL` | — |
+| `channel` | `@LIBSSH2_CHANNEL` | Логический канал внутри SSH-сессии. † |
 | `adjustment` | `ulong` | — |
 | `force` | `uchar` | — |
 
@@ -1114,6 +1172,8 @@ libssh2_channel_receive_window_adjust (устарело, не используй
 
 Источник: [channel.c:1934](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1934) · [libssh2.h:961](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L961)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_receive_window_adjust](https://libssh2.org/libssh2_channel_receive_window_adjust.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_557b5bc57d5cd720"></a>
 ## `libssh2_channel_receive_window_adjust2`
@@ -1122,7 +1182,7 @@ libssh2_channel_receive_window_adjust (устарело, не используй
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@LIBSSH2_CHANNEL` | — |
+| `channel` | `@LIBSSH2_CHANNEL` | Логический канал внутри SSH-сессии. † |
 | `adjustment` | `ulong` | — |
 | `force` | `uchar` | — |
 | `storewindow` | `@uint` | — |
@@ -1153,6 +1213,8 @@ net\ssh\libssh2\channel_receive_window_adjust2(input_channel input_adjustment in
 
 Источник: [channel.c:1967](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1967) · [libssh2.h:966](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L966)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_receive_window_adjust2](https://libssh2.org/libssh2_channel_receive_window_adjust2.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_1a92a97867dee381"></a>
 ## `libssh2_channel_request_auth_agent`
@@ -1161,7 +1223,7 @@ net\ssh\libssh2\channel_receive_window_adjust2(input_channel input_adjustment in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@LIBSSH2_CHANNEL` | — |
+| `channel` | `@LIBSSH2_CHANNEL` | Логический канал внутри SSH-сессии. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1185,6 +1247,8 @@ net\ssh\libssh2\channel_request_auth_agent(input_channel)
 
 Источник: [channel.c:1213](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1213) · [libssh2.h:883](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L883)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_request_auth_agent](https://libssh2.org/libssh2_channel_request_auth_agent.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_d46838c0bd6285d1"></a>
 ## `libssh2_channel_request_pty_ex`
@@ -1193,11 +1257,11 @@ net\ssh\libssh2\channel_request_auth_agent(input_channel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@LIBSSH2_CHANNEL` | — |
+| `channel` | `@LIBSSH2_CHANNEL` | Логический канал внутри SSH-сессии. † |
 | `term` | `const_char_ptr` | — |
-| `term_len` | `uint` | — |
+| `term_len` | `uint` | Длина или размер данных, на которые ссылается `term`. † |
 | `modes` | `const_char_ptr` | — |
-| `modes_len` | `uint` | — |
+| `modes_len` | `uint` | Длина или размер данных, на которые ссылается `modes`. † |
 | `width` | `int` | — |
 | `height` | `int` | — |
 | `width_px` | `int` | — |
@@ -1223,6 +1287,8 @@ net\ssh\libssh2\channel_request_pty_ex(input_channel input_term input_term_len i
 
 Источник: [channel.c:1267](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1267) · [libssh2.h:885](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L885)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_request_pty_ex](https://libssh2.org/libssh2_channel_request_pty_ex.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_b28aafd557264b20"></a>
 ## `libssh2_channel_request_pty_size_ex`
@@ -1231,7 +1297,7 @@ net\ssh\libssh2\channel_request_pty_ex(input_channel input_term input_term_len i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@LIBSSH2_CHANNEL` | — |
+| `channel` | `@LIBSSH2_CHANNEL` | Логический канал внутри SSH-сессии. † |
 | `width` | `int` | — |
 | `height` | `int` | — |
 | `width_px` | `int` | — |
@@ -1255,7 +1321,7 @@ net\ssh\libssh2\channel_request_pty_size_ex(input_channel input_width input_heig
 
 Источник: [libssh2.h:901](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L901)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_request_pty_size_ex](https://libssh2.org/libssh2_channel_request_pty_size_ex.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
 
 
 <a id="method-capi_c7dea1e9c895aacf"></a>
@@ -1265,7 +1331,7 @@ net\ssh\libssh2\channel_request_pty_size_ex(input_channel input_width input_heig
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@LIBSSH2_CHANNEL` | — |
+| `channel` | `@LIBSSH2_CHANNEL` | Логический канал внутри SSH-сессии. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1289,6 +1355,8 @@ net\ssh\libssh2\channel_send_eof(input_channel)
 
 Источник: [channel.c:2521](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2521) · [libssh2.h:1042](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1042)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_send_eof](https://libssh2.org/libssh2_channel_send_eof.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_076f159eff9774af"></a>
 ## `libssh2_channel_set_blocking`
@@ -1297,7 +1365,7 @@ net\ssh\libssh2\channel_send_eof(input_channel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@LIBSSH2_CHANNEL` | — |
+| `channel` | `@LIBSSH2_CHANNEL` | Логический канал внутри SSH-сессии. † |
 | `blocking` | `int` | — |
 
 ```c
@@ -1320,6 +1388,8 @@ net\ssh\libssh2\channel_set_blocking(input_channel input_blocking)
 
 Источник: [channel.c:1650](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1650) · [libssh2.h:992](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L992)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_set_blocking](https://libssh2.org/libssh2_channel_set_blocking.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_a893b43d8abf410e"></a>
 ## `libssh2_channel_setenv_ex`
@@ -1328,11 +1398,11 @@ net\ssh\libssh2\channel_set_blocking(input_channel input_blocking)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@LIBSSH2_CHANNEL` | — |
+| `channel` | `@LIBSSH2_CHANNEL` | Логический канал внутри SSH-сессии. † |
 | `varname` | `const_char_ptr` | — |
-| `varname_len` | `uint` | — |
+| `varname_len` | `uint` | Длина или размер данных, на которые ссылается `varname`. † |
 | `value` | `const_char_ptr` | — |
-| `value_len` | `uint` | — |
+| `value_len` | `uint` | Длина или размер данных, на которые ссылается `value`. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1356,6 +1426,8 @@ net\ssh\libssh2\channel_setenv_ex(input_channel input_varname input_varname_len 
 
 Источник: [channel.c:986](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L986) · [libssh2.h:872](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L872)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_setenv_ex](https://libssh2.org/libssh2_channel_setenv_ex.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_617e229cdc8a9574"></a>
 ## `libssh2_channel_signal_ex`
@@ -1364,9 +1436,9 @@ net\ssh\libssh2\channel_setenv_ex(input_channel input_varname input_varname_len 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@LIBSSH2_CHANNEL` | — |
+| `channel` | `@LIBSSH2_CHANNEL` | Логический канал внутри SSH-сессии. † |
 | `signame` | `const_char_ptr` | — |
-| `signame_len` | `size_t` | — |
+| `signame_len` | `size_t` | Длина или размер данных, на которые ссылается `signame`. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1386,7 +1458,7 @@ net\ssh\libssh2\channel_signal_ex(input_channel input_signame input_signame_len)
 
 Источник: [libssh2.h:916](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L916)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_signal_ex](https://libssh2.org/libssh2_channel_signal_ex.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
 
 
 <a id="method-capi_bc98da778b57d7d3"></a>
@@ -1396,7 +1468,7 @@ net\ssh\libssh2\channel_signal_ex(input_channel input_signame input_signame_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@LIBSSH2_CHANNEL` | — |
+| `channel` | `@LIBSSH2_CHANNEL` | Логический канал внутри SSH-сессии. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1420,6 +1492,8 @@ net\ssh\libssh2\channel_wait_closed(input_channel)
 
 Источник: [channel.c:2790](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2790) · [libssh2.h:1046](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1046)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_wait_closed](https://libssh2.org/libssh2_channel_wait_closed.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_f4f7fb14a0a26456"></a>
 ## `libssh2_channel_wait_eof`
@@ -1428,7 +1502,7 @@ net\ssh\libssh2\channel_wait_closed(input_channel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@LIBSSH2_CHANNEL` | — |
+| `channel` | `@LIBSSH2_CHANNEL` | Логический канал внутри SSH-сессии. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1452,6 +1526,8 @@ net\ssh\libssh2\channel_wait_eof(input_channel)
 
 Источник: [channel.c:2629](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2629) · [libssh2.h:1044](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1044)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_wait_eof](https://libssh2.org/libssh2_channel_wait_eof.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_00a091b3db677d48"></a>
 ## `libssh2_channel_window_read_ex`
@@ -1460,7 +1536,7 @@ net\ssh\libssh2\channel_wait_eof(input_channel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@LIBSSH2_CHANNEL` | — |
+| `channel` | `@LIBSSH2_CHANNEL` | Логический канал внутри SSH-сессии. † |
 | `read_avail` | `@ulong` | — |
 | `window_size_initial` | `@ulong` | — |
 
@@ -1482,7 +1558,7 @@ net\ssh\libssh2\channel_window_read_ex(input_channel input_read_avail input_wind
 
 Источник: [libssh2.h:952](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L952)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_window_read_ex](https://libssh2.org/libssh2_channel_window_read_ex.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
 
 
 <a id="method-capi_98c75183f8d2440e"></a>
@@ -1492,7 +1568,7 @@ net\ssh\libssh2\channel_window_read_ex(input_channel input_read_avail input_wind
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@LIBSSH2_CHANNEL` | — |
+| `channel` | `@LIBSSH2_CHANNEL` | Логический канал внутри SSH-сессии. † |
 | `window_size_initial` | `@ulong` | — |
 
 **Тип результата LMX:** `ulong`.
@@ -1517,6 +1593,8 @@ net\ssh\libssh2\channel_window_write_ex(input_channel input_window_size_initial)
 
 Источник: [channel.c:2969](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2969) · [libssh2.h:983](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L983)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_window_write_ex](https://libssh2.org/libssh2_channel_window_write_ex.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_33ed26c8697e55d6"></a>
 ## `libssh2_channel_write_ex`
@@ -1525,10 +1603,10 @@ net\ssh\libssh2\channel_window_write_ex(input_channel input_window_size_initial)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@LIBSSH2_CHANNEL` | — |
+| `channel` | `@LIBSSH2_CHANNEL` | Логический канал внутри SSH-сессии. † |
 | `stream_id` | `int` | — |
 | `buf` | `const_char_ptr` | — |
-| `buflen` | `size_t` | — |
+| `buflen` | `size_t` | Длина или размер данных, на которые ссылается `buf`. † |
 
 **Тип результата LMX:** `native_ssize_t`.
 
@@ -1552,6 +1630,8 @@ net\ssh\libssh2\channel_write_ex(input_channel input_stream_id input_buf input_b
 
 Источник: [channel.c:2470](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2470) · [libssh2.h:971](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L971)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_write_ex](https://libssh2.org/libssh2_channel_write_ex.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_313bc317232d20b7"></a>
 ## `libssh2_channel_x11_req_ex`
@@ -1560,7 +1640,7 @@ net\ssh\libssh2\channel_write_ex(input_channel input_stream_id input_buf input_b
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@LIBSSH2_CHANNEL` | — |
+| `channel` | `@LIBSSH2_CHANNEL` | Логический канал внутри SSH-сессии. † |
 | `single_connection` | `int` | — |
 | `auth_proto` | `const_char_ptr` | — |
 | `auth_cookie` | `const_char_ptr` | — |
@@ -1585,6 +1665,8 @@ net\ssh\libssh2\channel_x11_req_ex(input_channel input_single_connection input_a
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [channel.c:1499](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1499) · [libssh2.h:908](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L908)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_x11_req_ex](https://libssh2.org/libssh2_channel_x11_req_ex.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
 
 
 <a id="method-capi_d2ae6c00b02086bd"></a>
@@ -1613,6 +1695,8 @@ net\ssh\libssh2\crypto_engine()
 Источник: [libssh2.h:1088](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1088)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_crypto_engine](https://libssh2.org/libssh2_crypto_engine.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
 
 
 <a id="method-capi_1b35217636878d6a"></a>
@@ -1662,6 +1746,8 @@ net\ssh\libssh2\exit()
 
 Источник: [libssh2.h:616](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L616) · [libssh2.h:621](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L621) · [sftp.c:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/sftp.c#L302)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_exit](https://libssh2.org/libssh2_exit.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_09cc2e799c91c792"></a>
 ## `libssh2_free`
@@ -1670,7 +1756,7 @@ net\ssh\libssh2\exit()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
 | `ptr` | `@` | — |
 
 ```c
@@ -1695,6 +1781,8 @@ net\ssh\libssh2\free(input_session input_ptr)
 
 Источник: [misc.c:509](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/misc.c#L509) · [libssh2.h:623](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L623) · [libssh2.h:628](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L628)
 
+**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_free](https://libssh2.org/libssh2_free.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_b29d195275c1b6a0"></a>
 ## `libssh2_hostkey_hash`
@@ -1703,7 +1791,7 @@ net\ssh\libssh2\free(input_session input_ptr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
 | `hash_type` | `int` | — |
 
 **Тип результата LMX:** `const_char_ptr`.
@@ -1747,6 +1835,8 @@ net\ssh\libssh2\hostkey_hash(input_session input_hash_type)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [hostkey.c:1383](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/hostkey.c#L1383) · [libssh2.h:684](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L684) · [sftp.c:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/sftp.c#L178)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_hostkey_hash](https://libssh2.org/libssh2_hostkey_hash.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
 
 
 <a id="method-capi_d2e2a72555aba9ee"></a>
@@ -1806,6 +1896,8 @@ net\ssh\libssh2\init(input_flags)
 
 Источник: [libssh2.h:600](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L600) · [libssh2.h:614](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L614) · [sftp.c:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/sftp.c#L130)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_init](https://libssh2.org/libssh2_init.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_922b44198dec93cf"></a>
 ## `libssh2_keepalive_config`
@@ -1814,7 +1906,7 @@ net\ssh\libssh2\init(input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
 | `want_reply` | `int` | — |
 | `interval` | `uint` | — |
 
@@ -1842,6 +1934,8 @@ net\ssh\libssh2\keepalive_config(input_session input_want_reply input_interval)
 
 Источник: [keepalive.c:43](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/keepalive.c#L43) · [libssh2.h:1459](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1459) · [libssh2.h:1472](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1472)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_keepalive_config](https://libssh2.org/libssh2_keepalive_config.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_b3e06160e6e38e7b"></a>
 ## `libssh2_keepalive_send`
@@ -1850,7 +1944,7 @@ net\ssh\libssh2\keepalive_config(input_session input_want_reply input_interval)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
 | `seconds_to_next` | `@int` | — |
 
 **Тип результата LMX:** `int`.
@@ -1875,6 +1969,8 @@ net\ssh\libssh2\keepalive_send(input_session input_seconds_to_next)
 
 Источник: [libssh2.h:1476](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1476) · [libssh2.h:1484](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1484)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_keepalive_send](https://libssh2.org/libssh2_keepalive_send.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_25c6910a61a3edcb"></a>
 ## `libssh2_knownhost_add`
@@ -1883,11 +1979,11 @@ net\ssh\libssh2\keepalive_send(input_session input_seconds_to_next)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hosts` | `@LIBSSH2_KNOWNHOSTS` | — |
-| `host` | `const_char_ptr` | — |
+| `hosts` | `@LIBSSH2_KNOWNHOSTS` | Коллекция известных ключей SSH-серверов. † |
+| `host` | `const_char_ptr` | Имя узла или сетевой адрес другой стороны соединения. † |
 | `salt` | `const_char_ptr` | — |
 | `key` | `const_char_ptr` | — |
-| `keylen` | `size_t` | — |
+| `keylen` | `size_t` | Длина или размер данных, на которые ссылается `key`. † |
 | `typemask` | `int` | — |
 | `store` | `@@struct_libssh2_knownhost` | — |
 
@@ -1924,6 +2020,8 @@ net\ssh\libssh2\knownhost_add(input_hosts input_host input_salt input_key input_
 
 Источник: [knownhost.c:261](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L261) · [libssh2.h:1158](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1158)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_knownhost_add](https://libssh2.org/libssh2_knownhost_add.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_b36be01363a6c0ad"></a>
 ## `libssh2_knownhost_addc`
@@ -1932,13 +2030,13 @@ net\ssh\libssh2\knownhost_add(input_hosts input_host input_salt input_key input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hosts` | `@LIBSSH2_KNOWNHOSTS` | — |
-| `host` | `const_char_ptr` | — |
+| `hosts` | `@LIBSSH2_KNOWNHOSTS` | Коллекция известных ключей SSH-серверов. † |
+| `host` | `const_char_ptr` | Имя узла или сетевой адрес другой стороны соединения. † |
 | `salt` | `const_char_ptr` | — |
 | `key` | `const_char_ptr` | — |
-| `keylen` | `size_t` | — |
+| `keylen` | `size_t` | Длина или размер данных, на которые ссылается `key`. † |
 | `comment` | `const_char_ptr` | — |
-| `commentlen` | `size_t` | — |
+| `commentlen` | `size_t` | Длина или размер данных, на которые ссылается `comment`. † |
 | `typemask` | `int` | — |
 | `store` | `@@struct_libssh2_knownhost` | — |
 
@@ -1995,6 +2093,8 @@ net\ssh\libssh2\knownhost_addc(input_hosts input_host input_salt input_key input
 
 Источник: [knownhost.c:294](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L294) · [libssh2.h:1164](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1164) · [libssh2.h:1192](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1192)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_knownhost_addc](https://libssh2.org/libssh2_knownhost_addc.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_7dabfdfc1ca7606c"></a>
 ## `libssh2_knownhost_check`
@@ -2003,10 +2103,10 @@ net\ssh\libssh2\knownhost_addc(input_hosts input_host input_salt input_key input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hosts` | `@LIBSSH2_KNOWNHOSTS` | — |
-| `host` | `const_char_ptr` | — |
+| `hosts` | `@LIBSSH2_KNOWNHOSTS` | Коллекция известных ключей SSH-серверов. † |
+| `host` | `const_char_ptr` | Имя узла или сетевой адрес другой стороны соединения. † |
 | `key` | `const_char_ptr` | — |
-| `keylen` | `size_t` | — |
+| `keylen` | `size_t` | Длина или размер данных, на которые ссылается `key`. † |
 | `typemask` | `int` | — |
 | `knownhost` | `@@struct_libssh2_knownhost` | — |
 
@@ -2054,6 +2154,8 @@ net\ssh\libssh2\knownhost_check(input_hosts input_host input_key input_keylen in
 
 Источник: [knownhost.c:499](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L499) · [libssh2.h:1199](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1199) · [libssh2.h:1224](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1224)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_knownhost_check](https://libssh2.org/libssh2_knownhost_check.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_4bf9e2b984771692"></a>
 ## `libssh2_knownhost_checkp`
@@ -2062,11 +2164,11 @@ net\ssh\libssh2\knownhost_check(input_hosts input_host input_key input_keylen in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hosts` | `@LIBSSH2_KNOWNHOSTS` | — |
-| `host` | `const_char_ptr` | — |
-| `port` | `int` | — |
+| `hosts` | `@LIBSSH2_KNOWNHOSTS` | Коллекция известных ключей SSH-серверов. † |
+| `host` | `const_char_ptr` | Имя узла или сетевой адрес другой стороны соединения. † |
+| `port` | `int` | Номер сетевого порта конечной точки. † |
 | `key` | `const_char_ptr` | — |
-| `keylen` | `size_t` | — |
+| `keylen` | `size_t` | Длина или размер данных, на которые ссылается `key`. † |
 | `typemask` | `int` | — |
 | `knownhost` | `@@struct_libssh2_knownhost` | — |
 
@@ -2125,6 +2227,8 @@ net\ssh\libssh2\knownhost_checkp(input_hosts input_host input_port input_key inp
 
 Источник: [knownhost.c:527](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L527) · [libssh2.h:1229](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1229) · [libssh2.h:1232](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1232) · [ssh2_exec.c:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/ssh2_exec.c#L178)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_knownhost_checkp](https://libssh2.org/libssh2_knownhost_checkp.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_2bfbf83ba1fdf475"></a>
 ## `libssh2_knownhost_del`
@@ -2133,7 +2237,7 @@ net\ssh\libssh2\knownhost_checkp(input_hosts input_host input_port input_key inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hosts` | `@LIBSSH2_KNOWNHOSTS` | — |
+| `hosts` | `@LIBSSH2_KNOWNHOSTS` | Коллекция известных ключей SSH-серверов. † |
 | `entry` | `@struct_libssh2_knownhost` | — |
 
 **Тип результата LMX:** `int`.
@@ -2162,6 +2266,8 @@ net\ssh\libssh2\knownhost_del(input_hosts input_entry)
 
 Источник: [knownhost.c:562](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L562) · [libssh2.h:1238](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1238) · [libssh2.h:1246](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1246)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_knownhost_del](https://libssh2.org/libssh2_knownhost_del.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_16a9392296e547b5"></a>
 ## `libssh2_knownhost_free`
@@ -2170,7 +2276,7 @@ net\ssh\libssh2\knownhost_del(input_hosts input_entry)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hosts` | `@LIBSSH2_KNOWNHOSTS` | — |
+| `hosts` | `@LIBSSH2_KNOWNHOSTS` | Коллекция известных ключей SSH-серверов. † |
 
 ```c
 LIBSSH2_API void libssh2_knownhost_free ( LIBSSH2_KNOWNHOSTS * hosts )
@@ -2216,6 +2322,8 @@ net\ssh\libssh2\knownhost_free(input_hosts)
 
 Источник: [knownhost.c:595](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L595) · [libssh2.h:1249](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1249) · [libssh2.h:1256](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1256) · [ssh2_exec.c:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/ssh2_exec.c#L197)
 
+**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_knownhost_free](https://libssh2.org/libssh2_knownhost_free.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_df235e6d19d02f1c"></a>
 ## `libssh2_knownhost_get`
@@ -2224,7 +2332,7 @@ net\ssh\libssh2\knownhost_free(input_hosts)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hosts` | `@LIBSSH2_KNOWNHOSTS` | — |
+| `hosts` | `@LIBSSH2_KNOWNHOSTS` | Коллекция известных ключей SSH-серверов. † |
 | `store` | `@@struct_libssh2_knownhost` | — |
 | `prev` | `@struct_libssh2_knownhost` | — |
 
@@ -2255,6 +2363,8 @@ net\ssh\libssh2\knownhost_get(input_hosts input_store input_prev)
 
 Источник: [knownhost.c:1245](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L1245) · [libssh2.h:1319](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1319) · [libssh2.h:1332](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1332)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_knownhost_get](https://libssh2.org/libssh2_knownhost_get.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_6c838e22d303555a"></a>
 ## `libssh2_knownhost_init`
@@ -2263,7 +2373,7 @@ net\ssh\libssh2\knownhost_get(input_hosts input_store input_prev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
 
 **Тип результата LMX:** `@LIBSSH2_KNOWNHOSTS`.
 
@@ -2311,6 +2421,8 @@ net\ssh\libssh2\knownhost_init(input_session)
 
 Источник: [knownhost.c:87](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L87) · [libssh2.h:1103](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1103) · [libssh2.h:1110](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1110) · [ssh2_exec.c:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/ssh2_exec.c#L161)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_knownhost_init](https://libssh2.org/libssh2_knownhost_init.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_fb03d0be8dc139a2"></a>
 ## `libssh2_knownhost_readfile`
@@ -2319,8 +2431,8 @@ net\ssh\libssh2\knownhost_init(input_session)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hosts` | `@LIBSSH2_KNOWNHOSTS` | — |
-| `filename` | `const_char_ptr` | — |
+| `hosts` | `@LIBSSH2_KNOWNHOSTS` | Коллекция известных ключей SSH-серверов. † |
+| `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 | `type` | `int` | — |
 
 **Тип результата LMX:** `int`.
@@ -2375,6 +2487,8 @@ net\ssh\libssh2\knownhost_readfile(input_hosts input_filename input_type)
 
 Источник: [knownhost.c:950](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L950) · [libssh2.h:1270](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1270) · [libssh2.h:1284](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1284) · [ssh2_exec.c:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/ssh2_exec.c#L168)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_knownhost_readfile](https://libssh2.org/libssh2_knownhost_readfile.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_3d2af56b34609659"></a>
 ## `libssh2_knownhost_readline`
@@ -2383,7 +2497,7 @@ net\ssh\libssh2\knownhost_readfile(input_hosts input_filename input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hosts` | `@LIBSSH2_KNOWNHOSTS` | — |
+| `hosts` | `@LIBSSH2_KNOWNHOSTS` | Коллекция известных ключей SSH-серверов. † |
 | `line` | `const_char_ptr` | — |
 | `len` | `size_t` | — |
 | `type` | `int` | — |
@@ -2436,6 +2550,8 @@ net\ssh\libssh2\knownhost_readline(input_hosts input_line input_len input_type)
 
 Источник: [knownhost.c:850](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L850) · [libssh2.h:1258](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1258) · [libssh2.h:1267](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1267)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_knownhost_readline](https://libssh2.org/libssh2_knownhost_readline.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_2c138bfd0cd9a675"></a>
 ## `libssh2_knownhost_writefile`
@@ -2444,8 +2560,8 @@ net\ssh\libssh2\knownhost_readline(input_hosts input_line input_len input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hosts` | `@LIBSSH2_KNOWNHOSTS` | — |
-| `filename` | `const_char_ptr` | — |
+| `hosts` | `@LIBSSH2_KNOWNHOSTS` | Коллекция известных ключей SSH-серверов. † |
+| `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 | `type` | `int` | — |
 
 **Тип результата LMX:** `int`.
@@ -2496,6 +2612,8 @@ net\ssh\libssh2\knownhost_writefile(input_hosts input_filename input_type)
 
 Источник: [knownhost.c:1194](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L1194) · [libssh2.h:1306](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1306) · [libssh2.h:1316](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1316) · [ssh2_exec.c:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/ssh2_exec.c#L172)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_knownhost_writefile](https://libssh2.org/libssh2_knownhost_writefile.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_959f615e4685c70b"></a>
 ## `libssh2_knownhost_writeline`
@@ -2504,7 +2622,7 @@ net\ssh\libssh2\knownhost_writefile(input_hosts input_filename input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hosts` | `@LIBSSH2_KNOWNHOSTS` | — |
+| `hosts` | `@LIBSSH2_KNOWNHOSTS` | Коллекция известных ключей SSH-серверов. † |
 | `known` | `@struct_libssh2_knownhost` | — |
 | `buffer` | `@char` | — |
 | `buflen` | `size_t` | — |
@@ -2537,6 +2655,8 @@ net\ssh\libssh2\knownhost_writeline(input_hosts input_known input_buffer input_b
 
 Источник: [libssh2.h:1287](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1287) · [libssh2.h:1300](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1300) · [libssh2.h:1303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h#L1303)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_knownhost_writeline](https://libssh2.org/libssh2_knownhost_writeline.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_11a50de4e7a9fece"></a>
 ## `libssh2_poll`
@@ -2546,7 +2666,7 @@ net\ssh\libssh2\knownhost_writeline(input_hosts input_known input_buffer input_b
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `fds` | `@LIBSSH2_POLLFD` | — |
-| `nfds` | `uint` | — |
+| `nfds` | `uint` | Количество элементов `fds`. † |
 | `timeout` | `long` | — |
 
 **Тип результата LMX:** `int`.
@@ -2571,6 +2691,8 @@ net\ssh\libssh2\poll(input_fds input_nfds input_timeout)
 
 Источник: [session.c:1590](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1590) · [libssh2.h:820](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L820)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_poll](https://libssh2.org/libssh2_poll.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_ced40319b1b973c0"></a>
 ## `libssh2_poll_channel_read`
@@ -2579,7 +2701,7 @@ net\ssh\libssh2\poll(input_fds input_nfds input_timeout)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `@LIBSSH2_CHANNEL` | — |
+| `channel` | `@LIBSSH2_CHANNEL` | Логический канал внутри SSH-сессии. † |
 | `extended` | `int` | — |
 
 **Тип результата LMX:** `int`.
@@ -2604,6 +2726,8 @@ net\ssh\libssh2\poll_channel_read(input_channel input_extended)
 
 Источник: [session.c:1525](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1525) · [libssh2.h:948](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L948)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_poll_channel_read](https://libssh2.org/libssh2_poll_channel_read.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_c8fc0a4d736106dd"></a>
 ## `libssh2_publickey_add_ex`
@@ -2614,11 +2738,11 @@ net\ssh\libssh2\poll_channel_read(input_channel input_extended)
 |---|---|---|
 | `pkey` | `@LIBSSH2_PUBLICKEY` | — |
 | `name` | `const_uchar_ptr` | — |
-| `name_len` | `ulong` | — |
+| `name_len` | `ulong` | Длина или размер данных, на которые ссылается `name`. † |
 | `blob` | `const_uchar_ptr` | — |
-| `blob_len` | `ulong` | — |
+| `blob_len` | `ulong` | Длина или размер данных, на которые ссылается `blob`. † |
 | `overwrite` | `char` | — |
-| `num_attrs` | `ulong` | — |
+| `num_attrs` | `ulong` | Количество элементов `attrs`. † |
 | `attrs` | `const_libssh2_publickey_attribute_array` | — |
 
 **Тип результата LMX:** `int`.
@@ -2643,6 +2767,8 @@ net\ssh\libssh2\publickey_add_ex(input_pkey input_name input_name_len input_blob
 
 Источник: [publickey.c:583](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/publickey.c#L583) · [libssh2_publickey.h:90](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_publickey.h#L90)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_publickey_add_ex](https://libssh2.org/libssh2_publickey_add_ex.html) · [Репозиторий: libssh2: libssh2_publickey_add_ex](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_publickey.h#L90)
+
 
 <a id="method-capi_46bcbc15085bfab4"></a>
 ## `libssh2_publickey_init`
@@ -2651,7 +2777,7 @@ net\ssh\libssh2\publickey_add_ex(input_pkey input_name input_name_len input_blob
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
 
 **Тип результата LMX:** `@LIBSSH2_PUBLICKEY`.
 
@@ -2676,6 +2802,8 @@ net\ssh\libssh2\publickey_init(input_session)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [publickey.c:566](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/publickey.c#L566) · [libssh2_publickey.h:85](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_publickey.h#L85) · [libssh2_publickey.h:87](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_publickey.h#L87)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_publickey_init](https://libssh2.org/libssh2_publickey_init.html) · [Репозиторий: libssh2: libssh2_publickey_init](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_publickey.h#L87)
 
 
 <a id="method-capi_b5dba35622047202"></a>
@@ -2709,6 +2837,8 @@ net\ssh\libssh2\publickey_list_fetch(input_pkey input_num_keys input_pkey_list)
 
 Источник: [publickey.c:818](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/publickey.c#L818) · [libssh2_publickey.h:115](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_publickey.h#L115)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_publickey_list_fetch](https://libssh2.org/libssh2_publickey_list_fetch.html) · [Репозиторий: libssh2: libssh2_publickey_list_fetch](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_publickey.h#L115)
+
 
 <a id="method-capi_12c83ff6bd789d63"></a>
 ## `libssh2_publickey_list_free`
@@ -2738,6 +2868,8 @@ net\ssh\libssh2\publickey_list_free(input_pkey input_pkey_list)
 
 Источник: [publickey.c:1218](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/publickey.c#L1218) · [libssh2_publickey.h:119](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_publickey.h#L119)
 
+**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_publickey_list_free](https://libssh2.org/libssh2_publickey_list_free.html) · [Репозиторий: libssh2: libssh2_publickey_list_free](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_publickey.h#L119)
+
 
 <a id="method-capi_787cf16e0a8d3973"></a>
 ## `libssh2_publickey_remove_ex`
@@ -2748,9 +2880,9 @@ net\ssh\libssh2\publickey_list_free(input_pkey input_pkey_list)
 |---|---|---|
 | `pkey` | `@LIBSSH2_PUBLICKEY` | — |
 | `name` | `const_uchar_ptr` | — |
-| `name_len` | `ulong` | — |
+| `name_len` | `ulong` | Длина или размер данных, на которые ссылается `name`. † |
 | `blob` | `const_uchar_ptr` | — |
-| `blob_len` | `ulong` | — |
+| `blob_len` | `ulong` | Длина или размер данных, на которые ссылается `blob`. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2771,6 +2903,8 @@ net\ssh\libssh2\publickey_remove_ex(input_pkey input_name input_name_len input_b
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [publickey.c:732](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/publickey.c#L732) · [libssh2_publickey.h:104](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_publickey.h#L104)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_publickey_remove_ex](https://libssh2.org/libssh2_publickey_remove_ex.html) · [Репозиторий: libssh2: libssh2_publickey_remove_ex](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_publickey.h#L104)
 
 
 <a id="method-capi_4a312f4dbe0b3300"></a>
@@ -2802,6 +2936,8 @@ net\ssh\libssh2\publickey_shutdown(input_pkey)
 
 Источник: [publickey.c:1244](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/publickey.c#L1244) · [libssh2_publickey.h:122](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_publickey.h#L122)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_publickey_shutdown](https://libssh2.org/libssh2_publickey_shutdown.html) · [Репозиторий: libssh2: libssh2_publickey_shutdown](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_publickey.h#L122)
+
 
 <a id="method-capi_f28f18025ebd8d5b"></a>
 ## `libssh2_scp_recv`
@@ -2810,8 +2946,8 @@ net\ssh\libssh2\publickey_shutdown(input_pkey)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
-| `path` | `const_char_ptr` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
+| `path` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 | `sb` | `@struct_stat` | — |
 
 ```c
@@ -2830,6 +2966,8 @@ libssh2_scp_recv
 
 Источник: [scp.c:796](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/scp.c#L796) · [libssh2.h:1051](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1051)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SCP (утилита)](https://ru.wikipedia.org/wiki/SCP_%28%D1%83%D1%82%D0%B8%D0%BB%D0%B8%D1%82%D0%B0%29) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_scp_recv](https://libssh2.org/libssh2_scp_recv.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_10b582d6f0c5d488"></a>
 ## `libssh2_scp_recv2`
@@ -2838,8 +2976,8 @@ libssh2_scp_recv
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
-| `path` | `const_char_ptr` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
+| `path` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 | `sb` | `@libssh2_struct_stat` | — |
 
 **Тип результата LMX:** `@LIBSSH2_CHANNEL`.
@@ -2866,6 +3004,8 @@ net\ssh\libssh2\scp_recv2(input_session input_path input_sb)
 
 Источник: [scp.c:834](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/scp.c#L834) · [libssh2.h:1055](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1055) · [libssh2.h:1056](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1056)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SCP (утилита)](https://ru.wikipedia.org/wiki/SCP_%28%D1%83%D1%82%D0%B8%D0%BB%D0%B8%D1%82%D0%B0%29) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_scp_recv2](https://libssh2.org/libssh2_scp_recv2.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_f7c5ff43bfaa6a6e"></a>
 ## `libssh2_scp_send64`
@@ -2874,8 +3014,8 @@ net\ssh\libssh2\scp_recv2(input_session input_path input_sb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
-| `path` | `const_char_ptr` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
+| `path` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 | `mode` | `int` | — |
 | `size` | `libssh2_int64_t` | — |
 | `mtime` | `time_t` | — |
@@ -2903,6 +3043,8 @@ net\ssh\libssh2\scp_send64(input_session input_path input_mode input_size input_
 
 Источник: [scp.c:1172](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/scp.c#L1172) · [libssh2.h:1064](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1064)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SCP (утилита)](https://ru.wikipedia.org/wiki/SCP_%28%D1%83%D1%82%D0%B8%D0%BB%D0%B8%D1%82%D0%B0%29) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_scp_send64](https://libssh2.org/libssh2_scp_send64.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_bdd56adb547cf008"></a>
 ## `libssh2_scp_send_ex`
@@ -2911,8 +3053,8 @@ net\ssh\libssh2\scp_send64(input_session input_path input_mode input_size input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
-| `path` | `const_char_ptr` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
+| `path` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 | `mode` | `int` | — |
 | `size` | `size_t` | — |
 | `mtime` | `long` | — |
@@ -2940,6 +3082,8 @@ net\ssh\libssh2\scp_send_ex(input_session input_path input_mode input_size input
 
 Источник: [scp.c:1156](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/scp.c#L1156) · [libssh2.h:1059](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1059)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SCP (утилита)](https://ru.wikipedia.org/wiki/SCP_%28%D1%83%D1%82%D0%B8%D0%BB%D0%B8%D1%82%D0%B0%29) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_scp_send_ex](https://libssh2.org/libssh2_scp_send_ex.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_47aa38ff0fa10c0f"></a>
 ## `libssh2_session_abstract`
@@ -2948,7 +3092,7 @@ net\ssh\libssh2\scp_send_ex(input_session input_path input_mode input_size input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
 
 **Тип результата LMX:** `@@`.
 
@@ -2970,6 +3114,8 @@ net\ssh\libssh2\session_abstract(input_session)
 
 Источник: [session.c:1323](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1323) · [libssh2.h:651](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L651)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_abstract](https://libssh2.org/libssh2_session_abstract.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_6e6338cbe1ee54d4"></a>
 ## `libssh2_session_banner_get`
@@ -2978,7 +3124,7 @@ net\ssh\libssh2\session_abstract(input_session)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -3000,6 +3146,8 @@ net\ssh\libssh2\session_banner_get(input_session)
 
 Источник: [session.c:1943](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1943) · [libssh2.h:706](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L706)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_banner_get](https://libssh2.org/libssh2_session_banner_get.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_d49326b6895bfa61"></a>
 ## `libssh2_session_banner_set`
@@ -3008,7 +3156,7 @@ net\ssh\libssh2\session_banner_get(input_session)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
 | `banner` | `const_char_ptr` | — |
 
 **Тип результата LMX:** `int`.
@@ -3031,6 +3179,8 @@ net\ssh\libssh2\session_banner_set(input_session input_banner)
 
 Источник: [session.c:386](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L386) · [libssh2.h:662](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L662)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_banner_set](https://libssh2.org/libssh2_session_banner_set.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_155648a6f97585a5"></a>
 ## `libssh2_session_block_directions`
@@ -3039,7 +3189,7 @@ net\ssh\libssh2\session_banner_set(input_session input_banner)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3083,6 +3233,8 @@ net\ssh\libssh2\session_block_directions(input_session)
 
 Источник: [session.c:1930](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1930) · [libssh2.h:702](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L702) · [sftp_nonblock.c:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/sftp_nonblock.c#L78)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_block_directions](https://libssh2.org/libssh2_session_block_directions.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_d434939f4decbffd"></a>
 ## `libssh2_session_callback_set`
@@ -3091,7 +3243,7 @@ net\ssh\libssh2\session_block_directions(input_session)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
 | `cbtype` | `int` | — |
 | `callback` | `@` | — |
 
@@ -3107,6 +3259,8 @@ LIBSSH2_DEPRECATED ( 1.11 . 1 , "Use libssh2_session_callback_set2()" ) LIBSSH2_
 
 Источник: [session.c:569](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L569) · [libssh2.h:660](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L660)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_callback_set](https://libssh2.org/libssh2_session_callback_set.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_41d2708655d39350"></a>
 ## `libssh2_session_callback_set2`
@@ -3115,7 +3269,7 @@ LIBSSH2_DEPRECATED ( 1.11 . 1 , "Use libssh2_session_callback_set2()" ) LIBSSH2_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
 | `cbtype` | `int` | — |
 | `callback` | `@libssh2_cb_generic` | — |
 
@@ -3141,6 +3295,8 @@ net\ssh\libssh2\session_callback_set2(input_session input_cbtype input_callback)
 
 Источник: [session.c:485](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L485) · [libssh2.h:656](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L656)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_callback_set2](https://libssh2.org/libssh2_session_callback_set2.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_b2a6c5a7294a0702"></a>
 ## `libssh2_session_disconnect_ex`
@@ -3149,7 +3305,7 @@ net\ssh\libssh2\session_callback_set2(input_session input_cbtype input_callback)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
 | `reason` | `int` | — |
 | `description` | `const_char_ptr` | — |
 | `lang` | `const_char_ptr` | — |
@@ -3174,6 +3330,8 @@ net\ssh\libssh2\session_disconnect_ex(input_session input_reason input_descripti
 
 Источник: [session.c:1240](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1240) · [libssh2.h:674](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L674)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_disconnect_ex](https://libssh2.org/libssh2_session_disconnect_ex.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_b1ea56fab3b87cda"></a>
 ## `libssh2_session_flag`
@@ -3182,7 +3340,7 @@ net\ssh\libssh2\session_disconnect_ex(input_session input_reason input_descripti
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
 | `flag` | `int` | — |
 | `value` | `int` | — |
 
@@ -3210,6 +3368,8 @@ net\ssh\libssh2\session_flag(input_session input_flag input_value)
 
 Источник: [session.c:1414](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1414) · [libssh2.h:704](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L704)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_flag](https://libssh2.org/libssh2_session_flag.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_b648ae195fcbd073"></a>
 ## `libssh2_session_free`
@@ -3218,7 +3378,7 @@ net\ssh\libssh2\session_flag(input_session input_flag input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3262,6 +3422,8 @@ net\ssh\libssh2\session_free(input_session)
 
 Источник: [session.c:1169](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1169) · [libssh2.h:682](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L682) · [sftp.c:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/sftp.c#L292)
 
+**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_free](https://libssh2.org/libssh2_session_free.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_a6a231b558cfc21e"></a>
 ## `libssh2_session_get_blocking`
@@ -3270,7 +3432,7 @@ net\ssh\libssh2\session_free(input_session)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3294,6 +3456,8 @@ net\ssh\libssh2\session_get_blocking(input_session)
 
 Источник: [session.c:1469](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1469) · [libssh2.h:990](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L990)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_get_blocking](https://libssh2.org/libssh2_session_get_blocking.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_4b844768fb82112d"></a>
 ## `libssh2_session_get_read_timeout`
@@ -3302,7 +3466,7 @@ net\ssh\libssh2\session_get_blocking(input_session)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
 
 **Тип результата LMX:** `long`.
 
@@ -3326,6 +3490,8 @@ net\ssh\libssh2\session_get_read_timeout(input_session)
 
 Источник: [session.c:1515](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1515) · [libssh2.h:1001](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1001)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_get_read_timeout](https://libssh2.org/libssh2_session_get_read_timeout.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_9804452fd85ac2ba"></a>
 ## `libssh2_session_get_timeout`
@@ -3334,7 +3500,7 @@ net\ssh\libssh2\session_get_read_timeout(input_session)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
 
 **Тип результата LMX:** `long`.
 
@@ -3357,6 +3523,8 @@ net\ssh\libssh2\session_get_timeout(input_session)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [session.c:1491](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1491) · [libssh2.h:997](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L997)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_get_timeout](https://libssh2.org/libssh2_session_get_timeout.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
 
 
 <a id="method-capi_0f77e79cdd32c328"></a>
@@ -3409,6 +3577,8 @@ net\ssh\libssh2\session_handshake(input_session input_sock)
 
 Источник: [session.c:865](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L865) · [libssh2.h:672](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L672) · [sftp.c:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/sftp.c#L167) · [session.c:868](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/session.c#L868) · [session.c:869](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/session.c#L869)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_handshake](https://libssh2.org/libssh2_session_handshake.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_1ca62bf4663872fe"></a>
 ## `libssh2_session_hostkey`
@@ -3417,7 +3587,7 @@ net\ssh\libssh2\session_handshake(input_session input_sock)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
 | `len` | `@size_t` | — |
 | `type` | `@int` | — |
 
@@ -3463,6 +3633,8 @@ net\ssh\libssh2\session_hostkey(input_session input_len input_type)
 
 Источник: [hostkey.c:1472](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/hostkey.c#L1472) · [libssh2.h:687](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L687) · [ssh2_exec.c:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/ssh2_exec.c#L175)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_hostkey](https://libssh2.org/libssh2_session_hostkey.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_1db83bfcf9a7d16e"></a>
 ## `libssh2_session_init_ex`
@@ -3494,6 +3666,8 @@ libssh2_session_init_ex
 
 Источник: [session.c:432](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L432) · [libssh2.h:644](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L644) · [libssh2.h:646](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L646)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_init_ex](https://libssh2.org/libssh2_session_init_ex.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_3ec512da8f82916d"></a>
 ## `libssh2_session_last_errno`
@@ -3502,7 +3676,7 @@ libssh2_session_init_ex
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3546,6 +3720,8 @@ net\ssh\libssh2\session_last_errno(input_session)
 
 Источник: [session.c:1387](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1387) · [libssh2.h:698](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L698) · [sftp_nonblock.c:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/sftp_nonblock.c#L225)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_last_errno](https://libssh2.org/libssh2_session_last_errno.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_0ce0e800cd9a0091"></a>
 ## `libssh2_session_last_error`
@@ -3554,9 +3730,9 @@ net\ssh\libssh2\session_last_errno(input_session)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
 | `errmsg` | `@@char` | — |
-| `errmsg_len` | `@int` | — |
+| `errmsg_len` | `@int` | Длина или размер данных, на которые ссылается `errmsg`. † |
 | `want_buf` | `int` | — |
 
 **Тип результата LMX:** `int`.
@@ -3601,6 +3777,8 @@ net\ssh\libssh2\session_last_error(input_session input_errmsg input_errmsg_len i
 
 Источник: [session.c:1332](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1332) · [libssh2.h:695](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L695) · [ssh2_exec.c:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/ssh2_exec.c#L228)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_last_error](https://libssh2.org/libssh2_session_last_error.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_719b0229e833d928"></a>
 ## `libssh2_session_method_pref`
@@ -3609,7 +3787,7 @@ net\ssh\libssh2\session_last_error(input_session input_errmsg input_errmsg_len i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
 | `method_type` | `int` | — |
 | `prefs` | `const_char_ptr` | — |
 
@@ -3633,6 +3811,8 @@ net\ssh\libssh2\session_method_pref(input_session input_method_type input_prefs)
 
 Источник: [kex.c:4188](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/kex.c#L4188) · [libssh2.h:690](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L690)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_method_pref](https://libssh2.org/libssh2_session_method_pref.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_acda8a99e838a70d"></a>
 ## `libssh2_session_methods`
@@ -3641,7 +3821,7 @@ net\ssh\libssh2\session_method_pref(input_session input_method_type input_prefs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
 | `method_type` | `int` | — |
 
 **Тип результата LMX:** `const_char_ptr`.
@@ -3668,6 +3848,8 @@ net\ssh\libssh2\session_methods(input_session input_method_type)
 
 Источник: [session.c:1256](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1256) · [libssh2.h:693](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L693)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_methods](https://libssh2.org/libssh2_session_methods.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_dec40dc1cf20fe86"></a>
 ## `libssh2_session_set_blocking`
@@ -3676,7 +3858,7 @@ net\ssh\libssh2\session_methods(input_session input_method_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
 | `blocking` | `int` | — |
 
 ```c
@@ -3719,6 +3901,8 @@ net\ssh\libssh2\session_set_blocking(input_session input_blocking)
 
 Источник: [session.c:1458](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1458) · [libssh2.h:988](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L988) · [sftp.c:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/sftp.c#L162)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_set_blocking](https://libssh2.org/libssh2_session_set_blocking.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_08db38349e9ff476"></a>
 ## `libssh2_session_set_last_error`
@@ -3727,7 +3911,7 @@ net\ssh\libssh2\session_set_blocking(input_session input_blocking)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
 | `errcode` | `int` | — |
 | `errmsg` | `const_char_ptr` | — |
 
@@ -3755,6 +3939,8 @@ net\ssh\libssh2\session_set_last_error(input_session input_errcode input_errmsg)
 
 Источник: [session.c:1397](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1397) · [libssh2.h:699](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L699)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_set_last_error](https://libssh2.org/libssh2_session_set_last_error.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_206ddc39c1b4d003"></a>
 ## `libssh2_session_set_read_timeout`
@@ -3763,7 +3949,7 @@ net\ssh\libssh2\session_set_last_error(input_session input_errcode input_errmsg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
 | `timeout` | `long` | — |
 
 ```c
@@ -3786,6 +3972,8 @@ net\ssh\libssh2\session_set_read_timeout(input_session input_timeout)
 
 Источник: [session.c:1501](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1501) · [libssh2.h:999](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L999)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_set_read_timeout](https://libssh2.org/libssh2_session_set_read_timeout.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_3c73ef10426fa31a"></a>
 ## `libssh2_session_set_timeout`
@@ -3794,7 +3982,7 @@ net\ssh\libssh2\session_set_read_timeout(input_session input_timeout)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
 | `timeout` | `long` | — |
 
 ```c
@@ -3816,6 +4004,8 @@ net\ssh\libssh2\session_set_timeout(input_session input_timeout)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [session.c:1480](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1480) · [libssh2.h:995](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L995)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_set_timeout](https://libssh2.org/libssh2_session_set_timeout.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
 
 
 <a id="method-capi_2e7e2cc2bee2615a"></a>
@@ -3842,6 +4032,8 @@ libssh2_session_startup
 
 Источник: [session.c:884](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L884) · [libssh2.h:670](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L670) · [session.c:890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/session.c#L890) · [session.c:891](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/session.c#L891)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_startup](https://libssh2.org/libssh2_session_startup.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_cfa87105ea531c6e"></a>
 ## `libssh2_session_supported_algs`
@@ -3850,7 +4042,7 @@ libssh2_session_startup
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
 | `method_type` | `int` | — |
 | `algs` | `const_char_ptr_ptr_ptr` | — |
 
@@ -3880,6 +4072,8 @@ net\ssh\libssh2\session_supported_algs(input_session input_method_type input_alg
 
 Источник: [kex.c:4325](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/kex.c#L4325) · [libssh2.h:630](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L630) · [libssh2.h:640](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L640)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_supported_algs](https://libssh2.org/libssh2_session_supported_algs.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_e16496f5ee64722b"></a>
 ## `libssh2_sftp_close_handle`
@@ -3888,7 +4082,7 @@ net\ssh\libssh2\session_supported_algs(input_session input_method_type input_alg
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `@LIBSSH2_SFTP_HANDLE` | — |
+| `handle` | `@LIBSSH2_SFTP_HANDLE` | Дескриптор удалённого файла или каталога, открытого через SFTP. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3912,6 +4106,8 @@ net\ssh\libssh2\sftp_close_handle(input_handle)
 
 Источник: [sftp.c:2760](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L2760) · [libssh2_sftp.h:271](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L271)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SFTP](https://ru.wikipedia.org/wiki/SFTP) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_sftp_close_handle](https://libssh2.org/libssh2_sftp_close_handle.html) · [Репозиторий: libssh2: libssh2_sftp_close_handle](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L271)
+
 
 <a id="method-capi_bcd4fd3e5b3d0d83"></a>
 ## `libssh2_sftp_fstat_ex`
@@ -3920,7 +4116,7 @@ net\ssh\libssh2\sftp_close_handle(input_handle)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `@LIBSSH2_SFTP_HANDLE` | — |
+| `handle` | `@LIBSSH2_SFTP_HANDLE` | Дескриптор удалённого файла или каталога, открытого через SFTP. † |
 | `attrs` | `@LIBSSH2_SFTP_ATTRIBUTES` | — |
 | `setstat` | `int` | — |
 
@@ -3944,6 +4140,8 @@ net\ssh\libssh2\sftp_fstat_ex(input_handle input_attrs input_setstat)
 
 Источник: [sftp.c:2523](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L2523) · [libssh2_sftp.h:283](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L283)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SFTP](https://ru.wikipedia.org/wiki/SFTP) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_sftp_fstat_ex](https://libssh2.org/libssh2_sftp_fstat_ex.html) · [Репозиторий: libssh2: libssh2_sftp_fstat_ex](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L283)
+
 
 <a id="method-capi_4271df1d8bf7937a"></a>
 ## `libssh2_sftp_fstatvfs`
@@ -3952,7 +4150,7 @@ net\ssh\libssh2\sftp_fstat_ex(input_handle input_attrs input_setstat)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `@LIBSSH2_SFTP_HANDLE` | — |
+| `handle` | `@LIBSSH2_SFTP_HANDLE` | Дескриптор удалённого файла или каталога, открытого через SFTP. † |
 | `st` | `@LIBSSH2_SFTP_STATVFS` | — |
 
 **Тип результата LMX:** `int`.
@@ -3975,6 +4173,8 @@ net\ssh\libssh2\sftp_fstatvfs(input_handle input_st)
 
 Источник: [sftp.c:3272](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L3272) · [libssh2_sftp.h:321](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L321)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SFTP](https://ru.wikipedia.org/wiki/SFTP) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_sftp_fstatvfs](https://libssh2.org/libssh2_sftp_fstatvfs.html) · [Репозиторий: libssh2: libssh2_sftp_fstatvfs](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L321)
+
 
 <a id="method-capi_e5b955b2b6204c5a"></a>
 ## `libssh2_sftp_fsync`
@@ -3983,7 +4183,7 @@ net\ssh\libssh2\sftp_fstatvfs(input_handle input_st)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `@LIBSSH2_SFTP_HANDLE` | — |
+| `handle` | `@LIBSSH2_SFTP_HANDLE` | Дескриптор удалённого файла или каталога, открытого через SFTP. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4005,6 +4205,8 @@ net\ssh\libssh2\sftp_fsync(input_handle)
 
 Источник: [sftp.c:2399](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L2399) · [libssh2_sftp.h:269](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L269)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SFTP](https://ru.wikipedia.org/wiki/SFTP) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_sftp_fsync](https://libssh2.org/libssh2_sftp_fsync.html) · [Репозиторий: libssh2: libssh2_sftp_fsync](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L269)
+
 
 <a id="method-capi_1f9eb3e647267e4f"></a>
 ## `libssh2_sftp_get_channel`
@@ -4013,7 +4215,7 @@ net\ssh\libssh2\sftp_fsync(input_handle)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sftp` | `@LIBSSH2_SFTP` | — |
+| `sftp` | `@LIBSSH2_SFTP` | Сессия подсистемы SFTP для операций с удалёнными файлами. † |
 
 **Тип результата LMX:** `@LIBSSH2_CHANNEL`.
 
@@ -4035,6 +4237,8 @@ net\ssh\libssh2\sftp_get_channel(input_sftp)
 
 Источник: [sftp.c:3964](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L3964) · [libssh2_sftp.h:226](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L226)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SFTP](https://ru.wikipedia.org/wiki/SFTP) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_sftp_get_channel](https://libssh2.org/libssh2_sftp_get_channel.html) · [Репозиторий: libssh2: libssh2_sftp_get_channel](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L226)
+
 
 <a id="method-capi_dcb0478dd26d6763"></a>
 ## `libssh2_sftp_init`
@@ -4043,7 +4247,7 @@ net\ssh\libssh2\sftp_get_channel(input_sftp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
 
 **Тип результата LMX:** `@LIBSSH2_SFTP`.
 
@@ -4087,6 +4291,8 @@ net\ssh\libssh2\sftp_init(input_session)
 
 Источник: [sftp.c:1031](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L1031) · [libssh2_sftp.h:222](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L222) · [libssh2_sftp.h:223](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L223) · [sftp.c:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/sftp.c#L252)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SFTP](https://ru.wikipedia.org/wiki/SFTP) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_sftp_init](https://libssh2.org/libssh2_sftp_init.html) · [Репозиторий: libssh2: libssh2_sftp_init](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L223)
+
 
 <a id="method-capi_2179e8f3ca5e952b"></a>
 ## `libssh2_sftp_last_error`
@@ -4095,7 +4301,7 @@ net\ssh\libssh2\sftp_init(input_session)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sftp` | `@LIBSSH2_SFTP` | — |
+| `sftp` | `@LIBSSH2_SFTP` | Сессия подсистемы SFTP для операций с удалёнными файлами. † |
 
 **Тип результата LMX:** `ulong`.
 
@@ -4137,6 +4343,8 @@ net\ssh\libssh2\sftp_last_error(input_sftp)
 
 Источник: [sftp.c:3952](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L3952) · [libssh2_sftp.h:225](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L225) · [sftp.c:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/sftp.c#L265)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SFTP](https://ru.wikipedia.org/wiki/SFTP) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_sftp_last_error](https://libssh2.org/libssh2_sftp_last_error.html) · [Репозиторий: libssh2: libssh2_sftp_last_error](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L225)
+
 
 <a id="method-capi_4b193c5b48d3f857"></a>
 ## `libssh2_sftp_mkdir_ex`
@@ -4145,9 +4353,9 @@ net\ssh\libssh2\sftp_last_error(input_sftp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sftp` | `@LIBSSH2_SFTP` | — |
-| `path` | `const_char_ptr` | — |
-| `path_len` | `uint` | — |
+| `sftp` | `@LIBSSH2_SFTP` | Сессия подсистемы SFTP для операций с удалёнными файлами. † |
+| `path` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
+| `path_len` | `uint` | Длина или размер данных, на которые ссылается `path`. † |
 | `mode` | `long` | — |
 
 **Тип результата LMX:** `int`.
@@ -4170,6 +4378,8 @@ net\ssh\libssh2\sftp_mkdir_ex(input_sftp input_path input_path_len input_mode)
 
 Источник: [sftp.c:3528](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L3528) · [libssh2_sftp.h:329](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L329)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SFTP](https://ru.wikipedia.org/wiki/SFTP) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_sftp_mkdir_ex](https://libssh2.org/libssh2_sftp_mkdir_ex.html) · [Репозиторий: libssh2: libssh2_sftp_mkdir_ex](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L329)
+
 
 <a id="method-capi_447cc4fe1e29752f"></a>
 ## `libssh2_sftp_open_ex`
@@ -4178,9 +4388,9 @@ net\ssh\libssh2\sftp_mkdir_ex(input_sftp input_path input_path_len input_mode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sftp` | `@LIBSSH2_SFTP` | — |
-| `filename` | `const_char_ptr` | — |
-| `filename_len` | `uint` | — |
+| `sftp` | `@LIBSSH2_SFTP` | Сессия подсистемы SFTP для операций с удалёнными файлами. † |
+| `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
+| `filename_len` | `uint` | Длина или размер данных, на которые ссылается `filename`. † |
 | `flags` | `ulong` | — |
 | `mode` | `long` | — |
 | `open_type` | `int` | — |
@@ -4207,6 +4417,8 @@ net\ssh\libssh2\sftp_open_ex(input_sftp input_filename input_filename_len input_
 
 Источник: [sftp.c:1361](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L1361) · [libssh2_sftp.h:228](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L228) · [libssh2_sftp.h:230](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L230)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SFTP](https://ru.wikipedia.org/wiki/SFTP) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_sftp_open_ex](https://libssh2.org/libssh2_sftp_open_ex.html) · [Репозиторий: libssh2: libssh2_sftp_open_ex](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L230)
+
 
 <a id="method-capi_85130bc48d4a9b2e"></a>
 ## `libssh2_sftp_open_ex_r`
@@ -4215,9 +4427,9 @@ net\ssh\libssh2\sftp_open_ex(input_sftp input_filename input_filename_len input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sftp` | `@LIBSSH2_SFTP` | — |
-| `filename` | `const_char_ptr` | — |
-| `filename_len` | `size_t` | — |
+| `sftp` | `@LIBSSH2_SFTP` | Сессия подсистемы SFTP для операций с удалёнными файлами. † |
+| `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
+| `filename_len` | `size_t` | Длина или размер данных, на которые ссылается `filename`. † |
 | `flags` | `ulong` | — |
 | `mode` | `long` | — |
 | `open_type` | `int` | — |
@@ -4243,6 +4455,8 @@ net\ssh\libssh2\sftp_open_ex_r(input_sftp input_filename input_filename_len inpu
 
 Источник: [sftp.c:1379](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L1379) · [libssh2_sftp.h:244](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L244)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SFTP](https://ru.wikipedia.org/wiki/SFTP) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_sftp_open_ex_r](https://libssh2.org/libssh2_sftp_open_ex_r.html) · [Репозиторий: libssh2: libssh2_sftp_open_ex_r](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L244)
+
 
 <a id="method-capi_825dc0350b0b3808"></a>
 ## `libssh2_sftp_posix_rename_ex`
@@ -4251,11 +4465,11 @@ net\ssh\libssh2\sftp_open_ex_r(input_sftp input_filename input_filename_len inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sftp` | `@LIBSSH2_SFTP` | — |
+| `sftp` | `@LIBSSH2_SFTP` | Сессия подсистемы SFTP для операций с удалёнными файлами. † |
 | `source_filename` | `const_char_ptr` | — |
 | `srouce_filename_len` | `size_t` | — |
 | `dest_filename` | `const_char_ptr` | — |
-| `dest_filename_len` | `size_t` | — |
+| `dest_filename_len` | `size_t` | Длина или размер данных, на которые ссылается `dest_filename`. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4277,6 +4491,8 @@ net\ssh\libssh2\sftp_posix_rename_ex(input_sftp input_source_filename input_srou
 
 Источник: [sftp.c:3132](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L3132) · [libssh2_sftp.h:306](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L306)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SFTP](https://ru.wikipedia.org/wiki/SFTP) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_sftp_posix_rename_ex](https://libssh2.org/libssh2_sftp_posix_rename_ex.html) · [Репозиторий: libssh2: libssh2_sftp_posix_rename_ex](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L306)
+
 
 <a id="method-capi_93a9ba4deae5aca9"></a>
 ## `libssh2_sftp_read`
@@ -4285,7 +4501,7 @@ net\ssh\libssh2\sftp_posix_rename_ex(input_sftp input_source_filename input_srou
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `@LIBSSH2_SFTP_HANDLE` | — |
+| `handle` | `@LIBSSH2_SFTP_HANDLE` | Дескриптор удалённого файла или каталога, открытого через SFTP. † |
 | `buffer` | `@char` | — |
 | `buffer_maxlen` | `size_t` | — |
 
@@ -4329,6 +4545,8 @@ net\ssh\libssh2\sftp_read(input_handle input_buffer input_buffer_maxlen)
 
 Источник: [sftp.c:1793](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L1793) · [libssh2_sftp.h:255](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L255) · [sftp.c:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/sftp.c#L276)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SFTP](https://ru.wikipedia.org/wiki/SFTP) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_sftp_read](https://libssh2.org/libssh2_sftp_read.html) · [Репозиторий: libssh2: libssh2_sftp_read](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L255)
+
 
 <a id="method-capi_57278a8942ada1d9"></a>
 ## `libssh2_sftp_readdir_ex`
@@ -4337,7 +4555,7 @@ net\ssh\libssh2\sftp_read(input_handle input_buffer input_buffer_maxlen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `@LIBSSH2_SFTP_HANDLE` | — |
+| `handle` | `@LIBSSH2_SFTP_HANDLE` | Дескриптор удалённого файла или каталога, открытого через SFTP. † |
 | `buffer` | `@char` | — |
 | `buffer_maxlen` | `size_t` | — |
 | `longentry` | `@char` | — |
@@ -4356,7 +4574,7 @@ LIBSSH2_API int libssh2_sftp_readdir_ex ( LIBSSH2_SFTP_HANDLE * handle , \ char 
 
 Источник: [libssh2_sftp.h:258](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L258)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SFTP](https://ru.wikipedia.org/wiki/SFTP) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_sftp_readdir_ex](https://libssh2.org/libssh2_sftp_readdir_ex.html) · [Репозиторий: libssh2: libssh2_sftp_readdir_ex](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L258)
 
 
 <a id="method-capi_0a968e5e684d38e2"></a>
@@ -4366,11 +4584,11 @@ LIBSSH2_API int libssh2_sftp_readdir_ex ( LIBSSH2_SFTP_HANDLE * handle , \ char 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sftp` | `@LIBSSH2_SFTP` | — |
+| `sftp` | `@LIBSSH2_SFTP` | Сессия подсистемы SFTP для операций с удалёнными файлами. † |
 | `source_filename` | `const_char_ptr` | — |
 | `srouce_filename_len` | `uint` | — |
 | `dest_filename` | `const_char_ptr` | — |
-| `dest_filename_len` | `uint` | — |
+| `dest_filename_len` | `uint` | Длина или размер данных, на которые ссылается `dest_filename`. † |
 | `flags` | `long` | — |
 
 **Тип результата LMX:** `int`.
@@ -4395,6 +4613,8 @@ net\ssh\libssh2\sftp_rename_ex(input_sftp input_source_filename input_srouce_fil
 
 Источник: [sftp.c:3003](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L3003) · [libssh2_sftp.h:291](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L291) · [libssh2_sftp.h:292](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L292)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SFTP](https://ru.wikipedia.org/wiki/SFTP) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_sftp_rename_ex](https://libssh2.org/libssh2_sftp_rename_ex.html) · [Репозиторий: libssh2: libssh2_sftp_rename_ex](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L292)
+
 
 <a id="method-capi_4ad12504d74337fe"></a>
 ## `libssh2_sftp_rmdir_ex`
@@ -4403,9 +4623,9 @@ net\ssh\libssh2\sftp_rename_ex(input_sftp input_source_filename input_srouce_fil
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sftp` | `@LIBSSH2_SFTP` | — |
-| `path` | `const_char_ptr` | — |
-| `path_len` | `uint` | — |
+| `sftp` | `@LIBSSH2_SFTP` | Сессия подсистемы SFTP для операций с удалёнными файлами. † |
+| `path` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
+| `path_len` | `uint` | Длина или размер данных, на которые ссылается `path`. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4427,6 +4647,8 @@ net\ssh\libssh2\sftp_rmdir_ex(input_sftp input_path input_path_len)
 
 Источник: [sftp.c:3632](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L3632) · [libssh2_sftp.h:335](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L335)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SFTP](https://ru.wikipedia.org/wiki/SFTP) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_sftp_rmdir_ex](https://libssh2.org/libssh2_sftp_rmdir_ex.html) · [Репозиторий: libssh2: libssh2_sftp_rmdir_ex](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L335)
+
 
 <a id="method-capi_b6a32bd3b0c4746a"></a>
 ## `libssh2_sftp_seek`
@@ -4435,7 +4657,7 @@ net\ssh\libssh2\sftp_rmdir_ex(input_sftp input_path input_path_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `@LIBSSH2_SFTP_HANDLE` | — |
+| `handle` | `@LIBSSH2_SFTP_HANDLE` | Дескриптор удалённого файла или каталога, открытого через SFTP. † |
 | `offset` | `size_t` | — |
 
 ```c
@@ -4456,6 +4678,8 @@ net\ssh\libssh2\sftp_seek(input_handle input_offset)
 
 Источник: [sftp.c:2565](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L2565) · [libssh2_sftp.h:275](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L275)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SFTP](https://ru.wikipedia.org/wiki/SFTP) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_sftp_seek](https://libssh2.org/libssh2_sftp_seek.html) · [Репозиторий: libssh2: libssh2_sftp_seek](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L275)
+
 
 <a id="method-capi_5d90aa1cc207e87c"></a>
 ## `libssh2_sftp_seek64`
@@ -4464,7 +4688,7 @@ net\ssh\libssh2\sftp_seek(input_handle input_offset)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `@LIBSSH2_SFTP_HANDLE` | — |
+| `handle` | `@LIBSSH2_SFTP_HANDLE` | Дескриптор удалённого файла или каталога, открытого через SFTP. † |
 | `offset` | `libssh2_uint64_t` | — |
 
 ```c
@@ -4485,6 +4709,8 @@ net\ssh\libssh2\sftp_seek64(input_handle input_offset)
 
 Источник: [sftp.c:2539](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L2539) · [libssh2_sftp.h:276](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L276)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SFTP](https://ru.wikipedia.org/wiki/SFTP) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_sftp_seek64](https://libssh2.org/libssh2_sftp_seek64.html) · [Репозиторий: libssh2: libssh2_sftp_seek64](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L276)
+
 
 <a id="method-capi_366f8f706ec4ad61"></a>
 ## `libssh2_sftp_shutdown`
@@ -4493,7 +4719,7 @@ net\ssh\libssh2\sftp_seek64(input_handle input_offset)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sftp` | `@LIBSSH2_SFTP` | — |
+| `sftp` | `@LIBSSH2_SFTP` | Сессия подсистемы SFTP для операций с удалёнными файлами. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4535,6 +4761,8 @@ net\ssh\libssh2\sftp_shutdown(input_sftp)
 
 Источник: [sftp.c:1125](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L1125) · [libssh2_sftp.h:224](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L224) · [sftp.c:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/sftp.c#L286)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SFTP](https://ru.wikipedia.org/wiki/SFTP) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_sftp_shutdown](https://libssh2.org/libssh2_sftp_shutdown.html) · [Репозиторий: libssh2: libssh2_sftp_shutdown](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L224)
+
 
 <a id="method-capi_5ba3b6e6b339c446"></a>
 ## `libssh2_sftp_stat_ex`
@@ -4543,9 +4771,9 @@ net\ssh\libssh2\sftp_shutdown(input_sftp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sftp` | `@LIBSSH2_SFTP` | — |
-| `path` | `const_char_ptr` | — |
-| `path_len` | `uint` | — |
+| `sftp` | `@LIBSSH2_SFTP` | Сессия подсистемы SFTP для операций с удалёнными файлами. † |
+| `path` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
+| `path_len` | `uint` | Длина или размер данных, на которые ссылается `path`. † |
 | `stat_type` | `int` | — |
 | `attrs` | `@LIBSSH2_SFTP_ATTRIBUTES` | — |
 
@@ -4569,6 +4797,8 @@ net\ssh\libssh2\sftp_stat_ex(input_sftp input_path input_path_len input_stat_typ
 
 Источник: [sftp.c:3773](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L3773) · [libssh2_sftp.h:341](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L341)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SFTP](https://ru.wikipedia.org/wiki/SFTP) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_sftp_stat_ex](https://libssh2.org/libssh2_sftp_stat_ex.html) · [Репозиторий: libssh2: libssh2_sftp_stat_ex](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L341)
+
 
 <a id="method-capi_84afa6da9808c7ce"></a>
 ## `libssh2_sftp_statvfs`
@@ -4577,9 +4807,9 @@ net\ssh\libssh2\sftp_stat_ex(input_sftp input_path input_path_len input_stat_typ
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sftp` | `@LIBSSH2_SFTP` | — |
-| `path` | `const_char_ptr` | — |
-| `path_len` | `size_t` | — |
+| `sftp` | `@LIBSSH2_SFTP` | Сессия подсистемы SFTP для операций с удалёнными файлами. † |
+| `path` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
+| `path_len` | `size_t` | Длина или размер данных, на которые ссылается `path`. † |
 | `st` | `@LIBSSH2_SFTP_STATVFS` | — |
 
 **Тип результата LMX:** `int`.
@@ -4602,6 +4832,8 @@ net\ssh\libssh2\sftp_statvfs(input_sftp input_path input_path_len input_st)
 
 Источник: [sftp.c:3407](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L3407) · [libssh2_sftp.h:324](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L324)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SFTP](https://ru.wikipedia.org/wiki/SFTP) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_sftp_statvfs](https://libssh2.org/libssh2_sftp_statvfs.html) · [Репозиторий: libssh2: libssh2_sftp_statvfs](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L324)
+
 
 <a id="method-capi_a3007cba8463940d"></a>
 ## `libssh2_sftp_symlink_ex`
@@ -4610,11 +4842,11 @@ net\ssh\libssh2\sftp_statvfs(input_sftp input_path input_path_len input_st)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sftp` | `@LIBSSH2_SFTP` | — |
-| `path` | `const_char_ptr` | — |
-| `path_len` | `uint` | — |
+| `sftp` | `@LIBSSH2_SFTP` | Сессия подсистемы SFTP для операций с удалёнными файлами. † |
+| `path` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
+| `path_len` | `uint` | Длина или размер данных, на которые ссылается `path`. † |
 | `target` | `@char` | — |
-| `target_len` | `uint` | — |
+| `target_len` | `uint` | Длина или размер данных, на которые ссылается `target`. † |
 | `link_type` | `int` | — |
 
 **Тип результата LMX:** `int`.
@@ -4637,6 +4869,8 @@ net\ssh\libssh2\sftp_symlink_ex(input_sftp input_path input_path_len input_targe
 
 Источник: [sftp.c:3935](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L3935) · [libssh2_sftp.h:356](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L356)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SFTP](https://ru.wikipedia.org/wiki/SFTP) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_sftp_symlink_ex](https://libssh2.org/libssh2_sftp_symlink_ex.html) · [Репозиторий: libssh2: libssh2_sftp_symlink_ex](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L356)
+
 
 <a id="method-capi_94d3e65703ee3026"></a>
 ## `libssh2_sftp_tell`
@@ -4645,7 +4879,7 @@ net\ssh\libssh2\sftp_symlink_ex(input_sftp input_path input_path_len input_targe
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `@LIBSSH2_SFTP_HANDLE` | — |
+| `handle` | `@LIBSSH2_SFTP_HANDLE` | Дескриптор удалённого файла или каталога, открытого через SFTP. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -4667,6 +4901,8 @@ net\ssh\libssh2\sftp_tell(input_handle)
 
 Источник: [sftp.c:2574](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L2574) · [libssh2_sftp.h:280](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L280)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SFTP](https://ru.wikipedia.org/wiki/SFTP) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_sftp_tell](https://libssh2.org/libssh2_sftp_tell.html) · [Репозиторий: libssh2: libssh2_sftp_tell](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L280)
+
 
 <a id="method-capi_b507f35658462b24"></a>
 ## `libssh2_sftp_tell64`
@@ -4675,7 +4911,7 @@ net\ssh\libssh2\sftp_tell(input_handle)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `@LIBSSH2_SFTP_HANDLE` | — |
+| `handle` | `@LIBSSH2_SFTP_HANDLE` | Дескриптор удалённого файла или каталога, открытого через SFTP. † |
 
 **Тип результата LMX:** `libssh2_uint64_t`.
 
@@ -4697,6 +4933,8 @@ net\ssh\libssh2\sftp_tell64(input_handle)
 
 Источник: [sftp.c:2589](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L2589) · [libssh2_sftp.h:281](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L281)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SFTP](https://ru.wikipedia.org/wiki/SFTP) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_sftp_tell64](https://libssh2.org/libssh2_sftp_tell64.html) · [Репозиторий: libssh2: libssh2_sftp_tell64](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L281)
+
 
 <a id="method-capi_c5b364146b72541b"></a>
 ## `libssh2_sftp_unlink_ex`
@@ -4705,9 +4943,9 @@ net\ssh\libssh2\sftp_tell64(input_handle)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sftp` | `@LIBSSH2_SFTP` | — |
-| `filename` | `const_char_ptr` | — |
-| `filename_len` | `uint` | — |
+| `sftp` | `@LIBSSH2_SFTP` | Сессия подсистемы SFTP для операций с удалёнными файлами. † |
+| `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
+| `filename_len` | `uint` | Длина или размер данных, на которые ссылается `filename`. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4729,6 +4967,8 @@ net\ssh\libssh2\sftp_unlink_ex(input_sftp input_filename input_filename_len)
 
 Источник: [sftp.c:2864](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L2864) · [libssh2_sftp.h:315](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L315)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SFTP](https://ru.wikipedia.org/wiki/SFTP) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_sftp_unlink_ex](https://libssh2.org/libssh2_sftp_unlink_ex.html) · [Репозиторий: libssh2: libssh2_sftp_unlink_ex](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L315)
+
 
 <a id="method-capi_f73e2d46aa018fb8"></a>
 ## `libssh2_sftp_write`
@@ -4737,7 +4977,7 @@ net\ssh\libssh2\sftp_unlink_ex(input_sftp input_filename input_filename_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `@LIBSSH2_SFTP_HANDLE` | — |
+| `handle` | `@LIBSSH2_SFTP_HANDLE` | Дескриптор удалённого файла или каталога, открытого через SFTP. † |
 | `buffer` | `const_char_ptr` | — |
 | `count` | `size_t` | — |
 
@@ -4761,6 +5001,8 @@ net\ssh\libssh2\sftp_write(input_handle input_buffer input_count)
 
 Источник: [sftp.c:2294](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L2294) · [libssh2_sftp.h:267](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L267)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SFTP](https://ru.wikipedia.org/wiki/SFTP) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_sftp_write](https://libssh2.org/libssh2_sftp_write.html) · [Репозиторий: libssh2: libssh2_sftp_write](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L267)
+
 
 <a id="method-capi_bab9f4e3f5f3c953"></a>
 ## `libssh2_sign_sk`
@@ -4769,11 +5011,11 @@ net\ssh\libssh2\sftp_write(input_handle input_buffer input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
 | `sig` | `@@uchar` | — |
-| `sig_len` | `@size_t` | — |
+| `sig_len` | `@size_t` | Длина или размер данных, на которые ссылается `sig`. † |
 | `data` | `const_uchar_ptr` | — |
-| `data_len` | `size_t` | — |
+| `data_len` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
 | `abstract` | `@@` | — |
 
 **Тип результата LMX:** `int`.
@@ -4794,7 +5036,7 @@ net\ssh\libssh2\sign_sk(input_session input_sig input_sig_len input_data input_d
 
 Источник: [libssh2.h:442](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L442)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_sign_sk](https://libssh2.org/libssh2_sign_sk.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
 
 
 <a id="method-capi_b2920da4f2ecf27d"></a>
@@ -4804,7 +5046,7 @@ net\ssh\libssh2\sign_sk(input_session input_sig input_sig_len input_data input_d
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
 | `bitmask` | `int` | — |
 
 **Тип результата LMX:** `int`.
@@ -4847,6 +5089,8 @@ net\ssh\libssh2\trace(input_session input_bitmask)
 
 Источник: [libssh2.h:1487](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1487) · [libssh2.h:1491](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1491) · [sftp_nonblock.c:218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/sftp_nonblock.c#L218)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_trace](https://libssh2.org/libssh2_trace.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_d3d7d932e64b5a15"></a>
 ## `libssh2_trace_sethandler`
@@ -4855,7 +5099,7 @@ net\ssh\libssh2\trace(input_session input_bitmask)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
 | `context` | `@` | — |
 | `callback` | `libssh2_trace_handler_func` | — |
 
@@ -4877,7 +5121,7 @@ net\ssh\libssh2\trace_sethandler(input_session input_context input_callback)
 
 Источник: [libssh2.h:1506](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1506)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_trace_sethandler](https://libssh2.org/libssh2_trace_sethandler.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
 
 
 <a id="method-capi_dcbe8b7dab6343f5"></a>
@@ -4887,7 +5131,7 @@ net\ssh\libssh2\trace_sethandler(input_session input_context input_callback)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4909,6 +5153,8 @@ net\ssh\libssh2\userauth_authenticated(input_session)
 
 Источник: [userauth.c:271](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L271) · [libssh2.h:714](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L714)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_userauth_authenticated](https://libssh2.org/libssh2_userauth_authenticated.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_2f63f6fe3c1e96a0"></a>
 ## `libssh2_userauth_banner`
@@ -4917,7 +5163,7 @@ net\ssh\libssh2\userauth_authenticated(input_session)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
 | `banner` | `@@char` | — |
 
 **Тип результата LMX:** `int`.
@@ -4943,6 +5189,8 @@ net\ssh\libssh2\userauth_banner(input_session input_banner)
 
 Источник: [userauth.c:247](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L247) · [libssh2.h:712](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L712)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_userauth_banner](https://libssh2.org/libssh2_userauth_banner.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_7f2103dcb411aac4"></a>
 ## `libssh2_userauth_hostbased_fromfile_ex`
@@ -4951,16 +5199,16 @@ net\ssh\libssh2\userauth_banner(input_session input_banner)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
-| `username` | `const_char_ptr` | — |
-| `username_len` | `uint` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
+| `username` | `const_char_ptr` | Имя пользователя для аутентификации или настройки соединения. † |
+| `username_len` | `uint` | Длина или размер данных, на которые ссылается `username`. † |
 | `publickey` | `const_char_ptr` | — |
 | `privatekey` | `const_char_ptr` | — |
 | `passphrase` | `const_char_ptr` | — |
-| `hostname` | `const_char_ptr` | — |
-| `hostname_len` | `uint` | — |
+| `hostname` | `const_char_ptr` | Имя узла или сетевой адрес другой стороны соединения. † |
+| `hostname_len` | `uint` | Длина или размер данных, на которые ссылается `hostname`. † |
 | `local_username` | `const_char_ptr` | — |
-| `local_username_len` | `uint` | — |
+| `local_username_len` | `uint` | Длина или размер данных, на которые ссылается `local_username`. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4982,6 +5230,8 @@ net\ssh\libssh2\userauth_hostbased_fromfile_ex(input_session input_username inpu
 
 Источник: [userauth.c:1235](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L1235) · [libssh2.h:756](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L756)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_userauth_hostbased_fromfile_ex](https://libssh2.org/libssh2_userauth_hostbased_fromfile_ex.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_5c25bd71c5fa0b69"></a>
 ## `libssh2_userauth_keyboard_interactive_ex`
@@ -4990,9 +5240,9 @@ net\ssh\libssh2\userauth_hostbased_fromfile_ex(input_session input_username inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
-| `username` | `const_char_ptr` | — |
-| `username_len` | `uint` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
+| `username` | `const_char_ptr` | Имя пользователя для аутентификации или настройки соединения. † |
+| `username_len` | `uint` | Длина или размер данных, на которые ссылается `username`. † |
 | `response_callback` | `LIBSSH2_USERAUTH_KBDINT_RESPONSE_FUNC` | — |
 
 **Тип результата LMX:** `int`.
@@ -5013,6 +5263,8 @@ libssh2_userauth_keyboard_interactive_ex
 
 Источник: [userauth.c:2368](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L2368) · [libssh2.h:788](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L788) · [libssh2.h:795](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L795)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_userauth_keyboard_interactive_ex](https://libssh2.org/libssh2_userauth_keyboard_interactive_ex.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_39c7acb5656ff490"></a>
 ## `libssh2_userauth_list`
@@ -5021,9 +5273,9 @@ libssh2_userauth_keyboard_interactive_ex
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
-| `username` | `const_char_ptr` | — |
-| `username_len` | `uint` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
+| `username` | `const_char_ptr` | Имя пользователя для аутентификации или настройки соединения. † |
+| `username_len` | `uint` | Длина или размер данных, на которые ссылается `username`. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -5069,6 +5321,8 @@ net\ssh\libssh2\userauth_list(input_session input_username input_username_len)
 
 Источник: [userauth.c:230](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L230) · [libssh2.h:708](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L708) · [libssh2.h:709](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L709) · [sftp.c:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/sftp.c#L186)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_userauth_list](https://libssh2.org/libssh2_userauth_list.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_6d47999b1b28d253"></a>
 ## `libssh2_userauth_password_ex`
@@ -5077,11 +5331,11 @@ net\ssh\libssh2\userauth_list(input_session input_username input_username_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
-| `username` | `const_char_ptr` | — |
-| `username_len` | `uint` | — |
-| `password` | `const_char_ptr` | — |
-| `password_len` | `uint` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
+| `username` | `const_char_ptr` | Имя пользователя для аутентификации или настройки соединения. † |
+| `username_len` | `uint` | Длина или размер данных, на которые ссылается `username`. † |
+| `password` | `const_char_ptr` | Пароль для аутентификации или выработки ключа. † |
+| `password_len` | `uint` | Длина или размер данных, на которые ссылается `password`. † |
 | `passwd_change_cb` | `LIBSSH2_PASSWD_CHANGEREQ_FUNC` | — |
 
 **Тип результата LMX:** `int`.
@@ -5100,6 +5354,8 @@ libssh2_userauth_password_ex
 
 Источник: [userauth.c:541](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L541) · [libssh2.h:717](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L717)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_userauth_password_ex](https://libssh2.org/libssh2_userauth_password_ex.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_80c74a563918c3b1"></a>
 ## `libssh2_userauth_publickey`
@@ -5108,10 +5364,10 @@ libssh2_userauth_password_ex
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
-| `username` | `const_char_ptr` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
+| `username` | `const_char_ptr` | Имя пользователя для аутентификации или настройки соединения. † |
 | `pubkeydata` | `const_uchar_ptr` | — |
-| `pubkeydata_len` | `size_t` | — |
+| `pubkeydata_len` | `size_t` | Длина или размер данных, на которые ссылается `pubkeydata`. † |
 | `sign_callback` | `LIBSSH2_USERAUTH_PUBLICKEY_SIGN_FUNC` | — |
 | `abstract` | `@@` | — |
 
@@ -5129,6 +5385,8 @@ libssh2_userauth_publickey_ex Аутентификация с использов
 
 Источник: [userauth.c:2068](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L2068) · [libssh2.h:747](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L747)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_userauth_publickey](https://libssh2.org/libssh2_userauth_publickey.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_4c6e8a25c016e258"></a>
 ## `libssh2_userauth_publickey_fromfile_ex`
@@ -5137,9 +5395,9 @@ libssh2_userauth_publickey_ex Аутентификация с использов
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
-| `username` | `const_char_ptr` | — |
-| `username_len` | `uint` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
+| `username` | `const_char_ptr` | Имя пользователя для аутентификации или настройки соединения. † |
+| `username_len` | `uint` | Длина или размер данных, на которые ссылается `username`. † |
 | `publickey` | `const_char_ptr` | — |
 | `privatekey` | `const_char_ptr` | — |
 | `passphrase` | `const_char_ptr` | — |
@@ -5164,6 +5422,8 @@ net\ssh\libssh2\userauth_publickey_fromfile_ex(input_session input_username inpu
 
 Источник: [userauth.c:2043](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L2043) · [libssh2.h:732](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L732)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_userauth_publickey_fromfile_ex](https://libssh2.org/libssh2_userauth_publickey_fromfile_ex.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_53d7382f4479ca49"></a>
 ## `libssh2_userauth_publickey_frommemory`
@@ -5172,13 +5432,13 @@ net\ssh\libssh2\userauth_publickey_fromfile_ex(input_session input_username inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
-| `username` | `const_char_ptr` | — |
-| `username_len` | `size_t` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
+| `username` | `const_char_ptr` | Имя пользователя для аутентификации или настройки соединения. † |
+| `username_len` | `size_t` | Длина или размер данных, на которые ссылается `username`. † |
 | `publickeyfiledata` | `const_char_ptr` | — |
-| `publickeyfiledata_len` | `size_t` | — |
+| `publickeyfiledata_len` | `size_t` | Длина или размер данных, на которые ссылается `publickeyfiledata`. † |
 | `privatekeyfiledata` | `const_char_ptr` | — |
-| `privatekeyfiledata_len` | `size_t` | — |
+| `privatekeyfiledata_len` | `size_t` | Длина или размер данных, на которые ссылается `privatekeyfiledata`. † |
 | `passphrase` | `const_char_ptr` | — |
 
 **Тип результата LMX:** `int`.
@@ -5201,6 +5461,8 @@ net\ssh\libssh2\userauth_publickey_frommemory(input_session input_username input
 
 Источник: [userauth.c:2013](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L2013) · [libssh2.h:779](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L779)
 
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_userauth_publickey_frommemory](https://libssh2.org/libssh2_userauth_publickey_frommemory.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+
 
 <a id="method-capi_440751f915e4f005"></a>
 ## `libssh2_userauth_publickey_sk`
@@ -5209,13 +5471,13 @@ net\ssh\libssh2\userauth_publickey_frommemory(input_session input_username input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `@LIBSSH2_SESSION` | — |
-| `username` | `const_char_ptr` | — |
-| `username_len` | `size_t` | — |
+| `session` | `@LIBSSH2_SESSION` | SSH-сессия и состояние согласованного протокола. † |
+| `username` | `const_char_ptr` | Имя пользователя для аутентификации или настройки соединения. † |
+| `username_len` | `size_t` | Длина или размер данных, на которые ссылается `username`. † |
 | `pubkeydata` | `const_uchar_ptr` | — |
-| `pubkeydata_len` | `size_t` | — |
+| `pubkeydata_len` | `size_t` | Длина или размер данных, на которые ссылается `pubkeydata`. † |
 | `privatekeydata` | `const_char_ptr` | — |
-| `privatekeydata_len` | `size_t` | — |
+| `privatekeydata_len` | `size_t` | Длина или размер данных, на которые ссылается `privatekeydata`. † |
 | `passphrase` | `const_char_ptr` | — |
 | `sign_callback` | `LIBSSH2_USERAUTH_SK_SIGN_FUNC` | — |
 | `abstract` | `@@` | — |
@@ -5235,6 +5497,8 @@ libssh2_userauth_publickey_sk
 **Форма вызова `libssh2_userauth_publickey_sk`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
 
 Источник: [userauth.c:2387](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L2387) · [libssh2.h:808](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L808)
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_userauth_publickey_sk](https://libssh2.org/libssh2_userauth_publickey_sk.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
 
 
 <a id="method-capi_9de08b4af9d25c94"></a>
@@ -5265,3 +5529,5 @@ net\ssh\libssh2\version(input_req_version_num)
 Источник: [libssh2.h:1076](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1076)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_version](https://libssh2.org/libssh2_version.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)

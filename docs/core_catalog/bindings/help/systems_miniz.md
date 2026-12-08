@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_c59c05919ff2347f"></a>
 ## `adler32`
 
@@ -37,6 +39,8 @@ Source: [miniz.h:583](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Adler-32](https://en.wikipedia.org/wiki/Adler-32) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: adler32](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L583)
+
 
 <a id="method-capi_bc952607fe3b0677"></a>
 ## `compress`
@@ -45,9 +49,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pDest` | `@uchar` | — |
-| `pDest_len` | `@mz_ulong` | — |
-| `pSource` | `const_uchar_ptr` | — |
+| `pDest` | `@uchar` | Destination storage for the operation result. † |
+| `pDest_len` | `@mz_ulong` | Length or extent of the data referenced by `pDest`. † |
+| `pSource` | `const_uchar_ptr` | Source data used by the operation. † |
 | `source_len` | `mz_ulong` | — |
 
 **LMX result type:** `int`.
@@ -68,7 +72,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz.h:526](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L526)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: compress](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L526)
 
 
 <a id="method-capi_a4ba37a309eadc2d"></a>
@@ -78,9 +82,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pDest` | `@uchar` | — |
-| `pDest_len` | `@mz_ulong` | — |
-| `pSource` | `const_uchar_ptr` | — |
+| `pDest` | `@uchar` | Destination storage for the operation result. † |
+| `pDest_len` | `@mz_ulong` | Length or extent of the data referenced by `pDest`. † |
+| `pSource` | `const_uchar_ptr` | Source data used by the operation. † |
 | `source_len` | `mz_ulong` | — |
 | `level` | `int` | — |
 
@@ -102,7 +106,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz.h:530](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L530)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: compress2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L530)
 
 
 <a id="method-capi_176c324ae8a006ed"></a>
@@ -133,6 +137,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [miniz.h:534](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L534)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: compressBound](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L534)
 
 
 <a id="method-capi_d0506acf5bd86049"></a>
@@ -166,6 +172,8 @@ Source: [miniz.h:578](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Cyclic redundancy check](https://en.wikipedia.org/wiki/Cyclic_redundancy_check) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: crc32](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L578)
+
 
 <a id="method-capi_c49669106104b040"></a>
 ## `deflate`
@@ -195,6 +203,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz.h:514](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L514) · [miniz.h:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz.h#L514) · [miniz.h:381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz.h#L381)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: deflate](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L514)
+
 
 <a id="method-capi_d3d8d8ba3bad46b9"></a>
 ## `deflateBound`
@@ -203,7 +213,7 @@ Source: [miniz.h:514](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `mz_streamp` | — |
+| `pStream` | `mz_streamp` | Compression or decompression stream, including input, output and internal state. † |
 | `source_len` | `mz_ulong` | — |
 
 **LMX result type:** `mz_ulong`.
@@ -224,7 +234,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz.h:522](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L522)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: deflateBound](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L522)
 
 
 <a id="method-capi_39dd0fd99208c9a9"></a>
@@ -234,7 +244,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `mz_streamp` | — |
+| `pStream` | `mz_streamp` | Compression or decompression stream, including input, output and internal state. † |
 
 **LMX result type:** `int`.
 
@@ -254,7 +264,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz.h:518](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L518)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: deflateEnd](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L518)
 
 
 <a id="method-capi_3ee4f2b0d810cc13"></a>
@@ -264,7 +274,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `mz_streamp` | — |
+| `pStream` | `mz_streamp` | Compression or decompression stream, including input, output and internal state. † |
 | `level` | `int` | must be between [MZ_NO_COMPRESSION, MZ_BEST_COMPRESSION]. level 1 enables a specially optimized compression function that's been optimized purely for performance, not ratio. (This special func. is currently only enabled when MINIZ_USE_UNALIGNED_LOADS_AND_STORES and MINIZ_LITTLE_ENDIAN are defined.) |
 
 **LMX result type:** `int`.
@@ -287,6 +297,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz.h:501](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L501) · [miniz.h:502](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L502) · [miniz.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz.h#L502) · [miniz.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz.h#L359)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: deflateInit](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L502)
+
 
 <a id="method-capi_4e91f329c21442f9"></a>
 ## `deflateInit2`
@@ -295,7 +307,7 @@ Source: [miniz.h:501](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `mz_streamp` | — |
+| `pStream` | `mz_streamp` | Compression or decompression stream, including input, output and internal state. † |
 | `level` | `int` | — |
 | `method` | `int` | — |
 | `window_bits` | `int` | — |
@@ -320,7 +332,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz.h:506](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L506)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: deflateInit2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L506)
 
 
 <a id="method-capi_9d26dff42507450a"></a>
@@ -330,7 +342,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `mz_streamp` | — |
+| `pStream` | `mz_streamp` | Compression or decompression stream, including input, output and internal state. † |
 
 **LMX result type:** `int`.
 
@@ -350,7 +362,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz.h:510](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L510)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: deflateReset](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L510)
 
 
 <a id="method-capi_cd94906b923cea9d"></a>
@@ -381,6 +393,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz.h:557](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L557) · [miniz.h:557](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz.h#L557) · [miniz.h:424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz.h#L424)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: inflate](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L557)
+
 
 <a id="method-capi_623881289b95a8ec"></a>
 ## `inflateEnd`
@@ -389,7 +403,7 @@ Source: [miniz.h:557](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `mz_streamp` | — |
+| `pStream` | `mz_streamp` | Compression or decompression stream, including input, output and internal state. † |
 
 **LMX result type:** `int`.
 
@@ -409,7 +423,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz.h:562](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L562)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: inflateEnd](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L562)
 
 
 <a id="method-capi_3cf9c1a34b51209b"></a>
@@ -419,7 +433,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `mz_streamp` | — |
+| `pStream` | `mz_streamp` | Compression or decompression stream, including input, output and internal state. † |
 
 **LMX result type:** `int`.
 
@@ -441,6 +455,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz.h:541](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L541) · [miniz.h:542](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L542)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: inflateInit](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L542)
+
 
 <a id="method-capi_5b4ec32cbf080efb"></a>
 ## `inflateInit2`
@@ -449,7 +465,7 @@ Source: [miniz.h:541](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `mz_streamp` | — |
+| `pStream` | `mz_streamp` | Compression or decompression stream, including input, output and internal state. † |
 | `window_bits` | `int` | — |
 
 **LMX result type:** `int`.
@@ -470,7 +486,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz.h:547](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L547)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: inflateInit2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L547)
 
 
 <a id="method-capi_c59fc88027dc901d"></a>
@@ -480,7 +496,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `mz_streamp` | — |
+| `pStream` | `mz_streamp` | Compression or decompression stream, including input, output and internal state. † |
 
 **LMX result type:** `int`.
 
@@ -500,7 +516,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz.h:552](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L552)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: inflateReset](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L552)
 
 
 <a id="method-capi_7687a9cdfa1ee41d"></a>
@@ -510,7 +526,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `opaque` | `@` | — |
+| `opaque` | `@` | Allocator context slot; this default allocator implementation does not use it. † |
 | `items` | `size_t` | — |
 | `size` | `size_t` | — |
 
@@ -530,9 +546,9 @@ archive\miniz\miniz_def_alloc_func(input_opaque input_items input_size)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [miniz_common.h:80](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_common.h#L80)
+Source: [miniz_common.h:80](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_common.h#L80) · [miniz.c:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz.c#L166)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz](https://github.com/richgel999/miniz)
 
 
 <a id="method-capi_58f211be646b16de"></a>
@@ -542,7 +558,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `opaque` | `@` | — |
+| `opaque` | `@` | Allocator context slot; this default allocator implementation does not use it. † |
 | `address` | `@` | — |
 
 ```c
@@ -559,9 +575,9 @@ archive\miniz\miniz_def_free_func(input_opaque input_address)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [miniz_common.h:81](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_common.h#L81)
+Source: [miniz_common.h:81](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_common.h#L81) · [miniz.c:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz.c#L166)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz](https://github.com/richgel999/miniz)
 
 
 <a id="method-capi_0ffb49fc8737b301"></a>
@@ -571,7 +587,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `opaque` | `@` | — |
+| `opaque` | `@` | Allocator context slot; this default allocator implementation does not use it. † |
 | `address` | `@` | — |
 | `items` | `size_t` | — |
 | `size` | `size_t` | — |
@@ -592,9 +608,9 @@ archive\miniz\miniz_def_realloc_func(input_opaque input_address input_items inpu
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [miniz_common.h:82](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_common.h#L82)
+Source: [miniz_common.h:82](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_common.h#L82) · [miniz.c:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz.c#L166)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: realloc (related C operation)](https://devdocs.io/c/memory/realloc) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz](https://github.com/richgel999/miniz)
 
 
 <a id="method-capi_b8b4c65c54f7017d"></a>
@@ -630,6 +646,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz.c:38](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.c#L38) · [miniz.h:249](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L249) · [miniz.h:250](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L250)
 
+**Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Adler-32](https://en.wikipedia.org/wiki/Adler-32) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_adler32](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L250)
+
 
 <a id="method-capi_72023918e9f80a10"></a>
 ## `mz_compress`
@@ -638,9 +656,9 @@ Source: [miniz.c:38](https://github.com/richgel999/miniz/blob/77d0dce8627735138c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pDest` | `@uchar` | — |
-| `pDest_len` | `@mz_ulong` | — |
-| `pSource` | `const_uchar_ptr` | — |
+| `pDest` | `@uchar` | Destination storage for the operation result. † |
+| `pDest_len` | `@mz_ulong` | Length or extent of the data referenced by `pDest`. † |
+| `pSource` | `const_uchar_ptr` | Source data used by the operation. † |
 | `source_len` | `mz_ulong` | — |
 
 **LMX result type:** `int`.
@@ -663,6 +681,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz.h:401](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L401) · [miniz.h:402](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L402)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_compress](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L402)
+
 
 <a id="method-capi_555c2ee30d704c4f"></a>
 ## `mz_compress2`
@@ -671,9 +691,9 @@ Source: [miniz.h:401](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pDest` | `@uchar` | — |
-| `pDest_len` | `@mz_ulong` | — |
-| `pSource` | `const_uchar_ptr` | — |
+| `pDest` | `@uchar` | Destination storage for the operation result. † |
+| `pDest_len` | `@mz_ulong` | Length or extent of the data referenced by `pDest`. † |
+| `pSource` | `const_uchar_ptr` | Source data used by the operation. † |
 | `source_len` | `mz_ulong` | — |
 | `level` | `int` | — |
 
@@ -695,7 +715,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz.h:403](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L403)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_compress2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L403)
 
 
 <a id="method-capi_f3b4f0cf04ba26ce"></a>
@@ -726,6 +746,8 @@ archive\miniz\mz_compressBound(input_source_len)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [miniz.h:405](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L405) · [miniz.h:406](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L406)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_compressBound](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L406)
 
 
 <a id="method-capi_21c948acc80dbbdd"></a>
@@ -759,6 +781,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz.h:253](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L253) · [miniz.h:254](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L254)
 
+**Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Cyclic redundancy check](https://en.wikipedia.org/wiki/Cyclic_redundancy_check) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_crc32](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L254)
+
 
 <a id="method-capi_40d79121165e2875"></a>
 ## `mz_deflate`
@@ -790,6 +814,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz.h:388](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L388) · [miniz.h:389](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L389) · [miniz.h:381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz.h#L381)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_deflate](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L389)
+
 
 <a id="method-capi_05b18431bedbddd3"></a>
 ## `mz_deflateBound`
@@ -798,7 +824,7 @@ Source: [miniz.h:388](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `mz_streamp` | — |
+| `pStream` | `mz_streamp` | Compression or decompression stream, including input, output and internal state. † |
 | `source_len` | `mz_ulong` | — |
 
 **LMX result type:** `mz_ulong`.
@@ -821,6 +847,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz.h:397](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L397) · [miniz.h:398](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L398)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_deflateBound](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L398)
+
 
 <a id="method-capi_fd55cfad963f3f8e"></a>
 ## `mz_deflateEnd`
@@ -829,7 +857,7 @@ Source: [miniz.h:397](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `mz_streamp` | — |
+| `pStream` | `mz_streamp` | Compression or decompression stream, including input, output and internal state. † |
 
 **LMX result type:** `int`.
 
@@ -851,6 +879,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz.h:394](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L394) · [miniz.h:395](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L395)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_deflateEnd](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L395)
+
 
 <a id="method-capi_8b160baf0bceddbb"></a>
 ## `mz_deflateInit`
@@ -859,7 +889,7 @@ Source: [miniz.h:394](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `mz_streamp` | — |
+| `pStream` | `mz_streamp` | Compression or decompression stream, including input, output and internal state. † |
 | `level` | `int` | must be between [MZ_NO_COMPRESSION, MZ_BEST_COMPRESSION]. level 1 enables a specially optimized compression function that's been optimized purely for performance, not ratio. (This special func. is currently only enabled when MINIZ_USE_UNALIGNED_LOADS_AND_STORES and MINIZ_LITTLE_ENDIAN are defined.) |
 
 **LMX result type:** `int`.
@@ -882,6 +912,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz.h:366](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L366) · [miniz.h:367](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L367) · [miniz.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz.h#L359)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_deflateInit](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L367)
+
 
 <a id="method-capi_09a1b5e3c4e812f4"></a>
 ## `mz_deflateInit2`
@@ -890,7 +922,7 @@ Source: [miniz.h:366](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `mz_streamp` | — |
+| `pStream` | `mz_streamp` | Compression or decompression stream, including input, output and internal state. † |
 | `level` | `int` | — |
 | `method` | `int` | — |
 | `window_bits` | `int` | — |
@@ -917,6 +949,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz.h:373](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L373) · [miniz.h:374](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L374)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_deflateInit2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L374)
+
 
 <a id="method-capi_98558f4f5728cb97"></a>
 ## `mz_deflateReset`
@@ -925,7 +959,7 @@ Source: [miniz.h:373](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `mz_streamp` | — |
+| `pStream` | `mz_streamp` | Compression or decompression stream, including input, output and internal state. † |
 
 **LMX result type:** `int`.
 
@@ -946,6 +980,8 @@ archive\miniz\mz_deflateReset(input_pStream)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [miniz.h:376](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L376) · [miniz.h:377](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L377)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_deflateReset](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L377)
 
 
 <a id="method-capi_4b26e7e3cf4f523a"></a>
@@ -977,6 +1013,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz.h:447](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L447) · [miniz.h:448](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L448)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_error](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L448)
+
 
 <a id="method-capi_0ec4fb639fcb5067"></a>
 ## `mz_free`
@@ -1004,6 +1042,8 @@ archive\miniz\mz_free(input_p)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [miniz.h:245](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L245) · [miniz.h:246](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L246)
+
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_free](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L246)
 
 
 <a id="method-capi_0a7f37cc739377f8"></a>
@@ -1036,6 +1076,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz.h:435](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L435) · [miniz.h:436](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L436) · [miniz.h:424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz.h#L424)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_inflate](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L436)
+
 
 <a id="method-capi_9709811cc931661c"></a>
 ## `mz_inflateEnd`
@@ -1044,7 +1086,7 @@ Source: [miniz.h:435](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `mz_streamp` | — |
+| `pStream` | `mz_streamp` | Compression or decompression stream, including input, output and internal state. † |
 
 **LMX result type:** `int`.
 
@@ -1066,6 +1108,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz.h:438](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L438) · [miniz.h:439](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L439)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_inflateEnd](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L439)
+
 
 <a id="method-capi_213613305d65ad73"></a>
 ## `mz_inflateInit`
@@ -1074,7 +1118,7 @@ Source: [miniz.h:438](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `mz_streamp` | — |
+| `pStream` | `mz_streamp` | Compression or decompression stream, including input, output and internal state. † |
 
 **LMX result type:** `int`.
 
@@ -1096,6 +1140,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz.h:412](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L412) · [miniz.h:413](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L413)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_inflateInit](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L413)
+
 
 <a id="method-capi_fbbab96256893106"></a>
 ## `mz_inflateInit2`
@@ -1104,7 +1150,7 @@ Source: [miniz.h:412](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `mz_streamp` | — |
+| `pStream` | `mz_streamp` | Compression or decompression stream, including input, output and internal state. † |
 | `window_bits` | `int` | — |
 
 **LMX result type:** `int`.
@@ -1127,6 +1173,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz.h:416](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L416) · [miniz.h:417](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L417)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_inflateInit2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L417)
+
 
 <a id="method-capi_6fd6c34ea861706f"></a>
 ## `mz_inflateReset`
@@ -1135,7 +1183,7 @@ Source: [miniz.h:416](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `mz_streamp` | — |
+| `pStream` | `mz_streamp` | Compression or decompression stream, including input, output and internal state. † |
 
 **LMX result type:** `int`.
 
@@ -1157,6 +1205,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz.h:419](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L419) · [miniz.h:420](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L420)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_inflateReset](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L420)
+
 
 <a id="method-capi_a6632eacde0ce3b4"></a>
 ## `mz_uncompress`
@@ -1165,9 +1215,9 @@ Source: [miniz.h:419](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pDest` | `@uchar` | — |
-| `pDest_len` | `@mz_ulong` | — |
-| `pSource` | `const_uchar_ptr` | — |
+| `pDest` | `@uchar` | Destination storage for the operation result. † |
+| `pDest_len` | `@mz_ulong` | Length or extent of the data referenced by `pDest`. † |
+| `pSource` | `const_uchar_ptr` | Source data used by the operation. † |
 | `source_len` | `mz_ulong` | — |
 
 **LMX result type:** `int`.
@@ -1190,6 +1240,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz.h:442](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L442) · [miniz.h:443](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L443)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_uncompress](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L443)
+
 
 <a id="method-capi_7b92bb30ed781088"></a>
 ## `mz_uncompress2`
@@ -1198,10 +1250,10 @@ Source: [miniz.h:442](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pDest` | `@uchar` | — |
-| `pDest_len` | `@mz_ulong` | — |
-| `pSource` | `const_uchar_ptr` | — |
-| `pSource_len` | `@mz_ulong` | — |
+| `pDest` | `@uchar` | Destination storage for the operation result. † |
+| `pDest_len` | `@mz_ulong` | Length or extent of the data referenced by `pDest`. † |
+| `pSource` | `const_uchar_ptr` | Source data used by the operation. † |
+| `pSource_len` | `@mz_ulong` | Length or extent of the data referenced by `pSource`. † |
 
 **LMX result type:** `int`.
 
@@ -1221,7 +1273,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz.h:444](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L444)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_uncompress2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L444)
 
 
 <a id="method-capi_52afddc21123888e"></a>
@@ -1250,6 +1302,8 @@ archive\miniz\mz_version()
 This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 Source: [miniz.h:351](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L351) · [miniz.h:352](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L352)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_version](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L352)
 
 
 <a id="method-capi_a41c31a5fb0745bc"></a>
@@ -1286,6 +1340,8 @@ archive\miniz\mz_zip_add_mem_to_archive_file_in_place(input_pZip_filename input_
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [miniz_zip.h:436](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L436) · [miniz_zip.h:437](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L437) · [miniz_zip.h:435](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h#L435)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_add_mem_to_archive_file_in_place](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L437)
 
 
 <a id="method-capi_aa4632b7dca09c00"></a>
@@ -1324,6 +1380,8 @@ Source: [miniz_zip.h:438](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_add_mem_to_archive_file_in_place_v2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L438)
+
 
 <a id="method-capi_099c57af46554ca3"></a>
 ## `mz_zip_clear_last_error`
@@ -1332,7 +1390,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 
 **LMX result type:** `mz_zip_error`.
 
@@ -1352,7 +1410,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:258](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L258)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_clear_last_error](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L258)
 
 
 <a id="method-capi_21edc3a5dfdb25e9"></a>
@@ -1362,7 +1420,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 
 **LMX result type:** `mz_bool`.
 
@@ -1383,6 +1441,8 @@ archive\miniz\mz_zip_end(input_pZip)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [miniz_zip.h:352](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L352) · [miniz_zip.h:353](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L353)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_end](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L353)
 
 
 <a id="method-capi_606d07360d716d0f"></a>
@@ -1416,6 +1476,8 @@ archive\miniz\mz_zip_extract_archive_file_to_heap(input_pZip_filename input_pArc
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [miniz_zip.h:443](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L443) · [miniz_zip.h:444](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L444)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_extract_archive_file_to_heap](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L444)
 
 
 <a id="method-capi_8e41cdb6c3e1f423"></a>
@@ -1452,6 +1514,8 @@ Source: [miniz_zip.h:445](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_extract_archive_file_to_heap_v2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L445)
+
 
 <a id="method-capi_ac5ab639c45b18fd"></a>
 ## `mz_zip_get_archive_file_start_offset`
@@ -1460,7 +1524,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 
 **LMX result type:** `mz_uint64`.
 
@@ -1480,7 +1544,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:248](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L248)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_get_archive_file_start_offset](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L248)
 
 
 <a id="method-capi_f720f9c2ca0bc019"></a>
@@ -1490,7 +1554,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 
 **LMX result type:** `mz_uint64`.
 
@@ -1510,7 +1574,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:247](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L247)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_get_archive_size](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L247)
 
 
 <a id="method-capi_677316e56f9910b4"></a>
@@ -1520,7 +1584,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 
 **LMX result type:** `size_t`.
 
@@ -1542,6 +1606,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:289](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L289) · [miniz_zip.h:290](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L290)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_get_central_dir_size](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L290)
+
 
 <a id="method-capi_3df01b7b32766438"></a>
 ## `mz_zip_get_cfile`
@@ -1550,7 +1616,7 @@ Source: [miniz_zip.h:289](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 
 **LMX result type:** `@MZ_FILE`.
 
@@ -1570,7 +1636,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:249](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L249)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_get_cfile](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L249)
 
 
 <a id="method-capi_6df54e900dd639c6"></a>
@@ -1602,6 +1668,8 @@ Source: [miniz_zip.h:260](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_get_error_string](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L260)
+
 
 <a id="method-capi_ea8d3f33599b4797"></a>
 ## `mz_zip_get_last_error`
@@ -1610,7 +1678,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 
 **LMX result type:** `mz_zip_error`.
 
@@ -1630,7 +1698,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:259](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L259)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_get_last_error](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L259)
 
 
 <a id="method-capi_c95dbd979ed5591f"></a>
@@ -1640,7 +1708,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 
 **LMX result type:** `mz_zip_mode`.
 
@@ -1662,6 +1730,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.c:4671](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.c#L4671) · [miniz_zip.h:241](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L241)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_get_mode](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L241)
+
 
 <a id="method-capi_6d359dfce558031b"></a>
 ## `mz_zip_get_type`
@@ -1670,7 +1740,7 @@ Source: [miniz_zip.c:4671](https://github.com/richgel999/miniz/blob/77d0dce86277
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 
 **LMX result type:** `mz_zip_type`.
 
@@ -1690,7 +1760,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:242](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L242)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_get_type](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L242)
 
 
 <a id="method-capi_fc118c6b35ce121c"></a>
@@ -1700,7 +1770,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 
 **LMX result type:** `mz_bool`.
 
@@ -1724,6 +1794,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.c:4799](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.c#L4799) · [miniz_zip.h:285](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L285) · [miniz_zip.h:286](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L286)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_is_zip64](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L286)
+
 
 <a id="method-capi_e9df8140cd0e9383"></a>
 ## `mz_zip_peek_last_error`
@@ -1732,7 +1804,7 @@ Source: [miniz_zip.c:4799](https://github.com/richgel999/miniz/blob/77d0dce86277
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 
 **LMX result type:** `mz_zip_error`.
 
@@ -1752,7 +1824,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:257](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L257)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_peek_last_error](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L257)
 
 
 <a id="method-capi_cfe6ba38ba6a2fd1"></a>
@@ -1762,7 +1834,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 | `file_ofs` | `mz_uint64` | — |
 | `pBuf` | `@` | — |
 | `n` | `size_t` | — |
@@ -1787,6 +1859,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:251](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L251) · [miniz_zip.h:252](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L252)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_read_archive_data](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L252)
+
 
 <a id="method-capi_df964912ef8e0cf4"></a>
 ## `mz_zip_reader_end`
@@ -1795,7 +1869,7 @@ Source: [miniz_zip.h:251](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 
 **LMX result type:** `mz_bool`.
 
@@ -1817,6 +1891,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:232](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L232) · [miniz_zip.h:233](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L233)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_end](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L233)
+
 
 <a id="method-capi_0a7e6b12cbd734fc"></a>
 ## `mz_zip_reader_extract_file_iter_new`
@@ -1825,8 +1901,8 @@ Source: [miniz_zip.h:232](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
-| `pFilename` | `const_char_ptr` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
+| `pFilename` | `const_char_ptr` | Name of the member selected within the ZIP archive. † |
 | `flags` | `mz_uint` | — |
 
 **LMX result type:** `@mz_zip_reader_extract_iter_state`.
@@ -1847,7 +1923,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:313](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L313)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_extract_file_iter_new](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L313)
 
 
 <a id="method-capi_3c403419bfe8ba2d"></a>
@@ -1857,8 +1933,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
-| `pFilename` | `const_char_ptr` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
+| `pFilename` | `const_char_ptr` | Name of the member selected within the ZIP archive. † |
 | `pCallback` | `mz_file_write_func` | — |
 | `pOpaque` | `@` | — |
 | `flags` | `mz_uint` | — |
@@ -1881,7 +1957,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:309](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L309)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_extract_file_to_callback](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L309)
 
 
 <a id="method-capi_274a0399d14e2618"></a>
@@ -1891,7 +1967,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 | `pArchive_filename` | `const_char_ptr` | — |
 | `pFile` | `@MZ_FILE` | — |
 | `flags` | `mz_uint` | — |
@@ -1914,7 +1990,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:325](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L325)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_extract_file_to_cfile](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L325)
 
 
 <a id="method-capi_d0ba2680377fa30b"></a>
@@ -1924,7 +2000,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 | `pArchive_filename` | `const_char_ptr` | — |
 | `pDst_filename` | `const_char_ptr` | — |
 | `flags` | `mz_uint` | — |
@@ -1947,7 +2023,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:321](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L321)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_extract_file_to_file](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L321)
 
 
 <a id="method-capi_256f055ca4bbe4ac"></a>
@@ -1957,8 +2033,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
-| `pFilename` | `const_char_ptr` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
+| `pFilename` | `const_char_ptr` | Name of the member selected within the ZIP archive. † |
 | `pSize` | `@size_t` | — |
 | `flags` | `mz_uint` | — |
 
@@ -1980,7 +2056,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:305](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L305)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_extract_file_to_heap](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L305)
 
 
 <a id="method-capi_d66a0a92147ec435"></a>
@@ -1990,8 +2066,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
-| `pFilename` | `const_char_ptr` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
+| `pFilename` | `const_char_ptr` | Name of the member selected within the ZIP archive. † |
 | `pBuf` | `@` | — |
 | `buf_size` | `size_t` | — |
 | `flags` | `mz_uint` | — |
@@ -2014,7 +2090,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:299](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L299)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_extract_file_to_mem](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L299)
 
 
 <a id="method-capi_8bfd2ca7927e2929"></a>
@@ -2024,8 +2100,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
-| `pFilename` | `const_char_ptr` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
+| `pFilename` | `const_char_ptr` | Name of the member selected within the ZIP archive. † |
 | `pBuf` | `@` | — |
 | `buf_size` | `size_t` | — |
 | `flags` | `mz_uint` | — |
@@ -2050,7 +2126,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:295](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L295)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_extract_file_to_mem_no_alloc](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L295)
 
 
 <a id="method-capi_1e1886203588749f"></a>
@@ -2082,6 +2158,8 @@ Source: [miniz_zip.h:315](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_extract_iter_free](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L315)
+
 
 <a id="method-capi_787cc5e02ce1c355"></a>
 ## `mz_zip_reader_extract_iter_new`
@@ -2090,7 +2168,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 | `file_index` | `mz_uint` | — |
 | `flags` | `mz_uint` | — |
 
@@ -2113,6 +2191,8 @@ archive\miniz\mz_zip_reader_extract_iter_new(input_pZip input_file_index input_f
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [miniz_zip.h:311](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L311) · [miniz_zip.h:312](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L312)
+
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_extract_iter_new](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L312)
 
 
 <a id="method-capi_0ea483ef97211220"></a>
@@ -2146,6 +2226,8 @@ Source: [miniz_zip.h:314](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_extract_iter_read](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L314)
+
 
 <a id="method-capi_a70757ed9760c2f4"></a>
 ## `mz_zip_reader_extract_to_callback`
@@ -2154,7 +2236,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 | `file_index` | `mz_uint` | — |
 | `pCallback` | `mz_file_write_func` | — |
 | `pOpaque` | `@` | — |
@@ -2180,6 +2262,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:307](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L307) · [miniz_zip.h:308](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L308)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_extract_to_callback](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L308)
+
 
 <a id="method-capi_c50dc4a3c9cd1dc9"></a>
 ## `mz_zip_reader_extract_to_cfile`
@@ -2188,7 +2272,7 @@ Source: [miniz_zip.h:307](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 | `file_index` | `mz_uint` | — |
 | `File` | `@MZ_FILE` | — |
 | `flags` | `mz_uint` | — |
@@ -2213,6 +2297,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:323](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L323) · [miniz_zip.h:324](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L324)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_extract_to_cfile](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L324)
+
 
 <a id="method-capi_1ef9142980cb1ef6"></a>
 ## `mz_zip_reader_extract_to_file`
@@ -2221,7 +2307,7 @@ Source: [miniz_zip.h:323](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 | `file_index` | `mz_uint` | — |
 | `pDst_filename` | `const_char_ptr` | — |
 | `flags` | `mz_uint` | — |
@@ -2246,6 +2332,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:319](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L319) · [miniz_zip.h:320](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L320)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_extract_to_file](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L320)
+
 
 <a id="method-capi_b6d82fc62d83f0ad"></a>
 ## `mz_zip_reader_extract_to_heap`
@@ -2254,7 +2342,7 @@ Source: [miniz_zip.h:319](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 | `file_index` | `mz_uint` | — |
 | `pSize` | `@size_t` | — |
 | `flags` | `mz_uint` | — |
@@ -2279,6 +2367,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:303](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L303) · [miniz_zip.h:304](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L304)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_extract_to_heap](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L304)
+
 
 <a id="method-capi_5f7cff571d993140"></a>
 ## `mz_zip_reader_extract_to_mem`
@@ -2287,7 +2377,7 @@ Source: [miniz_zip.h:303](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 | `file_index` | `mz_uint` | — |
 | `pBuf` | `@` | — |
 | `buf_size` | `size_t` | — |
@@ -2313,6 +2403,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:297](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L297) · [miniz_zip.h:298](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L298)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_extract_to_mem](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L298)
+
 
 <a id="method-capi_4557f8f117573eef"></a>
 ## `mz_zip_reader_extract_to_mem_no_alloc`
@@ -2321,7 +2413,7 @@ Source: [miniz_zip.h:297](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 | `file_index` | `mz_uint` | — |
 | `pBuf` | `@` | — |
 | `buf_size` | `size_t` | — |
@@ -2349,6 +2441,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:293](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L293) · [miniz_zip.h:294](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L294)
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_extract_to_mem_no_alloc](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L294)
+
 
 <a id="method-capi_4eb6730c2964e017"></a>
 ## `mz_zip_reader_file_stat`
@@ -2357,7 +2451,7 @@ Source: [miniz_zip.h:293](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 | `file_index` | `mz_uint` | — |
 | `pStat` | `@mz_zip_archive_file_stat` | — |
 
@@ -2381,6 +2475,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:281](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L281) · [miniz_zip.h:282](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L282)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_file_stat](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L282)
+
 
 <a id="method-capi_50d8d4d64180a519"></a>
 ## `mz_zip_reader_get_filename`
@@ -2389,9 +2485,9 @@ Source: [miniz_zip.h:281](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 | `file_index` | `mz_uint` | — |
-| `pFilename` | `@char` | — |
+| `pFilename` | `@char` | Storage receiving the ZIP member name. † |
 | `filename_buf_size` | `mz_uint` | — |
 
 **LMX result type:** `mz_uint`.
@@ -2414,6 +2510,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:272](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L272) · [miniz_zip.h:273](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L273)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_get_filename](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L273)
+
 
 <a id="method-capi_e7b8bf4625e1259b"></a>
 ## `mz_zip_reader_get_num_files`
@@ -2422,7 +2520,7 @@ Source: [miniz_zip.h:272](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 
 **LMX result type:** `mz_uint`.
 
@@ -2444,6 +2542,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:244](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L244) · [miniz_zip.h:245](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L245)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_get_num_files](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L245)
+
 
 <a id="method-capi_e4c7bf92a2047e04"></a>
 ## `mz_zip_reader_init`
@@ -2452,7 +2552,7 @@ Source: [miniz_zip.h:244](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 | `size` | `mz_uint64` | — |
 | `flags` | `mz_uint` | — |
 
@@ -2476,6 +2576,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:214](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L214) · [miniz_zip.h:215](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L215)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_init](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L215)
+
 
 <a id="method-capi_7636df47a151009c"></a>
 ## `mz_zip_reader_init_cfile`
@@ -2484,7 +2586,7 @@ Source: [miniz_zip.h:214](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 | `pFile` | `@MZ_FILE` | — |
 | `archive_size` | `mz_uint64` | — |
 | `flags` | `mz_uint` | — |
@@ -2509,6 +2611,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:228](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L228) · [miniz_zip.h:229](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L229)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_init_cfile](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L229)
+
 
 <a id="method-capi_3d02419a21deb369"></a>
 ## `mz_zip_reader_init_file`
@@ -2517,8 +2621,8 @@ Source: [miniz_zip.h:228](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
-| `pFilename` | `const_char_ptr` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
+| `pFilename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 | `flags` | `mz_uint32` | — |
 
 **LMX result type:** `mz_bool`.
@@ -2541,6 +2645,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:222](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L222) · [miniz_zip.h:223](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L223)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_init_file](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L223)
+
 
 <a id="method-capi_0fa82d35d7c05e01"></a>
 ## `mz_zip_reader_init_file_v2`
@@ -2549,8 +2655,8 @@ Source: [miniz_zip.h:222](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
-| `pFilename` | `const_char_ptr` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
+| `pFilename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 | `flags` | `mz_uint` | — |
 | `file_start_ofs` | `mz_uint64` | — |
 | `archive_size` | `mz_uint64` | — |
@@ -2573,7 +2679,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:224](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L224)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_init_file_v2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L224)
 
 
 <a id="method-capi_292fc6aa020da570"></a>
@@ -2583,7 +2689,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 | `pMem` | `const_void_ptr` | — |
 | `size` | `size_t` | — |
 | `flags` | `mz_uint` | — |
@@ -2606,7 +2712,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:217](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L217)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_init_mem](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L217)
 
 
 <a id="method-capi_32cb31bb1efc3d54"></a>
@@ -2616,7 +2722,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 | `file_index` | `mz_uint` | — |
 
 **LMX result type:** `mz_bool`.
@@ -2639,6 +2745,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:262](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L262) · [miniz_zip.h:263](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L263)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_is_file_a_directory](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L263)
+
 
 <a id="method-capi_68da552852528ac2"></a>
 ## `mz_zip_reader_is_file_encrypted`
@@ -2647,7 +2755,7 @@ Source: [miniz_zip.h:262](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 | `file_index` | `mz_uint` | — |
 
 **LMX result type:** `mz_bool`.
@@ -2670,6 +2778,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:265](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L265) · [miniz_zip.h:266](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L266)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_is_file_encrypted](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L266)
+
 
 <a id="method-capi_cb8be476965a67ec"></a>
 ## `mz_zip_reader_is_file_supported`
@@ -2678,7 +2788,7 @@ Source: [miniz_zip.h:265](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 | `file_index` | `mz_uint` | — |
 
 **LMX result type:** `mz_bool`.
@@ -2701,6 +2811,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:268](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L268) · [miniz_zip.h:269](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L269)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_is_file_supported](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L269)
+
 
 <a id="method-capi_84c7483c28731ef1"></a>
 ## `mz_zip_reader_locate_file`
@@ -2709,7 +2821,7 @@ Source: [miniz_zip.h:268](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 | `pName` | `const_char_ptr` | — |
 | `pComment` | `const_char_ptr` | — |
 | `flags` | `mz_uint` | — |
@@ -2734,6 +2846,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:277](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L277) · [miniz_zip.h:278](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L278)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_locate_file](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L278)
+
 
 <a id="method-capi_f4f78a04726e62a3"></a>
 ## `mz_zip_reader_locate_file_v2`
@@ -2742,7 +2856,7 @@ Source: [miniz_zip.h:277](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 | `pName` | `const_char_ptr` | — |
 | `pComment` | `const_char_ptr` | — |
 | `flags` | `mz_uint` | — |
@@ -2766,7 +2880,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:279](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L279)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_locate_file_v2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L279)
 
 
 <a id="method-capi_77f6932b6bb735b5"></a>
@@ -2776,7 +2890,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 | `err_num` | `mz_zip_error` | — |
 
 **LMX result type:** `mz_zip_error`.
@@ -2799,6 +2913,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:255](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L255) · [miniz_zip.h:256](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L256)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_set_last_error](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L256)
+
 
 <a id="method-capi_f8fbc6c1d3c1e544"></a>
 ## `mz_zip_validate_archive`
@@ -2807,7 +2923,7 @@ Source: [miniz_zip.h:255](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 | `flags` | `mz_uint` | — |
 
 **LMX result type:** `mz_bool`.
@@ -2830,6 +2946,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:343](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L343) · [miniz_zip.h:344](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L344)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_validate_archive](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L344)
+
 
 <a id="method-capi_40fd7c8600304036"></a>
 ## `mz_zip_validate_file`
@@ -2838,7 +2956,7 @@ Source: [miniz_zip.h:343](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 | `file_index` | `mz_uint` | — |
 | `flags` | `mz_uint` | — |
 
@@ -2862,6 +2980,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:340](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L340) · [miniz_zip.h:341](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L341)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_validate_file](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L341)
+
 
 <a id="method-capi_2b04a0b726419578"></a>
 ## `mz_zip_validate_file_archive`
@@ -2870,7 +2990,7 @@ Source: [miniz_zip.h:340](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pFilename` | `const_char_ptr` | — |
+| `pFilename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 | `flags` | `mz_uint` | — |
 | `pErr` | `@mz_zip_error` | — |
 
@@ -2892,7 +3012,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:349](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L349)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_validate_file_archive](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L349)
 
 
 <a id="method-capi_6149d9992cf253b7"></a>
@@ -2927,6 +3047,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:346](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L346) · [miniz_zip.h:347](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L347)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_validate_mem_archive](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L347)
+
 
 <a id="method-capi_4b395dcb01a81447"></a>
 ## `mz_zip_writer_add_cfile`
@@ -2935,7 +3057,7 @@ Source: [miniz_zip.h:346](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 | `pArchive_name` | `const_char_ptr` | — |
 | `pSrc_file` | `@MZ_FILE` | — |
 | `max_size` | `mz_uint64` | — |
@@ -2944,9 +3066,9 @@ Source: [miniz_zip.h:346](https://github.com/richgel999/miniz/blob/77d0dce862773
 | `comment_size` | `mz_uint16` | — |
 | `level_and_flags` | `mz_uint` | — |
 | `user_extra_data_local` | `const_char_ptr` | — |
-| `user_extra_data_local_len` | `mz_uint` | — |
+| `user_extra_data_local_len` | `mz_uint` | Length or extent of the data referenced by `user_extra_data_local`. † |
 | `user_extra_data_central` | `const_char_ptr` | — |
-| `user_extra_data_central_len` | `mz_uint` | — |
+| `user_extra_data_central_len` | `mz_uint` | Length or extent of the data referenced by `user_extra_data_central`. † |
 
 **LMX result type:** `mz_bool`.
 
@@ -2968,6 +3090,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:408](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L408) · [miniz_zip.h:409](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L409)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_add_cfile](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L409)
+
 
 <a id="method-capi_9c7988bc4af24edd"></a>
 ## `mz_zip_writer_add_file`
@@ -2976,7 +3100,7 @@ Source: [miniz_zip.h:408](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 | `pArchive_name` | `const_char_ptr` | — |
 | `pSrc_filename` | `const_char_ptr` | — |
 | `pComment` | `const_void_ptr` | — |
@@ -3003,6 +3127,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:405](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L405) · [miniz_zip.h:406](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L406) · [miniz_zip.h:405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h#L405)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_add_file](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L406)
+
 
 <a id="method-capi_f8f87816cfd0bfa6"></a>
 ## `mz_zip_writer_add_from_zip_reader`
@@ -3011,8 +3137,8 @@ Source: [miniz_zip.h:405](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
-| `pSource_zip` | `@mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
+| `pSource_zip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 | `src_file_index` | `mz_uint` | — |
 
 **LMX result type:** `mz_bool`.
@@ -3037,6 +3163,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.c:4043](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.c#L4043) · [miniz_zip.h:415](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L415) · [miniz_zip.h:416](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L416)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_add_from_zip_reader](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L416)
+
 
 <a id="method-capi_ad54bcfb5a8e1925"></a>
 ## `mz_zip_writer_add_mem`
@@ -3045,7 +3173,7 @@ Source: [miniz_zip.c:4043](https://github.com/richgel999/miniz/blob/77d0dce86277
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 | `pArchive_name` | `const_char_ptr` | — |
 | `pBuf` | `const_void_ptr` | — |
 | `buf_size` | `size_t` | — |
@@ -3073,6 +3201,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.c:3080](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.c#L3080) · [miniz_zip.h:385](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L385) · [miniz_zip.h:386](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L386) · [miniz_zip.h:385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h#L385)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_add_mem](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L386)
+
 
 <a id="method-capi_ef1b429c0f61b7f1"></a>
 ## `mz_zip_writer_add_mem_ex`
@@ -3081,7 +3211,7 @@ Source: [miniz_zip.c:3080](https://github.com/richgel999/miniz/blob/77d0dce86277
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 | `pArchive_name` | `const_char_ptr` | — |
 | `pBuf` | `const_void_ptr` | — |
 | `buf_size` | `size_t` | — |
@@ -3111,6 +3241,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:389](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L389) · [miniz_zip.h:390](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L390)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_add_mem_ex](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L390)
+
 
 <a id="method-capi_c56c3269c554a3e3"></a>
 ## `mz_zip_writer_add_mem_ex_v2`
@@ -3119,7 +3251,7 @@ Source: [miniz_zip.h:389](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 | `pArchive_name` | `const_char_ptr` | — |
 | `pBuf` | `const_void_ptr` | — |
 | `buf_size` | `size_t` | — |
@@ -3130,9 +3262,9 @@ Source: [miniz_zip.h:389](https://github.com/richgel999/miniz/blob/77d0dce862773
 | `uncomp_crc32` | `mz_uint32` | — |
 | `last_modified` | `@MZ_TIME_T` | — |
 | `user_extra_data_local` | `const_char_ptr` | — |
-| `user_extra_data_local_len` | `mz_uint` | — |
+| `user_extra_data_local_len` | `mz_uint` | Length or extent of the data referenced by `user_extra_data_local`. † |
 | `user_extra_data_central` | `const_char_ptr` | — |
-| `user_extra_data_central_len` | `mz_uint` | — |
+| `user_extra_data_central_len` | `mz_uint` | Length or extent of the data referenced by `user_extra_data_central`. † |
 
 **LMX result type:** `mz_bool`.
 
@@ -3152,7 +3284,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:393](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L393)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_add_mem_ex_v2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L393)
 
 
 <a id="method-capi_dc9aa06dd54011f6"></a>
@@ -3162,7 +3294,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 | `pArchive_name` | `const_char_ptr` | — |
 | `read_callback` | `mz_file_read_func` | — |
 | `callback_opaque` | `@` | — |
@@ -3172,9 +3304,9 @@ The retained source has no individual prose comment for this declaration. The si
 | `comment_size` | `mz_uint16` | — |
 | `level_and_flags` | `mz_uint` | — |
 | `user_extra_data_local` | `const_char_ptr` | — |
-| `user_extra_data_local_len` | `mz_uint` | — |
+| `user_extra_data_local_len` | `mz_uint` | Length or extent of the data referenced by `user_extra_data_local`. † |
 | `user_extra_data_central` | `const_char_ptr` | — |
-| `user_extra_data_central_len` | `mz_uint` | — |
+| `user_extra_data_central_len` | `mz_uint` | Length or extent of the data referenced by `user_extra_data_central`. † |
 
 **LMX result type:** `mz_bool`.
 
@@ -3196,6 +3328,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:398](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L398) · [miniz_zip.h:399](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L399)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_add_read_buf_callback](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L399)
+
 
 <a id="method-capi_20b479f72a9b9e72"></a>
 ## `mz_zip_writer_end`
@@ -3204,7 +3338,7 @@ Source: [miniz_zip.h:398](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 
 **LMX result type:** `mz_bool`.
 
@@ -3226,6 +3360,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:428](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L428) · [miniz_zip.h:429](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L429)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_end](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L429)
+
 
 <a id="method-capi_70e24b1555acbb44"></a>
 ## `mz_zip_writer_finalize_archive`
@@ -3234,7 +3370,7 @@ Source: [miniz_zip.h:428](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 
 **LMX result type:** `mz_bool`.
 
@@ -3256,6 +3392,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:420](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L420) · [miniz_zip.h:421](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L421)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_finalize_archive](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L421)
+
 
 <a id="method-capi_9aa063607a9573ca"></a>
 ## `mz_zip_writer_finalize_heap_archive`
@@ -3264,7 +3402,7 @@ Source: [miniz_zip.h:420](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 | `ppBuf` | `@@` | — |
 | `pSize` | `@size_t` | — |
 
@@ -3288,6 +3426,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:424](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L424) · [miniz_zip.h:425](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L425)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_finalize_heap_archive](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L425)
+
 
 <a id="method-capi_5d3c30f1d34ec896"></a>
 ## `mz_zip_writer_init`
@@ -3296,7 +3436,7 @@ Source: [miniz_zip.h:424](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 | `existing_size` | `mz_uint64` | — |
 
 **LMX result type:** `mz_bool`.
@@ -3319,6 +3459,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:361](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L361) · [miniz_zip.h:362](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L362)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_init](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L362)
+
 
 <a id="method-capi_d3f3879afaa98d9e"></a>
 ## `mz_zip_writer_init_cfile`
@@ -3327,7 +3469,7 @@ Source: [miniz_zip.h:361](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 | `pFile` | `@MZ_FILE` | — |
 | `flags` | `mz_uint` | — |
 
@@ -3349,7 +3491,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:371](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L371)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_init_cfile](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L371)
 
 
 <a id="method-capi_67c431d4531c4df0"></a>
@@ -3359,8 +3501,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
-| `pFilename` | `const_char_ptr` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
+| `pFilename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 | `size_to_reserve_at_beginning` | `mz_uint64` | — |
 
 **LMX result type:** `mz_bool`.
@@ -3381,7 +3523,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:369](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L369)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_init_file](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L369)
 
 
 <a id="method-capi_99d878f08204a54f"></a>
@@ -3391,8 +3533,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
-| `pFilename` | `const_char_ptr` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
+| `pFilename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 | `size_to_reserve_at_beginning` | `mz_uint64` | — |
 | `flags` | `mz_uint` | — |
 
@@ -3414,7 +3556,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:370](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L370)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_init_file_v2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L370)
 
 
 <a id="method-capi_d5809562365996a8"></a>
@@ -3424,8 +3566,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
-| `pFilename` | `const_char_ptr` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
+| `pFilename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 
 **LMX result type:** `mz_bool`.
 
@@ -3447,6 +3589,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:379](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L379) · [miniz_zip.h:380](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L380)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_init_from_reader](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L380)
+
 
 <a id="method-capi_f3820213b9243617"></a>
 ## `mz_zip_writer_init_from_reader_v2`
@@ -3455,8 +3599,8 @@ Source: [miniz_zip.h:379](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
-| `pFilename` | `const_char_ptr` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
+| `pFilename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
 | `flags` | `mz_uint` | — |
 
 **LMX result type:** `mz_bool`.
@@ -3477,7 +3621,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:381](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L381)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_init_from_reader_v2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L381)
 
 
 <a id="method-capi_ea7a21b05a1a8db5"></a>
@@ -3487,7 +3631,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 | `size_to_reserve_at_beginning` | `size_t` | — |
 | `initial_allocation_size` | `size_t` | — |
 
@@ -3509,7 +3653,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:365](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L365)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_init_heap](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L365)
 
 
 <a id="method-capi_d44c78959e5cd605"></a>
@@ -3519,7 +3663,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 | `size_to_reserve_at_beginning` | `size_t` | — |
 | `initial_allocation_size` | `size_t` | — |
 | `flags` | `mz_uint` | — |
@@ -3542,7 +3686,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:366](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L366)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_init_heap_v2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L366)
 
 
 <a id="method-capi_db91236935cc660b"></a>
@@ -3552,7 +3696,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 | `existing_size` | `mz_uint64` | — |
 | `flags` | `mz_uint` | — |
 
@@ -3574,7 +3718,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:363](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L363)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_init_v2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L363)
 
 
 <a id="method-capi_0719b95f14a76238"></a>
@@ -3584,7 +3728,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `@mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 
 ```c
 MINIZ_EXPORT void mz_zip_zero_struct ( mz_zip_archive * pZip )
@@ -3604,6 +3748,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_zip.h:238](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L238) · [miniz_zip.h:239](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L239)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_zero_struct](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L239)
+
 
 <a id="method-capi_0b5571d1266fa001"></a>
 ## `tdefl_compress`
@@ -3614,9 +3760,9 @@ Source: [miniz_zip.h:238](https://github.com/richgel999/miniz/blob/77d0dce862773
 |---|---|---|
 | `d` | `@tdefl_compressor` | — |
 | `pIn_buf` | `const_void_ptr` | — |
-| `pIn_buf_size` | `@size_t` | — |
+| `pIn_buf_size` | `@size_t` | Length or extent of the data referenced by `pIn_buf`. † |
 | `pOut_buf` | `@` | — |
-| `pOut_buf_size` | `@size_t` | — |
+| `pOut_buf_size` | `@size_t` | Length or extent of the data referenced by `pOut_buf`. † |
 | `flush` | `tdefl_flush` | — |
 
 **LMX result type:** `tdefl_status`.
@@ -3638,6 +3784,8 @@ archive\miniz\tdefl_compress(input_d input_pIn_buf input_pIn_buf_size input_pOut
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [miniz_tdef.h:171](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L171) · [miniz_tdef.h:172](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L172)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: tdefl_compress](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L172)
 
 
 <a id="method-capi_d0fc3ca227724ffa"></a>
@@ -3672,6 +3820,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_tdef.h:175](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L175) · [miniz_tdef.h:176](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L176)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: tdefl_compress_buffer](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L176)
+
 
 <a id="method-capi_62a1477e58e0e8d6"></a>
 ## `tdefl_compress_mem_to_heap`
@@ -3704,6 +3854,8 @@ archive\miniz\tdefl_compress_mem_to_heap(input_pSrc_buf input_src_buf_len input_
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [miniz_tdef.h:55](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L55) · [miniz_tdef.h:56](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L56) · [miniz_tdef.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz_tdef.h#L51) · [miniz_tdef.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz_tdef.h#L50)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: tdefl_compress_mem_to_heap](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L56)
 
 
 <a id="method-capi_ac070b74ea31a6c0"></a>
@@ -3739,6 +3891,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_tdef.h:59](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L59) · [miniz_tdef.h:60](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L60)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: tdefl_compress_mem_to_mem](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L60)
+
 
 <a id="method-capi_f3be2dd189ecc18e"></a>
 ## `tdefl_compress_mem_to_output`
@@ -3773,6 +3927,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_tdef.h:78](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L78) · [miniz_tdef.h:79](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L79)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: tdefl_compress_mem_to_output](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L79)
+
 
 <a id="method-capi_3322e95e25579dd6"></a>
 ## `tdefl_compressor_alloc`
@@ -3801,6 +3957,8 @@ This operation takes no arguments. Its native build profile and documented prere
 
 Source: [miniz_tdef.h:190](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L190) · [miniz_tdef.h:191](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L191)
 
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: tdefl_compressor_alloc](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L191)
+
 
 <a id="method-capi_ee4ddda6c61f487b"></a>
 ## `tdefl_compressor_free`
@@ -3828,6 +3986,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [miniz_tdef.h:192](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L192)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: tdefl_compressor_free](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L192)
 
 
 <a id="method-capi_fe101b284fd175d5"></a>
@@ -3863,6 +4023,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_tdef.c:1461](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.c#L1461) · [miniz_tdef.h:184](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L184) · [miniz_tdef.h:185](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L185)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: tdefl_create_comp_flags_from_zip_params](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L185)
+
 
 <a id="method-capi_f35053ed03415d0f"></a>
 ## `tdefl_get_adler32`
@@ -3892,6 +4054,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [miniz_tdef.h:179](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L179)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Adler-32](https://en.wikipedia.org/wiki/Adler-32) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: tdefl_get_adler32](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L179)
 
 
 <a id="method-capi_cb94c40d311a2973"></a>
@@ -3923,6 +4087,8 @@ Source: [miniz_tdef.h:178](https://github.com/richgel999/miniz/blob/77d0dce86277
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: tdefl_get_prev_return_status](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L178)
+
 
 <a id="method-capi_50d50212ecf3a801"></a>
 ## `tdefl_init`
@@ -3953,6 +4119,8 @@ archive\miniz\tdefl_init(input_d input_pPut_buf_func input_pPut_buf_user input_f
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [miniz_tdef.h:168](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L168) · [miniz_tdef.h:169](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L169)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: tdefl_init](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L169)
 
 
 <a id="method-capi_8874763e3c9bfeae"></a>
@@ -3987,6 +4155,8 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [miniz_tdef.h:73](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L73)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: tdefl_write_image_to_png_file_in_memory](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L73)
 
 
 <a id="method-capi_cb266e447308f882"></a>
@@ -4028,6 +4198,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_tdef.c:1487](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.c#L1487) · [miniz_tdef.h:71](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L71) · [miniz_tdef.h:72](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L72)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: tdefl_write_image_to_png_file_in_memory_ex](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L72)
+
 
 <a id="method-capi_226335b40e2a1184"></a>
 ## `tinfl_decompress`
@@ -4064,6 +4236,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_tinfl.h:103](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tinfl.h#L103) · [miniz_tinfl.h:104](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tinfl.h#L104)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz](https://github.com/richgel999/miniz)
+
 
 <a id="method-capi_b0f0f190f13e9c21"></a>
 ## `tinfl_decompress_mem_to_callback`
@@ -4073,7 +4247,7 @@ Source: [miniz_tinfl.h:103](https://github.com/richgel999/miniz/blob/77d0dce8627
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pIn_buf` | `const_void_ptr` | — |
-| `pIn_buf_size` | `@size_t` | — |
+| `pIn_buf_size` | `@size_t` | Length or extent of the data referenced by `pIn_buf`. † |
 | `pPut_buf_func` | `tinfl_put_buf_func_ptr` | — |
 | `pPut_buf_user` | `@` | — |
 | `flags` | `int` | — |
@@ -4096,7 +4270,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_tinfl.h:42](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tinfl.h#L42)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz](https://github.com/richgel999/miniz)
 
 
 <a id="method-capi_09ce39c7fe43d743"></a>
@@ -4133,6 +4307,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_tinfl.c:681](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tinfl.c#L681) · [miniz_tinfl.h:31](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tinfl.h#L31) · [miniz_tinfl.h:32](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tinfl.h#L32) · [miniz_tinfl.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz_tinfl.h#L27)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz](https://github.com/richgel999/miniz)
+
 
 <a id="method-capi_5dc36e2519671f9d"></a>
 ## `tinfl_decompress_mem_to_mem`
@@ -4167,6 +4343,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz_tinfl.h:35](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tinfl.h#L35) · [miniz_tinfl.h:37](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tinfl.h#L37)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz](https://github.com/richgel999/miniz)
+
 
 <a id="method-capi_1e8a58f36d12c21b"></a>
 ## `tinfl_decompressor_alloc`
@@ -4194,6 +4372,8 @@ archive\miniz\tinfl_decompressor_alloc()
 This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
 Source: [miniz_tinfl.h:50](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tinfl.h#L50) · [miniz_tinfl.h:51](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tinfl.h#L51)
+
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz](https://github.com/richgel999/miniz)
 
 
 <a id="method-capi_c8dfb5b4d6412cfc"></a>
@@ -4223,6 +4403,8 @@ Source: [miniz_tinfl.h:52](https://github.com/richgel999/miniz/blob/77d0dce86277
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz](https://github.com/richgel999/miniz)
+
 
 <a id="method-capi_604230d50754f693"></a>
 ## `uncompress`
@@ -4231,9 +4413,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pDest` | `@uchar` | — |
-| `pDest_len` | `@mz_ulong` | — |
-| `pSource` | `const_uchar_ptr` | — |
+| `pDest` | `@uchar` | Destination storage for the operation result. † |
+| `pDest_len` | `@mz_ulong` | Length or extent of the data referenced by `pDest`. † |
+| `pSource` | `const_uchar_ptr` | Source data used by the operation. † |
 | `source_len` | `mz_ulong` | — |
 
 **LMX result type:** `int`.
@@ -4254,7 +4436,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz.h:567](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L567)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: uncompress](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L567)
 
 
 <a id="method-capi_33dafdf976016d37"></a>
@@ -4264,10 +4446,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pDest` | `@uchar` | — |
-| `pDest_len` | `@mz_ulong` | — |
-| `pSource` | `const_uchar_ptr` | — |
-| `pSource_len` | `@mz_ulong` | — |
+| `pDest` | `@uchar` | Destination storage for the operation result. † |
+| `pDest_len` | `@mz_ulong` | Length or extent of the data referenced by `pDest`. † |
+| `pSource` | `const_uchar_ptr` | Source data used by the operation. † |
+| `pSource_len` | `@mz_ulong` | Length or extent of the data referenced by `pSource`. † |
 
 **LMX result type:** `int`.
 
@@ -4287,7 +4469,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [miniz.h:572](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L572)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: uncompress2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L572)
 
 
 <a id="method-capi_60cab15d4f2f811e"></a>
@@ -4318,3 +4500,5 @@ Call shape forwarding already initialized native input values into the adapter D
 Source: [miniz.h:591](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L591)
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: zError](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L591)

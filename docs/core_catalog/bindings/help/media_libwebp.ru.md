@@ -6,6 +6,8 @@
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
+† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+
 <a id="method-capi_17429466862cc877"></a>
 ## `SharpYuvComputeConversionMatrix`
 
@@ -33,6 +35,8 @@ image\libwebp\SharpYuvComputeConversionMatrix(input_yuv_color_space input_matrix
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [sharpyuv_csp.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv_csp.h#L37) · [sharpyuv_csp.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv_csp.h#L38)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_aa936809a761bd06"></a>
@@ -79,6 +83,8 @@ image\libwebp\SharpYuvConvert(input_r_ptr input_g_ptr input_b_ptr input_rgb_step
 
 Источник: [sharpyuv.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L113) · [sharpyuv.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L141) · [sharpyuv.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L119) · [sharpyuv.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L136) · [sharpyuv.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L130) · [sharpyuv.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L133)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_a3f16b6895972261"></a>
 ## `SharpYuvConvertWithOptions`
@@ -124,6 +130,8 @@ image\libwebp\SharpYuvConvertWithOptions(input_r_ptr input_g_ptr input_b_ptr inp
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_5306b2a0a522c21d"></a>
 ## `SharpYuvGetConversionMatrix`
@@ -154,6 +162,8 @@ image\libwebp\SharpYuvGetConversionMatrix(input_matrix_type)
 
 Источник: [sharpyuv_csp.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv_csp.h#L57) · [sharpyuv_csp.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv_csp.h#L58)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_923c374bd2f7b612"></a>
 ## `SharpYuvGetVersion`
@@ -181,6 +191,8 @@ image\libwebp\SharpYuvGetVersion()
 У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
 Источник: [sharpyuv.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L64) · [sharpyuv.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L66)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_59aa25eea6cdbcaa"></a>
@@ -212,6 +224,8 @@ image\libwebp\SharpYuvOptionsInit(input_yuv_matrix input_options)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [sharpyuv.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L160) · [sharpyuv.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L163)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_ec3ae1364141ef06"></a>
@@ -245,6 +259,8 @@ image\libwebp\SharpYuvOptionsInitInternal(input_arg1 input_arg2 input_arg3)
 
 Источник: [sharpyuv.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L156) · [sharpyuv.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/sharpyuv/sharpyuv.h#L157)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_66075bf45dd6b172"></a>
 ## `WebPAnimDecoderDelete`
@@ -272,6 +288,8 @@ image\libwebp\WebPAnimDecoderDelete(input_dec)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [demux.h:360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L360) · [demux.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L363) · [demux.h:362](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L362)
+
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_18d57f56c95fea96"></a>
@@ -306,6 +324,8 @@ image\libwebp\WebPAnimDecoderGetDemuxer(input_dec)
 
 Источник: [demux.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L349) · [demux.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L357) · [demux.h:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L356)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_02dde58c9e069586"></a>
 ## `WebPAnimDecoderGetInfo`
@@ -336,6 +356,8 @@ image\libwebp\WebPAnimDecoderGetInfo(input_dec input_info)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [demux.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L307) · [demux.h:313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L313) · [demux.h:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L309) · [demux.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L310)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_13a135dceeaaa027"></a>
@@ -369,6 +391,8 @@ image\libwebp\WebPAnimDecoderGetNext(input_dec input_buf input_timestamp)
 
 Источник: [demux.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L316) · [demux.h:328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L328) · [demux.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L323) · [demux.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L322) · [demux.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L324)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_dfcac8f66bb386c1"></a>
 ## `WebPAnimDecoderHasMoreFrames`
@@ -399,6 +423,8 @@ image\libwebp\WebPAnimDecoderHasMoreFrames(input_dec)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [demux.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L332) · [demux.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L338) · [demux.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L334)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_95db820e57ddacec"></a>
@@ -431,6 +457,8 @@ image\libwebp\WebPAnimDecoderNew(input_webp_data input_dec_options)
 
 Источник: [demux.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L281) · [demux.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L291) · [demux.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L285) · [demux.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L283)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_e22a86c2433a1f0e"></a>
 ## `WebPAnimDecoderNewInternal`
@@ -439,7 +467,7 @@ image\libwebp\WebPAnimDecoderNew(input_webp_data input_dec_options)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_WebPData` | — |
+| `arg1` | `@const_WebPData` | Описание байтового буфера WebP с данными и длиной. † |
 | `arg2` | `@const_WebPAnimDecoderOptions` | — |
 | `arg3` | `int` | — |
 
@@ -461,7 +489,9 @@ image\libwebp\WebPAnimDecoderNewInternal(input_arg1 input_arg2 input_arg3)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [demux.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L277) · [demux.h:278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L278)
+Источник: [demux.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L277) · [demux.h:278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L278) · [anim_decode.c:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/demux/anim_decode.c#L99)
+
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_942e9c1c9740dc84"></a>
@@ -492,6 +522,8 @@ image\libwebp\WebPAnimDecoderOptionsInit(input_dec_options)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [demux.h:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L267) · [demux.h:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L271)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_30b8d87f1888b07c"></a>
@@ -524,6 +556,8 @@ image\libwebp\WebPAnimDecoderOptionsInitInternal(input_arg1 input_arg2)
 
 Источник: [demux.h:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L263) · [demux.h:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L264)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_98afffb434fd0f73"></a>
 ## `WebPAnimDecoderReset`
@@ -551,6 +585,8 @@ image\libwebp\WebPAnimDecoderReset(input_dec)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [demux.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L341) · [demux.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L347) · [demux.h:346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L346)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_8ac153563341d092"></a>
@@ -586,6 +622,8 @@ image\libwebp\WebPAnimEncoderAdd(input_enc input_frame input_timestamp_ms input_
 
 Источник: [mux.h:485](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L485) · [mux.h:503](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L503) · [mux.h:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L498) · [mux.h:491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L491) · [mux.h:492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L492) · [mux.h:494](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L494)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_331ec3ec049d6de6"></a>
 ## `WebPAnimEncoderAssemble`
@@ -617,6 +655,8 @@ image\libwebp\WebPAnimEncoderAssemble(input_enc input_webp_data)
 
 Источник: [mux.h:507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L507) · [mux.h:516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L516) · [mux.h:512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L512) · [mux.h:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L513)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_77e7f4934113d429"></a>
 ## `WebPAnimEncoderDelete`
@@ -644,6 +684,8 @@ image\libwebp\WebPAnimEncoderDelete(input_enc)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mux.h:529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L529) · [mux.h:532](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L532) · [mux.h:531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L531)
+
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_dc7c09c5d15e6571"></a>
@@ -677,6 +719,8 @@ image\libwebp\WebPAnimEncoderDeleteChunk(input_enc input_fourcc)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mux.h:573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L573) · [mux.h:582](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L582) · [mux.h:575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L575) · [mux.h:576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L576)
+
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_47df5d34aefabc8f"></a>
@@ -712,6 +756,8 @@ image\libwebp\WebPAnimEncoderGetChunk(input_enc input_fourcc input_chunk_data)
 
 Источник: [mux.h:559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L559) · [mux.h:570](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L570) · [mux.h:565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L565) · [mux.h:562](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L562) · [mux.h:563](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L563)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_32e7b163ed690ccb"></a>
 ## `WebPAnimEncoderGetError`
@@ -742,6 +788,8 @@ image\libwebp\WebPAnimEncoderGetError(input_enc)
 
 Источник: [mux.h:519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L519) · [mux.h:527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L527) · [mux.h:523](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L523)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_eddeea7843a4610a"></a>
 ## `WebPAnimEncoderNew`
@@ -750,8 +798,8 @@ image\libwebp\WebPAnimEncoderGetError(input_enc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `width` | `int` | — |
-| `height` | `int` | — |
+| `width` | `int` | Ширина изображения WebP. † |
+| `height` | `int` | Высота изображения WebP. † |
 | `enc_options` | `@const_WebPAnimEncoderOptions` | [in] Encoding options; NULL выбирает defaults. |
 
 **Тип результата LMX:** `@WebPAnimEncoder`.
@@ -775,6 +823,8 @@ image\libwebp\WebPAnimEncoderNew(input_width input_height input_enc_options)
 
 Источник: [mux.h:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L471) · [mux.h:479](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L479) · [mux.h:474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L474)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_d730e3cbc79234f2"></a>
 ## `WebPAnimEncoderNewInternal`
@@ -783,8 +833,8 @@ image\libwebp\WebPAnimEncoderNew(input_width input_height input_enc_options)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `int` | — |
-| `arg2` | `int` | — |
+| `arg1` | `int` | Ширина изображения WebP. † |
+| `arg2` | `int` | Высота изображения WebP. † |
 | `arg3` | `@const_WebPAnimEncoderOptions` | — |
 | `arg4` | `int` | — |
 
@@ -806,7 +856,9 @@ image\libwebp\WebPAnimEncoderNewInternal(input_arg1 input_arg2 input_arg3 input_
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [mux.h:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L467) · [mux.h:468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L468)
+Источник: [mux.h:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L467) · [mux.h:468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L468) · [anim_encode.c:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/mux/anim_encode.c#L240)
+
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_1f31a2390d092af0"></a>
@@ -838,6 +890,8 @@ image\libwebp\WebPAnimEncoderOptionsInit(input_enc_options)
 
 Источник: [mux.h:458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L458) · [mux.h:462](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L462)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_a11af4e57cb8981c"></a>
 ## `WebPAnimEncoderOptionsInitInternal`
@@ -868,6 +922,8 @@ image\libwebp\WebPAnimEncoderOptionsInitInternal(input_arg1 input_arg2)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mux.h:454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L454) · [mux.h:455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L455)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_19887ada13b0669f"></a>
@@ -914,6 +970,8 @@ image\libwebp\WebPAnimEncoderSetChunk(input_enc input_fourcc input_chunk_data in
 
 Источник: [mux.h:534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L534) · [mux.h:555](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L555) · [mux.h:546](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L546) · [mux.h:547](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L547) · [mux.h:543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L543) · [mux.h:544](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L544)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_9f8553d3d6c17151"></a>
 ## `WebPBlendAlpha`
@@ -922,7 +980,7 @@ image\libwebp\WebPAnimEncoderSetChunk(input_enc input_fourcc input_chunk_data in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `@WebPPicture` | — |
+| `picture` | `@WebPPicture` | Описание изображения WebP, используемое кодером. † |
 | `background_rgb` | `uint32_t` | — |
 
 ```c
@@ -943,6 +1001,8 @@ image\libwebp\WebPBlendAlpha(input_picture input_background_rgb)
 
 Источник: [encode.h:533](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L533) · [encode.h:536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L536)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_0660ce97ef65a01f"></a>
 ## `WebPCleanupTransparentArea`
@@ -951,7 +1011,7 @@ image\libwebp\WebPBlendAlpha(input_picture input_background_rgb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `@WebPPicture` | — |
+| `picture` | `@WebPPicture` | Описание изображения WebP, используемое кодером. † |
 
 ```c
 WEBP_EXTERN void WebPCleanupTransparentArea ( WebPPicture * picture )
@@ -971,6 +1031,8 @@ image\libwebp\WebPCleanupTransparentArea(input_picture)
 
 Источник: [encode.h:523](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L523) · [encode.h:526](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L526)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_bcedf8aa6239e448"></a>
 ## `WebPConfigInit`
@@ -979,7 +1041,7 @@ image\libwebp\WebPCleanupTransparentArea(input_picture)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `@WebPConfig` | — |
+| `config` | `@WebPConfig` | Параметры кодирования WebP и настройки качества. † |
 
 **Тип результата LMX:** `WEBP_NODISCARD_WEBP_INLINE_int`.
 
@@ -1001,6 +1063,8 @@ image\libwebp\WebPConfigInit(input_config)
 
 Источник: [encode.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L172) · [encode.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L176)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_6ff3241037a0669c"></a>
 ## `WebPConfigInitInternal`
@@ -1009,7 +1073,7 @@ image\libwebp\WebPConfigInit(input_config)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@WebPConfig` | — |
+| `arg1` | `@WebPConfig` | Параметры кодирования WebP и настройки качества. † |
 | `arg2` | `WebPPreset` | — |
 | `arg3` | `float` | — |
 | `arg4` | `int` | — |
@@ -1035,7 +1099,9 @@ image\libwebp\WebPConfigInitInternal(input_arg1 input_arg2 input_arg3 input_arg4
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [config_enc.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/enc/config_enc.c#L23) · [encode.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L168) · [encode.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L169)
+Источник: [config_enc.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/enc/config_enc.c#L23) · [encode.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L168) · [encode.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L169) · [config_enc.c:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/enc/config_enc.c#L27)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_282e1e9e6eda26bd"></a>
@@ -1045,7 +1111,7 @@ image\libwebp\WebPConfigInitInternal(input_arg1 input_arg2 input_arg3 input_arg4
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `@WebPConfig` | — |
+| `config` | `@WebPConfig` | Параметры кодирования WebP и настройки качества. † |
 | `level` | `int` | — |
 
 **Тип результата LMX:** `WEBP_NODISCARD_int`.
@@ -1068,6 +1134,8 @@ image\libwebp\WebPConfigLosslessPreset(input_config input_level)
 
 Источник: [encode.h:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L192) · [encode.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L198)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_3645636bbc685ea3"></a>
 ## `WebPConfigPreset`
@@ -1076,7 +1144,7 @@ image\libwebp\WebPConfigLosslessPreset(input_config input_level)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `@WebPConfig` | — |
+| `config` | `@WebPConfig` | Параметры кодирования WebP и настройки качества. † |
 | `preset` | `WebPPreset` | — |
 | `quality` | `float` | — |
 
@@ -1100,6 +1168,8 @@ image\libwebp\WebPConfigPreset(input_config input_preset input_quality)
 
 Источник: [encode.h:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L181) · [encode.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L185)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_33279b1754e93e04"></a>
 ## `WebPDataClear`
@@ -1108,7 +1178,7 @@ image\libwebp\WebPConfigPreset(input_config input_preset input_quality)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `webp_data` | `@WebPData` | — |
+| `webp_data` | `@WebPData` | Описание байтового буфера WebP с данными и длиной. † |
 
 ```c
 static WEBP_INLINE void WebPDataClear ( WebPData * webp_data )
@@ -1148,6 +1218,8 @@ image\libwebp\WebPDataClear(input_webp_data)
 
 Источник: [mux_types.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux_types.h#L72) · [mux_types.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux_types.h#L74) · [example_util.c:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/example_util.c#L80)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_7144bfcf73b1bf73"></a>
 ## `WebPDataCopy`
@@ -1156,8 +1228,8 @@ image\libwebp\WebPDataClear(input_webp_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `@const_WebPData` | — |
-| `dst` | `@WebPData` | — |
+| `src` | `@const_WebPData` | Описание байтового буфера WebP с данными и длиной. † |
+| `dst` | `@WebPData` | Описание байтового буфера WebP с данными и длиной. † |
 
 **Тип результата LMX:** `WEBP_NODISCARD_WEBP_INLINE_int`.
 
@@ -1179,6 +1251,8 @@ image\libwebp\WebPDataCopy(input_src input_dst)
 
 Источник: [mux_types.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux_types.h#L81) · [mux_types.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux_types.h#L83)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_ed404817c844e0d8"></a>
 ## `WebPDataInit`
@@ -1187,7 +1261,7 @@ image\libwebp\WebPDataCopy(input_src input_dst)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `webp_data` | `@WebPData` | — |
+| `webp_data` | `@WebPData` | Описание байтового буфера WebP с данными и длиной. † |
 
 ```c
 static WEBP_INLINE void WebPDataInit ( WebPData * webp_data )
@@ -1227,6 +1301,8 @@ image\libwebp\WebPDataInit(input_webp_data)
 
 Источник: [mux_types.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux_types.h#L65) · [mux_types.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux_types.h#L66) · [example_util.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/example_util.c#L73)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_591f64bd91e96981"></a>
 ## `WebPDecode`
@@ -1235,9 +1311,9 @@ image\libwebp\WebPDataInit(input_webp_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const_uint8_t_ptr` | — |
-| `data_size` | `size_t` | — |
-| `config` | `@WebPDecoderConfig` | — |
+| `data` | `const_uint8_t_ptr` | Закодированные данные изображения WebP. † |
+| `data_size` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
+| `config` | `@WebPDecoderConfig` | Настройки декодера WebP и описание выходных данных. † |
 
 **Тип результата LMX:** `VP8StatusCode`.
 
@@ -1259,6 +1335,8 @@ image\libwebp\WebPDecode(input_data input_data_size input_config)
 
 Источник: [decode.h:505](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L505) · [decode.h:508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L508)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_cc476b7a228e3ee0"></a>
 ## `WebPDecodeARGB`
@@ -1267,10 +1345,10 @@ image\libwebp\WebPDecode(input_data input_data_size input_config)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const_uint8_t_ptr` | — |
-| `data_size` | `size_t` | — |
-| `width` | `@int` | — |
-| `height` | `@int` | — |
+| `data` | `const_uint8_t_ptr` | Закодированные данные изображения WebP. † |
+| `data_size` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
+| `width` | `@int` | Ширина изображения WebP. † |
+| `height` | `@int` | Высота изображения WebP. † |
 
 **Тип результата LMX:** `@WEBP_NODISCARD_uint8_t`.
 
@@ -1292,6 +1370,8 @@ image\libwebp\WebPDecodeARGB(input_data input_data_size input_width input_height
 
 Источник: [decode.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L64) · [decode.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L65)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_7050e504f2cc5009"></a>
 ## `WebPDecodeARGBInto`
@@ -1300,10 +1380,10 @@ image\libwebp\WebPDecodeARGB(input_data input_data_size input_width input_height
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const_uint8_t_ptr` | — |
-| `data_size` | `size_t` | — |
+| `data` | `const_uint8_t_ptr` | Закодированные данные изображения WebP. † |
+| `data_size` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
 | `output_buffer` | `@uint8_t` | — |
-| `output_buffer_size` | `size_t` | — |
+| `output_buffer_size` | `size_t` | Длина или размер данных, на которые ссылается `output_buffer`. † |
 | `output_stride` | `int` | — |
 
 **Тип результата LMX:** `@WEBP_NODISCARD_uint8_t`.
@@ -1324,7 +1404,7 @@ image\libwebp\WebPDecodeARGBInto(input_data input_data_size input_output_buffer 
 
 Источник: [decode.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L106)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_acf44acd46b24af9"></a>
@@ -1334,10 +1414,10 @@ image\libwebp\WebPDecodeARGBInto(input_data input_data_size input_output_buffer 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const_uint8_t_ptr` | — |
-| `data_size` | `size_t` | — |
-| `width` | `@int` | — |
-| `height` | `@int` | — |
+| `data` | `const_uint8_t_ptr` | Закодированные данные изображения WebP. † |
+| `data_size` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
+| `width` | `@int` | Ширина изображения WebP. † |
+| `height` | `@int` | Высота изображения WebP. † |
 
 **Тип результата LMX:** `@WEBP_NODISCARD_uint8_t`.
 
@@ -1359,6 +1439,8 @@ image\libwebp\WebPDecodeBGR(input_data input_data_size input_width input_height)
 
 Источник: [decode.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L77) · [decode.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L78)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_02837e3b1257497e"></a>
 ## `WebPDecodeBGRA`
@@ -1367,10 +1449,10 @@ image\libwebp\WebPDecodeBGR(input_data input_data_size input_width input_height)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const_uint8_t_ptr` | — |
-| `data_size` | `size_t` | — |
-| `width` | `@int` | — |
-| `height` | `@int` | — |
+| `data` | `const_uint8_t_ptr` | Закодированные данные изображения WebP. † |
+| `data_size` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
+| `width` | `@int` | Ширина изображения WebP. † |
+| `height` | `@int` | Высота изображения WebP. † |
 
 **Тип результата LMX:** `@WEBP_NODISCARD_uint8_t`.
 
@@ -1392,6 +1474,8 @@ image\libwebp\WebPDecodeBGRA(input_data input_data_size input_width input_height
 
 Источник: [decode.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L68) · [decode.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L69)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_c82e687311322e00"></a>
 ## `WebPDecodeBGRAInto`
@@ -1400,10 +1484,10 @@ image\libwebp\WebPDecodeBGRA(input_data input_data_size input_width input_height
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const_uint8_t_ptr` | — |
-| `data_size` | `size_t` | — |
+| `data` | `const_uint8_t_ptr` | Закодированные данные изображения WebP. † |
+| `data_size` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
 | `output_buffer` | `@uint8_t` | — |
-| `output_buffer_size` | `size_t` | — |
+| `output_buffer_size` | `size_t` | Длина или размер данных, на которые ссылается `output_buffer`. † |
 | `output_stride` | `int` | — |
 
 **Тип результата LMX:** `@WEBP_NODISCARD_uint8_t`.
@@ -1424,7 +1508,7 @@ image\libwebp\WebPDecodeBGRAInto(input_data input_data_size input_output_buffer 
 
 Источник: [decode.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L109)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_dfc8b2d3fbe836af"></a>
@@ -1434,10 +1518,10 @@ image\libwebp\WebPDecodeBGRAInto(input_data input_data_size input_output_buffer 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const_uint8_t_ptr` | — |
-| `data_size` | `size_t` | — |
+| `data` | `const_uint8_t_ptr` | Закодированные данные изображения WebP. † |
+| `data_size` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
 | `output_buffer` | `@uint8_t` | — |
-| `output_buffer_size` | `size_t` | — |
+| `output_buffer_size` | `size_t` | Длина или размер данных, на которые ссылается `output_buffer`. † |
 | `output_stride` | `int` | — |
 
 **Тип результата LMX:** `@WEBP_NODISCARD_uint8_t`.
@@ -1458,7 +1542,7 @@ image\libwebp\WebPDecodeBGRInto(input_data input_data_size input_output_buffer i
 
 Источник: [decode.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L118)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_4b9f63238488dda1"></a>
@@ -1468,10 +1552,10 @@ image\libwebp\WebPDecodeBGRInto(input_data input_data_size input_output_buffer i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const_uint8_t_ptr` | — |
-| `data_size` | `size_t` | — |
-| `width` | `@int` | — |
-| `height` | `@int` | — |
+| `data` | `const_uint8_t_ptr` | Закодированные данные изображения WebP. † |
+| `data_size` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
+| `width` | `@int` | Ширина изображения WebP. † |
+| `height` | `@int` | Высота изображения WebP. † |
 
 **Тип результата LMX:** `@WEBP_NODISCARD_uint8_t`.
 
@@ -1493,6 +1577,8 @@ image\libwebp\WebPDecodeRGB(input_data input_data_size input_width input_height)
 
 Источник: [decode.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L72) · [decode.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L74)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_bc8d3e78c0477a13"></a>
 ## `WebPDecodeRGBA`
@@ -1501,10 +1587,10 @@ image\libwebp\WebPDecodeRGB(input_data input_data_size input_width input_height)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const_uint8_t_ptr` | — |
-| `data_size` | `size_t` | — |
-| `width` | `@int` | — |
-| `height` | `@int` | — |
+| `data` | `const_uint8_t_ptr` | Закодированные данные изображения WebP. † |
+| `data_size` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
+| `width` | `@int` | Ширина изображения WebP. † |
+| `height` | `@int` | Высота изображения WebP. † |
 
 **Тип результата LMX:** `@WEBP_NODISCARD_uint8_t`.
 
@@ -1526,6 +1612,8 @@ image\libwebp\WebPDecodeRGBA(input_data input_data_size input_width input_height
 
 Источник: [decode.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L56) · [decode.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L61)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_c1b65e9bbb83cc6d"></a>
 ## `WebPDecodeRGBAInto`
@@ -1534,10 +1622,10 @@ image\libwebp\WebPDecodeRGBA(input_data input_data_size input_width input_height
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const_uint8_t_ptr` | — |
-| `data_size` | `size_t` | — |
+| `data` | `const_uint8_t_ptr` | Закодированные данные изображения WebP. † |
+| `data_size` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
 | `output_buffer` | `@uint8_t` | — |
-| `output_buffer_size` | `size_t` | — |
+| `output_buffer_size` | `size_t` | Длина или размер данных, на которые ссылается `output_buffer`. † |
 | `output_stride` | `int` | — |
 
 **Тип результата LMX:** `@WEBP_NODISCARD_uint8_t`.
@@ -1560,6 +1648,8 @@ image\libwebp\WebPDecodeRGBAInto(input_data input_data_size input_output_buffer 
 
 Источник: [decode.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L95) · [decode.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L103)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_45e3764ce25cc545"></a>
 ## `WebPDecodeRGBInto`
@@ -1568,10 +1658,10 @@ image\libwebp\WebPDecodeRGBAInto(input_data input_data_size input_output_buffer 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const_uint8_t_ptr` | — |
-| `data_size` | `size_t` | — |
+| `data` | `const_uint8_t_ptr` | Закодированные данные изображения WebP. † |
+| `data_size` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
 | `output_buffer` | `@uint8_t` | — |
-| `output_buffer_size` | `size_t` | — |
+| `output_buffer_size` | `size_t` | Длина или размер данных, на которые ссылается `output_buffer`. † |
 | `output_stride` | `int` | — |
 
 **Тип результата LMX:** `@WEBP_NODISCARD_uint8_t`.
@@ -1594,6 +1684,8 @@ image\libwebp\WebPDecodeRGBInto(input_data input_data_size input_output_buffer i
 
 Источник: [decode.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L113) · [decode.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L115)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_fc1103b16018c4f2"></a>
 ## `WebPDecodeYUV`
@@ -1602,12 +1694,12 @@ image\libwebp\WebPDecodeRGBInto(input_data input_data_size input_output_buffer i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const_uint8_t_ptr` | — |
-| `data_size` | `size_t` | — |
-| `width` | `@int` | — |
-| `height` | `@int` | — |
-| `u` | `@@uint8_t` | — |
-| `v` | `@@uint8_t` | — |
+| `data` | `const_uint8_t_ptr` | Закодированные данные изображения WebP. † |
+| `data_size` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
+| `width` | `@int` | Ширина изображения WebP. † |
+| `height` | `@int` | Высота изображения WebP. † |
+| `u` | `@@uint8_t` | Плоскость цветности U декодированного изображения. † |
+| `v` | `@@uint8_t` | Плоскость цветности V декодированного изображения. † |
 | `stride` | `@int` | — |
 | `uv_stride` | `@int` | — |
 
@@ -1631,6 +1723,8 @@ image\libwebp\WebPDecodeYUV(input_data input_data_size input_width input_height 
 
 Источник: [decode.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L81) · [decode.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L91)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_2a8dbbe51df85a97"></a>
 ## `WebPDecodeYUVInto`
@@ -1639,16 +1733,16 @@ image\libwebp\WebPDecodeYUV(input_data input_data_size input_width input_height 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const_uint8_t_ptr` | — |
-| `data_size` | `size_t` | — |
-| `luma` | `@uint8_t` | — |
-| `luma_size` | `size_t` | — |
+| `data` | `const_uint8_t_ptr` | Закодированные данные изображения WebP. † |
+| `data_size` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
+| `luma` | `@uint8_t` | Плоскость яркости декодированного изображения. † |
+| `luma_size` | `size_t` | Длина или размер данных, на которые ссылается `luma`. † |
 | `luma_stride` | `int` | — |
-| `u` | `@uint8_t` | — |
-| `u_size` | `size_t` | — |
+| `u` | `@uint8_t` | Плоскость цветности U декодированного изображения. † |
+| `u_size` | `size_t` | Длина или размер данных, на которые ссылается `u`. † |
 | `u_stride` | `int` | — |
-| `v` | `@uint8_t` | — |
-| `v_size` | `size_t` | — |
+| `v` | `@uint8_t` | Плоскость цветности V декодированного изображения. † |
+| `v_size` | `size_t` | Длина или размер данных, на которые ссылается `v`. † |
 | `v_stride` | `int` | — |
 
 **Тип результата LMX:** `@WEBP_NODISCARD_uint8_t`.
@@ -1671,6 +1765,8 @@ image\libwebp\WebPDecodeYUVInto(input_data input_data_size input_luma input_luma
 
 Источник: [decode.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L122) · [decode.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L129)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_3204c87f4198c840"></a>
 ## `WebPDemux`
@@ -1679,7 +1775,7 @@ image\libwebp\WebPDecodeYUVInto(input_data input_data_size input_luma input_luma
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@const_WebPData` | — |
+| `data` | `@const_WebPData` | Описание байтового буфера WebP с данными и длиной. † |
 
 **Тип результата LMX:** `@WEBP_NODISCARD_WEBP_INLINE_WebPDemuxer`.
 
@@ -1701,6 +1797,8 @@ image\libwebp\WebPDemux(input_data)
 
 Источник: [demux.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L94) · [demux.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L97)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_fdd599e080b05f82"></a>
 ## `WebPDemuxDelete`
@@ -1709,7 +1807,7 @@ image\libwebp\WebPDemux(input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dmux` | `@WebPDemuxer` | — |
+| `dmux` | `@WebPDemuxer` | Состояние демультиплексора контейнера WebP. † |
 
 ```c
 WEBP_EXTERN void WebPDemuxDelete ( WebPDemuxer * dmux )
@@ -1729,6 +1827,8 @@ image\libwebp\WebPDemuxDelete(input_dmux)
 
 Источник: [demux.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L114) · [demux.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L115)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_b6c544d4c0221619"></a>
 ## `WebPDemuxGetChunk`
@@ -1737,10 +1837,10 @@ image\libwebp\WebPDemuxDelete(input_dmux)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dmux` | `@const_WebPDemuxer` | — |
+| `dmux` | `@const_WebPDemuxer` | Состояние демультиплексора контейнера WebP. † |
 | `fourcc` | `const_char_array_4_parameter` | — |
 | `chunk_number` | `int` | — |
-| `iter` | `@WebPChunkIterator` | — |
+| `iter` | `@WebPChunkIterator` | Итератор по блокам контейнера WebP. † |
 
 **Тип результата LMX:** `WEBP_NODISCARD_int`.
 
@@ -1762,6 +1862,8 @@ image\libwebp\WebPDemuxGetChunk(input_dmux input_fourcc input_chunk_number input
 
 Источник: [demux.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L199) · [demux.h:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L208)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_91749a3286fe859c"></a>
 ## `WebPDemuxGetFrame`
@@ -1770,9 +1872,9 @@ image\libwebp\WebPDemuxGetChunk(input_dmux input_fourcc input_chunk_number input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dmux` | `@const_WebPDemuxer` | — |
+| `dmux` | `@const_WebPDemuxer` | Состояние демультиплексора контейнера WebP. † |
 | `frame_number` | `int` | — |
-| `iter` | `@WebPIterator` | — |
+| `iter` | `@WebPIterator` | Итератор по кадрам контейнера изображений WebP. † |
 
 **Тип результата LMX:** `WEBP_NODISCARD_int`.
 
@@ -1794,6 +1896,8 @@ image\libwebp\WebPDemuxGetFrame(input_dmux input_frame_number input_iter)
 
 Источник: [demux.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L164) · [demux.h:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L170)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_299a4f1be02a42b0"></a>
 ## `WebPDemuxGetI`
@@ -1802,7 +1906,7 @@ image\libwebp\WebPDemuxGetFrame(input_dmux input_frame_number input_iter)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dmux` | `@const_WebPDemuxer` | — |
+| `dmux` | `@const_WebPDemuxer` | Состояние демультиплексора контейнера WebP. † |
 | `feature` | `WebPFormatFeature` | — |
 
 **Тип результата LMX:** `uint32_t`.
@@ -1825,6 +1929,8 @@ image\libwebp\WebPDemuxGetI(input_dmux input_feature)
 
 Источник: [demux.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L133) · [demux.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L140)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_7d7641b573db065d"></a>
 ## `WebPDemuxInternal`
@@ -1833,7 +1939,7 @@ image\libwebp\WebPDemuxGetI(input_dmux input_feature)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_WebPData` | — |
+| `arg1` | `@const_WebPData` | Описание байтового буфера WebP с данными и длиной. † |
 | `arg2` | `int` | — |
 | `arg3` | `@WebPDemuxState` | — |
 | `arg4` | `int` | — |
@@ -1856,7 +1962,9 @@ image\libwebp\WebPDemuxInternal(input_arg1 input_arg2 input_arg3 input_arg4)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [demux.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L90) · [demux.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L91)
+Источник: [demux.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L90) · [demux.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L91) · [demux.c:708](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/demux/demux.c#L708)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_10a1fda2e3ec0ba4"></a>
@@ -1866,7 +1974,7 @@ image\libwebp\WebPDemuxInternal(input_arg1 input_arg2 input_arg3 input_arg4)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iter` | `@WebPChunkIterator` | — |
+| `iter` | `@WebPChunkIterator` | Итератор по блокам контейнера WebP. † |
 
 **Тип результата LMX:** `WEBP_NODISCARD_int`.
 
@@ -1888,6 +1996,8 @@ image\libwebp\WebPDemuxNextChunk(input_iter)
 
 Источник: [demux.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L213) · [demux.h:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L216)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_5524db8ae23c92ae"></a>
 ## `WebPDemuxNextFrame`
@@ -1896,7 +2006,7 @@ image\libwebp\WebPDemuxNextChunk(input_iter)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iter` | `@WebPIterator` | — |
+| `iter` | `@WebPIterator` | Итератор по кадрам контейнера изображений WebP. † |
 
 **Тип результата LMX:** `WEBP_NODISCARD_int`.
 
@@ -1918,6 +2028,8 @@ image\libwebp\WebPDemuxNextFrame(input_iter)
 
 Источник: [demux.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L173) · [demux.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L176)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_8fd0075f38566ecf"></a>
 ## `WebPDemuxPartial`
@@ -1926,7 +2038,7 @@ image\libwebp\WebPDemuxNextFrame(input_iter)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@const_WebPData` | — |
+| `data` | `@const_WebPData` | Описание байтового буфера WebP с данными и длиной. † |
 | `state` | `@WebPDemuxState` | — |
 
 **Тип результата LMX:** `@WEBP_NODISCARD_WEBP_INLINE_WebPDemuxer`.
@@ -1949,6 +2061,8 @@ image\libwebp\WebPDemuxPartial(input_data input_state)
 
 Источник: [demux.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L101) · [demux.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L109)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_698356ffdf68dc4a"></a>
 ## `WebPDemuxPrevChunk`
@@ -1957,7 +2071,7 @@ image\libwebp\WebPDemuxPartial(input_data input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iter` | `@WebPChunkIterator` | — |
+| `iter` | `@WebPChunkIterator` | Итератор по блокам контейнера WebP. † |
 
 **Тип результата LMX:** `WEBP_NODISCARD_int`.
 
@@ -1977,7 +2091,7 @@ image\libwebp\WebPDemuxPrevChunk(input_iter)
 
 Источник: [demux.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L217)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_76f0738567f8ad79"></a>
@@ -1987,7 +2101,7 @@ image\libwebp\WebPDemuxPrevChunk(input_iter)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iter` | `@WebPIterator` | — |
+| `iter` | `@WebPIterator` | Итератор по кадрам контейнера изображений WebP. † |
 
 **Тип результата LMX:** `WEBP_NODISCARD_int`.
 
@@ -2007,7 +2121,7 @@ image\libwebp\WebPDemuxPrevFrame(input_iter)
 
 Источник: [demux.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L177)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_20a1b105fc736cfa"></a>
@@ -2017,7 +2131,7 @@ image\libwebp\WebPDemuxPrevFrame(input_iter)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iter` | `@WebPChunkIterator` | — |
+| `iter` | `@WebPChunkIterator` | Итератор по блокам контейнера WebP. † |
 
 ```c
 WEBP_EXTERN void WebPDemuxReleaseChunkIterator ( WebPChunkIterator * iter )
@@ -2037,6 +2151,8 @@ image\libwebp\WebPDemuxReleaseChunkIterator(input_iter)
 
 Источник: [demux.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L219) · [demux.h:222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L222)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_ad8121c5f1924fc7"></a>
 ## `WebPDemuxReleaseIterator`
@@ -2045,7 +2161,7 @@ image\libwebp\WebPDemuxReleaseChunkIterator(input_iter)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iter` | `@WebPIterator` | — |
+| `iter` | `@WebPIterator` | Итератор по кадрам контейнера изображений WebP. † |
 
 ```c
 WEBP_EXTERN void WebPDemuxReleaseIterator ( WebPIterator * iter )
@@ -2065,6 +2181,8 @@ image\libwebp\WebPDemuxReleaseIterator(input_iter)
 
 Источник: [demux.h:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L179) · [demux.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L183)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_3a66edfca53c289c"></a>
 ## `WebPEncode`
@@ -2073,8 +2191,8 @@ image\libwebp\WebPDemuxReleaseIterator(input_iter)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `@const_WebPConfig` | — |
-| `picture` | `@WebPPicture` | — |
+| `config` | `@const_WebPConfig` | Параметры кодирования WebP и настройки качества. † |
+| `picture` | `@WebPPicture` | Описание изображения WebP, используемое кодером. † |
 
 **Тип результата LMX:** `WEBP_NODISCARD_int`.
 
@@ -2102,6 +2220,8 @@ image\libwebp\WebPEncode(input_config input_picture)
 
 Источник: [encode.h:538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L538) · [encode.h:551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L551)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_11353bcd24426031"></a>
 ## `WebPEncodeBGR`
@@ -2111,11 +2231,11 @@ image\libwebp\WebPEncode(input_config input_picture)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `bgr` | `const_uint8_t_ptr` | — |
-| `width` | `int` | — |
-| `height` | `int` | — |
+| `width` | `int` | Ширина изображения WebP. † |
+| `height` | `int` | Высота изображения WebP. † |
 | `stride` | `int` | — |
 | `quality_factor` | `float` | — |
-| `output` | `@@uint8_t` | — |
+| `output` | `@@uint8_t` | Место для результата операции. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -2135,7 +2255,7 @@ image\libwebp\WebPEncodeBGR(input_bgr input_width input_height input_stride inpu
 
 Источник: [encode.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L54)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_21425cae84b9447b"></a>
@@ -2146,11 +2266,11 @@ image\libwebp\WebPEncodeBGR(input_bgr input_width input_height input_stride inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `bgra` | `const_uint8_t_ptr` | — |
-| `width` | `int` | — |
-| `height` | `int` | — |
+| `width` | `int` | Ширина изображения WebP. † |
+| `height` | `int` | Высота изображения WebP. † |
 | `stride` | `int` | — |
 | `quality_factor` | `float` | — |
-| `output` | `@@uint8_t` | — |
+| `output` | `@@uint8_t` | Место для результата операции. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -2170,7 +2290,7 @@ image\libwebp\WebPEncodeBGRA(input_bgra input_width input_height input_stride in
 
 Источник: [encode.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L60)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_a034e6bffe8912dd"></a>
@@ -2181,10 +2301,10 @@ image\libwebp\WebPEncodeBGRA(input_bgra input_width input_height input_stride in
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `bgr` | `const_uint8_t_ptr` | — |
-| `width` | `int` | — |
-| `height` | `int` | — |
+| `width` | `int` | Ширина изображения WebP. † |
+| `height` | `int` | Высота изображения WebP. † |
 | `stride` | `int` | — |
-| `output` | `@@uint8_t` | — |
+| `output` | `@@uint8_t` | Место для результата операции. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -2204,7 +2324,7 @@ image\libwebp\WebPEncodeLosslessBGR(input_bgr input_width input_height input_str
 
 Источник: [encode.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L74)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_e5a390aaaab8bf80"></a>
@@ -2215,10 +2335,10 @@ image\libwebp\WebPEncodeLosslessBGR(input_bgr input_width input_height input_str
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `bgra` | `const_uint8_t_ptr` | — |
-| `width` | `int` | — |
-| `height` | `int` | — |
+| `width` | `int` | Ширина изображения WebP. † |
+| `height` | `int` | Высота изображения WebP. † |
 | `stride` | `int` | — |
-| `output` | `@@uint8_t` | — |
+| `output` | `@@uint8_t` | Место для результата операции. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -2238,7 +2358,7 @@ image\libwebp\WebPEncodeLosslessBGRA(input_bgra input_width input_height input_s
 
 Источник: [encode.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L80)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_8f3f71e28ae90bc4"></a>
@@ -2249,10 +2369,10 @@ image\libwebp\WebPEncodeLosslessBGRA(input_bgra input_width input_height input_s
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rgb` | `const_uint8_t_ptr` | — |
-| `width` | `int` | — |
-| `height` | `int` | — |
+| `width` | `int` | Ширина изображения WebP. † |
+| `height` | `int` | Высота изображения WebP. † |
 | `stride` | `int` | — |
-| `output` | `@@uint8_t` | — |
+| `output` | `@@uint8_t` | Место для результата операции. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -2274,6 +2394,8 @@ image\libwebp\WebPEncodeLosslessRGB(input_rgb input_width input_height input_str
 
 Источник: [encode.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L64) · [encode.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L71)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_9c0f880d78e94f4e"></a>
 ## `WebPEncodeLosslessRGBA`
@@ -2283,10 +2405,10 @@ image\libwebp\WebPEncodeLosslessRGB(input_rgb input_width input_height input_str
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rgba` | `const_uint8_t_ptr` | — |
-| `width` | `int` | — |
-| `height` | `int` | — |
+| `width` | `int` | Ширина изображения WebP. † |
+| `height` | `int` | Высота изображения WebP. † |
 | `stride` | `int` | — |
-| `output` | `@@uint8_t` | — |
+| `output` | `@@uint8_t` | Место для результата операции. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -2306,7 +2428,7 @@ image\libwebp\WebPEncodeLosslessRGBA(input_rgba input_width input_height input_s
 
 Источник: [encode.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L77)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_4e3a9aecffd47348"></a>
@@ -2317,11 +2439,11 @@ image\libwebp\WebPEncodeLosslessRGBA(input_rgba input_width input_height input_s
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rgb` | `const_uint8_t_ptr` | — |
-| `width` | `int` | — |
-| `height` | `int` | — |
+| `width` | `int` | Ширина изображения WebP. † |
+| `height` | `int` | Высота изображения WebP. † |
 | `stride` | `int` | — |
 | `quality_factor` | `float` | — |
-| `output` | `@@uint8_t` | — |
+| `output` | `@@uint8_t` | Место для результата операции. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -2346,6 +2468,8 @@ image\libwebp\WebPEncodeRGB(input_rgb input_width input_height input_stride inpu
 
 Источник: [encode.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L42) · [encode.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L51)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_7a9b281277c1c9f6"></a>
 ## `WebPEncodeRGBA`
@@ -2355,11 +2479,11 @@ image\libwebp\WebPEncodeRGB(input_rgb input_width input_height input_stride inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rgba` | `const_uint8_t_ptr` | — |
-| `width` | `int` | — |
-| `height` | `int` | — |
+| `width` | `int` | Ширина изображения WebP. † |
+| `height` | `int` | Высота изображения WebP. † |
 | `stride` | `int` | — |
 | `quality_factor` | `float` | — |
-| `output` | `@@uint8_t` | — |
+| `output` | `@@uint8_t` | Место для результата операции. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -2379,7 +2503,7 @@ image\libwebp\WebPEncodeRGBA(input_rgba input_width input_height input_stride in
 
 Источник: [encode.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L57)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_3cb9e938104f69fa"></a>
@@ -2429,6 +2553,8 @@ image\libwebp\WebPFree(input_ptr)
 
 Источник: [types.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/types.h#L86) · [types.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/types.h#L87) · [example_util.c:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/example_util.c#L79)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_d20537252f8d2b7d"></a>
 ## `WebPFreeDecBuffer`
@@ -2437,7 +2563,7 @@ image\libwebp\WebPFree(input_ptr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `@WebPDecBuffer` | — |
+| `buffer` | `@WebPDecBuffer` | Описание буфера декодированных пикселей WebP. † |
 
 ```c
 WEBP_EXTERN void WebPFreeDecBuffer ( WebPDecBuffer * buffer )
@@ -2456,6 +2582,8 @@ image\libwebp\WebPFreeDecBuffer(input_buffer)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [decode.h:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L228) · [decode.h:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L230)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_b4fa37c89c11a23d"></a>
@@ -2513,6 +2641,8 @@ image\libwebp\WebPGetDecoderVersion()
 
 Источник: [decode.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L39) · [decode.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L41) · [webpinfo.c:1155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpinfo.c#L1155)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_63dd141c89e87558"></a>
 ## `WebPGetDemuxVersion`
@@ -2543,6 +2673,8 @@ image\libwebp\WebPGetDemuxVersion()
 
 Источник: [demux.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L73) · [demux.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L77)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_c90284965b3412c7"></a>
 ## `WebPGetEncoderVersion`
@@ -2571,6 +2703,8 @@ image\libwebp\WebPGetEncoderVersion()
 
 Источник: [encode.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L38) · [encode.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L40)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_c741ecf142d92c30"></a>
 ## `WebPGetFeatures`
@@ -2579,8 +2713,8 @@ image\libwebp\WebPGetEncoderVersion()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const_uint8_t_ptr` | — |
-| `data_size` | `size_t` | — |
+| `data` | `const_uint8_t_ptr` | Закодированные данные изображения WebP. † |
+| `data_size` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
 | `features` | `@WebPBitstreamFeatures` | — |
 
 **Тип результата LMX:** `VP8StatusCode`.
@@ -2623,6 +2757,8 @@ image\libwebp\WebPGetFeatures(input_data input_data_size input_features)
 
 Источник: [decode.h:429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L429) · [decode.h:440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L440) · [webpinfo.c:800](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpinfo.c#L800)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_16104e47d61a86fa"></a>
 ## `WebPGetFeaturesInternal`
@@ -2631,8 +2767,8 @@ image\libwebp\WebPGetFeatures(input_data input_data_size input_features)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const_uint8_t_ptr` | — |
-| `arg2` | `size_t` | — |
+| `arg1` | `const_uint8_t_ptr` | Закодированные данные изображения WebP. † |
+| `arg2` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
 | `arg3` | `@WebPBitstreamFeatures` | — |
 | `arg4` | `int` | — |
 
@@ -2654,7 +2790,9 @@ image\libwebp\WebPGetFeaturesInternal(input_arg1 input_arg2 input_arg3 input_arg
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [decode.h:425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L425) · [decode.h:426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L426)
+Источник: [decode.h:425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L425) · [decode.h:426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L426) · [webp_dec.c:810](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/dec/webp_dec.c#L810)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_7c1bbc2db18b2bae"></a>
@@ -2664,10 +2802,10 @@ image\libwebp\WebPGetFeaturesInternal(input_arg1 input_arg2 input_arg3 input_arg
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const_uint8_t_ptr` | — |
-| `data_size` | `size_t` | — |
-| `width` | `@int` | — |
-| `height` | `@int` | — |
+| `data` | `const_uint8_t_ptr` | Закодированные данные изображения WebP. † |
+| `data_size` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
+| `width` | `@int` | Ширина изображения WebP. † |
+| `height` | `@int` | Высота изображения WebP. † |
 
 **Тип результата LMX:** `WEBP_NODISCARD_int`.
 
@@ -2690,6 +2828,8 @@ image\libwebp\WebPGetInfo(input_data input_data_size input_width input_height)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [webp_dec.c:715](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/dec/webp_dec.c#L715) · [decode.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L43) · [decode.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L53)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_876e6ad063c417b6"></a>
@@ -2741,6 +2881,8 @@ image\libwebp\WebPGetMuxVersion()
 
 Источник: [mux.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L98) · [mux.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L102) · [webpmux.c:741](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L741)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_bf53114ed94e0da4"></a>
 ## `WebPIAppend`
@@ -2749,9 +2891,9 @@ image\libwebp\WebPGetMuxVersion()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `idec` | `@WebPIDecoder` | — |
-| `data` | `const_uint8_t_ptr` | — |
-| `data_size` | `size_t` | — |
+| `idec` | `@WebPIDecoder` | Состояние поэтапного декодера WebP. † |
+| `data` | `const_uint8_t_ptr` | Закодированные данные изображения WebP. † |
+| `data_size` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
 
 **Тип результата LMX:** `VP8StatusCode`.
 
@@ -2773,6 +2915,8 @@ image\libwebp\WebPIAppend(input_idec input_data input_data_size)
 
 Источник: [decode.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L330) · [decode.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L333)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_c2c085d0415ee669"></a>
 ## `WebPIDecGetRGB`
@@ -2781,10 +2925,10 @@ image\libwebp\WebPIAppend(input_idec input_data input_data_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `idec` | `@const_WebPIDecoder` | — |
+| `idec` | `@const_WebPIDecoder` | Состояние поэтапного декодера WebP. † |
 | `last_y` | `@int` | — |
-| `width` | `@int` | — |
-| `height` | `@int` | — |
+| `width` | `@int` | Ширина изображения WebP. † |
+| `height` | `@int` | Высота изображения WebP. † |
 | `stride` | `@int` | — |
 
 **Тип результата LMX:** `@WEBP_NODISCARD_uint8_t`.
@@ -2807,6 +2951,8 @@ image\libwebp\WebPIDecGetRGB(input_idec input_last_y input_width input_height in
 
 Источник: [decode.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L344) · [decode.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L351)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_b2d698f8b40eca13"></a>
 ## `WebPIDecGetYUV`
@@ -2815,12 +2961,12 @@ image\libwebp\WebPIDecGetRGB(input_idec input_last_y input_width input_height in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `idec` | `@const_WebPIDecoder` | — |
+| `idec` | `@const_WebPIDecoder` | Состояние поэтапного декодера WebP. † |
 | `last_y` | `@int` | — |
-| `u` | `@@uint8_t` | — |
-| `v` | `@@uint8_t` | — |
-| `width` | `@int` | — |
-| `height` | `@int` | — |
+| `u` | `@@uint8_t` | Плоскость цветности U декодированного изображения. † |
+| `v` | `@@uint8_t` | Плоскость цветности V декодированного изображения. † |
+| `width` | `@int` | Ширина изображения WebP. † |
+| `height` | `@int` | Высота изображения WebP. † |
 | `stride` | `@int` | — |
 | `uv_stride` | `@int` | — |
 
@@ -2844,6 +2990,8 @@ image\libwebp\WebPIDecGetYUV(input_idec input_last_y input_u input_v input_width
 
 Источник: [decode.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L363) · [decode.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L365)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_40d124326ab6c82f"></a>
 ## `WebPIDecGetYUVA`
@@ -2852,13 +3000,13 @@ image\libwebp\WebPIDecGetYUV(input_idec input_last_y input_u input_v input_width
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `idec` | `@const_WebPIDecoder` | — |
+| `idec` | `@const_WebPIDecoder` | Состояние поэтапного декодера WebP. † |
 | `last_y` | `@int` | — |
-| `u` | `@@uint8_t` | — |
-| `v` | `@@uint8_t` | — |
+| `u` | `@@uint8_t` | Плоскость цветности U декодированного изображения. † |
+| `v` | `@@uint8_t` | Плоскость цветности V декодированного изображения. † |
 | `a` | `@@uint8_t` | — |
-| `width` | `@int` | — |
-| `height` | `@int` | — |
+| `width` | `@int` | Ширина изображения WebP. † |
+| `height` | `@int` | Высота изображения WebP. † |
 | `stride` | `@int` | — |
 | `uv_stride` | `@int` | — |
 | `a_stride` | `@int` | — |
@@ -2883,6 +3031,8 @@ image\libwebp\WebPIDecGetYUVA(input_idec input_last_y input_u input_v input_a in
 
 Источник: [decode.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L355) · [decode.h:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L358)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_b7074d203398c28e"></a>
 ## `WebPIDecode`
@@ -2891,9 +3041,9 @@ image\libwebp\WebPIDecGetYUVA(input_idec input_last_y input_u input_v input_a in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const_uint8_t_ptr` | — |
-| `data_size` | `size_t` | — |
-| `config` | `@WebPDecoderConfig` | — |
+| `data` | `const_uint8_t_ptr` | Закодированные данные изображения WebP. † |
+| `data_size` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
+| `config` | `@WebPDecoderConfig` | Настройки декодера WebP и описание выходных данных. † |
 
 **Тип результата LMX:** `@WEBP_NODISCARD_WebPIDecoder`.
 
@@ -2915,6 +3065,8 @@ image\libwebp\WebPIDecode(input_data input_data_size input_config)
 
 Источник: [decode.h:491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L491) · [decode.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L502)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_3decc44ce71f3c18"></a>
 ## `WebPIDecodedArea`
@@ -2923,11 +3075,11 @@ image\libwebp\WebPIDecode(input_data input_data_size input_config)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `idec` | `@const_WebPIDecoder` | — |
+| `idec` | `@const_WebPIDecoder` | Состояние поэтапного декодера WebP. † |
 | `left` | `@int` | — |
 | `top` | `@int` | — |
-| `width` | `@int` | — |
-| `height` | `@int` | — |
+| `width` | `@int` | Ширина изображения WebP. † |
+| `height` | `@int` | Высота изображения WebP. † |
 
 **Тип результата LMX:** `@WEBP_NODISCARD_const_WebPDecBuffer`.
 
@@ -2949,6 +3101,8 @@ image\libwebp\WebPIDecodedArea(input_idec input_left input_top input_width input
 
 Источник: [decode.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L372) · [decode.h:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L378)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_bce7062b00b5902f"></a>
 ## `WebPIDelete`
@@ -2957,7 +3111,7 @@ image\libwebp\WebPIDecodedArea(input_idec input_left input_top input_width input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `idec` | `@WebPIDecoder` | — |
+| `idec` | `@WebPIDecoder` | Состояние поэтапного декодера WebP. † |
 
 ```c
 WEBP_EXTERN void WebPIDelete ( WebPIDecoder * idec )
@@ -2977,6 +3131,8 @@ image\libwebp\WebPIDelete(input_idec)
 
 Источник: [decode.h:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L326) · [decode.h:328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L328)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_0c211d5c4434c924"></a>
 ## `WebPINewDecoder`
@@ -2985,7 +3141,7 @@ image\libwebp\WebPIDelete(input_idec)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `output_buffer` | `@WebPDecBuffer` | — |
+| `output_buffer` | `@WebPDecBuffer` | Описание буфера декодированных пикселей WebP. † |
 
 **Тип результата LMX:** `@WEBP_NODISCARD_WebPIDecoder`.
 
@@ -3009,6 +3165,8 @@ image\libwebp\WebPINewDecoder(input_output_buffer)
 
 Источник: [idec_dec.c:658](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/dec/idec_dec.c#L658) · [decode.h:273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L273) · [decode.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L285)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_7ff7f15c485b24fd"></a>
 ## `WebPINewRGB`
@@ -3019,7 +3177,7 @@ image\libwebp\WebPINewDecoder(input_output_buffer)
 |---|---|---|
 | `csp` | `WEBP_CSP_MODE` | — |
 | `output_buffer` | `@uint8_t` | — |
-| `output_buffer_size` | `size_t` | — |
+| `output_buffer_size` | `size_t` | Длина или размер данных, на которые ссылается `output_buffer`. † |
 | `output_stride` | `int` | — |
 
 **Тип результата LMX:** `@WEBP_NODISCARD_WebPIDecoder`.
@@ -3044,6 +3202,8 @@ image\libwebp\WebPINewRGB(input_csp input_output_buffer input_output_buffer_size
 
 Источник: [idec_dec.c:712](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/dec/idec_dec.c#L712) · [decode.h:288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L288) · [decode.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L298)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_0059a7469d5b820e"></a>
 ## `WebPINewYUV`
@@ -3052,14 +3212,14 @@ image\libwebp\WebPINewRGB(input_csp input_output_buffer input_output_buffer_size
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `luma` | `@uint8_t` | — |
-| `luma_size` | `size_t` | — |
+| `luma` | `@uint8_t` | Плоскость яркости декодированного изображения. † |
+| `luma_size` | `size_t` | Длина или размер данных, на которые ссылается `luma`. † |
 | `luma_stride` | `int` | — |
-| `u` | `@uint8_t` | — |
-| `u_size` | `size_t` | — |
+| `u` | `@uint8_t` | Плоскость цветности U декодированного изображения. † |
+| `u_size` | `size_t` | Длина или размер данных, на которые ссылается `u`. † |
 | `u_stride` | `int` | — |
-| `v` | `@uint8_t` | — |
-| `v_size` | `size_t` | — |
+| `v` | `@uint8_t` | Плоскость цветности V декодированного изображения. † |
+| `v_size` | `size_t` | Длина или размер данных, на которые ссылается `v`. † |
 | `v_stride` | `int` | — |
 
 **Тип результата LMX:** `@WEBP_NODISCARD_WebPIDecoder`.
@@ -3082,6 +3242,8 @@ image\libwebp\WebPINewYUV(input_luma input_luma_size input_luma_stride input_u i
 
 Источник: [decode.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L319) · [decode.h:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L321)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_2cee5b557c32f941"></a>
 ## `WebPINewYUVA`
@@ -3090,17 +3252,17 @@ image\libwebp\WebPINewYUV(input_luma input_luma_size input_luma_stride input_u i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `luma` | `@uint8_t` | — |
-| `luma_size` | `size_t` | — |
+| `luma` | `@uint8_t` | Плоскость яркости декодированного изображения. † |
+| `luma_size` | `size_t` | Длина или размер данных, на которые ссылается `luma`. † |
 | `luma_stride` | `int` | — |
-| `u` | `@uint8_t` | — |
-| `u_size` | `size_t` | — |
+| `u` | `@uint8_t` | Плоскость цветности U декодированного изображения. † |
+| `u_size` | `size_t` | Длина или размер данных, на которые ссылается `u`. † |
 | `u_stride` | `int` | — |
-| `v` | `@uint8_t` | — |
-| `v_size` | `size_t` | — |
+| `v` | `@uint8_t` | Плоскость цветности V декодированного изображения. † |
+| `v_size` | `size_t` | Длина или размер данных, на которые ссылается `v`. † |
 | `v_stride` | `int` | — |
 | `a` | `@uint8_t` | — |
-| `a_size` | `size_t` | — |
+| `a_size` | `size_t` | Длина или размер данных, на которые ссылается `a`. † |
 | `a_stride` | `int` | — |
 
 **Тип результата LMX:** `@WEBP_NODISCARD_WebPIDecoder`.
@@ -3123,6 +3285,8 @@ image\libwebp\WebPINewYUVA(input_luma input_luma_size input_luma_stride input_u 
 
 Источник: [decode.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L302) · [decode.h:313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L313)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_ef922be3d8759220"></a>
 ## `WebPIUpdate`
@@ -3131,9 +3295,9 @@ image\libwebp\WebPINewYUVA(input_luma input_luma_size input_luma_stride input_u 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `idec` | `@WebPIDecoder` | — |
-| `data` | `const_uint8_t_ptr` | — |
-| `data_size` | `size_t` | — |
+| `idec` | `@WebPIDecoder` | Состояние поэтапного декодера WebP. † |
+| `data` | `const_uint8_t_ptr` | Закодированные данные изображения WebP. † |
+| `data_size` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
 
 **Тип результата LMX:** `VP8StatusCode`.
 
@@ -3155,6 +3319,8 @@ image\libwebp\WebPIUpdate(input_idec input_data input_data_size)
 
 Источник: [decode.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L336) · [decode.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L341)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_1b850d7d394cb499"></a>
 ## `WebPInitDecBuffer`
@@ -3163,7 +3329,7 @@ image\libwebp\WebPIUpdate(input_idec input_data input_data_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `@WebPDecBuffer` | — |
+| `buffer` | `@WebPDecBuffer` | Описание буфера декодированных пикселей WebP. † |
 
 **Тип результата LMX:** `WEBP_NODISCARD_WEBP_INLINE_int`.
 
@@ -3185,6 +3351,8 @@ image\libwebp\WebPInitDecBuffer(input_buffer)
 
 Источник: [decode.h:222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L222) · [decode.h:224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L224)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_75c532d2ee127464"></a>
 ## `WebPInitDecBufferInternal`
@@ -3193,7 +3361,7 @@ image\libwebp\WebPInitDecBuffer(input_buffer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@WebPDecBuffer` | — |
+| `arg1` | `@WebPDecBuffer` | Описание буфера декодированных пикселей WebP. † |
 | `arg2` | `int` | — |
 
 **Тип результата LMX:** `WEBP_NODISCARD_int`.
@@ -3216,7 +3384,9 @@ image\libwebp\WebPInitDecBufferInternal(input_arg1 input_arg2)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [buffer_dec.c:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/dec/buffer_dec.c#L230) · [decode.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L219) · [decode.h:220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L220)
+Источник: [buffer_dec.c:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/dec/buffer_dec.c#L230) · [decode.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L219) · [decode.h:220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L220) · [buffer_dec.c:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/dec/buffer_dec.c#L233)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_f5a5d54ac7373102"></a>
@@ -3226,7 +3396,7 @@ image\libwebp\WebPInitDecBufferInternal(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `@WebPDecoderConfig` | — |
+| `config` | `@WebPDecoderConfig` | Настройки декодера WebP и описание выходных данных. † |
 
 **Тип результата LMX:** `WEBP_NODISCARD_WEBP_INLINE_int`.
 
@@ -3248,6 +3418,8 @@ image\libwebp\WebPInitDecoderConfig(input_config)
 
 Источник: [decode.h:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L478) · [decode.h:481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L481)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_a70d581cb47c50cf"></a>
 ## `WebPInitDecoderConfigInternal`
@@ -3256,7 +3428,7 @@ image\libwebp\WebPInitDecoderConfig(input_config)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@WebPDecoderConfig` | — |
+| `arg1` | `@WebPDecoderConfig` | Настройки декодера WebP и описание выходных данных. † |
 | `arg2` | `int` | — |
 
 **Тип результата LMX:** `WEBP_NODISCARD_int`.
@@ -3279,7 +3451,9 @@ image\libwebp\WebPInitDecoderConfigInternal(input_arg1 input_arg2)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [webp_dec.c:736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/dec/webp_dec.c#L736) · [decode.h:474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L474) · [decode.h:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L475)
+Источник: [webp_dec.c:736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/dec/webp_dec.c#L736) · [decode.h:474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L474) · [decode.h:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L475) · [webp_dec.c:739](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/dec/webp_dec.c#L739)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_f6024dfd2dc0da83"></a>
@@ -3311,6 +3485,8 @@ image\libwebp\WebPIsAlphaMode(input_mode)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_488d43f9ec949f60"></a>
 ## `WebPIsPremultipliedMode`
@@ -3341,6 +3517,8 @@ image\libwebp\WebPIsPremultipliedMode(input_mode)
 
 Источник: [decode.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L165) · [decode.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L166)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_2dee8587081f65cc"></a>
 ## `WebPIsRGBMode`
@@ -3370,6 +3548,8 @@ image\libwebp\WebPIsRGBMode(input_mode)
 Источник: [decode.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L177)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_07bd0548b060a900"></a>
@@ -3423,6 +3603,8 @@ image\libwebp\WebPMalloc(input_size)
 
 Источник: [utils.c:224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/utils/utils.c#L224) · [types.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/types.h#L81) · [types.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/types.h#L84) · [example_util.c:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/example_util.c#L106)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_338aa5b20e2e9a84"></a>
 ## `WebPMemoryWrite`
@@ -3432,8 +3614,8 @@ image\libwebp\WebPMalloc(input_size)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `data` | `const_uint8_t_ptr` | — |
-| `data_size` | `size_t` | — |
-| `picture` | `@const_WebPPicture` | — |
+| `data_size` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
+| `picture` | `@const_WebPPicture` | Описание изображения WebP, используемое кодером. † |
 
 **Тип результата LMX:** `WEBP_NODISCARD_int`.
 
@@ -3454,6 +3636,8 @@ image\libwebp\WebPMemoryWrite(input_data input_data_size input_picture)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [encode.h:261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L261) · [encode.h:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L264)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_112432d11545be18"></a>
@@ -3482,6 +3666,8 @@ image\libwebp\WebPMemoryWriterClear(input_writer)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [encode.h:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L258) · [encode.h:260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L260)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_d1f8d903f7ae051a"></a>
@@ -3513,6 +3699,8 @@ image\libwebp\WebPMemoryWriterInit(input_writer)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [picture_enc.c:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/enc/picture_enc.c#L188) · [encode.h:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L255) · [encode.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L256)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_92cd8b0256c94397"></a>
@@ -3568,6 +3756,8 @@ image\libwebp\WebPMuxAssemble(input_mux input_assembled_data)
 
 Источник: [mux.h:386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L386) · [mux.h:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L401) · [webpmux.c:434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L434) · [mux.h:395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L395) · [mux.h:394](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L394)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_4e495e7a65bdb14b"></a>
 ## `WebPMuxCreate`
@@ -3620,6 +3810,8 @@ image\libwebp\WebPMuxCreate(input_bitstream input_copy_data)
 
 Источник: [mux.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L130) · [mux.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L140) · [webpmux.c:403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L403) · [mux.h:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L132) · [mux.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L133)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_c67f2c99f5ae8dc2"></a>
 ## `WebPMuxCreateInternal`
@@ -3628,7 +3820,7 @@ image\libwebp\WebPMuxCreate(input_bitstream input_copy_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_WebPData` | — |
+| `arg1` | `@const_WebPData` | Описание байтового буфера WebP с данными и длиной. † |
 | `arg2` | `int` | — |
 | `arg3` | `int` | — |
 
@@ -3650,7 +3842,9 @@ image\libwebp\WebPMuxCreateInternal(input_arg1 input_arg2 input_arg3)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [muxread.c:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/mux/muxread.c#L184) · [mux.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L127)
+Источник: [muxread.c:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/mux/muxread.c#L184) · [mux.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L127) · [muxread.c:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/mux/muxread.c#L187)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_4ae08005508cae8b"></a>
@@ -3699,6 +3893,8 @@ image\libwebp\WebPMuxDelete(input_mux)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mux.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L118) · [mux.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L121) · [webpmux.c:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L478) · [mux.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L120)
+
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_7b617a39a3d0712a"></a>
@@ -3755,6 +3951,8 @@ image\libwebp\WebPMuxDeleteChunk(input_mux input_fourcc)
 
 Источник: [muxedit.c:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/mux/muxedit.c#L383) · [mux.h:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L188) · [mux.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L198) · [webpmux.c:1213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L1213) · [mux.h:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L191) · [mux.h:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L190)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_b1f340c9d7d08b34"></a>
 ## `WebPMuxDeleteFrame`
@@ -3787,6 +3985,8 @@ image\libwebp\WebPMuxDeleteFrame(input_mux input_nth)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mux.h:275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L275) · [mux.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L285) · [mux.h:278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L278) · [mux.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L279)
+
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_0d295b5817b0c8a5"></a>
@@ -3840,6 +4040,8 @@ image\libwebp\WebPMuxGetAnimationParams(input_mux input_params)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mux.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L312) · [mux.h:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L320) · [webpmux.c:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L223) · [mux.h:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L314) · [mux.h:315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L315)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_2e8cb8d63b3f2d90"></a>
@@ -3895,6 +4097,8 @@ image\libwebp\WebPMuxGetCanvasSize(input_mux input_width input_height)
 
 Источник: [mux.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L344) · [mux.h:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L356) · [webpmux.c:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L196) · [mux.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L351) · [mux.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L349) · [mux.h:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L350)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_52e3cd93051553c8"></a>
 ## `WebPMuxGetChunk`
@@ -3949,6 +4153,8 @@ image\libwebp\WebPMuxGetChunk(input_mux input_fourcc input_chunk_data)
 
 Источник: [mux.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L173) · [mux.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L185) · [webpmux.c:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L270) · [mux.h:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L179) · [mux.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L177) · [mux.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L176)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_8f8c59b620975263"></a>
 ## `WebPMuxGetFeatures`
@@ -4001,6 +4207,8 @@ image\libwebp\WebPMuxGetFeatures(input_mux input_flags)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mux.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L359) · [mux.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L372) · [webpmux.c:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L200) · [mux.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L365) · [mux.h:364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L364)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_546caf516e3a1cb7"></a>
@@ -4058,6 +4266,8 @@ image\libwebp\WebPMuxGetFrame(input_mux input_nth input_frame)
 
 Источник: [mux.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L257) · [mux.h:272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L272) · [webpmux.c:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L239) · [mux.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L265) · [mux.h:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L263) · [mux.h:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L264)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_98e2050dd796478f"></a>
 ## `WebPMuxNew`
@@ -4106,6 +4316,8 @@ image\libwebp\WebPMuxNew()
 У операции нет argument. При этом продолжают действовать требования её профиля native сборки и условия, указанные в документации.
 
 Источник: [mux.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L110) · [mux.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L114) · [webpmux.c:445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L445)
+
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_553417cff9b70485"></a>
@@ -4159,6 +4371,8 @@ image\libwebp\WebPMuxNumChunks(input_mux input_id input_num_elements)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mux.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L375) · [mux.h:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L383) · [webpmux.c:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L228) · [mux.h:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L378) · [mux.h:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L377) · [mux.h:379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L379)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_b86c576fa2d14c62"></a>
@@ -4214,6 +4428,8 @@ image\libwebp\WebPMuxPushFrame(input_mux input_frame input_copy_data)
 
 Источник: [mux.h:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L236) · [mux.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L254) · [webpmux.c:1031](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L1031) · [mux.h:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L245) · [mux.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L244) · [mux.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L243)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_e2f8107d9aa69ed5"></a>
 ## `WebPMuxSetAnimationParams`
@@ -4267,6 +4483,8 @@ image\libwebp\WebPMuxSetAnimationParams(input_mux input_params)
 
 Источник: [mux.h:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L300) · [mux.h:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L309) · [webpmux.c:455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L455) · [mux.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L303) · [mux.h:304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L304)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_71108fe4dc023c97"></a>
 ## `WebPMuxSetCanvasSize`
@@ -4304,6 +4522,8 @@ image\libwebp\WebPMuxSetCanvasSize(input_mux input_width input_height)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [mux.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L323) · [mux.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L341) · [mux.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L336) · [mux.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L334) · [mux.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L335)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_55e09cd02e043d3a"></a>
@@ -4373,6 +4593,8 @@ image\libwebp\WebPMuxSetChunk(input_mux input_fourcc input_chunk_data input_copy
 
 Источник: [muxedit.c:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/mux/muxedit.c#L186) · [mux.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L145) · [mux.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L169) · [webpmux.c:468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L468) · [mux.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L159) · [mux.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L160) · [mux.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L157) · [mux.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L156)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_7d7fc335f32bad84"></a>
 ## `WebPMuxSetImage`
@@ -4427,6 +4649,8 @@ image\libwebp\WebPMuxSetImage(input_mux input_bitstream input_copy_data)
 
 Источник: [mux.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L219) · [mux.h:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L233) · [webpmux.c:934](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L934) · [mux.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L223) · [mux.h:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L225) · [mux.h:222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L222)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_5e113a2544a5e9d5"></a>
 ## `WebPNewInternal`
@@ -4457,6 +4681,8 @@ image\libwebp\WebPNewInternal(input_arg1)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_3855bbfb12460cb1"></a>
 ## `WebPPictureARGBToYUVA`
@@ -4465,7 +4691,7 @@ image\libwebp\WebPNewInternal(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `@WebPPicture` | — |
+| `picture` | `@WebPPicture` | Описание изображения WebP, используемое кодером. † |
 | `arg2` | `WebPEncCSP` | Colorspace WEBP_YUV420. |
 
 **Тип результата LMX:** `WEBP_NODISCARD_int`.
@@ -4488,6 +4714,8 @@ image\libwebp\WebPPictureARGBToYUVA(input_picture input_arg2)
 
 Источник: [encode.h:490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L490) · [encode.h:496](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L496) · [encode.h:497](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L497)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_efc7ce8b34c5de44"></a>
 ## `WebPPictureARGBToYUVADithered`
@@ -4496,7 +4724,7 @@ image\libwebp\WebPPictureARGBToYUVA(input_picture input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `@WebPPicture` | — |
+| `picture` | `@WebPPicture` | Описание изображения WebP, используемое кодером. † |
 | `colorspace` | `WebPEncCSP` | — |
 | `dithering` | `float` | — |
 
@@ -4520,6 +4748,8 @@ image\libwebp\WebPPictureARGBToYUVADithered(input_picture input_colorspace input
 
 Источник: [encode.h:499](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L499) · [encode.h:503](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L503)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_c6293a0054d472f3"></a>
 ## `WebPPictureAlloc`
@@ -4528,7 +4758,7 @@ image\libwebp\WebPPictureARGBToYUVADithered(input_picture input_colorspace input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `@WebPPicture` | — |
+| `picture` | `@WebPPicture` | Описание изображения WebP, используемое кодером. † |
 
 **Тип результата LMX:** `WEBP_NODISCARD_int`.
 
@@ -4555,6 +4785,8 @@ image\libwebp\WebPPictureAlloc(input_picture)
 
 Источник: [encode.h:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L383) · [encode.h:390](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L390)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_b0af5fbd0891501e"></a>
 ## `WebPPictureCopy`
@@ -4563,8 +4795,8 @@ image\libwebp\WebPPictureAlloc(input_picture)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `@const_WebPPicture` | — |
-| `dst` | `@WebPPicture` | — |
+| `src` | `@const_WebPPicture` | Описание изображения WebP, используемое кодером. † |
+| `dst` | `@WebPPicture` | Описание изображения WebP, используемое кодером. † |
 
 **Тип результата LMX:** `WEBP_NODISCARD_int`.
 
@@ -4586,6 +4818,8 @@ image\libwebp\WebPPictureCopy(input_src input_dst)
 
 Источник: [encode.h:399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L399) · [encode.h:403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L403)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_554798a652cb77cd"></a>
 ## `WebPPictureCrop`
@@ -4594,11 +4828,11 @@ image\libwebp\WebPPictureCopy(input_src input_dst)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `@WebPPicture` | — |
+| `picture` | `@WebPPicture` | Описание изображения WebP, используемое кодером. † |
 | `left` | `int` | — |
 | `top` | `int` | — |
-| `width` | `int` | — |
-| `height` | `int` | — |
+| `width` | `int` | Ширина изображения WebP. † |
+| `height` | `int` | Высота изображения WebP. † |
 
 **Тип результата LMX:** `WEBP_NODISCARD_int`.
 
@@ -4622,6 +4856,8 @@ image\libwebp\WebPPictureCrop(input_picture input_left input_top input_width inp
 
 Источник: [picture_rescale_enc.c:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/enc/picture_rescale_enc.c#L129) · [encode.h:429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L429) · [encode.h:437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L437)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_2e616f07a958eee0"></a>
 ## `WebPPictureDistortion`
@@ -4630,8 +4866,8 @@ image\libwebp\WebPPictureCrop(input_picture input_left input_top input_width inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `@const_WebPPicture` | — |
-| `ref` | `@const_WebPPicture` | — |
+| `src` | `@const_WebPPicture` | Описание изображения WebP, используемое кодером. † |
+| `ref` | `@const_WebPPicture` | Описание изображения WebP, используемое кодером. † |
 | `metric_type` | `int` | Метрика сравнения: 0 — PSNR, 1 — SSIM, 2 — LSIM. |
 | `result` | `float_array_5_parameter` | — |
 
@@ -4655,6 +4891,8 @@ image\libwebp\WebPPictureDistortion(input_src input_ref input_metric_type input_
 
 Источник: [encode.h:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L419) · [encode.h:424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L424) · [encode.h:426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L426)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_d68dbbff80857238"></a>
 ## `WebPPictureFree`
@@ -4663,7 +4901,7 @@ image\libwebp\WebPPictureDistortion(input_src input_ref input_metric_type input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `@WebPPicture` | — |
+| `picture` | `@WebPPicture` | Описание изображения WebP, используемое кодером. † |
 
 ```c
 WEBP_EXTERN void WebPPictureFree ( WebPPicture * picture )
@@ -4683,6 +4921,8 @@ image\libwebp\WebPPictureFree(input_picture)
 
 Источник: [encode.h:392](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L392) · [encode.h:397](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L397)
 
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_82525eb4e2140649"></a>
 ## `WebPPictureHasTransparency`
@@ -4691,7 +4931,7 @@ image\libwebp\WebPPictureFree(input_picture)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `@const_WebPPicture` | — |
+| `picture` | `@const_WebPPicture` | Описание изображения WebP, используемое кодером. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4715,6 +4955,8 @@ image\libwebp\WebPPictureHasTransparency(input_picture)
 
 Источник: [picture_csp_enc.c:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/enc/picture_csp_enc.c#L71) · [encode.h:528](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L528) · [encode.h:531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L531)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_9b6600820a66fa70"></a>
 ## `WebPPictureImportBGR`
@@ -4723,7 +4965,7 @@ image\libwebp\WebPPictureHasTransparency(input_picture)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `@WebPPicture` | — |
+| `picture` | `@WebPPicture` | Описание изображения WebP, используемое кодером. † |
 | `bgr` | `const_uint8_t_ptr` | — |
 | `bgr_stride` | `int` | — |
 
@@ -4749,6 +4991,8 @@ image\libwebp\WebPPictureImportBGR(input_picture input_bgr input_bgr_stride)
 
 Источник: [picture_csp_enc.c:800](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/enc/picture_csp_enc.c#L800) · [encode.h:482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L482) · [encode.h:483](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L483)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_3fabaaadcf2b9009"></a>
 ## `WebPPictureImportBGRA`
@@ -4757,7 +5001,7 @@ image\libwebp\WebPPictureImportBGR(input_picture input_bgr input_bgr_stride)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `@WebPPicture` | — |
+| `picture` | `@WebPPicture` | Описание изображения WebP, используемое кодером. † |
 | `bgra` | `const_uint8_t_ptr` | — |
 | `bgra_stride` | `int` | — |
 
@@ -4779,7 +5023,7 @@ image\libwebp\WebPPictureImportBGRA(input_picture input_bgra input_bgra_stride)
 
 Источник: [encode.h:485](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L485)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_0b4ffb27024b6476"></a>
@@ -4789,7 +5033,7 @@ image\libwebp\WebPPictureImportBGRA(input_picture input_bgra input_bgra_stride)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `@WebPPicture` | — |
+| `picture` | `@WebPPicture` | Описание изображения WebP, используемое кодером. † |
 | `bgrx` | `const_uint8_t_ptr` | — |
 | `bgrx_stride` | `int` | — |
 
@@ -4811,7 +5055,7 @@ image\libwebp\WebPPictureImportBGRX(input_picture input_bgrx input_bgrx_stride)
 
 Источник: [encode.h:487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L487)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_ef4ae24ae06a305d"></a>
@@ -4821,7 +5065,7 @@ image\libwebp\WebPPictureImportBGRX(input_picture input_bgrx input_bgrx_stride)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `@WebPPicture` | — |
+| `picture` | `@WebPPicture` | Описание изображения WebP, используемое кодером. † |
 | `rgb` | `const_uint8_t_ptr` | — |
 | `rgb_stride` | `int` | — |
 
@@ -4845,6 +5089,8 @@ image\libwebp\WebPPictureImportRGB(input_picture input_rgb input_rgb_stride)
 
 Источник: [encode.h:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L467) · [encode.h:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L471)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_46fff7a4c70ddf21"></a>
 ## `WebPPictureImportRGBA`
@@ -4853,7 +5099,7 @@ image\libwebp\WebPPictureImportRGB(input_picture input_rgb input_rgb_stride)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `@WebPPicture` | — |
+| `picture` | `@WebPPicture` | Описание изображения WebP, используемое кодером. † |
 | `rgba` | `const_uint8_t_ptr` | — |
 | `rgba_stride` | `int` | — |
 
@@ -4877,6 +5123,8 @@ image\libwebp\WebPPictureImportRGBA(input_picture input_rgba input_rgba_stride)
 
 Источник: [encode.h:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L473) · [encode.h:474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L474)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_a920d631d26adc6b"></a>
 ## `WebPPictureImportRGBX`
@@ -4885,7 +5133,7 @@ image\libwebp\WebPPictureImportRGBA(input_picture input_rgba input_rgba_stride)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `@WebPPicture` | — |
+| `picture` | `@WebPPicture` | Описание изображения WebP, используемое кодером. † |
 | `rgbx` | `const_uint8_t_ptr` | — |
 | `rgbx_stride` | `int` | — |
 
@@ -4909,6 +5157,8 @@ image\libwebp\WebPPictureImportRGBX(input_picture input_rgbx input_rgbx_stride)
 
 Источник: [encode.h:476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L476) · [encode.h:479](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L479)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_363ed8a9161e8e96"></a>
 ## `WebPPictureInit`
@@ -4917,7 +5167,7 @@ image\libwebp\WebPPictureImportRGBX(input_picture input_rgbx input_rgbx_stride)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `@WebPPicture` | — |
+| `picture` | `@WebPPicture` | Описание изображения WebP, используемое кодером. † |
 
 **Тип результата LMX:** `WEBP_NODISCARD_WEBP_INLINE_int`.
 
@@ -4939,6 +5189,8 @@ image\libwebp\WebPPictureInit(input_picture)
 
 Источник: [encode.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L375) · [encode.h:379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L379)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_e5338d740ac471af"></a>
 ## `WebPPictureInitInternal`
@@ -4947,7 +5199,7 @@ image\libwebp\WebPPictureInit(input_picture)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@WebPPicture` | — |
+| `arg1` | `@WebPPicture` | Описание изображения WebP, используемое кодером. † |
 | `arg2` | `int` | — |
 
 **Тип результата LMX:** `WEBP_NODISCARD_int`.
@@ -4968,7 +5220,9 @@ image\libwebp\WebPPictureInitInternal(input_arg1 input_arg2)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [encode.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L372) · [encode.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L373)
+Источник: [encode.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L372) · [encode.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L373) · [picture_enc.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/enc/picture_enc.c#L37)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
 
 
 <a id="method-capi_b0d4e07f72c1625e"></a>
@@ -4978,7 +5232,7 @@ image\libwebp\WebPPictureInitInternal(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `@const_WebPPicture` | — |
+| `picture` | `@const_WebPPicture` | Описание изображения WebP, используемое кодером. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5000,6 +5254,8 @@ image\libwebp\WebPPictureIsView(input_picture)
 
 Источник: [encode.h:455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L455) · [encode.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L457)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_26c23d0e50a69b94"></a>
 ## `WebPPictureRescale`
@@ -5008,9 +5264,9 @@ image\libwebp\WebPPictureIsView(input_picture)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `@WebPPicture` | — |
-| `width` | `int` | — |
-| `height` | `int` | — |
+| `picture` | `@WebPPicture` | Описание изображения WebP, используемое кодером. † |
+| `width` | `int` | Ширина изображения WebP. † |
+| `height` | `int` | Высота изображения WebP. † |
 
 **Тип результата LMX:** `WEBP_NODISCARD_int`.
 
@@ -5032,6 +5288,8 @@ image\libwebp\WebPPictureRescale(input_picture input_width input_height)
 
 Источник: [encode.h:459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L459) · [encode.h:464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L464)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_fadabf15267dc761"></a>
 ## `WebPPictureSharpARGBToYUVA`
@@ -5040,7 +5298,7 @@ image\libwebp\WebPPictureRescale(input_picture input_width input_height)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `@WebPPicture` | — |
+| `picture` | `@WebPPicture` | Описание изображения WebP, используемое кодером. † |
 
 **Тип результата LMX:** `WEBP_NODISCARD_int`.
 
@@ -5062,6 +5320,8 @@ image\libwebp\WebPPictureSharpARGBToYUVA(input_picture)
 
 Источник: [encode.h:506](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L506) · [encode.h:511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L511)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_6dde8040c7426fc4"></a>
 ## `WebPPictureSmartARGBToYUVA`
@@ -5070,7 +5330,7 @@ image\libwebp\WebPPictureSharpARGBToYUVA(input_picture)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `@WebPPicture` | — |
+| `picture` | `@WebPPicture` | Описание изображения WebP, используемое кодером. † |
 
 **Тип результата LMX:** `WEBP_NODISCARD_int`.
 
@@ -5094,6 +5354,8 @@ image\libwebp\WebPPictureSmartARGBToYUVA(input_picture)
 
 Источник: [picture_csp_enc.c:664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/enc/picture_csp_enc.c#L664) · [encode.h:512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L512) · [encode.h:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L513)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_21241bef99fb79c2"></a>
 ## `WebPPictureView`
@@ -5102,12 +5364,12 @@ image\libwebp\WebPPictureSmartARGBToYUVA(input_picture)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `@const_WebPPicture` | — |
+| `src` | `@const_WebPPicture` | Описание изображения WebP, используемое кодером. † |
 | `left` | `int` | — |
 | `top` | `int` | — |
-| `width` | `int` | — |
-| `height` | `int` | — |
-| `dst` | `@WebPPicture` | — |
+| `width` | `int` | Ширина изображения WebP. † |
+| `height` | `int` | Высота изображения WebP. † |
+| `dst` | `@WebPPicture` | Описание изображения WebP, используемое кодером. † |
 
 **Тип результата LMX:** `WEBP_NODISCARD_int`.
 
@@ -5129,6 +5391,8 @@ image\libwebp\WebPPictureView(input_src input_left input_top input_width input_h
 
 Источник: [encode.h:440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L440) · [encode.h:451](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L451)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_d49fe368a3e3a503"></a>
 ## `WebPPictureYUVAToARGB`
@@ -5137,7 +5401,7 @@ image\libwebp\WebPPictureView(input_src input_left input_top input_width input_h
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `@WebPPicture` | — |
+| `picture` | `@WebPPicture` | Описание изображения WebP, используемое кодером. † |
 
 **Тип результата LMX:** `WEBP_NODISCARD_int`.
 
@@ -5161,6 +5425,8 @@ image\libwebp\WebPPictureYUVAToARGB(input_picture)
 
 Источник: [picture_csp_enc.c:669](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/enc/picture_csp_enc.c#L669) · [encode.h:515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L515) · [encode.h:521](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L521)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_efc409fc96fe2be2"></a>
 ## `WebPPlaneDistortion`
@@ -5173,8 +5439,8 @@ image\libwebp\WebPPictureYUVAToARGB(input_picture)
 | `src_stride` | `size_t` | — |
 | `ref` | `const_uint8_t_ptr` | — |
 | `ref_stride` | `size_t` | — |
-| `width` | `int` | — |
-| `height` | `int` | — |
+| `width` | `int` | Ширина изображения WebP. † |
+| `height` | `int` | Высота изображения WebP. † |
 | `x_step` | `size_t` | — |
 | `type` | `int` | Метрика сравнения: 0 — PSNR, 1 — SSIM, 2 — LSIM. |
 | `distortion` | `@float` | — |
@@ -5200,6 +5466,8 @@ image\libwebp\WebPPlaneDistortion(input_src input_src_stride input_ref input_ref
 
 Источник: [encode.h:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L406) · [encode.h:413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L413) · [encode.h:416](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L416)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_c415a924a107d3a6"></a>
 ## `WebPValidateConfig`
@@ -5208,7 +5476,7 @@ image\libwebp\WebPPlaneDistortion(input_src input_src_stride input_ref input_ref
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `@const_WebPConfig` | — |
+| `config` | `@const_WebPConfig` | Параметры кодирования WebP и настройки качества. † |
 
 **Тип результата LMX:** `WEBP_NODISCARD_int`.
 
@@ -5230,6 +5498,8 @@ image\libwebp\WebPValidateConfig(input_config)
 
 Источник: [encode.h:201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L201) · [encode.h:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L203)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+
 
 <a id="method-capi_08225e06c96dde3f"></a>
 ## `WebPValidateDecoderConfig`
@@ -5238,7 +5508,7 @@ image\libwebp\WebPValidateConfig(input_config)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `@const_WebPDecoderConfig` | — |
+| `config` | `@const_WebPDecoderConfig` | Настройки декодера WebP и описание выходных данных. † |
 
 **Тип результата LMX:** `WEBP_NODISCARD_int`.
 
@@ -5259,3 +5529,5 @@ image\libwebp\WebPValidateDecoderConfig(input_config)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [decode.h:486](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L486) · [decode.h:488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L488)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)

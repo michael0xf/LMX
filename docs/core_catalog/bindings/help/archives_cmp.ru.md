@@ -6,6 +6,8 @@
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
+† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+
 <a id="method-capi_3fede6602bf80f33"></a>
 ## `cmp_init`
 
@@ -13,7 +15,7 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `buf` | `@` | — |
 | `read` | `cmp_reader` | — |
 | `skip` | `cmp_skipper` | — |
@@ -43,6 +45,8 @@ document\binary\cmp\cmp_init(input_ctx input_buf input_read input_skip input_wri
 
 Источник: [cmp.h:126](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L126) · [cmp.h:137](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L137)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_init](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L137)
+
 
 <a id="method-capi_08f8746b69de6589"></a>
 ## `cmp_mp_version`
@@ -71,6 +75,8 @@ document\binary\cmp\cmp_mp_version()
 
 Источник: [cmp.h:144](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L144) · [cmp.h:145](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L145)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_mp_version](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L145)
+
 
 <a id="method-capi_a349d6df85ff3434"></a>
 ## `cmp_object_as_array`
@@ -79,7 +85,7 @@ document\binary\cmp\cmp_mp_version()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Декодированный объект MessagePack: тип, скалярное значение либо длина контейнера. † |
 | `size` | `@uint32_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -100,7 +106,7 @@ document\binary\cmp\cmp_object_as_array(input_obj input_size)
 
 Источник: [cmp.h:546](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L546)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_object_as_array](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L546)
 
 
 <a id="method-capi_3f4e9f8a777e8c8f"></a>
@@ -110,7 +116,7 @@ document\binary\cmp\cmp_object_as_array(input_obj input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Декодированный объект MessagePack: тип, скалярное значение либо длина контейнера. † |
 | `size` | `@uint32_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -131,7 +137,7 @@ document\binary\cmp\cmp_object_as_bin(input_obj input_size)
 
 Источник: [cmp.h:545](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L545)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_object_as_bin](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L545)
 
 
 <a id="method-capi_20e4b5ec0be71f3b"></a>
@@ -141,7 +147,7 @@ document\binary\cmp\cmp_object_as_bin(input_obj input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Декодированный объект MessagePack: тип, скалярное значение либо длина контейнера. † |
 | `b` | `@native_bool` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -162,7 +168,7 @@ document\binary\cmp\cmp_object_as_bool(input_obj input_b)
 
 Источник: [cmp.h:543](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L543)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_object_as_bool](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L543)
 
 
 <a id="method-capi_b55fc75e15ec4e10"></a>
@@ -172,7 +178,7 @@ document\binary\cmp\cmp_object_as_bool(input_obj input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Декодированный объект MessagePack: тип, скалярное значение либо длина контейнера. † |
 | `c` | `@int8_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -193,7 +199,7 @@ document\binary\cmp\cmp_object_as_char(input_obj input_c)
 
 Источник: [cmp.h:531](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L531)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_object_as_char](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L531)
 
 
 <a id="method-capi_f663c09d77551222"></a>
@@ -203,7 +209,7 @@ document\binary\cmp\cmp_object_as_char(input_obj input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Декодированный объект MessagePack: тип, скалярное значение либо длина контейнера. † |
 | `d` | `@double` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -224,7 +230,7 @@ document\binary\cmp\cmp_object_as_double(input_obj input_d)
 
 Источник: [cmp.h:542](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L542)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_object_as_double](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L542)
 
 
 <a id="method-capi_099616cade140962"></a>
@@ -234,7 +240,7 @@ document\binary\cmp\cmp_object_as_double(input_obj input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Декодированный объект MessagePack: тип, скалярное значение либо длина контейнера. † |
 | `type` | `@int8_t` | — |
 | `size` | `@uint32_t` | — |
 
@@ -256,7 +262,7 @@ document\binary\cmp\cmp_object_as_ext(input_obj input_type input_size)
 
 Источник: [cmp.h:548](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L548)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_object_as_ext](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L548)
 
 
 <a id="method-capi_6b360e7e2776082f"></a>
@@ -266,7 +272,7 @@ document\binary\cmp\cmp_object_as_ext(input_obj input_type input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Декодированный объект MessagePack: тип, скалярное значение либо длина контейнера. † |
 | `f` | `@float` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -287,7 +293,7 @@ document\binary\cmp\cmp_object_as_float(input_obj input_f)
 
 Источник: [cmp.h:541](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L541)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_object_as_float](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L541)
 
 
 <a id="method-capi_d80f076aa2057ba9"></a>
@@ -297,7 +303,7 @@ document\binary\cmp\cmp_object_as_float(input_obj input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Декодированный объект MessagePack: тип, скалярное значение либо длина контейнера. † |
 | `i` | `@int32_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -318,7 +324,7 @@ document\binary\cmp\cmp_object_as_int(input_obj input_i)
 
 Источник: [cmp.h:533](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L533)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_object_as_int](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L533)
 
 
 <a id="method-capi_0fc31368ad0faa54"></a>
@@ -328,7 +334,7 @@ document\binary\cmp\cmp_object_as_int(input_obj input_i)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Декодированный объект MessagePack: тип, скалярное значение либо длина контейнера. † |
 | `d` | `@int64_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -349,7 +355,7 @@ document\binary\cmp\cmp_object_as_long(input_obj input_d)
 
 Источник: [cmp.h:534](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L534)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_object_as_long](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L534)
 
 
 <a id="method-capi_1b573a2e8fa7660f"></a>
@@ -359,7 +365,7 @@ document\binary\cmp\cmp_object_as_long(input_obj input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Декодированный объект MessagePack: тип, скалярное значение либо длина контейнера. † |
 | `size` | `@uint32_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -380,7 +386,7 @@ document\binary\cmp\cmp_object_as_map(input_obj input_size)
 
 Источник: [cmp.h:547](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L547)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_object_as_map](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L547)
 
 
 <a id="method-capi_d654b1afb8f02b91"></a>
@@ -390,7 +396,7 @@ document\binary\cmp\cmp_object_as_map(input_obj input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Декодированный объект MessagePack: тип, скалярное значение либо длина контейнера. † |
 | `s` | `@int16_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -411,7 +417,7 @@ document\binary\cmp\cmp_object_as_short(input_obj input_s)
 
 Источник: [cmp.h:532](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L532)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_object_as_short](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L532)
 
 
 <a id="method-capi_442eb744dfa1c7d2"></a>
@@ -421,7 +427,7 @@ document\binary\cmp\cmp_object_as_short(input_obj input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Декодированный объект MessagePack: тип, скалярное значение либо длина контейнера. † |
 | `d` | `@int64_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -442,7 +448,7 @@ document\binary\cmp\cmp_object_as_sinteger(input_obj input_d)
 
 Источник: [cmp.h:535](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L535)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_object_as_sinteger](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L535)
 
 
 <a id="method-capi_fa39518565586329"></a>
@@ -452,7 +458,7 @@ document\binary\cmp\cmp_object_as_sinteger(input_obj input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Декодированный объект MessagePack: тип, скалярное значение либо длина контейнера. † |
 | `size` | `@uint32_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -473,7 +479,7 @@ document\binary\cmp\cmp_object_as_str(input_obj input_size)
 
 Источник: [cmp.h:544](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L544)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_object_as_str](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L544)
 
 
 <a id="method-capi_3007fc834a02c3ff"></a>
@@ -483,7 +489,7 @@ document\binary\cmp\cmp_object_as_str(input_obj input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Декодированный объект MessagePack: тип, скалярное значение либо длина контейнера. † |
 | `c` | `@uint8_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -504,7 +510,7 @@ document\binary\cmp\cmp_object_as_uchar(input_obj input_c)
 
 Источник: [cmp.h:536](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L536)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_object_as_uchar](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L536)
 
 
 <a id="method-capi_883053314cf11aa8"></a>
@@ -514,7 +520,7 @@ document\binary\cmp\cmp_object_as_uchar(input_obj input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Декодированный объект MessagePack: тип, скалярное значение либо длина контейнера. † |
 | `i` | `@uint32_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -535,7 +541,7 @@ document\binary\cmp\cmp_object_as_uint(input_obj input_i)
 
 Источник: [cmp.h:538](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L538)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_object_as_uint](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L538)
 
 
 <a id="method-capi_fdcd079d931ab1d3"></a>
@@ -545,7 +551,7 @@ document\binary\cmp\cmp_object_as_uint(input_obj input_i)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Декодированный объект MessagePack: тип, скалярное значение либо длина контейнера. † |
 | `u` | `@uint64_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -566,7 +572,7 @@ document\binary\cmp\cmp_object_as_uinteger(input_obj input_u)
 
 Источник: [cmp.h:540](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L540)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_object_as_uinteger](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L540)
 
 
 <a id="method-capi_6d6babbc95cdf40b"></a>
@@ -576,7 +582,7 @@ document\binary\cmp\cmp_object_as_uinteger(input_obj input_u)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Декодированный объект MessagePack: тип, скалярное значение либо длина контейнера. † |
 | `u` | `@uint64_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -597,7 +603,7 @@ document\binary\cmp\cmp_object_as_ulong(input_obj input_u)
 
 Источник: [cmp.h:539](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L539)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_object_as_ulong](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L539)
 
 
 <a id="method-capi_6a6599d19c1ae86e"></a>
@@ -607,7 +613,7 @@ document\binary\cmp\cmp_object_as_ulong(input_obj input_u)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Декодированный объект MessagePack: тип, скалярное значение либо длина контейнера. † |
 | `s` | `@uint16_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -628,7 +634,7 @@ document\binary\cmp\cmp_object_as_ushort(input_obj input_s)
 
 Источник: [cmp.h:537](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L537)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_object_as_ushort](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L537)
 
 
 <a id="method-capi_91b77528e98c2eed"></a>
@@ -638,7 +644,7 @@ document\binary\cmp\cmp_object_as_ushort(input_obj input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Декодированный объект MessagePack: тип, скалярное значение либо длина контейнера. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -658,7 +664,7 @@ document\binary\cmp\cmp_object_is_array(input_obj)
 
 Источник: [cmp.h:527](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L527)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_object_is_array](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L527)
 
 
 <a id="method-capi_f72b4aa6c9a1cfce"></a>
@@ -668,7 +674,7 @@ document\binary\cmp\cmp_object_is_array(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Декодированный объект MessagePack: тип, скалярное значение либо длина контейнера. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -688,7 +694,7 @@ document\binary\cmp\cmp_object_is_bin(input_obj)
 
 Источник: [cmp.h:526](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L526)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_object_is_bin](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L526)
 
 
 <a id="method-capi_00fbcc382aa185d3"></a>
@@ -698,7 +704,7 @@ document\binary\cmp\cmp_object_is_bin(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Декодированный объект MessagePack: тип, скалярное значение либо длина контейнера. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -718,7 +724,7 @@ document\binary\cmp\cmp_object_is_bool(input_obj)
 
 Источник: [cmp.h:524](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L524)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_object_is_bool](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L524)
 
 
 <a id="method-capi_ad8d08967e7cc141"></a>
@@ -728,7 +734,7 @@ document\binary\cmp\cmp_object_is_bool(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Декодированный объект MessagePack: тип, скалярное значение либо длина контейнера. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -748,7 +754,7 @@ document\binary\cmp\cmp_object_is_char(input_obj)
 
 Источник: [cmp.h:511](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L511)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_object_is_char](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L511)
 
 
 <a id="method-capi_56eefb40807336ef"></a>
@@ -758,7 +764,7 @@ document\binary\cmp\cmp_object_is_char(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Декодированный объект MessagePack: тип, скалярное значение либо длина контейнера. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -778,7 +784,7 @@ document\binary\cmp\cmp_object_is_double(input_obj)
 
 Источник: [cmp.h:522](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L522)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_object_is_double](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L522)
 
 
 <a id="method-capi_01aefe347850432f"></a>
@@ -788,7 +794,7 @@ document\binary\cmp\cmp_object_is_double(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Декодированный объект MessagePack: тип, скалярное значение либо длина контейнера. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -808,7 +814,7 @@ document\binary\cmp\cmp_object_is_ext(input_obj)
 
 Источник: [cmp.h:529](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L529)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_object_is_ext](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L529)
 
 
 <a id="method-capi_92faedb4bd201a55"></a>
@@ -818,7 +824,7 @@ document\binary\cmp\cmp_object_is_ext(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Декодированный объект MessagePack: тип, скалярное значение либо длина контейнера. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -838,7 +844,7 @@ document\binary\cmp\cmp_object_is_float(input_obj)
 
 Источник: [cmp.h:521](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L521)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_object_is_float](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L521)
 
 
 <a id="method-capi_17b1de9630b7c7c5"></a>
@@ -848,7 +854,7 @@ document\binary\cmp\cmp_object_is_float(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Декодированный объект MessagePack: тип, скалярное значение либо длина контейнера. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -868,7 +874,7 @@ document\binary\cmp\cmp_object_is_int(input_obj)
 
 Источник: [cmp.h:513](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L513)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_object_is_int](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L513)
 
 
 <a id="method-capi_46221a274e9be8e1"></a>
@@ -911,6 +917,8 @@ document\binary\cmp\cmp_object_is_long(input_obj)
 
 Источник: [cmp.c:3066](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.c#L3066) · [cmp.h:514](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L514)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_object_is_long](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L514)
+
 
 <a id="method-capi_21d879cc75dcaa27"></a>
 ## `cmp_object_is_map`
@@ -919,7 +927,7 @@ document\binary\cmp\cmp_object_is_long(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Декодированный объект MessagePack: тип, скалярное значение либо длина контейнера. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -939,7 +947,7 @@ document\binary\cmp\cmp_object_is_map(input_obj)
 
 Источник: [cmp.h:528](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L528)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_object_is_map](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L528)
 
 
 <a id="method-capi_6a53fb22002fd686"></a>
@@ -949,7 +957,7 @@ document\binary\cmp\cmp_object_is_map(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Декодированный объект MessagePack: тип, скалярное значение либо длина контейнера. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -969,7 +977,7 @@ document\binary\cmp\cmp_object_is_nil(input_obj)
 
 Источник: [cmp.h:523](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L523)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_object_is_nil](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L523)
 
 
 <a id="method-capi_b1f5869b26b1c635"></a>
@@ -979,7 +987,7 @@ document\binary\cmp\cmp_object_is_nil(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Декодированный объект MessagePack: тип, скалярное значение либо длина контейнера. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -999,7 +1007,7 @@ document\binary\cmp\cmp_object_is_short(input_obj)
 
 Источник: [cmp.h:512](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L512)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_object_is_short](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L512)
 
 
 <a id="method-capi_41246de74ca34323"></a>
@@ -1009,7 +1017,7 @@ document\binary\cmp\cmp_object_is_short(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Декодированный объект MessagePack: тип, скалярное значение либо длина контейнера. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -1029,7 +1037,7 @@ document\binary\cmp\cmp_object_is_sinteger(input_obj)
 
 Источник: [cmp.h:515](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L515)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_object_is_sinteger](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L515)
 
 
 <a id="method-capi_1ac5dff37f26a81e"></a>
@@ -1039,7 +1047,7 @@ document\binary\cmp\cmp_object_is_sinteger(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Декодированный объект MessagePack: тип, скалярное значение либо длина контейнера. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -1059,7 +1067,7 @@ document\binary\cmp\cmp_object_is_str(input_obj)
 
 Источник: [cmp.h:525](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L525)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_object_is_str](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L525)
 
 
 <a id="method-capi_7bba487c44e95017"></a>
@@ -1069,7 +1077,7 @@ document\binary\cmp\cmp_object_is_str(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Декодированный объект MessagePack: тип, скалярное значение либо длина контейнера. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -1089,7 +1097,7 @@ document\binary\cmp\cmp_object_is_uchar(input_obj)
 
 Источник: [cmp.h:516](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L516)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_object_is_uchar](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L516)
 
 
 <a id="method-capi_b0b69161659ae720"></a>
@@ -1099,7 +1107,7 @@ document\binary\cmp\cmp_object_is_uchar(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Декодированный объект MessagePack: тип, скалярное значение либо длина контейнера. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -1119,7 +1127,7 @@ document\binary\cmp\cmp_object_is_uint(input_obj)
 
 Источник: [cmp.h:518](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L518)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_object_is_uint](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L518)
 
 
 <a id="method-capi_a63029ee591e75fe"></a>
@@ -1129,7 +1137,7 @@ document\binary\cmp\cmp_object_is_uint(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Декодированный объект MessagePack: тип, скалярное значение либо длина контейнера. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -1149,7 +1157,7 @@ document\binary\cmp\cmp_object_is_uinteger(input_obj)
 
 Источник: [cmp.h:520](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L520)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_object_is_uinteger](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L520)
 
 
 <a id="method-capi_ff0157105cb8d1d3"></a>
@@ -1159,7 +1167,7 @@ document\binary\cmp\cmp_object_is_uinteger(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Декодированный объект MessagePack: тип, скалярное значение либо длина контейнера. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -1179,7 +1187,7 @@ document\binary\cmp\cmp_object_is_ulong(input_obj)
 
 Источник: [cmp.h:519](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L519)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_object_is_ulong](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L519)
 
 
 <a id="method-capi_d1e4a15e0b84f446"></a>
@@ -1189,7 +1197,7 @@ document\binary\cmp\cmp_object_is_ulong(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `@const_cmp_object_t` | — |
+| `obj` | `@const_cmp_object_t` | Декодированный объект MessagePack: тип, скалярное значение либо длина контейнера. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -1209,7 +1217,7 @@ document\binary\cmp\cmp_object_is_ushort(input_obj)
 
 Источник: [cmp.h:517](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L517)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_object_is_ushort](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L517)
 
 
 <a id="method-capi_e546ee344773b4e7"></a>
@@ -1219,8 +1227,8 @@ document\binary\cmp\cmp_object_is_ushort(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
-| `obj` | `@const_cmp_object_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
+| `obj` | `@const_cmp_object_t` | Декодированный объект MessagePack: тип, скалярное значение либо длина контейнера. † |
 | `data` | `@` | — |
 | `buf_size` | `uint32_t` | — |
 
@@ -1242,7 +1250,7 @@ document\binary\cmp\cmp_object_to_bin(input_ctx input_obj input_data input_buf_s
 
 Источник: [cmp.h:551](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L551)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_object_to_bin](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L551)
 
 
 <a id="method-capi_052002edec359ef7"></a>
@@ -1252,8 +1260,8 @@ document\binary\cmp\cmp_object_to_bin(input_ctx input_obj input_data input_buf_s
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
-| `obj` | `@const_cmp_object_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
+| `obj` | `@const_cmp_object_t` | Декодированный объект MessagePack: тип, скалярное значение либо длина контейнера. † |
 | `data` | `@char` | — |
 | `buf_size` | `uint32_t` | — |
 
@@ -1275,7 +1283,7 @@ document\binary\cmp\cmp_object_to_str(input_ctx input_obj input_data input_buf_s
 
 Источник: [cmp.h:550](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L550)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_object_to_str](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L550)
 
 
 <a id="method-capi_22f8817c61e3d3ba"></a>
@@ -1285,7 +1293,7 @@ document\binary\cmp\cmp_object_to_str(input_ctx input_obj input_data input_buf_s
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `size` | `@uint32_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -1308,6 +1316,8 @@ document\binary\cmp\cmp_read_array(input_ctx input_size)
 
 Источник: [cmp.h:311](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L311) · [cmp.h:312](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L312)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_array](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L312)
+
 
 <a id="method-capi_7220f2a38690864d"></a>
 ## `cmp_read_bin`
@@ -1316,7 +1326,7 @@ document\binary\cmp\cmp_read_array(input_ctx input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `data` | `@` | — |
 | `size` | `@uint32_t` | — |
 
@@ -1340,6 +1350,8 @@ document\binary\cmp\cmp_read_bin(input_ctx input_data input_size)
 
 Источник: [cmp.h:308](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L308) · [cmp.h:309](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L309)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_bin](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L309)
+
 
 <a id="method-capi_84ad69c964891e61"></a>
 ## `cmp_read_bin_size`
@@ -1348,7 +1360,7 @@ document\binary\cmp\cmp_read_bin(input_ctx input_data input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `size` | `@uint32_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -1371,6 +1383,8 @@ document\binary\cmp\cmp_read_bin_size(input_ctx input_size)
 
 Источник: [cmp.h:305](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L305) · [cmp.h:306](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L306)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_bin_size](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L306)
+
 
 <a id="method-capi_84d40b2abdd0f6e5"></a>
 ## `cmp_read_bool`
@@ -1379,7 +1393,7 @@ document\binary\cmp\cmp_read_bin_size(input_ctx input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `b` | `@native_bool` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -1402,6 +1416,8 @@ document\binary\cmp\cmp_read_bool(input_ctx input_b)
 
 Источник: [cmp.h:287](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L287) · [cmp.h:288](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L288)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_bool](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L288)
+
 
 <a id="method-capi_83de7996539440de"></a>
 ## `cmp_read_bool_as_u8`
@@ -1410,7 +1426,7 @@ document\binary\cmp\cmp_read_bool(input_ctx input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `b` | `@uint8_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -1433,6 +1449,8 @@ document\binary\cmp\cmp_read_bool_as_u8(input_ctx input_b)
 
 Источник: [cmp.h:290](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L290) · [cmp.h:294](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L294)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_bool_as_u8](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L294)
+
 
 <a id="method-capi_10dc3be6cc15a17a"></a>
 ## `cmp_read_char`
@@ -1441,7 +1459,7 @@ document\binary\cmp\cmp_read_bool_as_u8(input_ctx input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `c` | `@int8_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -1464,6 +1482,8 @@ document\binary\cmp\cmp_read_char(input_ctx input_c)
 
 Источник: [cmp.h:246](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L246) · [cmp.h:247](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L247)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_char](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L247)
+
 
 <a id="method-capi_cd203e526f8457d0"></a>
 ## `cmp_read_decimal`
@@ -1472,7 +1492,7 @@ document\binary\cmp\cmp_read_char(input_ctx input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `d` | `@double` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -1495,6 +1515,8 @@ document\binary\cmp\cmp_read_decimal(input_ctx input_d)
 
 Источник: [cmp.h:276](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L276) · [cmp.h:281](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L281)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_decimal](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L281)
+
 
 <a id="method-capi_3d74fceccddab0d3"></a>
 ## `cmp_read_double`
@@ -1503,7 +1525,7 @@ document\binary\cmp\cmp_read_decimal(input_ctx input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `d` | `@double` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -1524,7 +1546,7 @@ document\binary\cmp\cmp_read_double(input_ctx input_d)
 
 Источник: [cmp.h:484](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L484)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_double](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L484)
 
 
 <a id="method-capi_8a0537806914a32c"></a>
@@ -1534,7 +1556,7 @@ document\binary\cmp\cmp_read_double(input_ctx input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `type` | `@int8_t` | — |
 | `size` | `@uint32_t` | — |
 | `data` | `@` | — |
@@ -1559,6 +1581,8 @@ document\binary\cmp\cmp_read_ext(input_ctx input_type input_size input_data)
 
 Источник: [cmp.h:320](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L320) · [cmp.h:321](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L321)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_ext](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L321)
+
 
 <a id="method-capi_2bb7e4a7d205b27a"></a>
 ## `cmp_read_ext16`
@@ -1567,7 +1591,7 @@ document\binary\cmp\cmp_read_ext(input_ctx input_type input_size input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `type` | `@int8_t` | — |
 | `size` | `@uint16_t` | — |
 | `data` | `@` | — |
@@ -1590,7 +1614,7 @@ document\binary\cmp\cmp_read_ext16(input_ctx input_type input_size input_data)
 
 Источник: [cmp.h:501](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L501)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_ext16](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L501)
 
 
 <a id="method-capi_b59c60a9923f76a9"></a>
@@ -1600,7 +1624,7 @@ document\binary\cmp\cmp_read_ext16(input_ctx input_type input_size input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `type` | `@int8_t` | — |
 | `size` | `@uint16_t` | — |
 
@@ -1622,7 +1646,7 @@ document\binary\cmp\cmp_read_ext16_marker(input_ctx input_type input_size)
 
 Источник: [cmp.h:500](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L500)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_ext16_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L500)
 
 
 <a id="method-capi_129ac3d148b97f9c"></a>
@@ -1632,7 +1656,7 @@ document\binary\cmp\cmp_read_ext16_marker(input_ctx input_type input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `type` | `@int8_t` | — |
 | `size` | `@uint32_t` | — |
 | `data` | `@` | — |
@@ -1655,7 +1679,7 @@ document\binary\cmp\cmp_read_ext32(input_ctx input_type input_size input_data)
 
 Источник: [cmp.h:503](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L503)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_ext32](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L503)
 
 
 <a id="method-capi_3cee855ee91387f2"></a>
@@ -1665,7 +1689,7 @@ document\binary\cmp\cmp_read_ext32(input_ctx input_type input_size input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `type` | `@int8_t` | — |
 | `size` | `@uint32_t` | — |
 
@@ -1687,7 +1711,7 @@ document\binary\cmp\cmp_read_ext32_marker(input_ctx input_type input_size)
 
 Источник: [cmp.h:502](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L502)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_ext32_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L502)
 
 
 <a id="method-capi_60f435cd58d7a79c"></a>
@@ -1697,7 +1721,7 @@ document\binary\cmp\cmp_read_ext32_marker(input_ctx input_type input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `type` | `@int8_t` | — |
 | `size` | `@uint8_t` | — |
 | `data` | `@` | — |
@@ -1720,7 +1744,7 @@ document\binary\cmp\cmp_read_ext8(input_ctx input_type input_size input_data)
 
 Источник: [cmp.h:499](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L499)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_ext8](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L499)
 
 
 <a id="method-capi_54b7c40f758854bd"></a>
@@ -1730,7 +1754,7 @@ document\binary\cmp\cmp_read_ext8(input_ctx input_type input_size input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `type` | `@int8_t` | — |
 | `size` | `@uint8_t` | — |
 
@@ -1752,7 +1776,7 @@ document\binary\cmp\cmp_read_ext8_marker(input_ctx input_type input_size)
 
 Источник: [cmp.h:498](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L498)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_ext8_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L498)
 
 
 <a id="method-capi_fef7bf9cb72772a6"></a>
@@ -1762,7 +1786,7 @@ document\binary\cmp\cmp_read_ext8_marker(input_ctx input_type input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `type` | `@int8_t` | — |
 | `size` | `@uint32_t` | — |
 
@@ -1786,6 +1810,8 @@ document\binary\cmp\cmp_read_ext_marker(input_ctx input_type input_size)
 
 Источник: [cmp.h:317](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L317) · [cmp.h:318](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L318)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_ext_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L318)
+
 
 <a id="method-capi_2926223a009f50f0"></a>
 ## `cmp_read_fixext1`
@@ -1794,7 +1820,7 @@ document\binary\cmp\cmp_read_ext_marker(input_ctx input_type input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `type` | `@int8_t` | — |
 | `data` | `@` | — |
 
@@ -1816,7 +1842,7 @@ document\binary\cmp\cmp_read_fixext1(input_ctx input_type input_data)
 
 Источник: [cmp.h:488](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L488)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_fixext1](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L488)
 
 
 <a id="method-capi_8f2b5e983bb08fc5"></a>
@@ -1826,7 +1852,7 @@ document\binary\cmp\cmp_read_fixext1(input_ctx input_type input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `type` | `@int8_t` | — |
 | `data` | `@` | — |
 
@@ -1848,7 +1874,7 @@ document\binary\cmp\cmp_read_fixext16(input_ctx input_type input_data)
 
 Источник: [cmp.h:496](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L496)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_fixext16](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L496)
 
 
 <a id="method-capi_a90b7bcad1e71f92"></a>
@@ -1858,7 +1884,7 @@ document\binary\cmp\cmp_read_fixext16(input_ctx input_type input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `type` | `@int8_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -1879,7 +1905,7 @@ document\binary\cmp\cmp_read_fixext16_marker(input_ctx input_type)
 
 Источник: [cmp.h:495](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L495)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_fixext16_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L495)
 
 
 <a id="method-capi_d079766e66ff1e7e"></a>
@@ -1889,7 +1915,7 @@ document\binary\cmp\cmp_read_fixext16_marker(input_ctx input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `type` | `@int8_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -1910,7 +1936,7 @@ document\binary\cmp\cmp_read_fixext1_marker(input_ctx input_type)
 
 Источник: [cmp.h:487](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L487)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_fixext1_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L487)
 
 
 <a id="method-capi_7ba8c85e586a504e"></a>
@@ -1920,7 +1946,7 @@ document\binary\cmp\cmp_read_fixext1_marker(input_ctx input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `type` | `@int8_t` | — |
 | `data` | `@` | — |
 
@@ -1942,7 +1968,7 @@ document\binary\cmp\cmp_read_fixext2(input_ctx input_type input_data)
 
 Источник: [cmp.h:490](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L490)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_fixext2](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L490)
 
 
 <a id="method-capi_849012147dd26c29"></a>
@@ -1952,7 +1978,7 @@ document\binary\cmp\cmp_read_fixext2(input_ctx input_type input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `type` | `@int8_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -1973,7 +1999,7 @@ document\binary\cmp\cmp_read_fixext2_marker(input_ctx input_type)
 
 Источник: [cmp.h:489](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L489)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_fixext2_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L489)
 
 
 <a id="method-capi_6b913f724dc83d07"></a>
@@ -1983,7 +2009,7 @@ document\binary\cmp\cmp_read_fixext2_marker(input_ctx input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `type` | `@int8_t` | — |
 | `data` | `@` | — |
 
@@ -2005,7 +2031,7 @@ document\binary\cmp\cmp_read_fixext4(input_ctx input_type input_data)
 
 Источник: [cmp.h:492](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L492)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_fixext4](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L492)
 
 
 <a id="method-capi_2e2daa0b1e32d56f"></a>
@@ -2015,7 +2041,7 @@ document\binary\cmp\cmp_read_fixext4(input_ctx input_type input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `type` | `@int8_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -2036,7 +2062,7 @@ document\binary\cmp\cmp_read_fixext4_marker(input_ctx input_type)
 
 Источник: [cmp.h:491](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L491)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_fixext4_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L491)
 
 
 <a id="method-capi_a53d847888eb325b"></a>
@@ -2046,7 +2072,7 @@ document\binary\cmp\cmp_read_fixext4_marker(input_ctx input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `type` | `@int8_t` | — |
 | `data` | `@` | — |
 
@@ -2068,7 +2094,7 @@ document\binary\cmp\cmp_read_fixext8(input_ctx input_type input_data)
 
 Источник: [cmp.h:494](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L494)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_fixext8](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L494)
 
 
 <a id="method-capi_2e4ec09e597106dd"></a>
@@ -2078,7 +2104,7 @@ document\binary\cmp\cmp_read_fixext8(input_ctx input_type input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `type` | `@int8_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -2099,7 +2125,7 @@ document\binary\cmp\cmp_read_fixext8_marker(input_ctx input_type)
 
 Источник: [cmp.h:493](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L493)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_fixext8_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L493)
 
 
 <a id="method-capi_91e58b5bb6d7beff"></a>
@@ -2109,7 +2135,7 @@ document\binary\cmp\cmp_read_fixext8_marker(input_ctx input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `f` | `@float` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -2130,7 +2156,7 @@ document\binary\cmp\cmp_read_float(input_ctx input_f)
 
 Источник: [cmp.h:483](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L483)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_float](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L483)
 
 
 <a id="method-capi_3514fd0c28e1008c"></a>
@@ -2140,7 +2166,7 @@ document\binary\cmp\cmp_read_float(input_ctx input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `i` | `@int32_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -2163,6 +2189,8 @@ document\binary\cmp\cmp_read_int(input_ctx input_i)
 
 Источник: [cmp.h:252](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L252) · [cmp.h:253](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L253)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_int](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L253)
+
 
 <a id="method-capi_1b54c8c3fd10a8d6"></a>
 ## `cmp_read_integer`
@@ -2171,7 +2199,7 @@ document\binary\cmp\cmp_read_int(input_ctx input_i)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `d` | `@int64_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -2194,6 +2222,8 @@ document\binary\cmp\cmp_read_integer(input_ctx input_d)
 
 Источник: [cmp.h:258](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L258) · [cmp.h:259](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L259)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_integer](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L259)
+
 
 <a id="method-capi_66826444ede93677"></a>
 ## `cmp_read_long`
@@ -2202,7 +2232,7 @@ document\binary\cmp\cmp_read_integer(input_ctx input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `d` | `@int64_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -2225,6 +2255,8 @@ document\binary\cmp\cmp_read_long(input_ctx input_d)
 
 Источник: [cmp.h:255](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L255) · [cmp.h:256](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L256)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_long](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L256)
+
 
 <a id="method-capi_2240241f04c0eaf3"></a>
 ## `cmp_read_map`
@@ -2233,7 +2265,7 @@ document\binary\cmp\cmp_read_long(input_ctx input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `size` | `@uint32_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -2256,6 +2288,8 @@ document\binary\cmp\cmp_read_map(input_ctx input_size)
 
 Источник: [cmp.h:314](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L314) · [cmp.h:315](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L315)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_map](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L315)
+
 
 <a id="method-capi_8f813f73ae5de48f"></a>
 ## `cmp_read_nfix`
@@ -2264,7 +2298,7 @@ document\binary\cmp\cmp_read_map(input_ctx input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `c` | `@int8_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -2285,7 +2319,7 @@ document\binary\cmp\cmp_read_nfix(input_ctx input_c)
 
 Источник: [cmp.h:468](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L468)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_nfix](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L468)
 
 
 <a id="method-capi_3a911def11096667"></a>
@@ -2295,7 +2329,7 @@ document\binary\cmp\cmp_read_nfix(input_ctx input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -2317,6 +2351,8 @@ document\binary\cmp\cmp_read_nil(input_ctx)
 
 Источник: [cmp.h:284](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L284) · [cmp.h:285](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L285)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_nil](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L285)
+
 
 <a id="method-capi_a9b0ed096c10b257"></a>
 ## `cmp_read_object`
@@ -2325,8 +2361,8 @@ document\binary\cmp\cmp_read_nil(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
-| `obj` | `@cmp_object_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
+| `obj` | `@cmp_object_t` | Декодированный объект MessagePack: тип, скалярное значение либо длина контейнера. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -2348,6 +2384,8 @@ document\binary\cmp\cmp_read_object(input_ctx input_obj)
 
 Источник: [cmp.h:323](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L323) · [cmp.h:324](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L324)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_object](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L324)
+
 
 <a id="method-capi_cec189b9f883e14b"></a>
 ## `cmp_read_pfix`
@@ -2356,7 +2394,7 @@ document\binary\cmp\cmp_read_object(input_ctx input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `c` | `@uint8_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -2377,7 +2415,7 @@ document\binary\cmp\cmp_read_pfix(input_ctx input_c)
 
 Источник: [cmp.h:467](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L467)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_pfix](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L467)
 
 
 <a id="method-capi_27a175e70d4ebdf1"></a>
@@ -2387,7 +2425,7 @@ document\binary\cmp\cmp_read_pfix(input_ctx input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `s` | `@int16_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -2408,7 +2446,7 @@ document\binary\cmp\cmp_read_s16(input_ctx input_s)
 
 Источник: [cmp.h:472](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L472)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_s16](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L472)
 
 
 <a id="method-capi_cbc8f9742152c0c4"></a>
@@ -2418,7 +2456,7 @@ document\binary\cmp\cmp_read_s16(input_ctx input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `i` | `@int32_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -2439,7 +2477,7 @@ document\binary\cmp\cmp_read_s32(input_ctx input_i)
 
 Источник: [cmp.h:473](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L473)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_s32](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L473)
 
 
 <a id="method-capi_0d3ffc3d55f93dea"></a>
@@ -2449,7 +2487,7 @@ document\binary\cmp\cmp_read_s32(input_ctx input_i)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `l` | `@int64_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -2470,7 +2508,7 @@ document\binary\cmp\cmp_read_s64(input_ctx input_l)
 
 Источник: [cmp.h:474](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L474)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_s64](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L474)
 
 
 <a id="method-capi_0b04e0e93a8b6347"></a>
@@ -2480,7 +2518,7 @@ document\binary\cmp\cmp_read_s64(input_ctx input_l)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `c` | `@int8_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -2501,7 +2539,7 @@ document\binary\cmp\cmp_read_s8(input_ctx input_c)
 
 Источник: [cmp.h:471](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L471)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_s8](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L471)
 
 
 <a id="method-capi_9f5da3766fb9eceb"></a>
@@ -2511,7 +2549,7 @@ document\binary\cmp\cmp_read_s8(input_ctx input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `c` | `@int8_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -2532,7 +2570,7 @@ document\binary\cmp\cmp_read_sfix(input_ctx input_c)
 
 Источник: [cmp.h:470](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L470)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_sfix](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L470)
 
 
 <a id="method-capi_d523b9e2044b9340"></a>
@@ -2542,7 +2580,7 @@ document\binary\cmp\cmp_read_sfix(input_ctx input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `s` | `@int16_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -2565,6 +2603,8 @@ document\binary\cmp\cmp_read_short(input_ctx input_s)
 
 Источник: [cmp.h:249](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L249) · [cmp.h:250](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L250)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_short](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L250)
+
 
 <a id="method-capi_504de11b9f9bc047"></a>
 ## `cmp_read_str`
@@ -2573,7 +2613,7 @@ document\binary\cmp\cmp_read_short(input_ctx input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `data` | `@char` | — |
 | `size` | `@uint32_t` | — |
 
@@ -2597,6 +2637,8 @@ document\binary\cmp\cmp_read_str(input_ctx input_data input_size)
 
 Источник: [cmp.h:299](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L299) · [cmp.h:303](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L303)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_str](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L303)
+
 
 <a id="method-capi_9bb4d90b6f6703fd"></a>
 ## `cmp_read_str_size`
@@ -2605,7 +2647,7 @@ document\binary\cmp\cmp_read_str(input_ctx input_data input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `size` | `@uint32_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -2628,6 +2670,8 @@ document\binary\cmp\cmp_read_str_size(input_ctx input_size)
 
 Источник: [cmp.h:296](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L296) · [cmp.h:297](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L297)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_str_size](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L297)
+
 
 <a id="method-capi_1b61211407a14d2e"></a>
 ## `cmp_read_u16`
@@ -2636,7 +2680,7 @@ document\binary\cmp\cmp_read_str_size(input_ctx input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `s` | `@uint16_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -2657,7 +2701,7 @@ document\binary\cmp\cmp_read_u16(input_ctx input_s)
 
 Источник: [cmp.h:478](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L478)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_u16](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L478)
 
 
 <a id="method-capi_1445d21b573fe3c2"></a>
@@ -2667,7 +2711,7 @@ document\binary\cmp\cmp_read_u16(input_ctx input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `i` | `@uint32_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -2688,7 +2732,7 @@ document\binary\cmp\cmp_read_u32(input_ctx input_i)
 
 Источник: [cmp.h:479](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L479)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_u32](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L479)
 
 
 <a id="method-capi_f8486ef0446b8ffb"></a>
@@ -2698,7 +2742,7 @@ document\binary\cmp\cmp_read_u32(input_ctx input_i)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `l` | `@uint64_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -2719,7 +2763,7 @@ document\binary\cmp\cmp_read_u64(input_ctx input_l)
 
 Источник: [cmp.h:480](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L480)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_u64](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L480)
 
 
 <a id="method-capi_40373d7d56baa04c"></a>
@@ -2729,7 +2773,7 @@ document\binary\cmp\cmp_read_u64(input_ctx input_l)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `c` | `@uint8_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -2750,7 +2794,7 @@ document\binary\cmp\cmp_read_u8(input_ctx input_c)
 
 Источник: [cmp.h:477](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L477)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_u8](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L477)
 
 
 <a id="method-capi_92e1efb8f0fc47e9"></a>
@@ -2760,7 +2804,7 @@ document\binary\cmp\cmp_read_u8(input_ctx input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `c` | `@uint8_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -2783,6 +2827,8 @@ document\binary\cmp\cmp_read_uchar(input_ctx input_c)
 
 Источник: [cmp.h:261](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L261) · [cmp.h:262](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L262)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_uchar](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L262)
+
 
 <a id="method-capi_c857101430b93cef"></a>
 ## `cmp_read_ufix`
@@ -2791,7 +2837,7 @@ document\binary\cmp\cmp_read_uchar(input_ctx input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `c` | `@uint8_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -2812,7 +2858,7 @@ document\binary\cmp\cmp_read_ufix(input_ctx input_c)
 
 Источник: [cmp.h:476](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L476)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_ufix](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L476)
 
 
 <a id="method-capi_c2464ea62f5b12dc"></a>
@@ -2822,7 +2868,7 @@ document\binary\cmp\cmp_read_ufix(input_ctx input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `i` | `@uint32_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -2845,6 +2891,8 @@ document\binary\cmp\cmp_read_uint(input_ctx input_i)
 
 Источник: [cmp.h:267](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L267) · [cmp.h:268](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L268)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_uint](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L268)
+
 
 <a id="method-capi_2392dc9b597689fa"></a>
 ## `cmp_read_uinteger`
@@ -2853,7 +2901,7 @@ document\binary\cmp\cmp_read_uint(input_ctx input_i)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `u` | `@uint64_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -2876,6 +2924,8 @@ document\binary\cmp\cmp_read_uinteger(input_ctx input_u)
 
 Источник: [cmp.h:273](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L273) · [cmp.h:274](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L274)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_uinteger](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L274)
+
 
 <a id="method-capi_ce937626b4f2408a"></a>
 ## `cmp_read_ulong`
@@ -2884,7 +2934,7 @@ document\binary\cmp\cmp_read_uinteger(input_ctx input_u)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `u` | `@uint64_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -2907,6 +2957,8 @@ document\binary\cmp\cmp_read_ulong(input_ctx input_u)
 
 Источник: [cmp.h:270](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L270) · [cmp.h:271](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L271)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_ulong](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L271)
+
 
 <a id="method-capi_3565f87b8344c943"></a>
 ## `cmp_read_ushort`
@@ -2915,7 +2967,7 @@ document\binary\cmp\cmp_read_ulong(input_ctx input_u)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `s` | `@uint16_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -2938,6 +2990,8 @@ document\binary\cmp\cmp_read_ushort(input_ctx input_s)
 
 Источник: [cmp.h:264](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L264) · [cmp.h:265](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L265)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_read_ushort](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L265)
+
 
 <a id="method-capi_5b63fc542c28038f"></a>
 ## `cmp_skip_object`
@@ -2946,8 +3000,8 @@ document\binary\cmp\cmp_read_ushort(input_ctx input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
-| `obj` | `@cmp_object_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
+| `obj` | `@cmp_object_t` | Декодированный объект MessagePack: тип, скалярное значение либо длина контейнера. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -2969,6 +3023,8 @@ document\binary\cmp\cmp_skip_object(input_ctx input_obj)
 
 Источник: [cmp.h:326](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L326) · [cmp.h:336](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L336)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_skip_object](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L336)
+
 
 <a id="method-capi_493d9dc6212d2306"></a>
 ## `cmp_skip_object_flat`
@@ -2977,8 +3033,8 @@ document\binary\cmp\cmp_skip_object(input_ctx input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
-| `obj` | `@cmp_object_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
+| `obj` | `@cmp_object_t` | Декодированный объект MessagePack: тип, скалярное значение либо длина контейнера. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -3002,6 +3058,8 @@ document\binary\cmp\cmp_skip_object_flat(input_ctx input_obj)
 
 Источник: [cmp.h:338](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L338) · [cmp.h:353](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L353)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_skip_object_flat](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L353)
+
 
 <a id="method-capi_9526864fafb9fcc2"></a>
 ## `cmp_skip_object_limit`
@@ -3010,8 +3068,8 @@ document\binary\cmp\cmp_skip_object_flat(input_ctx input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
-| `obj` | `@cmp_object_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
+| `obj` | `@cmp_object_t` | Декодированный объект MessagePack: тип, скалярное значение либо длина контейнера. † |
 | `limit` | `uint32_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -3048,6 +3106,8 @@ document\binary\cmp\cmp_skip_object_limit(input_ctx input_obj input_limit)
 
 Источник: [cmp.h:365](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L365) · [cmp.h:386](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L386)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_skip_object_limit](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L386)
+
 
 <a id="method-capi_0db799b62e5aa7c1"></a>
 ## `cmp_skip_object_no_limit`
@@ -3056,7 +3116,7 @@ document\binary\cmp\cmp_skip_object_limit(input_ctx input_obj input_limit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -3080,6 +3140,8 @@ document\binary\cmp\cmp_skip_object_no_limit(input_ctx)
 
 Источник: [cmp.h:355](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L355) · [cmp.h:363](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L363)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_skip_object_no_limit](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L363)
+
 
 <a id="method-capi_09dcba533d2ecf6b"></a>
 ## `cmp_strerror`
@@ -3088,7 +3150,7 @@ document\binary\cmp\cmp_skip_object_no_limit(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 
 **Тип результата LMX:** `const_char_ptr`.
 
@@ -3109,6 +3171,8 @@ document\binary\cmp\cmp_strerror(input_ctx)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [cmp.h:147](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L147) · [cmp.h:148](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L148)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_strerror](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L148)
 
 
 <a id="method-capi_481dd9eb7c705fb6"></a>
@@ -3138,6 +3202,8 @@ document\binary\cmp\cmp_version()
 
 Источник: [cmp.h:141](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L141) · [cmp.h:142](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L142)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_version](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L142)
+
 
 <a id="method-capi_798f82f9d92ebb39"></a>
 ## `cmp_write_array`
@@ -3146,7 +3212,7 @@ document\binary\cmp\cmp_version()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `size` | `uint32_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -3169,6 +3235,8 @@ document\binary\cmp\cmp_write_array(input_ctx input_size)
 
 Источник: [cmp.h:220](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L220) · [cmp.h:221](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L221)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_array](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L221)
+
 
 <a id="method-capi_aa08e38259e058c3"></a>
 ## `cmp_write_array16`
@@ -3177,7 +3245,7 @@ document\binary\cmp\cmp_write_array(input_ctx input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `size` | `uint16_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -3198,7 +3266,7 @@ document\binary\cmp\cmp_write_array16(input_ctx input_size)
 
 Источник: [cmp.h:439](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L439)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_array16](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L439)
 
 
 <a id="method-capi_c7c04a6f37dcd583"></a>
@@ -3208,7 +3276,7 @@ document\binary\cmp\cmp_write_array16(input_ctx input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `size` | `uint32_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -3229,7 +3297,7 @@ document\binary\cmp\cmp_write_array32(input_ctx input_size)
 
 Источник: [cmp.h:440](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L440)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_array32](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L440)
 
 
 <a id="method-capi_f7319ee4b9eb8076"></a>
@@ -3239,7 +3307,7 @@ document\binary\cmp\cmp_write_array32(input_ctx input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `data` | `const_void_ptr` | — |
 | `size` | `uint32_t` | — |
 
@@ -3263,6 +3331,8 @@ document\binary\cmp\cmp_write_bin(input_ctx input_data input_size)
 
 Источник: [cmp.h:211](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L211) · [cmp.h:212](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L212)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_bin](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L212)
+
 
 <a id="method-capi_cd257871b9acd186"></a>
 ## `cmp_write_bin16`
@@ -3271,7 +3341,7 @@ document\binary\cmp\cmp_write_bin(input_ctx input_data input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `data` | `const_void_ptr` | — |
 | `size` | `uint16_t` | — |
 
@@ -3293,7 +3363,7 @@ document\binary\cmp\cmp_write_bin16(input_ctx input_data input_size)
 
 Источник: [cmp.h:434](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L434)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_bin16](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L434)
 
 
 <a id="method-capi_d69dafc0201525dd"></a>
@@ -3303,7 +3373,7 @@ document\binary\cmp\cmp_write_bin16(input_ctx input_data input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `size` | `uint16_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -3324,7 +3394,7 @@ document\binary\cmp\cmp_write_bin16_marker(input_ctx input_size)
 
 Источник: [cmp.h:433](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L433)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_bin16_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L433)
 
 
 <a id="method-capi_cab43d4d75b94f6b"></a>
@@ -3334,7 +3404,7 @@ document\binary\cmp\cmp_write_bin16_marker(input_ctx input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `data` | `const_void_ptr` | — |
 | `size` | `uint32_t` | — |
 
@@ -3356,7 +3426,7 @@ document\binary\cmp\cmp_write_bin32(input_ctx input_data input_size)
 
 Источник: [cmp.h:436](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L436)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_bin32](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L436)
 
 
 <a id="method-capi_529e6dbe75ce9b71"></a>
@@ -3366,7 +3436,7 @@ document\binary\cmp\cmp_write_bin32(input_ctx input_data input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `size` | `uint32_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -3387,7 +3457,7 @@ document\binary\cmp\cmp_write_bin32_marker(input_ctx input_size)
 
 Источник: [cmp.h:435](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L435)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_bin32_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L435)
 
 
 <a id="method-capi_ddb1239a2dd62fc1"></a>
@@ -3397,7 +3467,7 @@ document\binary\cmp\cmp_write_bin32_marker(input_ctx input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `data` | `const_void_ptr` | — |
 | `size` | `uint8_t` | — |
 
@@ -3419,7 +3489,7 @@ document\binary\cmp\cmp_write_bin8(input_ctx input_data input_size)
 
 Источник: [cmp.h:432](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L432)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_bin8](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L432)
 
 
 <a id="method-capi_c450b79a4cd29f78"></a>
@@ -3429,7 +3499,7 @@ document\binary\cmp\cmp_write_bin8(input_ctx input_data input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `size` | `uint8_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -3450,7 +3520,7 @@ document\binary\cmp\cmp_write_bin8_marker(input_ctx input_size)
 
 Источник: [cmp.h:431](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L431)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_bin8_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L431)
 
 
 <a id="method-capi_47d19190a37e840b"></a>
@@ -3460,7 +3530,7 @@ document\binary\cmp\cmp_write_bin8_marker(input_ctx input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `size` | `uint32_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -3483,6 +3553,8 @@ document\binary\cmp\cmp_write_bin_marker(input_ctx input_size)
 
 Источник: [cmp.h:214](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L214) · [cmp.h:218](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L218)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_bin_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L218)
+
 
 <a id="method-capi_b784a2e284b05fc3"></a>
 ## `cmp_write_bool`
@@ -3491,7 +3563,7 @@ document\binary\cmp\cmp_write_bin_marker(input_ctx input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `b` | `native_bool` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -3514,6 +3586,8 @@ document\binary\cmp\cmp_write_bool(input_ctx input_b)
 
 Источник: [cmp.h:173](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L173) · [cmp.h:174](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L174)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_bool](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L174)
+
 
 <a id="method-capi_28824b8a4487b1d1"></a>
 ## `cmp_write_decimal`
@@ -3522,7 +3596,7 @@ document\binary\cmp\cmp_write_bool(input_ctx input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `d` | `double` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -3545,6 +3619,8 @@ document\binary\cmp\cmp_write_decimal(input_ctx input_d)
 
 Источник: [cmp.h:156](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L156) · [cmp.h:161](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L161)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_decimal](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L161)
+
 
 <a id="method-capi_bcd5e61b1a8445df"></a>
 ## `cmp_write_double`
@@ -3553,7 +3629,7 @@ document\binary\cmp\cmp_write_decimal(input_ctx input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `d` | `double` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -3574,7 +3650,7 @@ document\binary\cmp\cmp_write_double(input_ctx input_d)
 
 Источник: [cmp.h:419](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L419)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_double](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L419)
 
 
 <a id="method-capi_3831e1bf4c984107"></a>
@@ -3584,7 +3660,7 @@ document\binary\cmp\cmp_write_double(input_ctx input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `type` | `int8_t` | — |
 | `size` | `uint32_t` | — |
 | `data` | `const_void_ptr` | — |
@@ -3609,6 +3685,8 @@ document\binary\cmp\cmp_write_ext(input_ctx input_type input_size input_data)
 
 Источник: [cmp.h:226](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L226) · [cmp.h:227](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L227)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_ext](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L227)
+
 
 <a id="method-capi_7e9e698e49a5f143"></a>
 ## `cmp_write_ext16`
@@ -3617,7 +3695,7 @@ document\binary\cmp\cmp_write_ext(input_ctx input_type input_size input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `type` | `int8_t` | — |
 | `size` | `uint16_t` | — |
 | `data` | `const_void_ptr` | — |
@@ -3640,7 +3718,7 @@ document\binary\cmp\cmp_write_ext16(input_ctx input_type input_size input_data)
 
 Источник: [cmp.h:461](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L461)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_ext16](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L461)
 
 
 <a id="method-capi_c06d5d9cbbb366bf"></a>
@@ -3650,7 +3728,7 @@ document\binary\cmp\cmp_write_ext16(input_ctx input_type input_size input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `type` | `int8_t` | — |
 | `size` | `uint16_t` | — |
 
@@ -3672,7 +3750,7 @@ document\binary\cmp\cmp_write_ext16_marker(input_ctx input_type input_size)
 
 Источник: [cmp.h:460](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L460)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_ext16_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L460)
 
 
 <a id="method-capi_616527daebee7c3d"></a>
@@ -3682,7 +3760,7 @@ document\binary\cmp\cmp_write_ext16_marker(input_ctx input_type input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `type` | `int8_t` | — |
 | `size` | `uint32_t` | — |
 | `data` | `const_void_ptr` | — |
@@ -3705,7 +3783,7 @@ document\binary\cmp\cmp_write_ext32(input_ctx input_type input_size input_data)
 
 Источник: [cmp.h:464](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L464)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_ext32](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L464)
 
 
 <a id="method-capi_b0ab43f7200f8dfb"></a>
@@ -3715,7 +3793,7 @@ document\binary\cmp\cmp_write_ext32(input_ctx input_type input_size input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `type` | `int8_t` | — |
 | `size` | `uint32_t` | — |
 
@@ -3737,7 +3815,7 @@ document\binary\cmp\cmp_write_ext32_marker(input_ctx input_type input_size)
 
 Источник: [cmp.h:463](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L463)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_ext32_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L463)
 
 
 <a id="method-capi_6bae142263d72eed"></a>
@@ -3747,7 +3825,7 @@ document\binary\cmp\cmp_write_ext32_marker(input_ctx input_type input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `type` | `int8_t` | — |
 | `size` | `uint8_t` | — |
 | `data` | `const_void_ptr` | — |
@@ -3770,7 +3848,7 @@ document\binary\cmp\cmp_write_ext8(input_ctx input_type input_size input_data)
 
 Источник: [cmp.h:458](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L458)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_ext8](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L458)
 
 
 <a id="method-capi_2e618ed425a6381b"></a>
@@ -3780,7 +3858,7 @@ document\binary\cmp\cmp_write_ext8(input_ctx input_type input_size input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `type` | `int8_t` | — |
 | `size` | `uint8_t` | — |
 
@@ -3802,7 +3880,7 @@ document\binary\cmp\cmp_write_ext8_marker(input_ctx input_type input_size)
 
 Источник: [cmp.h:457](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L457)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_ext8_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L457)
 
 
 <a id="method-capi_abf4f14fe8d5eb9b"></a>
@@ -3812,7 +3890,7 @@ document\binary\cmp\cmp_write_ext8_marker(input_ctx input_type input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `type` | `int8_t` | — |
 | `size` | `uint32_t` | — |
 
@@ -3836,6 +3914,8 @@ document\binary\cmp\cmp_write_ext_marker(input_ctx input_type input_size)
 
 Источник: [cmp.h:230](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L230) · [cmp.h:234](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L234)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_ext_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L234)
+
 
 <a id="method-capi_a983a6e7bdc377da"></a>
 ## `cmp_write_false`
@@ -3844,7 +3924,7 @@ document\binary\cmp\cmp_write_ext_marker(input_ctx input_type input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -3866,6 +3946,8 @@ document\binary\cmp\cmp_write_false(input_ctx)
 
 Источник: [cmp.h:170](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L170) · [cmp.h:171](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L171)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_false](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L171)
+
 
 <a id="method-capi_5591b46df7cfe23f"></a>
 ## `cmp_write_fixarray`
@@ -3874,7 +3956,7 @@ document\binary\cmp\cmp_write_false(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `size` | `uint8_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -3895,7 +3977,7 @@ document\binary\cmp\cmp_write_fixarray(input_ctx input_size)
 
 Источник: [cmp.h:438](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L438)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_fixarray](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L438)
 
 
 <a id="method-capi_8a2bfaef832b60d8"></a>
@@ -3905,7 +3987,7 @@ document\binary\cmp\cmp_write_fixarray(input_ctx input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `type` | `int8_t` | — |
 | `data` | `const_void_ptr` | — |
 
@@ -3927,7 +4009,7 @@ document\binary\cmp\cmp_write_fixext1(input_ctx input_type input_data)
 
 Источник: [cmp.h:447](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L447)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_fixext1](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L447)
 
 
 <a id="method-capi_b1b62887f7b19663"></a>
@@ -3937,7 +4019,7 @@ document\binary\cmp\cmp_write_fixext1(input_ctx input_type input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `type` | `int8_t` | — |
 | `data` | `const_void_ptr` | — |
 
@@ -3959,7 +4041,7 @@ document\binary\cmp\cmp_write_fixext16(input_ctx input_type input_data)
 
 Источник: [cmp.h:455](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L455)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_fixext16](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L455)
 
 
 <a id="method-capi_b4e503628c013b0a"></a>
@@ -3969,7 +4051,7 @@ document\binary\cmp\cmp_write_fixext16(input_ctx input_type input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `type` | `int8_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -3990,7 +4072,7 @@ document\binary\cmp\cmp_write_fixext16_marker(input_ctx input_type)
 
 Источник: [cmp.h:454](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L454)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_fixext16_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L454)
 
 
 <a id="method-capi_ba41197947096747"></a>
@@ -4000,7 +4082,7 @@ document\binary\cmp\cmp_write_fixext16_marker(input_ctx input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `type` | `int8_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -4021,7 +4103,7 @@ document\binary\cmp\cmp_write_fixext1_marker(input_ctx input_type)
 
 Источник: [cmp.h:446](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L446)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_fixext1_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L446)
 
 
 <a id="method-capi_2a800ce247d9cbdc"></a>
@@ -4031,7 +4113,7 @@ document\binary\cmp\cmp_write_fixext1_marker(input_ctx input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `type` | `int8_t` | — |
 | `data` | `const_void_ptr` | — |
 
@@ -4053,7 +4135,7 @@ document\binary\cmp\cmp_write_fixext2(input_ctx input_type input_data)
 
 Источник: [cmp.h:449](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L449)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_fixext2](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L449)
 
 
 <a id="method-capi_7af59ec3d236ee05"></a>
@@ -4063,7 +4145,7 @@ document\binary\cmp\cmp_write_fixext2(input_ctx input_type input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `type` | `int8_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -4084,7 +4166,7 @@ document\binary\cmp\cmp_write_fixext2_marker(input_ctx input_type)
 
 Источник: [cmp.h:448](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L448)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_fixext2_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L448)
 
 
 <a id="method-capi_bbaa73d8af176a04"></a>
@@ -4094,7 +4176,7 @@ document\binary\cmp\cmp_write_fixext2_marker(input_ctx input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `type` | `int8_t` | — |
 | `data` | `const_void_ptr` | — |
 
@@ -4116,7 +4198,7 @@ document\binary\cmp\cmp_write_fixext4(input_ctx input_type input_data)
 
 Источник: [cmp.h:451](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L451)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_fixext4](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L451)
 
 
 <a id="method-capi_f799e18d25c89f2f"></a>
@@ -4126,7 +4208,7 @@ document\binary\cmp\cmp_write_fixext4(input_ctx input_type input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `type` | `int8_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -4147,7 +4229,7 @@ document\binary\cmp\cmp_write_fixext4_marker(input_ctx input_type)
 
 Источник: [cmp.h:450](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L450)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_fixext4_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L450)
 
 
 <a id="method-capi_d4609ac2e34c47af"></a>
@@ -4157,7 +4239,7 @@ document\binary\cmp\cmp_write_fixext4_marker(input_ctx input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `type` | `int8_t` | — |
 | `data` | `const_void_ptr` | — |
 
@@ -4179,7 +4261,7 @@ document\binary\cmp\cmp_write_fixext8(input_ctx input_type input_data)
 
 Источник: [cmp.h:453](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L453)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_fixext8](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L453)
 
 
 <a id="method-capi_1a28b87a4ad856e7"></a>
@@ -4189,7 +4271,7 @@ document\binary\cmp\cmp_write_fixext8(input_ctx input_type input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `type` | `int8_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -4210,7 +4292,7 @@ document\binary\cmp\cmp_write_fixext8_marker(input_ctx input_type)
 
 Источник: [cmp.h:452](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L452)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_fixext8_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L452)
 
 
 <a id="method-capi_36a44cbd4e0e9502"></a>
@@ -4220,7 +4302,7 @@ document\binary\cmp\cmp_write_fixext8_marker(input_ctx input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `size` | `uint8_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -4241,7 +4323,7 @@ document\binary\cmp\cmp_write_fixmap(input_ctx input_size)
 
 Источник: [cmp.h:442](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L442)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_fixmap](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L442)
 
 
 <a id="method-capi_4d65966295a18e77"></a>
@@ -4251,7 +4333,7 @@ document\binary\cmp\cmp_write_fixmap(input_ctx input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `data` | `const_char_ptr` | — |
 | `size` | `uint8_t` | — |
 
@@ -4273,7 +4355,7 @@ document\binary\cmp\cmp_write_fixstr(input_ctx input_data input_size)
 
 Источник: [cmp.h:423](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L423)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_fixstr](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L423)
 
 
 <a id="method-capi_cee901a9b04e0b15"></a>
@@ -4283,7 +4365,7 @@ document\binary\cmp\cmp_write_fixstr(input_ctx input_data input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `size` | `uint8_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -4304,7 +4386,7 @@ document\binary\cmp\cmp_write_fixstr_marker(input_ctx input_size)
 
 Источник: [cmp.h:422](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L422)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_fixstr_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L422)
 
 
 <a id="method-capi_03a5dad719bd7c3b"></a>
@@ -4314,7 +4396,7 @@ document\binary\cmp\cmp_write_fixstr_marker(input_ctx input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `f` | `float` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -4335,7 +4417,7 @@ document\binary\cmp\cmp_write_float(input_ctx input_f)
 
 Источник: [cmp.h:418](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L418)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_float](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L418)
 
 
 <a id="method-capi_c92bc0c0b3b53402"></a>
@@ -4345,7 +4427,7 @@ document\binary\cmp\cmp_write_float(input_ctx input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `d` | `int64_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -4368,6 +4450,8 @@ document\binary\cmp\cmp_write_integer(input_ctx input_d)
 
 Источник: [cmp.h:150](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L150) · [cmp.h:151](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L151)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_integer](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L151)
+
 
 <a id="method-capi_587d1535266d2638"></a>
 ## `cmp_write_map`
@@ -4376,7 +4460,7 @@ document\binary\cmp\cmp_write_integer(input_ctx input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `size` | `uint32_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -4399,6 +4483,8 @@ document\binary\cmp\cmp_write_map(input_ctx input_size)
 
 Источник: [cmp.h:223](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L223) · [cmp.h:224](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L224)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_map](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L224)
+
 
 <a id="method-capi_24493c349a6ed228"></a>
 ## `cmp_write_map16`
@@ -4407,7 +4493,7 @@ document\binary\cmp\cmp_write_map(input_ctx input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `size` | `uint16_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -4428,7 +4514,7 @@ document\binary\cmp\cmp_write_map16(input_ctx input_size)
 
 Источник: [cmp.h:443](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L443)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_map16](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L443)
 
 
 <a id="method-capi_dd7be8ae41042fa6"></a>
@@ -4438,7 +4524,7 @@ document\binary\cmp\cmp_write_map16(input_ctx input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `size` | `uint32_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -4459,7 +4545,7 @@ document\binary\cmp\cmp_write_map32(input_ctx input_size)
 
 Источник: [cmp.h:444](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L444)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_map32](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L444)
 
 
 <a id="method-capi_d96adb997b6fc456"></a>
@@ -4469,7 +4555,7 @@ document\binary\cmp\cmp_write_map32(input_ctx input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `c` | `int8_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -4490,7 +4576,7 @@ document\binary\cmp\cmp_write_nfix(input_ctx input_c)
 
 Источник: [cmp.h:403](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L403)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_nfix](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L403)
 
 
 <a id="method-capi_8a6b8dfd0594c33f"></a>
@@ -4500,7 +4586,7 @@ document\binary\cmp\cmp_write_nfix(input_ctx input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -4522,6 +4608,8 @@ document\binary\cmp\cmp_write_nil(input_ctx)
 
 Источник: [cmp.h:164](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L164) · [cmp.h:165](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L165)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_nil](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L165)
+
 
 <a id="method-capi_d9ddecef8467c90d"></a>
 ## `cmp_write_object`
@@ -4530,8 +4618,8 @@ document\binary\cmp\cmp_write_nil(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
-| `obj` | `@const_cmp_object_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
+| `obj` | `@const_cmp_object_t` | Декодированный объект MessagePack: тип, скалярное значение либо длина контейнера. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -4553,6 +4641,8 @@ document\binary\cmp\cmp_write_object(input_ctx input_obj)
 
 Источник: [cmp.h:236](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L236) · [cmp.h:237](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L237)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_object](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L237)
+
 
 <a id="method-capi_48b11c380099c404"></a>
 ## `cmp_write_object_v4`
@@ -4561,8 +4651,8 @@ document\binary\cmp\cmp_write_object(input_ctx input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
-| `obj` | `@const_cmp_object_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
+| `obj` | `@const_cmp_object_t` | Декодированный объект MessagePack: тип, скалярное значение либо длина контейнера. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -4584,6 +4674,8 @@ document\binary\cmp\cmp_write_object_v4(input_ctx input_obj)
 
 Источник: [cmp.h:239](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L239) · [cmp.h:244](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L244)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_object_v4](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L244)
+
 
 <a id="method-capi_eedd40dad7a83583"></a>
 ## `cmp_write_pfix`
@@ -4592,7 +4684,7 @@ document\binary\cmp\cmp_write_object_v4(input_ctx input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `c` | `uint8_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -4613,7 +4705,7 @@ document\binary\cmp\cmp_write_pfix(input_ctx input_c)
 
 Источник: [cmp.h:402](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L402)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_pfix](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L402)
 
 
 <a id="method-capi_1fbec8cea52790c4"></a>
@@ -4623,7 +4715,7 @@ document\binary\cmp\cmp_write_pfix(input_ctx input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `s` | `int16_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -4644,7 +4736,7 @@ document\binary\cmp\cmp_write_s16(input_ctx input_s)
 
 Источник: [cmp.h:407](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L407)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_s16](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L407)
 
 
 <a id="method-capi_25953c1b0b0d750b"></a>
@@ -4654,7 +4746,7 @@ document\binary\cmp\cmp_write_s16(input_ctx input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `i` | `int32_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -4675,7 +4767,7 @@ document\binary\cmp\cmp_write_s32(input_ctx input_i)
 
 Источник: [cmp.h:408](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L408)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_s32](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L408)
 
 
 <a id="method-capi_3d24718fc35f3030"></a>
@@ -4685,7 +4777,7 @@ document\binary\cmp\cmp_write_s32(input_ctx input_i)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `l` | `int64_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -4706,7 +4798,7 @@ document\binary\cmp\cmp_write_s64(input_ctx input_l)
 
 Источник: [cmp.h:409](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L409)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_s64](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L409)
 
 
 <a id="method-capi_50867ca57f36e0f1"></a>
@@ -4716,7 +4808,7 @@ document\binary\cmp\cmp_write_s64(input_ctx input_l)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `c` | `int8_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -4737,7 +4829,7 @@ document\binary\cmp\cmp_write_s8(input_ctx input_c)
 
 Источник: [cmp.h:406](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L406)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_s8](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L406)
 
 
 <a id="method-capi_c8ff0112bfdd724f"></a>
@@ -4747,7 +4839,7 @@ document\binary\cmp\cmp_write_s8(input_ctx input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `c` | `int8_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -4768,7 +4860,7 @@ document\binary\cmp\cmp_write_sfix(input_ctx input_c)
 
 Источник: [cmp.h:405](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L405)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_sfix](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L405)
 
 
 <a id="method-capi_d98cbbd83f8b4c6f"></a>
@@ -4778,7 +4870,7 @@ document\binary\cmp\cmp_write_sfix(input_ctx input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `data` | `const_char_ptr` | — |
 | `size` | `uint32_t` | — |
 
@@ -4802,6 +4894,8 @@ document\binary\cmp\cmp_write_str(input_ctx input_data input_size)
 
 Источник: [cmp.h:182](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L182) · [cmp.h:186](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L186)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_str](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L186)
+
 
 <a id="method-capi_82f40d3ba4b38e2a"></a>
 ## `cmp_write_str16`
@@ -4810,7 +4904,7 @@ document\binary\cmp\cmp_write_str(input_ctx input_data input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `data` | `const_char_ptr` | — |
 | `size` | `uint16_t` | — |
 
@@ -4832,7 +4926,7 @@ document\binary\cmp\cmp_write_str16(input_ctx input_data input_size)
 
 Источник: [cmp.h:427](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L427)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_str16](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L427)
 
 
 <a id="method-capi_9345929c8d49aee0"></a>
@@ -4842,7 +4936,7 @@ document\binary\cmp\cmp_write_str16(input_ctx input_data input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `size` | `uint16_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -4863,7 +4957,7 @@ document\binary\cmp\cmp_write_str16_marker(input_ctx input_size)
 
 Источник: [cmp.h:426](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L426)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_str16_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L426)
 
 
 <a id="method-capi_3313000eb1c39f14"></a>
@@ -4873,7 +4967,7 @@ document\binary\cmp\cmp_write_str16_marker(input_ctx input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `data` | `const_char_ptr` | — |
 | `size` | `uint32_t` | — |
 
@@ -4895,7 +4989,7 @@ document\binary\cmp\cmp_write_str32(input_ctx input_data input_size)
 
 Источник: [cmp.h:429](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L429)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_str32](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L429)
 
 
 <a id="method-capi_9b05a96305eddb4b"></a>
@@ -4905,7 +4999,7 @@ document\binary\cmp\cmp_write_str32(input_ctx input_data input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `size` | `uint32_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -4926,7 +5020,7 @@ document\binary\cmp\cmp_write_str32_marker(input_ctx input_size)
 
 Источник: [cmp.h:428](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L428)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_str32_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L428)
 
 
 <a id="method-capi_c63e11c28651fd46"></a>
@@ -4936,7 +5030,7 @@ document\binary\cmp\cmp_write_str32_marker(input_ctx input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `data` | `const_char_ptr` | — |
 | `size` | `uint8_t` | — |
 
@@ -4958,7 +5052,7 @@ document\binary\cmp\cmp_write_str8(input_ctx input_data input_size)
 
 Источник: [cmp.h:425](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L425)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_str8](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L425)
 
 
 <a id="method-capi_8096cbc1ca38e988"></a>
@@ -4968,7 +5062,7 @@ document\binary\cmp\cmp_write_str8(input_ctx input_data input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `size` | `uint8_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -4989,7 +5083,7 @@ document\binary\cmp\cmp_write_str8_marker(input_ctx input_size)
 
 Источник: [cmp.h:424](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L424)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_str8_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L424)
 
 
 <a id="method-capi_43010949c1792447"></a>
@@ -4999,7 +5093,7 @@ document\binary\cmp\cmp_write_str8_marker(input_ctx input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `size` | `uint32_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -5022,6 +5116,8 @@ document\binary\cmp\cmp_write_str_marker(input_ctx input_size)
 
 Источник: [cmp.h:196](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L196) · [cmp.h:200](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L200)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_str_marker](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L200)
+
 
 <a id="method-capi_1eeba44b5b193d99"></a>
 ## `cmp_write_str_marker_v4`
@@ -5030,7 +5126,7 @@ document\binary\cmp\cmp_write_str_marker(input_ctx input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `size` | `uint32_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -5053,6 +5149,8 @@ document\binary\cmp\cmp_write_str_marker_v4(input_ctx input_size)
 
 Источник: [cmp.h:202](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L202) · [cmp.h:209](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L209)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_str_marker_v4](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L209)
+
 
 <a id="method-capi_49aca786596f7d3c"></a>
 ## `cmp_write_str_v4`
@@ -5061,7 +5159,7 @@ document\binary\cmp\cmp_write_str_marker_v4(input_ctx input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `data` | `const_char_ptr` | — |
 | `size` | `uint32_t` | — |
 
@@ -5085,6 +5183,8 @@ document\binary\cmp\cmp_write_str_v4(input_ctx input_data input_size)
 
 Источник: [cmp.h:188](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L188) · [cmp.h:194](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L194)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_str_v4](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L194)
+
 
 <a id="method-capi_b8a09e70b3398efd"></a>
 ## `cmp_write_true`
@@ -5093,7 +5193,7 @@ document\binary\cmp\cmp_write_str_v4(input_ctx input_data input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -5115,6 +5215,8 @@ document\binary\cmp\cmp_write_true(input_ctx)
 
 Источник: [cmp.h:167](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L167) · [cmp.h:168](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L168)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_true](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L168)
+
 
 <a id="method-capi_58d3858325613e12"></a>
 ## `cmp_write_u16`
@@ -5123,7 +5225,7 @@ document\binary\cmp\cmp_write_true(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `s` | `uint16_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -5144,7 +5246,7 @@ document\binary\cmp\cmp_write_u16(input_ctx input_s)
 
 Источник: [cmp.h:413](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L413)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_u16](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L413)
 
 
 <a id="method-capi_21fdd4ba2f3b4552"></a>
@@ -5154,7 +5256,7 @@ document\binary\cmp\cmp_write_u16(input_ctx input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `i` | `uint32_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -5175,7 +5277,7 @@ document\binary\cmp\cmp_write_u32(input_ctx input_i)
 
 Источник: [cmp.h:414](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L414)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_u32](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L414)
 
 
 <a id="method-capi_043abc8fada47c4b"></a>
@@ -5185,7 +5287,7 @@ document\binary\cmp\cmp_write_u32(input_ctx input_i)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `l` | `uint64_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -5206,7 +5308,7 @@ document\binary\cmp\cmp_write_u64(input_ctx input_l)
 
 Источник: [cmp.h:415](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L415)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_u64](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L415)
 
 
 <a id="method-capi_cb8543a1759378ee"></a>
@@ -5216,7 +5318,7 @@ document\binary\cmp\cmp_write_u64(input_ctx input_l)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `c` | `uint8_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -5237,7 +5339,7 @@ document\binary\cmp\cmp_write_u8(input_ctx input_c)
 
 Источник: [cmp.h:412](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L412)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_u8](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L412)
 
 
 <a id="method-capi_ddda511c45fb181c"></a>
@@ -5247,7 +5349,7 @@ document\binary\cmp\cmp_write_u8(input_ctx input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `b` | `uint8_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -5270,6 +5372,8 @@ document\binary\cmp\cmp_write_u8_as_bool(input_ctx input_b)
 
 Источник: [cmp.h:176](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L176) · [cmp.h:180](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L180)
 
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_u8_as_bool](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L180)
+
 
 <a id="method-capi_2ac5310d4e9e3df0"></a>
 ## `cmp_write_ufix`
@@ -5278,7 +5382,7 @@ document\binary\cmp\cmp_write_u8_as_bool(input_ctx input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `c` | `uint8_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -5299,7 +5403,7 @@ document\binary\cmp\cmp_write_ufix(input_ctx input_c)
 
 Источник: [cmp.h:411](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L411)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_ufix](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L411)
 
 
 <a id="method-capi_5ad8b72c153de5cf"></a>
@@ -5309,7 +5413,7 @@ document\binary\cmp\cmp_write_ufix(input_ctx input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@cmp_ctx_t` | — |
+| `ctx` | `@cmp_ctx_t` | Контекст ввода-вывода MessagePack, связывающий декодер или кодер с чтением, записью и пользовательскими данными. † |
 | `u` | `uint64_t` | — |
 
 **Тип результата LMX:** `native_bool`.
@@ -5331,3 +5435,5 @@ document\binary\cmp\cmp_write_uinteger(input_ctx input_u)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [cmp.h:153](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L153) · [cmp.h:154](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L154)
+
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: cmp: cmp_write_uinteger](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L154)

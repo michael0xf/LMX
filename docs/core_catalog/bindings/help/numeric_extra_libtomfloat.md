@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_87cafad4034d4a0a"></a>
 ## `mpf_abs`
 
@@ -13,8 +15,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
-| `b` | `@mp_float` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
+| `b` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 
 **LMX result type:** `int`.
 
@@ -48,6 +50,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mpf_abs.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_abs.c#L1) · [tomfloat.h:62](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L62) · [tomfloat.h:63](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L63)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_abs](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L63)
+
 
 <a id="method-capi_688b08b1817f98c5"></a>
 ## `mpf_acos`
@@ -56,8 +60,8 @@ Source: [mpf_abs.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe1003
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
-| `b` | `@mp_float` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
+| `b` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 
 **LMX result type:** `int`.
 
@@ -89,7 +93,9 @@ number\real\libtomfloat\mpf_acos(input_a input_b)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mpf_acos.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_acos.c#L1) · [tomfloat.h:97](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L97) · [tomfloat.h:97](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L97)
+Source: [mpf_acos.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_acos.c#L1) · [tomfloat.h:97](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L97)
+
+**Further reading:** [DevDocs: acos (related C operation)](https://devdocs.io/c/numeric/math/acos) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_acos](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L97)
 
 
 <a id="method-capi_ffcea5ccf6129986"></a>
@@ -99,9 +105,9 @@ Source: [mpf_acos.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe100
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
-| `b` | `@mp_float` | — |
-| `c` | `@mp_float` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
+| `b` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
+| `c` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 
 **LMX result type:** `int`.
 
@@ -133,7 +139,9 @@ number\real\libtomfloat\mpf_add(input_a input_b input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mpf_add.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_add.c#L1) · [tomfloat.h:69](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L69) · [tomfloat.h:69](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L69)
+Source: [mpf_add.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_add.c#L1) · [tomfloat.h:69](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L69)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_add](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L69)
 
 
 <a id="method-capi_f44fa6912feb2c9e"></a>
@@ -143,9 +151,9 @@ Source: [mpf_add.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe1003
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 | `b` | `long` | — |
-| `c` | `@mp_float` | — |
+| `c` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 
 **LMX result type:** `int`.
 
@@ -177,7 +185,9 @@ number\real\libtomfloat\mpf_add_d(input_a input_b input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mpf_add_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_add_d.c#L1) · [tomfloat.h:75](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L75) · [tomfloat.h:75](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L75)
+Source: [mpf_add_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_add_d.c#L1) · [tomfloat.h:75](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L75)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_add_d](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L75)
 
 
 <a id="method-capi_e70f465842658115"></a>
@@ -187,8 +197,8 @@ Source: [mpf_add_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
-| `b` | `@mp_float` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
+| `b` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 
 **LMX result type:** `int`.
 
@@ -220,7 +230,9 @@ number\real\libtomfloat\mpf_asin(input_a input_b)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mpf_asin.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_asin.c#L1) · [tomfloat.h:98](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L98) · [tomfloat.h:98](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L98)
+Source: [mpf_asin.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_asin.c#L1) · [tomfloat.h:98](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L98)
+
+**Further reading:** [DevDocs: asin (related C operation)](https://devdocs.io/c/numeric/math/asin) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_asin](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L98)
 
 
 <a id="method-capi_fc987d7507330bc2"></a>
@@ -230,8 +242,8 @@ Source: [mpf_asin.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe100
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
-| `b` | `@mp_float` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
+| `b` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 
 **LMX result type:** `int`.
 
@@ -253,7 +265,9 @@ number\real\libtomfloat\mpf_atan(input_a input_b)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mpf_atan.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_atan.c#L15) · [tomfloat.h:99](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L99) · [tomfloat.h:99](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L99)
+Source: [mpf_atan.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_atan.c#L15) · [tomfloat.h:99](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L99)
+
+**Further reading:** [DevDocs: atan (related C operation)](https://devdocs.io/c/numeric/math/atan) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_atan](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L99)
 
 
 <a id="method-capi_20240fc501ba4d4f"></a>
@@ -263,7 +277,7 @@ Source: [mpf_atan.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 
 ```c
 void mpf_clear ( mp_float * a )
@@ -293,6 +307,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mpf_clear.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_clear.c#L1) · [tomfloat.h:27](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L27)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_clear](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L27)
+
 
 <a id="method-capi_2f1b4a09677d8ef8"></a>
 ## `mpf_clear_multi`
@@ -301,8 +317,8 @@ Source: [mpf_clear.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
-| `varargs` | `[]lmx` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
+| `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
@@ -316,7 +332,7 @@ void mpf_clear_multi ( mp_float * a , ... )
 
 Source: [tomfloat.h:30](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L30)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_clear_multi](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L30)
 
 
 <a id="method-capi_48095c3c0ba9665c"></a>
@@ -326,8 +342,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
-| `b` | `@mp_float` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
+| `b` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 
 **LMX result type:** `int`.
 
@@ -361,6 +377,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mpf_cmp.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_cmp.c#L1) · [tomfloat.h:80](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L80) · [tomfloat.h:81](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L81)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_cmp](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L81)
+
 
 <a id="method-capi_2f9408b56a46ad38"></a>
 ## `mpf_cmp_d`
@@ -369,7 +387,7 @@ Source: [mpf_cmp.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe1003
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 | `b` | `long` | — |
 | `res` | `@int` | — |
 
@@ -403,6 +421,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mpf_cmp_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_cmp_d.c#L1) · [tomfloat.h:82](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L82)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_cmp_d](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L82)
+
 
 <a id="method-capi_f730f5dac6fc7c4d"></a>
 ## `mpf_const_0`
@@ -411,7 +431,7 @@ Source: [mpf_cmp_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 
 **LMX result type:** `int`.
 
@@ -435,6 +455,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mpf_const_0.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_0.c#L15) · [tomfloat.h:42](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L42) · [tomfloat.h:43](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L43)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_const_0](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L43)
+
 
 <a id="method-capi_98ca656df55090da"></a>
 ## `mpf_const_1pi`
@@ -443,7 +465,7 @@ Source: [mpf_const_0.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 
 **LMX result type:** `int`.
 
@@ -475,7 +497,9 @@ number\real\libtomfloat\mpf_const_1pi(input_a)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mpf_const_1pi.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_1pi.c#L1) · [tomfloat.h:56](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L56) · [tomfloat.h:56](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L56)
+Source: [mpf_const_1pi.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_1pi.c#L1) · [tomfloat.h:56](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L56)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_const_1pi](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L56)
 
 
 <a id="method-capi_7b0ed449f1d4ffcc"></a>
@@ -485,7 +509,7 @@ Source: [mpf_const_1pi.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 
 **LMX result type:** `int`.
 
@@ -517,7 +541,9 @@ number\real\libtomfloat\mpf_const_1r2(input_a)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mpf_const_1r2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_1r2.c#L1) · [tomfloat.h:60](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L60) · [tomfloat.h:60](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L60)
+Source: [mpf_const_1r2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_1r2.c#L1) · [tomfloat.h:60](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L60)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_const_1r2](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L60)
 
 
 <a id="method-capi_7aa952d7cb6ac57f"></a>
@@ -527,7 +553,7 @@ Source: [mpf_const_1r2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 
 **LMX result type:** `int`.
 
@@ -559,7 +585,9 @@ number\real\libtomfloat\mpf_const_2pi(input_a)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mpf_const_2pi.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_2pi.c#L1) · [tomfloat.h:57](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L57) · [tomfloat.h:57](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L57)
+Source: [mpf_const_2pi.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_2pi.c#L1) · [tomfloat.h:57](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L57)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_const_2pi](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L57)
 
 
 <a id="method-capi_c333f3df8b97b454"></a>
@@ -569,7 +597,7 @@ Source: [mpf_const_2pi.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 
 **LMX result type:** `int`.
 
@@ -601,7 +629,9 @@ number\real\libtomfloat\mpf_const_2rpi(input_a)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mpf_const_2rpi.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_2rpi.c#L1) · [tomfloat.h:58](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L58) · [tomfloat.h:58](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L58)
+Source: [mpf_const_2rpi.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_2rpi.c#L1) · [tomfloat.h:58](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L58)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_const_2rpi](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L58)
 
 
 <a id="method-capi_18a254230cc03683"></a>
@@ -611,7 +641,7 @@ Source: [mpf_const_2rpi.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 | `d` | `long` | — |
 
 **LMX result type:** `int`.
@@ -644,7 +674,9 @@ number\real\libtomfloat\mpf_const_d(input_a input_d)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mpf_const_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_d.c#L1) · [tomfloat.h:44](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L44) · [tomfloat.h:44](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L44)
+Source: [mpf_const_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_d.c#L1) · [tomfloat.h:44](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L44)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_const_d](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L44)
 
 
 <a id="method-capi_a9c26559e130ddba"></a>
@@ -654,7 +686,7 @@ Source: [mpf_const_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 
 **LMX result type:** `int`.
 
@@ -688,6 +720,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mpf_const_e.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_e.c#L1) · [tomfloat.h:48](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L48) · [tomfloat.h:49](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L49)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_const_e](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L49)
+
 
 <a id="method-capi_d4cf5f51443d88f1"></a>
 ## `mpf_const_l10e`
@@ -696,7 +730,7 @@ Source: [mpf_const_e.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 
 **LMX result type:** `int`.
 
@@ -728,7 +762,9 @@ number\real\libtomfloat\mpf_const_l10e(input_a)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mpf_const_l10e.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_l10e.c#L1) · [tomfloat.h:51](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L51) · [tomfloat.h:51](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L51)
+Source: [mpf_const_l10e.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_l10e.c#L1) · [tomfloat.h:51](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L51)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_const_l10e](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L51)
 
 
 <a id="method-capi_02d37ba18de7d7bc"></a>
@@ -738,7 +774,7 @@ Source: [mpf_const_l10e.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 
 **LMX result type:** `int`.
 
@@ -770,7 +806,9 @@ number\real\libtomfloat\mpf_const_l2e(input_a)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mpf_const_l2e.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_l2e.c#L1) · [tomfloat.h:50](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L50) · [tomfloat.h:50](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L50)
+Source: [mpf_const_l2e.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_l2e.c#L1) · [tomfloat.h:50](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L50)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_const_l2e](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L50)
 
 
 <a id="method-capi_007bc709b0f5f8a4"></a>
@@ -780,7 +818,7 @@ Source: [mpf_const_l2e.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 
 **LMX result type:** `int`.
 
@@ -812,7 +850,9 @@ number\real\libtomfloat\mpf_const_le2(input_a)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mpf_const_le2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_le2.c#L1) · [tomfloat.h:52](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L52) · [tomfloat.h:52](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L52)
+Source: [mpf_const_le2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_le2.c#L1) · [tomfloat.h:52](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L52)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_const_le2](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L52)
 
 
 <a id="method-capi_3fbe6e72764f71ef"></a>
@@ -822,7 +862,7 @@ Source: [mpf_const_le2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 | `b` | `long` | — |
 
 **LMX result type:** `int`.
@@ -855,7 +895,9 @@ number\real\libtomfloat\mpf_const_ln_d(input_a input_b)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mpf_const_ln_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_ln_d.c#L1) · [tomfloat.h:45](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L45) · [tomfloat.h:45](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L45)
+Source: [mpf_const_ln_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_ln_d.c#L1) · [tomfloat.h:45](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L45)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_const_ln_d](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L45)
 
 
 <a id="method-capi_84bae14db7413476"></a>
@@ -865,7 +907,7 @@ Source: [mpf_const_ln_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 
 **LMX result type:** `int`.
 
@@ -887,7 +929,9 @@ number\real\libtomfloat\mpf_const_pi(input_a)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mpf_const_pi.c:16](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_pi.c#L16) · [tomfloat.h:53](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L53) · [tomfloat.h:53](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L53)
+Source: [mpf_const_pi.c:16](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_pi.c#L16) · [tomfloat.h:53](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L53)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_const_pi](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L53)
 
 
 <a id="method-capi_e8c0c280fa256be8"></a>
@@ -897,7 +941,7 @@ Source: [mpf_const_pi.c:16](https://github.com/libtom/libtomfloat/blob/e7812b59b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 
 **LMX result type:** `int`.
 
@@ -929,7 +973,9 @@ number\real\libtomfloat\mpf_const_pi2(input_a)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mpf_const_pi2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_pi2.c#L1) · [tomfloat.h:54](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L54) · [tomfloat.h:54](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L54)
+Source: [mpf_const_pi2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_pi2.c#L1) · [tomfloat.h:54](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L54)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_const_pi2](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L54)
 
 
 <a id="method-capi_375b1c9ba8112b5c"></a>
@@ -939,7 +985,7 @@ Source: [mpf_const_pi2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 
 **LMX result type:** `int`.
 
@@ -971,7 +1017,9 @@ number\real\libtomfloat\mpf_const_pi4(input_a)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mpf_const_pi4.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_pi4.c#L1) · [tomfloat.h:55](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L55) · [tomfloat.h:55](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L55)
+Source: [mpf_const_pi4.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_pi4.c#L1) · [tomfloat.h:55](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L55)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_const_pi4](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L55)
 
 
 <a id="method-capi_8a841622c7c8fd55"></a>
@@ -981,7 +1029,7 @@ Source: [mpf_const_pi4.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 
 **LMX result type:** `int`.
 
@@ -1013,7 +1061,9 @@ number\real\libtomfloat\mpf_const_r2(input_a)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mpf_const_r2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_r2.c#L1) · [tomfloat.h:59](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L59) · [tomfloat.h:59](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L59)
+Source: [mpf_const_r2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_r2.c#L1) · [tomfloat.h:59](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L59)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_const_r2](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L59)
 
 
 <a id="method-capi_fc0c8b3f89779159"></a>
@@ -1023,7 +1073,7 @@ Source: [mpf_const_r2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 | `b` | `long` | — |
 
 **LMX result type:** `int`.
@@ -1056,7 +1106,9 @@ number\real\libtomfloat\mpf_const_sqrt_d(input_a input_b)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mpf_const_sqrt_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_sqrt_d.c#L1) · [tomfloat.h:46](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L46) · [tomfloat.h:46](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L46)
+Source: [mpf_const_sqrt_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_sqrt_d.c#L1) · [tomfloat.h:46](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L46)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Nth root](https://en.wikipedia.org/wiki/Nth_root) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_const_sqrt_d](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L46)
 
 
 <a id="method-capi_2f421e9a36dd92d9"></a>
@@ -1066,8 +1118,8 @@ Source: [mpf_const_sqrt_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `@mp_float` | — |
-| `dest` | `@mp_float` | — |
+| `src` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
+| `dest` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 
 **LMX result type:** `int`.
 
@@ -1099,6 +1151,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mpf_copy.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_copy.c#L1) · [tomfloat.h:34](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L34)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_copy](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L34)
+
 
 <a id="method-capi_d5aa6643b3cc0f87"></a>
 ## `mpf_cos`
@@ -1107,8 +1161,8 @@ Source: [mpf_copy.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe100
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
-| `b` | `@mp_float` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
+| `b` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 
 **LMX result type:** `int`.
 
@@ -1132,6 +1186,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mpf_cos.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_cos.c#L15) · [tomfloat.h:93](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L93) · [tomfloat.h:94](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L94)
 
+**Further reading:** [DevDocs: cos (related C operation)](https://devdocs.io/c/numeric/math/cos) · [Wikipedia: Trigonometric functions](https://en.wikipedia.org/wiki/Trigonometric_functions) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_cos](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L94)
+
 
 <a id="method-capi_03ccb17d61954630"></a>
 ## `mpf_div`
@@ -1140,9 +1196,9 @@ Source: [mpf_cos.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe100
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
-| `b` | `@mp_float` | — |
-| `c` | `@mp_float` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
+| `b` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
+| `c` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 
 **LMX result type:** `int`.
 
@@ -1174,7 +1230,9 @@ number\real\libtomfloat\mpf_div(input_a input_b input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mpf_div.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_div.c#L1) · [tomfloat.h:72](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L72) · [tomfloat.h:72](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L72)
+Source: [mpf_div.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_div.c#L1) · [tomfloat.h:72](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L72)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_div](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L72)
 
 
 <a id="method-capi_0aa63fe908b6a181"></a>
@@ -1184,8 +1242,8 @@ Source: [mpf_div.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe1003
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
-| `b` | `@mp_float` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
+| `b` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 
 **LMX result type:** `int`.
 
@@ -1217,7 +1275,9 @@ number\real\libtomfloat\mpf_div_2(input_a input_b)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mpf_div_2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_div_2.c#L1) · [tomfloat.h:68](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L68) · [tomfloat.h:68](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L68)
+Source: [mpf_div_2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_div_2.c#L1) · [tomfloat.h:68](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L68)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_div_2](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L68)
 
 
 <a id="method-capi_2744afd3163b7aa4"></a>
@@ -1227,9 +1287,9 @@ Source: [mpf_div_2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 | `b` | `long` | — |
-| `c` | `@mp_float` | — |
+| `c` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 
 **LMX result type:** `int`.
 
@@ -1261,7 +1321,9 @@ number\real\libtomfloat\mpf_div_d(input_a input_b input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mpf_div_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_div_d.c#L1) · [tomfloat.h:78](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L78) · [tomfloat.h:78](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L78)
+Source: [mpf_div_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_div_d.c#L1) · [tomfloat.h:78](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L78)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_div_d](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L78)
 
 
 <a id="method-capi_8c46b35b56ad2f9b"></a>
@@ -1271,8 +1333,8 @@ Source: [mpf_div_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
-| `b` | `@mp_float` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
+| `b` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 
 ```c
 void mpf_exch ( mp_float * a , mp_float * b )
@@ -1302,6 +1364,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mpf_exch.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_exch.c#L1) · [tomfloat.h:35](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L35)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_exch](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L35)
+
 
 <a id="method-capi_8cd3d17e7e95bc52"></a>
 ## `mpf_exp`
@@ -1310,8 +1374,8 @@ Source: [mpf_exch.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe100
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
-| `b` | `@mp_float` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
+| `b` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 
 **LMX result type:** `int`.
 
@@ -1335,6 +1399,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mpf_exp.c:16](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_exp.c#L16) · [tomfloat.h:85](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L85) · [tomfloat.h:86](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L86)
 
+**Further reading:** [DevDocs: exp (related C operation)](https://devdocs.io/c/numeric/math/exp) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_exp](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L86)
+
 
 <a id="method-capi_5abf8394302bb334"></a>
 ## `mpf_from_string`
@@ -1343,9 +1409,9 @@ Source: [mpf_exp.c:16](https://github.com/libtom/libtomfloat/blob/e7812b59bbe100
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
-| `str` | `const_char_ptr` | — |
-| `radix` | `mp_digit` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
+| `str` | `const_char_ptr` | Character data processed by this text operation. † |
+| `radix` | `mp_digit` | Numeral-system base used for numeric conversion. † |
 
 **LMX result type:** `int`.
 
@@ -1359,7 +1425,7 @@ int mpf_from_string ( mp_float * a , const char * str , mp_digit radix )
 
 Source: [tomfloat.h:103](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L103)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_from_string](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L103)
 
 
 <a id="method-capi_8e03711a1c8704c5"></a>
@@ -1369,8 +1435,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
-| `radix` | `long` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
+| `radix` | `long` | Numeral-system base used for numeric conversion. † |
 
 **LMX result type:** `int`.
 
@@ -1404,6 +1470,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mpf_init.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_init.c#L1) · [tomfloat.h:25](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L25) · [tomfloat.h:26](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L26)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_init](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L26)
+
 
 <a id="method-capi_7311b870ffdbb78e"></a>
 ## `mpf_init_copy`
@@ -1412,8 +1480,8 @@ Source: [mpf_init.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe100
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
-| `b` | `@mp_float` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
+| `b` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 
 **LMX result type:** `int`.
 
@@ -1445,6 +1513,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mpf_init_copy.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_init_copy.c#L1) · [tomfloat.h:32](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L32)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_init_copy](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L32)
+
 
 <a id="method-capi_b27014a0c9682c7b"></a>
 ## `mpf_init_multi`
@@ -1453,9 +1523,9 @@ Source: [mpf_init_copy.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `radix` | `long` | — |
-| `a` | `@mp_float` | — |
-| `varargs` | `[]lmx` | — |
+| `radix` | `long` | Numeral-system base used for numeric conversion. † |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
+| `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
@@ -1471,7 +1541,7 @@ int mpf_init_multi ( long radix , mp_float * a , ... )
 
 Source: [tomfloat.h:29](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L29)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_init_multi](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L29)
 
 
 <a id="method-capi_19dc811c7ef17da6"></a>
@@ -1481,8 +1551,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
-| `b` | `@mp_float` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
+| `b` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 
 **LMX result type:** `int`.
 
@@ -1504,7 +1574,9 @@ number\real\libtomfloat\mpf_inv(input_a input_b)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mpf_inv.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_inv.c#L15) · [tomfloat.h:90](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L90) · [tomfloat.h:90](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L90)
+Source: [mpf_inv.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_inv.c#L15) · [tomfloat.h:90](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L90)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_inv](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L90)
 
 
 <a id="method-capi_afce5d2174c7764a"></a>
@@ -1514,8 +1586,8 @@ Source: [mpf_inv.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe100
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
-| `b` | `@mp_float` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
+| `b` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 
 **LMX result type:** `int`.
 
@@ -1537,7 +1609,9 @@ number\real\libtomfloat\mpf_invsqrt(input_a input_b)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mpf_invsqrt.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_invsqrt.c#L15) · [tomfloat.h:89](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L89) · [tomfloat.h:89](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L89)
+Source: [mpf_invsqrt.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_invsqrt.c#L15) · [tomfloat.h:89](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L89)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Nth root](https://en.wikipedia.org/wiki/Nth_root) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_invsqrt](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L89)
 
 
 <a id="method-capi_582d2cacdc5ad7c3"></a>
@@ -1547,7 +1621,7 @@ Source: [mpf_invsqrt.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 
 **LMX result type:** `int`.
 
@@ -1579,6 +1653,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mpf_iterations.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_iterations.c#L1) · [tomfloat.h:40](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L40)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_iterations](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L40)
+
 
 <a id="method-capi_69c7250e3bd01b34"></a>
 ## `mpf_ln`
@@ -1587,8 +1663,8 @@ Source: [mpf_iterations.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
-| `b` | `@mp_float` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
+| `b` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 
 **LMX result type:** `int`.
 
@@ -1612,7 +1688,9 @@ number\real\libtomfloat\mpf_ln(input_a input_b)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mpf_ln.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_ln.c#L15) · [tomfloat.h:88](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L88) · [tomfloat.h:88](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L88)
+Source: [mpf_ln.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_ln.c#L15) · [tomfloat.h:88](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L88)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_ln](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L88)
 
 
 <a id="method-capi_2186c8ebda070eb5"></a>
@@ -1622,9 +1700,9 @@ Source: [mpf_ln.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe1003
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
-| `b` | `@mp_float` | — |
-| `c` | `@mp_float` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
+| `b` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
+| `c` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 
 **LMX result type:** `int`.
 
@@ -1656,7 +1734,9 @@ number\real\libtomfloat\mpf_mul(input_a input_b input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mpf_mul.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_mul.c#L1) · [tomfloat.h:71](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L71) · [tomfloat.h:71](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L71)
+Source: [mpf_mul.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_mul.c#L1) · [tomfloat.h:71](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L71)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_mul](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L71)
 
 
 <a id="method-capi_e6f12c286aebde9a"></a>
@@ -1666,8 +1746,8 @@ Source: [mpf_mul.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe1003
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
-| `b` | `@mp_float` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
+| `b` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 
 **LMX result type:** `int`.
 
@@ -1701,6 +1781,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mpf_mul_2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_mul_2.c#L1) · [tomfloat.h:66](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L66) · [tomfloat.h:67](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L67)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_mul_2](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L67)
+
 
 <a id="method-capi_e6c67d24cd0d5706"></a>
 ## `mpf_mul_d`
@@ -1709,9 +1791,9 @@ Source: [mpf_mul_2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 | `b` | `long` | — |
-| `c` | `@mp_float` | — |
+| `c` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 
 **LMX result type:** `int`.
 
@@ -1743,7 +1825,9 @@ number\real\libtomfloat\mpf_mul_d(input_a input_b input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mpf_mul_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_mul_d.c#L1) · [tomfloat.h:77](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L77) · [tomfloat.h:77](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L77)
+Source: [mpf_mul_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_mul_d.c#L1) · [tomfloat.h:77](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L77)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_mul_d](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L77)
 
 
 <a id="method-capi_9df98605170586f7"></a>
@@ -1753,8 +1837,8 @@ Source: [mpf_mul_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
-| `b` | `@mp_float` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
+| `b` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 
 **LMX result type:** `int`.
 
@@ -1786,7 +1870,9 @@ number\real\libtomfloat\mpf_neg(input_a input_b)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mpf_neg.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_neg.c#L1) · [tomfloat.h:64](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L64) · [tomfloat.h:64](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L64)
+Source: [mpf_neg.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_neg.c#L1) · [tomfloat.h:64](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L64)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_neg](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L64)
 
 
 <a id="method-capi_84d532432567cdf5"></a>
@@ -1796,7 +1882,7 @@ Source: [mpf_neg.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe1003
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 
 **LMX result type:** `int`.
 
@@ -1830,6 +1916,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mpf_normalize.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_normalize.c#L1) · [tomfloat.h:37](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L37) · [tomfloat.h:38](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L38)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_normalize](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L38)
+
 
 <a id="method-capi_936f2bedaf895c87"></a>
 ## `mpf_normalize_to`
@@ -1838,8 +1926,8 @@ Source: [mpf_normalize.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
-| `radix` | `long` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
+| `radix` | `long` | Numeral-system base used for numeric conversion. † |
 
 **LMX result type:** `int`.
 
@@ -1871,6 +1959,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [mpf_normalize_to.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_normalize_to.c#L1) · [tomfloat.h:39](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L39)
 
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_normalize_to](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L39)
+
 
 <a id="method-capi_b586c0bbce1f11e6"></a>
 ## `mpf_pow`
@@ -1879,9 +1969,9 @@ Source: [mpf_normalize_to.c:1](https://github.com/libtom/libtomfloat/blob/e7812b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
-| `b` | `@mp_float` | — |
-| `c` | `@mp_float` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
+| `b` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
+| `c` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 
 **LMX result type:** `int`.
 
@@ -1903,7 +1993,9 @@ number\real\libtomfloat\mpf_pow(input_a input_b input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mpf_pow.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_pow.c#L15) · [tomfloat.h:87](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L87) · [tomfloat.h:87](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L87)
+Source: [mpf_pow.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_pow.c#L15) · [tomfloat.h:87](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L87)
+
+**Further reading:** [DevDocs: pow (related C operation)](https://devdocs.io/c/numeric/math/pow) · [Wikipedia: Exponentiation](https://en.wikipedia.org/wiki/Exponentiation) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_pow](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L87)
 
 
 <a id="method-capi_466d7935555a7392"></a>
@@ -1913,8 +2005,8 @@ Source: [mpf_pow.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe100
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
-| `b` | `@mp_float` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
+| `b` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 
 **LMX result type:** `int`.
 
@@ -1936,7 +2028,9 @@ number\real\libtomfloat\mpf_sin(input_a input_b)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mpf_sin.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_sin.c#L15) · [tomfloat.h:95](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L95) · [tomfloat.h:95](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L95)
+Source: [mpf_sin.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_sin.c#L15) · [tomfloat.h:95](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L95)
+
+**Further reading:** [DevDocs: sin (related C operation)](https://devdocs.io/c/numeric/math/sin) · [Wikipedia: Trigonometric functions](https://en.wikipedia.org/wiki/Trigonometric_functions) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_sin](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L95)
 
 
 <a id="method-capi_f6f51896f924bded"></a>
@@ -1946,8 +2040,8 @@ Source: [mpf_sin.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe100
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
-| `b` | `@mp_float` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
+| `b` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 
 **LMX result type:** `int`.
 
@@ -1979,7 +2073,9 @@ number\real\libtomfloat\mpf_sqr(input_a input_b)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mpf_sqr.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_sqr.c#L1) · [tomfloat.h:73](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L73) · [tomfloat.h:73](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L73)
+Source: [mpf_sqr.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_sqr.c#L1) · [tomfloat.h:73](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L73)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_sqr](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L73)
 
 
 <a id="method-capi_82518e7ce3f7f104"></a>
@@ -1989,8 +2085,8 @@ Source: [mpf_sqr.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe1003
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
-| `b` | `@mp_float` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
+| `b` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 
 **LMX result type:** `int`.
 
@@ -2012,7 +2108,9 @@ number\real\libtomfloat\mpf_sqrt(input_a input_b)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mpf_sqrt.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_sqrt.c#L15) · [tomfloat.h:91](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L91) · [tomfloat.h:91](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L91)
+Source: [mpf_sqrt.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_sqrt.c#L15) · [tomfloat.h:91](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L91)
+
+**Further reading:** [DevDocs: sqrt (related C operation)](https://devdocs.io/c/numeric/math/sqrt) · [Wikipedia: Nth root](https://en.wikipedia.org/wiki/Nth_root) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_sqrt](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L91)
 
 
 <a id="method-capi_12cbe832d8704371"></a>
@@ -2022,9 +2120,9 @@ Source: [mpf_sqrt.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
-| `b` | `@mp_float` | — |
-| `c` | `@mp_float` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
+| `b` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
+| `c` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 
 **LMX result type:** `int`.
 
@@ -2056,7 +2154,9 @@ number\real\libtomfloat\mpf_sub(input_a input_b input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mpf_sub.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_sub.c#L1) · [tomfloat.h:70](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L70) · [tomfloat.h:70](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L70)
+Source: [mpf_sub.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_sub.c#L1) · [tomfloat.h:70](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L70)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_sub](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L70)
 
 
 <a id="method-capi_82f606dc7085092e"></a>
@@ -2066,9 +2166,9 @@ Source: [mpf_sub.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe1003
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 | `b` | `long` | — |
-| `c` | `@mp_float` | — |
+| `c` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 
 **LMX result type:** `int`.
 
@@ -2100,7 +2200,9 @@ number\real\libtomfloat\mpf_sub_d(input_a input_b input_c)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mpf_sub_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_sub_d.c#L1) · [tomfloat.h:76](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L76) · [tomfloat.h:76](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L76)
+Source: [mpf_sub_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_sub_d.c#L1) · [tomfloat.h:76](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L76)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_sub_d](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L76)
 
 
 <a id="method-capi_d08816e66a905e52"></a>
@@ -2110,8 +2212,8 @@ Source: [mpf_sub_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
-| `b` | `@mp_float` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
+| `b` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
 
 **LMX result type:** `int`.
 
@@ -2133,7 +2235,9 @@ number\real\libtomfloat\mpf_tan(input_a input_b)
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [mpf_tan.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_tan.c#L15) · [tomfloat.h:96](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L96) · [tomfloat.h:96](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L96)
+Source: [mpf_tan.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_tan.c#L15) · [tomfloat.h:96](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L96)
+
+**Further reading:** [DevDocs: tan (related C operation)](https://devdocs.io/c/numeric/math/tan) · [Wikipedia: Trigonometric functions](https://en.wikipedia.org/wiki/Trigonometric_functions) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_tan](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L96)
 
 
 <a id="method-capi_7ddf466f5c2f9226"></a>
@@ -2143,8 +2247,8 @@ Source: [mpf_tan.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe100
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@mp_float` | — |
-| `radix` | `mp_digit` | — |
+| `a` | `@mp_float` | Multiple-precision floating-point value used by LibTomFloat arithmetic. † |
+| `radix` | `mp_digit` | Numeral-system base used for numeric conversion. † |
 
 **LMX result type:** `@char`.
 
@@ -2159,3 +2263,5 @@ ASCII <=> mp_float conversions
 **Call form `mpf_to_string`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
 Source: [tomfloat.h:101](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L101) · [tomfloat.h:102](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L102)
+
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_to_string](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L102)

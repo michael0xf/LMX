@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_fd9b235559a8a400"></a>
 ## `cbor_encode_boolean`
 
@@ -13,7 +15,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `@CborEncoder` | — |
+| `encoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
 | `value` | `native_bool` | — |
 
 **LMX result type:** `CborError`.
@@ -34,7 +36,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:255](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L255)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encode_boolean](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L255)
 
 
 <a id="method-capi_9897ab74852ae1c3"></a>
@@ -44,7 +46,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `@CborEncoder` | — |
+| `encoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
 | `string` | `const_uint8_t_ptr` | — |
 | `length` | `size_t` | — |
 
@@ -70,6 +72,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cborencoder.c:457](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L457) · [cbor.h:251](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L251)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encode_byte_string](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L251)
+
 
 <a id="method-capi_2ec45fef08afa3c8"></a>
 ## `cbor_encode_double`
@@ -78,7 +82,7 @@ Source: [cborencoder.c:457](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `@CborEncoder` | — |
+| `encoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
 | `value` | `double` | — |
 
 **LMX result type:** `CborError`.
@@ -99,7 +103,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:267](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L267)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encode_double](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L267)
 
 
 <a id="method-capi_667e2f5d3be5a8fa"></a>
@@ -109,7 +113,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `@CborEncoder` | — |
+| `encoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
 | `value` | `float` | — |
 
 **LMX result type:** `CborError`.
@@ -130,7 +134,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:265](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L265)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encode_float](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L265)
 
 
 <a id="method-capi_5ad9e83294d022bc"></a>
@@ -140,7 +144,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `@CborEncoder` | — |
+| `encoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
 | `value` | `float` | — |
 
 **LMX result type:** `CborError`.
@@ -161,7 +165,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:264](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L264)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encode_float_as_half_float](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L264)
 
 
 <a id="method-capi_7a72603aae96a3cf"></a>
@@ -171,7 +175,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `@CborEncoder` | — |
+| `encoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
 | `fpType` | `CborType` | — |
 | `value` | `const_void_ptr` | — |
 
@@ -200,6 +204,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cborencoder.c:398](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L398) · [cbor.h:252](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L252)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encode_floating_point](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L252)
+
 
 <a id="method-capi_516d0e40f68be172"></a>
 ## `cbor_encode_half_float`
@@ -208,7 +214,7 @@ Source: [cborencoder.c:398](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `@CborEncoder` | — |
+| `encoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
 | `value` | `const_void_ptr` | — |
 
 **LMX result type:** `CborError`.
@@ -229,7 +235,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:262](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L262)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encode_half_float](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L262)
 
 
 <a id="method-capi_870a3e6cf75adef5"></a>
@@ -239,7 +245,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `@CborEncoder` | — |
+| `encoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
 | `value` | `int64_t` | — |
 
 **LMX result type:** `CborError`.
@@ -264,6 +270,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cborencoder.c:366](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L366) · [cbor.h:244](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L244)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encode_int](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L244)
+
 
 <a id="method-capi_804ef0db8e4520bf"></a>
 ## `cbor_encode_negative_int`
@@ -272,7 +280,7 @@ Source: [cborencoder.c:366](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `@CborEncoder` | — |
+| `encoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
 | `absolute_value` | `uint64_t` | — |
 
 **LMX result type:** `CborError`.
@@ -299,6 +307,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cborencoder.c:353](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L353) · [cbor.h:245](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L245)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encode_negative_int](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L245)
+
 
 <a id="method-capi_0c319438c6713f6e"></a>
 ## `cbor_encode_null`
@@ -307,7 +317,7 @@ Source: [cborencoder.c:353](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `@CborEncoder` | — |
+| `encoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
 
 **LMX result type:** `CborError`.
 
@@ -327,7 +337,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:257](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L257)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encode_null](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L257)
 
 
 <a id="method-capi_19d3364e050caf23"></a>
@@ -337,7 +347,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `@CborEncoder` | — |
+| `encoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
 | `raw` | `const_uint8_t_ptr` | — |
 | `length` | `size_t` | — |
 
@@ -363,6 +373,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cborencoder.c:480](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L480) · [cbor.h:253](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L253)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encode_raw](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L253)
+
 
 <a id="method-capi_f09bcc52bab29783"></a>
 ## `cbor_encode_simple_value`
@@ -371,7 +383,7 @@ Source: [cborencoder.c:480](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `@CborEncoder` | — |
+| `encoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
 | `value` | `uint8_t` | — |
 
 **LMX result type:** `CborError`.
@@ -397,6 +409,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cborencoder.c:381](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L381) · [cbor.h:246](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L246)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encode_simple_value](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L246)
+
 
 <a id="method-capi_3c731a0a6687cfab"></a>
 ## `cbor_encode_tag`
@@ -405,7 +419,7 @@ Source: [cborencoder.c:381](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `@CborEncoder` | — |
+| `encoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
 | `tag` | `CborTag` | — |
 
 **LMX result type:** `CborError`.
@@ -430,6 +444,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cborencoder.c:427](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L427) · [cbor.h:247](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L247)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encode_tag](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L247)
+
 
 <a id="method-capi_0a4e4e1df444fd28"></a>
 ## `cbor_encode_text_string`
@@ -438,8 +454,8 @@ Source: [cborencoder.c:427](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `@CborEncoder` | — |
-| `string` | `const_char_ptr` | — |
+| `encoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
+| `string` | `const_char_ptr` | Character data processed by this text operation. † |
 | `length` | `size_t` | — |
 
 **LMX result type:** `CborError`.
@@ -464,6 +480,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cborencoder.c:468](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L468) · [cbor.h:248](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L248)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encode_text_string](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L248)
+
 
 <a id="method-capi_2c514d2518f2afbb"></a>
 ## `cbor_encode_text_stringz`
@@ -472,8 +490,8 @@ Source: [cborencoder.c:468](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `@CborEncoder` | — |
-| `string` | `const_char_ptr` | — |
+| `encoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
+| `string` | `const_char_ptr` | Character data processed by this text operation. † |
 
 **LMX result type:** `CborError`.
 
@@ -493,7 +511,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:249](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L249)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encode_text_stringz](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L249)
 
 
 <a id="method-capi_0b001572144f2387"></a>
@@ -503,7 +521,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `@CborEncoder` | — |
+| `encoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
 | `value` | `uint64_t` | — |
 
 **LMX result type:** `CborError`.
@@ -528,6 +546,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cborencoder.c:342](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L342) · [cbor.h:243](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L243)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encode_uint](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L243)
+
 
 <a id="method-capi_e7f2f7406fd20a8b"></a>
 ## `cbor_encode_undefined`
@@ -536,7 +556,7 @@ Source: [cborencoder.c:342](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `@CborEncoder` | — |
+| `encoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
 
 **LMX result type:** `CborError`.
 
@@ -556,7 +576,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:259](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L259)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encode_undefined](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L259)
 
 
 <a id="method-capi_ff38cfdaaceea25a"></a>
@@ -566,8 +586,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parentEncoder` | `@CborEncoder` | — |
-| `containerEncoder` | `@const_CborEncoder` | — |
+| `parentEncoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
+| `containerEncoder` | `@const_CborEncoder` | CBOR encoder state for writing values and containers. † |
 
 **LMX result type:** `CborError`.
 
@@ -595,6 +615,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cborencoder.c:568](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L568) · [cbor.h:272](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L272)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encoder_close_container](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L272)
+
 
 <a id="method-capi_3be371876f420812"></a>
 ## `cbor_encoder_close_container_checked`
@@ -603,8 +625,8 @@ Source: [cborencoder.c:568](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parentEncoder` | `@CborEncoder` | — |
-| `containerEncoder` | `@const_CborEncoder` | — |
+| `parentEncoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
+| `containerEncoder` | `@const_CborEncoder` | CBOR encoder state for writing values and containers. † |
 
 **LMX result type:** `CborError`.
 
@@ -637,6 +659,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cborencoder_close_container_checked.c:34](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder_close_container_checked.c#L34) · [cbor.h:273](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L273)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encoder_close_container_checked](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L273)
+
 
 <a id="method-capi_b6416bcee224a875"></a>
 ## `cbor_encoder_create_array`
@@ -645,8 +669,8 @@ Source: [cborencoder_close_container_checked.c:34](https://github.com/intel/tiny
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parentEncoder` | `@CborEncoder` | — |
-| `arrayEncoder` | `@CborEncoder` | — |
+| `parentEncoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
+| `arrayEncoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
 | `length` | `size_t` | — |
 
 **LMX result type:** `CborError`.
@@ -676,6 +700,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cborencoder.c:523](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L523) · [cbor.h:270](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L270)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encoder_create_array](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L270)
+
 
 <a id="method-capi_51dca7d4afcb8b06"></a>
 ## `cbor_encoder_create_map`
@@ -684,8 +710,8 @@ Source: [cborencoder.c:523](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parentEncoder` | `@CborEncoder` | — |
-| `mapEncoder` | `@CborEncoder` | — |
+| `parentEncoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
+| `mapEncoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
 | `length` | `size_t` | — |
 
 **LMX result type:** `CborError`.
@@ -720,6 +746,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cborencoder.c:542](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L542) · [cbor.h:271](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L271)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encoder_create_map](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L271)
+
 
 <a id="method-capi_b4614a8ac8da2f6c"></a>
 ## `cbor_encoder_get_buffer_size`
@@ -728,7 +756,7 @@ Source: [cborencoder.c:542](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `@const_CborEncoder` | — |
+| `encoder` | `@const_CborEncoder` | CBOR encoder state for writing values and containers. † |
 | `buffer` | `const_uint8_t_ptr` | — |
 
 **LMX result type:** `size_t`.
@@ -749,7 +777,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:280](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L280)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encoder_get_buffer_size](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L280)
 
 
 <a id="method-capi_a902960495df5f9d"></a>
@@ -759,7 +787,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `@const_CborEncoder` | — |
+| `encoder` | `@const_CborEncoder` | CBOR encoder state for writing values and containers. † |
 
 **LMX result type:** `size_t`.
 
@@ -779,7 +807,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:285](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L285)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encoder_get_extra_bytes_needed](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L285)
 
 
 <a id="method-capi_1cbc8a834cc08c9e"></a>
@@ -789,7 +817,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `@CborEncoder` | — |
+| `encoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
 | `buffer` | `@uint8_t` | — |
 | `size` | `size_t` | — |
 | `flags` | `int` | — |
@@ -812,6 +840,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cborencoder.c:190](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L190) · [cbor.h:241](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L241)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encoder_init](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L241)
+
 
 <a id="method-capi_0c0b86380a757226"></a>
 ## `cbor_encoder_init_writer`
@@ -820,7 +850,7 @@ Source: [cborencoder.c:190](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `@CborEncoder` | — |
+| `encoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
 | `writer` | `CborEncoderWriteFunction` | — |
 | `arg3` | `@` | — |
 
@@ -840,7 +870,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:242](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L242)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encoder_init_writer](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L242)
 
 
 <a id="method-capi_af53907239dc3b15"></a>
@@ -872,6 +902,8 @@ Source: [cbor.h:206](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_error_string](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L206)
+
 
 <a id="method-capi_7bc3525d35c88fd2"></a>
 ## `cbor_parser_init`
@@ -883,8 +915,8 @@ The retained source has no individual prose comment for this declaration. The si
 | `buffer` | `const_uint8_t_ptr` | — |
 | `size` | `size_t` | — |
 | `flags` | `uint32_t` | — |
-| `parser` | `@CborParser` | — |
-| `it` | `@CborValue` | — |
+| `parser` | `@CborParser` | Parser state for the encoded CBOR document. † |
+| `it` | `@CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `CborError`.
 
@@ -911,6 +943,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cborparser.c:326](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L326) · [cbor.h:355](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L355)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_parser_init](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L355)
+
 
 <a id="method-capi_f644a2459f438ebc"></a>
 ## `cbor_parser_init_reader`
@@ -920,8 +954,8 @@ Source: [cborparser.c:326](https://github.com/intel/tinycbor/blob/56d325f6ed8f40
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ops` | `@const_struct_CborParserOperations` | — |
-| `parser` | `@CborParser` | — |
-| `it` | `@CborValue` | — |
+| `parser` | `@CborParser` | Parser state for the encoded CBOR document. † |
+| `it` | `@CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 | `token` | `@` | — |
 
 **LMX result type:** `CborError`.
@@ -942,7 +976,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:356](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L356)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_parser_init_reader](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L356)
 
 
 <a id="method-capi_2937b388cc5104b3"></a>
@@ -952,7 +986,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `it` | `@CborValue` | — |
+| `it` | `@CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `CborError`.
 
@@ -979,6 +1013,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cborparser.c:492](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L492) · [cbor.h:366](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L366)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_advance](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L366)
+
 
 <a id="method-capi_784ecb09187f3ec5"></a>
 ## `cbor_value_advance_fixed`
@@ -987,7 +1023,7 @@ Source: [cborparser.c:492](https://github.com/intel/tinycbor/blob/56d325f6ed8f40
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `it` | `@CborValue` | — |
+| `it` | `@CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `CborError`.
 
@@ -1019,6 +1055,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cborparser.c:439](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L439) · [cbor.h:365](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L365)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_advance_fixed](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L365)
+
 
 <a id="method-capi_1af0653482f65322"></a>
 ## `cbor_value_at_end`
@@ -1027,7 +1065,7 @@ Source: [cborparser.c:439](https://github.com/intel/tinycbor/blob/56d325f6ed8f40
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `it` | `@const_CborValue` | — |
+| `it` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1047,7 +1085,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:360](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L360)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_at_end](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L360)
 
 
 <a id="method-capi_aad7518bc060bdde"></a>
@@ -1057,7 +1095,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@CborValue` | — |
+| `value` | `@CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `CborError`.
 
@@ -1077,7 +1115,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:533](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L533)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_begin_string_iteration](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L533)
 
 
 <a id="method-capi_096c8c82958c03c6"></a>
@@ -1087,7 +1125,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | — |
+| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 | `length` | `@size_t` | — |
 
 **LMX result type:** `CborError`.
@@ -1121,6 +1159,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cborparser.c:936](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L936) · [cbor.h:491](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L491)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_calculate_string_length](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L491)
+
 
 <a id="method-capi_05cab97bd7031e86"></a>
 ## `cbor_value_copy_byte_string`
@@ -1129,10 +1169,10 @@ Source: [cborparser.c:936](https://github.com/intel/tinycbor/blob/56d325f6ed8f40
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | — |
+| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 | `buffer` | `@uint8_t` | — |
 | `buflen` | `@size_t` | — |
-| `next` | `@CborValue` | — |
+| `next` | `@CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `CborError`.
 
@@ -1152,7 +1192,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:499](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L499)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_copy_byte_string](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L499)
 
 
 <a id="method-capi_d0c93f6cd720fd8a"></a>
@@ -1162,10 +1202,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | — |
+| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 | `buffer` | `@char` | — |
 | `buflen` | `@size_t` | — |
-| `next` | `@CborValue` | — |
+| `next` | `@CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `CborError`.
 
@@ -1185,7 +1225,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:493](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L493)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_copy_text_string](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L493)
 
 
 <a id="method-capi_e9508f1d1f19ca9e"></a>
@@ -1195,10 +1235,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | — |
+| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 | `buffer` | `@@uint8_t` | — |
 | `buflen` | `@size_t` | — |
-| `next` | `@CborValue` | — |
+| `next` | `@CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `CborError`.
 
@@ -1218,7 +1258,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:512](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L512)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_dup_byte_string](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L512)
 
 
 <a id="method-capi_02b53f8dda3c1959"></a>
@@ -1228,10 +1268,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | — |
+| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 | `buffer` | `@@char` | — |
 | `buflen` | `@size_t` | — |
-| `next` | `@CborValue` | — |
+| `next` | `@CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `CborError`.
 
@@ -1251,7 +1291,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:506](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L506)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_dup_text_string](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L506)
 
 
 <a id="method-capi_2c632f573490ee80"></a>
@@ -1261,8 +1301,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `it` | `@const_CborValue` | — |
-| `recursed` | `@CborValue` | — |
+| `it` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `recursed` | `@CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `CborError`.
 
@@ -1288,6 +1328,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cborparser.c:559](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L559) · [cbor.h:369](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L369)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_enter_container](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L369)
+
 
 <a id="method-capi_fe4672b56ff872cf"></a>
 ## `cbor_value_finish_string_iteration`
@@ -1296,7 +1338,7 @@ Source: [cborparser.c:559](https://github.com/intel/tinycbor/blob/56d325f6ed8f40
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@CborValue` | — |
+| `value` | `@CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `CborError`.
 
@@ -1316,7 +1358,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:541](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L541)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_finish_string_iteration](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L541)
 
 
 <a id="method-capi_f3637be11f866796"></a>
@@ -1326,7 +1368,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | — |
+| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 | `length` | `@size_t` | — |
 
 **LMX result type:** `CborError`.
@@ -1347,7 +1389,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:570](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L570)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_get_array_length](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L570)
 
 
 <a id="method-capi_a607f29694608a30"></a>
@@ -1357,7 +1399,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | — |
+| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 | `result` | `@native_bool` | — |
 
 **LMX result type:** `CborError`.
@@ -1378,7 +1420,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:393](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L393)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_get_boolean](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L393)
 
 
 <a id="method-capi_745d8feb8134ec17"></a>
@@ -1388,10 +1430,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | — |
+| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 | `bufferptr` | `const_uint8_t_ptr_ptr` | — |
 | `len` | `@size_t` | — |
-| `next` | `@CborValue` | — |
+| `next` | `@CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `CborError`.
 
@@ -1411,7 +1453,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:555](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L555)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_get_byte_string_chunk](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L555)
 
 
 <a id="method-capi_f4720e281781dbf1"></a>
@@ -1421,8 +1463,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | — |
-| `result` | `@double` | — |
+| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `result` | `@double` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `CborError`.
 
@@ -1442,7 +1484,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:626](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L626)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_get_double](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L626)
 
 
 <a id="method-capi_b567ed393663c1b9"></a>
@@ -1452,8 +1494,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | — |
-| `result` | `@float` | — |
+| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `result` | `@float` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `CborError`.
 
@@ -1473,7 +1515,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:614](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L614)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_get_float](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L614)
 
 
 <a id="method-capi_92141182197db987"></a>
@@ -1483,8 +1525,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | — |
-| `result` | `@` | — |
+| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `result` | `@` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `CborError`.
 
@@ -1504,7 +1546,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:602](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L602)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_get_half_float](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L602)
 
 
 <a id="method-capi_05129816d65d6dbc"></a>
@@ -1514,8 +1556,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | — |
-| `result` | `@float` | — |
+| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `result` | `@float` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `CborError`.
 
@@ -1539,6 +1581,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cborparser_float.c:32](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser_float.c#L32) · [cbor.h:601](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L601)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_get_half_float_as_float](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L601)
+
 
 <a id="method-capi_0b05eaa3e1907afb"></a>
 ## `cbor_value_get_int`
@@ -1547,8 +1591,8 @@ Source: [cborparser_float.c:32](https://github.com/intel/tinycbor/blob/56d325f6e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | — |
-| `result` | `@int` | — |
+| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `result` | `@int` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `CborError`.
 
@@ -1568,7 +1612,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:441](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L441)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_get_int](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L441)
 
 
 <a id="method-capi_2094ede705034a7d"></a>
@@ -1578,8 +1622,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | — |
-| `result` | `@int64_t` | — |
+| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `result` | `@int64_t` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `CborError`.
 
@@ -1599,7 +1643,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:432](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L432)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_get_int64](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L432)
 
 
 <a id="method-capi_0a8987391e21c175"></a>
@@ -1609,8 +1653,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | — |
-| `result` | `@int64_t` | — |
+| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `result` | `@int64_t` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `CborError`.
 
@@ -1641,6 +1685,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cborparser.c:788](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L788) · [cbor.h:450](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L450)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_get_int64_checked](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L450)
+
 
 <a id="method-capi_15184935148ab459"></a>
 ## `cbor_value_get_int_checked`
@@ -1649,8 +1695,8 @@ Source: [cborparser.c:788](https://github.com/intel/tinycbor/blob/56d325f6ed8f40
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | — |
-| `result` | `@int` | — |
+| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `result` | `@int` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `CborError`.
 
@@ -1681,6 +1727,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cborparser.c:828](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L828) · [cbor.h:451](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L451)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_get_int_checked](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L451)
+
 
 <a id="method-capi_8136ee58bd80c5ba"></a>
 ## `cbor_value_get_map_length`
@@ -1689,7 +1737,7 @@ Source: [cborparser.c:828](https://github.com/intel/tinycbor/blob/56d325f6ed8f40
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | — |
+| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 | `length` | `@size_t` | — |
 
 **LMX result type:** `CborError`.
@@ -1710,7 +1758,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:583](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L583)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_get_map_length](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L583)
 
 
 <a id="method-capi_50ebc140b4cc9e85"></a>
@@ -1720,7 +1768,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `it` | `@const_CborValue` | — |
+| `it` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `const_uint8_t_ptr`.
 
@@ -1740,7 +1788,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:362](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L362)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_get_next_byte](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L362)
 
 
 <a id="method-capi_70abbdab3e416886"></a>
@@ -1750,8 +1798,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | — |
-| `result` | `@uint64_t` | — |
+| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `result` | `@uint64_t` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `CborError`.
 
@@ -1771,7 +1819,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:418](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L418)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_get_raw_integer](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L418)
 
 
 <a id="method-capi_b5abf7e95ffd8633"></a>
@@ -1781,8 +1829,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | — |
-| `result` | `@uint8_t` | — |
+| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `result` | `@uint8_t` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `CborError`.
 
@@ -1802,7 +1850,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:403](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L403)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_get_simple_type](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L403)
 
 
 <a id="method-capi_2346d1c8bc5f4324"></a>
@@ -1812,7 +1860,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | — |
+| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 | `len` | `@size_t` | — |
 
 **LMX result type:** `CborError`.
@@ -1833,7 +1881,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:520](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L520)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_get_string_chunk_size](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L520)
 
 
 <a id="method-capi_c2df0e994bc29db2"></a>
@@ -1843,7 +1891,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | — |
+| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 | `length` | `@size_t` | — |
 
 **LMX result type:** `CborError`.
@@ -1864,7 +1912,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:473](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L473)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_get_string_length](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L473)
 
 
 <a id="method-capi_475fe9fe7f66dbfe"></a>
@@ -1874,7 +1922,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | — |
+| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 | `result` | `@CborTag` | — |
 
 **LMX result type:** `CborError`.
@@ -1895,7 +1943,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:459](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L459)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_get_tag](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L459)
 
 
 <a id="method-capi_7bd60831b10373ad"></a>
@@ -1905,10 +1953,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | — |
+| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 | `bufferptr` | `const_char_ptr_ptr` | — |
 | `len` | `@size_t` | — |
-| `next` | `@CborValue` | — |
+| `next` | `@CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `CborError`.
 
@@ -1928,7 +1976,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:549](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L549)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_get_text_string_chunk](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L549)
 
 
 <a id="method-capi_e5c03f8959c5fb01"></a>
@@ -1938,7 +1986,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | — |
+| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `CborType`.
 
@@ -1958,7 +2006,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:381](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L381)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_get_type](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L381)
 
 
 <a id="method-capi_466b0b88fb304026"></a>
@@ -1968,8 +2016,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | — |
-| `result` | `@uint64_t` | — |
+| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `result` | `@uint64_t` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `CborError`.
 
@@ -1989,7 +2037,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:425](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L425)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_get_uint64](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L425)
 
 
 <a id="method-capi_8f3aa4c4a6a23c81"></a>
@@ -1999,7 +2047,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | — |
+| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2021,6 +2069,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:564](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L564) · [cbor.h:565](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L565)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_is_array](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L565)
+
 
 <a id="method-capi_2ac31514c16c4bb6"></a>
 ## `cbor_value_is_boolean`
@@ -2029,7 +2079,7 @@ Source: [cbor.h:564](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | — |
+| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2051,6 +2101,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:390](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L390) · [cbor.h:391](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L391)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_is_boolean](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L391)
+
 
 <a id="method-capi_a67b2cea9c83f642"></a>
 ## `cbor_value_is_byte_string`
@@ -2059,7 +2111,7 @@ Source: [cbor.h:390](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | — |
+| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2081,6 +2133,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:467](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L467) · [cbor.h:468](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L468)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_is_byte_string](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L468)
+
 
 <a id="method-capi_3aa2c0b16a842617"></a>
 ## `cbor_value_is_container`
@@ -2089,7 +2143,7 @@ Source: [cbor.h:467](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `it` | `@const_CborValue` | — |
+| `it` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2109,7 +2163,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:367](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L367)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_is_container](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L367)
 
 
 <a id="method-capi_32d87554f8cac0c0"></a>
@@ -2119,7 +2173,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | — |
+| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2139,7 +2193,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:624](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L624)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_is_double](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L624)
 
 
 <a id="method-capi_f2ffd961da556af2"></a>
@@ -2149,7 +2203,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | — |
+| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2169,7 +2223,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:612](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L612)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_is_float](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L612)
 
 
 <a id="method-capi_0f41aa2e09f7fe52"></a>
@@ -2179,7 +2233,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | — |
+| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2201,6 +2255,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:598](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L598) · [cbor.h:599](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L599)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_is_half_float](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L599)
+
 
 <a id="method-capi_774c9801f967b7b7"></a>
 ## `cbor_value_is_integer`
@@ -2209,7 +2265,7 @@ Source: [cbor.h:598](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | — |
+| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2231,6 +2287,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:410](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L410) · [cbor.h:411](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L411)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_is_integer](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L411)
+
 
 <a id="method-capi_c1957140e474c03a"></a>
 ## `cbor_value_is_length_known`
@@ -2239,7 +2297,7 @@ Source: [cbor.h:410](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | — |
+| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2259,7 +2317,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:453](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L453)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_is_length_known](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L453)
 
 
 <a id="method-capi_abfe3251c653b054"></a>
@@ -2269,7 +2327,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | — |
+| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2289,7 +2347,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:567](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L567)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_is_map](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L567)
 
 
 <a id="method-capi_21099cffbce46150"></a>
@@ -2299,7 +2357,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | — |
+| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2319,7 +2377,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:415](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L415)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_is_negative_integer](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L415)
 
 
 <a id="method-capi_af63011461e99dd4"></a>
@@ -2329,7 +2387,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | — |
+| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2351,6 +2409,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:384](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L384) · [cbor.h:385](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L385)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_is_null](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L385)
+
 
 <a id="method-capi_ebcbf7e0173784de"></a>
 ## `cbor_value_is_simple_type`
@@ -2359,7 +2419,7 @@ Source: [cbor.h:384](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | — |
+| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2381,6 +2441,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:400](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L400) · [cbor.h:401](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L401)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_is_simple_type](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L401)
+
 
 <a id="method-capi_71b4abcc695ccfdd"></a>
 ## `cbor_value_is_tag`
@@ -2389,7 +2451,7 @@ Source: [cbor.h:400](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | — |
+| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2411,6 +2473,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:456](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L456) · [cbor.h:457](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L457)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_is_tag](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L457)
+
 
 <a id="method-capi_ca664bb3647a78a4"></a>
 ## `cbor_value_is_text_string`
@@ -2419,7 +2483,7 @@ Source: [cbor.h:456](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | — |
+| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2439,7 +2503,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:470](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L470)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_is_text_string](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L470)
 
 
 <a id="method-capi_c9809536c609ebe4"></a>
@@ -2449,7 +2513,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | — |
+| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2469,7 +2533,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:387](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L387)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_is_undefined](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L387)
 
 
 <a id="method-capi_a152960d8960cc9f"></a>
@@ -2479,7 +2543,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | — |
+| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2499,7 +2563,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:413](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L413)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_is_unsigned_integer](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L413)
 
 
 <a id="method-capi_e5d715e8e5b394f8"></a>
@@ -2509,7 +2573,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | — |
+| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2529,7 +2593,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:379](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L379)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_is_valid](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L379)
 
 
 <a id="method-capi_76f4677539275bad"></a>
@@ -2539,8 +2603,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `it` | `@CborValue` | — |
-| `recursed` | `@const_CborValue` | — |
+| `it` | `@CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `recursed` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `CborError`.
 
@@ -2567,6 +2631,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cborparser.c:606](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L606) · [cbor.h:370](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L370)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_leave_container](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L370)
+
 
 <a id="method-capi_1d91494299aeb24a"></a>
 ## `cbor_value_map_find_value`
@@ -2575,9 +2641,9 @@ Source: [cborparser.c:606](https://github.com/intel/tinycbor/blob/56d325f6ed8f40
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `map` | `@const_CborValue` | — |
-| `string` | `const_char_ptr` | — |
-| `element` | `@CborValue` | — |
+| `map` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `string` | `const_char_ptr` | Character data processed by this text operation. † |
+| `element` | `@CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `CborError`.
 
@@ -2611,6 +2677,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cborparser.c:1384](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L1384) · [cbor.h:596](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L596)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_map_find_value](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L596)
+
 
 <a id="method-capi_fe7dea9d4c6a1870"></a>
 ## `cbor_value_reparse`
@@ -2619,7 +2687,7 @@ Source: [cborparser.c:1384](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `it` | `@CborValue` | — |
+| `it` | `@CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `CborError`.
 
@@ -2662,6 +2730,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cborparser.c:372](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L372) · [cbor.h:364](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L364)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_reparse](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L364)
+
 
 <a id="method-capi_87b6c7149ae690cc"></a>
 ## `cbor_value_skip_tag`
@@ -2670,7 +2740,7 @@ Source: [cborparser.c:372](https://github.com/intel/tinycbor/blob/56d325f6ed8f40
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `it` | `@CborValue` | — |
+| `it` | `@CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `CborError`.
 
@@ -2697,6 +2767,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cborparser.c:533](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L533) · [cbor.h:465](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L465)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_skip_tag](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L465)
+
 
 <a id="method-capi_015f229ff25f7b26"></a>
 ## `cbor_value_string_iteration_at_end`
@@ -2705,7 +2777,7 @@ Source: [cborparser.c:533](https://github.com/intel/tinycbor/blob/56d325f6ed8f40
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | — |
+| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2725,7 +2797,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:526](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L526)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_string_iteration_at_end](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L526)
 
 
 <a id="method-capi_71903a288229a3c0"></a>
@@ -2735,8 +2807,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | — |
-| `string` | `const_char_ptr` | — |
+| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `string` | `const_char_ptr` | Character data processed by this text operation. † |
 | `result` | `@native_bool` | — |
 
 **LMX result type:** `CborError`.
@@ -2772,6 +2844,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cborparser.c:1296](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L1296) · [cbor.h:562](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L562)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_text_string_equals](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L562)
+
 
 <a id="method-capi_49b1d2618442d29d"></a>
 ## `cbor_value_to_pretty`
@@ -2780,8 +2854,8 @@ Source: [cborparser.c:1296](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `@FILE` | — |
-| `value` | `@const_CborValue` | — |
+| `out` | `@FILE` | C file stream used by the operation. † |
+| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `CborError`.
 
@@ -2801,7 +2875,7 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cbor.h:712](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L712)
 
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_to_pretty](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L712)
 
 
 <a id="method-capi_e28bd8f6a1c33db7"></a>
@@ -2811,8 +2885,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `@FILE` | — |
-| `value` | `@CborValue` | — |
+| `out` | `@FILE` | C file stream used by the operation. † |
+| `value` | `@CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `CborError`.
 
@@ -2841,6 +2915,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cborpretty_stdio.c:51](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborpretty_stdio.c#L51) · [cbor.h:711](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L711)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_to_pretty_advance](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L711)
+
 
 <a id="method-capi_4a8e7fb84e3628b4"></a>
 ## `cbor_value_to_pretty_advance_flags`
@@ -2849,8 +2925,8 @@ Source: [cborpretty_stdio.c:51](https://github.com/intel/tinycbor/blob/56d325f6e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `@FILE` | — |
-| `value` | `@CborValue` | — |
+| `out` | `@FILE` | C file stream used by the operation. † |
+| `value` | `@CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 | `flags` | `int` | — |
 
 **LMX result type:** `CborError`.
@@ -2887,6 +2963,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cborpretty_stdio.c:68](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborpretty_stdio.c#L68) · [cbor.h:708](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L708) · [cbor.h:710](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L710)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_to_pretty_advance_flags](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L710)
+
 
 <a id="method-capi_2074081b3bf81f81"></a>
 ## `cbor_value_to_pretty_stream`
@@ -2897,7 +2975,7 @@ Source: [cborpretty_stdio.c:68](https://github.com/intel/tinycbor/blob/56d325f6e
 |---|---|---|
 | `streamFunction` | `CborStreamFunction` | — |
 | `token` | `@` | — |
-| `value` | `@CborValue` | — |
+| `value` | `@CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 | `flags` | `int` | — |
 
 **LMX result type:** `CborError`.
@@ -2934,6 +3012,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cborpretty.c:558](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborpretty.c#L558) · [cbor.h:706](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L706)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_to_pretty_stream](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L706)
+
 
 <a id="method-capi_d1d1b3736292a29c"></a>
 ## `cbor_value_validate`
@@ -2942,7 +3022,7 @@ Source: [cborpretty.c:558](https://github.com/intel/tinycbor/blob/56d325f6ed8f40
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `it` | `@const_CborValue` | — |
+| `it` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 | `flags` | `uint32_t` | — |
 
 **LMX result type:** `CborError`.
@@ -2973,6 +3053,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [cborvalidation.c:626](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborvalidation.c#L626) · [cbor.h:680](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L680)
 
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_validate](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L680)
+
 
 <a id="method-capi_f6842a0b06e031f2"></a>
 ## `cbor_value_validate_basic`
@@ -2981,7 +3063,7 @@ Source: [cborvalidation.c:626](https://github.com/intel/tinycbor/blob/56d325f6ed
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `it` | `@const_CborValue` | — |
+| `it` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `CborError`.
 
@@ -3015,3 +3097,5 @@ document\binary\tinycbor\cbor_value_validate_basic(input_it)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [cborparser.c:414](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L414) · [cbor.h:358](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L358)
+
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_validate_basic](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L358)

@@ -44,6 +44,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_a0999f2735e6cf5f).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQclosePortal](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQconnectPoll`](../../docs/core_catalog/bindings/db.lm2#L23890)
 
   ---------------- PQconnectPoll
@@ -60,6 +62,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_40aedac9b316bbf2).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQconnectPoll](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQconnectStart`](../../docs/core_catalog/bindings/db.lm2#L22278)
 
   Асинхронный (неблокирующий)
@@ -75,6 +79,8 @@
   Источник: [fe-connect.c:928](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L928) · [libpq-fe.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L324)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_eef84ccdc21c5c80).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQconnectStart](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQconnectdb`](../../docs/core_catalog/bindings/db.lm2#L22284)
 
@@ -112,6 +118,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_2ddfc3605fd1818d).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQconnectdb](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQconnectionNeedsPassword`](../../docs/core_catalog/bindings/db.lm2#L24199)
 
   **Форма вызова [`PQconnectionNeedsPassword`](../../docs/core_catalog/bindings/db.lm2#L24199):**
@@ -125,6 +133,8 @@
   Источник: [libpq-fe.h:418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L418)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_c3a619e8250a7eeb).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQconnectionNeedsPassword](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQconnectionUsedGSSAPI`](../../docs/core_catalog/bindings/db.lm2#L24204)
 
@@ -140,6 +150,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_3567d8859dfc4107).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQconnectionUsedGSSAPI](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQconnectionUsedPassword`](../../docs/core_catalog/bindings/db.lm2#L24209)
 
   **Форма вызова [`PQconnectionUsedPassword`](../../docs/core_catalog/bindings/db.lm2#L24209):**
@@ -153,6 +165,8 @@
   Источник: [libpq-fe.h:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L419)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_fd90d2e5a36024f0).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQconnectionUsedPassword](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQdefaultSSLKeyPassHook_OpenSSL`](../../docs/core_catalog/bindings/db.lm2#L23497)
 
@@ -169,6 +183,8 @@
   Источник: [fe-secure-openssl.c:1930](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-secure-openssl.c#L1930) · [libpq-fe.h:831](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L831)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_1848d80ca12651af).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQfinish`](../../docs/core_catalog/bindings/db.lm2#L24073)
 
@@ -206,6 +222,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_135fd64ce24116bc).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQfinish](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQinitOpenSSL`](../../docs/core_catalog/bindings/db.lm2#L22349)
 
   Более подробный способ сообщить libpq, нужно ли ему инициализировать OpenSSL.
@@ -221,6 +239,8 @@
   Источник: [fe-secure.c:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-secure.c#L122) · [libpq-fe.h:437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L437)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_9a93daf5c6108986).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQinitOpenSSL](https://www.postgresql.org/docs/18/libpq-ssl.html#LIBPQ-SSL-INITIALIZE) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQreset`](../../docs/core_catalog/bindings/db.lm2#L24079)
 
@@ -238,6 +258,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_2a5e68a16c1c201c).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQreset](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQresetPoll`](../../docs/core_catalog/bindings/db.lm2#L23896)
 
   PQresetPoll: сбрасывает соединение с серверной частью, закрывает существующее соединение и создает новое.
@@ -254,6 +276,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_c1e3bbf5e177a551).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQresetPoll](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQresetStart`](../../docs/core_catalog/bindings/db.lm2#L23971)
 
   Асинхронный (неблокирующий)
@@ -269,6 +293,8 @@
   Источник: [fe-connect.c:5347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L5347) · [libpq-fe.h:361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L361)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_fb6b9afa7f627f9e).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQresetStart](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQsendClosePortal`](../../docs/core_catalog/bindings/db.lm2#L22748)
 
@@ -288,6 +314,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_1574e6bb85dda079).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsendClosePortal](https://www.postgresql.org/docs/18/libpq-async.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQsetSSLKeyPassHook_OpenSSL`](../../docs/core_catalog/bindings/db.lm2#L22187)
 
   **Форма вызова [`PQsetSSLKeyPassHook_OpenSSL`](../../docs/core_catalog/bindings/db.lm2#L22187):**
@@ -301,6 +329,8 @@
   Источник: [libpq-fe.h:830](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L830)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_841abab3e29dbefb).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsetSSLKeyPassHook_OpenSSL](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\dbd_close`](../../docs/core_catalog/bindings/db.lm2#L21506)
 
@@ -320,6 +350,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_a0419a6ef21d4ade).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\sql\dbd_open`](../../docs/core_catalog/bindings/db.lm2#L21640)
 
   apr_dbd_open: открыть соединение с серверной частью.
@@ -337,6 +369,8 @@
   Источник: [apr_dbd.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L145) · [apr_dbd.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L155)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_1dc9920e6c348060).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
 - [`db\sql\dbd_open_ex`](../../docs/core_catalog/bindings/db.lm2#L21622)
 
@@ -356,6 +390,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_75d9368837832de1).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\sql\close`](../../docs/core_catalog/bindings/db.lm2#L28818)
 
   * CAPI3REF: Закрытие соединения с базой данных * DESTRUCTOR: sqlite3 * * ^Процедуры sqlite3_close() и sqlite3_close_v2() являются деструкторами * для object [sqlite3]. * ^Вызовы sqlite3_close() и sqlite3_close_v2() возвращают [SQLITE_OK], если * object [sqlite3] успешно уничтожен и все связанные * ресурсы освобождены. * * В идеале приложения должны [sqlite3_finalize | завершить] все * [подготовленные заявления], [sqlite3_blob_close | close] все [handle BLOB] и * [sqlite3_backup_finish | Finish] все object [sqlite3_backup], связанные * с object [sqlite3], перед попыткой закрытия object. * ^Если соединение с базой данных связано с незавершенными подготовленными * операторами, обработчиками BLOB и/или незавершенными object sqlite3_backup, то * sqlite3_close() оставит соединение с базой данных открытым и вернет * [SQLITE_BUSY]. ^Если sqlite3_close_v2() вызывается с незавершенными подготовленными * операторами, незакрытыми обработчиками BLOB и/или незавершенным sqlite3_backups, * он возвращает [SQLITE_OK] независимо, но вместо немедленного освобождения * соединения с базой данных он помечает соединение с базой данных как непригодное * "zombie" и принимает меры для автоматически освобождать соединение с базой данных * после завершения всех подготовленных операторов, закрытия всех handle BLOB и завершения всех резервных копий. Интерфейс sqlite3_close_v2() * предназначен для использования с основными языками, в которых используется сборщик мусора, и * где порядок вызова деструкторов является произвольным. * * ^Если object [sqlite3] уничтожается во время открытой транзакции, * транзакция автоматически откатывается. * * parameter C для [sqlite3_close(C)] и [sqlite3_close_v2(C)] * должен быть либо pointer NULL *, либо pointer object [sqlite3], полученным * из [sqlite3_open()], [sqlite3_open16()], or * [sqlite3_open_v2()] и ранее не закрытым. * ^Вызов sqlite3_close() или sqlite3_close_v2() с argument pointer NULL * является безобидным бездействием.
@@ -372,6 +408,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_cb59b44b1ad13b08).
 
+  **По теме:** [DevDocs: sqlite3_close](https://devdocs.io/sqlite/c3ref/close) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_close](https://www.sqlite.org/c3ref/close.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\close_v2`](../../docs/core_catalog/bindings/db.lm2#L28824)
 
   **Форма вызова [`sqlite3_close_v2`](../../docs/core_catalog/bindings/db.lm2#L28824):**
@@ -385,6 +423,8 @@
   Источник: [sqlite3.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L357) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_f934fefe31fd494d).
+
+  **По теме:** [DevDocs: sqlite3_close_v2](https://devdocs.io/sqlite/c3ref/close) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_close_v2](https://www.sqlite.org/c3ref/close.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\open`](../../docs/core_catalog/bindings/db.lm2#L25002)
 
@@ -402,6 +442,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_b1344ff538ee4437).
 
+  **По теме:** [DevDocs: sqlite3_open](https://devdocs.io/sqlite/c3ref/open) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_open](https://www.sqlite.org/c3ref/open.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\open16`](../../docs/core_catalog/bindings/db.lm2#L25044)
 
   * Откройте новый handle базы данных.
@@ -418,6 +460,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_f3f4e2577c4c258b).
 
+  **По теме:** [DevDocs: sqlite3_open16](https://devdocs.io/sqlite/c3ref/open) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_open16](https://www.sqlite.org/c3ref/open.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\open_v2`](../../docs/core_catalog/bindings/db.lm2#L25018)
 
   **Форма вызова [`sqlite3_open_v2`](../../docs/core_catalog/bindings/db.lm2#L25018):**
@@ -431,6 +475,8 @@
   Источник: [sqlite3.h:4036](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4036) · [sqlite3.c:4358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4358)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_bfa0ea99e1c243fe).
+
+  **По теме:** [DevDocs: sqlite3_open_v2](https://devdocs.io/sqlite/c3ref/open) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_open_v2](https://www.sqlite.org/c3ref/open.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 ### Параметры соединения и доступа
 
@@ -455,6 +501,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_8dde6bdd53981b7c).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQclientEncoding](https://www.postgresql.org/docs/18/libpq-control.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQconninfo`](../../docs/core_catalog/bindings/db.lm2#L24064)
 
   вернуть параметры подключения, используемые при реальном соединении
@@ -470,6 +518,8 @@
   Источник: [fe-connect.c:7417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L7417) · [libpq-fe.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L351)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_6cf3398d17f83664).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQconninfo](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQconninfoFree`](../../docs/core_catalog/bindings/db.lm2#L24121)
 
@@ -487,6 +537,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_52121c86e83cf04b).
 
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQconninfoFree](https://www.postgresql.org/docs/18/libpq-misc.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQconninfoParse`](../../docs/core_catalog/bindings/db.lm2#L22458)
 
   проанализировать параметры подключения так же, как PQconnectdb
@@ -502,6 +554,8 @@
   Источник: [fe-connect.c:6165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L6165) · [libpq-fe.h:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L348)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_40dd27759e00f603).
+
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQconninfoParse](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQisBusy`](../../docs/core_catalog/bindings/db.lm2#L23953)
 
@@ -519,6 +573,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_eb9f0e6c4b851751).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQisBusy](https://www.postgresql.org/docs/18/libpq-async.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQoptions`](../../docs/core_catalog/bindings/db.lm2#L24268)
 
   **Форма вызова [`PQoptions`](../../docs/core_catalog/bindings/db.lm2#L24268):**
@@ -532,6 +588,8 @@
   Источник: [libpq-fe.h:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L406)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_659cd3481e2a06ac).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQoptions](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQsetClientEncoding`](../../docs/core_catalog/bindings/db.lm2#L22711)
 
@@ -547,6 +605,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_c0ec5f7560a1f09c).
 
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsetClientEncoding](https://www.postgresql.org/docs/18/libpq-control.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQsslAttribute`](../../docs/core_catalog/bindings/db.lm2#L22700)
 
   **Форма вызова [`PQsslAttribute`](../../docs/core_catalog/bindings/db.lm2#L22700):**
@@ -561,6 +621,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_e13bce1f165db1d9).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsslAttribute](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQsslAttributeNames`](../../docs/core_catalog/bindings/db.lm2#L23905)
 
   **Форма вызова [`PQsslAttributeNames`](../../docs/core_catalog/bindings/db.lm2#L23905):**
@@ -574,6 +636,8 @@
   Источник: [libpq-fe.h:428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L428)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_168a90da81afb603).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsslAttributeNames](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQsslInUse`](../../docs/core_catalog/bindings/db.lm2#L23996)
 
@@ -591,6 +655,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_6437f8275ec19391).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsslInUse](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQsslStruct`](../../docs/core_catalog/bindings/db.lm2#L22864)
 
   **Форма вызова [`PQsslStruct`](../../docs/core_catalog/bindings/db.lm2#L22864):**
@@ -604,6 +670,8 @@
   Источник: [libpq-fe.h:426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L426)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_ebbc602c948bdeef).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsslStruct](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\busy_handler`](../../docs/core_catalog/bindings/db.lm2#L27475)
 
@@ -621,6 +689,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_fe74d2bb7cd96f4d).
 
+  **По теме:** [DevDocs: sqlite3_busy_handler](https://devdocs.io/sqlite/c3ref/busy_handler) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_busy_handler](https://www.sqlite.org/c3ref/busy_handler.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\busy_timeout`](../../docs/core_catalog/bindings/db.lm2#L26879)
 
   * CAPI3REF: Установить timeout занятости * METHOD: sqlite3 * * ^Эта процедура устанавливает [sqlite3_busy_handler | обработчик занятости], который спит * в течение указанного периода времени, когда таблица заблокирована. ^Обработчик * перейдет в режим сна несколько раз, пока не накопится хотя бы "ms" миллисекунд сна *. ^После как минимум "ms" миллисекунд сна * обработчик возвращает 0, что заставляет [sqlite3_step()] возвращать * [SQLITE_BUSY]. * * ^Вызов этой процедуры с argument, меньшим или равным нулю, * отключает все занятые обработчики. * * ^(В любой момент времени для конкретного * [соединения с базой данных] может быть только один обработчик занятости. Если другой обработчик занятости * был определен (с помощью [sqlite3_busy_handler()]) до вызова * этой процедуры, другой обработчик занятости очищается.)^ * * См. также: [PRAGMA busy_timeout]
@@ -636,6 +706,8 @@
   Источник: [sqlite3.c:190223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190223) · [sqlite3.h:3070](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3070)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_38df05db6916d7dd).
+
+  **По теме:** [DevDocs: sqlite3_busy_timeout](https://devdocs.io/sqlite/c3ref/busy_timeout) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_busy_timeout](https://www.sqlite.org/c3ref/busy_timeout.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\compileoption_get`](../../docs/core_catalog/bindings/db.lm2#L24832)
 
@@ -653,6 +725,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_5ef40bfcfae99a6b).
 
+  **По теме:** [DevDocs: sqlite3_compileoption_get](https://devdocs.io/sqlite/c3ref/compileoption_get) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_compileoption_get](https://www.sqlite.org/c3ref/compileoption_get.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\compileoption_used`](../../docs/core_catalog/bindings/db.lm2#L24767)
 
   * CAPI3REF: Диагностика параметров компиляции библиотеки времени выполнения * * ^function sqlite3_compileoption_used() возвращает 0 или 1 *, указывая, была ли указанная опция определена * во время компиляции. ^Префикс SQLITE_ может быть опущен в имени опции *, передаваемой в sqlite3_compileoption_used(). * * ^function sqlite3_compileoption_get() позволяет перебирать * список параметров, которые были определены во время компиляции, * возвращая N-ю string параметров времени компиляции. ^Если N выходит за пределы диапазона, * sqlite3_compileoption_get() возвращает pointer NULL. ^Префикс SQLITE_ * опускается во всех string, возвращаемых function * sqlite3_compileoption_get(). * * ^Поддержка диагностических function sqlite3_compileoption_used() * и sqlite3_compileoption_get() может быть опущена путем указания опции * [SQLITE_OMIT_COMPILEOPTION_DIAGS] во время компиляции. * * См. также: function SQL [sqlite_compileoption_used()] и * [sqlite_compileoption_get()] и прагма [compile_options].
@@ -669,6 +743,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_741f8af29f4db37b).
 
+  **По теме:** [DevDocs: sqlite3_compileoption_used](https://devdocs.io/sqlite/c3ref/compileoption_get) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_compileoption_used](https://www.sqlite.org/c3ref/compileoption_get.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\config`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ef68998fd2592423)
 
   * CAPI3REF: Настройка библиотеки SQLite * * Интерфейс sqlite3_config() используется для внесения * глобальных конфигурационных изменений в SQLite с целью настройки SQLite в соответствии с * конкретными потребностями приложения. Для большинства * приложений рекомендуется использовать конфигурацию по умолчанию, поэтому в этой процедуре обычно нет необходимости. Это * предусмотрено для поддержки редких приложений с необычными потребностями. * * Интерфейс sqlite3_config() не является потокобезопасным. Приложение * должно гарантировать, что никакие другие интерфейсы SQLite не будут вызываться другими * thread во время работы sqlite3_config(). * * Первый argument sqlite3_config() — это integer, * [параметр конфигурации], которое определяет * какое свойство SQLite должно быть настроено. Последующие argument * различаются в зависимости от [опции конфигурации] * в первом argument. * * Для большинства вариантов конфигурации интерфейс sqlite3_config() * может быть вызван только перед инициализацией библиотеки с помощью * [sqlite3_initialize()] или после завершения работы с помощью [sqlite3_shutdown()]. * Исключительные параметры конфигурации, которые можно вызвать в любое время *, называются "anytime configuration options". * ^Если sqlite3_config() вызывается после [sqlite3_initialize()] и перед * [sqlite3_shutdown()] с первым argument, который не является параметром конфигурации в любое время *, то вызов sqlite3_config() * вернет SQLITE_MISUSE. * Однако обратите внимание, что ^sqlite3_config() может быть вызван как часть * реализации определяемой приложением [sqlite3_os_init()]. * * ^Если установлен параметр конфигурации, sqlite3_config() возвращает [SQLITE_OK]. * ^Если параметр неизвестен или SQLite не может установить его, * тогда эта процедура возвращает ненулевой [error code].
@@ -679,6 +755,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_ef68998fd2592423).
 
+  **По теме:** [DevDocs: sqlite3_config](https://devdocs.io/sqlite/c3ref/config) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_config](https://www.sqlite.org/c3ref/config.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\db_config`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_807cf0845ec7fe13)
 
   * CAPI3REF: Настройка подключений к базе данных * METHOD: sqlite3 * * Интерфейс sqlite3_db_config() используется для внесения * изменений конфигурации в [соединение с базой данных]. Интерфейс аналогичен * [sqlite3_config()] за исключением того, что изменения применяются к одному * [подключению к базе данных] (указанному в первом argument). * * Вторым argument sqlite3_db_config(D,V,...) является * [SQLITE_DBCONFIG_LOOKASIDE | глагол конфигурации] — integer код *, указывающий, какой аспект [соединения с базой данных] настраивается. * Последующие argument различаются в зависимости от глагола конфигурации. * * ^Вызовы sqlite3_db_config() возвращают SQLITE_OK тогда и только тогда, * если вызов считается успешным.
@@ -688,6 +766,8 @@
   Источник: [sqlite3.h:1731](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L1731) · [sqlite3.h:1748](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L1748)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_807cf0845ec7fe13).
+
+  **По теме:** [DevDocs: sqlite3_db_config](https://devdocs.io/sqlite/c3ref/db_config) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_db_config](https://www.sqlite.org/c3ref/db_config.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\setlk_timeout`](../../docs/core_catalog/bindings/db.lm2#L26996)
 
@@ -704,6 +784,8 @@
   Источник: [sqlite3.c:190246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190246) · [sqlite3.h:3093](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3093)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_e62820e6929cc853).
+
+  **По теме:** [DevDocs: sqlite3_setlk_timeout](https://devdocs.io/sqlite/c3ref/setlk_timeout) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_setlk_timeout](https://www.sqlite.org/c3ref/setlk_timeout.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 ### Сведения о соединении и ресурсах
 
@@ -731,6 +813,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_9a1e18835fd02f0a).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQconndefaults](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQdb`](../../docs/core_catalog/bindings/db.lm2#L24248)
 
   function доступа для object PGconn
@@ -746,6 +830,8 @@
   Источник: [fe-connect.c:7476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L7476) · [libpq-fe.h:398](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L398)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_800110ccae66107f).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQdb](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQgssEncInUse`](../../docs/core_catalog/bindings/db.lm2#L23947)
 
@@ -763,6 +849,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_22504fbe18361486).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQhost`](../../docs/core_catalog/bindings/db.lm2#L24258)
 
   **Форма вызова [`PQhost`](../../docs/core_catalog/bindings/db.lm2#L24258):**
@@ -776,6 +864,8 @@
   Источник: [libpq-fe.h:402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L402)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_fa1a70c2384010a5).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQhost](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQhostaddr`](../../docs/core_catalog/bindings/db.lm2#L24263)
 
@@ -791,6 +881,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_f345c1bfb592b769).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQhostaddr](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQpass`](../../docs/core_catalog/bindings/db.lm2#L24273)
 
   **Форма вызова [`PQpass`](../../docs/core_catalog/bindings/db.lm2#L24273):**
@@ -804,6 +896,8 @@
   Источник: [libpq-fe.h:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L401)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_fe7ea39cdccb8474).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQpass](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQping`](../../docs/core_catalog/bindings/db.lm2#L22268)
 
@@ -821,6 +915,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_6e2d3baf67cf8618).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQping](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQport`](../../docs/core_catalog/bindings/db.lm2#L24278)
 
   **Форма вызова [`PQport`](../../docs/core_catalog/bindings/db.lm2#L24278):**
@@ -834,6 +930,8 @@
   Источник: [libpq-fe.h:404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L404)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_608f8b8d54740278).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQport](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQprotocolVersion`](../../docs/core_catalog/bindings/db.lm2#L24225)
 
@@ -849,6 +947,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_1536917162c64970).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQprotocolVersion](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQserverVersion`](../../docs/core_catalog/bindings/db.lm2#L24230)
 
   **Форма вызова [`PQserverVersion`](../../docs/core_catalog/bindings/db.lm2#L24230):**
@@ -862,6 +962,8 @@
   Источник: [libpq-fe.h:413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L413)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_49d20a699dab8821).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQserverVersion](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQsetdbLogin`](../../docs/core_catalog/bindings/db.lm2#L22328)
 
@@ -878,6 +980,8 @@
   Источник: [fe-connect.c:2218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L2218) · [libpq-fe.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L334)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_07cb86e3c1e643f5).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsetdbLogin](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQsocket`](../../docs/core_catalog/bindings/db.lm2#L24238)
 
@@ -915,6 +1019,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_0973d5d1bdfcd4a4).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsocket](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQsocketPoll`](../../docs/core_catalog/bindings/db.lm2#L22504)
 
   Опрос socket на чтение и/или запись с дополнительным timeout
@@ -930,6 +1036,8 @@
   Источник: [fe-misc.c:1273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-misc.c#L1273) · [libpq-fe.h:711](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L711)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_7c0046fbe1bb1c37).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsocketPoll](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\PQstatus`](../../docs/core_catalog/bindings/db.lm2#L24162)
 
@@ -965,6 +1073,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_9b2050117e282cc1).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQstatus](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQtty`](../../docs/core_catalog/bindings/db.lm2#L24284)
 
   Больше ничего не делает, но function осталась для обратной совместимости API.
@@ -981,6 +1091,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_accd3a7c7c3ee010).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQtty](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+
 - [`db\sql\PQuser`](../../docs/core_catalog/bindings/db.lm2#L24289)
 
   **Форма вызова [`PQuser`](../../docs/core_catalog/bindings/db.lm2#L24289):**
@@ -994,6 +1106,8 @@
   Источник: [libpq-fe.h:400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L400)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_d1d4ae74e15e059b).
+
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQuser](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
 - [`db\sql\dbd_check_conn`](../../docs/core_catalog/bindings/db.lm2#L21676)
 
@@ -1013,6 +1127,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_ec09b7891bd18b77).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\sql\dbd_set_dbname`](../../docs/core_catalog/bindings/db.lm2#L21694)
 
   apr_dbd_set_dbname: выберите имя базы данных. Может быть неактивен, если не поддерживается.
@@ -1031,6 +1147,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_614a4ae39d730047).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+
 - [`db\sql\context_db_handle`](../../docs/core_catalog/bindings/db.lm2#L29138)
 
   * CAPI3REF: Соединение с базой данных для function * METHOD: sqlite3_context * * ^Интерфейс sqlite3_context_db_handle() возвращает копию * pointer на [соединение с базой данных] (первый parameter) * подпрограмм [sqlite3_create_function()] * и [sqlite3_create_function16()], которые изначально * зарегистрировали function, определенную приложением.
@@ -1046,6 +1164,8 @@
   Источник: [sqlite3.c:94286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L94286) · [sqlite3.h:6320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6320)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_4e030dfc1904c4ae).
+
+  **По теме:** [DevDocs: sqlite3_context_db_handle](https://devdocs.io/sqlite/c3ref/context_db_handle) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_context_db_handle](https://www.sqlite.org/c3ref/context_db_handle.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\create_filename`](../../docs/core_catalog/bindings/db.lm2#L24944)
 
@@ -1063,6 +1183,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_b0e2c4b8eee4cad2).
 
+  **По теме:** [DevDocs: sqlite3_create_filename](https://devdocs.io/sqlite/c3ref/create_filename) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_create_filename](https://www.sqlite.org/c3ref/create_filename.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\db_cacheflush`](../../docs/core_catalog/bindings/db.lm2#L28834)
 
   * CAPI3REF: Сбрасывать cache на диск в середине транзакции * METHOD: sqlite3 * * ^Если транзакция записи открыта в [подключении к базе данных] D, когда вызывается интерфейс * [sqlite3_db_cacheflush(D)], все грязные * страницы в пейджерном cache, которые в данный момент не используются, записываются * на диск. Грязная страница может использоваться, если курсор базы данных, созданный * активным оператором SQL, читает ее, или если это страница 1 файла базы данных * (страница 1 всегда равна "in use"). ^Интерфейс [sqlite3_db_cacheflush(D)] * очищает cache для всех схем - "main", "temp",  и * любых [присоединённых] баз данных. * * ^Если этой function необходимо получить дополнительные lock базы данных, прежде чем грязные страницы * могут быть сброшены на диск, она так и делает. ^Если эти lock невозможно получить * немедленно и настроен callback обработчика занятости, он вызывается * обычным способом. ^Если требуемая lock по-прежнему не может быть получена, то * база данных пропускается и предпринимается попытка очистить все грязные страницы, * принадлежащие следующей (если есть) базе данных. ^Если какие-либо базы данных пропускаются * из-за невозможности получения блокировок, но при этом не возникает никакой другой ошибки, эта * function возвращает SQLITE_BUSY. * * ^Если при сбросе грязных страниц на диск возникает какая-либо другая ошибка (например, * ошибка IO или нехватка memory), то обработка * прекращается и вызывающему объекту немедленно возвращается SQLite [error code]. * * ^Иначе, если ошибок не возникает, [sqlite3_db_cacheflush()] возвращает SQLITE_OK. * * ^Эта function не устанавливает error code handle базы данных или сообщение, * возвращаемое function [sqlite3_errcode()] и [sqlite3_errmsg()].
@@ -1078,6 +1200,8 @@
   Источник: [sqlite3.c:189285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L189285) · [sqlite3.h:10857](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10857)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_ff01cf500b14c235).
+
+  **По теме:** [DevDocs: sqlite3_db_cacheflush](https://devdocs.io/sqlite/c3ref/db_cacheflush) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_db_cacheflush](https://www.sqlite.org/c3ref/db_cacheflush.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\db_filename`](../../docs/core_catalog/bindings/db.lm2#L25774)
 
@@ -1095,6 +1219,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_8fbf4fc0ef0a09ef).
 
+  **По теме:** [DevDocs: sqlite3_db_filename](https://devdocs.io/sqlite/c3ref/db_filename) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_db_filename](https://www.sqlite.org/c3ref/db_filename.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\db_handle`](../../docs/core_catalog/bindings/db.lm2#L29391)
 
   * CAPI3REF: Найдите handle базы данных подготовленного оператора * METHOD: sqlite3_stmt * * ^Интерфейс sqlite3_db_handle возвращает handle [подключения к базе данных], * которому принадлежит [подготовленный оператор]. ^[Соединение с базой данных] *, возвращаемое sqlite3_db_handle, - это то же самое [соединение с базой данных] *, которое было первым argument * для вызова [sqlite3_prepare_v2()] (или его вариантов), который использовался для * создания оператора в первую очередь.
@@ -1110,6 +1236,8 @@
   Источник: [sqlite3.c:95362](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95362) · [sqlite3.h:7020](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7020)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_ee27609a8233fe47).
+
+  **По теме:** [DevDocs: sqlite3_db_handle](https://devdocs.io/sqlite/c3ref/db_handle) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_db_handle](https://www.sqlite.org/c3ref/db_handle.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\db_mutex`](../../docs/core_catalog/bindings/db.lm2#L28927)
 
@@ -1127,6 +1255,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_8467ada5f9df7b03).
 
+  **По теме:** [DevDocs: sqlite3_db_mutex](https://devdocs.io/sqlite/c3ref/db_mutex) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_db_mutex](https://www.sqlite.org/c3ref/db_mutex.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\db_name`](../../docs/core_catalog/bindings/db.lm2#L26910)
 
   * CAPI3REF: возврат имени схемы для подключения к базе данных * METHOD: sqlite3 * * ^Интерфейс sqlite3_db_name(D,N) возвращает pointer на имя схемы * для N-й базы данных при подключении к базе данных D или pointer NULL, если N * находится вне диапазона. Значение N 0 означает основной файл базы данных. N в 1 — это * схема "temp". Большие значения N соответствуют различным базам данных ATTACH-ed*. * * Пространство для хранения string, возвращаемой sqlite3_db_name(), управляется * самим SQLite. string может быть освобождена любой операцией, * изменяющей схему, включая [ATTACH] или [DETACH] или вызовами * [sqlite3_serialize()] или [sqlite3_deserialize()], даже операциями, которые * происходят в другом thread. Приложения, которым необходимо * запоминать string в течение длительного времени, должны создать собственную копию. Приложения, которые * обращаются к одному и тому же соединению с базой данных одновременно в нескольких * thread, должны защищать вызовы этого API mutex и создавать собственную * частную копию результата перед освобождением mutex.
@@ -1142,6 +1272,8 @@
   Источник: [sqlite3.c:193385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L193385) · [sqlite3.h:7033](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7033)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_053651a828523ed2).
+
+  **По теме:** [DevDocs: sqlite3_db_name](https://devdocs.io/sqlite/c3ref/db_name) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_db_name](https://www.sqlite.org/c3ref/db_name.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\db_readonly`](../../docs/core_catalog/bindings/db.lm2#L25758)
 
@@ -1159,6 +1291,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_cd46868aab6f2840).
 
+  **По теме:** [DevDocs: sqlite3_db_readonly](https://devdocs.io/sqlite/c3ref/db_readonly) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_db_readonly](https://www.sqlite.org/c3ref/db_readonly.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\db_release_memory`](../../docs/core_catalog/bindings/db.lm2#L28844)
 
   * CAPI3REF: Свободная memory, используемая подключением к базе данных * METHOD: sqlite3 * * ^Интерфейс sqlite3_db_release_memory(D) пытается освободить как можно больше heap * memory от подключения к базе данных D. В отличие от * интерфейса [sqlite3_release_memory()], этот интерфейс действует даже * во время компиляции [SQLITE_ENABLE_MEMORY_MANAGEMENT] опция * опущена. * * См. также: [sqlite3_release_memory()]
@@ -1174,6 +1308,8 @@
   Источник: [sqlite3.c:189261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L189261) · [sqlite3.h:7405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7405)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_b467eea7e8963018).
+
+  **По теме:** [DevDocs: sqlite3_db_release_memory](https://devdocs.io/sqlite/c3ref/db_release_memory) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_db_release_memory](https://www.sqlite.org/c3ref/db_release_memory.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\db_status`](../../docs/core_catalog/bindings/db.lm2#L27093)
 
@@ -1191,6 +1327,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_3a057499e65c4bea).
 
+  **По теме:** [DevDocs: sqlite3_db_status](https://devdocs.io/sqlite/c3ref/db_status) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_db_status](https://www.sqlite.org/c3ref/db_status.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\db_status64`](../../docs/core_catalog/bindings/db.lm2#L27140)
 
   **Форма вызова [`sqlite3_db_status64`](../../docs/core_catalog/bindings/db.lm2#L27140):**
@@ -1204,6 +1342,8 @@
   Источник: [sqlite3.h:9152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9152) · [sqlite3.c:25512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L25512)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_0c0ccfdab8d73ac1).
+
+  **По теме:** [DevDocs: sqlite3_db_status64](https://devdocs.io/sqlite/c3ref/db_status) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_db_status64](https://www.sqlite.org/c3ref/db_status.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\enable_shared_cache`](../../docs/core_catalog/bindings/db.lm2#L24856)
 
@@ -1221,6 +1361,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_a5f8e0423f9f73ca).
 
+  **По теме:** [DevDocs: sqlite3_enable_shared_cache](https://devdocs.io/sqlite/c3ref/enable_shared_cache) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_enable_shared_cache](https://www.sqlite.org/c3ref/enable_shared_cache.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\filename_database`](../../docs/core_catalog/bindings/db.lm2#L30205)
 
   * CAPI3REF: Перевод имен файлов * * Эти процедуры доступны для [VFS|пользовательских реализаций VFS] для * перевода имен файлов между основным файлом базы данных, файлом журнала * и файлом WAL. * * Если F — это имя файла базы данных sqlite, файла журнала или файла WAL,* передаваемого ядром SQLite в VFS, то sqlite3_filename_database(F) * возвращает имя соответствующего файла базы данных. * * Если F — имя файла базы данных sqlite, файла журнала или файла WAL *, передаваемого ядром SQLite в VFS, или если F — имя файла базы данных, * полученное из [sqlite3_db_filename()], то sqlite3_filename_journal(F) * возвращает имя соответствующего файла журнала отката. * * Если F — имя файла базы данных sqlite, файла журнала или файла WAL, * которое было передано ядром SQLite в VFS, или если F — имя файла базы данных, * полученное из [sqlite3_db_filename()], то * sqlite3_filename_wal(F) возвращает имя соответствующего * WAL файла. * * Во всем вышеперечисленном, если F не является именем базы данных, журнала или имени файла WAL *, переданного в VFS из ядра SQLite, и F не является * return value из [sqlite3_db_filename()], то результат * не определен и, вероятно, является нарушением доступа к memory.
@@ -1237,6 +1379,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_3105247726da05c6).
 
+  **По теме:** [DevDocs: sqlite3_filename_database](https://devdocs.io/sqlite/c3ref/filename_database) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_filename_database](https://www.sqlite.org/c3ref/filename_database.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\filename_journal`](../../docs/core_catalog/bindings/db.lm2#L30210)
 
   **Форма вызова [`sqlite3_filename_journal`](../../docs/core_catalog/bindings/db.lm2#L30210):**
@@ -1250,6 +1394,8 @@
   Источник: [sqlite3.h:4141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4141)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_7a44ff40296cf362).
+
+  **По теме:** [DevDocs: sqlite3_filename_journal](https://devdocs.io/sqlite/c3ref/filename_database) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_filename_journal](https://www.sqlite.org/c3ref/filename_database.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\filename_wal`](../../docs/core_catalog/bindings/db.lm2#L30215)
 
@@ -1265,6 +1411,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_81d7b9ac367ec0c9).
 
+  **По теме:** [DevDocs: sqlite3_filename_wal](https://devdocs.io/sqlite/c3ref/filename_database) · [Википедия: Упреждающая журнализация](https://ru.wikipedia.org/wiki/%D0%A3%D0%BF%D1%80%D0%B5%D0%B6%D0%B4%D0%B0%D1%8E%D1%89%D0%B0%D1%8F_%D0%B6%D1%83%D1%80%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_filename_wal](https://www.sqlite.org/c3ref/filename_database.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\free_filename`](../../docs/core_catalog/bindings/db.lm2#L30223)
 
   **Форма вызова [`sqlite3_free_filename`](../../docs/core_catalog/bindings/db.lm2#L30223):**
@@ -1278,6 +1426,8 @@
   Источник: [sqlite3.h:4215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4215)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_1ec15449ce437cb1).
+
+  **По теме:** [DevDocs: sqlite3_free_filename](https://devdocs.io/sqlite/c3ref/create_filename) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_free_filename](https://www.sqlite.org/c3ref/create_filename.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\hard_heap_limit64`](../../docs/core_catalog/bindings/db.lm2#L30257)
 
@@ -1295,6 +1445,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_96addae727b9c47b).
 
+  **По теме:** [DevDocs: sqlite3_hard_heap_limit64](https://devdocs.io/sqlite/c3ref/hard_heap_limit64) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_hard_heap_limit64](https://www.sqlite.org/c3ref/hard_heap_limit64.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\limit`](../../docs/core_catalog/bindings/db.lm2#L26978)
 
   * CAPI3REF: Ограничения времени выполнения * METHOD: sqlite3 * * ^(Этот интерфейс позволяет ограничивать размер различных конструкций * на основе соединения. Первый parameter — это * [соединение с базой данных], ограничение которого должно быть установлено или запрошено. Второй parameter — это одна из [категорий ограничений], которые определяют * class конструкций с ограничением по размеру. Третий parameter — это * новое ограничение для этого build.)^ * * ^Если новый предел является отрицательным числом, предел не изменяется. * ^(Для каждой категории пределов SQLITE_LIMIT_<i>NAME</i>  существует * [limits | жесткая верхняя граница] *, установленная во время компиляции макросом препроцессора C, называемым * [limits | SQLITE_MAX_<i>NAME</i>]. * (. "_LIMIT_" в названии меняется на "_MAX_".))^ * ^Попытки увеличить предел выше его жесткой верхней границы * выполняются без уведомления. усечено до жесткой верхней границы. * * ^Независимо от того, был ли изменен лимит, интерфейс * [sqlite3_limit()] возвращает предыдущее значение лимита. * ^Следовательно, чтобы найти текущее значение предела, не меняя его, * просто вызовите этот интерфейс с третьим parameter, установленным в -1. * * Ограничения времени выполнения предназначены для использования в приложениях, которые управляют * как собственной внутренней базой данных, так и базами данных, контролируемыми * ненадежными внешними источниками. Примером приложения может быть * веб-браузер, имеющий собственные базы данных для хранения истории и * отдельные базы данных, управляемые приложениями JavaScript, загруженными * из Интернета. Внутренним базам данных могут быть * установлены большие ограничения по умолчанию. Базам данных, управляемых внешними источниками, могут * быть установлены гораздо меньшие ограничения, предназначенные для предотвращения * атак типа «отказ в обслуживании». Разработчики также могут захотеть использовать интерфейс [sqlite3_set_authorizer()] * для дальнейшего управления ненадежными SQL. Размер базы данных, * созданной ненадежным сценарием, можно ограничить с помощью * [max_page_count] [PRAGMA]. * * Новые категории ограничения времени выполнения могут быть добавлены в будущих выпусках.
@@ -1310,6 +1462,8 @@
   Источник: [sqlite3.c:191397](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L191397) · [sqlite3.h:4342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4342)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_55cb1f20c8f9f1e2).
+
+  **По теме:** [DevDocs: sqlite3_limit](https://devdocs.io/sqlite/c3ref/limit) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_limit](https://www.sqlite.org/c3ref/limit.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\soft_heap_limit`](../../docs/core_catalog/bindings/db.lm2#L24843)
 
@@ -1327,6 +1481,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_51f30e3e2f6cc9a5).
 
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\soft_heap_limit64`](../../docs/core_catalog/bindings/db.lm2#L30266)
 
   * CAPI3REF: наложить ограничение на размер heap * * Эти интерфейсы накладывают ограничения на объем memory heap, которая будет * использоваться всеми соединениями с базой данных в рамках одного процесса. * * ^Интерфейс sqlite3_soft_heap_limit64() устанавливает и/или запрашивает * мягкий предел объема heap memory, который может быть выделен SQLite. * ^SQLite стремится поддерживать использование memory heap ниже предела мягкой heap, * уменьшая количество страниц, хранящихся в страничном cache * по мере того, как использование memory heap приближается к пределу. * ^Предел мягкой heap равен "soft", потому что даже несмотря на то, что SQLite стремится оставаться * ниже предела, он скорее превысит предел, чем создаст * ошибку [SQLITE_NOMEM]. Другими словами, мягкий предел heap* носит лишь рекомендательный характер. * * ^Интерфейс sqlite3_hard_heap_limit64(N) устанавливает жесткую верхнюю границу * N byte на объем выделяемой memory. ^Интерфейс * sqlite3_hard_heap_limit64(N) аналогичен * sqlite3_soft_heap_limit64(N), за исключением того, что memory allocation прекращается * при достижении предела жесткой heap. * * ^return value как из sqlite3_soft_heap_limit64(), так и из * sqlite3_hard_heap_limit64() — это размер * ограничения heap перед вызовом или отрицательное значение в случае * ошибки. ^Если argument N отрицательный *, предел heap не изменяется. Следовательно, текущий * размер ограничений heap можно определить, вызвав * sqlite3_soft_heap_limit64(-1)  или sqlite3_hard_heap_limit(-1). * * ^Установка пределов heap на ноль отключает механизм ограничения heap. * * ^Предел мягкой heap не может превышать предел жесткой heap. * ^Если ограничение жесткой heap включено и если sqlite3_soft_heap_limit(N) * вызывается со значением N, превышающим предел жесткой heap, * предел мягкой heap устанавливается равным значению ограничения жесткой heap. * ^Мягкое ограничение heap включается автоматически всякий раз, когда включено * жесткое ограничение heap. ^Когда вызывается sqlite3_hard_heap_limit64(N) и * предел мягкой heap находится за пределами диапазона 1..N, тогда предел мягкой heap * устанавливается равным N. ^Вызов sqlite3_soft_heap_limit64(0) , когда * включен предел жесткой heap, делает предел мягкой heap равным * пределу жесткой heap. * * Пределы memory allocation также можно настроить с помощью * [PRAGMA soft_heap_limit] and [PRAGMA hard_heap_limit]. * * ^(Ограничения heap не применяются в текущей реализации *, если выполняется одно или несколько из следующих условий: * * <ul> * <li>  Значение ограничения установлено в ноль. * <li> Учет memory отключается с помощью комбинации * [sqlite3_config]([SQLITE_CONFIG_MEMSTATUS],...) опция времени запуска и * опция времени компиляции [SQLITE_DEFAULT_MEMSTATUS] * <li> Альтернативная реализация страничного cache определяется с помощью * [sqlite3_config]([SQLITE_CONFIG_PCACHE2],...). * <li> cache страниц распределяется из собственного пула memory, предоставленного * [sqlite3_config]([SQLITE_CONFIG_PAGECACHE],...) , а не из heap *). </ul>)^ * * Обстоятельства, при которых SQLite будет применять ограничения heap, * могут измениться в будущих выпусках SQLite.
@@ -1343,6 +1499,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_f5f0c1e1305103c7).
 
+  **По теме:** [DevDocs: sqlite3_soft_heap_limit64](https://devdocs.io/sqlite/c3ref/hard_heap_limit64) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_soft_heap_limit64](https://www.sqlite.org/c3ref/hard_heap_limit64.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\uri_boolean`](../../docs/core_catalog/bindings/db.lm2#L28473)
 
   **Форма вызова [`sqlite3_uri_boolean`](../../docs/core_catalog/bindings/db.lm2#L28473):**
@@ -1356,6 +1514,8 @@
   Источник: [sqlite3.h:4109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4109)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_5900abc2d7735c9b).
+
+  **По теме:** [DevDocs: sqlite3_uri_boolean](https://devdocs.io/sqlite/c3ref/uri_boolean) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_uri_boolean](https://www.sqlite.org/c3ref/uri_boolean.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 - [`db\sql\uri_int64`](../../docs/core_catalog/bindings/db.lm2#L28487)
 
@@ -1371,6 +1531,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_fb2baf64b4c94840).
 
+  **По теме:** [DevDocs: sqlite3_uri_int64](https://devdocs.io/sqlite/c3ref/uri_boolean) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_uri_int64](https://www.sqlite.org/c3ref/uri_boolean.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
 - [`db\sql\uri_key`](../../docs/core_catalog/bindings/db.lm2#L28499)
 
   **Форма вызова [`sqlite3_uri_key`](../../docs/core_catalog/bindings/db.lm2#L28499):**
@@ -1384,5 +1546,7 @@
   Источник: [sqlite3.h:4111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4111)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_f8e6219babec8ef6).
+
+  **По теме:** [DevDocs: sqlite3_uri_key](https://devdocs.io/sqlite/c3ref/uri_boolean) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_uri_key](https://www.sqlite.org/c3ref/uri_boolean.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
 [Все группы операторов](../operators.ru.md) · [Базы данных SQL](db-sql.ru.md)

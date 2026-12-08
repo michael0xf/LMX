@@ -6,6 +6,8 @@
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
+† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+
 <a id="method-capi_cc00007eea7cd145"></a>
 ## `md_html`
 
@@ -14,9 +16,9 @@
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `input` | `@const_MD_CHAR` | — |
-| `input_size` | `MD_SIZE` | — |
+| `input_size` | `MD_SIZE` | Длина или размер данных, на которые ссылается `input`. † |
 | `process_output` | `md_html_process_output_callback` | — |
-| `userdata` | `@` | — |
+| `userdata` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 | `parser_flags` | `uint` | — |
 | `renderer_flags` | `uint` | — |
 
@@ -71,6 +73,8 @@ document\markup\md4c\md_html(input_input input_input_size input_process_output i
 
 Источник: [md4c-html.h:43](https://github.com/mity/md4c/blob/7fc1815a5eeba2af7d6120a76202bf59f3b6e6e4/src/md4c-html.h#L43) · [md4c-html.h:59](https://github.com/mity/md4c/blob/7fc1815a5eeba2af7d6120a76202bf59f3b6e6e4/src/md4c-html.h#L59) · [md2html.c:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/md4c/md2html/md2html.c#L178)
 
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Markdown](https://ru.wikipedia.org/wiki/Markdown) · [Репозиторий: md4c: md_html](https://github.com/mity/md4c/blob/7fc1815a5eeba2af7d6120a76202bf59f3b6e6e4/src/md4c-html.h#L59)
+
 
 <a id="method-capi_30bf1b1fd3228f1f"></a>
 ## `md_parse`
@@ -82,7 +86,7 @@ document\markup\md4c\md_html(input_input input_input_size input_process_output i
 | `text` | `@const_MD_CHAR` | — |
 | `size` | `MD_SIZE` | — |
 | `parser` | `@const_MD_PARSER` | — |
-| `userdata` | `@` | — |
+| `userdata` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 **Тип результата LMX:** `int`.
 
@@ -109,3 +113,5 @@ document\markup\md4c\md_parse(input_text input_size input_parser input_userdata)
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
 Источник: [md4c.c:7334](https://github.com/mity/md4c/blob/7fc1815a5eeba2af7d6120a76202bf59f3b6e6e4/src/md4c.c#L7334) · [md4c.h:479](https://github.com/mity/md4c/blob/7fc1815a5eeba2af7d6120a76202bf59f3b6e6e4/src/md4c.h#L479) · [md4c.h:488](https://github.com/mity/md4c/blob/7fc1815a5eeba2af7d6120a76202bf59f3b6e6e4/src/md4c.h#L488)
+
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Markdown](https://ru.wikipedia.org/wiki/Markdown) · [Репозиторий: md4c: md_parse](https://github.com/mity/md4c/blob/7fc1815a5eeba2af7d6120a76202bf59f3b6e6e4/src/md4c.h#L488)

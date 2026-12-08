@@ -12,7 +12,9 @@ from unittest.mock import patch
 import build_method_help as build
 import method_help
 import argument_help
+import external_references
 import refresh_argument_types as types
+from test_external_references import fixture as reference_fixture
 
 
 site_spec = importlib.util.spec_from_file_location(
@@ -213,6 +215,66 @@ class MethodHelpBuildTests(unittest.TestCase):
         self.binding["entries"]["capi_test"]["body_line"] = 5
         with self.assertRaisesRegex(ValueError, "first adapter body"):
             site.current_method_help(self.root, self.binding, self.help_index)
+        self.assertEqual(self.snapshot(), before)
+
+    def write_reference_fixture(self):
+        config = reference_fixture()
+        component = config["components"].pop("library:a")
+        component["source_metadata_sha256"] = external_references.metadata_digest(
+            self.components["test:lib"])
+        config["components"] = {"test:lib": component}
+        indexes = config.pop("_indexes")
+        indexes["devdocs"]["sqlite"]["symbols"]["read_bytes"] = {"path": "c3ref/prepare"}
+        compressed = gzip.compress(build.json_bytes(indexes), mtime=0)
+        config["indexes_sha256"] = build.digest(compressed)
+        self.write(external_references.CONFIG_PATH, build.json_bytes(config))
+        self.write(external_references.INDEX_PATH, compressed)
+        return config
+
+    def test_external_reading_is_shared_by_full_and_compact_help_and_keeps_native_evidence(self):
+        self.write_reference_fixture()
+        retained = (self.root / "bindings/help/index.json.gz").read_bytes()
+        adapter = (self.root / "bindings/test.lm2").read_bytes()
+        report, _ = build.run(self.root, generate=True)
+        projected = site.current_method_help(self.root, self.binding, self.help_index)["capi_test"]
+        for language, suffix in (("en", ""), ("ru", ".ru")):
+            full = (self.root / ("bindings/help/test_lib" + suffix + ".md")).read_text()
+            compact = method_help.render_markdown(projected, language, compact=True,
+                translations=method_help.HelpTranslations(self.translation_document["translations"]))
+            expected = method_help.render_external_references(projected["external_references"], language)
+            self.assertIn(expected, full)
+            self.assertIn(expected, compact)
+            self.assertIn("https://en.wikipedia.org/wiki/Exact_topic", expected)
+            broad = ("https://ru.wikipedia.org/wiki/Общая_тема" if language == "ru" else
+                     "https://en.wikipedia.org/wiki/General_topic")
+            self.assertIn(broad, expected)
+            self.assertTrue(expected.endswith("https://github.com/example/library-a)"))
+            if language == "ru":
+                self.assertIn("Точная тема (англ.)", expected)
+        self.assertEqual(projected["sources"], self.record["sources"])
+        self.assertEqual((self.root / "bindings/help/index.json.gz").read_bytes(), retained)
+        self.assertEqual((self.root / "bindings/test.lm2").read_bytes(), adapter)
+        self.assertEqual(report["coverage"]["external_references"]["methods_with_links"], 1)
+        self.assertEqual(report["coverage"]["external_references"]["english_wikipedia_fallbacks"], 1)
+        for path in external_references.INPUT_PATHS:
+            self.assertEqual(report["inputs"][path.as_posix()], build.digest((self.root / path).read_bytes()))
+        self.assertEqual(build.run(self.root)[1], 0)
+
+    def test_external_reference_changes_require_regeneration_and_reject_unreviewed_metadata(self):
+        config = self.write_reference_fixture()
+        build.run(self.root, generate=True)
+        config["topics"]["general"]["title_ru"] = "Общая связанная тема"
+        self.write(external_references.CONFIG_PATH, build.json_bytes(config))
+        with self.assertRaisesRegex(ValueError, "need regeneration"):
+            build.run(self.root)
+        build.run(self.root, generate=True)
+        source = self.project / "third_party/lmx_c99_compact/SOURCES.json"
+        updated = deepcopy(self.components["test:lib"])
+        updated["version"] = "2"
+        source.write_bytes(build.json_bytes({"components": [updated]}))
+        before = self.snapshot()
+        with self.assertRaisesRegex(ValueError, "metadata needs external reference review"):
+            build.run(self.root, generate=True)
         self.assertEqual(self.snapshot(), before)
 
     def test_native_symbol_links_preserve_distinct_bodies_and_prefixed_paths(self):

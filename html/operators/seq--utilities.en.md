@@ -43,6 +43,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_87da63c2c0b7a463).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: bgzf_check_EOF](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L143)
+
 - [`seq\bgzf_close`](../../docs/core_catalog/bindings/seq.lm2#L4331)
 
   Close the BGZF and free all associated resources.
@@ -60,6 +62,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   Source: [bgzf.h:86](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L86) · [bgzf.h:92](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L92)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_f50ac6a22fbbccee).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: bgzf_close](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L92)
 
 - [`seq\bgzf_dopen`](../../docs/core_catalog/bindings/seq.lm2#L3307)
 
@@ -79,6 +83,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_485ef2424e2c4cf8).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: bgzf_dopen](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L77)
+
 - [`seq\bgzf_flush`](../../docs/core_catalog/bindings/seq.lm2#L4337)
 
   Write the data in the buffer to the file.
@@ -95,6 +101,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_ebd7fe240f351982).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: bgzf_flush](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L117)
+
 - [`seq\bgzf_flush_try`](../../docs/core_catalog/bindings/seq.lm2#L3590)
 
   Flush the file if the remaining buffer size is smaller than _size_
@@ -110,6 +118,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   Source: [bgzf.h:165](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L165) · [bgzf.h:168](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L168)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_56fe30f9a753d09e).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: bgzf_flush_try](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L168)
 
 - [`seq\bgzf_getc`](../../docs/core_catalog/bindings/seq.lm2#L4344)
 
@@ -129,6 +139,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_81ab0deea6128d3d).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: bgzf_getc](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L175)
+
 - [`seq\bgzf_getline`](../../docs/core_catalog/bindings/seq.lm2#L3577)
 
   Read one line from a BGZF file. It is faster than bgzf_getc()
@@ -146,6 +158,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   Source: [bgzf.h:177](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L177) · [bgzf.h:185](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L185)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_349a1e80170a7bc3).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: bgzf_getline](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L185)
 
 - [`seq\bgzf_is_bgzf`](../../docs/core_catalog/bindings/seq.lm2#L2564)
 
@@ -165,6 +179,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_95c28d4ddeed065c).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: bgzf_is_bgzf](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L151)
+
 - [`seq\bgzf_open`](../../docs/core_catalog/bindings/seq.lm2#L2585)
 
   Open the specified file for reading or writing.
@@ -180,6 +196,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   Source: [bgzf.h:81](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L81) · [bgzf.h:84](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L84)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_d8853ded5ecc1cf0).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: bgzf_open](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L84)
 
 - [`seq\bgzf_read`](../../docs/core_catalog/bindings/seq.lm2#L3606)
 
@@ -199,6 +217,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_82e5a7ae726769ca).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: bgzf_read](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L102)
+
 - [`seq\bgzf_read_block`](../../docs/core_catalog/bindings/seq.lm2#L4350)
 
   Read the next BGZF block.
@@ -214,6 +234,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   Source: [bgzf.h:187](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L187) · [bgzf.h:190](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L190)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_787f4bf5c702b0f4).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: bgzf_read_block](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L190)
 
 - [`seq\bgzf_seek`](../../docs/core_catalog/bindings/seq.lm2#L3561)
 
@@ -233,6 +255,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_193863d0615ac20f).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: bgzf_seek](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L135)
+
 - [`seq\bgzf_write`](../../docs/core_catalog/bindings/seq.lm2#L3533)
 
   Write _length_ bytes from _data_ to the file.
@@ -250,6 +274,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   Source: [bgzf.h:104](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L104) · [bgzf.h:112](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L112)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_bbe2962e08dbdaca).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: bgzf_write](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L112)
 
 ### Container sizes and memory
 
@@ -274,6 +300,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_0053192868758f75).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
+
 - [`seq\c_popcount`](../../docs/core_catalog/bindings/seq.lm2#L7431)
 
   Similar to boost::dynamic_bitset / std::bitset
@@ -290,6 +318,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_661e888bfe3d7e20).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
+
 - [`seq\c_strnstrn`](../../docs/core_catalog/bindings/seq.lm2#L6311)
 
   **Call shape [`c_strnstrn`](../../docs/core_catalog/bindings/seq.lm2#L6311):**
@@ -304,6 +334,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_1551b2ca9031f033).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
+
 - [`seq\stbds_arrfreef`](../../docs/core_catalog/bindings/seq.lm2#L5739)
 
   **Call shape [`stbds_arrfreef`](../../docs/core_catalog/bindings/seq.lm2#L5739):**
@@ -317,6 +349,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   Source: [stb_ds.h:535](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L535)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_5af6aae7126dd558).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 - [`seq\stbds_arrgrowf`](../../docs/core_catalog/bindings/seq.lm2#L5685)
 
@@ -334,6 +368,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_1c35c966fdd19f62).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 - [`seq\stbds_hmdel_key`](../../docs/core_catalog/bindings/seq.lm2#L5653)
 
   **Call shape [`stbds_hmdel_key`](../../docs/core_catalog/bindings/seq.lm2#L5653):**
@@ -347,6 +383,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   Source: [stb_ds.h:541](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L541)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_54e384ec538dab20).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 - [`seq\stbds_hmfree_func`](../../docs/core_catalog/bindings/seq.lm2#L5586)
 
@@ -362,6 +400,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_e05defe3141c41e9).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 - [`seq\stbds_hmget_key`](../../docs/core_catalog/bindings/seq.lm2#L5604)
 
   **Call shape [`stbds_hmget_key`](../../docs/core_catalog/bindings/seq.lm2#L5604):**
@@ -375,6 +415,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   Source: [stb_ds.h:537](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L537)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_f794267d886a135f).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 - [`seq\stbds_hmget_key_ts`](../../docs/core_catalog/bindings/seq.lm2#L5633)
 
@@ -390,6 +432,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_5ddb6bd12218d75c).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 - [`seq\stbds_hminit_impl`](../../docs/core_catalog/bindings/seq.lm2#L5570)
 
   **Call shape [`stbds_hminit_impl`](../../docs/core_catalog/bindings/seq.lm2#L5570):**
@@ -403,6 +447,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   Source: [stb_ds.h:543](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L543)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_9d091ee7573457a6).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 - [`seq\stbds_hmput_default`](../../docs/core_catalog/bindings/seq.lm2#L5576)
 
@@ -418,6 +464,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_1f2a5c9bca062d35).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 - [`seq\stbds_hmput_key`](../../docs/core_catalog/bindings/seq.lm2#L5613)
 
   **Call shape [`stbds_hmput_key`](../../docs/core_catalog/bindings/seq.lm2#L5613):**
@@ -431,6 +479,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   Source: [stb_ds.h:540](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L540)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_657ae7af41d95dd2).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 - [`seq\stbds_shmode_func`](../../docs/core_catalog/bindings/seq.lm2#L5721)
 
@@ -446,6 +496,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_1c0923d7e39681fe).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 - [`seq\stbds_stralloc`](../../docs/core_catalog/bindings/seq.lm2#L5709)
 
   **Call shape [`stbds_stralloc`](../../docs/core_catalog/bindings/seq.lm2#L5709):**
@@ -460,6 +512,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_c0df1e39f82fde06).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+
 - [`seq\stbds_strreset`](../../docs/core_catalog/bindings/seq.lm2#L5748)
 
   **Call shape [`stbds_strreset`](../../docs/core_catalog/bindings/seq.lm2#L5748):**
@@ -473,6 +527,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   Source: [stb_ds.h:524](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L524)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_893096e1f030d522).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 - [`seq\stbds_unit_tests`](../../docs/core_catalog/bindings/seq.lm2#L5730)
 
@@ -489,6 +545,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   Source: [stb_ds.h:526](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L526) · [stb_ds.h:527](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_ds.h#L527)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_361fda3e73429a48).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
 ### Bit sets
 
@@ -511,6 +569,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_b7675553e296f0df).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
+
 - [`seq\cbits_copy`](../../docs/core_catalog/bindings/seq.lm2#L6602)
 
   **Call shape [`cbits_copy`](../../docs/core_catalog/bindings/seq.lm2#L6602):**
@@ -524,6 +584,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   Source: [cbits.h:175](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/cbits.h#L175)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_1ae857ae22428f05).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
 
 - [`seq\cbits_drop`](../../docs/core_catalog/bindings/seq.lm2#L7095)
 
@@ -539,6 +601,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_44a79a73547eb73d).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
+
 - [`seq\cbits_move`](../../docs/core_catalog/bindings/seq.lm2#L7087)
 
   **Call shape [`cbits_move`](../../docs/core_catalog/bindings/seq.lm2#L7087):**
@@ -552,6 +616,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   Source: [cbits.h:203](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/cbits.h#L203)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_f95f33144e9950e9).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
 
 - [`seq\cbits_resize`](../../docs/core_catalog/bindings/seq.lm2#L6568)
 
@@ -567,6 +633,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_689b62b5f0aafd67).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
+
 - [`seq\cbits_size`](../../docs/core_catalog/bindings/seq.lm2#L7137)
 
   **Call shape [`cbits_size`](../../docs/core_catalog/bindings/seq.lm2#L7137):**
@@ -580,6 +648,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   Source: [cbits.h:159](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/cbits.h#L159)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_19dd638b323e7de6).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
 
 - [`seq\cbits_take`](../../docs/core_catalog/bindings/seq.lm2#L6554)
 
@@ -595,6 +665,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_114a3aa02750057c).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
+
 - [`seq\cbits_with_pattern`](../../docs/core_catalog/bindings/seq.lm2#L6350)
 
   **Call shape [`cbits_with_pattern`](../../docs/core_catalog/bindings/seq.lm2#L6350):**
@@ -609,6 +681,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_35d64d94bfc95728).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
+
 - [`seq\cbits_with_size`](../../docs/core_catalog/bindings/seq.lm2#L6338)
 
   **Call shape [`cbits_with_size`](../../docs/core_catalog/bindings/seq.lm2#L6338):**
@@ -622,6 +696,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   Source: [cbits.h:209](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/cbits.h#L209)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_ea60dd8195a9ff88).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
 
 ### Coroutines, time and waiting
 
@@ -643,6 +719,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_9130f56d572409ce).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
+
 - [`seq\Sleep`](../../docs/core_catalog/bindings/seq.lm2#L7441)
 
   **Call shape [`Sleep`](../../docs/core_catalog/bindings/seq.lm2#L7441):**
@@ -656,6 +734,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   Source: [coroutine.h:376](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/coroutine.h#L376)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_814d56ceb7aedb7d).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
 
 - [`seq\cco_restart_timer`](../../docs/core_catalog/bindings/seq.lm2#L7127)
 
@@ -671,6 +751,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_cf8202c195d3cbf8).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
+
 - [`seq\cco_sleep_sec`](../../docs/core_catalog/bindings/seq.lm2#L6175)
 
   **Call shape [`cco_sleep_sec`](../../docs/core_catalog/bindings/seq.lm2#L6175):**
@@ -684,6 +766,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   Source: [coroutine.h:384](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/coroutine.h#L384)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_b3d1291644c6a3f8).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
 
 - [`seq\cco_start_timer_sec`](../../docs/core_catalog/bindings/seq.lm2#L6613)
 
@@ -699,6 +783,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_36502cebfb22ad23).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
+
 - [`seq\cco_taskrunner`](../../docs/core_catalog/bindings/seq.lm2#L7346)
 
   **Call shape [`cco_taskrunner`](../../docs/core_catalog/bindings/seq.lm2#L7346):**
@@ -713,6 +799,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_74261830af78f0a6).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
+
 - [`seq\cco_time`](../../docs/core_catalog/bindings/seq.lm2#L7051)
 
   64-bit value representing 1/10th usecs since Jan 1 1601, 00:00 UTC
@@ -725,9 +813,11 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
-  Source: [coroutine.h:378](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/coroutine.h#L378) · [coroutine.h:378](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/coroutine.h#L378)
+  Source: [coroutine.h:378](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/coroutine.h#L378)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_5dce750745df44fd).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
 
 - [`seq\cco_timer_elapsed_sec`](../../docs/core_catalog/bindings/seq.lm2#L7105)
 
@@ -743,6 +833,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_283d1f997ad006b6).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
+
 - [`seq\cco_timer_expired`](../../docs/core_catalog/bindings/seq.lm2#L7119)
 
   **Call shape [`cco_timer_expired`](../../docs/core_catalog/bindings/seq.lm2#L7119):**
@@ -757,6 +849,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_9849480239cc5025).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
+
 - [`seq\cco_timer_remaining_sec`](../../docs/core_catalog/bindings/seq.lm2#L7110)
 
   **Call shape [`cco_timer_remaining_sec`](../../docs/core_catalog/bindings/seq.lm2#L7110):**
@@ -770,6 +864,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   Source: [coroutine.h:427](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/coroutine.h#L427)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_c101cba45f4f8ac1).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
 
 ### Mathematical and statistical helpers
 
@@ -797,6 +893,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_e923c076bc8143ea).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
+
 - [`seq\coption_init`](../../docs/core_catalog/bindings/seq.lm2#L7042)
 
   **Call shape [`coption_init`](../../docs/core_catalog/bindings/seq.lm2#L7042):**
@@ -810,6 +908,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   Source: [coption.h:89](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/coption.h#L89)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_f228e61d8d6ee2da).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
 
 - [`seq\coption_permute_`](../../docs/core_catalog/bindings/seq.lm2#L6234)
 
@@ -826,6 +926,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   Source: [coption.h:94](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/coption.h#L94) · [coption.h:95](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/coption.h#L95)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_f805820a4f496ba2).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Generic programming](https://en.wikipedia.org/wiki/Generic_programming) · [Repository: stc](https://github.com/stclib/STC)
 
 - [`seq\kba_alloc`](../../docs/core_catalog/bindings/seq.lm2#L3701)
 
@@ -846,6 +948,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_2b30ff58570fae00).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
+
 - [`seq\kba_capacity`](../../docs/core_catalog/bindings/seq.lm2#L2687)
 
   Get the capacity in byte
@@ -862,6 +966,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_f6d2f072a45130d1).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
+
 - [`seq\kba_destroy`](../../docs/core_catalog/bindings/seq.lm2#L4267)
 
   Destroy a blocked arena
@@ -877,6 +983,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   Source: [kbarena.h:19](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kbarena.h#L19) · [kbarena.h:20](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kbarena.h#L20)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_7618572d6b658ce5).
+
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 - [`seq\kba_init`](../../docs/core_catalog/bindings/seq.lm2#L4577)
 
@@ -896,6 +1004,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_bd8c66105a13329d).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
+
 - [`seq\kba_restore`](../../docs/core_catalog/bindings/seq.lm2#L4252)
 
   Restore the state (effectively free all memory allocated after the pairing save)
@@ -911,6 +1021,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   Source: [kbarena.h:36](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kbarena.h#L36) · [kbarena.h:37](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kbarena.h#L37)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_45db50e4dcaf93f8).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 - [`seq\kba_save`](../../docs/core_catalog/bindings/seq.lm2#L4258)
 
@@ -928,6 +1040,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_ef03f2a5b75c09d2).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
+
 - [`seq\kcalloc`](../../docs/core_catalog/bindings/seq.lm2#L3685)
 
   **Call shape [`kcalloc`](../../docs/core_catalog/bindings/seq.lm2#L3685):**
@@ -942,6 +1056,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_6bfaf7ab6ec12b22).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
+
 - [`seq\kclose`](../../docs/core_catalog/bindings/seq.lm2#L4242)
 
   **Call shape [`kclose`](../../docs/core_catalog/bindings/seq.lm2#L4242):**
@@ -955,6 +1071,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   Source: [kopen.h:8](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/lmx/kopen.h#L8)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_7ed11dd71058eaf8).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 - [`seq\ketopt`](../../docs/core_catalog/bindings/seq.lm2#L3938)
 
@@ -976,6 +1094,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_267113ae0eade2bf).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
+
 - [`seq\ketopt_permute`](../../docs/core_catalog/bindings/seq.lm2#L3095)
 
   **Call shape [`ketopt_permute`](../../docs/core_catalog/bindings/seq.lm2#L3095):**
@@ -990,6 +1110,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_164756a04184d721).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
+
 - [`seq\kf_betai`](../../docs/core_catalog/bindings/seq.lm2#L2709)
 
   **Call shape [`kf_betai`](../../docs/core_catalog/bindings/seq.lm2#L2709):**
@@ -1003,6 +1125,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   Source: [kmath.h:32](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kmath.h#L32)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_066063310a7efb8e).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 - [`seq\kf_erfc`](../../docs/core_catalog/bindings/seq.lm2#L2737)
 
@@ -1028,6 +1152,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_1d8797c65cb29796).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
+
 - [`seq\kf_gammaq`](../../docs/core_catalog/bindings/seq.lm2#L2726)
 
   **Call shape [`kf_gammaq`](../../docs/core_catalog/bindings/seq.lm2#L2726):**
@@ -1041,6 +1167,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   Source: [kmath.h:31](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kmath.h#L31)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_1292d6a1fe0b9bfc).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 - [`seq\kf_lgamma`](../../docs/core_catalog/bindings/seq.lm2#L2747)
 
@@ -1058,6 +1186,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_f822c21eb8a00132).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
+
 - [`seq\kfree`](../../docs/core_catalog/bindings/seq.lm2#L4277)
 
   **Call shape [`kfree`](../../docs/core_catalog/bindings/seq.lm2#L4277):**
@@ -1071,6 +1201,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   Source: [kalloc.h:18](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kalloc.h#L18)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_4c0805b572634c48).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 - [`seq\km_destroy`](../../docs/core_catalog/bindings/seq.lm2#L4285)
 
@@ -1086,6 +1218,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_6c112a6e25587cc7).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
+
 - [`seq\km_init`](../../docs/core_catalog/bindings/seq.lm2#L4217)
 
   **Call shape [`km_init`](../../docs/core_catalog/bindings/seq.lm2#L4217):**
@@ -1099,6 +1233,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   Source: [kalloc.h:20](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kalloc.h#L20)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_a7848bf20e3dea50).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 - [`seq\km_init2`](../../docs/core_catalog/bindings/seq.lm2#L3660)
 
@@ -1114,6 +1250,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_dbf9d7c0252d5a23).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
+
 - [`seq\km_stat`](../../docs/core_catalog/bindings/seq.lm2#L3292)
 
   **Call shape [`km_stat`](../../docs/core_catalog/bindings/seq.lm2#L3292):**
@@ -1127,6 +1265,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   Source: [kalloc.h:23](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kalloc.h#L23)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_5690b54fd4babcc9).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 - [`seq\km_stat_print`](../../docs/core_catalog/bindings/seq.lm2#L2695)
 
@@ -1142,6 +1282,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_6dd29116e31cbe03).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
+
 - [`seq\kmalloc`](../../docs/core_catalog/bindings/seq.lm2#L3671)
 
   **Call shape [`kmalloc`](../../docs/core_catalog/bindings/seq.lm2#L3671):**
@@ -1155,6 +1297,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   Source: [kalloc.h:14](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kalloc.h#L14)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_d8a4ee7ef195d3fc).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 - [`seq\kmin_brent`](../../docs/core_catalog/bindings/seq.lm2#L3483)
 
@@ -1172,6 +1316,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_457bab0de5be9faa).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
+
 - [`seq\kmin_hj`](../../docs/core_catalog/bindings/seq.lm2#L3505)
 
   **Call shape [`kmin_hj`](../../docs/core_catalog/bindings/seq.lm2#L3505):**
@@ -1185,6 +1331,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   Source: [kmath.h:21](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kmath.h#L21)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_733be385083c2ea9).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 - [`seq\kn_format`](../../docs/core_catalog/bindings/seq.lm2#L3891)
 
@@ -1200,6 +1348,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_60b0e8fef4bd3302).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
+
 - [`seq\kn_parse`](../../docs/core_catalog/bindings/seq.lm2#L3193)
 
   **Call shape [`kn_parse`](../../docs/core_catalog/bindings/seq.lm2#L3193):**
@@ -1214,6 +1364,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_69f6d1e03ed29dc4).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
+
 - [`seq\knet_close`](../../docs/core_catalog/bindings/seq.lm2#L4492)
 
   **Call shape [`knet_close`](../../docs/core_catalog/bindings/seq.lm2#L4492):**
@@ -1227,6 +1379,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   Source: [knetfile.h:69](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/knetfile.h#L69)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_ebfedf6fb5774ca8).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 - [`seq\knet_dopen`](../../docs/core_catalog/bindings/seq.lm2#L3319)
 
@@ -1244,6 +1398,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_70284ead63756455).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
+
 - [`seq\knet_open`](../../docs/core_catalog/bindings/seq.lm2#L2553)
 
   ***************** Generic routines * ******************
@@ -1259,6 +1415,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   Source: [knetfile.c:447](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/knetfile.c#L447) · [knetfile.h:51](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/knetfile.h#L51)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_9f83cf5ffdc79db7).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 - [`seq\knet_read`](../../docs/core_catalog/bindings/seq.lm2#L4042)
 
@@ -1276,6 +1434,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_1b4b6a2b89a8d2b4).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
+
 - [`seq\knet_seek`](../../docs/core_catalog/bindings/seq.lm2#L4027)
 
   This routine only sets ->offset and ->is_ready=0. It does not communicate with the FTP server.
@@ -1292,6 +1452,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_ff18aab6c6890b92).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
+
 - [`seq\knet_win32_destroy`](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_d2635788711bcae8)
 
   **Call form `knet_win32_destroy`:** C99 f() does not establish the argument contract
@@ -1300,6 +1462,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_d2635788711bcae8).
 
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
+
 - [`seq\knet_win32_init`](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_55800a160677fdd8)
 
   **Call form `knet_win32_init`:** C99 f() does not establish the argument contract
@@ -1307,6 +1471,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   Source: [knetfile.h:47](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/knetfile.h#L47)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_55800a160677fdd8).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 - [`seq\kopen`](../../docs/core_catalog/bindings/seq.lm2#L3179)
 
@@ -1322,6 +1488,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_8b130bd833d3b248).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
+
 - [`seq\kr_jump_r`](../../docs/core_catalog/bindings/seq.lm2#L4519)
 
   **Call shape [`kr_jump_r`](../../docs/core_catalog/bindings/seq.lm2#L4519):**
@@ -1335,6 +1503,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   Source: [krng.h:27](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/krng.h#L27)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_5227200831c24753).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 - [`seq\kr_splitmix64`](../../docs/core_catalog/bindings/seq.lm2#L4596)
 
@@ -1350,6 +1520,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_15e106d5859a0bf6).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
+
 - [`seq\krealloc`](../../docs/core_catalog/bindings/seq.lm2#L3648)
 
   **Call shape [`krealloc`](../../docs/core_catalog/bindings/seq.lm2#L3648):**
@@ -1363,6 +1535,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   Source: [kalloc.h:15](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kalloc.h#L15)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_f79ee37bb30d4da2).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 - [`seq\krelocate`](../../docs/core_catalog/bindings/seq.lm2#L3635)
 
@@ -1378,6 +1552,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_70387ab551504eea).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
+
 - [`seq\ksa_bwt`](../../docs/core_catalog/bindings/seq.lm2#L4176)
 
   **Call shape [`ksa_bwt`](../../docs/core_catalog/bindings/seq.lm2#L4176):**
@@ -1391,6 +1567,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   Source: [ksa.h:10](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/lmx/ksa.h#L10)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_1ef1fe81deae22a0).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 - [`seq\ksa_bwt64`](../../docs/core_catalog/bindings/seq.lm2#L4162)
 
@@ -1406,6 +1584,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_6a62bb59ad999d66).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
+
 - [`seq\ksa_sa`](../../docs/core_catalog/bindings/seq.lm2#L3249)
 
   **Call shape [`ksa_sa`](../../docs/core_catalog/bindings/seq.lm2#L3249):**
@@ -1419,6 +1599,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   Source: [ksa.h:9](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/lmx/ksa.h#L9)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_ccdc0bc387d82b22).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 - [`seq\ksa_sa64`](../../docs/core_catalog/bindings/seq.lm2#L3233)
 
@@ -1434,6 +1616,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_0a4b483227fbe3ae).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
+
 - [`seq\kt_for`](../../docs/core_catalog/bindings/seq.lm2#L3361)
 
   **Call shape [`kt_for`](../../docs/core_catalog/bindings/seq.lm2#L3361):**
@@ -1448,6 +1632,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_82b9d4ab2138a4b3).
 
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
+
 - [`seq\kt_pipeline`](../../docs/core_catalog/bindings/seq.lm2#L3376)
 
   **Call shape [`kt_pipeline`](../../docs/core_catalog/bindings/seq.lm2#L3376):**
@@ -1461,6 +1647,8 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   Source: [kthread.h:9](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kthread.h#L9)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_8efff6fdce9faf4f).
+
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
 <a id="example-capi_1d8797c65cb29796"></a>
 #### Example: `seq\kf_erfc`

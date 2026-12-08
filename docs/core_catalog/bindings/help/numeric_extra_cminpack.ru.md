@@ -6,6 +6,8 @@
 
 [Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
 
+† — назначение восстановлено по имени аргумента, его типу и контексту функции; источники приведены у соответствующей функции.
+
 <a id="method-capi_7774c65c31c0e1dd"></a>
 ## `chkder`
 
@@ -13,15 +15,15 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `int` | — |
-| `n` | `int` | — |
-| `x` | `const_double_ptr` | — |
-| `fvec` | `@double` | — |
-| `fjac` | `@double` | — |
-| `ldfjac` | `int` | — |
+| `m` | `int` | Количество функций невязок. † |
+| `n` | `int` | Количество переменных оптимизации. † |
+| `x` | `const_double_ptr` | Текущий или проверяемый вектор переменных нелинейной задачи. † |
+| `fvec` | `@double` | Вектор значений функций или невязок в текущей точке. † |
+| `fjac` | `@double` | Матрица Якоби вектора функций или невязок. † |
+| `ldfjac` | `int` | Старший размер хранилища матрицы Якоби. † |
 | `xp` | `@double` | — |
 | `fvecp` | `@double` | — |
-| `mode` | `int` | — |
+| `mode` | `int` | Выбирает фазу подготовки или проверки производных. † |
 | `err` | `@double` | — |
 
 ```c
@@ -40,7 +42,7 @@ math\fit\cminpack\chkder(input_m input_n input_x input_fvec input_fjac input_ldf
 
 Источник: [cminpack.h:311](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L311)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Репозиторий: cminpack: chkder](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L311)
 
 
 <a id="method-capi_124d7695c502971c"></a>
@@ -53,9 +55,9 @@ math\fit\cminpack\chkder(input_m input_n input_x input_fvec input_fjac input_ldf
 | `n` | `int` | — |
 | `r` | `@double` | — |
 | `ldr` | `int` | — |
-| `ipvt` | `const_int_ptr` | — |
+| `ipvt` | `const_int_ptr` | Перестановка ведущих столбцов для матричного разложения. † |
 | `tol` | `double` | — |
-| `wa` | `@double` | — |
+| `wa` | `@double` | Рабочий массив численного алгоритма. † |
 
 ```c
 void covar ( int n , double * r , int ldr , const int * ipvt , double tol , double * wa )
@@ -73,7 +75,7 @@ math\fit\cminpack\covar(input_n input_r input_ldr input_ipvt input_tol input_wa)
 
 Источник: [cminpack.h:343](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L343)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Репозиторий: cminpack: covar](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L343)
 
 
 <a id="method-capi_87fc9bbdeb00a280"></a>
@@ -88,9 +90,9 @@ math\fit\cminpack\covar(input_n input_r input_ldr input_ipvt input_tol input_wa)
 | `fsumsq` | `double` | — |
 | `r` | `@double` | — |
 | `ldr` | `int` | — |
-| `ipvt` | `const_int_ptr` | — |
+| `ipvt` | `const_int_ptr` | Перестановка ведущих столбцов для матричного разложения. † |
 | `tol` | `double` | — |
-| `wa` | `@double` | — |
+| `wa` | `@double` | Рабочий массив численного алгоритма. † |
 
 **Тип результата LMX:** `int`.
 
@@ -110,7 +112,7 @@ math\fit\cminpack\covar1(input_m input_n input_fsumsq input_r input_ldr input_ip
 
 Источник: [cminpack.h:354](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L354)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Репозиторий: cminpack: covar1](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L354)
 
 
 <a id="method-capi_cdfb1223f9c4875b"></a>
@@ -123,12 +125,12 @@ math\fit\cminpack\covar1(input_m input_n input_fsumsq input_r input_ldr input_ip
 | `n` | `int` | — |
 | `r` | `const_double_ptr` | — |
 | `lr` | `int` | — |
-| `diag` | `const_double_ptr` | — |
+| `diag` | `const_double_ptr` | Масштабные множители переменных оптимизации. † |
 | `qtb` | `const_double_ptr` | — |
 | `delta` | `double` | — |
 | `x` | `@double` | — |
-| `wa1` | `@double` | — |
-| `wa2` | `@double` | — |
+| `wa1` | `@double` | Рабочий массив численного алгоритма. † |
+| `wa2` | `@double` | Рабочий массив численного алгоритма. † |
 
 ```c
 void dogleg ( int n , const double * r , int lr , const double * diag , const double * qtb , double delta , double * x , double * wa1 , double * wa2 )
@@ -146,7 +148,7 @@ math\fit\cminpack\dogleg(input_n input_r input_lr input_diag input_qtb input_del
 
 Источник: [cminpack.h:359](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L359)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Репозиторий: cminpack: dogleg](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L359)
 
 
 <a id="method-capi_aa549ecdc1e6355d"></a>
@@ -178,6 +180,8 @@ math\fit\cminpack\dpmpar(input_i)
 
 В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
 
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Репозиторий: cminpack: dpmpar](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L316)
+
 
 <a id="method-capi_a3b86c2a6774e584"></a>
 ## `enorm`
@@ -186,7 +190,7 @@ math\fit\cminpack\dpmpar(input_i)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `n` | `int` | — |
+| `n` | `int` | Количество компонентов вектора, для которого вычисляется норма. † |
 | `x` | `const_double_ptr` | — |
 
 **Тип результата LMX:** `double`.
@@ -207,7 +211,7 @@ math\fit\cminpack\enorm(input_n input_x)
 
 Источник: [cminpack.h:319](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L319)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Репозиторий: cminpack: enorm](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L319)
 
 
 <a id="method-capi_0938c6c6897a4a61"></a>
@@ -217,18 +221,18 @@ math\fit\cminpack\enorm(input_n input_x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fcn_nn` | `cminpack_func_nn` | — |
-| `p` | `@` | — |
-| `n` | `int` | — |
-| `x` | `@double` | — |
-| `fvec` | `const_double_ptr` | — |
-| `fjac` | `@double` | — |
-| `ldfjac` | `int` | — |
+| `fcn_nn` | `cminpack_func_nn` | Обработчик вычисления нелинейных функций и, когда предусмотрено, их матрицы Якоби. † |
+| `p` | `@` | Контекст приложения, передаваемый обработчику функции или матрицы Якоби. † |
+| `n` | `int` | Количество переменных оптимизации. † |
+| `x` | `@double` | Текущий или проверяемый вектор переменных нелинейной задачи. † |
+| `fvec` | `const_double_ptr` | Вектор значений функций или невязок в текущей точке. † |
+| `fjac` | `@double` | Матрица Якоби вектора функций или невязок. † |
+| `ldfjac` | `int` | Старший размер хранилища матрицы Якоби. † |
 | `ml` | `int` | — |
 | `mu` | `int` | — |
-| `epsfcn` | `double` | — |
-| `wa1` | `@double` | — |
-| `wa2` | `@double` | — |
+| `epsfcn` | `double` | Оценка относительной ошибки функции для выбора шага конечной разности. † |
+| `wa1` | `@double` | Рабочий массив численного алгоритма. † |
+| `wa2` | `@double` | Рабочий массив численного алгоритма. † |
 
 **Тип результата LMX:** `int`.
 
@@ -248,7 +252,7 @@ math\fit\cminpack\fdjac1(input_fcn_nn input_p input_n input_x input_fvec input_f
 
 Источник: [cminpack.h:334](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L334)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Репозиторий: cminpack: fdjac1](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L334)
 
 
 <a id="method-capi_6597ddabd45c6292"></a>
@@ -258,16 +262,16 @@ math\fit\cminpack\fdjac1(input_fcn_nn input_p input_n input_x input_fvec input_f
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fcn_mn` | `cminpack_func_mn` | — |
-| `p` | `@` | — |
-| `m` | `int` | — |
-| `n` | `int` | — |
-| `x` | `@double` | — |
-| `fvec` | `const_double_ptr` | — |
-| `fjac` | `@double` | — |
-| `ldfjac` | `int` | — |
-| `epsfcn` | `double` | — |
-| `wa` | `@double` | — |
+| `fcn_mn` | `cminpack_func_mn` | Обработчик вычисления нелинейных функций и, когда предусмотрено, их матрицы Якоби. † |
+| `p` | `@` | Контекст приложения, передаваемый обработчику функции или матрицы Якоби. † |
+| `m` | `int` | Количество функций невязок. † |
+| `n` | `int` | Количество переменных оптимизации. † |
+| `x` | `@double` | Текущий или проверяемый вектор переменных нелинейной задачи. † |
+| `fvec` | `const_double_ptr` | Вектор значений функций или невязок в текущей точке. † |
+| `fjac` | `@double` | Матрица Якоби вектора функций или невязок. † |
+| `ldfjac` | `int` | Старший размер хранилища матрицы Якоби. † |
+| `epsfcn` | `double` | Оценка относительной ошибки функции для выбора шага конечной разности. † |
+| `wa` | `@double` | Рабочий массив численного алгоритма. † |
 
 **Тип результата LMX:** `int`.
 
@@ -287,7 +291,7 @@ math\fit\cminpack\fdjac2(input_fcn_mn input_p input_m input_n input_x input_fvec
 
 Источник: [cminpack.h:325](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L325)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Репозиторий: cminpack: fdjac2](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L325)
 
 
 <a id="method-capi_ac25b6f8d8f3096c"></a>
@@ -297,30 +301,30 @@ math\fit\cminpack\fdjac2(input_fcn_mn input_p input_m input_n input_x input_fvec
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fcn_nn` | `cminpack_func_nn` | — |
-| `p` | `@` | — |
-| `n` | `int` | — |
-| `x` | `@double` | — |
-| `fvec` | `@double` | — |
-| `xtol` | `double` | — |
-| `maxfev` | `int` | — |
+| `fcn_nn` | `cminpack_func_nn` | Обработчик вычисления нелинейных функций и, когда предусмотрено, их матрицы Якоби. † |
+| `p` | `@` | Контекст приложения, передаваемый обработчику функции или матрицы Якоби. † |
+| `n` | `int` | Количество переменных оптимизации. † |
+| `x` | `@double` | Текущий или проверяемый вектор переменных нелинейной задачи. † |
+| `fvec` | `@double` | Вектор значений функций или невязок в текущей точке. † |
+| `xtol` | `double` | Допуск относительного изменения приближения решения. † |
+| `maxfev` | `int` | Максимальное допустимое число вычислений функции. † |
 | `ml` | `int` | — |
 | `mu` | `int` | — |
-| `epsfcn` | `double` | — |
-| `diag` | `@double` | — |
-| `mode` | `int` | — |
-| `factor` | `double` | — |
-| `nprint` | `int` | — |
-| `nfev` | `@int` | — |
-| `fjac` | `@double` | — |
-| `ldfjac` | `int` | — |
+| `epsfcn` | `double` | Оценка относительной ошибки функции для выбора шага конечной разности. † |
+| `diag` | `@double` | Масштабные множители переменных оптимизации. † |
+| `mode` | `int` | Выбор внутреннего или заданного вызывающей стороной масштабирования переменных. † |
+| `factor` | `double` | Множитель, определяющий начальную границу шага оптимизации. † |
+| `nprint` | `int` | Интервал итераций для вызовов, сообщающих промежуточные приближения. † |
+| `nfev` | `@int` | Число выполненных вычислений функции. † |
+| `fjac` | `@double` | Матрица Якоби вектора функций или невязок. † |
+| `ldfjac` | `int` | Старший размер хранилища матрицы Якоби. † |
 | `r` | `@double` | — |
 | `lr` | `int` | — |
-| `qtf` | `@double` | — |
-| `wa1` | `@double` | — |
-| `wa2` | `@double` | — |
-| `wa3` | `@double` | — |
-| `wa4` | `@double` | — |
+| `qtf` | `@double` | Преобразованный вектор невязок после применения ортогонального множителя. † |
+| `wa1` | `@double` | Рабочий массив численного алгоритма. † |
+| `wa2` | `@double` | Рабочий массив численного алгоритма. † |
+| `wa3` | `@double` | Рабочий массив численного алгоритма. † |
+| `wa4` | `@double` | Рабочий массив численного алгоритма. † |
 
 **Тип результата LMX:** `int`.
 
@@ -340,7 +344,7 @@ math\fit\cminpack\hybrd(input_fcn_nn input_p input_n input_x input_fvec input_xt
 
 Источник: [cminpack.h:223](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L223)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Репозиторий: cminpack: hybrd](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L223)
 
 
 <a id="method-capi_2ba09feffb6cabc4"></a>
@@ -350,13 +354,13 @@ math\fit\cminpack\hybrd(input_fcn_nn input_p input_n input_x input_fvec input_xt
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fcn_nn` | `cminpack_func_nn` | — |
-| `p` | `@` | — |
-| `n` | `int` | — |
-| `x` | `@double` | — |
-| `fvec` | `@double` | — |
+| `fcn_nn` | `cminpack_func_nn` | Обработчик вычисления нелинейных функций и, когда предусмотрено, их матрицы Якоби. † |
+| `p` | `@` | Контекст приложения, передаваемый обработчику функции или матрицы Якоби. † |
+| `n` | `int` | Количество переменных оптимизации. † |
+| `x` | `@double` | Текущий или проверяемый вектор переменных нелинейной задачи. † |
+| `fvec` | `@double` | Вектор значений функций или невязок в текущей точке. † |
 | `tol` | `double` | — |
-| `wa` | `@double` | — |
+| `wa` | `@double` | Рабочий массив численного алгоритма. † |
 | `lwa` | `int` | — |
 
 **Тип результата LMX:** `int`.
@@ -377,7 +381,7 @@ math\fit\cminpack\hybrd1(input_fcn_nn input_p input_n input_x input_fvec input_t
 
 Источник: [cminpack.h:215](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L215)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Репозиторий: cminpack: hybrd1](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L215)
 
 
 <a id="method-capi_8171e2837f370054"></a>
@@ -387,28 +391,28 @@ math\fit\cminpack\hybrd1(input_fcn_nn input_p input_n input_x input_fvec input_t
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fcnder_nn` | `cminpack_funcder_nn` | — |
-| `p` | `@` | — |
-| `n` | `int` | — |
-| `x` | `@double` | — |
-| `fvec` | `@double` | — |
-| `fjac` | `@double` | — |
-| `ldfjac` | `int` | — |
-| `xtol` | `double` | — |
-| `maxfev` | `int` | — |
-| `diag` | `@double` | — |
-| `mode` | `int` | — |
-| `factor` | `double` | — |
-| `nprint` | `int` | — |
-| `nfev` | `@int` | — |
-| `njev` | `@int` | — |
+| `fcnder_nn` | `cminpack_funcder_nn` | Обработчик вычисления нелинейных функций и, когда предусмотрено, их матрицы Якоби. † |
+| `p` | `@` | Контекст приложения, передаваемый обработчику функции или матрицы Якоби. † |
+| `n` | `int` | Количество переменных оптимизации. † |
+| `x` | `@double` | Текущий или проверяемый вектор переменных нелинейной задачи. † |
+| `fvec` | `@double` | Вектор значений функций или невязок в текущей точке. † |
+| `fjac` | `@double` | Матрица Якоби вектора функций или невязок. † |
+| `ldfjac` | `int` | Старший размер хранилища матрицы Якоби. † |
+| `xtol` | `double` | Допуск относительного изменения приближения решения. † |
+| `maxfev` | `int` | Максимальное допустимое число вычислений функции. † |
+| `diag` | `@double` | Масштабные множители переменных оптимизации. † |
+| `mode` | `int` | Выбор внутреннего или заданного вызывающей стороной масштабирования переменных. † |
+| `factor` | `double` | Множитель, определяющий начальную границу шага оптимизации. † |
+| `nprint` | `int` | Интервал итераций для вызовов, сообщающих промежуточные приближения. † |
+| `nfev` | `@int` | Число выполненных вычислений функции. † |
+| `njev` | `@int` | Число выполненных вычислений матрицы Якоби. † |
 | `r` | `@double` | — |
 | `lr` | `int` | — |
-| `qtf` | `@double` | — |
-| `wa1` | `@double` | — |
-| `wa2` | `@double` | — |
-| `wa3` | `@double` | — |
-| `wa4` | `@double` | — |
+| `qtf` | `@double` | Преобразованный вектор невязок после применения ортогонального множителя. † |
+| `wa1` | `@double` | Рабочий массив численного алгоритма. † |
+| `wa2` | `@double` | Рабочий массив численного алгоритма. † |
+| `wa3` | `@double` | Рабочий массив численного алгоритма. † |
+| `wa4` | `@double` | Рабочий массив численного алгоритма. † |
 
 **Тип результата LMX:** `int`.
 
@@ -428,7 +432,7 @@ math\fit\cminpack\hybrj(input_fcnder_nn input_p input_n input_x input_fvec input
 
 Источник: [cminpack.h:241](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L241)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Репозиторий: cminpack: hybrj](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L241)
 
 
 <a id="method-capi_7369ca7ac0515fd8"></a>
@@ -438,15 +442,15 @@ math\fit\cminpack\hybrj(input_fcnder_nn input_p input_n input_x input_fvec input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fcnder_nn` | `cminpack_funcder_nn` | — |
-| `p` | `@` | — |
-| `n` | `int` | — |
-| `x` | `@double` | — |
-| `fvec` | `@double` | — |
-| `fjac` | `@double` | — |
-| `ldfjac` | `int` | — |
+| `fcnder_nn` | `cminpack_funcder_nn` | Обработчик вычисления нелинейных функций и, когда предусмотрено, их матрицы Якоби. † |
+| `p` | `@` | Контекст приложения, передаваемый обработчику функции или матрицы Якоби. † |
+| `n` | `int` | Количество переменных оптимизации. † |
+| `x` | `@double` | Текущий или проверяемый вектор переменных нелинейной задачи. † |
+| `fvec` | `@double` | Вектор значений функций или невязок в текущей точке. † |
+| `fjac` | `@double` | Матрица Якоби вектора функций или невязок. † |
+| `ldfjac` | `int` | Старший размер хранилища матрицы Якоби. † |
 | `tol` | `double` | — |
-| `wa` | `@double` | — |
+| `wa` | `@double` | Рабочий массив численного алгоритма. † |
 | `lwa` | `int` | — |
 
 **Тип результата LMX:** `int`.
@@ -467,7 +471,7 @@ math\fit\cminpack\hybrj1(input_fcnder_nn input_p input_n input_x input_fvec inpu
 
 Источник: [cminpack.h:233](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L233)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Репозиторий: cminpack: hybrj1](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L233)
 
 
 <a id="method-capi_145d7be088dce97c"></a>
@@ -477,30 +481,30 @@ math\fit\cminpack\hybrj1(input_fcnder_nn input_p input_n input_x input_fvec inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fcnder_mn` | `cminpack_funcder_mn` | — |
-| `p` | `@` | — |
-| `m` | `int` | — |
-| `n` | `int` | — |
-| `x` | `@double` | — |
-| `fvec` | `@double` | — |
-| `fjac` | `@double` | — |
-| `ldfjac` | `int` | — |
-| `ftol` | `double` | — |
-| `xtol` | `double` | — |
-| `gtol` | `double` | — |
-| `maxfev` | `int` | — |
-| `diag` | `@double` | — |
-| `mode` | `int` | — |
-| `factor` | `double` | — |
-| `nprint` | `int` | — |
-| `nfev` | `@int` | — |
-| `njev` | `@int` | — |
-| `ipvt` | `@int` | — |
-| `qtf` | `@double` | — |
-| `wa1` | `@double` | — |
-| `wa2` | `@double` | — |
-| `wa3` | `@double` | — |
-| `wa4` | `@double` | — |
+| `fcnder_mn` | `cminpack_funcder_mn` | Обработчик вычисления нелинейных функций и, когда предусмотрено, их матрицы Якоби. † |
+| `p` | `@` | Контекст приложения, передаваемый обработчику функции или матрицы Якоби. † |
+| `m` | `int` | Количество функций невязок. † |
+| `n` | `int` | Количество переменных оптимизации. † |
+| `x` | `@double` | Текущий или проверяемый вектор переменных нелинейной задачи. † |
+| `fvec` | `@double` | Вектор значений функций или невязок в текущей точке. † |
+| `fjac` | `@double` | Матрица Якоби вектора функций или невязок. † |
+| `ldfjac` | `int` | Старший размер хранилища матрицы Якоби. † |
+| `ftol` | `double` | Допуск относительного уменьшения суммы квадратов невязок. † |
+| `xtol` | `double` | Допуск относительного изменения приближения решения. † |
+| `gtol` | `double` | Допуск ортогональности невязок столбцам матрицы Якоби. † |
+| `maxfev` | `int` | Максимальное допустимое число вычислений функции. † |
+| `diag` | `@double` | Масштабные множители переменных оптимизации. † |
+| `mode` | `int` | Выбор внутреннего или заданного вызывающей стороной масштабирования переменных. † |
+| `factor` | `double` | Множитель, определяющий начальную границу шага оптимизации. † |
+| `nprint` | `int` | Интервал итераций для вызовов, сообщающих промежуточные приближения. † |
+| `nfev` | `@int` | Число выполненных вычислений функции. † |
+| `njev` | `@int` | Число выполненных вычислений матрицы Якоби. † |
+| `ipvt` | `@int` | Перестановка ведущих столбцов для матричного разложения. † |
+| `qtf` | `@double` | Преобразованный вектор невязок после применения ортогонального множителя. † |
+| `wa1` | `@double` | Рабочий массив численного алгоритма. † |
+| `wa2` | `@double` | Рабочий массив численного алгоритма. † |
+| `wa3` | `@double` | Рабочий массив численного алгоритма. † |
+| `wa4` | `@double` | Рабочий массив численного алгоритма. † |
 
 **Тип результата LMX:** `int`.
 
@@ -520,7 +524,7 @@ math\fit\cminpack\lmder(input_fcnder_mn input_p input_m input_n input_x input_fv
 
 Источник: [cminpack.h:282](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L282)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Репозиторий: cminpack: lmder](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L282)
 
 
 <a id="method-capi_426e4f1dc54bb345"></a>
@@ -530,17 +534,17 @@ math\fit\cminpack\lmder(input_fcnder_mn input_p input_m input_n input_x input_fv
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fcnder_mn` | `cminpack_funcder_mn` | — |
-| `p` | `@` | — |
-| `m` | `int` | — |
-| `n` | `int` | — |
-| `x` | `@double` | — |
-| `fvec` | `@double` | — |
-| `fjac` | `@double` | — |
-| `ldfjac` | `int` | — |
+| `fcnder_mn` | `cminpack_funcder_mn` | Обработчик вычисления нелинейных функций и, когда предусмотрено, их матрицы Якоби. † |
+| `p` | `@` | Контекст приложения, передаваемый обработчику функции или матрицы Якоби. † |
+| `m` | `int` | Количество функций невязок. † |
+| `n` | `int` | Количество переменных оптимизации. † |
+| `x` | `@double` | Текущий или проверяемый вектор переменных нелинейной задачи. † |
+| `fvec` | `@double` | Вектор значений функций или невязок в текущей точке. † |
+| `fjac` | `@double` | Матрица Якоби вектора функций или невязок. † |
+| `ldfjac` | `int` | Старший размер хранилища матрицы Якоби. † |
 | `tol` | `double` | — |
-| `ipvt` | `@int` | — |
-| `wa` | `@double` | — |
+| `ipvt` | `@int` | Перестановка ведущих столбцов для матричного разложения. † |
+| `wa` | `@double` | Рабочий массив численного алгоритма. † |
 | `lwa` | `int` | — |
 
 **Тип результата LMX:** `int`.
@@ -561,7 +565,7 @@ math\fit\cminpack\lmder1(input_fcnder_mn input_p input_m input_n input_x input_f
 
 Источник: [cminpack.h:273](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L273)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Репозиторий: cminpack: lmder1](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L273)
 
 
 <a id="method-capi_ebba22cf594ca118"></a>
@@ -571,30 +575,30 @@ math\fit\cminpack\lmder1(input_fcnder_mn input_p input_m input_n input_x input_f
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fcn_mn` | `cminpack_func_mn` | — |
-| `p` | `@` | — |
-| `m` | `int` | — |
-| `n` | `int` | — |
-| `x` | `@double` | — |
-| `fvec` | `@double` | — |
-| `ftol` | `double` | — |
-| `xtol` | `double` | — |
-| `gtol` | `double` | — |
-| `maxfev` | `int` | — |
-| `epsfcn` | `double` | — |
-| `diag` | `@double` | — |
-| `mode` | `int` | — |
-| `factor` | `double` | — |
-| `nprint` | `int` | — |
-| `nfev` | `@int` | — |
-| `fjac` | `@double` | — |
-| `ldfjac` | `int` | — |
-| `ipvt` | `@int` | — |
-| `qtf` | `@double` | — |
-| `wa1` | `@double` | — |
-| `wa2` | `@double` | — |
-| `wa3` | `@double` | — |
-| `wa4` | `@double` | — |
+| `fcn_mn` | `cminpack_func_mn` | Обработчик вычисления нелинейных функций и, когда предусмотрено, их матрицы Якоби. † |
+| `p` | `@` | Контекст приложения, передаваемый обработчику функции или матрицы Якоби. † |
+| `m` | `int` | Количество функций невязок. † |
+| `n` | `int` | Количество переменных оптимизации. † |
+| `x` | `@double` | Текущий или проверяемый вектор переменных нелинейной задачи. † |
+| `fvec` | `@double` | Вектор значений функций или невязок в текущей точке. † |
+| `ftol` | `double` | Допуск относительного уменьшения суммы квадратов невязок. † |
+| `xtol` | `double` | Допуск относительного изменения приближения решения. † |
+| `gtol` | `double` | Допуск ортогональности невязок столбцам матрицы Якоби. † |
+| `maxfev` | `int` | Максимальное допустимое число вычислений функции. † |
+| `epsfcn` | `double` | Оценка относительной ошибки функции для выбора шага конечной разности. † |
+| `diag` | `@double` | Масштабные множители переменных оптимизации. † |
+| `mode` | `int` | Выбор внутреннего или заданного вызывающей стороной масштабирования переменных. † |
+| `factor` | `double` | Множитель, определяющий начальную границу шага оптимизации. † |
+| `nprint` | `int` | Интервал итераций для вызовов, сообщающих промежуточные приближения. † |
+| `nfev` | `@int` | Число выполненных вычислений функции. † |
+| `fjac` | `@double` | Матрица Якоби вектора функций или невязок. † |
+| `ldfjac` | `int` | Старший размер хранилища матрицы Якоби. † |
+| `ipvt` | `@int` | Перестановка ведущих столбцов для матричного разложения. † |
+| `qtf` | `@double` | Преобразованный вектор невязок после применения ортогонального множителя. † |
+| `wa1` | `@double` | Рабочий массив численного алгоритма. † |
+| `wa2` | `@double` | Рабочий массив численного алгоритма. † |
+| `wa3` | `@double` | Рабочий массив численного алгоритма. † |
+| `wa4` | `@double` | Рабочий массив численного алгоритма. † |
 
 **Тип результата LMX:** `int`.
 
@@ -614,7 +618,7 @@ math\fit\cminpack\lmdif(input_fcn_mn input_p input_m input_n input_x input_fvec 
 
 Источник: [cminpack.h:261](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L261)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Репозиторий: cminpack: lmdif](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L261)
 
 
 <a id="method-capi_cedcb3f6954005a6"></a>
@@ -624,15 +628,15 @@ math\fit\cminpack\lmdif(input_fcn_mn input_p input_m input_n input_x input_fvec 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fcn_mn` | `cminpack_func_mn` | — |
-| `p` | `@` | — |
-| `m` | `int` | — |
-| `n` | `int` | — |
-| `x` | `@double` | — |
-| `fvec` | `@double` | — |
+| `fcn_mn` | `cminpack_func_mn` | Обработчик вычисления нелинейных функций и, когда предусмотрено, их матрицы Якоби. † |
+| `p` | `@` | Контекст приложения, передаваемый обработчику функции или матрицы Якоби. † |
+| `m` | `int` | Количество функций невязок. † |
+| `n` | `int` | Количество переменных оптимизации. † |
+| `x` | `@double` | Текущий или проверяемый вектор переменных нелинейной задачи. † |
+| `fvec` | `@double` | Вектор значений функций или невязок в текущей точке. † |
 | `tol` | `double` | — |
 | `iwa` | `@int` | — |
-| `wa` | `@double` | — |
+| `wa` | `@double` | Рабочий массив численного алгоритма. † |
 | `lwa` | `int` | — |
 
 **Тип результата LMX:** `int`.
@@ -653,7 +657,7 @@ math\fit\cminpack\lmdif1(input_fcn_mn input_p input_m input_n input_x input_fvec
 
 Источник: [cminpack.h:252](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L252)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Репозиторий: cminpack: lmdif1](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L252)
 
 
 <a id="method-capi_18d5e629fc8b1c52"></a>
@@ -663,18 +667,18 @@ math\fit\cminpack\lmdif1(input_fcn_mn input_p input_m input_n input_x input_fvec
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `n` | `int` | — |
+| `n` | `int` | Количество столбцов матрицы. † |
 | `r` | `@double` | — |
 | `ldr` | `int` | — |
-| `ipvt` | `const_int_ptr` | — |
-| `diag` | `const_double_ptr` | — |
+| `ipvt` | `const_int_ptr` | Перестановка ведущих столбцов для матричного разложения. † |
+| `diag` | `const_double_ptr` | Масштабные множители переменных оптимизации. † |
 | `qtb` | `const_double_ptr` | — |
 | `delta` | `double` | — |
 | `par` | `@double` | — |
 | `x` | `@double` | — |
 | `sdiag` | `@double` | — |
-| `wa1` | `@double` | — |
-| `wa2` | `@double` | — |
+| `wa1` | `@double` | Рабочий массив численного алгоритма. † |
+| `wa2` | `@double` | Рабочий массив численного алгоритма. † |
 
 ```c
 void lmpar ( int n , double * r , int ldr , const int * ipvt , const double * diag , const double * qtb , double delta , double * par , double * x , double * sdiag , double * wa1 , double * wa2 )
@@ -692,7 +696,7 @@ math\fit\cminpack\lmpar(input_n input_r input_ldr input_ipvt input_diag input_qt
 
 Источник: [cminpack.h:380](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L380)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Репозиторий: cminpack: lmpar](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L380)
 
 
 <a id="method-capi_b23100bb9a977a8d"></a>
@@ -702,30 +706,30 @@ math\fit\cminpack\lmpar(input_n input_r input_ldr input_ipvt input_diag input_qt
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fcnderstr_mn` | `cminpack_funcderstr_mn` | — |
-| `p` | `@` | — |
-| `m` | `int` | — |
-| `n` | `int` | — |
-| `x` | `@double` | — |
-| `fvec` | `@double` | — |
-| `fjac` | `@double` | — |
-| `ldfjac` | `int` | — |
-| `ftol` | `double` | — |
-| `xtol` | `double` | — |
-| `gtol` | `double` | — |
-| `maxfev` | `int` | — |
-| `diag` | `@double` | — |
-| `mode` | `int` | — |
-| `factor` | `double` | — |
-| `nprint` | `int` | — |
-| `nfev` | `@int` | — |
-| `njev` | `@int` | — |
-| `ipvt` | `@int` | — |
-| `qtf` | `@double` | — |
-| `wa1` | `@double` | — |
-| `wa2` | `@double` | — |
-| `wa3` | `@double` | — |
-| `wa4` | `@double` | — |
+| `fcnderstr_mn` | `cminpack_funcderstr_mn` | Обработчик вычисления нелинейных функций и, когда предусмотрено, их матрицы Якоби. † |
+| `p` | `@` | Контекст приложения, передаваемый обработчику функции или матрицы Якоби. † |
+| `m` | `int` | Количество функций невязок. † |
+| `n` | `int` | Количество переменных оптимизации. † |
+| `x` | `@double` | Текущий или проверяемый вектор переменных нелинейной задачи. † |
+| `fvec` | `@double` | Вектор значений функций или невязок в текущей точке. † |
+| `fjac` | `@double` | Матрица Якоби вектора функций или невязок. † |
+| `ldfjac` | `int` | Старший размер хранилища матрицы Якоби. † |
+| `ftol` | `double` | Допуск относительного уменьшения суммы квадратов невязок. † |
+| `xtol` | `double` | Допуск относительного изменения приближения решения. † |
+| `gtol` | `double` | Допуск ортогональности невязок столбцам матрицы Якоби. † |
+| `maxfev` | `int` | Максимальное допустимое число вычислений функции. † |
+| `diag` | `@double` | Масштабные множители переменных оптимизации. † |
+| `mode` | `int` | Выбор внутреннего или заданного вызывающей стороной масштабирования переменных. † |
+| `factor` | `double` | Множитель, определяющий начальную границу шага оптимизации. † |
+| `nprint` | `int` | Интервал итераций для вызовов, сообщающих промежуточные приближения. † |
+| `nfev` | `@int` | Число выполненных вычислений функции. † |
+| `njev` | `@int` | Число выполненных вычислений матрицы Якоби. † |
+| `ipvt` | `@int` | Перестановка ведущих столбцов для матричного разложения. † |
+| `qtf` | `@double` | Преобразованный вектор невязок после применения ортогонального множителя. † |
+| `wa1` | `@double` | Рабочий массив численного алгоритма. † |
+| `wa2` | `@double` | Рабочий массив численного алгоритма. † |
+| `wa3` | `@double` | Рабочий массив численного алгоритма. † |
+| `wa4` | `@double` | Рабочий массив численного алгоритма. † |
 
 **Тип результата LMX:** `int`.
 
@@ -745,7 +749,7 @@ math\fit\cminpack\lmstr(input_fcnderstr_mn input_p input_m input_n input_x input
 
 Источник: [cminpack.h:302](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L302)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Репозиторий: cminpack: lmstr](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L302)
 
 
 <a id="method-capi_0bc0c6425b59a728"></a>
@@ -755,17 +759,17 @@ math\fit\cminpack\lmstr(input_fcnderstr_mn input_p input_m input_n input_x input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fcnderstr_mn` | `cminpack_funcderstr_mn` | — |
-| `p` | `@` | — |
-| `m` | `int` | — |
-| `n` | `int` | — |
-| `x` | `@double` | — |
-| `fvec` | `@double` | — |
-| `fjac` | `@double` | — |
-| `ldfjac` | `int` | — |
+| `fcnderstr_mn` | `cminpack_funcderstr_mn` | Обработчик вычисления нелинейных функций и, когда предусмотрено, их матрицы Якоби. † |
+| `p` | `@` | Контекст приложения, передаваемый обработчику функции или матрицы Якоби. † |
+| `m` | `int` | Количество функций невязок. † |
+| `n` | `int` | Количество переменных оптимизации. † |
+| `x` | `@double` | Текущий или проверяемый вектор переменных нелинейной задачи. † |
+| `fvec` | `@double` | Вектор значений функций или невязок в текущей точке. † |
+| `fjac` | `@double` | Матрица Якоби вектора функций или невязок. † |
+| `ldfjac` | `int` | Старший размер хранилища матрицы Якоби. † |
 | `tol` | `double` | — |
-| `ipvt` | `@int` | — |
-| `wa` | `@double` | — |
+| `ipvt` | `@int` | Перестановка ведущих столбцов для матричного разложения. † |
+| `wa` | `@double` | Рабочий массив численного алгоритма. † |
 | `lwa` | `int` | — |
 
 **Тип результата LMX:** `int`.
@@ -786,7 +790,7 @@ math\fit\cminpack\lmstr1(input_fcnderstr_mn input_p input_m input_n input_x inpu
 
 Источник: [cminpack.h:294](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L294)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Репозиторий: cminpack: lmstr1](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L294)
 
 
 <a id="method-capi_c2c36b97ffc4f9f5"></a>
@@ -796,11 +800,11 @@ math\fit\cminpack\lmstr1(input_fcnderstr_mn input_p input_m input_n input_x inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `int` | — |
-| `n` | `int` | — |
+| `m` | `int` | Количество строк матрицы. † |
+| `n` | `int` | Количество столбцов матрицы. † |
 | `q` | `@double` | — |
 | `ldq` | `int` | — |
-| `wa` | `@double` | — |
+| `wa` | `@double` | Рабочий массив численного алгоритма. † |
 
 ```c
 void qform ( int m , int n , double * q , int ldq , double * wa )
@@ -818,7 +822,7 @@ math\fit\cminpack\qform(input_m input_n input_q input_ldq input_wa)
 
 Источник: [cminpack.h:371](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L371)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Репозиторий: cminpack: qform](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L371)
 
 
 <a id="method-capi_a50d792843e5bdbb"></a>
@@ -828,16 +832,16 @@ math\fit\cminpack\qform(input_m input_n input_q input_ldq input_wa)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `int` | — |
-| `n` | `int` | — |
+| `m` | `int` | Количество строк матрицы. † |
+| `n` | `int` | Количество столбцов матрицы. † |
 | `a` | `@double` | — |
 | `lda` | `int` | — |
 | `pivot` | `int` | — |
-| `ipvt` | `@int` | — |
+| `ipvt` | `@int` | Перестановка ведущих столбцов для матричного разложения. † |
 | `lipvt` | `int` | — |
 | `rdiag` | `@double` | — |
 | `acnorm` | `@double` | — |
-| `wa` | `@double` | — |
+| `wa` | `@double` | Рабочий массив численного алгоритма. † |
 
 ```c
 void qrfac ( int m , int n , double * a , int lda , int pivot , int * ipvt , int lipvt , double * rdiag , double * acnorm , double * wa )
@@ -855,7 +859,7 @@ math\fit\cminpack\qrfac(input_m input_n input_a input_lda input_pivot input_ipvt
 
 Источник: [cminpack.h:363](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L363)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Репозиторий: cminpack: qrfac](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L363)
 
 
 <a id="method-capi_1c4b0c1a60bf29d9"></a>
@@ -865,15 +869,15 @@ math\fit\cminpack\qrfac(input_m input_n input_a input_lda input_pivot input_ipvt
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `n` | `int` | — |
+| `n` | `int` | Количество столбцов матрицы. † |
 | `r` | `@double` | — |
 | `ldr` | `int` | — |
-| `ipvt` | `const_int_ptr` | — |
-| `diag` | `const_double_ptr` | — |
+| `ipvt` | `const_int_ptr` | Перестановка ведущих столбцов для матричного разложения. † |
+| `diag` | `const_double_ptr` | Масштабные множители переменных оптимизации. † |
 | `qtb` | `const_double_ptr` | — |
 | `x` | `@double` | — |
 | `sdiag` | `@double` | — |
-| `wa` | `@double` | — |
+| `wa` | `@double` | Рабочий массив численного алгоритма. † |
 
 ```c
 void qrsolv ( int n , double * r , int ldr , const int * ipvt , const double * diag , const double * qtb , double * x , double * sdiag , double * wa )
@@ -891,7 +895,7 @@ math\fit\cminpack\qrsolv(input_n input_r input_ldr input_ipvt input_diag input_q
 
 Источник: [cminpack.h:367](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L367)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Репозиторий: cminpack: qrsolv](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L367)
 
 
 <a id="method-capi_51818d7d8ba22d95"></a>
@@ -901,8 +905,8 @@ math\fit\cminpack\qrsolv(input_n input_r input_ldr input_ipvt input_diag input_q
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `int` | — |
-| `n` | `int` | — |
+| `m` | `int` | Количество строк матрицы. † |
+| `n` | `int` | Количество столбцов матрицы. † |
 | `a` | `@double` | — |
 | `lda` | `int` | — |
 | `v` | `const_double_ptr` | — |
@@ -924,7 +928,7 @@ math\fit\cminpack\r1mpyq(input_m input_n input_a input_lda input_v input_w)
 
 Источник: [cminpack.h:377](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L377)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Репозиторий: cminpack: r1mpyq](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L377)
 
 
 <a id="method-capi_714df8fa0032c0f6"></a>
@@ -934,8 +938,8 @@ math\fit\cminpack\r1mpyq(input_m input_n input_a input_lda input_v input_w)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `int` | — |
-| `n` | `int` | — |
+| `m` | `int` | Количество строк матрицы. † |
+| `n` | `int` | Количество столбцов матрицы. † |
 | `s` | `@double` | — |
 | `ls` | `int` | — |
 | `u` | `const_double_ptr` | — |
@@ -959,7 +963,7 @@ math\fit\cminpack\r1updt(input_m input_n input_s input_ls input_u input_v input_
 
 Источник: [cminpack.h:374](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L374)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Репозиторий: cminpack: r1updt](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L374)
 
 
 <a id="method-capi_0ae54311ed6ae7be"></a>
@@ -969,7 +973,7 @@ math\fit\cminpack\r1updt(input_m input_n input_s input_ls input_u input_v input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `n` | `int` | — |
+| `n` | `int` | Количество столбцов матрицы. † |
 | `r` | `@double` | — |
 | `ldr` | `int` | — |
 | `w` | `const_double_ptr` | — |
@@ -994,4 +998,4 @@ math\fit\cminpack\rwupdt(input_n input_r input_ldr input_w input_b input_alpha i
 
 Источник: [cminpack.h:385](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L385)
 
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Репозиторий: cminpack: rwupdt](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h#L385)

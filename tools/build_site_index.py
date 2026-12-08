@@ -671,10 +671,17 @@ def current_method_help(catalogue, index, help_index):
     sys.path.insert(0, str(catalogue / "tools"))
     from method_help import enrich_binding_contracts
     from argument_help import enrich_argument_meanings, load_argument_help
+    from external_references import enrich_external_references, load_external_references
     from build_adapter_drafts import source_locations
 
     records = enrich_binding_contracts(help_index["entries"], index)
     records = enrich_argument_meanings(records, load_argument_help(catalogue))
+    reference_config = load_external_references(catalogue)
+    if reference_config is not None:
+        source_document = json.loads((catalogue.parents[1] /
+            "third_party/lmx_c99_compact/SOURCES.json").read_bytes())
+        components = {row["id"]: row for row in source_document["components"]}
+        records = enrich_external_references(records, components, reference_config)
     locations = {}
     for record in records.values():
         if not record["available"]:

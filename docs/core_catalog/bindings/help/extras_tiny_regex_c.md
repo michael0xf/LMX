@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_857e86208a906625"></a>
 ## `re_compile`
 
@@ -35,6 +37,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [re.h:49](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.h#L49) · [re.h:50](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.h#L50)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Regular expression](https://en.wikipedia.org/wiki/Regular_expression) · [Repository: tiny_regex_c: re_compile](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.h#L50)
+
 
 <a id="method-capi_25f09bf8f4ed9160"></a>
 ## `re_match`
@@ -44,7 +48,7 @@ Source: [re.h:49](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pattern` | `const_char_ptr` | — |
-| `text` | `const_char_ptr` | — |
+| `text` | `const_char_ptr` | Character data processed by this text operation. † |
 | `matchlength` | `@int` | — |
 
 **LMX result type:** `int`.
@@ -69,6 +73,8 @@ Call shape forwarding already initialized native input values into the adapter D
 
 Source: [re.c:72](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.c#L72) · [re.h:57](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.h#L57) · [re.h:58](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.h#L58)
 
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Regular expression](https://en.wikipedia.org/wiki/Regular_expression) · [Repository: tiny_regex_c: re_match](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.h#L58)
+
 
 <a id="method-capi_c96d28a23380a292"></a>
 ## `re_matchp`
@@ -78,7 +84,7 @@ Source: [re.c:72](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pattern` | `re_t` | — |
-| `text` | `const_char_ptr` | — |
+| `text` | `const_char_ptr` | Character data processed by this text operation. † |
 | `matchlength` | `@int` | — |
 
 **LMX result type:** `int`.
@@ -100,3 +106,5 @@ text\tiny_regex_c\re_matchp(input_pattern input_text input_matchlength)
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [re.h:53](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.h#L53) · [re.h:54](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.h#L54)
+
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Regular expression](https://en.wikipedia.org/wiki/Regular_expression) · [Repository: tiny_regex_c: re_matchp](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.h#L54)

@@ -6,6 +6,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 [Argument types and their implementation code](../../types/README.en.md#type-registry).
 
+† marks a reviewed interpretation from the argument name, type and function context; supporting sources appear with the function.
+
 <a id="method-capi_2d81a5a9e0f0d3cc"></a>
 ## `lmx_embedding_status_string`
 
@@ -35,6 +37,8 @@ Source: [lmx_static_embeddings.h:47](https://github.com/michael0xf/LMX/blob/4398
 
 The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
 
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Word embedding](https://en.wikipedia.org/wiki/Word_embedding) · [Repository: static_embeddings](https://github.com/michael0xf/LMX/tree/39f65b1c0ce8ab1a2abaa27292e1d296ae6ecd4d/third_party/lmx_c99_compact/extensions/embeddings)
+
 
 <a id="method-capi_1366d11eaa6d7b12"></a>
 ## `lmx_static_embeddings_encode_ids`
@@ -47,8 +51,8 @@ The retained source has no individual prose comment for this declaration. The si
 | `ids` | `const_uint32_t_ptr` | — |
 | `token_count` | `size_t` | — |
 | `normalize` | `int` | — |
-| `output` | `@float` | — |
-| `output_count` | `size_t` | — |
+| `output` | `@float` | Storage for the result produced by the operation. † |
+| `output_count` | `size_t` | Number of entries in `output`. † |
 
 **LMX result type:** `lmx_embedding_status`.
 
@@ -82,3 +86,5 @@ ml\embedding\static_embeddings\lmx_static_embeddings_encode_ids(input_table inpu
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
 Source: [lmx_static_embeddings.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/embeddings/include/lmx_static_embeddings.h#L27) · [lmx_static_embeddings.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/embeddings/include/lmx_static_embeddings.h#L42)
+
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Word embedding](https://en.wikipedia.org/wiki/Word_embedding) · [Repository: static_embeddings](https://github.com/michael0xf/LMX/tree/39f65b1c0ce8ab1a2abaa27292e1d296ae6ecd4d/third_party/lmx_c99_compact/extensions/embeddings)
